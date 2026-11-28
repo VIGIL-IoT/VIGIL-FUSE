@@ -30,6 +30,14 @@ def test_only_the_protected_publish_job_receives_oidc_permission() -> None:
     assert publish["needs"] == "build"
     assert publish["permissions"] == {"id-token": "write"}
     assert publish["environment"]["name"] == "pypi"
+    verification = next(
+        step
+        for step in publish["steps"]
+        if step.get("name") == "Verify artifact digests and release filenames"
+    )["run"]
+    assert verification.index("sha256sum --check SHA256SUMS") < verification.index(
+        "rm dist/SHA256SUMS"
+    )
 
     steps = publish["steps"]
     actions = [step["uses"] for step in steps if "uses" in step]

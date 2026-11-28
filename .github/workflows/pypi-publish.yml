@@ -85,6 +85,7 @@ jobs:
           test -f "dist/${expected_wheel}"
           test -f "dist/${expected_sdist}"
           test "$(find dist -mindepth 1 -maxdepth 1 -type f | wc -l)" -eq 3
+          rm dist/SHA256SUMS
       - name: Publish to PyPI using trusted publishing
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
         with:
