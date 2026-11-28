@@ -1,5 +1,5 @@
 {
-  "case_count": 26,
+  "case_count": 36,
   "cases": [
     {
       "case_id": "FUSE001-vulnerable",
@@ -130,15 +130,21 @@
       "split": "development"
     },
     {
-      "case_id": "FUSE001-edk2-nvidia-unittest-context-negative",
-      "category": "synthetic-secure",
-      "expected_disposition": "no-finding",
-      "expected_rules": [],
-      "findings_by_rule": {},
+      "case_id": "FUSE001-unit-test-context-signal",
+      "category": "negative-control",
+      "expected_disposition": "finding",
+      "expected_rules": [
+        "FUSE001"
+      ],
+      "findings_by_rule": {
+        "FUSE001": 1
+      },
       "fixture": "FUSE001-edk2-nvidia-unittest.fixture",
-      "observed_rules": [],
+      "observed_rules": [
+        "FUSE001"
+      ],
       "pinned_commit": "cb638768ec174bb2041f87569409c53e4af4292e",
-      "rationale": "The minimal synthetic macros represent test inputs under an exact unit-test directory, which FUSE001 excludes as production candidates.",
+      "rationale": "FUSE001 retains the credential-like static signal in a test path; build and production context determine the separate vulnerability interpretation.",
       "source_path": "vendor/Library/CredentialLib/UnitTest/CredentialBootstrapUnitTest.c",
       "split": "regression"
     },
@@ -416,30 +422,255 @@
       "rationale": "The risky setting is commented as unset.",
       "source_path": "sdkconfig.defaults",
       "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW001-subprocess-shell-true",
+      "category": "synthetic-vulnerable",
+      "expected_disposition": "finding",
+      "expected_rules": [
+        "FUSE-SW001"
+      ],
+      "findings_by_rule": {
+        "FUSE-SW001": 1
+      },
+      "fixture": "FUSE-SW001-vulnerable.fixture",
+      "observed_rules": [
+        "FUSE-SW001"
+      ],
+      "pinned_commit": null,
+      "rationale": "The Python call passes a literal shell=True to an imported subprocess function; no data-flow claim is made.",
+      "source_path": "src/runner.py",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW001-subprocess-shell-false",
+      "category": "synthetic-secure",
+      "expected_disposition": "no-finding",
+      "expected_rules": [],
+      "findings_by_rule": {},
+      "fixture": "FUSE-SW001-secure.fixture",
+      "observed_rules": [],
+      "pinned_commit": null,
+      "rationale": "The subprocess call explicitly keeps shell execution disabled.",
+      "source_path": "src/runner.py",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW002-mutable-container-tag",
+      "category": "synthetic-vulnerable",
+      "expected_disposition": "finding",
+      "expected_rules": [
+        "FUSE-SW002"
+      ],
+      "findings_by_rule": {
+        "FUSE-SW002": 1
+      },
+      "fixture": "FUSE-SW002-vulnerable.fixture",
+      "observed_rules": [
+        "FUSE-SW002"
+      ],
+      "pinned_commit": null,
+      "rationale": "The Dockerfile selects a mutable latest tag.",
+      "source_path": "Dockerfile",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW002-pinned-container-tag",
+      "category": "synthetic-secure",
+      "expected_disposition": "no-finding",
+      "expected_rules": [],
+      "findings_by_rule": {},
+      "fixture": "FUSE-SW002-secure.fixture",
+      "observed_rules": [],
+      "pinned_commit": null,
+      "rationale": "The Dockerfile uses an explicit version tag rather than latest.",
+      "source_path": "Dockerfile",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW003-pyyaml-unsafe-load",
+      "category": "synthetic-vulnerable",
+      "expected_disposition": "finding",
+      "expected_rules": [
+        "FUSE-SW003"
+      ],
+      "findings_by_rule": {
+        "FUSE-SW003": 1
+      },
+      "fixture": "FUSE-SW003-vulnerable.fixture",
+      "observed_rules": [
+        "FUSE-SW003"
+      ],
+      "pinned_commit": null,
+      "rationale": "The Python source imports PyYAML and calls unsafe_load.",
+      "source_path": "src/loader.py",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW003-pyyaml-safe-load",
+      "category": "synthetic-secure",
+      "expected_disposition": "no-finding",
+      "expected_rules": [],
+      "findings_by_rule": {},
+      "fixture": "FUSE-SW003-secure.fixture",
+      "observed_rules": [],
+      "pinned_commit": null,
+      "rationale": "The Python source imports PyYAML and calls safe_load.",
+      "source_path": "src/loader.py",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW004-imported-builtins-eval",
+      "category": "synthetic-vulnerable",
+      "expected_disposition": "finding",
+      "expected_rules": [
+        "FUSE-SW004"
+      ],
+      "findings_by_rule": {
+        "FUSE-SW004": 1
+      },
+      "fixture": "FUSE-SW004-vulnerable.fixture",
+      "observed_rules": [
+        "FUSE-SW004"
+      ],
+      "pinned_commit": null,
+      "rationale": "The Python source aliases builtins and calls the imported eval function.",
+      "source_path": "src/parser.py",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW004-literal-eval",
+      "category": "synthetic-secure",
+      "expected_disposition": "no-finding",
+      "expected_rules": [],
+      "findings_by_rule": {},
+      "fixture": "FUSE-SW004-secure.fixture",
+      "observed_rules": [],
+      "pinned_commit": null,
+      "rationale": "The Python source uses ast.literal_eval rather than builtins dynamic evaluation.",
+      "source_path": "src/parser.py",
+      "split": "development"
+    },
+    {
+      "case_id": "FUSE-SW005-dynamic-sql-query",
+      "category": "synthetic-vulnerable",
+      "expected_disposition": "finding",
+      "expected_rules": [
+        "FUSE-SW005"
+      ],
+      "findings_by_rule": {
+        "FUSE-SW005": 1
+      },
+      "fixture": "FUSE-SW005-vulnerable.fixture",
+      "observed_rules": [
+        "FUSE-SW005"
+      ],
+      "pinned_commit": null,
+      "rationale": "A local AST path connects Flask request data to SQL query text passed to execute.",
+      "source_path": "src/user_store.py",
+      "split": "regression"
+    },
+    {
+      "case_id": "FUSE-SW005-parameterized-sql-query",
+      "category": "synthetic-secure",
+      "expected_disposition": "no-finding",
+      "expected_rules": [],
+      "findings_by_rule": {},
+      "fixture": "FUSE-SW005-secure.fixture",
+      "observed_rules": [],
+      "pinned_commit": null,
+      "rationale": "Request data is passed separately to a placeholder-based parameterized query.",
+      "source_path": "src/user_store.py",
+      "split": "regression"
     }
   ],
   "dataset_id": "native-rule-fixtures",
-  "dataset_sha256": "499018ae28669e0b649a1920c2143849f78e2a4b5fb3ce7f2c4538df1179ee16",
+  "dataset_sha256": "88f1205217164fd5d7a41002fde2a28f3f5368cc846728fbb8d9805ebbe410ca",
   "errors": [],
   "evaluation_unit": "case-rule pair; a rule is positive for a case when it emits one or more findings",
-  "fixture_content_sha256": "d504e637c3d938bc82a96c41e1abccfe69e0c9fceface3a5191a7740343736f9",
+  "fixture_content_sha256": "4ea998914f78df15741b218e956f4cc3e4c58065fe714dda0b3b652e8d89aa29",
   "interpretation": "Small synthetic positive and negative examples used by the native rule unit tests. This dataset measures fixture behavior only, not real-world accuracy.",
   "metrics": [
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
-      "positive_cases": 5,
+      "positive_cases": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "rule_id": "FUSE-SW001",
+      "specificity": 1.0,
+      "tn": 35,
+      "tp": 1
+    },
+    {
+      "cases": 36,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "rule_id": "FUSE-SW002",
+      "specificity": 1.0,
+      "tn": 35,
+      "tp": 1
+    },
+    {
+      "cases": 36,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "rule_id": "FUSE-SW003",
+      "specificity": 1.0,
+      "tn": 35,
+      "tp": 1
+    },
+    {
+      "cases": 36,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "rule_id": "FUSE-SW004",
+      "specificity": 1.0,
+      "tn": 35,
+      "tp": 1
+    },
+    {
+      "cases": 36,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "rule_id": "FUSE-SW005",
+      "specificity": 1.0,
+      "tn": 35,
+      "tp": 1
+    },
+    {
+      "cases": 36,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 6,
       "precision": 1.0,
       "recall": 1.0,
       "rule_id": "FUSE001",
       "specificity": 1.0,
-      "tn": 21,
-      "tp": 5
+      "tn": 30,
+      "tp": 6
     },
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
@@ -448,11 +679,11 @@
       "recall": 1.0,
       "rule_id": "FUSE002",
       "specificity": 1.0,
-      "tn": 25,
+      "tn": 35,
       "tp": 1
     },
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
@@ -461,11 +692,11 @@
       "recall": 1.0,
       "rule_id": "FUSE003",
       "specificity": 1.0,
-      "tn": 23,
+      "tn": 33,
       "tp": 3
     },
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
@@ -474,11 +705,11 @@
       "recall": 1.0,
       "rule_id": "FUSE004",
       "specificity": 1.0,
-      "tn": 25,
+      "tn": 35,
       "tp": 1
     },
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
@@ -487,11 +718,11 @@
       "recall": 1.0,
       "rule_id": "FUSE005",
       "specificity": 1.0,
-      "tn": 25,
+      "tn": 35,
       "tp": 1
     },
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
@@ -500,11 +731,11 @@
       "recall": 1.0,
       "rule_id": "FUSE006",
       "specificity": 1.0,
-      "tn": 25,
+      "tn": 35,
       "tp": 1
     },
     {
-      "cases": 26,
+      "cases": 36,
       "f1": 1.0,
       "fn": 0,
       "fp": 0,
@@ -513,13 +744,33 @@
       "recall": 1.0,
       "rule_id": "FUSE007",
       "specificity": 1.0,
-      "tn": 25,
+      "tn": 35,
       "tp": 1
     }
   ],
-  "python_version": "3.14.0",
-  "rule_count": 7,
+  "python_version": "3.14.7",
+  "rule_count": 12,
   "rules": [
+    {
+      "rule_id": "FUSE-SW001",
+      "rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW002",
+      "rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW003",
+      "rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW004",
+      "rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW005",
+      "rule_version": "1.0.0"
+    },
     {
       "rule_id": "FUSE001",
       "rule_version": "1.9.0"
@@ -552,6 +803,6 @@
   "schema_version": "1.0",
   "tool": {
     "name": "FUSE",
-    "version": "0.4.1.dev0"
+    "version": "0.5.0"
   }
 }

@@ -758,4 +758,8 @@ def test_secret_context_withholds_raw_finding_and_related_evidence() -> None:
     packet = build_context(report, finding)
     assert "short-value" not in encode_context(packet).decode()
     assert packet["evidence"]["supported"][0]["text"] == "Secret evidence withheld."
+    assert packet["secret_signal"]["redacted_preview"] == "[redacted]"
+    assert packet["secret_signal"]["value_length"] == "not_recorded_in_canonical_report"
+    assert packet["secret_signal"]["entropy_class"] == "not_computed"
+    assert packet["secret_signal"]["path_role_is_heuristic"] is True
     assert "secret-finding" in packet["redacted_categories"]

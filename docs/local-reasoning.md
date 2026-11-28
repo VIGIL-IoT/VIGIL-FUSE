@@ -198,3 +198,42 @@ enrichment after reports are written. Reasoning-specific parsing, orchestration
 and rendering live under `src/vigil_fuse/reasoning/`. Preserve that ordering and
 the existing scan exit checks when integrating a parallel CLI branch.
 Secret-candidate reasoning contexts withhold finding text, source paths, related settings and policy details before model calls. The deterministic finding and report remain authoritative.
+
+## Optional read-only repository review
+
+The separate `reason --repository` mode lets a configured provider review one exact canonical finding and request additional context through fixed, read-only operations:
+
+```powershell
+vigil-fuse reason .fuse-results/findings.json --finding "FUSE001:tests/test_auth.c:4" --repository . --output ai-review.json
+```
+
+This mode is opt-in and reviews one finding. Tool requests include bounded tree listing, file chunks, text searches, Python AST symbol searches, build/configuration/dependency/workflow searches, and expansion of the finding's canonical evidence-graph neighborhood when the report contains one. Symbol searches state that they cover Python AST only. Git history, Clang, Ghidra, binary cross-references, and other observations are unavailable unless a future adapter explicitly adds them; a request for an unsupported operation is returned as `unsupported`.
+
+There is no shell, arbitrary Python, target-program execution, package installation, network request, Git write, or repository write operation in the model-facing tool contract. Repository text and graph attributes remain untrusted data. The loop keeps separate system policy, canonical FUSE evidence, repository/tool results, and structured provider response. Search output is redacted and byte-bounded before it enters the next request.
+
+The review artifact is separate from `findings.json`. It records provider/model identity, configured context and timeout limits, review time, canonical report and finding hashes, evidence-packet hashes, tool results, budgets, partial reasons, and structured disposition. Its authority marker says canonical findings were not modified. AI confidence is separate from scanner confidence. `LIKELY_FALSE_POSITIVE` is a review candidate, not a suppression; `NEEDS_MORE_EVIDENCE` remains distinct from unsupported and not analyzed.
+
+Review budgets bound rounds, tool calls, file reads, bytes per file, total evidence, search matches, graph expansion and model response size. A limit produces a partial or budget-exhausted state. Git-history depth is recorded as zero because this reviewer does not expose Git history. The analyzer never changes tool permissions based on repository content.
+
+The provider protocol is replaceable. `MockReasoningProvider` drives deterministic protocol tests, and the generic `OllamaReasoningProvider` accepts a model name from runtime configuration. The intended future model is `Dolphin3-Cyber-8B`; select the locally installed Ollama tag, including its quantization suffix if applicable, through configuration:
+
+```toml
+[reasoning]
+provider = "ollama"
+model = "Dolphin3-Cyber-8B"
+endpoint = "http://127.0.0.1:11434"
+```
+
+The model identifier is an example and may need to match the tag installed by the user. FUSE does not hard-code a model file path and does not pull a model automatically. A configured but missing model reports unavailable; canonical scanning remains independent. The generic Ollama adapter is already implemented, but this phase validates its review interface with mocks only.
+
+**Dolphin integration architecture implemented. Real Dolphin inference not validated in this phase.** No Dolphin files, GGUF, Ollama model, external disk, or real inference are required by the tests. The mock tests exercise redaction, the test-only synthetic credential case, the paired production-reference control, insufficient build evidence, tool requests, graph expansion, response validation, budgets, and canonical finding immutability. These are architecture/protocol checks, not model-performance results.
+
+## Architecture protocol benchmark
+
+Run the deterministic review-protocol benchmark with:
+
+```powershell
+python scripts/benchmark_reasoning_protocol.py
+```
+
+Use `--write` to refresh `reports/reasoning-protocol/current.json` and `--check` to verify the committed report. It evaluates structured response validation, allowlisted requests, loop termination, canonical finding immutability, secret redaction, investigation budgets, unsupported shell rejection, non-authoritative false-positive suggestions, and abstention. It uses a synthetic fixture and `MockReasoningProvider` only. Its results are architecture/protocol tests, not Dolphin accuracy or model performance.

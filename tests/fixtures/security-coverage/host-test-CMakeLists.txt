@@ -1,0 +1,4 @@
+add_executable(host_unit_tests
+    nvidia_style_host_test.c
+)
+add_test(NAME host_unit_tests COMMAND host_unit_tests)

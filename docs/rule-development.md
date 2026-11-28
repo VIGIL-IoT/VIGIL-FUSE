@@ -13,13 +13,14 @@ Native rules are small, evidence-oriented checks over selected source or configu
 | FUSE005 | Generic source and configuration | medium | high | Plaintext MQTT URI in broker or endpoint context |
 | FUSE006 | ESP-IDF Kconfig inputs and selected generated config | medium | high | `CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS=y` |
 | FUSE-SW001 | Python subprocess calls with explicit `shell=True` | medium | high | Imported module call using shell execution |
+| FUSE-SW005 | Python SQL query construction from common request/input sources | high | medium | Local AST source-to-sink candidate in dynamic query text |
 | FUSE007 | ESP-IDF Kconfig inputs and selected generated config | medium | high | `CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y` |
 
 ### FUSE001: Credential-like literal in source
 
 - **Category:** secrets
 - **Evidence:** A credential-related identifier such as `password`, `secret`, `token`, or `api_key` is assigned a literal, or a password-like input is compared with a literal. C and C++ string prefixes `u8`, `u`, `U`, and `L` are recognized for assignments, macros, and comparisons. Plain assignments are also checked in `.env` files. Evidence replaces matched values with `[REDACTED]`.
-- **False-positive considerations:** UI labels, comments, tests, localization, placeholders, prompts, computed values, filename and reserved-marker constants, selected BitBake metadata, disabled XML accounts, and TinySRP's `DEFAULT_PASSWD` database filename are filtered using narrow context checks. FUSE001 distinguishes recognized test-only source context from ordinary source, including exact `unittest`, `unit-test`, and `unit_test` directory variants. This is contextual false-positive reduction. It does not prove that files outside test directories are production-shipped or that credentials in tests are harmless. Ordinary literals in examples remain review signals when they look credential-like.
+- **False-positive considerations:** UI labels, comments, localization, placeholders, prompts, computed values, filename and reserved-marker constants, selected BitBake metadata, disabled XML accounts, and TinySRP's `DEFAULT_PASSWD` database filename are filtered using narrow context checks. Test paths remain eligible for credential-like literal findings. Test/build role is context for review and does not by itself establish that a credential is harmless or production-shipped.
 - **Limitations:** FUSE cannot validate the credential, determine if it is used, or establish whether the file is built or deployed. It does not scan binary data for secrets.
 - **Remediation:** Remove committed secrets, rotate any exposed value, and provision credentials through a protected deployment or device-provisioning process.
 - **Reference:** [CWE-798](https://cwe.mitre.org/data/definitions/798.html)
@@ -91,3 +92,9 @@ The small fixture benchmark is a regression check only. Use `docs/detection-benc
 ### FUSE-SW001: Python shell execution candidate
 
 The Python AST check identifies explicit `shell=True` on calls to imported `subprocess` module aliases. It reports a medium severity candidate because shell interpretation may enable CWE-78 when untrusted input reaches the command. High confidence describes the observed syntax, not exploitability. It does not perform data-flow, resolve runtime bindings, inspect command contents, or recognize `from subprocess import ...` and dynamic shell values. Rebound aliases are conservatively excluded, which can miss calls. Unsupported Python syntax or a parse failure marks the rule failed for the scan. Findings contain no command or secret values.
+
+### FUSE-SW005: Python SQL injection candidate
+
+The native Python AST rule follows selected common sources (`request.args`, `request.form`, `request.values`, `request.query_params`, `request.GET`, `request.POST`, `input`, and `raw_input`) through local assignments and branch/loop blocks into dynamic text passed to `execute` or `executemany`. It recognizes f-strings, concatenation, `%` formatting, and `.format()`. Parameter values passed separately to a placeholder query are not treated as query-text flow.
+
+This is partial, intraprocedural coverage. It does not resolve aliases, sanitizers, custom request objects, interprocedural flow, database framework semantics, or C/C++/other languages. A finding is a candidate source-to-sink path, not proof that an attacker controls the value or that the code is deployed. C query-construction gaps remain in the coverage registry.

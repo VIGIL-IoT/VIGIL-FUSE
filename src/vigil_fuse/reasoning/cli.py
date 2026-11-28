@@ -13,6 +13,8 @@ from .config import ReasoningConfig
 from .context import build_context, load_report, read_report
 from .engine import reason_report, render, write_artifact
 from .ollama import Ollama
+from .providers import OllamaReasoningProvider
+from .review import read_and_review, render_review
 
 
 def add_commands(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -34,6 +36,11 @@ def add_commands(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
         parser.add_argument("--config", type=Path, help="load reasoning settings from TOML")
         if name == "reason":
             parser.add_argument("--output", type=Path, help="separate reasoning JSON artifact")
+            parser.add_argument(
+                "--repository",
+                type=Path,
+                help="opt in to bounded read-only repository investigation for one finding",
+            )
         else:
             parser.add_argument("--output", type=Path, help="write the selected context packet")
             parser.add_argument("--pretty", action="store_true", help="indent the output JSON")
@@ -74,6 +81,19 @@ def run_command(args: argparse.Namespace, config: ReasoningConfig) -> int:
             safe_write_text(output, rendered + "\n")
             print(safe_terminal_text(f"Reasoning context written to {output}"), file=sys.stderr)
         return 0
+    if args.repository is not None:
+        if not args.finding:
+            raise ValueError("Repository investigation requires --finding with one finding ID")
+        path = args.output or args.report.with_suffix(".review.json")
+        artifact = read_and_review(
+            args.report,
+            args.repository,
+            OllamaReasoningProvider(config),
+            finding_id=args.finding,
+            output_path=path,
+        )
+        print(render_review(artifact), end="")
+        return 2 if artifact["authority"]["review_status"] == "failed" else 0
     artifact = reason_report(raw, config, args.finding)
     path = args.output or args.report.with_suffix(".reasoning.json")
     write_artifact(path, artifact, args.report)

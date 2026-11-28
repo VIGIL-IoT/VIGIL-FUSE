@@ -1,0 +1,23 @@
+{
+  "schema_version": "security_false_negative_corpus_v1",
+  "description": "Known security gaps retained as explicit benchmark data until deterministic analysis covers them.",
+  "cases": [
+    {
+      "id": "c_sql_source_to_sink_not_supported",
+      "regression_case_id": "sql_injection_c_known_gap",
+      "coverage_id": "sql_injection",
+      "vulnerability_class": "SQL injection source-to-sink flow",
+      "language": "C",
+      "missing_evidence": [
+        "A C parser and value-flow relation from a caller-controlled value through query formatting to a database execution sink."
+      ],
+      "why_existing_detector_missed": "FUSE-SW005 is intentionally limited to Python AST. No C SQL source-to-sink rule is registered.",
+      "signal_that_would_be_necessary": "A bounded C/C++ semantic path from an untrusted source to SQL query text at a recognized database sink, with parameterized-query controls.",
+      "static_detection_realistically_possible": "Yes, with supported source and sink models and explicit partial states for unresolved flow.",
+      "required_capability": "C/C++ semantic or AST data-flow analysis",
+      "fixture": "tests/fixtures/security-coverage/sql_injection_concatenated_query.c",
+      "ground_truth_provenance": "controlled synthetic source-to-sink fixture",
+      "ground_truth_confidence": "high"
+    }
+  ]
+}

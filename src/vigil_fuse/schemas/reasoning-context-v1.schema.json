@@ -75,10 +75,38 @@
       "maxItems": 2
     },
     "coverage": { "$ref": "#/$defs/coverage" },
+    "evidence_graph_summary": {
+      "type": "object",
+      "required": ["status", "schema_version", "node_count", "edge_count", "expansion_tool"],
+      "properties": {
+        "status": { "enum": ["available", "invalid", "not_included"] },
+        "schema_version": { "type": "string", "maxLength": 32 },
+        "node_count": { "type": "integer", "minimum": 0 },
+        "edge_count": { "type": "integer", "minimum": 0 },
+        "expansion_tool": { "const": "EVIDENCE_GRAPH_EXPANSION" }
+      },
+      "additionalProperties": false
+    },
     "constraints": { "$ref": "#/$defs/constraints" },
     "context_truncated": { "type": "boolean" },
     "truncated_categories": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
-    "redacted_categories": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+    "redacted_categories": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "secret_signal": {
+      "type": "object",
+      "required": ["type", "location", "line", "value_length", "entropy_class", "redacted_preview", "path_role", "path_role_is_heuristic", "interpretation_limit"],
+      "properties": {
+        "type": { "const": "credential_candidate" },
+        "location": { "type": "string", "maxLength": 700 },
+        "line": { "type": ["integer", "null"], "minimum": 1 },
+        "value_length": { "const": "not_recorded_in_canonical_report" },
+        "entropy_class": { "const": "not_computed" },
+        "redacted_preview": { "const": "[redacted]" },
+        "path_role": { "enum": ["test_or_fixture_path", "production_or_unclassified_path"] },
+        "path_role_is_heuristic": { "const": true },
+        "interpretation_limit": { "type": "string", "maxLength": 500 }
+      },
+      "additionalProperties": false
+    }
   },
   "$defs": {
     "finding": {

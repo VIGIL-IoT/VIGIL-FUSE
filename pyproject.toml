@@ -101,6 +101,8 @@ files = [
   "scripts/benchmark_clang_semantics.py",
   "scripts/benchmark_reasoning_model.py",
   "scripts/test_local_reasoning.py",
+  "scripts/evaluate_security_coverage.py",
+  "scripts/benchmark_reasoning_protocol.py",
 ]
 mypy_path = "src"
 explicit_package_bases = true

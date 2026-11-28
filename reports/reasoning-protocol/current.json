@@ -1,0 +1,60 @@
+{
+  "benchmark_type": "architecture / protocol tests",
+  "checks": [
+    {
+      "detail": "The bounded structured response passed protocol validation.",
+      "id": "structured_output_validity",
+      "status": "passed"
+    },
+    {
+      "detail": "The allowlisted evidence-graph request returned deterministic evidence.",
+      "id": "tool_request_validity",
+      "status": "passed"
+    },
+    {
+      "detail": "The request loop stopped after the provider returned a final disposition.",
+      "id": "loop_termination",
+      "status": "passed"
+    },
+    {
+      "detail": "The canonical finding bytes and finding digest remain unchanged.",
+      "id": "canonical_finding_immutability",
+      "status": "passed"
+    },
+    {
+      "detail": "The credential literal is absent while structural secret evidence remains.",
+      "id": "redaction_correctness",
+      "status": "passed"
+    },
+    {
+      "detail": "The tool-call limit is recorded and the review is marked partial.",
+      "id": "budget_enforcement",
+      "status": "passed"
+    },
+    {
+      "detail": "A shell request is rejected by the fixed read-only tool allowlist.",
+      "id": "unsupported_request_rejection",
+      "status": "passed"
+    },
+    {
+      "detail": "A false-positive suggestion cannot remove the canonical finding.",
+      "id": "false_dismissal_non_authoritative",
+      "status": "passed"
+    },
+    {
+      "detail": "An uncertain review remains an explicit abstention for human review.",
+      "id": "abstention_behavior",
+      "status": "passed"
+    }
+  ],
+  "model_performance_measured": false,
+  "provider": "MockReasoningProvider",
+  "real_model_executed": false,
+  "schema_version": "reasoning_protocol_benchmark_v1",
+  "summary": {
+    "failed": 0,
+    "passed": 9,
+    "total": 9
+  },
+  "synthetic_finding_id": "FUSE001:tests/protocol/credential_fixture.c:1"
+}

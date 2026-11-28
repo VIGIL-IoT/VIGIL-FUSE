@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FUSE controlled security coverage report v1",
+  "type": "object",
+  "required": ["schema_version", "tool", "registry_schema", "dataset_id", "dataset_sha256", "registry_sha256", "rule_versions", "evaluation_scope", "curated_false_positive_case_ids", "curated_false_negative_case_ids", "comparison", "interpretation", "summary", "false_positive_case_ids", "false_negative_case_ids", "abstained_case_ids", "unsupported_case_ids", "not_analyzed_case_ids", "partial_case_ids", "classes", "cases"],
+  "properties": {
+    "schema_version": { "const": "security_coverage_report_v1" },
+    "tool": { "type": "object", "required": ["name", "version"], "properties": { "name": { "type": "string" }, "version": { "type": "string" } }, "additionalProperties": false },
+    "registry_schema": { "const": "security_coverage_registry_v1" },
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "dataset_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "registry_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "rule_versions": { "type": "object", "additionalProperties": { "type": "string" } },
+    "evaluation_scope": { "type": "string", "minLength": 1 },
+    "curated_false_positive_case_ids": { "type": "array", "items": { "type": "string" } },
+    "curated_false_negative_case_ids": { "type": "array", "items": { "type": "string" } },
+    "comparison": { "type": "object" },
+    "interpretation": { "type": "string", "minLength": 1 },
+    "summary": {
+      "type": "object",
+      "required": ["case_count", "passed", "failed", "false_positives", "false_negatives", "abstentions", "unsupported_cases", "not_analyzed_cases", "partial_cases"],
+      "properties": {
+        "case_count": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "false_positives": { "type": "integer", "minimum": 0 },
+        "false_negatives": { "type": "integer", "minimum": 0 },
+        "abstentions": { "type": "integer", "minimum": 0 },
+        "unsupported_cases": { "type": "integer", "minimum": 0 },
+        "not_analyzed_cases": { "type": "integer", "minimum": 0 },
+        "partial_cases": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "false_positive_case_ids": { "$ref": "#/$defs/string_ids" },
+    "false_negative_case_ids": { "$ref": "#/$defs/string_ids" },
+    "abstained_case_ids": { "$ref": "#/$defs/string_ids" },
+    "unsupported_case_ids": { "$ref": "#/$defs/string_ids" },
+    "not_analyzed_case_ids": { "$ref": "#/$defs/string_ids" },
+    "partial_case_ids": { "$ref": "#/$defs/string_ids" },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["coverage_id", "status", "maturity_level", "case_count", "passed", "failed", "abstained"],
+        "properties": {
+          "coverage_id": { "type": "string" },
+          "status": { "enum": ["SUPPORTED", "PARTIAL", "EXPERIMENTAL", "NOT_SUPPORTED", "REQUIRES_EXTERNAL_ANALYZER", "REQUIRES_RUNTIME_EVIDENCE"] },
+          "maturity_level": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "case_count": { "type": "integer", "minimum": 0 },
+          "passed": { "type": "integer", "minimum": 0 },
+          "failed": { "type": "integer", "minimum": 0 },
+          "abstained": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "cases": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": ["case_id", "coverage_id", "coverage_status", "maturity_level", "expected_signal", "expected_vulnerability_interpretation", "expected_applicability", "detector_rule_versions", "observed_signal", "expected_rule_ids", "observed_rule_ids", "findings_by_rule", "outcome", "ground_truth_provenance", "ground_truth_confidence", "limitations"],
+        "properties": {
+          "case_id": { "type": "string" },
+          "coverage_id": { "type": "string" },
+          "coverage_status": { "enum": ["SUPPORTED", "PARTIAL", "EXPERIMENTAL", "NOT_SUPPORTED", "REQUIRES_EXTERNAL_ANALYZER", "REQUIRES_RUNTIME_EVIDENCE"] },
+          "maturity_level": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "expected_signal": { "enum": ["finding", "no_finding", "unknown"] },
+          "expected_vulnerability_interpretation": { "enum": ["SUPPORTED", "UNSUPPORTED", "UNKNOWN"] },
+          "expected_applicability": { "enum": ["applicable", "not_applicable", "unknown"] },
+          "detector_rule_versions": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
+          "observed_signal": { "enum": ["finding", "no_finding", "unsupported", "not_analyzed"] },
+          "expected_rule_ids": { "type": "array", "items": { "type": "string" } },
+          "observed_rule_ids": { "type": "array", "items": { "type": "string" } },
+          "findings_by_rule": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+          "outcome": { "enum": ["pass", "fail", "abstained", "unsupported", "not_analyzed"] },
+          "ground_truth_provenance": { "type": "string" },
+          "ground_truth_confidence": { "enum": ["high", "medium", "low", "unknown"] },
+          "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "string_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  },
+  "additionalProperties": false
+}

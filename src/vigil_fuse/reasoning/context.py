@@ -35,6 +35,11 @@ _PRIVATE = re.compile(
 )
 
 
+def redact_sensitive_text(value: str) -> str:
+    """Redact likely credentials and personal paths before reasoning context is built."""
+    return _PRIVATE.sub("[redacted]", value)
+
+
 def load_report(raw: bytes) -> dict[str, Any]:
     """Check the canonical report boundary; never accept TXT, SARIF, PDF or context JSON."""
     report = strict_json(raw, MAX_REPORT_BYTES)
@@ -131,7 +136,7 @@ def build_context(
         if path and len(re.split(r"[/\\]", value)) > MAX_PATH_DEPTH:
             truncated.add(category)
             return "[path depth exceeded]"
-        clean = _PRIVATE.sub("[redacted]", value)
+        clean = redact_sensitive_text(value)
         clean = "".join(char for char in clean if unicodedata.category(char) not in {"Cf", "Cs"})
         if clean != value:
             redacted.add(category)
@@ -389,7 +394,41 @@ def build_context(
         "truncated_categories": [],
         "redacted_categories": sorted(redacted),
     }
+    graph = report.get("evidence_graph")
+    if isinstance(graph, dict):
+        nodes = graph.get("nodes")
+        edges = graph.get("edges")
+        packet["evidence_graph_summary"] = {
+            "status": "available"
+            if isinstance(nodes, list) and isinstance(edges, list)
+            else "invalid",
+            "schema_version": text(graph.get("schema_version"), "evidence graph"),
+            "node_count": len(nodes) if isinstance(nodes, list) else 0,
+            "edge_count": len(edges) if isinstance(edges, list) else 0,
+            "expansion_tool": "EVIDENCE_GRAPH_EXPANSION",
+        }
+    else:
+        packet["evidence_graph_summary"] = {
+            "status": "not_included",
+            "schema_version": "",
+            "node_count": 0,
+            "edge_count": 0,
+            "expansion_tool": "EVIDENCE_GRAPH_EXPANSION",
+        }
     if finding["category"] in {"secrets", "historical-secret-exposure"}:
+        secret_location = text(location.get("file"), "source", path=True)
+        if (
+            secret_location
+            and "/" not in secret_location
+            and "\\" not in secret_location
+            and "." not in secret_location
+        ):
+            secret_location = "[path withheld]"
+        lowered_path = str(location.get("file", "")).casefold().replace("\\", "/")
+        test_path = any(
+            part in {"test", "tests", "fixture", "fixtures", "benchmark"}
+            for part in lowered_path.split("/")
+        )
         packet["finding"] = {
             "id": hashlib.sha256(finding["id"].encode("utf-8")).hexdigest(),
             "rule_id": "secret-candidate",
@@ -405,6 +444,17 @@ def build_context(
         }
         packet["evidence"]["supported"] = [{"id": "E1", "text": "Secret evidence withheld."}]
         packet["source"] = []
+        packet["secret_signal"] = {
+            "type": "credential_candidate",
+            "location": secret_location or "[path withheld]",
+            "line": location.get("start_line"),
+            "value_length": "not_recorded_in_canonical_report",
+            "entropy_class": "not_computed",
+            "redacted_preview": "[redacted]",
+            "path_role": "test_or_fixture_path" if test_path else "production_or_unclassified_path",
+            "path_role_is_heuristic": True,
+            "interpretation_limit": "A test-like path does not establish non-production build or runtime status.",
+        }
         packet["build"] = []
         packet["hardware"] = []
         packet["rtl"] = []

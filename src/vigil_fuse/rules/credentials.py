@@ -8,7 +8,6 @@ from .base import (
     RuleDefinition,
     code_without_string_literals,
     is_localization_path,
-    is_test_path,
     iter_code_lines,
 )
 
@@ -179,7 +178,7 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
     is_env_file = basename == ".env" or basename.startswith(".env.")
     is_bitbake_metadata = basename.endswith((".bb", ".bbappend", ".inc"))
     is_xml = basename.endswith(".xml")
-    if is_localization_path(source.path) or (is_test_path(source.path) and not is_env_file):
+    if is_localization_path(source.path):
         return
     disabled_accounts = False
     for line_number, line in iter_code_lines(source.text, source.path):

@@ -28,7 +28,7 @@ class RuleFixtureTests(unittest.TestCase):
                 findings = list(rule.scan(source))
                 self.assertTrue(findings, f"{rule.id} did not match its vulnerable fixture")
                 self.assertEqual({rule.id}, {finding.rule_id for finding in findings})
-                self.assertEqual("high", findings[0].confidence)
+                self.assertEqual(rule.confidence, findings[0].confidence)
 
     def test_each_secure_fixture_has_no_finding(self) -> None:
         for rule in RULES:
@@ -161,11 +161,15 @@ class RuleFixtureTests(unittest.TestCase):
             ),
             SourceFile("src/app.c", 'PASSWORD = "password is required"\n'),
             SourceFile("src/app.c", '// PASSWORD = "actual-secret-value"\n'),
-            SourceFile("tests/test_config.py", 'password = "actual-secret-value"\n'),
         )
         for source in cases:
             with self.subTest(path=source.path):
                 self.assertEqual([], list(rule.scan(source)))
+
+        test_source = SourceFile("tests/test_config.py", 'password = "actual-secret-value"\n')
+        test_findings = list(rule.scan(test_source))
+        self.assertEqual(1, len(test_findings))
+        self.assertIn("[REDACTED]", test_findings[0].evidence)
 
         env_source = SourceFile(".env.test", "API_TOKEN=actual-secret-value\n")
         findings = list(rule.scan(env_source))
@@ -181,7 +185,9 @@ class RuleFixtureTests(unittest.TestCase):
         )
         production_source = SourceFile("src/CredentialBootstrap.c", text)
 
-        self.assertEqual([], list(rule.scan(test_source)))
+        test_findings = list(rule.scan(test_source))
+        self.assertEqual(1, len(test_findings))
+        self.assertIn("[REDACTED]", test_findings[0].evidence)
         findings = list(rule.scan(production_source))
         self.assertEqual(1, len(findings))
         self.assertEqual("FUSE001", findings[0].rule_id)
@@ -551,6 +557,24 @@ class RuleFixtureTests(unittest.TestCase):
         self.assertIn("does not prove", finding.explanation)
         self.assertIn("active OTA partition", finding.explanation)
         self.assertEqual(1, len(finding.references))
+
+    def test_python_sql_rule_preserves_taint_through_wrappers_and_containers(self) -> None:
+        rule = next(rule for rule in RULES if rule.id == "FUSE-SW005")
+        cases = (
+            "query = \"SELECT * FROM users WHERE id = '%s'\" % request.args.get('id')\n"
+            "cursor.execute(query)\n",
+            "query = \"SELECT * FROM users WHERE id = '{}'\".format(request.args.get('id'))\n"
+            "cursor.execute(query)\n",
+            "raw = request.args['id']\nquery = normalize(raw)\ncursor.execute(query)\n",
+            "parts = [request.args.get('id')]\n"
+            "query = build_query(parts)\n"
+            "cursor.executemany(query, [])\n",
+        )
+        for text in cases:
+            with self.subTest(text=text):
+                findings = list(rule.scan(SourceFile("src/query.py", text)))
+                self.assertTrue(findings)
+                self.assertEqual({"FUSE-SW005"}, {item.rule_id for item in findings})
 
 
 if __name__ == "__main__":

@@ -104,12 +104,22 @@ class Ollama:
             return {"available": False, "installed": False}
 
     def generate(self, context: dict[str, Any]) -> bytes:
-        packet = encode_context(context).decode("utf-8")
+        return self.generate_structured(context, system=SYSTEM, schema=OUTPUT_SCHEMA)
+
+    def generate_structured(
+        self,
+        packet_data: dict[str, Any],
+        *,
+        system: str,
+        schema: dict[str, Any],
+    ) -> bytes:
+        """Send bounded JSON to the loopback model with native tool calls disabled."""
+        packet = encode_context(packet_data).decode("utf-8")
         payload = {
             "model": self.config.model,
             "stream": False,
             "think": False,
-            "format": OUTPUT_SCHEMA,
+            "format": schema,
             "keep_alive": self.config.keep_alive,
             "options": {
                 "temperature": self.config.temperature,
@@ -117,7 +127,7 @@ class Ollama:
                 "num_predict": 1200,
             },
             "messages": [
-                {"role": "system", "content": SYSTEM},
+                {"role": "system", "content": system},
                 {
                     "role": "user",
                     "content": "BEGIN_UNTRUSTED_FUSE_EVIDENCE\n"

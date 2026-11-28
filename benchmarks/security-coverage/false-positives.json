@@ -1,0 +1,25 @@
+{
+  "schema_version": "security_false_positive_corpus_v1",
+  "description": "Human-reviewed controls where a deterministic signal is retained but vulnerability interpretation is unsupported by build or repository context.",
+  "cases": [
+    {
+      "id": "nvidia_style_synthetic_host_test_literal",
+      "regression_case_id": "nvidia_style_host_test_signal",
+      "coverage_id": "hardcoded_credentials",
+      "pattern": "Credential-like macros contain visibly repeated synthetic values in a host unit-test source file.",
+      "detector_rule_ids": ["FUSE001"],
+      "why_detector_triggered": "FUSE001 reports credential-like identifier and literal syntax without claiming that the value is valid.",
+      "why_vulnerability_interpretation_unsupported": "The matched source is assigned only to a host unit-test target and has no production-path reference in the controlled repository.",
+      "evidence_that_disproves_vulnerability_interpretation": [
+        "The value consists of repeated A and B characters and is explicitly synthetic.",
+        "The build file references the source only from host_unit_tests.",
+        "Production-path search returns no reference to the test credential identifiers."
+      ],
+      "expected_behavior": "Retain the FUSE001 static signal; keep applicability and vulnerability interpretation separate; allow a reviewer to classify the synthetic case as LIKELY_FALSE_POSITIVE.",
+      "fixture": "tests/fixtures/security-coverage/nvidia_style_host_test.c",
+      "build_fixture": "tests/fixtures/security-coverage/host-test-CMakeLists.txt",
+      "ground_truth_provenance": "controlled synthetic fixture and paired build-context control",
+      "ground_truth_confidence": "high"
+    }
+  ]
+}

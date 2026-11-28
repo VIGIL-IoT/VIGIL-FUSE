@@ -100,15 +100,17 @@
       "rationale": "A non-placeholder password literal in the same macro remains detectable."
     },
     {
-      "id": "FUSE001-edk2-nvidia-unittest-context-negative",
+      "id": "FUSE001-unit-test-context-signal",
       "fixture": "FUSE001-edk2-nvidia-unittest.fixture",
       "source_path": "vendor/Library/CredentialLib/UnitTest/CredentialBootstrapUnitTest.c",
-      "expected_rules": [],
-      "expected_disposition": "no-finding",
-      "category": "synthetic-secure",
+      "expected_rules": [
+        "FUSE001"
+      ],
+      "expected_disposition": "finding",
+      "category": "negative-control",
       "split": "regression",
       "pinned_commit": "cb638768ec174bb2041f87569409c53e4af4292e",
-      "rationale": "The minimal synthetic macros represent test inputs under an exact unit-test directory, which FUSE001 excludes as production candidates."
+      "rationale": "FUSE001 retains the credential-like static signal in a test path; build and production context determine the separate vulnerability interpretation."
     },
     {
       "id": "FUSE001-edk2-nvidia-production-control-positive",
@@ -410,6 +412,30 @@
       "split": "development",
       "pinned_commit": null,
       "rationale": "The Python source uses ast.literal_eval rather than builtins dynamic evaluation."
+    },
+    {
+      "id": "FUSE-SW005-dynamic-sql-query",
+      "fixture": "FUSE-SW005-vulnerable.fixture",
+      "source_path": "src/user_store.py",
+      "expected_rules": [
+        "FUSE-SW005"
+      ],
+      "expected_disposition": "finding",
+      "category": "synthetic-vulnerable",
+      "split": "regression",
+      "pinned_commit": null,
+      "rationale": "A local AST path connects Flask request data to SQL query text passed to execute."
+    },
+    {
+      "id": "FUSE-SW005-parameterized-sql-query",
+      "fixture": "FUSE-SW005-secure.fixture",
+      "source_path": "src/user_store.py",
+      "expected_rules": [],
+      "expected_disposition": "no-finding",
+      "category": "synthetic-secure",
+      "split": "regression",
+      "pinned_commit": null,
+      "rationale": "Request data is passed separately to a placeholder-based parameterized query."
     }
   ]
 }
