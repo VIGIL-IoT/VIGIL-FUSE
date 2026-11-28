@@ -85,7 +85,7 @@ def test_inline_style_attribute_allowance_stays_limited_to_diagrams() -> None:
         if re.search(r"\sstyle\s*=", content, re.I):
             pages_with_style_attributes.append(page.relative_to(ROOT / "site").as_posix())
 
-    assert pages_with_style_attributes == [
+    assert sorted(pages_with_style_attributes) == [
         "diagrams/fuse-finding-model.html",
         "diagrams/fuse-scan.html",
     ]

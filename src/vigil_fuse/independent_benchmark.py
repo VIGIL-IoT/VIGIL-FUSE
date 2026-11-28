@@ -433,9 +433,12 @@ def peak_rss_bytes() -> int | None:
 
         counters = Counters()
         counters.cb = ctypes.sizeof(counters)
-        process = ctypes.windll.kernel32.GetCurrentProcess
+        windll = getattr(ctypes, "windll", None)
+        if windll is None:
+            return None
+        process = windll.kernel32.GetCurrentProcess
         process.restype = wintypes.HANDLE
-        memory_info = ctypes.windll.psapi.GetProcessMemoryInfo
+        memory_info = windll.psapi.GetProcessMemoryInfo
         memory_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
         memory_info.restype = wintypes.BOOL
         if not memory_info(process(), ctypes.byref(counters), counters.cb):

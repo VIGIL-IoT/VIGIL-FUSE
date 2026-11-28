@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import venv
 
@@ -38,7 +39,12 @@ def main() -> int:
     wheels = [args.wheel.resolve()] if args.wheel else list((root / "dist").glob("*.whl"))
     if len(wheels) != 1 or not wheels[0].is_file():
         raise SystemExit("Expected exactly one built wheel. Pass --wheel to select it.")
-    with tempfile.TemporaryDirectory(prefix="vigil fuse wheel smoke ") as temporary:
+    temp_directory = Path(tempfile.gettempdir())
+    if sys.platform == "darwin":
+        temp_directory = temp_directory.resolve()
+    with tempfile.TemporaryDirectory(
+        prefix="vigil fuse wheel smoke ", dir=temp_directory
+    ) as temporary:
         outside = Path(temporary) / "outside source tree"
         outside.mkdir()
         environment_path = Path(temporary) / "fresh install environment"

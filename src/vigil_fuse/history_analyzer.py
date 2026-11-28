@@ -14,6 +14,7 @@ from .analyzer_runtime import (
     TOOL_VERSION_TIMEOUT_SECONDS,
     AdapterResult,
     AnalyzerOutputLimitError,
+    _analyzer_temp_directory_parent,
     _artifact,
     _artifact_destination,
     _run,
@@ -259,7 +260,9 @@ def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
     history_state = "shallow" if shallow else "complete" if shallow_state == "false" else "unknown"
 
     try:
-        with tempfile.TemporaryDirectory(prefix="vigil-fuse-gitleaks-") as temporary:
+        with tempfile.TemporaryDirectory(
+            prefix="vigil-fuse-gitleaks-", dir=_analyzer_temp_directory_parent()
+        ) as temporary:
             temporary_dir = Path(temporary)
             assert_no_path_aliases(temporary_dir)
             config_path = temporary_dir / "gitleaks.toml"
