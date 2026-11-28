@@ -3,6 +3,12 @@ name: Publish to PyPI
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release tag to build and publish, for example v0.5.0
+        required: true
+        type: string
 
 permissions: {}
 
@@ -16,7 +22,7 @@ jobs:
       - name: Check out release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.event.release.tag_name || inputs.release_tag }}
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -29,7 +35,7 @@ jobs:
           python -m twine check dist/*
       - name: Verify release artifacts and create SHA-256 manifest
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
         run: |
           python - <<'PY'
           import os
@@ -43,7 +49,7 @@ jobs:
           artifacts = {path.name for path in Path("dist").iterdir() if path.is_file()}
           assert artifacts == expected, f"unexpected release distributions: {sorted(artifacts)}"
           PY
-          sha256sum dist/* > dist/SHA256SUMS
+          (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)
       - name: Upload verified distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -69,7 +75,7 @@ jobs:
           path: dist/
       - name: Verify artifact digests and release filenames
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
         run: |
           version="${RELEASE_TAG#v}"
           expected_wheel="vigil_fuse-${version}-py3-none-any.whl"

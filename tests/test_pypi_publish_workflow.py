@@ -17,6 +17,9 @@ def _workflow() -> dict[str, object]:
 
 def test_only_the_protected_publish_job_receives_oidc_permission() -> None:
     workflow = _workflow()
+    assert workflow["on"]["release"]["types"] == ["published"]
+    assert workflow["on"]["workflow_dispatch"]["inputs"]["release_tag"]["required"] == "true"
+    assert "inputs.release_tag" in workflow["jobs"]["build"]["steps"][0]["with"]["ref"]
     jobs = workflow["jobs"]
     build = jobs["build"]
     publish = jobs["publish"]
@@ -53,7 +56,7 @@ def test_build_job_uses_explicit_tool_pins_and_uploads_checked_hashes() -> None:
     assert "setuptools==84.2.1" in commands
     assert "python -m build" in commands
     assert "python -m twine check dist/*" in commands
-    assert "sha256sum dist/* > dist/SHA256SUMS" in commands
+    assert "(cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)" in commands
     assert "RELEASE_TAG" in commands
 
     upload = next(step for step in steps if "upload-artifact" in step.get("uses", ""))
