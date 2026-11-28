@@ -569,12 +569,23 @@ class RuleFixtureTests(unittest.TestCase):
             "parts = [request.args.get('id')]\n"
             "query = build_query(parts)\n"
             "cursor.executemany(query, [])\n",
+            "query = f\"SELECT * FROM users WHERE id = '{request.args['id']}'\"\n"
+            "connection.cursor().execute(query)\n",
         )
         for text in cases:
             with self.subTest(text=text):
                 findings = list(rule.scan(SourceFile("src/query.py", text)))
                 self.assertTrue(findings)
                 self.assertEqual({"FUSE-SW005"}, {item.rule_id for item in findings})
+
+    def test_python_sql_rule_ignores_generic_interactive_session_dispatch(self) -> None:
+        rule = next(rule for rule in RULES if rule.id == "FUSE-SW005")
+        source = SourceFile(
+            "src/cli.py",
+            'line = input("> ")\nsession.execute(line, dispatch)\n',
+        )
+
+        self.assertEqual([], list(rule.scan(source)))
 
 
 if __name__ == "__main__":

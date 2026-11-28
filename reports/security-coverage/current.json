@@ -944,7 +944,7 @@
     "nvidia_style_synthetic_host_test_literal"
   ],
   "dataset_id": "fuse-controlled-coverage-v1",
-  "dataset_sha256": "99b5f54a30b1f6360bf5ef25f44db38484d410a631342a0ac428f54cfec9882c",
+  "dataset_sha256": "569dcf5a3626103f99a45374a167634d137937634f1a07cabacb933ce5abc274",
   "evaluation_scope": "native deterministic rules over bounded controlled source fixtures only",
   "false_negative_case_ids": [],
   "false_positive_case_ids": [],

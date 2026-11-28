@@ -443,7 +443,7 @@
     {
       "case_id": "sql_injection_python_dynamic_query_positive",
       "coverage_id": "sql_injection",
-      "fixture": "tests/fixtures/security-coverage/sql_injection_concatenated_query.py",
+      "fixture": "tests/fixtures/security-coverage/sql_injection_concatenated_query.fixture",
       "source_path": "src/user_store.py",
       "target_symbol": "find_user",
       "language": "Python",

@@ -10,6 +10,7 @@ from .base import RuleDefinition
 
 _SOURCE_ATTRIBUTES = frozenset({"args", "form", "values", "query_params", "GET", "POST"})
 _SINK_METHODS = frozenset({"execute", "executemany"})
+_DATABASE_RECEIVER_PARTS = frozenset({"cursor", "conn", "connection", "db", "database", "engine"})
 
 
 def _attribute_path(node: ast.AST) -> tuple[str, ...]:
@@ -64,6 +65,20 @@ def _is_tainted(node: ast.AST, names: set[str]) -> bool:
     return False
 
 
+def _is_database_sink(node: ast.Call) -> bool:
+    if (
+        not isinstance(node.func, ast.Attribute)
+        or node.func.attr not in _SINK_METHODS
+        or not node.args
+    ):
+        return False
+    receiver: ast.AST = node.func.value
+    if isinstance(receiver, ast.Call):
+        receiver = receiver.func
+    path = _attribute_path(receiver)
+    return any(part.casefold() in _DATABASE_RECEIVER_PARTS for part in path)
+
+
 def _target_names(target: ast.AST) -> set[str]:
     if isinstance(target, ast.Name):
         return {target.id}
@@ -92,9 +107,7 @@ def _analyze_block(
                 continue
             if (
                 isinstance(node, ast.Call)
-                and isinstance(node.func, ast.Attribute)
-                and node.func.attr in _SINK_METHODS
-                and node.args
+                and _is_database_sink(node)
                 and _is_tainted(node.args[0], names)
             ):
                 findings.setdefault(
