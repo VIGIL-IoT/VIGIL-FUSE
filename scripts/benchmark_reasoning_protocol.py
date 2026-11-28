@@ -80,7 +80,7 @@ def _check(name: str, passed: bool, detail: str) -> dict[str, Any]:
 def run_benchmark() -> dict[str, Any]:
     """Exercise protocol invariants using synthetic repository data and fake responses."""
     with tempfile.TemporaryDirectory(prefix="fuse-reasoning-protocol-") as temporary:
-        root = Path(temporary)
+        root = Path(temporary).resolve(strict=True)
         canonical_raw, report = _canonical_report(root)
         original_findings = json.dumps(report["findings"], sort_keys=True, separators=(",", ":"))
         finding = report["findings"][0]
