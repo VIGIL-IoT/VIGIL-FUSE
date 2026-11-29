@@ -63,7 +63,11 @@ The first interactive launch shows a short welcome and quick-start guide before 
 
 Use `/help` to list commands, `/target "path with spaces"` to change the target, `/profile esp-idf` to choose a profile, `/scan` to scan the current target, and `/findings` to review the most recent result without rescanning. `/plan`, `/sbom`, `/vulnerabilities`, `/firmware`, `/ghidra`, `/baseline`, `/doctor`, `/status`, and `/exit` are also available. Quote paths that contain spaces. Scans use the same options and evidence rules as the regular CLI; Ghidra does not export decompiled pseudocode.
 
-Install `vigil-fuse[cliui]` to enable command suggestions, editing, and in-memory command-name history. The history omits paths and option values. Without the optional extra, FUSE uses basic input. Scan progress wording is decorative and does not identify a specific analysis stage; use the report's coverage section for scan status. After an interactive scan, FUSE asks `Create a PDF report? [y/N]`; XeLaTeX renders the PDF with Times New Roman. A pdfLaTeX-only installation uses a Times-compatible font. JSON, text, and SARIF reports are written independently.
+Install `vigil-fuse[cliui]` to enable command suggestions, editing, and in-memory command-name history. The history omits paths and option values. Without the optional extra, FUSE uses basic input. After an interactive scan, FUSE asks `Create a PDF report? [y/N]`; XeLaTeX renders the PDF with Times New Roman. A pdfLaTeX-only installation uses a Times-compatible font. JSON, text, and SARIF reports are written independently.
+
+### Scan progress
+
+Scan progress is based on scanner and analyzer lifecycle events. Discovery may report the number of paths visited and supported files found; it shows a percentage only when both the completed and total work counts are known. No time-based percentage or ETA is shown. Complete, partial, unavailable, skipped, failed, timed out, incompatible, and unsupported stages remain distinct, so skipped or unavailable analysis is not presented as a clean result. Interactive terminals use restrained status lines; redirected and CI runs use plain `[FUSE]` log lines on stderr. JSON and SARIF remain on stdout without progress text. The versioned internal event sink is also the planned source for a future desktop progress view. Review the report coverage section for the canonical scan status.
 
 ## Preview a scan
 

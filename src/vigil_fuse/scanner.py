@@ -8,7 +8,7 @@ from collections import Counter
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal, Protocol, TypedDict
+from typing import Callable, Literal, Protocol, TypedDict
 
 from . import __version__
 from .build_context import inspect_compilation_database, inspect_platformio
@@ -42,6 +42,7 @@ from .model import (
     ScanResult,
     SourceFile,
 )
+from .scan_events import ScanEventTracker, StageStatus
 from .path_safety import assert_no_path_aliases, is_path_alias
 from .rtl_analysis import RTL_SUFFIXES, analyze_rtl
 from .platform_context import inspect_project_context
@@ -141,6 +142,7 @@ def _candidate_paths(
     specialized_input: bool = False,
     max_discovered_paths: int = MAX_DISCOVERED_PATHS,
     max_discovered_directories: int = MAX_DISCOVERED_DIRECTORIES,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> tuple[list[Path], int, list[HardwareArtifact], bool, dict[str, int]]:
     unsupported_types: Counter[str] = Counter()
     if target.is_file():
@@ -209,6 +211,8 @@ def _candidate_paths(
                 discovery_complete = False
                 break
             paths_seen += 1
+            if on_progress is not None and paths_seen % 100 == 0:
+                on_progress(paths_seen, discovered_count)
             path = current / filename
             if is_path_alias(path):
                 discovery_complete = False
@@ -364,6 +368,7 @@ def scan(
     max_discovered_directories: int = MAX_DISCOVERED_DIRECTORIES,
     max_source_bytes: int = MAX_TOTAL_SOURCE_BYTES,
     max_scan_seconds: int = MAX_SCAN_SECONDS,
+    event_tracker: ScanEventTracker | None = None,
 ) -> ScanResult:
     requested = Path(target).expanduser()
     try:
@@ -433,12 +438,29 @@ def scan(
     validate_rule_timeout(rule_timeout_seconds)
 
     profile_info = get_profile(profile)
+    if event_tracker is not None:
+        event_tracker.start_stage("project-identity", "Project identity")
     project_identity = inspect_project_identity(
         requested,
         max_paths=max_discovered_paths,
         max_directories=max_discovered_directories,
         budget_seconds=min(float(max_scan_seconds), MAX_IDENTITY_SECONDS),
     )
+    if event_tracker is not None:
+        event_tracker.finish_stage("project-identity", StageStatus.COMPLETE)
+        event_tracker.start_stage("project-context", "Project and build context")
+        if profile == "esp-idf":
+            if "esp-idf-dependencies" not in event_tracker.stage_ids:
+                event_tracker.plan_stage(
+                    "esp-idf-dependencies",
+                    "ESP-IDF dependency lock",
+                    analyzer="esp-idf-dependencies",
+                )
+            event_tracker.start_stage(
+                "esp-idf-dependencies",
+                "ESP-IDF dependency lock",
+                analyzer="esp-idf-dependencies",
+            )
     project_context, generated_config_sources, context_warnings, dependency_status = (
         inspect_project_context(
             requested,
@@ -455,11 +477,34 @@ def scan(
         requested,
         database_path=compile_commands,
     )
+    if event_tracker is not None and hardware_bom is not None:
+        event_tracker.start_stage(
+            "hardware-bom", "Hardware BOM review", analyzer="hardware-bom-advisory-static"
+        )
     hardware_bom_inventory = (
         inspect_hardware_bom(requested, hardware_bom)
         if hardware_bom is not None
         else HardwareBOMInventory()
     )
+    hardware_bom_findings = (
+        *findings_from_matches(
+            match_hardware_bom(hardware_bom_inventory),
+            source_path=hardware_bom_inventory.source_path or "hardware-bom",
+        ),
+        *external_memory_findings(hardware_bom_inventory),
+    )
+    if event_tracker is not None and hardware_bom is not None:
+        event_tracker.finish_stage(
+            "hardware-bom",
+            {
+                "imported": StageStatus.COMPLETE,
+                "partial": StageStatus.PARTIAL,
+                "invalid": StageStatus.FAILED,
+            }[hardware_bom_inventory.status],
+            reason="; ".join(hardware_bom_inventory.limitations[:2]) or None,
+            analyzer="hardware-bom-advisory-static",
+            coverage_status=hardware_bom_inventory.status,
+        )
     hardening_artifact = None
     hardening_findings: tuple[Finding, ...] = ()
     hardening_status = None
@@ -482,6 +527,24 @@ def scan(
                 "Imported Zephyr hardening results apply to the selected build configuration and do not prove a released image uses it.",
             ),
         )
+    if event_tracker is not None:
+        event_tracker.finish_stage("project-context", StageStatus.COMPLETE)
+        if profile == "esp-idf":
+            if dependency_status is None:
+                event_tracker.finish_stage(
+                    "esp-idf-dependencies",
+                    StageStatus.SKIPPED,
+                    reason="No dependencies.lock file was found.",
+                    analyzer="esp-idf-dependencies",
+                )
+            else:
+                event_tracker.finish_from_analyzer(
+                    "esp-idf-dependencies",
+                    "ESP-IDF dependency lock",
+                    dependency_status.status,
+                    detail=dependency_status.detail,
+                    analyzer=dependency_status.name,
+                )
     available = tuple(rule.id for rule in RULES)
     unknown_rules = set(disabled_rules) - set(available)
     if unknown_rules:
@@ -497,8 +560,16 @@ def scan(
     unsupported_file_types: dict[str, int] = {}
     candidates: list[Path]
     files_discovered: int
+    if event_tracker is not None:
+        event_tracker.start_stage("discovery", "Discovery and source inventory")
     if sbom_input:
         candidates, files_discovered = [], 0
+        if event_tracker is not None:
+            event_tracker.finish_stage(
+                "discovery",
+                StageStatus.SKIPPED,
+                reason="The target is an SBOM, so source-file discovery was not run.",
+            )
         if sbom_too_large:
             manifest.update(f"{requested.name}\0skip:sbom_too_large\n".encode("utf-8"))
         else:
@@ -523,9 +594,34 @@ def scan(
             specialized_input=firmware_image,
             max_discovered_paths=max_discovered_paths,
             max_discovered_directories=max_discovered_directories,
+            on_progress=(
+                (
+                    lambda paths_seen, found: event_tracker.progress(
+                        "discovery",
+                        completed_units=paths_seen,
+                        message=f"{found} supported files found",
+                    )
+                )
+                if event_tracker is not None
+                else None
+            ),
         )
     if sbom_input:
         discovery_complete = True
+    if event_tracker is not None and not sbom_input:
+        event_tracker.finish_stage(
+            "discovery",
+            StageStatus.COMPLETE if discovery_complete else StageStatus.PARTIAL,
+            completed_units=files_discovered,
+            reason=(
+                "Discovery limits or path safety checks left the inventory incomplete."
+                if not discovery_complete
+                else None
+            ),
+            coverage_status="complete" if discovery_complete else "partial",
+        )
+    if event_tracker is not None:
+        event_tracker.start_stage("firmware-candidates", "Firmware candidate inventory")
     firmware_candidates = inspect_firmware_candidates(
         requested,
         exclude=exclude,
@@ -533,7 +629,39 @@ def scan(
         max_paths=max_discovered_paths,
         max_directories=max_discovered_directories,
     )
+    if event_tracker is not None:
+        event_tracker.finish_stage(
+            "firmware-candidates",
+            StageStatus.PARTIAL
+            if firmware_candidates.status == "partial"
+            else StageStatus.SKIPPED
+            if firmware_candidates.status == "not-inspected"
+            else StageStatus.COMPLETE,
+            message=f"{firmware_candidates.candidate_count} candidates",
+            reason=(
+                "Firmware candidates are inventoried for project directories and firmware inputs."
+                if firmware_candidates.status == "not-inspected"
+                else "; ".join(firmware_candidates.limitations[:2]) or None
+            ),
+            coverage_status=firmware_candidates.status,
+        )
+        event_tracker.start_stage("github-actions", "GitHub Actions workflow checks")
     github_actions, workflow_findings = inspect_github_actions(requested, exclude=exclude)
+    if event_tracker is not None:
+        event_tracker.finish_stage(
+            "github-actions",
+            StageStatus.SKIPPED
+            if github_actions.status == "not-detected"
+            else StageStatus.PARTIAL
+            if github_actions.status == "partial"
+            else StageStatus.COMPLETE,
+            reason=(
+                "No GitHub Actions workflows were detected."
+                if github_actions.status == "not-detected"
+                else "; ".join(github_actions.limitations[:2]) or None
+            ),
+            coverage_status=github_actions.status,
+        )
     netlist_inventory = NetlistInventory()
     netlist_findings: tuple[Finding, ...] = ()
     selected_netlist: str | Path | None = hardware_netlist
@@ -550,20 +678,49 @@ def scan(
                     "Multiple electronic netlists were detected; select one with --hardware-netlist to avoid mixing design variants.",
                 ),
             )
+            if event_tracker is not None:
+                if "hardware-netlist" not in event_tracker.stage_ids:
+                    event_tracker.plan_stage(
+                        "hardware-netlist",
+                        "KiCad netlist review",
+                        analyzer="kicad-netlist-static",
+                    )
+                event_tracker.finish_stage(
+                    "hardware-netlist",
+                    StageStatus.SKIPPED,
+                    reason=netlist_inventory.limitations[0],
+                    analyzer="kicad-netlist-static",
+                    coverage_status=netlist_inventory.status,
+                )
     if selected_netlist is not None:
+        if event_tracker is not None:
+            if "hardware-netlist" not in event_tracker.stage_ids:
+                event_tracker.plan_stage(
+                    "hardware-netlist", "KiCad netlist review", analyzer="kicad-netlist-static"
+                )
+            event_tracker.start_stage(
+                "hardware-netlist", "KiCad netlist review", analyzer="kicad-netlist-static"
+            )
         netlist_inventory, netlist_findings = inspect_kicad_netlist(
             requested,
             selected_netlist,
             strict_format=not auto_selected_netlist,
             hardware_bom=hardware_bom_inventory,
         )
-    hardware_bom_findings = (
-        *findings_from_matches(
-            match_hardware_bom(hardware_bom_inventory),
-            source_path=hardware_bom_inventory.source_path or "hardware-bom",
-        ),
-        *external_memory_findings(hardware_bom_inventory),
-    )
+        if event_tracker is not None:
+            netlist_state = {
+                "parsed": StageStatus.COMPLETE,
+                "partial": StageStatus.PARTIAL,
+                "invalid": StageStatus.FAILED,
+                "not-detected": StageStatus.SKIPPED,
+            }[netlist_inventory.status]
+            event_tracker.finish_stage(
+                "hardware-netlist",
+                netlist_state,
+                reason="; ".join(netlist_inventory.limitations[:2]) or None,
+                analyzer="kicad-netlist-static",
+                coverage_status=netlist_inventory.status,
+            )
     findings: list[Finding] = []
     skipped: Counter[str] = Counter()
     if sbom_too_large:
@@ -603,6 +760,8 @@ def scan(
             manifest.update(f"{requested.name}\0skip:firmware_image_too_large\n".encode("utf-8"))
 
     rule_executor = IsolatedRuleExecutor(rule_timeout_seconds)
+    if event_tracker is not None:
+        event_tracker.start_stage("native-rules", "Native security rules")
     try:
         for index, path in enumerate(candidates):
             remaining_files = len(candidates) - index
@@ -700,6 +859,8 @@ def scan(
                 if index + 1 < len(candidates):
                     continue
 
+        if build_dir is not None and event_tracker is not None:
+            event_tracker.start_stage("build-context", "Build context rules")
         if build_dir is not None and time.monotonic() < scan_deadline:
             platform_rule_ids = {"FUSE006", "FUSE007"} if profile == "esp-idf" else set()
             enabled_platform_rules = tuple(
@@ -762,12 +923,23 @@ def scan(
         rule_executor.close()
 
     native_findings_count = len(findings)
+    if event_tracker is not None and rtl_sources:
+        event_tracker.plan_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")
+        event_tracker.start_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")
     rtl_analysis, rtl_findings, rtl_status = analyze_rtl(
         rtl_sources,
         hardware_items,
         requested if requested.is_dir() else requested.parent,
         deadline=scan_deadline,
     )
+    if event_tracker is not None and rtl_status is not None:
+        event_tracker.finish_from_analyzer(
+            "rtl-analysis",
+            "RTL structural analysis",
+            rtl_status.status,
+            detail=rtl_status.detail,
+            analyzer=rtl_status.name,
+        )
     findings.extend(rtl_findings)
     findings.extend(hardening_findings)
     findings.extend(workflow_findings)
@@ -986,7 +1158,7 @@ def scan(
         if profile_info.supports(requested)
         else "unsupported-file"
     )
-    return ScanResult(
+    result = ScanResult(
         target=shareable_target,
         target_kind=target_kind,
         profile=profile_info.name,
@@ -1024,3 +1196,36 @@ def scan(
         target_label=shareable_target,
         project_identity=project_identity,
     )
+    if event_tracker is not None:
+        native_status = next(
+            (item for item in result.analyzers if item.name == "fuse-native"),
+            None,
+        )
+        if native_status is None:
+            event_tracker.finish_stage(
+                "native-rules",
+                StageStatus.SKIPPED,
+                reason="The source rules were not applicable to this input.",
+            )
+        else:
+            event_tracker.finish_from_analyzer(
+                "native-rules",
+                "Native security rules",
+                native_status.status,
+                detail=native_status.detail,
+                analyzer=native_status.name,
+            )
+        if build_dir is not None:
+            build_status = next(
+                (item for item in result.analyzers if item.name == "platform-build-context"),
+                None,
+            )
+            if build_status is not None:
+                event_tracker.finish_from_analyzer(
+                    "build-context",
+                    "Build context rules",
+                    build_status.status,
+                    detail=build_status.detail,
+                    analyzer=build_status.name,
+                )
+    return result

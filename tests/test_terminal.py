@@ -236,13 +236,18 @@ class TerminalBannerTests(unittest.TestCase):
             (root / "main.c").write_text("int main(void) { return 0; }\n")
             for format_name in ("json", "sarif"):
                 out, err = TTYBuffer(), TTYBuffer()
-                with redirect_stdout(out), redirect_stderr(err):
+                with (
+                    patch.dict(os.environ, {"TERM": "xterm-256color"}),
+                    redirect_stdout(out),
+                    redirect_stderr(err),
+                ):
                     code = main(["scan", str(root), "--format", format_name])
                 self.assertEqual(0, code)
                 self.assertNotIn("\x1b[", out.getvalue() + err.getvalue())
                 self.assertNotIn("████", out.getvalue() + err.getvalue())
                 self.assertNotIn("Thank you for getting FUSE", out.getvalue() + err.getvalue())
                 json.loads(out.getvalue())
+                self.assertIn("running | Discovery and source inventory", err.getvalue())
 
     def test_untrusted_control_and_bidirectional_characters_are_visible_escapes(self):
         self.assertEqual(
