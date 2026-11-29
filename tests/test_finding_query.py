@@ -300,6 +300,21 @@ def test_detail_keeps_judgments_separate_and_bounds_safe_optional_fields() -> No
     assert "vigil-fuse reason <findings.json> --finding <exact-id>" in rendered
 
 
+def test_finding_detail_wraps_to_narrow_and_wide_terminal_widths() -> None:
+    finding = make_finding(evidence="Long evidence text " * 20)
+    session = Session(Path("project"), result=make_result((finding,)))
+    for width in (40, 80, 120):
+        with (
+            redirect_stdout(StringIO()) as output,
+            patch(
+                "vigil_fuse.cliui.shutil.get_terminal_size",
+                return_value=os.terminal_size((width, 24)),
+            ),
+        ):
+            session.execute("/finding 1", lambda *a, **k: 99)
+        assert all(len(line) <= width for line in output.getvalue().splitlines())
+
+
 def test_no_result_and_zero_findings_are_conservative_and_do_not_scan() -> None:
     session = Session(Path("project"))
     with redirect_stdout(StringIO()) as output:

@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import textwrap
 from typing import Callable, TextIO
 
 from .. import __version__
@@ -590,6 +591,40 @@ class Session:
     def _detail_value(value: object, limit: int = _MAX_DETAIL_CHARS) -> str | None:
         return safe_report_text(value, limit=limit)
 
+    @staticmethod
+    def _detail_width() -> int:
+        return max(20, shutil.get_terminal_size((80, 24)).columns - 1)
+
+    def _print_detail_field(self, label: str, value: object, limit: int) -> None:
+        cleaned = self._detail_value(value, limit)
+        if not cleaned:
+            return
+        prefix = f"{label}: "
+        width = self._detail_width()
+        lines = textwrap.wrap(
+            cleaned,
+            width=max(1, width - len(prefix)),
+            break_long_words=True,
+            break_on_hyphens=False,
+        )
+        _print(prefix + lines[0])
+        for line in lines[1:]:
+            _print(" " * len(prefix) + line)
+
+    def _print_indented(self, value: object, indent: int, limit: int = 1000) -> None:
+        cleaned = self._detail_value(value, limit)
+        if not cleaned:
+            return
+        padding = " " * indent
+        lines = textwrap.wrap(
+            cleaned,
+            width=max(1, self._detail_width() - indent),
+            break_long_words=True,
+            break_on_hyphens=False,
+        )
+        for line in lines:
+            _print(padding + line)
+
     def finding_detail(self, selector: str) -> None:
         if self.result is None:
             _print("No scan result in this session. Run /scan to create one; no scan was started.")
@@ -633,8 +668,12 @@ class Session:
             return
 
         title = self._detail_value(finding.title, 240) or "Untitled finding"
-        _print(f"Finding {visible_index if visible_index is not None else '*'}: {title}")
-        _print("Security signal for review; this output does not confirm exploitability.")
+        self._print_detail_field(
+            f"Finding {visible_index if visible_index is not None else '*'}", title, 240
+        )
+        self._print_detail_field(
+            "Note", "Security signal for review; this output does not confirm exploitability.", 200
+        )
         for label, value, limit in (
             ("ID", finding.id, 240),
             ("Fingerprint", finding.fingerprint, 320),
@@ -651,9 +690,7 @@ class Session:
                 200,
             ),
         ):
-            cleaned = self._detail_value(value, limit)
-            if cleaned:
-                _print(f"{label}: {cleaned}")
+            self._print_detail_field(label, value, limit)
 
         analyzer_statuses = [
             status
@@ -662,14 +699,22 @@ class Session:
         ]
         if analyzer_statuses:
             for status in analyzer_statuses:
-                _print(f"Analyzer coverage: {status.status}; findings recorded: {status.findings}")
+                self._print_detail_field(
+                    "Analyzer coverage",
+                    f"{status.status}; findings recorded: {status.findings}",
+                    300,
+                )
         elif self.result.analyzers:
-            _print(
-                "Coverage: scan-level analyzer records are present, but none has a direct name "
-                "match for this finding."
+            self._print_detail_field(
+                "Coverage",
+                "scan-level analyzer records are present, but none has a direct name match "
+                "for this finding.",
+                300,
             )
         else:
-            _print("Coverage: no direct analyzer coverage record is available for this finding.")
+            self._print_detail_field(
+                "Coverage", "no direct analyzer coverage record is available for this finding.", 300
+            )
 
         for label, value, limit in (
             ("Explanation", finding.explanation, _MAX_DETAIL_CHARS),
@@ -677,21 +722,17 @@ class Session:
             ("Remediation", finding.remediation, _MAX_DETAIL_CHARS),
             ("Evidence", finding.evidence, _MAX_EVIDENCE_CHARS),
         ):
-            cleaned = self._detail_value(value, limit)
-            if cleaned:
-                _print(f"{label}: {cleaned}")
+            self._print_detail_field(label, value, limit)
         for reference in finding.references[:8]:
-            cleaned = self._detail_value(reference, 500)
-            if cleaned:
-                _print(f"Reference: {cleaned}")
+            self._print_detail_field("Reference", reference, 500)
         if len(finding.references) > 8:
             _print(f"References omitted from display: {len(finding.references) - 8}")
 
         if finding.component is not None:
             component = finding.component
-            _print(
-                "Component: "
-                + ", ".join(
+            self._print_detail_field(
+                "Component",
+                ", ".join(
                     value
                     for value in (
                         self._detail_value(component.name, 240),
@@ -699,26 +740,25 @@ class Session:
                         self._detail_value(component.ecosystem, 120),
                     )
                     if value
-                )
+                ),
+                500,
             )
-            purl = self._detail_value(component.purl, 1000)
-            if purl:
-                _print(f"Package URL: {purl}")
+            self._print_detail_field("Package URL", component.purl, 1000)
         if finding.vex_review is not None:
             review = finding.vex_review
-            _print(f"VEX review: {self._fit(review.state, 160)}")
+            self._print_detail_field("VEX review", review.state, 160)
             for label, review_value in (
                 ("Justification", review.justification),
                 ("Detail", review.detail),
             ):
-                cleaned = self._detail_value(review_value, 1000)
-                if cleaned:
-                    _print(f"  {label}: {cleaned}")
+                self._print_detail_field(f"  {label}", review_value, 1000)
 
         if finding.code_flow:
-            _print("Code flow (reported locations; labels are shown only when provided):")
+            self._print_detail_field(
+                "Code flow", "reported locations; labels are shown only when provided.", 200
+            )
             for path_number, path in enumerate(finding.code_flow[:_MAX_FLOW_PATHS], 1):
-                _print(f"  Path {path_number}:")
+                self._print_indented(f"Path {path_number}:", 2)
                 for location in path[:_MAX_FLOW_STEPS]:
                     file_name = self._detail_value(location.file, 700) or "unknown file"
                     kinds = ", ".join(
@@ -727,16 +767,19 @@ class Session:
                         if (cleaned := self._detail_value(kind, 80))
                     )
                     suffix = f" ({kinds})" if kinds else ""
-                    _print(f"    {file_name}:{location.line}{suffix}")
+                    self._print_indented(f"{file_name}:{location.line}{suffix}", 4)
                 if len(path) > _MAX_FLOW_STEPS:
-                    _print(f"    {len(path) - _MAX_FLOW_STEPS} additional locations omitted")
+                    self._print_indented(
+                        f"{len(path) - _MAX_FLOW_STEPS} additional locations omitted", 4
+                    )
             if len(finding.code_flow) > _MAX_FLOW_PATHS:
-                _print(f"  {len(finding.code_flow) - _MAX_FLOW_PATHS} additional paths omitted")
+                self._print_indented(
+                    f"{len(finding.code_flow) - _MAX_FLOW_PATHS} additional paths omitted", 2
+                )
         else:
             _print("Code flow: not provided by this finding.")
-        _print(
-            "Optional reasoning remains explicit: vigil-fuse reason <findings.json> --finding <exact-id>"
-        )
+        self._print_detail_field("Reasoning", "opt in with the existing CLI command:", 160)
+        self._print_indented("vigil-fuse reason <findings.json> --finding <exact-id>", 2, limit=200)
 
     def execute(self, line: str, dispatch: Callable[..., int]) -> bool:
         try:
