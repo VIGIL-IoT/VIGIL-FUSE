@@ -1,9 +1,21 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-29T21:20:07Z",
+  "updated_at_utc": "2026-11-29T21:31:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
   "current_task_id": "P1-03",
   "tasks": [
+    {
+      "id": "P0-01",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "title": "Resolve the required repository path audit blocker without history rewrite or gate bypass",
+      "acceptance": [
+        "current checkpoint contains no local absolute paths",
+        "hosted required path audit passes",
+        "PR #30 remains open and unmerged until the gate passes"
+      ],
+      "blocked_reason": "A historical blob from commit af8f882 remains in full Git history; force push, history rewrite, and check bypass are forbidden."
+    },
     {
       "id": "P1-01",
       "priority": "P1",
@@ -21,7 +33,7 @@
         "isolated install and pip check pass",
         "wheel SHA-256 and build identity recorded"
       ],
-      "result": "Built the exact candidate wheel/sdist, verified package identity and isolated installation, fixed the hosted mypy failure, and confirmed hosted checks pass on PR head 0ed059016a6d64ff27b279d45316886ad3a0b59e."
+      "result": "Candidate wheel identity, isolated install, Twine checks, current local validation, and candidate cohort scans verified."
     },
     {
       "id": "P1-03",
@@ -35,11 +47,11 @@
         "no unexplained removal or coverage regression"
       ],
       "progress": {
-        "candidate_repositories_with_valid_attempts": 21,
+        "candidate_repositories_with_valid_attempts": 31,
         "total_pinned_repositories": 50,
         "completed_status_counts": {
-          "COMPLETED": 17,
-          "COMPLETED_PARTIAL": 4
+          "COMPLETED": 26,
+          "COMPLETED_PARTIAL": 5
         },
         "candidate_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
         "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0"

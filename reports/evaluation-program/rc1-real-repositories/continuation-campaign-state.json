@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-29T21:20:07Z",
-  "current_build_under_test": "PR30_CANDIDATE local wheel; full original 50-repository differential in progress",
+  "last_checkpoint_utc": "2026-11-29T21:31:10Z",
+  "current_build_under_test": "PR30_CANDIDATE local wheel; original 50-repository differential in progress",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -29,9 +29,9 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "0ed059016a6d64ff27b279d45316886ad3a0b59e",
-    "merge_state": "CLEAN",
-    "hosted_checks": "PASS",
+    "head_commit": "af8f88233cc247438f365b130947cddac334143b",
+    "last_checked_merge_state": "BLOCKED",
+    "last_checked_hosted_checks": "FAIL: repository path audit found a historical checkpoint blob",
     "merged": false
   },
   "completed_tasks": [
@@ -45,7 +45,9 @@
     "Malformed-only parser coverage detail no longer claims other inputs were analyzed.",
     "Strict mypy failure introduced by status precedence was fixed with an explicit analyzer-status literal annotation; full mypy and focused parser tests passed, and hosted checks passed on the updated code.",
     "Fresh PR30 candidate wheel and sdist built from source commit 7a9da1dbb95215584eb383549e2989eb27d73372; Twine checks, isolated install, pip check, version, CLI help, and exact RC1 schema byte parity passed.",
-    "Candidate wheel scans recorded for 21 of the original 50 pinned repositories, including the controlled Bandit retest; the complete differential remains in progress."
+    "Candidate wheel scans recorded for 21 of the original 50 pinned repositories, including the controlled Bandit retest; the complete differential remains in progress.",
+    "Candidate wheel scans recorded for 31 of the original 50 pinned repositories; all current candidate attempt identities match their manifest SHA, build ID, wheel hash, and report schema.",
+    "Hosted path audit flagged absolute local build and virtual-environment paths in checkpoint commit af8f882; those values have been removed from the current checkpoint, while history rewriting remains prohibited."
   ],
   "running_task": "P1-03 Complete the RC1 versus PR30 candidate differential across the original 50 exact repository SHAs.",
   "pending_tasks": [
@@ -62,7 +64,7 @@
   ],
   "repositories_baselined": 50,
   "repositories_candidate_scanned": {
-    "count": 21,
+    "count": 31,
     "scanned_candidate_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
     "artifact_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
     "artifact_kind": "local-wheel",
@@ -87,22 +89,35 @@
       "chi",
       "ripgrep",
       "tokio",
-      "docker-commons-plugin"
+      "docker-commons-plugin",
+      "commons-lang",
+      "express",
+      "fastify",
+      "awesome-compose",
+      "testcontainers-python",
+      "harden-runner",
+      "actions-toolkit",
+      "poetry",
+      "pip",
+      "fastapi"
     ],
     "status_counts": {
-      "COMPLETED": 17,
-      "COMPLETED_PARTIAL": 4
+      "COMPLETED": 26,
+      "COMPLETED_PARTIAL": 5
     },
     "invalid_attempts_excluded": 1,
     "full_original_cohort_differential_complete": false
   },
   "repositories_rc2_scanned": 0,
-  "known_defects": [],
+  "known_defects": [
+    "BLOCKER: Required repository path audit fails because commit af8f882 contains a local absolute path in checkpoint data. The current checkpoint is sanitized, but the full-history audit still finds the historical Git object. Do not rewrite history or bypass the check; keep PR #30 open and unmerged while continuing independent validation."
+  ],
   "fixed_defects": [
     "PR30 candidate catches the typed RuleInputError for recognized parser input failures, records bounded partial coverage, and continues to later files.",
     "Per-rule failed status now takes precedence over prior input-level partial errors, preserving unexpected worker failures as failed.",
     "Malformed-only input detail no longer states that other inputs were analyzed.",
-    "A strict mypy error for dynamic per-rule analyzer status was corrected with the existing Literal status type; hosted quality checks pass."
+    "A strict mypy error for dynamic per-rule analyzer status was corrected with the existing Literal status type; hosted quality checks pass.",
+    "The current campaign checkpoint no longer stores local build or environment paths."
   ],
   "historical_pairs_completed": 2,
   "review_queue_size": 330,
@@ -113,11 +128,16 @@
     "rc1_immutable": true
   },
   "evidence_artifacts": {
-    "candidate_results": "candidate-cohort-results.json",
-    "candidate_build_directory": "C:\\Users\\Shantanu\\AppData\\Local\\Temp\\VIGIL-FUSE-pr30-candidate-build-7a9da1d",
+    "candidate_results": "reports/evaluation-program/rc1-real-repositories/candidate-cohort-results.json",
     "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
     "candidate_sdist_sha256": "586716bd2fee2d144743b4c90203b3424cc821725fa349d111a2021f5d12aefb",
-    "candidate_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
-    "candidate_venv": "C:\\Users\\Shantanu\\AppData\\Local\\Temp\\vigil-fuse-pr30-candidate-7a9da1d-20261129"
-  }
+    "candidate_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+  },
+  "release_blockers": [
+    {
+      "severity": "BLOCKER",
+      "status": "OPEN",
+      "summary": "PR #30 required repository path audit detects a historical absolute-path blob from checkpoint commit af8f882; no force push, history rewrite, or gate bypass is allowed."
+    }
+  ]
 }
