@@ -336,11 +336,15 @@ class ScanEventTests(unittest.TestCase):
             target.mkdir()
             (target / "sample.py").write_text("pass\n", encoding="utf-8")
             stdout, stderr = TTYBuffer(), TTYBuffer()
-            with redirect_stdout(stdout), redirect_stderr(stderr):
+            with (
+                patch.dict(os.environ, {"TERM": "xterm-256color"}),
+                redirect_stdout(stdout),
+                redirect_stderr(stderr),
+            ):
                 code = main(["scan", str(target), "--format", "json"])
             self.assertIn(code, (0, 2))
             self.assertIn("findings", json.loads(stdout.getvalue()))
-            self.assertIn("[FUSE] discovery: started", stderr.getvalue())
+            self.assertIn("running | Discovery and source inventory", stderr.getvalue())
             self.assertNotIn("\x1b[", stderr.getvalue())
 
             sink = RecordingScanEventSink()
