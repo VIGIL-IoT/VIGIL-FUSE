@@ -186,16 +186,22 @@ class InteractiveTests(unittest.TestCase):
             self.assertIn("Cancelled.", output.getvalue())
 
     def test_no_argument_tty_launch_shows_banner(self) -> None:
-        with (
-            patch("vigil_fuse.cli.sys.stdin", TTYBuffer()),
-            patch("vigil_fuse.cli.sys.stdout", TTYBuffer()),
-            patch("vigil_fuse.cli.sys.stderr", TTYBuffer()),
-            patch("vigil_fuse.cli.show_banner") as banner,
-            patch("vigil_fuse.cli._interactive_shell", return_value=0) as launch,
-        ):
-            self.assertEqual(main([]), 0)
-            banner.assert_called_once_with()
-            launch.assert_called_once_with()
+        with tempfile.TemporaryDirectory() as temporary:
+            state_path = Path(temporary) / "welcome.json"
+            with (
+                patch("vigil_fuse.user_state.welcome_state_path", return_value=state_path),
+                patch.dict(os.environ, {"TERM": "xterm-256color"}, clear=True),
+                patch("vigil_fuse.cli.sys.stdin", TTYBuffer()),
+                patch("vigil_fuse.cli.sys.stdout", TTYBuffer()),
+                patch("vigil_fuse.cli.sys.stderr", TTYBuffer()),
+                patch("vigil_fuse.cli.show_banner") as banner,
+                patch("vigil_fuse.cli.show_first_run_welcome") as welcome,
+                patch("vigil_fuse.cli._interactive_shell", return_value=0) as launch,
+            ):
+                self.assertEqual(main([]), 0)
+                banner.assert_called_once_with()
+                welcome.assert_called_once_with()
+                launch.assert_called_once_with()
 
     def test_non_tty_shows_help(self) -> None:
         with patch("vigil_fuse.cli.sys.stdin", StringIO()), redirect_stdout(StringIO()) as output:
