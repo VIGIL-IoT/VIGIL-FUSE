@@ -95,39 +95,79 @@ class InteractiveTests(unittest.TestCase):
             target.mkdir()
             (target / "device.py").write_text('password = "device-value-123"\n', encoding="utf-8")
             session = Session(target)
-            with redirect_stdout(StringIO()) as output, redirect_stderr(StringIO()):
+            with redirect_stdout(StringIO()) as output, redirect_stderr(StringIO()) as errors:
                 session.execute("/scan", main)
-            text = output.getvalue()
-            self.assertIn("Reconnoitering project files", text)
-            self.assertIn("1 findings to review", text)
+            text = errors.getvalue()
+            self.assertEqual(output.getvalue(), "")
+            self.assertIn("[FUSE] discovery: started", text)
+            self.assertIn("[FUSE] native-rules: started", text)
+            self.assertIn("SCAN COMPLETE", text)
+            self.assertEqual(text.count("SCAN COMPLETE"), 1)
+            self.assertIn("Findings  1", text)
             self.assertIn(
                 str(target.resolve().parent / ".fuse-results" / target.name / "findings.txt"), text
             )
             self.assertNotIn("Potential impact:", text)
+            self.assertNotIn("Reconnoitering", text)
             self.assertTrue(
                 (target.parent / ".fuse-results" / target.name / "findings.json").is_file()
             )
 
     def test_incomplete_scan_is_not_presented_as_clean(self) -> None:
         from dataclasses import replace
+        from vigil_fuse.cliui import present_scan_result
         from vigil_fuse.scanner import scan
 
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             (target / "device.py").write_text("print(1)\n", encoding="utf-8")
             result = replace(scan(target), discovery_complete=False)
-            with redirect_stdout(StringIO()) as output:
-                Session(target).save_result(result, None)
+            with redirect_stderr(StringIO()) as output:
+                present_scan_result(result, None)
             self.assertIn("review incomplete coverage", output.getvalue())
             self.assertIn("Some analysis was incomplete", output.getvalue())
 
-    def test_scan_progress_stops_on_error(self) -> None:
-        from vigil_fuse.cliui import ScanProgress
+    def test_summary_counts_canonical_coverage_states(self) -> None:
+        from dataclasses import replace
 
-        with patch.dict("os.environ", {"TERM": "xterm"}), redirect_stdout(TTYBuffer()) as output:
-            with self.assertRaises(RuntimeError), ScanProgress():
-                raise RuntimeError("failed")
-        self.assertIn("\r", output.getvalue())
+        from vigil_fuse.cliui import present_scan_result
+        from vigil_fuse.model import AnalyzerStatus
+        from vigil_fuse.scanner import scan
+
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "device.py").write_text("pass\n", encoding="utf-8")
+            result = replace(
+                scan(target),
+                analyzers=(
+                    AnalyzerStatus("complete", "completed"),
+                    AnalyzerStatus("partial", "partial"),
+                    AnalyzerStatus("optional", "unavailable"),
+                    AnalyzerStatus("not-requested", "skipped"),
+                    AnalyzerStatus("failed", "failed"),
+                ),
+            )
+            with redirect_stderr(StringIO()) as output:
+                present_scan_result(result, None)
+        summary = output.getvalue()
+        self.assertIn("review incomplete coverage", summary)
+        self.assertIn("Complete    1", summary)
+        self.assertIn("Partial     1", summary)
+        self.assertIn("Unavailable 1", summary)
+        self.assertIn("Skipped     1", summary)
+        self.assertIn("Failed      1", summary)
+
+    def test_dispatch_handles_interrupt_without_traceback(self) -> None:
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()) as errors:
+            session = Session(Path.cwd())
+            self.assertTrue(
+                session.execute(
+                    "/scan", lambda *args, **kwargs: (_ for _ in ()).throw(KeyboardInterrupt())
+                )
+            )
+        self.assertEqual(session.last_result, "exit 130")
+        self.assertIn("Scan cancelled", errors.getvalue())
+        self.assertNotIn("Traceback", errors.getvalue())
 
     def test_narrow_footer_clear_and_exit(self) -> None:
         session = Session(Path("a-very-long-target-name-for-testing"))

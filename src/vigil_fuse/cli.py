@@ -62,6 +62,7 @@ from .frontier_cli import (
 from .hardware_bom import hardware_bom_document
 from .sparta_mapping import sparta_mapping_document
 from .model import AnalysisArtifact, AnalyzerStatus, ScanResult
+from .scan_events import CompositeScanEventSink, ScanEventSink, ScanEventTracker, StageStatus
 from .path_safety import (
     assert_no_path_aliases,
     ensure_safe_directory,
@@ -1687,6 +1688,7 @@ def _analyze_with_optional_tools(
     container_image: str | None = None,
     path_filtered: bool = False,
     docker_sandbox: bool = False,
+    event_tracker: ScanEventTracker | None = None,
 ) -> ScanResult:
     analyzers = list(result.analyzers)
     findings = list(result.findings)
@@ -1715,13 +1717,39 @@ def _analyze_with_optional_tools(
                         detail="The supplied SBOM exceeds the 50 MiB input limit; advisory matching was not run.",
                     )
                 )
+            if event_tracker is not None and (sbom or vulnerabilities):
+                event_tracker.finish_stage(
+                    "sbom-inventory",
+                    StageStatus.SKIPPED,
+                    reason="The supplied SBOM exceeds the 50 MiB input limit.",
+                    analyzer="sbom-inventory",
+                )
+            if event_tracker is not None and vulnerabilities:
+                event_tracker.finish_stage(
+                    "osv-scanner",
+                    StageStatus.SKIPPED,
+                    reason="The supplied SBOM exceeds the configured input limit.",
+                    analyzer="osv-scanner",
+                )
         else:
             sbom_path = target
         if (sbom or vulnerabilities) and not sbom_too_large:
+            if event_tracker is not None:
+                event_tracker.start_stage(
+                    "sbom-inventory", "SBOM inventory", analyzer="sbom-inventory"
+                )
             inventory_result = read_sbom_components(target)
             components = inventory_result.software_components
             inventory_status = inventory_result.status.status
             analyzers.append(replace(inventory_result.status, name="sbom-inventory"))
+            if event_tracker is not None:
+                event_tracker.finish_from_analyzer(
+                    "sbom-inventory",
+                    "SBOM inventory",
+                    inventory_result.status.status,
+                    detail=inventory_result.status.detail,
+                    analyzer="sbom-inventory",
+                )
             analyzers.append(
                 AnalyzerStatus(
                     "syft",
@@ -1730,6 +1758,8 @@ def _analyze_with_optional_tools(
                 )
             )
     elif sbom or vulnerabilities:
+        if event_tracker is not None:
+            event_tracker.start_stage("syft", "Dependency inventory", analyzer="syft")
         syft_result = generate_sbom(target, output_dir)
         analyzers.append(syft_result.status)
         findings.extend(syft_result.findings)
@@ -1738,6 +1768,14 @@ def _analyze_with_optional_tools(
         inventory_status = syft_result.status.status
         if syft_result.status.status in {"completed", "partial"} and syft_result.artifacts:
             sbom_path = output_dir / "components.cdx.json"
+        if event_tracker is not None:
+            event_tracker.finish_from_analyzer(
+                "syft",
+                "Dependency inventory",
+                syft_result.status.status,
+                detail=syft_result.status.detail,
+                analyzer="syft",
+            )
 
     if vulnerabilities:
         if sbom_too_large:
@@ -1751,7 +1789,18 @@ def _analyze_with_optional_tools(
                     detail="A firmware-image SBOM is required; Syft did not produce one.",
                 )
             )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    "osv-scanner",
+                    StageStatus.SKIPPED,
+                    reason="A firmware-image SBOM is required; Syft did not produce one.",
+                    analyzer="osv-scanner",
+                )
         else:
+            if event_tracker is not None:
+                event_tracker.start_stage(
+                    "osv-scanner", "Dependency advisories", analyzer="osv-scanner"
+                )
             osv_result = scan_vulnerabilities(
                 target,
                 output_dir,
@@ -1763,6 +1812,14 @@ def _analyze_with_optional_tools(
             analyzers.append(osv_result.status)
             findings.extend(osv_result.findings)
             artifacts.extend(osv_result.artifacts)
+            if event_tracker is not None:
+                event_tracker.finish_from_analyzer(
+                    "osv-scanner",
+                    "Dependency advisories",
+                    osv_result.status.status,
+                    detail=osv_result.status.detail,
+                    analyzer="osv-scanner",
+                )
 
     if firmware:
         firmware_input = next(
@@ -1777,11 +1834,28 @@ def _analyze_with_optional_tools(
                     detail="Firmware input exceeded its configured size limit; signature identification was not run.",
                 )
             )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    "binwalk",
+                    StageStatus.SKIPPED,
+                    reason="Firmware input exceeded its configured size limit.",
+                    analyzer="binwalk",
+                )
         else:
+            if event_tracker is not None:
+                event_tracker.start_stage("binwalk", "Firmware identification", analyzer="binwalk")
             binwalk_result = identify_firmware(target, output_dir)
             analyzers.append(binwalk_result.status)
             findings.extend(binwalk_result.findings)
             artifacts.extend(binwalk_result.artifacts)
+            if event_tracker is not None:
+                event_tracker.finish_from_analyzer(
+                    "binwalk",
+                    "Firmware identification",
+                    binwalk_result.status.status,
+                    detail=binwalk_result.status.detail,
+                    analyzer="binwalk",
+                )
 
     if ghidra:
         firmware_input = next(
@@ -1796,7 +1870,16 @@ def _analyze_with_optional_tools(
                     detail="Firmware input exceeded its configured size limit; Ghidra was not run.",
                 )
             )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    "ghidra",
+                    StageStatus.SKIPPED,
+                    reason="Firmware input exceeded its configured size limit.",
+                    analyzer="ghidra",
+                )
         else:
+            if event_tracker is not None:
+                event_tracker.start_stage("ghidra", "Ghidra analysis", analyzer="ghidra")
             ghidra_result = analyze_ghidra(
                 target,
                 output_dir,
@@ -1809,12 +1892,32 @@ def _analyze_with_optional_tools(
         analyzers.append(ghidra_result.status)
         findings.extend(ghidra_result.findings)
         artifacts.extend(ghidra_result.artifacts)
+        if event_tracker is not None and firmware_input is None:
+            event_tracker.finish_from_analyzer(
+                "ghidra",
+                "Ghidra analysis",
+                ghidra_result.status.status,
+                detail=ghidra_result.status.detail,
+                analyzer="ghidra",
+            )
 
     if git_history:
+        if event_tracker is not None:
+            event_tracker.start_stage(
+                "gitleaks-history", "Git history analysis", analyzer="gitleaks-history"
+            )
         history_result = scan_git_history(target, output_dir)
         analyzers.append(history_result.status)
         findings.extend(history_result.findings)
         artifacts.extend(history_result.artifacts)
+        if event_tracker is not None:
+            event_tracker.finish_from_analyzer(
+                "gitleaks-history",
+                "Git history analysis",
+                history_result.status.status,
+                detail=history_result.status.detail,
+                analyzer="gitleaks-history",
+            )
 
     for name, requested in (
         ("semgrep", semgrep_config is not None),
@@ -1825,6 +1928,14 @@ def _analyze_with_optional_tools(
     ):
         if not requested:
             continue
+        display_name = {
+            "semgrep": "Semgrep analysis",
+            "codeql": "CodeQL analysis",
+            "trivy-config": "IaC analysis",
+            "trivy-secrets": "Secret analysis",
+            "trivy-image": "Container image analysis",
+        }[name]
+        event_started = False
         if path_filtered and name != "trivy-image":
             adapter = AdapterResult(
                 AnalyzerStatus(
@@ -1833,6 +1944,13 @@ def _analyze_with_optional_tools(
                     detail="This adapter cannot preserve requested FUSE path filters.",
                 )
             )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    name,
+                    StageStatus.SKIPPED,
+                    reason="This adapter cannot preserve requested FUSE path filters.",
+                    analyzer=name,
+                )
         elif name in {"semgrep", "codeql", "trivy-image"} and docker_sandbox:
             adapter = AdapterResult(
                 AnalyzerStatus(
@@ -1841,17 +1959,36 @@ def _analyze_with_optional_tools(
                     detail="This host adapter cannot run in the selected Docker analyzer sandbox.",
                 )
             )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    name,
+                    StageStatus.SKIPPED,
+                    reason="This host adapter cannot run in the selected Docker analyzer sandbox.",
+                    analyzer=name,
+                )
         elif name == "semgrep":
             assert semgrep_config is not None
+            if event_tracker is not None:
+                event_tracker.start_stage(name, display_name, analyzer=name)
+                event_started = True
             adapter = run_semgrep(
                 target, semgrep_config, no_network=no_network, output_dir=output_dir
             )
         elif name == "codeql":
             assert codeql_database is not None and codeql_queries is not None
+            if event_tracker is not None:
+                event_tracker.start_stage(name, display_name, analyzer=name)
+                event_started = True
             adapter = run_codeql(target, codeql_database, codeql_queries, no_network=no_network)
         elif name == "trivy-config":
+            if event_tracker is not None:
+                event_tracker.start_stage(name, display_name, analyzer=name)
+                event_started = True
             adapter = run_trivy_config(target)
         elif name == "trivy-secrets":
+            if event_tracker is not None:
+                event_tracker.start_stage(name, display_name, analyzer=name)
+                event_started = True
             adapter = run_trivy_secrets(target)
         elif no_network:
             adapter = AdapterResult(
@@ -1861,12 +1998,30 @@ def _analyze_with_optional_tools(
                     detail="Strict host network isolation is unavailable; image scanning was not launched.",
                 )
             )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    name,
+                    StageStatus.SKIPPED,
+                    reason="Strict host network isolation is unavailable; image scanning was not launched.",
+                    analyzer=name,
+                )
         else:
             assert container_image is not None
+            if event_tracker is not None:
+                event_tracker.start_stage(name, display_name, analyzer=name)
+                event_started = True
             adapter = run_trivy_image(container_image)
         analyzers.append(adapter.status)
         findings.extend(adapter.findings)
         artifacts.extend(adapter.artifacts)
+        if event_tracker is not None and event_started:
+            event_tracker.finish_from_analyzer(
+                name,
+                display_name,
+                adapter.status.status,
+                detail=adapter.status.detail,
+                analyzer=name,
+            )
         if name == "trivy-image":
             merged = {
                 (c.source, c.ecosystem, c.name, c.version): c
@@ -1882,8 +2037,12 @@ def _analyze_with_optional_tools(
             if len(merged) > 10_000:
                 inventory_status = "partial"
             components = tuple(merged[key] for key in sorted(merged)[:10_000])
+    if event_tracker is not None:
+        event_tracker.start_stage("evidence-correlation", "Evidence correlation")
     findings = list(correlate_findings(tuple(findings)))
     findings.sort(key=lambda item: (item.file.casefold(), item.start_line or 0, item.rule_id))
+    if event_tracker is not None:
+        event_tracker.finish_stage("evidence-correlation", StageStatus.COMPLETE)
     analyzer_names = {
         "syft": "syft",
         "osv-scanner": "osv-scanner",
@@ -2003,6 +2162,7 @@ def main(
     _prompt_for_pdf: bool = False,
     _result_callback: Callable[[ScanResult, Path | None], None] | None = None,
     _interactive_scan: bool = False,
+    _event_sink: ScanEventSink | None = None,
 ) -> int:
     actual_argv = list(argv) if argv is not None else sys.argv[1:]
     if not actual_argv and sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty():
@@ -2128,6 +2288,7 @@ def main(
         except (OSError, ValueError) as error:
             _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
             return 2
+    event_tracker: ScanEventTracker | None = None
     try:
         config_path = args.config.expanduser() if args.config else None
         config = load_config(config_path) if config_path else ScanConfig()
@@ -2366,34 +2527,115 @@ def main(
                 path_filtered=path_filtered,
             )
 
-        if _interactive_scan:
-            from .cliui import ScanProgress
+        from .cliui import TerminalProgressSink
 
-        with ScanProgress() if _interactive_scan else nullcontext():
-            result = scan(
-                args.target,
-                profile=profile,
-                target_label=target_label,
-                include=include,
-                exclude=exclude,
-                disabled_rules=disabled_rules,
-                max_file_bytes=max_file_bytes,
-                max_firmware_bytes=max_firmware_bytes,
-                max_discovered_paths=max_discovered_paths,
-                max_discovered_directories=max_discovered_directories,
-                max_source_bytes=max_source_bytes,
-                max_scan_seconds=max_scan_seconds,
-                rule_timeout_seconds=args.rule_timeout,
-                firmware_image=firmware_input,
-                sbom_input=sbom_input,
-                build_dir=args.build_dir,
-                zephyr_hardening_report=args.zephyr_hardening_report,
-                platformio_config=args.platformio_config,
-                platformio_environments=tuple(args.platformio_env),
-                compile_commands=args.compile_commands,
-                hardware_bom=args.hardware_bom,
-                hardware_netlist=args.hardware_netlist,
+        show_summary = _interactive_scan or (sys.stderr.isatty() and args.format == "text")
+        sinks: list[ScanEventSink] = [
+            TerminalProgressSink(
+                color_enabled=args.format == "text",
+                show_completion=not show_summary,
             )
+        ]
+        if _event_sink is not None:
+            sinks.append(_event_sink)
+        event_tracker = ScanEventTracker(CompositeScanEventSink(*sinks))
+        event_tracker.start_scan(
+            target=target_label or analyzer_target.name or "project", profile=profile
+        )
+        planned_stages: list[tuple[str, str, str | None]] = [
+            ("project-identity", "Project identity", None),
+            ("project-context", "Project and build context", None),
+        ]
+        if args.build_dir is not None:
+            planned_stages.append(
+                ("build-context", "Build context rules", "platform-build-context")
+            )
+        if profile == "esp-idf":
+            planned_stages.append(
+                ("esp-idf-dependencies", "ESP-IDF dependency lock", "esp-idf-dependencies")
+            )
+        if args.hardware_bom is not None:
+            planned_stages.append(
+                ("hardware-bom", "Hardware BOM review", "hardware-bom-advisory-static")
+            )
+        planned_stages.extend(
+            (
+                ("discovery", "Discovery and source inventory", None),
+                ("firmware-candidates", "Firmware candidate inventory", None),
+                ("github-actions", "GitHub Actions workflow checks", None),
+            )
+        )
+        if args.hardware_netlist is not None:
+            planned_stages.append(
+                ("hardware-netlist", "KiCad netlist review", "kicad-netlist-static")
+            )
+        planned_stages.append(("native-rules", "Native security rules", "fuse-native"))
+        if optional_analysis and output_dir is not None:
+            planned_stages.append(("output-directory", "Prepare analyzer output", None))
+        if args.analyzer_sandbox == "docker" and optional_analysis:
+            planned_stages.append(("analyzer-sandbox", "Analyzer sandbox setup", None))
+        if sbom or vulnerabilities:
+            planned_stages.append(
+                ("sbom-inventory", "SBOM inventory", "sbom-inventory")
+                if sbom_input
+                else ("syft", "Dependency inventory", "syft")
+            )
+        if vulnerabilities:
+            planned_stages.append(("osv-scanner", "Dependency advisories", "osv-scanner"))
+        if firmware:
+            planned_stages.append(("binwalk", "Firmware identification", "binwalk"))
+        if ghidra:
+            planned_stages.append(("ghidra", "Ghidra analysis", "ghidra"))
+        if git_history:
+            planned_stages.append(("gitleaks-history", "Git history analysis", "gitleaks-history"))
+        for stage_id, stage_name, enabled in (
+            ("semgrep", "Semgrep analysis", args.semgrep_config is not None),
+            ("codeql", "CodeQL analysis", args.codeql_database is not None),
+            ("trivy-config", "IaC analysis", args.iac),
+            ("trivy-secrets", "Secret analysis", args.trivy_secrets),
+            ("trivy-image", "Container image analysis", args.container_image is not None),
+        ):
+            if enabled:
+                planned_stages.append((stage_id, stage_name, stage_id))
+        if optional_analysis:
+            planned_stages.append(("evidence-correlation", "Evidence correlation", None))
+        if args.vex:
+            planned_stages.append(("vex-import", "VEX import", None))
+        if args.provenance:
+            planned_stages.append(("provenance", "Build provenance", None))
+        if args.policy is not None:
+            planned_stages.append(("policy", "Policy evaluation", None))
+        planned_stages.append(("reports", "Report generation", None))
+        if args.reason:
+            planned_stages.append(("reasoning", "Finding reasoning", None))
+        for stage_id, stage_name, analyzer_name in planned_stages:
+            event_tracker.plan_stage(stage_id, stage_name, analyzer=analyzer_name)
+
+        result = scan(
+            args.target,
+            profile=profile,
+            target_label=target_label,
+            include=include,
+            exclude=exclude,
+            disabled_rules=disabled_rules,
+            max_file_bytes=max_file_bytes,
+            max_firmware_bytes=max_firmware_bytes,
+            max_discovered_paths=max_discovered_paths,
+            max_discovered_directories=max_discovered_directories,
+            max_source_bytes=max_source_bytes,
+            max_scan_seconds=max_scan_seconds,
+            rule_timeout_seconds=args.rule_timeout,
+            firmware_image=firmware_input,
+            sbom_input=sbom_input,
+            build_dir=args.build_dir,
+            zephyr_hardening_report=args.zephyr_hardening_report,
+            platformio_config=args.platformio_config,
+            platformio_environments=tuple(args.platformio_env),
+            compile_commands=args.compile_commands,
+            hardware_bom=args.hardware_bom,
+            hardware_netlist=args.hardware_netlist,
+            event_tracker=event_tracker,
+        )
         network_policy = (
             "no-network"
             if args.no_network
@@ -2410,7 +2652,9 @@ def main(
         )
         result = replace(result, network_policy=network_policy)
         if optional_analysis and output_dir is not None:
+            event_tracker.start_stage("output-directory", "Prepare analyzer output")
             output_dir = ensure_safe_directory(output_dir)
+            event_tracker.finish_stage("output-directory", StageStatus.COMPLETE)
             sandbox_scope = (
                 analyzer_sandbox_context(
                     analyzer_sandbox,
@@ -2419,41 +2663,43 @@ def main(
                 if args.analyzer_sandbox == "docker"
                 else nullcontext()
             )
+            if args.analyzer_sandbox == "docker":
+                event_tracker.start_stage("analyzer-sandbox", "Analyzer sandbox setup")
             with sandbox_scope:
-                if _interactive_scan:
-                    from .cliui import ScanProgress
-
-                with ScanProgress(optional=True) if _interactive_scan else nullcontext():
-                    result = _analyze_with_optional_tools(
-                        result,
-                        analyzer_target,
-                        output_dir,
-                        sbom=sbom,
-                        vulnerabilities=vulnerabilities,
-                        firmware=firmware,
-                        firmware_image=firmware_input,
-                        ghidra=ghidra,
-                        ghidra_install_dir=ghidra_install_dir,
-                        ghidra_timeout_seconds=ghidra_timeout_seconds,
-                        ghidra_language=args.ghidra_language,
-                        ghidra_base_address=args.ghidra_base_address,
-                        ghidra_compiler_spec=args.ghidra_compiler_spec,
-                        git_history=git_history,
-                        offline_vulnerabilities=offline_vulnerabilities,
-                        no_network=args.no_network,
-                        sbom_input=sbom_input,
-                        semgrep_config=args.semgrep_config,
-                        codeql_database=args.codeql_database,
-                        codeql_queries=args.codeql_queries,
-                        iac=args.iac,
-                        trivy_secrets=args.trivy_secrets,
-                        container_image=args.container_image,
-                        path_filtered=path_filtered,
-                        docker_sandbox=args.analyzer_sandbox == "docker",
-                    )
+                if args.analyzer_sandbox == "docker":
+                    event_tracker.finish_stage("analyzer-sandbox", StageStatus.COMPLETE)
+                result = _analyze_with_optional_tools(
+                    result,
+                    analyzer_target,
+                    output_dir,
+                    sbom=sbom,
+                    vulnerabilities=vulnerabilities,
+                    firmware=firmware,
+                    firmware_image=firmware_input,
+                    ghidra=ghidra,
+                    ghidra_install_dir=ghidra_install_dir,
+                    ghidra_timeout_seconds=ghidra_timeout_seconds,
+                    ghidra_language=args.ghidra_language,
+                    ghidra_base_address=args.ghidra_base_address,
+                    ghidra_compiler_spec=args.ghidra_compiler_spec,
+                    git_history=git_history,
+                    offline_vulnerabilities=offline_vulnerabilities,
+                    no_network=args.no_network,
+                    sbom_input=sbom_input,
+                    semgrep_config=args.semgrep_config,
+                    codeql_database=args.codeql_database,
+                    codeql_queries=args.codeql_queries,
+                    iac=args.iac,
+                    trivy_secrets=args.trivy_secrets,
+                    container_image=args.container_image,
+                    path_filtered=path_filtered,
+                    docker_sandbox=args.analyzer_sandbox == "docker",
+                    event_tracker=event_tracker,
+                )
         if args.product_purl:
             result = replace(result, product_purl=args.product_purl)
         if args.vex:
+            event_tracker.start_stage("vex-import", "VEX import")
             vex_root = analyzer_target if analyzer_target.is_dir() else analyzer_target.parent
             findings, vex_import = import_vex(
                 vex_root,
@@ -2462,7 +2708,19 @@ def main(
                 findings=result.findings,
             )
             result = replace(result, findings=findings, vex_import=vex_import)
+            event_tracker.finish_stage(
+                "vex-import",
+                {
+                    "imported": StageStatus.COMPLETE,
+                    "partial": StageStatus.PARTIAL,
+                    "invalid": StageStatus.FAILED,
+                }[vex_import.status],
+                message=vex_import.status,
+                reason="; ".join(vex_import.limitations[:2]) or None,
+                coverage_status=vex_import.status,
+            )
         if args.provenance:
+            event_tracker.start_stage("provenance", "Build provenance")
             provenance = inspect_provenance(
                 analyzer_target.parent,
                 args.provenance,
@@ -2470,7 +2728,28 @@ def main(
                 max_firmware_bytes=max_firmware_bytes,
             )
             result = replace(result, provenance=provenance)
-        policy_results = evaluate_policies(args.policy, result) if args.policy is not None else None
+            event_tracker.finish_stage(
+                "provenance",
+                StageStatus.COMPLETE
+                if provenance.status == "subject-match"
+                else StageStatus.FAILED
+                if provenance.status == "invalid"
+                else StageStatus.PARTIAL,
+                message=provenance.status,
+                reason="; ".join(provenance.limitations[:2]) or None,
+                coverage_status=provenance.status,
+            )
+        if args.policy is not None:
+            event_tracker.start_stage("policy", "Policy evaluation")
+            policy_results = evaluate_policies(args.policy, result)
+            event_tracker.finish_stage(
+                "policy",
+                StageStatus.COMPLETE,
+                message=str(policy_results["status"]),
+                coverage_status=str(policy_results["status"]),
+            )
+        else:
+            policy_results = None
         if result.hardware_bom.status in {"imported", "partial"}:
             if output_dir is None:
                 raise ValueError("A CycloneDX hardware BOM needs a report output directory")
@@ -2506,6 +2785,7 @@ def main(
                         ),
                     ),
                 )
+        event_tracker.start_stage("reports", "Report generation")
         if output_dir is not None:
             _write_reports(result, output_dir)
             policy_output = output_dir / "policy-results.json"
@@ -2547,15 +2827,11 @@ def main(
                 if args.format == "sarif"
                 else to_text(result)
             )
+        event_tracker.finish_stage("reports", StageStatus.COMPLETE)
         if _result_callback is not None:
             _result_callback(result, output_dir or (args.output.resolve() if args.output else None))
-        if _interactive_scan:
-            from .cliui import present_scan_result
-
-            present_scan_result(
-                result, output_dir or (args.output.resolve() if args.output else None)
-            )
         if args.reason:
+            event_tracker.start_stage("reasoning", "Finding reasoning")
             canonical_path = (
                 output_dir / "findings.json"
                 if output_dir is not None
@@ -2577,20 +2853,59 @@ def main(
                 reasoning_path,
                 show=args.format == "text",
             )
+            event_tracker.finish_stage("reasoning", StageStatus.COMPLETE)
+        incomplete = (
+            not result.analysis_performed
+            or not result.discovery_complete
+            or bool(result.files_skipped or result.limits_reached)
+            or any(
+                item.status
+                in {
+                    "partial",
+                    "failed",
+                    "timeout",
+                    "unavailable",
+                    "skipped",
+                    "incompatible",
+                    "unsupported",
+                }
+                for item in result.analyzers
+            )
+        )
+        event_tracker.complete_scan("Completed with incomplete coverage." if incomplete else None)
+        if show_summary:
+            from .cliui import present_scan_result
+
+            present_scan_result(
+                result,
+                output_dir or (args.output.resolve() if args.output else None),
+                elapsed_seconds=event_tracker.elapsed_seconds,
+            )
         if _prompt_for_pdf and output_dir is not None:
             try:
                 report_answer = input("Create a PDF report? [y/N] ").strip().casefold()
             except EOFError:
                 report_answer = ""
-            if report_answer in {"y", "yes"} and output_dir is not None:
+            if report_answer in {"y", "yes"}:
                 pdf_path, note = write_pdf_report(result, output_dir)
                 if pdf_path is not None:
                     _safe_print(f"PDF report written to {pdf_path}", file=sys.stderr)
                 if note:
                     _safe_print(note, file=sys.stderr)
+    except KeyboardInterrupt:
+        if event_tracker is not None:
+            event_tracker.cancel_scan("Interrupted by user.")
+        _safe_print("Scan cancelled.", file=sys.stderr)
+        return 130
     except (OSError, ValueError) as error:
+        if event_tracker is not None and event_tracker.active:
+            event_tracker.fail_scan(str(error))
         _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
         return 2
+    except Exception as error:
+        if event_tracker is not None and event_tracker.active:
+            event_tracker.fail_scan(f"{type(error).__name__}: {error}")
+        raise
 
     required_analyzers = {
         "syft": sbom and not sbom_input,

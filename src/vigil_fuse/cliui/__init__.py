@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
+from datetime import datetime
 import os
-import signal
 from pathlib import Path
 import shutil
 import sys
-import threading
-from typing import Callable
+from typing import Callable, TextIO
 
 from .. import __version__
 from ..model import ScanResult
 from ..profiles import PROFILES
+from ..scan_events import ScanEvent, ScanEventSink, ScanEventType, StageStatus
+from ..terminal import _paint, _unicode_available, supports_color
 from ..text_safety import safe_terminal_text
 
 
@@ -47,37 +49,6 @@ COMMANDS = (
     Command("exit", "Session", "", "Exit the session"),
 )
 REGISTRY = {command.name: command for command in COMMANDS}
-
-_SCAN_THOUGHTS = (
-    "Reconnoitering",
-    "Snooping",
-    "Enumerating",
-    "Poking",
-    "Scrutinizing",
-    "Sideeyeing",
-    "Sifting",
-    "Judging",
-    "Parsing",
-    "Snitching",
-    "Fingerprinting",
-    "Roasting",
-    "Dissecting",
-    "Overthinking",
-    "Correlating",
-    "Grilling",
-    "Auditing",
-    "Hexorcising",
-    "Synthesizing",
-    "Panicking",
-    "Asking the bits what they saw",
-    "Giving config files the side-eye",
-    "Separating risky from just weird",
-    "Reading the firmware tea leaves",
-    "Checking the usual hiding spots",
-    "Interrogating suspicious strings",
-    "Counting findings, not vibes",
-    "Politely asking code to explain itself",
-)
 
 
 def parse_input(line: str) -> list[str]:
@@ -125,88 +96,269 @@ def composer_rule(width: int, encoding: str) -> str:
     return character * max(width - 1, 0)
 
 
-def _print(value: object = "") -> None:
+def _print(value: object = "", *, file: TextIO | None = None) -> None:
     text = safe_terminal_text(str(value))
-    encoding = sys.stdout.encoding
+    output = file or sys.stdout
+    encoding = output.encoding
     if encoding:
         text = text.encode(encoding, errors="backslashreplace").decode(encoding)
-    print(text)
+    print(text, file=output)
 
 
-class ScanProgress:
-    """Animate playful status copy while scan analysis runs."""
+class TerminalProgressSink(ScanEventSink):
+    """Render scan events as safe terminal lines or deterministic plain logs."""
 
-    def __init__(self, optional: bool = False) -> None:
-        self.optional = optional
+    def __init__(
+        self,
+        stream: TextIO | None = None,
+        *,
+        color_enabled: bool = True,
+        show_completion: bool = True,
+    ) -> None:
+        self.stream = stream
+        self.color_enabled = color_enabled
+        self.show_completion = show_completion
+        self._last_progress: dict[str, int] = {}
 
-    def __enter__(self) -> ScanProgress:
-        self.stop = threading.Event()
-        self.animated = sys.stdout.isatty() and os.environ.get("TERM") != "dumb"
-        if self.animated:
-            self.thread = threading.Thread(target=self._animate, daemon=True)
-            self.thread.start()
+    def _stream(self) -> TextIO:
+        return self.stream or sys.stderr
+
+    def emit(self, event: ScanEvent) -> None:
+        output = self._stream()
+        tty = output.isatty() and os.environ.get("TERM") != "dumb"
+        color = tty and self.color_enabled and supports_color()
+        unicode_ok = tty and _unicode_available()
+
+        if event.type is ScanEventType.SCAN_STARTED:
+            self._line(output, "FUSE / SCAN", tty, color="#A78BFA", color_enabled=color)
+            self._line(output, f"Target       {event.target or 'project'}", tty)
+            self._line(output, f"Profile      {event.profile or 'config'}", tty)
+            return
+        if event.type is ScanEventType.STAGE_PLANNED:
+            if tty:
+                self._write_status(
+                    output, StageStatus.PENDING, event.stage_name or "Stage", color, unicode_ok, tty
+                )
+            return
+        if event.type in {
+            ScanEventType.SCAN_COMPLETED,
+            ScanEventType.SCAN_CANCELLED,
+            ScanEventType.SCAN_FAILED,
+        }:
+            if event.type is ScanEventType.SCAN_COMPLETED and not self.show_completion:
+                return
+            label = {
+                ScanEventType.SCAN_COMPLETED: "SCAN COMPLETE",
+                ScanEventType.SCAN_CANCELLED: "SCAN CANCELLED",
+                ScanEventType.SCAN_FAILED: "SCAN STOPPED",
+            }[event.type]
+            detail = self._duration(event.elapsed_seconds)
+            self._line(output, f"{label}{f' elapsed={detail}' if not tty and detail else ''}", tty)
+            if event.message:
+                self._line(output, event.message, tty)
+            if event.reason:
+                self._line(output, f"Reason: {event.reason}", tty)
+            return
+
+        stage = event.stage_name or event.stage_id or "stage"
+        status: StageStatus | None
+        if event.type in {ScanEventType.STAGE_STARTED, ScanEventType.REPORT_STARTED}:
+            status = StageStatus.RUNNING
+        elif event.type is ScanEventType.STAGE_PROGRESS:
+            status = StageStatus.RUNNING
         else:
-            _print(
-                "Running requested optional analysis..."
-                if self.optional
-                else "Reconnoitering project files and checking security rules..."
+            status = event.status
+        if status is None:
+            return
+        if event.type is ScanEventType.STAGE_PROGRESS and event.completed_units is not None:
+            progress_id = event.stage_id or ""
+            previous = self._last_progress.get(progress_id)
+            if previous is not None and event.completed_units - previous < 1_000:
+                return
+            self._last_progress[progress_id] = event.completed_units
+
+        detail_parts: list[str] = []
+        if event.completed_units is not None:
+            if (
+                event.stage_id == "discovery"
+                and event.total_units is None
+                and event.type is not ScanEventType.STAGE_PROGRESS
+            ):
+                detail_parts.append(f"{event.completed_units:,} files")
+            elif event.stage_id == "discovery" and event.type is ScanEventType.STAGE_PROGRESS:
+                detail_parts.append(f"{event.completed_units:,} paths")
+            elif event.total_units is not None:
+                percent = event.completed_units * 100 // event.total_units
+                detail_parts.append(f"{event.completed_units}/{event.total_units} ({percent}%)")
+            else:
+                detail_parts.append(f"{event.completed_units} checked")
+        if event.message and event.type is ScanEventType.STAGE_PROGRESS:
+            detail_parts.append(event.message)
+        if event.elapsed_seconds is not None:
+            detail_parts.append(self._duration(event.elapsed_seconds))
+        if event.reason:
+            detail_parts.append(f"reason={event.reason!r}" if not tty else event.reason)
+        if (
+            event.coverage_status
+            and not (status is StageStatus.COMPLETE and event.coverage_status == "completed")
+            and event.coverage_status != status.value
+        ):
+            detail_parts.append(f"coverage={event.coverage_status}")
+        detail = "  " + "  ".join(detail_parts) if detail_parts else ""
+        if not tty:
+            verb = (
+                "started"
+                if status is StageStatus.RUNNING and event.type is not ScanEventType.STAGE_PROGRESS
+                else status.value
             )
-        return self
+            self._line(output, f"[FUSE] {event.stage_id or 'stage'}: {verb}{detail}", False)
+            return
 
-    def _animate(self) -> None:
-        frames = "|/-\\"
-        messages = (
-            ("Consulting optional tools", "Seeing what the extras found", "Waiting on the helpers")
-            if self.optional
-            else _SCAN_THOUGHTS
-        )
-        tick = 0
-        while not self.stop.is_set():
-            text = f"\r  {frames[tick % len(frames)]} {messages[(tick // 12) % len(messages)]}..."
-            sys.stdout.write(text.ljust(64))
-            sys.stdout.flush()
-            tick += 1
-            self.stop.wait(0.1)
+        self._write_status(output, status, stage + detail, color, unicode_ok, True)
 
-    def __exit__(self, *args: object) -> None:
-        self.stop.set()
-        if self.animated:
-            self.thread.join()
-            sys.stdout.write("\r" + " " * 64 + "\r")
-            sys.stdout.flush()
+    @staticmethod
+    def _duration(seconds: float | None) -> str:
+        if seconds is None:
+            return ""
+        return f"{seconds:.2f}s"
+
+    @staticmethod
+    def _line(
+        output: TextIO,
+        value: str,
+        tty: bool,
+        *,
+        color: str | None = None,
+        color_enabled: bool = False,
+    ) -> None:
+        rendered = safe_terminal_text(value).replace("\n", r"\n")
+        width = max(1, shutil.get_terminal_size(fallback=(80, 24)).columns) if tty else 512
+        if len(rendered) > width:
+            rendered = rendered[: max(0, width - 3)] + "..."
+        if color is not None:
+            rendered = _paint(rendered, color, color_enabled, bold=True)
+        print(rendered, file=output, flush=True)
+
+    @classmethod
+    def _write_status(
+        cls,
+        output: TextIO,
+        status: StageStatus,
+        label: str,
+        color: bool,
+        unicode_ok: bool,
+        tty: bool,
+    ) -> None:
+        symbols = {
+            StageStatus.PENDING: " " if unicode_ok else " ",
+            StageStatus.RUNNING: "●" if unicode_ok else "*",
+            StageStatus.COMPLETE: "✓" if unicode_ok else "+",
+            StageStatus.PARTIAL: "~",
+            StageStatus.UNAVAILABLE: "–" if unicode_ok else "-",
+            StageStatus.SKIPPED: "–" if unicode_ok else "-",
+            StageStatus.FAILED: "!",
+            StageStatus.CANCELLED: "x",
+            StageStatus.INCOMPATIBLE: "–" if unicode_ok else "-",
+            StageStatus.UNSUPPORTED: "–" if unicode_ok else "-",
+            StageStatus.TIMEOUT: "!",
+        }
+        status_color = {
+            StageStatus.COMPLETE: "#34D399",
+            StageStatus.PARTIAL: "#FBBF24",
+            StageStatus.RUNNING: "#60A5FA",
+            StageStatus.FAILED: "#FB7185",
+            StageStatus.TIMEOUT: "#FB7185",
+            StageStatus.CANCELLED: "#FBBF24",
+        }.get(status, "#94A3B8")
+        value = f"[{symbols[status]}] {status.value} | {label}"
+        cls._line(output, value, tty, color=status_color, color_enabled=color)
 
 
-def present_scan_result(result: ScanResult, output: Path | None) -> None:
+def present_scan_result(
+    result: ScanResult, output: Path | None, *, elapsed_seconds: float | None = None
+) -> None:
     incomplete = (
         not result.analysis_performed
         or not result.discovery_complete
         or bool(result.files_skipped or result.limits_reached)
         or any(
-            item.status in {"partial", "failed", "timeout", "unavailable", "incompatible"}
+            item.status
+            in {
+                "partial",
+                "failed",
+                "timeout",
+                "unavailable",
+                "skipped",
+                "incompatible",
+                "unsupported",
+            }
             for item in result.analyzers
         )
     )
-    _print("\nScan finished" + (" - review incomplete coverage" if incomplete else ""))
-    _print(f"  {result.files_scanned} files checked, {len(result.findings)} findings to review")
-    if result.findings:
-        counts = {
-            level: sum(f.severity == level for f in result.findings)
-            for level in ("critical", "high", "medium", "low", "info")
-        }
-        _print(
-            "  Severity: "
-            + ", ".join(f"{count} {level}" for level, count in counts.items() if count)
-        )
-    _print("  Findings are security signals, not confirmed exploits. Use /findings to review them.")
+    output_stream = sys.stderr
+    elapsed = elapsed_seconds
+    if elapsed is None:
+        elapsed = 0.0
+        try:
+            elapsed = max(
+                0.0,
+                (
+                    datetime.fromisoformat(result.completed_at.replace("Z", "+00:00"))
+                    - datetime.fromisoformat(result.started_at.replace("Z", "+00:00"))
+                ).total_seconds(),
+            )
+        except ValueError:
+            pass
+    _print(
+        "\nSCAN COMPLETE" + (" - review incomplete coverage" if incomplete else ""),
+        file=output_stream,
+    )
+    _print(f"\nFindings  {len(result.findings)}", file=output_stream)
+    severity_counts = Counter(f.severity for f in result.findings)
+    for level in ("critical", "high", "medium", "low", "info"):
+        _print(f"  {level.title():<11}{severity_counts[level]}", file=output_stream)
+    coverage: Counter[str] = Counter(item.status for item in result.analyzers)
+    _print("\nCoverage", file=output_stream)
+    for status, label in (
+        ("completed", "Complete"),
+        ("partial", "Partial"),
+        ("unavailable", "Unavailable"),
+        ("skipped", "Skipped"),
+        ("failed", "Failed"),
+        ("timeout", "Timed out"),
+        ("incompatible", "Incompatible"),
+        ("unsupported", "Unsupported"),
+    ):
+        if coverage[status]:
+            _print(f"  {label:<12}{coverage[status]}", file=output_stream)
+    _print(f"\nElapsed    {elapsed:.2f}s", file=output_stream)
+    _print(
+        "\nFindings are security signals, not confirmed exploits. Use /findings to review them.",
+        file=output_stream,
+    )
     if incomplete:
-        _print("  Some analysis was incomplete. Check the report coverage section for details.")
+        _print(
+            "  Some analysis was incomplete. Check the report coverage section for details.",
+            file=output_stream,
+        )
     if output is not None:
         if output.is_dir():
-            _print("  Reports saved:")
+            _print("\nReports", file=output_stream)
             for name in ("findings.txt", "findings.json", "findings.sarif"):
-                _print(f"    {output / name}")
+                report_path = output / name
+                if report_path.is_file():
+                    safe_path = str(report_path).replace("\n", r"\n")
+                    _print(
+                        f"  {safe_path}",
+                        file=output_stream,
+                    )
         else:
-            _print(f"  Report saved: {output}")
+            safe_path = str(output).replace("\n", r"\n")
+            _print(
+                f"\nReport\n  {safe_path}",
+                file=output_stream,
+            )
+    _print("\nNext\n  /findings\n  /help", file=output_stream)
 
 
 @dataclass
@@ -221,7 +373,6 @@ class Session:
     def save_result(self, result: ScanResult, output: Path | None) -> None:
         self.result = result
         self.output = output
-        present_scan_result(result, output)
 
     def footer(self, width: int) -> str:
         name = safe_terminal_text(self.target.name or str(self.target))
@@ -346,20 +497,18 @@ class Session:
                         argv.append(flag)
                 self.last_action = name
                 self.last_result = "running"
-                # Avoid interrupting analyzer workers whose cleanup may still be in progress.
-                previous_handler = signal.signal(signal.SIGINT, signal.SIG_IGN)
                 try:
-                    try:
-                        code = dispatch(
-                            argv,
-                            _show_banner=False,
-                            _result_callback=self.save_result,
-                            _interactive_scan=argv[0] == "scan" and name != "plan",
-                        )
-                    except SystemExit as error:
-                        code = error.code if isinstance(error.code, int) else 2
-                finally:
-                    signal.signal(signal.SIGINT, previous_handler)
+                    code = dispatch(
+                        argv,
+                        _show_banner=False,
+                        _result_callback=self.save_result,
+                        _interactive_scan=argv[0] == "scan" and name != "plan",
+                    )
+                except SystemExit as error:
+                    code = error.code if isinstance(error.code, int) else 2
+                except KeyboardInterrupt:
+                    code = 130
+                    _print("Scan cancelled.", file=sys.stderr)
                 self.last_result = "completed" if code == 0 else f"exit {code}"
         except (ValueError, OSError) as error:
             _print(f"Error: {error}")

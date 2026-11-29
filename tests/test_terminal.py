@@ -243,6 +243,7 @@ class TerminalBannerTests(unittest.TestCase):
                 self.assertNotIn("████", out.getvalue() + err.getvalue())
                 self.assertNotIn("Thank you for getting FUSE", out.getvalue() + err.getvalue())
                 json.loads(out.getvalue())
+                self.assertIn("[FUSE] discovery: started", err.getvalue())
 
     def test_untrusted_control_and_bidirectional_characters_are_visible_escapes(self):
         self.assertEqual(
