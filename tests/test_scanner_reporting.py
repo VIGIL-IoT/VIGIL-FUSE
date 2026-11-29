@@ -12,8 +12,11 @@ from unittest.mock import patch
 from vigil_fuse.analyzers import AdapterResult
 from vigil_fuse.cli import main
 from vigil_fuse.config import load_config
-from vigil_fuse.model import AnalysisArtifact, AnalyzerStatus, Finding
+from vigil_fuse.model import AnalysisArtifact, AnalyzerStatus, Finding, SourceFile
 from vigil_fuse.reporting import to_json, to_text
+from vigil_fuse.rule_execution import RuleExecutionResult
+from vigil_fuse.rules.base import RuleInputError
+from vigil_fuse.rules.registry import RULES
 from vigil_fuse.sarif import to_sarif
 from vigil_fuse.scanner import scan
 from vigil_fuse.setup.manager import ToolCheck
@@ -52,10 +55,18 @@ class ScannerAndReporterTests(unittest.TestCase):
                 "import subprocess\nsubprocess.run('cmd', shell=True)\nthis is ((\n",
                 encoding="utf-8",
             )
-            (root / "02_good_process.py").write_text(
+            deep_source = (
+                "import subprocess\nsubprocess.run('cmd', shell=True)\nx = "
+                + "(" * 2000
+                + "1"
+                + ")" * 2000
+                + "\n"
+            )
+            (root / "02_deep_process.py").write_text(deep_source, encoding="utf-8")
+            (root / "03_good_process.py").write_text(
                 "import subprocess\nsubprocess.run('cmd', shell=True)\n", encoding="utf-8"
             )
-            (root / "03_safe_process.py").write_text(
+            (root / "04_safe_process.py").write_text(
                 "import subprocess\nsubprocess.run(['cmd'], shell=False)\n", encoding="utf-8"
             )
             (root / "04_bad_yaml.py").write_text(
@@ -102,7 +113,7 @@ class ScannerAndReporterTests(unittest.TestCase):
         self.assertEqual("partial", statuses["native-rule:FUSE-SW004"]["status"])
         self.assertEqual("partial", statuses["native-rule:FUSE-SW005"]["status"])
         self.assertIn(
-            "1 selected input(s) could not be parsed",
+            "2 selected input(s) could not be parsed",
             statuses["native-rule:FUSE-SW001"]["detail"],
         )
         self.assertIn(
@@ -119,6 +130,94 @@ class ScannerAndReporterTests(unittest.TestCase):
             {finding.rule_id for finding in result.findings},
         )
         self.assertNotIn("failed", [item["status"] for item in report["coverage"]["analyzers"]])
+
+    def test_ast_rules_translate_parser_errors_but_preserve_other_exceptions(self) -> None:
+        rules = {rule.id: rule for rule in RULES}
+        source = SourceFile(
+            path="broken.py",
+            text="def broken(:\n",
+            sha256="0" * 64,
+            byte_size=13,
+            generated_config=False,
+        )
+        parser_errors = (SyntaxError, ValueError, RecursionError)
+        for rule_id in ("FUSE-SW001", "FUSE-SW003", "FUSE-SW004", "FUSE-SW005"):
+            for error_type in parser_errors:
+                with self.subTest(rule_id=rule_id, error_type=error_type.__name__):
+                    with patch("ast.parse", side_effect=error_type("bad input")):
+                        with self.assertRaises(RuleInputError):
+                            tuple(rules[rule_id].scan(source))
+            with self.subTest(rule_id=rule_id, error_type="RuntimeError"):
+                with patch("ast.parse", side_effect=RuntimeError("unexpected rule defect")):
+                    with self.assertRaisesRegex(RuntimeError, "unexpected rule defect"):
+                        tuple(rules[rule_id].scan(source))
+
+    def test_malformed_only_python_input_is_partial_not_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "broken.py").write_text(
+                "import subprocess\nsubprocess.run('cmd', shell=True)\nthis is ((\n",
+                encoding="utf-8",
+            )
+            result = scan(root, profile="generic")
+
+        statuses = {item.name: item for item in result.analyzers}
+        self.assertEqual("partial", statuses["native-rule:FUSE-SW001"].status)
+        self.assertIn(
+            "1 selected input(s) could not be parsed", statuses["native-rule:FUSE-SW001"].detail
+        )
+
+    def test_unexpected_rule_failure_is_not_masked_by_prior_input_error(self) -> None:
+        calls: list[str] = []
+
+        class InputErrorThenFailureExecutor:
+            def __init__(self, timeout_seconds: float) -> None:
+                self.timeout_seconds = timeout_seconds
+
+            def execute(self, source, rule_ids, *, scan_deadline):
+                result = RuleExecutionResult()
+                result.completed_rule_ids.update(
+                    rule_id for rule_id in rule_ids if rule_id != "FUSE-SW001"
+                )
+                if "FUSE-SW001" in rule_ids:
+                    calls.append(source.path)
+                    if source.path == "a_malformed.py":
+                        result.input_errors["FUSE-SW001"] = 1
+                    else:
+                        result.failed["FUSE-SW001"] = "rule raised RuntimeError"
+                return result
+
+            def close(self) -> None:
+                return None
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in ("a_malformed.py", "b_failure.py"):
+                (root / name).write_text(
+                    "import subprocess\nsubprocess.run('cmd', shell=True)\n",
+                    encoding="utf-8",
+                )
+            with patch("vigil_fuse.scanner.IsolatedRuleExecutor", InputErrorThenFailureExecutor):
+                result = scan(root, profile="generic")
+
+        statuses = {item.name: item for item in result.analyzers}
+        self.assertEqual(["a_malformed.py", "b_failure.py"], calls)
+        self.assertEqual("failed", statuses["native-rule:FUSE-SW001"].status)
+        self.assertEqual("rule raised RuntimeError", statuses["native-rule:FUSE-SW001"].detail)
+
+    def test_invalid_python_encoding_uses_decoder_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "encoded.py").write_bytes(
+                b"# coding: invalid-codec-name\n# comment: \xff\n"
+                b"import subprocess\nsubprocess.run('cmd', shell=True)\n"
+            )
+            result = scan(root, profile="generic")
+
+        statuses = {item.name: item for item in result.analyzers}
+        self.assertEqual("completed", statuses["native-rule:FUSE-SW001"].status)
+        self.assertEqual(1, result.encoding_fallback_count)
+        self.assertIn("FUSE-SW001", {finding.rule_id for finding in result.findings})
 
     def test_kconfig_only_rules_skip_unrelated_source_files(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

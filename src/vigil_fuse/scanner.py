@@ -1024,15 +1024,15 @@ def scan(
     if not sbom_too_large:
         rule_definition_by_id = {rule.id: rule for rule in enabled_rules}
         for rule_id, rule in rule_definition_by_id.items():
-            if rule_id in rule_timeouts:
-                rule_status: _AnalyzerStatusValue = "partial"
+            if rule_id in rule_errors:
+                rule_status = "failed"
+                detail = rule_errors[rule_id]
+            elif rule_id in rule_timeouts:
+                rule_status = "partial"
                 detail = rule_timeouts[rule_id]
             elif rule_id in rule_incomplete:
                 rule_status = "partial"
                 detail = rule_incomplete[rule_id]
-            elif rule_id in rule_errors:
-                rule_status = "failed"
-                detail = rule_errors[rule_id]
             elif rule_runs[rule_id]:
                 rule_status = "partial" if limits_reached or skipped else "completed"
                 detail = f"Evaluated {rule_runs[rule_id]} selected input(s)."
