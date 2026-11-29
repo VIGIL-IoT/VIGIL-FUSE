@@ -21,7 +21,7 @@
     "gorilla/mux",
     "RIOT-OS/RIOT"
   ],
-  "findings_reviewed_provisionally": 81,
+  "findings_reviewed_provisionally": 80,
   "records": [
     {
       "repository": "pallets/flask",
