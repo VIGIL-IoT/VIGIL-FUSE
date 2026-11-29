@@ -278,7 +278,7 @@ def validate_reports(output: Path, schema_path: Path) -> tuple[dict | None, dict
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run pinned, passive FUSE RC1 scans.")
+    parser = argparse.ArgumentParser(description="Run pinned, passive FUSE repository scans.")
     parser.add_argument(
         "--workspace",
         required=True,
@@ -289,13 +289,13 @@ def main() -> int:
         "--fuse-cli",
         required=True,
         type=Path,
-        help="vigil-fuse executable from the isolated public PyPI RC1 environment",
+        help="vigil-fuse executable for the selected isolated build",
     )
     parser.add_argument(
         "--report-schema",
         required=True,
         type=Path,
-        help="fuse-report schema bundled in the public RC1 wheel",
+        help="fuse-report schema bundled with the selected build",
     )
     parser.add_argument("--ids", nargs="*", help="optional repository IDs to run")
     parser.add_argument("--limit", type=int, help="maximum new repositories to attempt")
@@ -312,6 +312,43 @@ def main() -> int:
         action="store_true",
         help="append another attempt even when the latest scan completed",
     )
+    parser.add_argument(
+        "--results-file",
+        type=Path,
+        help="result ledger path; defaults to the immutable RC1 baseline ledger",
+    )
+    parser.add_argument(
+        "--reports-subdir",
+        default="reports",
+        help="relative report directory under the external workspace (default: reports)",
+    )
+    parser.add_argument(
+        "--build-id",
+        default="RC1",
+        help="explicit build identity recorded with every attempt (default: RC1)",
+    )
+    parser.add_argument(
+        "--expected-version",
+        help="version expected from the selected CLI; defaults to published RC1",
+    )
+    parser.add_argument(
+        "--source-commit",
+        help="40-character source commit for the selected build; defaults to RC1",
+    )
+    parser.add_argument(
+        "--artifact-sha256",
+        help="SHA-256 of the selected CLI artifact; defaults to public RC1 wheel",
+    )
+    parser.add_argument(
+        "--artifact-kind",
+        choices=("public-pypi-wheel", "local-wheel", "source-checkout"),
+        default="public-pypi-wheel",
+        help="distribution form of the selected CLI",
+    )
+    parser.add_argument(
+        "--expected-schema-sha256",
+        help="expected report schema SHA-256; defaults to the RC1 schema",
+    )
     args = parser.parse_args()
 
     workspace = args.workspace.expanduser().resolve()
@@ -321,6 +358,18 @@ def main() -> int:
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     workspace.mkdir(parents=True, exist_ok=True)
+    reports_subdir = Path(args.reports_subdir)
+    if (
+        not args.reports_subdir
+        or reports_subdir.is_absolute()
+        or ".." in reports_subdir.parts
+        or reports_subdir == Path(".")
+    ):
+        parser.error("--reports-subdir must be a non-empty relative path without parent segments")
+    reports_workspace = (workspace / reports_subdir).resolve()
+    if not reports_workspace.is_relative_to(workspace):
+        parser.error("--reports-subdir must stay within the external workspace")
+    reports_workspace.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     repositories = manifest.get("repositories")
     target_count = manifest.get("selection_protocol", {}).get("target_repository_count")
@@ -336,6 +385,29 @@ def main() -> int:
     ]
     if len(repository_ids) != len(repositories) or len(set(repository_ids)) != len(repository_ids):
         parser.error("campaign manifest repository IDs must be present and unique")
+    release = manifest["release_candidate"]
+    expected_version = args.expected_version or release["pypi_version"]
+    source_commit = args.source_commit or release["source_commit"]
+    artifact_sha256 = args.artifact_sha256 or release["wheel_sha256"]
+    expected_schema_sha256 = args.expected_schema_sha256 or release["report_schema_sha256"]
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", args.build_id):
+        parser.error("--build-id must contain 1-64 simple ASCII letters, digits, '.', '_' or '-'")
+    if not SHA_RE.fullmatch(source_commit):
+        parser.error("--source-commit must be a 40-character lowercase hexadecimal SHA")
+    if not re.fullmatch(r"[0-9a-f]{64}", artifact_sha256):
+        parser.error("--artifact-sha256 must be a 64-character lowercase hexadecimal SHA-256")
+    if not re.fullmatch(r"[0-9a-f]{64}", expected_schema_sha256):
+        parser.error(
+            "--expected-schema-sha256 must be a 64-character lowercase hexadecimal SHA-256"
+        )
+    result_path = (
+        args.results_file.expanduser().resolve() if args.results_file else RESULTS.resolve()
+    )
+    if args.build_id != "RC1" and result_path == RESULTS.resolve():
+        parser.error(
+            "non-RC1 builds must use a separate --results-file to protect the RC1 baseline"
+        )
+    result_path.parent.mkdir(parents=True, exist_ok=True)
     max_scan_seconds = (
         manifest["scan_profile"]["max_scan_seconds"]
         if args.max_scan_seconds is None
@@ -352,21 +424,24 @@ def main() -> int:
         parser.error("--process-timeout-seconds must be at least --max-scan-seconds")
     schema_path = args.report_schema.expanduser().resolve()
     schema_hash = hashlib.sha256(schema_path.read_bytes()).hexdigest()
-    expected_schema_hash = manifest["release_candidate"]["report_schema_sha256"]
-    if schema_hash != expected_schema_hash:
-        parser.error("report schema hash does not match the public RC1 wheel manifest")
+    if schema_hash != expected_schema_sha256:
+        parser.error("report schema hash does not match the expected build schema")
     Draft202012Validator.check_schema(json.loads(schema_path.read_text(encoding="utf-8")))
     version = subprocess.run(
         [str(args.fuse_cli), "--version"], capture_output=True, text=True, timeout=15
     )
-    if version.returncode != 0 or "0.6.0rc1" not in version.stdout + version.stderr:
-        parser.error("the selected FUSE CLI does not identify itself as 0.6.0rc1")
+    if version.returncode != 0 or expected_version not in version.stdout + version.stderr:
+        parser.error(f"the selected FUSE CLI does not identify itself as {expected_version}")
 
-    result_path = RESULTS
     if result_path.exists():
         results = json.loads(result_path.read_text(encoding="utf-8"))
     else:
-        results = {"schema_version": "rc1_real_repository_results_v1", "records": {}}
+        schema_version = (
+            "rc1_real_repository_results_v1"
+            if result_path == RESULTS.resolve()
+            else "fuse_build_repository_results_v1"
+        )
+        results = {"schema_version": schema_version, "records": {}}
     records = results.setdefault("records", {})
     selected = set(args.ids or [])
     known_ids = {repo["id"] for repo in repositories}
@@ -386,7 +461,7 @@ def main() -> int:
         attempted += 1
         attempt_number = len(prior) + 1
         checkout = workspace / "checkouts" / repo_id
-        output_base = workspace / "reports" / f"{repo_id}-attempt-{attempt_number:02d}"
+        output_base = reports_workspace / f"{repo_id}-attempt-{attempt_number:02d}"
         suffix = 1
         while output_base.exists():
             suffix += 1
@@ -531,9 +606,11 @@ def main() -> int:
             "scan_invoked": stage == "fuse_scan",
             "repository": repository["repository"],
             "commit_sha": repository["commit_sha"],
-            "fuse_version": manifest["release_candidate"]["pypi_version"],
-            "fuse_source_commit": manifest["release_candidate"]["source_commit"],
-            "fuse_wheel_sha256": manifest["release_candidate"]["wheel_sha256"],
+            "fuse_build_id": args.build_id,
+            "fuse_artifact_kind": args.artifact_kind,
+            "fuse_version": expected_version,
+            "fuse_source_commit": source_commit,
+            "fuse_wheel_sha256": artifact_sha256,
             "report_schema_sha256": schema_hash,
             "host_platform": platform.platform(),
             "python_version": platform.python_version(),
