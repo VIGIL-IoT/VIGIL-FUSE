@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
+from importlib.metadata import version as distribution_version
 import json
 import os
 from pathlib import Path
@@ -14,7 +15,6 @@ import sys
 import time
 
 from jsonschema import Draft202012Validator
-import jsonschema
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -370,7 +370,7 @@ def main() -> int:
             "report_schema_sha256": schema_hash,
             "host_platform": platform.platform(),
             "python_version": platform.python_version(),
-            "jsonschema_version": jsonschema.__version__,
+            "jsonschema_version": distribution_version("jsonschema"),
             "command_template": command_template,
             "started_at_utc": started,
             "finished_at_utc": finished,

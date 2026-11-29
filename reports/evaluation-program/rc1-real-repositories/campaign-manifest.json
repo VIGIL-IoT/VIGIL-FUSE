@@ -1,7 +1,7 @@
 {
   "schema_version": "real_repository_campaign_v1",
   "campaign": "FUSE 0.6.0rc1 passive real-repository validation",
-  "status": "FROZEN_BEFORE_SCAN",
+  "status": "IN_PROGRESS",
   "frozen_on": "2026-11-29",
   "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
   "claim_boundary": "Purposive signals cohort; no field accuracy labels or vulnerability prevalence claims.",
