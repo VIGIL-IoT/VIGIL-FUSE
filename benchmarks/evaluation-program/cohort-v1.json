@@ -1,0 +1,586 @@
+{
+  "schema_version": "evaluation_cohort_v1",
+  "cohort": "real-world-v1",
+  "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+  "scan_date": "2026-11-29T05:20:10+00:00",
+  "selection_protocol": {
+    "pinned_before_scan": true,
+    "rule_tuning_during_holdout": false,
+    "interpretation": "Purposive signals cohort, no vulnerability accuracy labels",
+    "execution_policy": "Passive static source and configuration analysis only; no target builds, scripts, runtime, fuzzing, service access, or external contact"
+  },
+  "repositories": [
+    {
+      "id": "flask",
+      "name": "pallets/flask",
+      "url": "https://github.com/pallets/flask",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "license": "BSD-3-Clause",
+      "primary_languages": [
+        "Python"
+      ],
+      "project_type": "web application framework",
+      "reason_selected": "web application framework",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "flask",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "pallets/flask"
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "name": "psf/requests",
+      "url": "https://github.com/psf/requests",
+      "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "license": "Apache-2.0",
+      "primary_languages": [
+        "Python"
+      ],
+      "project_type": "network library",
+      "reason_selected": "network library",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "requests",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "psf/requests"
+        }
+      ]
+    },
+    {
+      "id": "pyyaml",
+      "name": "yaml/pyyaml",
+      "url": "https://github.com/yaml/pyyaml",
+      "commit": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "license": "MIT",
+      "primary_languages": [
+        "Python",
+        "C"
+      ],
+      "project_type": "parser and native extension",
+      "reason_selected": "parser and native extension",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "pyyaml",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "yaml/pyyaml"
+        }
+      ]
+    },
+    {
+      "id": "cjson",
+      "name": "DaveGamble/cJSON",
+      "url": "https://github.com/DaveGamble/cJSON",
+      "commit": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+      "license": "MIT",
+      "primary_languages": [
+        "C"
+      ],
+      "project_type": "small parser library",
+      "reason_selected": "small parser library",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "cjson",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "DaveGamble/cJSON"
+        }
+      ]
+    },
+    {
+      "id": "littlefs",
+      "name": "littlefs-project/littlefs",
+      "url": "https://github.com/littlefs-project/littlefs",
+      "commit": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+      "license": "BSD-3-Clause",
+      "primary_languages": [
+        "C"
+      ],
+      "project_type": "embedded filesystem",
+      "reason_selected": "embedded filesystem",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "littlefs",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "littlefs-project/littlefs"
+        }
+      ]
+    },
+    {
+      "id": "freertos-kernel",
+      "name": "FreeRTOS/FreeRTOS-Kernel",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
+      "commit": "54c60e7cbab79a50c293a26e74f7c4f1bb3bbc51",
+      "license": "MIT",
+      "primary_languages": [
+        "C"
+      ],
+      "project_type": "RTOS kernel",
+      "reason_selected": "RTOS kernel",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "freertos-kernel",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "FreeRTOS/FreeRTOS-Kernel"
+        }
+      ]
+    },
+    {
+      "id": "mongoose",
+      "name": "cesanta/mongoose",
+      "url": "https://github.com/cesanta/mongoose",
+      "commit": "d275b0a46050156b4ab2c9f63b1744d1be67abb5",
+      "license": "NOASSERTION",
+      "primary_languages": [
+        "C"
+      ],
+      "project_type": "embedded network service",
+      "reason_selected": "embedded network service",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "mongoose",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "cesanta/mongoose"
+        }
+      ]
+    },
+    {
+      "id": "libexpat",
+      "name": "libexpat/libexpat",
+      "url": "https://github.com/libexpat/libexpat",
+      "commit": "3050ac82db88a48c373525ad18d15770146ccd61",
+      "license": "MIT",
+      "primary_languages": [
+        "C"
+      ],
+      "project_type": "security-sensitive XML parser",
+      "reason_selected": "security-sensitive XML parser",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "libexpat",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "libexpat/libexpat"
+        }
+      ]
+    },
+    {
+      "id": "curl",
+      "name": "curl/curl",
+      "url": "https://github.com/curl/curl",
+      "commit": "fccb17ebfabc46addc652c458993b54c3bf64a75",
+      "license": "NOASSERTION",
+      "primary_languages": [
+        "C"
+      ],
+      "project_type": "dependency-rich networking application",
+      "reason_selected": "dependency-rich networking application",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "curl",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "curl/curl"
+        }
+      ]
+    },
+    {
+      "id": "mux",
+      "name": "gorilla/mux",
+      "url": "https://github.com/gorilla/mux",
+      "commit": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
+      "license": "BSD-3-Clause",
+      "primary_languages": [
+        "Go"
+      ],
+      "project_type": "service router with workflow and configuration evidence",
+      "reason_selected": "service router with workflow and configuration evidence",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "mux",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "gorilla/mux"
+        }
+      ]
+    },
+    {
+      "id": "ripgrep",
+      "name": "BurntSushi/ripgrep",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "license": "Unlicense",
+      "primary_languages": [
+        "Rust"
+      ],
+      "project_type": "native CLI with dependency and workflow evidence",
+      "reason_selected": "native CLI with dependency and workflow evidence",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "ripgrep",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "BurntSushi/ripgrep"
+        }
+      ]
+    },
+    {
+      "id": "express",
+      "name": "expressjs/express",
+      "url": "https://github.com/expressjs/express",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "license": "MIT",
+      "primary_languages": [
+        "JavaScript"
+      ],
+      "project_type": "web framework and workflows",
+      "reason_selected": "web framework and workflows",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "express",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "expressjs/express"
+        }
+      ]
+    },
+    {
+      "id": "fastify",
+      "name": "fastify/fastify",
+      "url": "https://github.com/fastify/fastify",
+      "commit": "c38830f1c658e11d0599ad15cf226f4f7ace7091",
+      "license": "MIT",
+      "primary_languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "project_type": "web framework with dependency evidence",
+      "reason_selected": "web framework with dependency evidence",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "fastify",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "fastify/fastify"
+        }
+      ]
+    },
+    {
+      "id": "docker-commons-plugin",
+      "name": "jenkinsci/docker-commons-plugin",
+      "url": "https://github.com/jenkinsci/docker-commons-plugin",
+      "commit": "289085ab6896f6214b798e28e72561ba7862cf76",
+      "license": "MIT",
+      "primary_languages": [
+        "Java"
+      ],
+      "project_type": "container integration with workflow evidence",
+      "reason_selected": "container integration with workflow evidence",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "docker-commons-plugin",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "jenkinsci/docker-commons-plugin"
+        }
+      ]
+    },
+    {
+      "id": "awesome-compose",
+      "name": "docker/awesome-compose",
+      "url": "https://github.com/docker/awesome-compose",
+      "commit": "503c0dcef31b07fb77b2d4c5556bfafdf86f4f1a",
+      "license": "CC0-1.0",
+      "primary_languages": [
+        "Docker"
+      ],
+      "project_type": "container-heavy multi-language configuration",
+      "reason_selected": "container-heavy multi-language configuration",
+      "profile": "generic",
+      "evaluation_tier": "cohort",
+      "evaluation_category": "LIVE_PUBLIC_REPOSITORY",
+      "enabled_analyzers": [
+        "native source and configuration rules"
+      ],
+      "unavailable_analyzers": [
+        "CodeQL",
+        "Joern",
+        "dependency advisories",
+        "binary",
+        "runtime"
+      ],
+      "limitations": [
+        "Language syntax/configuration signals do not imply semantic vulnerability coverage."
+      ],
+      "scans": [
+        {
+          "id": "awesome-compose",
+          "includes": [
+            "**"
+          ],
+          "scope": "bounded full checkout, native rules only",
+          "target_label": "docker/awesome-compose"
+        }
+      ]
+    }
+  ]
+}

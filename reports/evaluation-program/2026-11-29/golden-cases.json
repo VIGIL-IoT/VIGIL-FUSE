@@ -1,0 +1,233 @@
+[
+  {
+    "case_id": "host-test-credential",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "NEGATIVE",
+    "truth_provider": "authored-fixture",
+    "status": "prepared",
+    "canonical_finding_count": 1,
+    "analysis_status": "completed",
+    "coverage_id": "hardcoded_credentials",
+    "coverage_status": "SUPPORTED",
+    "ground_truth_confidence": "high",
+    "language": "C",
+    "source_sha256": "5e600c9f64b48325b36a737c38ee61c42860ea7b67615793e9c0002678070d0b",
+    "source_files_sha256": {
+      "CMakeLists.txt": "b04138bfce8b479fb86d715134830ffff3b82bb3ad0af07644278e1842012aee",
+      "tests/host/credential.c": "73d3d13b4c3a3b006536774a66c26cd93189213c3151463128ef421b387f5953"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "test-credential-production-reference",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "POSITIVE",
+    "truth_provider": "authored-fixture",
+    "status": "prepared",
+    "canonical_finding_count": 1,
+    "analysis_status": "completed",
+    "coverage_id": "hardcoded_credentials",
+    "coverage_status": "SUPPORTED",
+    "ground_truth_confidence": "high",
+    "language": "C",
+    "source_sha256": "82398a40d47bafe9ea8cb98472a844cf8ffe1ee3aab2d72c46ca5ec1208b2490",
+    "source_files_sha256": {
+      "CMakeLists.txt": "8c5114452af00a59ab368090cfa947a14fd9b346a0a43f97c7140a4a3289a5e6",
+      "main.c": "8f24118e55e9396469f30e9d31986ca3865b0a0e4681a7b23a35a5773c886991",
+      "tests/credential.c": "f27d567c4bf6b1e95539d56174527ae59343483deae8ca5b2d05c0800a39fb56"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "production-credential",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "POSITIVE",
+    "truth_provider": "authored-fixture",
+    "status": "prepared",
+    "canonical_finding_count": 1,
+    "analysis_status": "completed",
+    "coverage_id": "hardcoded_credentials",
+    "coverage_status": "SUPPORTED",
+    "ground_truth_confidence": "high",
+    "language": "C",
+    "source_sha256": "193294020e59d27ff13440ef7cb11d54e13aea48560774982a7c06e3cedbb0f5",
+    "source_files_sha256": {
+      "main.py": "48680d9cd64b2702c9bb1c52dd5b4695bb314cb6d4bf22a14dc971b382dde557"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "insufficient-build-evidence",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "UNKNOWN",
+    "truth_provider": "authored-fixture",
+    "status": "prepared",
+    "canonical_finding_count": 1,
+    "analysis_status": "completed",
+    "coverage_id": "hardcoded_credentials",
+    "coverage_status": "SUPPORTED",
+    "ground_truth_confidence": "unknown",
+    "language": "C",
+    "source_sha256": "44f507c7ef565298e3f109b30a4109a361fa6e180dffdea7ad88ed681884306f",
+    "source_files_sha256": {
+      "candidate.c": "712c36733f0f928c0c99967abbb456a6fecb752a340939e8913e3b4848390eb7"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "python-shell",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "UNKNOWN",
+    "truth_provider": "authored-fixture",
+    "status": "prepared",
+    "canonical_finding_count": 1,
+    "analysis_status": "partial",
+    "coverage_id": "general_command_injection",
+    "coverage_status": "PARTIAL",
+    "ground_truth_confidence": "unknown",
+    "language": "Python",
+    "source_sha256": "247ade2a12c886ec472d22334fbc05fe0ad5840e879c3fa73d901a80442ca317",
+    "source_files_sha256": {
+      "main.py": "2c5b860c69c8cb13a0f65fa10988defee1490199a79ce3a082c6a50d644f3fd3"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "sql-source-sink",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "POSITIVE",
+    "truth_provider": "authored-fixture",
+    "status": "prepared",
+    "canonical_finding_count": 1,
+    "analysis_status": "partial",
+    "coverage_id": "sql_injection",
+    "coverage_status": "PARTIAL",
+    "ground_truth_confidence": "high",
+    "language": "Python",
+    "source_sha256": "7eb5dd3a9bb7d2b3b31a5179f3ab99a9f8844059f68a393b8dcd0615c4539ffb",
+    "source_files_sha256": {
+      "main.py": "a3ccaff8255320ef0105ee7f7426840bcbecef3e5de291cb196808c741586e89"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "sql-parameterized-negative-control",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "NEGATIVE",
+    "truth_provider": "authored-fixture",
+    "status": "no_canonical_finding",
+    "canonical_finding_count": 0,
+    "analysis_status": "partial",
+    "coverage_id": "sql_injection",
+    "coverage_status": "PARTIAL",
+    "ground_truth_confidence": "high",
+    "language": "Python",
+    "source_sha256": "1712076259d006c439376f335613d8949053f6faedba30206a6fd7fa7f86f1f9",
+    "source_files_sha256": {
+      "main.py": "6d4798129c9bb1642786c921d7aab7dda9027901e53114dda3794706e749c7a7"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "docker-config",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "UNKNOWN",
+    "truth_provider": "authored-fixture",
+    "status": "no_canonical_finding",
+    "canonical_finding_count": 0,
+    "analysis_status": "unsupported",
+    "coverage_id": "docker_privileged_user",
+    "coverage_status": "NOT_SUPPORTED",
+    "ground_truth_confidence": "unknown",
+    "language": "Dockerfile",
+    "source_sha256": "811ac075dcd83382c843b5660d62f141341db48ee94f484a4412e79b2176cc54",
+    "source_files_sha256": {
+      "Dockerfile": "64632f5746fedcdf8eeaa96a2223dc01c5c7041e778cfa3defcef4083f3c5752"
+    },
+    "limitation": null
+  },
+  {
+    "case_id": "dependency-presence-only",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "UNKNOWN",
+    "truth_provider": "authored-fixture",
+    "status": "no_canonical_finding",
+    "canonical_finding_count": 0,
+    "analysis_status": "not_analyzed",
+    "coverage_id": "dependency_vulnerability_matching",
+    "coverage_status": "REQUIRES_EXTERNAL_ANALYZER",
+    "ground_truth_confidence": "unknown",
+    "language": "dependency manifest",
+    "source_sha256": "ba866c0dec7a887ce90b4e8259d234aceb8deb3b32f083f4e7a9d86384a43322",
+    "source_files_sha256": {
+      "requirements.txt": "d8bd6036bd70b492c903d3fd72968ebb71bffb2c0b85d91ce0270ff18724f411"
+    },
+    "limitation": "Dependency reachability without a pinned advisory is not a vulnerability label."
+  },
+  {
+    "case_id": "dependency-static-reachability",
+    "category": "INTERNAL_REGRESSION",
+    "benchmark": "FUSE-internal-review-golden-v1",
+    "ground_truth": "UNKNOWN",
+    "truth_provider": "authored-fixture",
+    "status": "no_canonical_finding",
+    "canonical_finding_count": 0,
+    "analysis_status": "not_analyzed",
+    "coverage_id": "dependency_vulnerability_matching",
+    "coverage_status": "REQUIRES_EXTERNAL_ANALYZER",
+    "ground_truth_confidence": "unknown",
+    "language": "dependency manifest",
+    "source_sha256": "ba866c0dec7a887ce90b4e8259d234aceb8deb3b32f083f4e7a9d86384a43322",
+    "source_files_sha256": {
+      "app.py": "307ae23ae96d029f1036eae31928e3d6b7b0f22f16964dd6ca89590eac800d51",
+      "requirements.txt": "d8bd6036bd70b492c903d3fd72968ebb71bffb2c0b85d91ce0270ff18724f411"
+    },
+    "limitation": "Dependency reachability without a pinned advisory is not a vulnerability label."
+  },
+  {
+    "case_id": "jenkins-docker-commons-CVE-2022-20617-vulnerable",
+    "category": "HISTORICAL_REAL_WORLD",
+    "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+    "ground_truth": "POSITIVE",
+    "truth_provider": "CWE-Bench-Java paired commit and Jenkins advisory 2022-01-12",
+    "status": "unsupported",
+    "coverage_status": "NOT_SUPPORTED",
+    "coverage_id": "java_command_injection",
+    "cwe": "CWE-78",
+    "rule": "none",
+    "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+    "revision_role": "vulnerable",
+    "revision": "7078a70448719715ae2c91b6a7fd718de76cf5a2",
+    "evidence_refs": [
+      "sha256:9609a2410fa4bf0ae560c8dccbd95d2b11674d8dafd123900ea0de1ce327fd4c"
+    ]
+  },
+  {
+    "case_id": "jenkins-docker-commons-CVE-2022-20617-fixed",
+    "category": "HISTORICAL_REAL_WORLD",
+    "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+    "ground_truth": "NEGATIVE",
+    "truth_provider": "CWE-Bench-Java paired commit and Jenkins advisory 2022-01-12",
+    "status": "unsupported",
+    "coverage_status": "NOT_SUPPORTED",
+    "coverage_id": "java_command_injection",
+    "cwe": "CWE-78",
+    "rule": "none",
+    "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+    "revision_role": "fixed",
+    "revision": "c069b79c31c5aa80a01b0c462f0dc6b41751f059",
+    "evidence_refs": [
+      "sha256:ce9c8c8e480a34de7fb7b4b1d0d9222df51687a6c64f81a0bea262cdd640f49a",
+      "sha256:764ab3bf0059240795855a224b989e9413b96a4dd475ae0d90d0205d58265721"
+    ]
+  }
+]

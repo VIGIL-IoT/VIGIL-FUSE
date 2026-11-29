@@ -16,6 +16,7 @@ from typing import Any
 
 from .evidence_graph import canonical, object_fields, relative_path, strings, text
 from .firmware_rootfs import digest
+from .evaluation_metrics import classification_metrics
 
 CAPABILITIES = {
     "semantic_sast": {"detection", "path_validity"},
@@ -370,6 +371,13 @@ def evaluate(manifest: dict[str, Any], predictions: dict[str, Any]) -> dict[str,
                     "precision": precision if complete else None,
                     "recall": recall if complete else None,
                     "f1": f1 if complete else None,
+                    "specificity": classification_metrics(tp, fp, tn, fn)["specificity"]
+                    if complete
+                    else None,
+                    "mcc": classification_metrics(tp, fp, tn, fn)["mcc"] if complete else None,
+                    "youden": classification_metrics(tp, fp, tn, fn)["youden"]
+                    if complete
+                    else None,
                     "resolved_subset_precision": precision,
                     "resolved_subset_recall": recall,
                     "fp_rate": _ratio(fp, fp + tn) if complete else None,

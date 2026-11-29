@@ -135,6 +135,79 @@ class CompareRepositoryScanSnapshotsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid scan ID"):
                 compare_snapshots(baseline_manifest, root, candidate_manifest, root)
 
+    def test_comparison_reads_retained_cohort_run_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest_path = root / "manifest.json"
+            manifest = {
+                "cohort": "cohort-v1",
+                "repositories": [
+                    {"id": "repo", "scans": [{"id": "repo"}]},
+                ],
+            }
+            self._write_json(manifest_path, manifest)
+            for label, finding_id in (
+                ("before", "FUSE001:file.c:1"),
+                ("after", "FUSE002:file.c:2"),
+            ):
+                self._write_json(
+                    root / label / "repo" / "repo" / "run-00" / "findings.json",
+                    {
+                        "schema_version": "1.0",
+                        "findings": [{"id": finding_id, "rule_id": finding_id.split(":")[0]}],
+                    },
+                )
+            result = compare_snapshots(
+                manifest_path,
+                root / "before",
+                manifest_path,
+                root / "after",
+            )
+        self.assertEqual(1, result["totals"]["added"])
+        self.assertEqual(1, result["totals"]["removed"])
+
+    def test_snapshot_manifest_preserves_analyzer_fingerprint(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            baseline_manifest = root / "baseline.json"
+            candidate_manifest = root / "candidate.json"
+            manifest = {
+                "cohort": "cohort-v1",
+                "repositories": [],
+                "fuse": {
+                    "version": "0.5.0",
+                    "commit": "a" * 40,
+                    "source_tree_sha256": None,
+                    "source_tree_dirty": True,
+                    "analyzer_fingerprint": "b" * 64,
+                },
+            }
+            self._write_json(baseline_manifest, manifest)
+            self._write_json(candidate_manifest, manifest)
+
+            result = compare_snapshots(
+                baseline_manifest,
+                root / "baseline-reports",
+                candidate_manifest,
+                root / "candidate-reports",
+            )
+
+        self.assertEqual("0.5.0", result["baseline_fuse"]["version"])
+        self.assertEqual("a" * 40, result["baseline_fuse"]["commit"])
+        self.assertEqual("b" * 64, result["baseline_fuse"]["analyzer_fingerprint"])
+
+    def test_comparison_rejects_repository_id_path_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest_path = root / "manifest.json"
+            manifest = {
+                "cohort": "cohort-v1",
+                "repositories": [{"id": "../outside", "scans": []}],
+            }
+            self._write_json(manifest_path, manifest)
+            with self.assertRaisesRegex(ValueError, "safe, non-empty ID"):
+                compare_snapshots(manifest_path, root, manifest_path, root)
+
     def test_comparison_rejects_incompatible_report_schemas(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

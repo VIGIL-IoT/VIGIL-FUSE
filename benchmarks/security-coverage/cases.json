@@ -496,6 +496,71 @@
       "ground_truth_provenance": "controlled synthetic known-gap fixture",
       "ground_truth_confidence": "high",
       "split": "regression"
+    },
+    {
+      "case_id": "yaml_explicit_unsafe",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_unsafe.fixture",
+      "source_path": "src/parser.py",
+      "target_symbol": "decode",
+      "language": "Python",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "Explicit imported PyYAML UnsafeLoader"
+      ],
+      "build_context": "Python module inclusion is not established.",
+      "production_test_context": "Synthetic source fixture.",
+      "required_method": "Python AST import and call inspection",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "ground_truth_confidence": "high",
+      "split": "development"
+    },
+    {
+      "case_id": "yaml_explicit_safe",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_safe.fixture",
+      "source_path": "src/parser.py",
+      "target_symbol": "decode",
+      "language": "Python",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "SafeLoader or rebound module identity is not an unsafe PyYAML call"
+      ],
+      "build_context": "Python module inclusion is not established.",
+      "production_test_context": "Synthetic source fixture.",
+      "required_method": "Python AST import and call inspection",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "ground_truth_confidence": "high",
+      "split": "development"
+    },
+    {
+      "case_id": "yaml_explicit_rebound",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_rebound.fixture",
+      "source_path": "src/parser.py",
+      "target_symbol": "decode",
+      "language": "Python",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "SafeLoader or rebound module identity is not an unsafe PyYAML call"
+      ],
+      "build_context": "Python module inclusion is not established.",
+      "production_test_context": "Synthetic source fixture.",
+      "required_method": "Python AST import and call inspection",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "ground_truth_confidence": "high",
+      "split": "development"
     }
   ]
 }

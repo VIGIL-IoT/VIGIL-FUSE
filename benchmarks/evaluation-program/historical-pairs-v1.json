@@ -1,0 +1,51 @@
+{
+  "schema_version": "historical_pairs_v1",
+  "benchmark": "CWE-Bench-Java",
+  "benchmark_manifest": "sources-v2.json",
+  "benchmark_manifest_commit": "afe0ebd0adc237abb46255f9cd479b1d71819136",
+  "evaluation_category": "HISTORICAL_REAL_WORLD",
+  "evaluation_split": "locked",
+  "cases": [
+    {
+      "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+      "source_case_id": "jenkinsci__docker-commons-plugin_CVE-2022-20617_1.17",
+      "repository": "jenkinsci/docker-commons-plugin",
+      "repository_url": "https://github.com/jenkinsci/docker-commons-plugin",
+      "repository_license": "MIT",
+      "cve": "CVE-2022-20617",
+      "cwe": "CWE-78",
+      "affected_versions": "1.17 and earlier",
+      "fixed_version": "1.18",
+      "vulnerable_revision": "7078a70448719715ae2c91b6a7fd718de76cf5a2",
+      "fixed_revision": "c069b79c31c5aa80a01b0c462f0dc6b41751f059",
+      "language": "Java",
+      "ground_truth_confidence": "high",
+      "ground_truth_sources": [
+        "https://www.jenkins.io/security/advisory/2022-01-12/",
+        "https://github.com/iris-sast/cwe-bench-java"
+      ],
+      "changed_source_files": {
+        "vulnerable": [
+          {
+            "path": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java",
+            "sha256": "9609a2410fa4bf0ae560c8dccbd95d2b11674d8dafd123900ea0de1ce327fd4c"
+          }
+        ],
+        "fixed": [
+          {
+            "path": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/DockerRegistryEndpoint.java",
+            "sha256": "ce9c8c8e480a34de7fb7b4b1d0d9222df51687a6c64f81a0bea262cdd640f49a"
+          },
+          {
+            "path": "src/main/java/org/jenkinsci/plugins/docker/commons/credentials/ImageNameValidator.java",
+            "sha256": "764ab3bf0059240795855a224b989e9413b96a4dd475ae0d90d0205d58265721"
+          }
+        ]
+      },
+      "limitations": [
+        "FUSE has no Java semantic command-injection analyzer; static scan outputs cannot be labeled false negatives.",
+        "The fixed revision adds input validation; the pair is used to verify the explicit analysis boundary, not Java detector accuracy."
+      ]
+    }
+  ]
+}

@@ -9,7 +9,12 @@ import pytest
 
 from vigil_fuse.deep_evidence import main
 from vigil_fuse.evidence_graph import EvidenceGraph, identity
-from vigil_fuse.runtime_evidence import add_runtime, ingest_runtime, validate_observation
+from vigil_fuse.runtime_evidence import (
+    add_runtime,
+    bind_execution,
+    ingest_runtime,
+    validate_observation,
+)
 
 
 def metadata(tool: str = "ASan") -> dict:
@@ -139,3 +144,29 @@ def test_future_passive_adapter_and_cli(tmp_path: Path, monkeypatch: pytest.Monk
     imported = json.loads(output.read_text())
     assert imported["observations"][0]["source_location"]["file"] == "main.c"
     assert "RuntimeObservation" in {n["type"] for n in imported["evidence_graph"]["nodes"]}
+
+
+def test_generated_runtime_binding_requires_build_identity_and_exact_location() -> None:
+    row = ingest_runtime((LOGS["ASan"] + FRAME).encode(), metadata())["observations"][0]
+    graph = EvidenceGraph("fixture")
+    location = row["source_location"]
+    target = graph.node("Finding", "static", finding={"location": location, "severity": "medium"})
+    before = copy.deepcopy(graph.nodes[target])
+    execution = {
+        "state": "REPRODUCED",
+        "plan_sha256": "c" * 64,
+        "source_sha256": "d" * 64,
+        "binary_sha256": "b" * 64,
+        "observations": [row],
+    }
+    binding = {key: execution[key] for key in ("plan_sha256", "source_sha256", "binary_sha256")}
+    binding.update(target=target, location=location, artifact="review:explicit-binding")
+    assert bind_execution(graph, execution, binding)
+    assert graph.nodes[target] == before
+    binding["binary_sha256"] = "e" * 64
+    with pytest.raises(ValueError, match="identity"):
+        bind_execution(graph, execution, binding)
+    binding["binary_sha256"] = "b" * 64
+    binding["location"] = {**location, "line": 13}
+    with pytest.raises(ValueError, match="exact"):
+        bind_execution(graph, execution, binding)

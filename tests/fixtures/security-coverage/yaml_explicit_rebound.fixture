@@ -1,0 +1,4 @@
+import yaml as parser
+
+def decode(document, parser):
+    return parser.load(document, Loader=parser.UnsafeLoader)

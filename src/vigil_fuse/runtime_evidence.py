@@ -273,3 +273,57 @@ def add_runtime(
             ],
         )
     return ids
+
+
+def bind_execution(
+    graph: EvidenceGraph, execution: dict[str, Any], binding: dict[str, Any]
+) -> list[str]:
+    """Require an explicit source/build/location binding for generated runtime evidence."""
+    object_fields(
+        binding, {"plan_sha256", "source_sha256", "binary_sha256", "target", "location", "artifact"}
+    )
+    for key in ("plan_sha256", "source_sha256", "binary_sha256"):
+        digest(binding[key])
+        if execution.get(key) != binding[key]:
+            raise ValueError("Runtime binding identity mismatch")
+    if execution.get("state") not in {"RUNTIME_OBSERVED", "REPRODUCED"}:
+        raise ValueError("Runtime binding requires observed evidence")
+    target = graph.nodes.get(binding["target"])
+    if target is None or target["type"] != "Finding":
+        raise ValueError("Runtime binding requires a canonical finding")
+    location = binding["location"]
+    object_fields(location, {"file", "line", "column"})
+    finding_location = target["attributes"].get("finding", {}).get("location")
+    if finding_location != location:
+        raise ValueError("Runtime binding must identify the exact static source location")
+    rows = [
+        row
+        for row in execution["observations"]
+        if row["source_location"] == location
+        and row["process"]["binary_sha256"] == binding["binary_sha256"]
+    ]
+    if not rows:
+        raise ValueError("Runtime binding has no matching observation")
+    document = {
+        "schema_version": "1.0",
+        "status": "completed",
+        "observations": rows,
+        "limitations": [
+            "Explicit reviewed build and source correspondence; no exploitability claim."
+        ],
+    }
+    ids = add_runtime(graph, document)
+    add_runtime(
+        graph,
+        document,
+        [
+            {
+                "observation": node,
+                "target": binding["target"],
+                "artifact": text(binding["artifact"]),
+                "method": "reviewed-exact-source-build-location",
+            }
+            for node in ids
+        ],
+    )
+    return ids

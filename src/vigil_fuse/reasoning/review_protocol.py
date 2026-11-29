@@ -26,6 +26,10 @@ ACTIONS = frozenset(
 )
 
 
+class GroundingError(ValueError):
+    """A structurally valid response cites evidence that was never supplied."""
+
+
 def _array(item: dict[str, Any], limit: int = MAX_ITEMS) -> dict[str, Any]:
     return {"type": "array", "items": item, "maxItems": limit}
 
@@ -124,7 +128,7 @@ def validate_review_response(raw: bytes, packet: dict[str, Any]) -> dict[str, An
     for key in ("evidence_for", "evidence_against"):
         refs = _string_list(value[key], key, MAX_ITEMS)
         if not set(refs) <= evidence_ids:
-            raise ValueError(f"Ungrounded {key} reference")
+            raise GroundingError(f"Ungrounded {key} reference")
     requests = value["requested_context"]
     if not isinstance(requests, list) or len(requests) > 4:
         raise ValueError("Invalid context requests")

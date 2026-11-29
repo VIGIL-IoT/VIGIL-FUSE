@@ -1,0 +1,402 @@
+{
+  "schema_version": "benchmark_sources_v2",
+  "retrieved_at": "2026-11-29T07:50:39+00:00",
+  "sources": [
+    {
+      "benchmark": "sard-juliet",
+      "version": "Juliet 1.3 / SARD suite 116 C-C++ 1.3.1",
+      "source": "https://samate.nist.gov/SARD/",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "Public domain per NIST Juliet guide; recheck archive terms",
+      "evaluation_category": "CONTROLLED_SYNTHETIC",
+      "languages": [
+        "C",
+        "C++",
+        "Java"
+      ],
+      "repository": null,
+      "pinned_commit": null,
+      "case_ids": [],
+      "ground_truth": {
+        "type": "NIST-designated good/bad synthetic tests",
+        "source": "NIST SAMATE Juliet suite records",
+        "confidence": "high for suite labels; synthetic semantics only"
+      },
+      "checksums": {},
+      "metadata_checksum_state": "partial",
+      "checksum_unavailable": [
+        "https://samate.nist.gov/SARD/test-suites?category=SARD+Suites: HTTP 403"
+      ],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "Suite sizes differ by language and version; the NIST catalog shows 64,099 C/C++ and 28,881 Java cases.",
+        "Synthetic control-flow variants do not estimate field prevalence.",
+        "Metadata checksum does not cover an unacquired dataset or target source.",
+        "Some source pages blocked metadata hashing: https://samate.nist.gov/SARD/test-suites?category=SARD+Suites: HTTP 403"
+      ]
+    },
+    {
+      "benchmark": "owasp-java",
+      "version": "1.2",
+      "source": "https://github.com/OWASP-Benchmark/BenchmarkJava",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "GPL-2.0; do not vendor corpus without review",
+      "evaluation_category": "CONTROLLED_SYNTHETIC",
+      "languages": [
+        "Java"
+      ],
+      "repository": "OWASP-Benchmark/BenchmarkJava",
+      "pinned_commit": "10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Official expected-results CSV",
+        "source": "OWASP Benchmark expectedresults-1.2.csv",
+        "confidence": "high for benchmark's intended cases"
+      },
+      "checksums": {
+        "README.md": "c1e28723df337450de95931f87db80a3c54effdb2f01cc06d382b925bce2df7e"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "2,740 Java servlet cases; FUSE has no Java semantic taint analyzer.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "primevul",
+      "version": "v0.1 / paper 2024",
+      "source": "https://github.com/DLVulDet/PrimeVul",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "MIT repository; source-code licenses remain with origin projects",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": "DLVulDet/PrimeVul",
+      "pinned_commit": "6f54687c84947b1d17486495440b37030d147289",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Metadata-enhanced function labels and vulnerable/fixed pairs",
+        "source": "PrimeVul release and 2024 paper",
+        "confidence": "medium; preserve original labels and pair provenance"
+      },
+      "checksums": {
+        "README.md": "ff2b630d652221ae25d9740f01cde8d66823a2d04d868abada591fced39ab2aa"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "The 2024 paper reports 235,768 functions; v0.1 has a distinct metadata-filtered population.",
+        "Function-level labels do not constitute repository-level recall.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "diversevul",
+      "version": "RAID 2023 release",
+      "source": "https://github.com/wagner-group/diversevul",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "NOASSERTION; verify before redistribution",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": "wagner-group/diversevul",
+      "pinned_commit": "50a2c18b810252a79c892d8b5d96cd61a656b2da",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Commit-derived function labels",
+        "source": "DiverseVul release and RAID 2023 paper",
+        "confidence": "low to medium until case-level review"
+      },
+      "checksums": {
+        "README.md": "3c28e12a1e77ecb96c43664506a96a79f570138b716aa7dc9b55fa1e45bca059"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "About 330,492 function records in the paper version; fixing commits can change unrelated functions.",
+        "The authors report label noise; no automatic ground-truth upgrade.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "big-vul",
+      "version": "MSR 2020 release",
+      "source": "https://github.com/ZeoVan/MSR_20_Code_vulnerability_CSV_Dataset",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "NOASSERTION; do not redistribute data pending terms review",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": "ZeoVan/MSR_20_Code_vulnerability_CSV_Dataset",
+      "pinned_commit": "6022ca320b2204baa6ae1ba50e6564b717a8be51",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "CVE-linked patch-derived function labels",
+        "source": "Big-Vul repository and MSR 2020 paper",
+        "confidence": "low to medium until patch and function adjudication"
+      },
+      "checksums": {
+        "README.md": "4f2fdd2ada8a759f574fcf9958034c6bd50df5a486aac96ec4850b1454806124"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "The paper reports 188,636 functions; versions and filters differ.",
+        "Duplicates, class imbalance, and unrelated functions in fixes require control.",
+        "The upstream CSV is very large; no automatic acquisition.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "cvefixes",
+      "version": "v1.0.8, Zenodo record 13118970",
+      "source": "https://zenodo.org/records/13118970",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "MIT collector; verify dataset-record and origin-project terms before acquisition",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "Multi-language"
+      ],
+      "repository": "secureIT-project/CVEfixes",
+      "pinned_commit": "9283b50b3f04e3c5b0a17fc419ab0feea23fc438",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "CVE-to-fix commit/file/function metadata",
+        "source": "CVEfixes project and Zenodo data release",
+        "confidence": "medium at CVE/fix level; lower at changed-function level"
+      },
+      "checksums": {
+        "README.md": "23e117d4a3ed75abbbeb0ead2f11c174eca32dff19dabeb8f0ef563fdc3bac5e",
+        "https://zenodo.org/records/13118970": "d9de99a8119a7e248259679eac36b554064e34180308b44ad7507ca0ff69895d"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "v1.0.8 reports 11,873 CVEs, 12,107 fixing commits and 138,974 functions; original paper release was smaller.",
+        "Do not treat every method touched by a patch as vulnerable.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "jitvul",
+      "version": "ACL 2025 paper",
+      "source": "https://aclanthology.org/2025.acl-long.1490/",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "NOASSERTION; verify artifact and project terms before acquisition",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": null,
+      "pinned_commit": null,
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Vulnerability-introducing and fixing commit pairs",
+        "source": "ACL 2025 JITVul paper and its artifact",
+        "confidence": "medium; retain repository and commit context"
+      },
+      "checksums": {
+        "https://aclanthology.org/2025.acl-long.1490/": "837ee6426e3adb3ec7df6567a9e97293fb41c456c5f2491043c0c71d78bf9298"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "879 CVEs across 91 vulnerability types, represented by paired target functions.",
+        "Function/JIT evaluation is not repository-level vulnerability recall.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "cwe-bench-java",
+      "version": "IRIS dataset snapshot",
+      "source": "https://github.com/iris-sast/cwe-bench-java",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "MIT metadata repository; original project licenses remain applicable",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "Java"
+      ],
+      "repository": "iris-sast/cwe-bench-java",
+      "pinned_commit": "afe0ebd0adc237abb46255f9cd479b1d71819136",
+      "case_ids": [
+        "jenkins-docker-commons-CVE-2022-20617"
+      ],
+      "ground_truth": {
+        "type": "Manually vetted CVEs with buggy/fixed commits and source locations",
+        "source": "CWE-Bench-Java and Jenkins advisory for CVE-2022-20617",
+        "confidence": "high for advisory and fix identity; FUSE coverage unsupported"
+      },
+      "checksums": {
+        "README.md": "d329b6a3344304ced7c6a3cc56cc826c00491683f3bb2fb6c0c50f159ca38822"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "single_case_pilot_metadata",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "120 CVEs across 4 CWEs; benchmark releases/populations must not be mixed.",
+        "JDK/build dependence; FUSE has no Java semantic command-injection analyzer.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "cwe-bench-java-extended",
+      "version": "v1, 2026-02-19",
+      "source": "https://zenodo.org/records/18691625",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "NOASSERTION; verify dataset archive terms",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "Java"
+      ],
+      "repository": null,
+      "pinned_commit": null,
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Manually reviewed repository vulnerabilities",
+        "source": "CWE-Bench-Java-Extended dataset record",
+        "confidence": "medium; independent review still required"
+      },
+      "checksums": {
+        "https://zenodo.org/records/18691625": "406c8dbf8559bc4479ae3e153dacdd8a6b7d224cba3383f19dc14aad1e892a94"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "130 vulnerabilities across 12 CWEs and 103 projects; archive is 1.1 GB.",
+        "Manual, explicit, checksummed acquisition only; never normal CI.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "arvo",
+      "version": "EuroS&P 2026 paper and pinned metadata snapshot required",
+      "source": "https://github.com/n132/ARVO",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "NOASSERTION; check metadata, image, harness, and target licenses separately",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": "n132/ARVO",
+      "pinned_commit": "bc2a373c6b32fb3d9e7f86c516b1844885dcec51",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Historical fuzzing failures with vulnerable/fixed artifacts",
+        "source": "ARVO project and separate ARVO-Meta repository",
+        "confidence": "medium, subject to image digest and reproduction provenance"
+      },
+      "checksums": {
+        "README.md": "784017e62d3cd4f827d125e526fd1f1e2388d53876b26cf62b01d3093701cd5c"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [
+        "https://github.com/n132/ARVO-Meta"
+      ],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "Image tags are mutable and artifacts can be large; no upstream target execution.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "arvo-metadata",
+      "version": "repository metadata snapshot",
+      "source": "https://github.com/n132/ARVO-Meta",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "BSD-2-Clause metadata repository; artifact and target terms remain separate",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": "n132/ARVO-Meta",
+      "pinned_commit": "5c05d205953b5a116444421d7ceeba7df68db3d6",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Historical fuzzing failure metadata",
+        "source": "ARVO-Meta repository",
+        "confidence": "medium, subject to image digest and reproduction provenance"
+      },
+      "checksums": {
+        "README.md": "cc6f7ea3a1d888ed1ee8e6a9036654822762fa4447b18a2d0af088661455291c"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "Metadata does not pin or license every image, harness, or target source.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    },
+    {
+      "benchmark": "magma",
+      "version": "PAMACS 2020 documented release",
+      "source": "https://github.com/HexHive/magma",
+      "source_date": "2026-11-29T07:50:39+00:00",
+      "license": "BSD-3-Clause framework; target components retain their own licenses",
+      "evaluation_category": "HISTORICAL_REAL_WORLD",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "repository": "HexHive/magma",
+      "pinned_commit": "75d1ae7b180443a778b8830c79176ca5f93642ac",
+      "case_ids": [],
+      "ground_truth": {
+        "type": "Front-ported bugs with reach/trigger instrumentation",
+        "source": "Magma project and PAMACS 2020 paper",
+        "confidence": "medium; reached/triggered/detected/reproduced differ"
+      },
+      "checksums": {
+        "README.md": "cd82e4fd3daddbd2f5b9fa0a69c1c43d8d37e4e2206c526467f25dd789401b83"
+      },
+      "metadata_checksum_state": "verified",
+      "checksum_unavailable": [],
+      "related_sources": [],
+      "acquisition_state": "metadata_only",
+      "acquisition": "Explicit manual acquisition only; verify original target licenses and checksums before adapting cases.",
+      "limitations": [
+        "Instrumentation and porting affect behavior; manual target pilot only.",
+        "Metadata checksum does not cover an unacquired dataset or target source."
+      ]
+    }
+  ]
+}

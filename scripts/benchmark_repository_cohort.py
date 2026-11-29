@@ -10,6 +10,8 @@ import json
 import math
 import os
 import platform
+import re
+import shutil
 import statistics
 import subprocess
 import sys
@@ -282,6 +284,7 @@ def _scope_measurement(
     environment: dict[str, str],
     temporary_root: Path,
     psutil: Any,
+    report_root: Path | None = None,
 ) -> dict[str, Any]:
     timings: list[float] = []
     warmup_timings: list[float] = []
@@ -306,6 +309,17 @@ def _scope_measurement(
             continue
         timings.append(observation.elapsed_seconds)
         reports.append(observation.report)
+        if report_root is not None:
+            from vigil_fuse.path_safety import assert_no_path_aliases
+
+            root = report_root.resolve()
+            retained = root / repository["id"] / scan_id / f"run-{index:02d}"
+            assert_no_path_aliases(retained, allow_missing=True)
+            retained = retained.resolve()
+            if not retained.is_relative_to(root):
+                raise RepositoryBenchmarkError("retained report path escapes its report root")
+            retained.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(output, retained)
         return_codes.append(observation.return_code)
         rss_peak_samples.append(observation.peak_process_tree_rss_bytes)
         rss_sample_counts.append(observation.rss_sample_count)
@@ -370,6 +384,7 @@ def run_benchmark(
     repetitions: int = 3,
     timeout_seconds: int = RUN_TIMEOUT_SECONDS,
     sample_interval_ms: int = 20,
+    report_root: Path | None = None,
 ) -> dict[str, Any]:
     if not 0 <= warmups <= 10:
         raise ValueError("warmups must be between 0 and 10")
@@ -388,6 +403,11 @@ def run_benchmark(
         ) from error
     manifest_path = manifest_path.resolve()
     checkouts_root = checkouts_root.resolve()
+    if report_root is not None:
+        from vigil_fuse.path_safety import assert_no_path_aliases
+
+        assert_no_path_aliases(report_root, allow_missing=True)
+        report_root.mkdir(parents=True, exist_ok=False)
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
     repositories = manifest.get("repositories") if isinstance(manifest, dict) else None
@@ -406,12 +426,10 @@ def run_benchmark(
             if not isinstance(repository, dict):
                 raise RepositoryBenchmarkError("manifest repository entries must be objects")
             repository_id = repository.get("id")
-            if (
-                not isinstance(repository_id, str)
-                or not repository_id
-                or Path(repository_id).is_absolute()
+            if not isinstance(repository_id, str) or not re.fullmatch(
+                r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", repository_id
             ):
-                raise RepositoryBenchmarkError("repository IDs must be non-empty relative names")
+                raise RepositoryBenchmarkError("repository IDs must be simple path components")
             checkout = (checkouts_root / repository_id).resolve()
             if not checkout.is_relative_to(checkouts_root) or not checkout.is_dir():
                 raise RepositoryBenchmarkError(f"missing or unsafe checkout for {repository_id}")
@@ -427,8 +445,9 @@ def run_benchmark(
             for scan in scans:
                 if not isinstance(scan, dict) or not isinstance(scan.get("id"), str):
                     raise RepositoryBenchmarkError(f"invalid scan entry for {repository_id}")
-                if Path(scan["id"]).is_absolute() or ".." in Path(scan["id"]).parts:
-                    raise RepositoryBenchmarkError("scan IDs must not escape the temporary output")
+                scan_id = scan["id"]
+                if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", scan_id):
+                    raise RepositoryBenchmarkError("scan IDs must be simple path components")
                 measurements.append(
                     _scope_measurement(
                         repository,
@@ -441,6 +460,7 @@ def run_benchmark(
                         environment=environment,
                         temporary_root=temporary_root,
                         psutil=psutil,
+                        report_root=report_root,
                     )
                 )
 
@@ -507,6 +527,9 @@ def main() -> int:
         "--sample-interval-ms", type=int, default=20, help="process-tree RSS sampling interval"
     )
     parser.add_argument("--output", type=Path, help="write JSON results to this path")
+    parser.add_argument(
+        "--report-root", type=Path, help="retain immutable per-run reports in a new directory"
+    )
     args = parser.parse_args()
     try:
         result = run_benchmark(
@@ -516,6 +539,7 @@ def main() -> int:
             repetitions=args.repetitions,
             timeout_seconds=args.timeout_seconds,
             sample_interval_ms=args.sample_interval_ms,
+            report_root=args.report_root,
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError, RepositoryBenchmarkError) as error:
         print(f"repository benchmark failed: {error}", file=sys.stderr)

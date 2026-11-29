@@ -1,0 +1,35 @@
+{
+  "schema_version": "detector_development_v1",
+  "evaluation_category": "CONTROLLED_SYNTHETIC",
+  "baseline_sha": "98c932cb94c244a36f27e70f8bf84731c57a6b4b",
+  "rule_id": "FUSE-SW003",
+  "rule_version": "1.0.0",
+  "rule_version_after": "1.1.0",
+  "cases": [
+    {
+      "case_id": "yaml_explicit_unsafe",
+      "split": "development",
+      "expected_signal": true,
+      "observed_signal": false,
+      "source_sha256": "6f118388e10869fdb95215bc6d08589da0bdb0759304da82a3fceb8a4ad96c17",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_unsafe.fixture"
+    },
+    {
+      "case_id": "yaml_explicit_safe",
+      "split": "development",
+      "expected_signal": false,
+      "observed_signal": false,
+      "source_sha256": "f8b2776726291ed04f617694d3525683eddaf1522dcdab0c4fb850a2a0b2ddb2",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_safe.fixture"
+    },
+    {
+      "case_id": "yaml_explicit_rebound",
+      "split": "development",
+      "expected_signal": false,
+      "observed_signal": false,
+      "source_sha256": "b9817333564d328511d69600935f4131129a94adaf8f4619866a80a5f04539e0",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_rebound.fixture"
+    }
+  ],
+  "rationale": "Documented PyYAML explicit unsafe Loader semantics; authored transfer controls, not independent accuracy."
+}

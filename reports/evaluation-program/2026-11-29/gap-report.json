@@ -1,0 +1,1112 @@
+{
+  "schema_version": "security_gap_report_v1",
+  "coverage_registry_schema": "security_coverage_registry_v1",
+  "case_count": 29,
+  "gaps": [
+    {
+      "coverage_id": "hardcoded_credentials",
+      "vulnerability_family": "Credential-like literals",
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "selected configuration text"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "native credential rules",
+      "rule_ids": [
+        "FUSE001"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "credential-like assignment or comparison",
+        "selected file content"
+      ],
+      "known_limitations": [
+        "Validity, use, deployment, and runtime access are not established."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE001-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE001-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "credential_signal_positive",
+        "credential_placeholder_negative",
+        "nvidia_style_host_test_signal"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 3,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "private_key_material",
+      "vulnerability_family": "Private-key material",
+      "languages": [
+        "selected text input"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "native private-key marker rule",
+      "rule_ids": [
+        "FUSE002"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "private-key marker in selected text"
+      ],
+      "known_limitations": [
+        "Key validity, deployment, use, and binary-only material are not established."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE002-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE002-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "private_key_marker_positive",
+        "private_key_marker_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "tls_verification_bypass",
+      "vulnerability_family": "TLS verification bypass candidates",
+      "languages": [
+        "C",
+        "C++",
+        "Python"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "native TLS rules",
+      "rule_ids": [
+        "FUSE003"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "recognized verification bypass syntax"
+      ],
+      "known_limitations": [
+        "General control flow and runtime reachability are not proven."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE003-vulnerable.fixture",
+          "FUSE003-python-ast-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE003-secure.fixture",
+          "FUSE003-python-ast-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "tls_bypass_positive",
+        "tls_bypass_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "plaintext_http",
+      "vulnerability_family": "Plaintext HTTP endpoint candidates",
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "selected configuration text"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "native endpoint rule",
+      "rule_ids": [
+        "FUSE004"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "literal plaintext HTTP endpoint"
+      ],
+      "known_limitations": [
+        "Endpoint reachability, credentials, and deployment are not established."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE004-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE004-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "plaintext_http_positive",
+        "plaintext_http_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "plaintext_mqtt",
+      "vulnerability_family": "Plaintext MQTT endpoint candidates",
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "selected configuration text"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "native endpoint rule",
+      "rule_ids": [
+        "FUSE005"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "literal plaintext MQTT endpoint"
+      ],
+      "known_limitations": [
+        "Broker configuration, reachability, and deployment are not established."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE005-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE005-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "plaintext_mqtt_positive",
+        "plaintext_mqtt_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "esp_idf_boot_validation",
+      "vulnerability_family": "ESP-IDF boot-image validation settings",
+      "languages": [
+        "ESP-IDF configuration"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "ESP-IDF configuration rules",
+      "rule_ids": [
+        "FUSE006"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "selected configuration values"
+      ],
+      "known_limitations": [
+        "Effective build configuration and device enforcement require verification."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE006-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE006-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "esp_boot_validation_positive",
+        "esp_boot_validation_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "esp_idf_deep_sleep_validation",
+      "vulnerability_family": "ESP-IDF deep-sleep validation settings",
+      "languages": [
+        "ESP-IDF configuration"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "ESP-IDF configuration rules",
+      "rule_ids": [
+        "FUSE007"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "selected configuration values"
+      ],
+      "known_limitations": [
+        "Effective build configuration and device enforcement require verification."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE007-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE007-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "esp_deep_sleep_positive",
+        "esp_deep_sleep_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "python_subprocess_shell_true",
+      "vulnerability_family": "Python subprocess shell=True candidates",
+      "languages": [
+        "Python"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "Python AST rule",
+      "rule_ids": [
+        "FUSE-SW001"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "recognized subprocess call with shell=True"
+      ],
+      "known_limitations": [
+        "Input taint, call reachability, and runtime exploitability are not established."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE-SW001-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE-SW001-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "python_shell_true_positive",
+        "python_shell_true_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "docker_mutable_image_tag",
+      "vulnerability_family": "Mutable Docker image tag candidates",
+      "languages": [
+        "Dockerfile"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "Dockerfile rule",
+      "rule_ids": [
+        "FUSE-SW002"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "mutable image tag declaration"
+      ],
+      "known_limitations": [
+        "Registry content and runtime image identity are not verified."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE-SW002-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE-SW002-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "docker_mutable_tag_positive",
+        "docker_mutable_tag_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "docker_privileged_user",
+      "vulnerability_family": "Dockerfile root user configuration",
+      "languages": [
+        "Dockerfile"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No effective image-user or deployment privilege analysis",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "effective image user",
+        "orchestrator overrides and runtime context"
+      ],
+      "known_limitations": [
+        "A USER root directive alone does not establish deployed privilege or exploitability."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "docker-config"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "python_unsafe_yaml",
+      "vulnerability_family": "Python unsafe YAML load candidates",
+      "languages": [
+        "Python"
+      ],
+      "current_support_state": "SUPPORTED",
+      "current_analyzer": "Python AST rule",
+      "rule_ids": [
+        "FUSE-SW003"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "recognized unsafe YAML loader call"
+      ],
+      "known_limitations": [
+        "Input trust and runtime reachability are not established."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE-SW003-vulnerable.fixture",
+          "tests/fixtures/security-coverage/yaml_explicit_unsafe.fixture"
+        ],
+        "negative": [
+          "FUSE-SW003-secure.fixture",
+          "tests/fixtures/security-coverage/yaml_explicit_safe.fixture",
+          "tests/fixtures/security-coverage/yaml_explicit_rebound.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "python_yaml_unsafe_positive",
+        "python_yaml_unsafe_negative",
+        "yaml_explicit_unsafe",
+        "yaml_explicit_safe",
+        "yaml_explicit_rebound"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 5,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "python_dynamic_eval",
+      "vulnerability_family": "Python dynamic eval and exec candidates",
+      "languages": [
+        "Python"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "Python AST rule",
+      "rule_ids": [
+        "FUSE-SW004"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "recognized dynamic evaluation call"
+      ],
+      "known_limitations": [
+        "Input control and data flow are not established."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE-SW004-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE-SW004-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "python_dynamic_eval_positive",
+        "python_dynamic_eval_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 2,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "general_command_injection",
+      "vulnerability_family": "General command injection and shell injection",
+      "languages": [
+        "Python"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "selected Python subprocess AST rule",
+      "rule_ids": [
+        "FUSE-SW001"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "supported API call shape",
+        "production and input context for interpretation"
+      ],
+      "known_limitations": [
+        "No general interprocedural taint analysis; other languages and APIs are not covered."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [
+          "FUSE-SW001-vulnerable.fixture"
+        ],
+        "negative": [
+          "FUSE-SW001-secure.fixture"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "python_shell_true_positive",
+        "python_shell_true_negative"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "java_command_injection",
+      "vulnerability_family": "Java command injection",
+      "languages": [
+        "Java"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No Java semantic command-injection analyzer",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "Java source-to-sink semantics",
+        "build and reachability context"
+      ],
+      "known_limitations": [
+        "Generic Java source inventory does not analyze command construction or taint."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "jenkins-docker-commons-CVE-2022-20617-vulnerable",
+        "jenkins-docker-commons-CVE-2022-20617-fixed"
+      ],
+      "locked_benchmark_results": [
+        {
+          "case_id": "jenkins-docker-commons-CVE-2022-20617-vulnerable",
+          "category": "HISTORICAL_REAL_WORLD",
+          "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+          "analysis_status": "unsupported",
+          "outcome": "UNKNOWN",
+          "ground_truth_provenance": "CWE-Bench-Java paired commit and Jenkins advisory 2022-01-12"
+        },
+        {
+          "case_id": "jenkins-docker-commons-CVE-2022-20617-fixed",
+          "category": "HISTORICAL_REAL_WORLD",
+          "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+          "analysis_status": "unsupported",
+          "outcome": "UNKNOWN",
+          "ground_truth_provenance": "CWE-Bench-Java paired commit and Jenkins advisory 2022-01-12"
+        }
+      ],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "dependency_vulnerability_matching",
+      "vulnerability_family": "Dependency inventory and advisory matching",
+      "languages": [
+        "package manifests and SBOM formats"
+      ],
+      "current_support_state": "REQUIRES_EXTERNAL_ANALYZER",
+      "current_analyzer": "Syft, OSV-Scanner, or Trivy when explicitly selected",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "bounded package inventory",
+        "advisory database response"
+      ],
+      "known_limitations": [
+        "Missing tools or databases are unavailable coverage, not a clean result."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "git_history_secret_detection",
+      "vulnerability_family": "Secret exposure in Git history",
+      "languages": [
+        "Git history"
+      ],
+      "current_support_state": "REQUIRES_EXTERNAL_ANALYZER",
+      "current_analyzer": "Gitleaks when explicitly selected",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "available repository history",
+        "Gitleaks result"
+      ],
+      "known_limitations": [
+        "History scan availability and repository depth are reported separately."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "iac_misconfiguration",
+      "vulnerability_family": "Infrastructure-as-code misconfiguration",
+      "languages": [
+        "supported IaC formats"
+      ],
+      "current_support_state": "REQUIRES_EXTERNAL_ANALYZER",
+      "current_analyzer": "Trivy configuration adapter when explicitly selected",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "explicitly selected IaC scope",
+        "Trivy result"
+      ],
+      "known_limitations": [
+        "Only supported formats and selected policy checks are covered."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "cpp_semantic_flows",
+      "vulnerability_family": "C and C++ semantic source-to-sink paths",
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "current_support_state": "EXPERIMENTAL",
+      "current_analyzer": "optional Clang LibTooling observations",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "selected compile database",
+        "Clang AST observations"
+      ],
+      "known_limitations": [
+        "Observations do not create findings by themselves; builds and data flow may be incomplete."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "binary_security_observations",
+      "vulnerability_family": "Binary hardening and cross-reference observations",
+      "languages": [
+        "supported ELF and firmware inputs"
+      ],
+      "current_support_state": "EXPERIMENTAL",
+      "current_analyzer": "optional Ghidra metadata and bounded binary analysis",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "supported binary",
+        "available analyzer",
+        "bounded xref observations"
+      ],
+      "known_limitations": [
+        "Static binary observations do not prove runtime reachability or exploitability."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "firmware_inventory_and_rootfs",
+      "vulnerability_family": "Firmware inventory and root filesystem metadata",
+      "languages": [
+        "supported firmware formats"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "native bounded metadata plus optional Binwalk and Ghidra",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "bounded input inventory",
+        "available extraction-free analyzer observations"
+      ],
+      "known_limitations": [
+        "No general firmware format support, extraction, execution, or device validation."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "hardware_debug_exposure",
+      "vulnerability_family": "Hardware debug and external exposure candidates",
+      "languages": [
+        "KiCad and selected hardware metadata"
+      ],
+      "current_support_state": "EXPERIMENTAL",
+      "current_analyzer": "hardware inventory, netlist, BOM, and reachability candidates",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "explicit hardware artifacts",
+        "operator or build context"
+      ],
+      "known_limitations": [
+        "Net connectivity does not prove population, enclosure access, or runtime exposure."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "rtl_structural_security",
+      "vulnerability_family": "RTL structural security patterns",
+      "languages": [
+        "Verilog",
+        "SystemVerilog"
+      ],
+      "current_support_state": "EXPERIMENTAL",
+      "current_analyzer": "bounded Verilog and SystemVerilog structural checks",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "selected RTL files",
+        "bounded parser observations"
+      ],
+      "known_limitations": [
+        "RTL presence does not establish synthesis, implementation, or circuit behavior."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "cicd_workflow_security",
+      "vulnerability_family": "CI and workflow security configuration",
+      "languages": [
+        "GitHub Actions YAML"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "bounded GitHub Actions static checks",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "workflow files",
+        "bounded permission and expression checks"
+      ],
+      "known_limitations": [
+        "Workflow behavior, third-party action behavior, and deployed secrets are not executed."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "sql_injection",
+      "vulnerability_family": "SQL injection and query construction",
+      "languages": [
+        "Python"
+      ],
+      "current_support_state": "PARTIAL",
+      "current_analyzer": "FUSE native Python AST source-to-sink heuristic",
+      "rule_ids": [
+        "FUSE-SW005"
+      ],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "Common request or console input flows into SQL execution query text"
+      ],
+      "known_limitations": [
+        "Python only; local flow only; aliases, sanitizers, interprocedural flow, database semantics, and other languages are not resolved."
+      ],
+      "recommended_engineering_direction": "Extend the named analyzer only where a reproducible missing context is demonstrated; keep paired negative and contextual fixtures.",
+      "development_fixtures": {
+        "positive": [
+          "sql_injection_concatenated_query.py"
+        ],
+        "negative": [
+          "sql_injection_parameterized_query.py"
+        ],
+        "contextual": []
+      },
+      "benchmark_case_ids": [
+        "sql_injection_python_dynamic_query_positive",
+        "sql_injection_python_parameterized_negative",
+        "sql_injection_c_known_gap"
+      ],
+      "locked_benchmark_results": [],
+      "case_count": 3,
+      "ground_truth_confidence": [
+        "high"
+      ]
+    },
+    {
+      "coverage_id": "path_traversal",
+      "vulnerability_family": "Path traversal and unsafe file access",
+      "languages": [
+        "None claimed"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No general path-sensitive taint analyzer",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "untrusted path source and validated filesystem sink"
+      ],
+      "known_limitations": [
+        "Repository-tool path protections are not product detector coverage."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "unsafe_deserialization",
+      "vulnerability_family": "Unsafe deserialization beyond selected YAML checks",
+      "languages": [
+        "None claimed"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No general pickle or object deserialization analysis",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "untrusted input and deserialization sink"
+      ],
+      "known_limitations": [
+        "The selected YAML rule does not imply support for other serializers."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "ssrf",
+      "vulnerability_family": "Server-side request forgery",
+      "languages": [
+        "None claimed"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No request-destination taint analysis",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "untrusted URL source and network request sink"
+      ],
+      "known_limitations": [
+        "Literal endpoint checks are not SSRF coverage."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "xxe",
+      "vulnerability_family": "XML external entity processing",
+      "languages": [
+        "None claimed"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No general XML parser configuration analyzer",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "XML parser configuration and untrusted document input"
+      ],
+      "known_limitations": [
+        "XML safety utilities protect FUSE inputs and are not target-code detection."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "authorization_logic",
+      "vulnerability_family": "Authentication and authorization logic flaws",
+      "languages": [
+        "None claimed"
+      ],
+      "current_support_state": "NOT_SUPPORTED",
+      "current_analyzer": "No general authorization policy or control-flow analysis",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "identity, policy decision, and protected operation flow"
+      ],
+      "known_limitations": [
+        "Configuration presence does not establish correct authorization behavior."
+      ],
+      "recommended_engineering_direction": "Do not score this family as a miss; define a bounded analyzer and controls before claiming coverage.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    },
+    {
+      "coverage_id": "runtime_exploitability",
+      "vulnerability_family": "Runtime exploitability and physical reachability",
+      "languages": [
+        "Target runtime and device"
+      ],
+      "current_support_state": "REQUIRES_RUNTIME_EVIDENCE",
+      "current_analyzer": "External lab, device, or operator validation",
+      "rule_ids": [],
+      "known_false_positive_cases": [],
+      "known_false_negative_cases": [],
+      "unresolved_false_positive_candidates": [],
+      "unresolved_false_negative_candidates": [],
+      "missing_evidence_types": [
+        "authorized runtime or physical test observations"
+      ],
+      "known_limitations": [
+        "FUSE does not execute target firmware or validate physical devices."
+      ],
+      "recommended_engineering_direction": "Maintain this scoped behavior and seek independent locked cases before increasing maturity.",
+      "development_fixtures": {
+        "positive": [],
+        "negative": [],
+        "contextual": []
+      },
+      "benchmark_case_ids": [],
+      "locked_benchmark_results": [],
+      "case_count": 0,
+      "ground_truth_confidence": []
+    }
+  ],
+  "limitations": [
+    "A detector signal is not a vulnerability adjudication.",
+    "Only explicitly supported, ground-truthed locked cases can contribute confusion outcomes.",
+    "Empty false-positive or false-negative lists mean none were recorded in this corpus, not that none exist."
+  ]
+}
