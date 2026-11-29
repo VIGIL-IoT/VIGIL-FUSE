@@ -1,0 +1,97 @@
+{
+  "schema_version": "rc1_campaign_final_validation_v1",
+  "created_on": "2026-11-30",
+  "environment": {
+    "platform": "Windows 11",
+    "python_version": "3.14.7",
+    "source_import": "PYTHONPATH=src",
+    "git_environment_note": "The test process removed an incomplete GIT_CONFIG_COUNT override. No Git config values were recorded."
+  },
+  "tests": {
+    "focused_command": "python -m pytest tests/test_rule_execution.py tests/test_scanner_reporting.py -q",
+    "focused_result": "58 passed, 12 subtests passed, 1 existing anyio deprecation warning",
+    "full_command": "python -m pytest -q",
+    "full_result": "1003 passed, 14 skipped, 271 subtests passed, 1 existing anyio deprecation warning",
+    "coverage_command": "python -m coverage run -m pytest -q",
+    "coverage_test_result": "1003 passed, 14 skipped, 271 subtests passed, 1 existing anyio deprecation warning",
+    "coverage_report_command": "python -m coverage report -m --fail-under=75",
+    "coverage_total_percent": 77,
+    "coverage_threshold_percent": 75,
+    "coverage_exit_code": 0,
+    "initial_full_run_environment_failure": {
+      "failed_tests": 5,
+      "cause": "Git subprocesses failed before test logic because the inherited environment declared GIT_CONFIG_COUNT while GIT_CONFIG_VALUE_0 was empty.",
+      "resolution": "Removed GIT_CONFIG_COUNT for the test process and reran the full suite; no product code change was made."
+    }
+  },
+  "quality_gates": {
+    "ruff_check": {
+      "command": "python -m ruff check src tests scripts",
+      "result": "PASS"
+    },
+    "ruff_format": {
+      "command": "python -m ruff format --check src tests scripts",
+      "result": "PASS",
+      "files_checked": 289
+    },
+    "mypy": {
+      "command": "python -m mypy",
+      "result": "PASS",
+      "source_files": 149
+    },
+    "documentation_validation": {
+      "command": "python scripts/validate_docs.py",
+      "result": "PASS",
+      "markdown_files": 164
+    }
+  },
+  "package_build": {
+    "command": "python -m build --outdir <external-temp-dist> <isolated-git-archive-source>",
+    "result": "PASS",
+    "campaign_commit": "ad0315ac1eafb8cc1579877ef1ec6395846a96a0",
+    "candidate_code_commit": "2979f58eba17ae1bb45f57f132353e4804648915",
+    "isolated_build_backend": "setuptools 84.2.1",
+    "version": "0.6.0rc1",
+    "wheel": {
+      "filename": "vigil_fuse-0.6.0rc1-py3-none-any.whl",
+      "sha256": "8e661a93bb1b55f13607e1b9365c633abfe281179c6ddaf6f8fd7f0db724704a",
+      "bytes": 527938
+    },
+    "sdist": {
+      "filename": "vigil_fuse-0.6.0rc1.tar.gz",
+      "sha256": "04d2023defc6eaf83f5093e3a5e70c8cd774a78f293f0d34c2333f1e7415aa7f",
+      "bytes": 625091
+    },
+    "twine_check": {
+      "command": "python -m twine check <candidate-wheel> <candidate-sdist>",
+      "result": "PASS"
+    },
+    "published": false
+  },
+  "local_candidate_wheel_smoke": {
+    "environment": "new external virtual environment; local unpublished wheel; no dependencies installed from network",
+    "pip_install": "PASS",
+    "pip_check": "PASS",
+    "cli_version": "FUSE 0.6.0rc1",
+    "bandit_pinned_scan": "58 findings, 212/213 files scanned, partial input coverage, no failed analyzers",
+    "source_vs_wheel_parity": "PASS"
+  },
+  "self_scan": {
+    "target": "same current campaign branch checkout",
+    "rc1_public_pypi": "846 files scanned, 13 findings, report schema valid",
+    "candidate_source": "846 files scanned, 13 findings, report schema valid",
+    "findings_and_fingerprints_equal": true,
+    "coverage_equal": true
+  },
+  "campaign_parity": {
+    "pypi_rc1_vs_tag": "PASS",
+    "second_clean_pypi_install": "PASS",
+    "determinism_subset": "PASS",
+    "report_schema_bundles": "50/50 valid"
+  },
+  "publication_boundary": {
+    "stable_0_6_0_created": false,
+    "rc2_created": false,
+    "candidate_wheel_uploaded": false
+  }
+}

@@ -11,7 +11,6 @@ from pathlib import Path
 import platform
 import re
 import subprocess
-import sys
 import time
 
 from jsonschema import Draft202012Validator
@@ -42,7 +41,9 @@ def scan_runtime_from_log(path: Path) -> float | None:
 
 def write_results(path: Path, document: dict) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.write_text(
+        json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     os.replace(temporary, path)
 
 
@@ -106,14 +107,21 @@ def prepare_checkout(repository: dict, checkout: Path, workspace: Path) -> None:
             timeout=30,
             env=env,
         )
-    origin = git(checkout, ["remote", "get-url", "origin"], env, hooks) if git(
-        checkout, ["remote"], env, hooks
-    ) else None
+    origin = (
+        git(checkout, ["remote", "get-url", "origin"], env, hooks)
+        if git(checkout, ["remote"], env, hooks)
+        else None
+    )
     if origin is None:
         git(checkout, ["remote", "add", "origin", remote], env, hooks)
     elif origin != remote:
         raise RuntimeError("Existing checkout origin does not match the frozen public repository")
-    git(checkout, ["fetch", "--no-tags", "--depth=1", "--filter=blob:none", "origin", commit], env, hooks)
+    git(
+        checkout,
+        ["fetch", "--no-tags", "--depth=1", "--filter=blob:none", "origin", commit],
+        env,
+        hooks,
+    )
     git(checkout, ["checkout", "--detach", commit], env, hooks)
     if git(checkout, ["rev-parse", "HEAD"], env, hooks) != commit:
         raise RuntimeError("Fetched checkout does not match the frozen commit SHA")
@@ -128,8 +136,7 @@ def report_record(report: dict) -> dict:
         for item in findings
     )
     rule_counts = Counter(
-        item.get("rule_id", "unknown") if isinstance(item, dict) else "unknown"
-        for item in findings
+        item.get("rule_id", "unknown") if isinstance(item, dict) else "unknown" for item in findings
     )
     analyzer_counts = Counter(
         item.get("analyzer", "unknown") if isinstance(item, dict) else "unknown"
@@ -192,13 +199,17 @@ def report_record(report: dict) -> dict:
         "finding_counts_by_rule": dict(sorted(rule_counts.items())),
         "finding_counts_by_analyzer": dict(sorted(analyzer_counts.items())),
         "finding_identity_sha256": identity_hash,
-        "discovery_complete": coverage.get("discovery_complete") if isinstance(coverage, dict) else None,
+        "discovery_complete": coverage.get("discovery_complete")
+        if isinstance(coverage, dict)
+        else None,
         "limits_reached": coverage.get("limits_reached", []) if isinstance(coverage, dict) else [],
         "support": support,
         "project_identity": {
             key: identity.get(key)
             for key in ("primary_type", "subtype", "confidence", "evidence_score", "complete")
-        } if isinstance(identity, dict) else None,
+        }
+        if isinstance(identity, dict)
+        else None,
         "detected_languages": languages,
         "analyzer_status_counts": dict(sorted(analyzer_status_counts.items())),
         "analyzers": [
@@ -229,8 +240,7 @@ def validate_reports(output: Path, schema_path: Path) -> tuple[dict | None, dict
         errors = list(validator.iter_errors(report))
         validity["schema_error_count"] = len(errors)
         validity["schema_error_paths"] = [
-            "/" + "/".join(str(part) for part in error.absolute_path)
-            for error in errors[:10]
+            "/" + "/".join(str(part) for part in error.absolute_path) for error in errors[:10]
         ]
         validity["json_schema_valid"] = not errors
     except (OSError, UnicodeError, ValueError, TypeError):
@@ -269,14 +279,39 @@ def validate_reports(output: Path, schema_path: Path) -> tuple[dict | None, dict
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run pinned, passive FUSE RC1 scans.")
-    parser.add_argument("--workspace", required=True, type=Path, help="external directory for target checkouts and raw reports")
-    parser.add_argument("--fuse-cli", required=True, type=Path, help="vigil-fuse executable from the isolated public PyPI RC1 environment")
-    parser.add_argument("--report-schema", required=True, type=Path, help="fuse-report schema bundled in the public RC1 wheel")
+    parser.add_argument(
+        "--workspace",
+        required=True,
+        type=Path,
+        help="external directory for target checkouts and raw reports",
+    )
+    parser.add_argument(
+        "--fuse-cli",
+        required=True,
+        type=Path,
+        help="vigil-fuse executable from the isolated public PyPI RC1 environment",
+    )
+    parser.add_argument(
+        "--report-schema",
+        required=True,
+        type=Path,
+        help="fuse-report schema bundled in the public RC1 wheel",
+    )
     parser.add_argument("--ids", nargs="*", help="optional repository IDs to run")
     parser.add_argument("--limit", type=int, help="maximum new repositories to attempt")
-    parser.add_argument("--max-scan-seconds", type=int, help="override the manifest scan-time limit for a supplemental run")
-    parser.add_argument("--process-timeout-seconds", type=int, help="override the outer CLI process timeout")
-    parser.add_argument("--rerun", action="store_true", help="append another attempt even when the latest scan completed")
+    parser.add_argument(
+        "--max-scan-seconds",
+        type=int,
+        help="override the manifest scan-time limit for a supplemental run",
+    )
+    parser.add_argument(
+        "--process-timeout-seconds", type=int, help="override the outer CLI process timeout"
+    )
+    parser.add_argument(
+        "--rerun",
+        action="store_true",
+        help="append another attempt even when the latest scan completed",
+    )
     args = parser.parse_args()
 
     workspace = args.workspace.expanduser().resolve()
@@ -385,13 +420,24 @@ def main() -> int:
             prepare_checkout(repository, checkout, workspace)
             stage = "fuse_scan"
             command = [
-                str(args.fuse_cli), "scan", str(checkout),
-                "--target-label", repository["repository"],
-                "--profile", repository.get("profile", "generic"),
-                "--no-sbom", "--no-vulnerabilities", "--no-firmware", "--no-ghidra",
-                "--no-git-history", "--no-offline-vulnerabilities", "--no-network",
-                "--max-scan-seconds", str(max_scan_seconds),
-                "--output-dir", str(output_base),
+                str(args.fuse_cli),
+                "scan",
+                str(checkout),
+                "--target-label",
+                repository["repository"],
+                "--profile",
+                repository.get("profile", "generic"),
+                "--no-sbom",
+                "--no-vulnerabilities",
+                "--no-firmware",
+                "--no-ghidra",
+                "--no-git-history",
+                "--no-offline-vulnerabilities",
+                "--no-network",
+                "--max-scan-seconds",
+                str(max_scan_seconds),
+                "--output-dir",
+                str(output_base),
             ]
             cli_start_clock = time.perf_counter()
             completed = subprocess.run(
@@ -410,10 +456,17 @@ def main() -> int:
                 completed.stdout + completed.stderr, encoding="utf-8"
             )
             report, validity = validate_reports(output_base, schema_path)
-            reports_valid = all(validity[key] for key in (
-                "json_parses", "json_schema_valid", "sarif_parses",
-                "sarif_structure_valid", "text_valid", "provenance_parses"
-            ))
+            reports_valid = all(
+                validity[key]
+                for key in (
+                    "json_parses",
+                    "json_schema_valid",
+                    "sarif_parses",
+                    "sarif_structure_valid",
+                    "text_valid",
+                    "provenance_parses",
+                )
+            )
             if reports_valid and return_code == 0:
                 outcome = "COMPLETED"
             elif reports_valid and return_code == 2 and isinstance(report, dict):
@@ -433,8 +486,14 @@ def main() -> int:
                 if not partial:
                     failure_kind = "nonzero_cli_exit_without_partial_coverage"
             elif return_code is not None:
-                outcome = "INVALID_REPORT" if report is not None and not reports_valid else "FAILED_WITH_VALID_REPORT"
-                failure_kind = "report_validation_failed" if not reports_valid else "nonzero_cli_exit"
+                outcome = (
+                    "INVALID_REPORT"
+                    if report is not None and not reports_valid
+                    else "FAILED_WITH_VALID_REPORT"
+                )
+                failure_kind = (
+                    "report_validation_failed" if not reports_valid else "nonzero_cli_exit"
+                )
         except subprocess.TimeoutExpired as error:
             timed_out = True
             outcome = "TIMED_OUT"
@@ -454,9 +513,7 @@ def main() -> int:
             outcome = "FAILED"
             detail = str(error).replace(str(workspace), "<campaign-workspace>")
             detail = detail.replace(str(root), "<repository>")[:1000]
-            (output_base / "scan.log").write_text(
-                f"{failure_kind}: {detail}\n", encoding="utf-8"
-            )
+            (output_base / "scan.log").write_text(f"{failure_kind}: {detail}\n", encoding="utf-8")
         finished = utc_now()
         metrics = report_record(report) if isinstance(report, dict) else None
         log_scan_runtime = scan_runtime_from_log(output_base / "scan.log")
@@ -489,7 +546,9 @@ def main() -> int:
             "runtime_seconds": scan_runtime if scan_runtime is not None else cli_process_seconds,
             "cli_process_seconds": cli_process_seconds,
             "attempt_elapsed_seconds": attempt_elapsed,
-            "preparation_seconds": round(max(0.0, attempt_elapsed - (cli_process_seconds or 0.0)), 3),
+            "preparation_seconds": round(
+                max(0.0, attempt_elapsed - (cli_process_seconds or 0.0)), 3
+            ),
             "max_scan_seconds": max_scan_seconds,
             "outer_process_timeout_seconds": process_timeout_seconds,
             "exit_code": return_code,

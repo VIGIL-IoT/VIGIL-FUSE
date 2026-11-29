@@ -1,30 +1,540 @@
 {
-  "schema_version": "provisional_machine_review_v1",
-  "review_status": "PARTIAL_COHORT",
+  "schema_version": "provisional_machine_review_v2",
+  "created_on": "2026-11-30",
+  "review_status": "COMPLETE_COHORT_GROUPED_UNADJUDICATED",
   "canonical_adjudication": false,
   "human_adjudications": [],
   "field_accuracy_claim": false,
+  "release_candidate": {
+    "tag": "v0.6.0-rc1",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "pypi_version": "0.6.0rc1",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0"
+  },
+  "method": "Grouped first valid public PyPI RC1 baseline reports by repository, rule, severity, and safe location metadata. No evidence or source snippets were copied. FUSE002 paths and contents were not inspected in this review. Labels are provisional and require human adjudication.",
   "repositories_reviewed": [
-    "pallets/flask",
-    "psf/requests",
-    "yaml/pyyaml",
-    "encode/httpx",
+    "BurntSushi/ripgrep",
     "DaveGamble/cJSON",
-    "libexpat/libexpat",
+    "FreeRTOS/FreeRTOS-Kernel",
+    "FreeRTOS/FreeRTOS-Plus-TCP",
+    "PyCQA/bandit",
+    "RIOT-OS/RIOT",
+    "actions/runner-images",
+    "actions/toolkit",
+    "apache/commons-io",
+    "apache/commons-lang",
+    "caddyserver/caddy",
+    "clap-rs/clap",
+    "docker-library/official-images",
+    "docker/awesome-compose",
+    "docker/compose",
+    "eclipse-threadx/threadx",
+    "encode/httpx",
+    "esphome/esphome",
+    "expressjs/express",
+    "fastapi/fastapi",
+    "fastify/fastify",
     "fmtlib/fmt",
+    "go-chi/chi",
+    "golangci/golangci-lint",
     "google/googletest",
+    "gorilla/mux",
+    "hathach/tinyusb",
+    "jenkinsci/docker-commons-plugin",
+    "kubernetes-sigs/kind",
+    "kubernetes-sigs/kustomize",
+    "libexpat/libexpat",
     "littlefs-project/littlefs",
     "micropython/micropython",
-    "hathach/tinyusb",
-    "FreeRTOS/FreeRTOS-Kernel",
-    "eclipse-threadx/threadx",
-    "gorilla/mux",
-    "RIOT-OS/RIOT"
+    "ninja-build/ninja",
+    "opencontainers/runc",
+    "openthread/openthread",
+    "pallets/flask",
+    "platformio/platformio-core",
+    "psf/requests",
+    "pypa/pip",
+    "python-poetry/poetry",
+    "raspberrypi/pico-sdk",
+    "rust-lang/rustlings",
+    "serde-rs/serde",
+    "step-security/harden-runner",
+    "sveltejs/svelte",
+    "testcontainers/testcontainers-python",
+    "tokio-rs/tokio",
+    "vuejs/core",
+    "yaml/pyyaml"
   ],
-  "findings_reviewed_provisionally": 80,
+  "findings_reviewed_provisionally": 507,
+  "provisional_occurrences_by_disposition": {
+    "EXPECTED_SIGNAL_NOT_VULNERABILITY": 66,
+    "LIKELY_FALSE_POSITIVE": 54,
+    "LIKELY_VALID_SIGNAL": 57,
+    "NEEDS_HUMAN_REVIEW": 330
+  },
   "records": [
     {
+      "repository": "actions/toolkit",
+      "repository_id": "actions-toolkit",
+      "commit_sha": "0c3a9c332b678ff1e776f93d728a4ad279803abe",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 9,
+      "locations": [
+        "packages/artifact/__tests__/delete-artifacts.test.ts:33",
+        "packages/artifact/__tests__/download-artifact.test.ts:46",
+        "packages/artifact/__tests__/get-artifact.test.ts:27",
+        "packages/artifact/__tests__/list-artifacts.test.ts:54",
+        "packages/attest/__tests__/sign.test.ts:38",
+        "packages/http-client/__tests__/auth.test.ts:33",
+        "packages/http-client/__tests__/auth.test.ts:56",
+        "packages/tool-cache/__tests__/manifest.test.ts:14",
+        "packages/tool-cache/__tests__/tool-cache.test.ts:179"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 9
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "docker/awesome-compose",
+      "repository_id": "awesome-compose",
+      "commit_sha": "503c0dcef31b07fb77b2d4c5556bfafdf86f4f1a",
+      "rule_id": "FUSE004",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        "react-express-mongodb/frontend/package.json:30"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Plain HTTP configuration was reported. Reachability, environment, and whether the endpoint is intentionally local or test-only were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "PyCQA/bandit",
+      "repository_id": "bandit",
+      "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": [
+        "examples/multiline_statement.py:3",
+        "examples/multiline_statement.py:8"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "PyCQA/bandit",
+      "repository_id": "bandit",
+      "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 11,
+      "locations": [
+        "examples/hardcoded-passwords.py:14",
+        "examples/hardcoded-passwords.py:26",
+        "examples/hardcoded-passwords.py:33",
+        "examples/hardcoded-passwords.py:38",
+        "examples/hardcoded-passwords.py:4",
+        "examples/hardcoded-passwords.py:46",
+        "examples/hardcoded-passwords.py:50",
+        "examples/hardcoded-passwords.py:62",
+        "examples/hardcoded-passwords.py:66",
+        "examples/hardcoded-passwords.py:8",
+        "examples/pyghmi.py:5"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 11
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "PyCQA/bandit",
+      "repository_id": "bandit",
+      "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 20,
+      "locations": [
+        "bandit/plugins/crypto_request_no_cert_validation.py:26",
+        "bandit/plugins/crypto_request_no_cert_validation.py:31",
+        "examples/requests-ssl-verify-disabled.py:10",
+        "examples/requests-ssl-verify-disabled.py:12",
+        "examples/requests-ssl-verify-disabled.py:14",
+        "examples/requests-ssl-verify-disabled.py:16",
+        "examples/requests-ssl-verify-disabled.py:18",
+        "examples/requests-ssl-verify-disabled.py:22",
+        "examples/requests-ssl-verify-disabled.py:24",
+        "examples/requests-ssl-verify-disabled.py:26",
+        "examples/requests-ssl-verify-disabled.py:28",
+        "examples/requests-ssl-verify-disabled.py:30"
+      ],
+      "locations_omitted": 8,
+      "path_context_counts": {
+        "other": 20
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "caddyserver/caddy",
+      "repository_id": "caddy",
+      "commit_sha": "679806f92d49e5b494200f2e90a93f228203a418",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 6,
+      "locations": [
+        "caddyconfig/caddyfile/parse.go:553",
+        "caddyconfig/httpcaddyfile/httptype.go:1757",
+        "modules/caddyhttp/caddyauth/basicauth_test.go:94",
+        "modules/caddyhttp/caddyauth/hashes_test.go:188",
+        "modules/caddyhttp/matchers.go:1854",
+        "modules/caddyhttp/reverseproxy/selectionpolicies_test.go:972"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 6
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "caddyserver/caddy",
+      "repository_id": "caddy",
+      "commit_sha": "679806f92d49e5b494200f2e90a93f228203a418",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 1,
+      "locations": [
+        "caddytest/caddytest.go:360"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "DaveGamble/cJSON",
+      "repository_id": "cjson",
+      "commit_sha": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 2,
+      "locations": [
+        ".github/workflows/ci-fuzz.yml:13",
+        ".github/workflows/ci-fuzz.yml:8"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 2
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "apache/commons-lang",
+      "repository_id": "commons-lang",
+      "commit_sha": "150202040e2eec357c7153f9e027fbde4a0d3daa",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 5,
+      "locations": [
+        "src/main/java/org/apache/commons/lang3/SystemProperties.java:399",
+        "src/test/java/org/apache/commons/lang3/builder/ReflectionToStringBuilderExcludeTest.java:42",
+        "src/test/java/org/apache/commons/lang3/builder/ReflectionToStringBuilderExcludeTest.java:44",
+        "src/test/java/org/apache/commons/lang3/builder/ReflectionToStringBuilderExcludeTest.java:46",
+        "src/test/java/org/apache/commons/lang3/builder/ReflectionToStringBuilderExcludeTest.java:48"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1,
+        "test": 4
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "jenkinsci/docker-commons-plugin",
+      "repository_id": "docker-commons-plugin",
+      "commit_sha": "289085ab6896f6214b798e28e72561ba7862cf76",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": [
+        "src/test/resources/org/jenkinsci/plugins/docker/commons/casc_bare.yaml:7",
+        "src/test/resources/org/jenkinsci/plugins/docker/commons/casc_symbols.yaml:7"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "test": 2
+      },
+      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
+      "confidence": "low",
+      "reason": "All grouped matches are in test, example, or documentation paths; literal validity and inclusion in shipped artifacts remain unverified.",
+      "human_review_required": true
+    },
+    {
+      "repository": "docker/compose",
+      "repository_id": "docker-compose",
+      "commit_sha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 1,
+      "locations": [
+        ".github/workflows/docs-upstream.yml:41"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 1
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "docker/compose",
+      "repository_id": "docker-compose",
+      "commit_sha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+      "rule_id": "FUSE-SW002",
+      "severity": "low",
+      "occurrences": 1,
+      "locations": [
+        "internal/e2e/testdata/TestPublishBuildOnly/Dockerfile:1"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "An explicit mutable latest tag is a reproducibility and supply-chain hygiene signal, not proof that a vulnerable image was used.",
+      "human_review_required": true
+    },
+    {
+      "repository": "docker/compose",
+      "repository_id": "docker-compose",
+      "commit_sha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 12,
+      "locations": [
+        "internal/e2e/testdata/TestSecretFromEnv/secret.env:1",
+        "internal/e2e/testdata/TestSecretFromInclude/secret.env:1",
+        "internal/publish/publish_test.go:357",
+        "internal/publish/publish_test.go:485",
+        "internal/publish/publish_test.go:500",
+        "internal/publish/publish_test.go:515",
+        "internal/registry/desktop_test.go:147",
+        "internal/registry/desktop_test.go:151",
+        "internal/registry/desktop_test.go:429",
+        "internal/registry/desktop_test.go:86",
+        "internal/registry/desktop_test.go:90",
+        "internal/registry/desktop_test.go:94"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 12
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "esphome/esphome",
+      "repository_id": "esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 29,
+      "locations": [
+        "esphome/__main__.py:1809",
+        "esphome/__main__.py:1810",
+        "esphome/bundle.py:57",
+        "esphome/components/lvgl/defines.py:813",
+        "esphome/components/store_yaml/__init__.py:39",
+        "esphome/const.py:1486",
+        "esphome/const.py:707",
+        "esphome/core/log.h:56",
+        "esphome/core/log.h:57",
+        "esphome/wizard.py:179",
+        "esphome/wizard.py:190",
+        "esphome/wizard.py:199"
+      ],
+      "locations_omitted": 17,
+      "path_context_counts": {
+        "other": 24,
+        "test": 5
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "esphome/esphome",
+      "repository_id": "esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 6,
+      "locations": [
+        ".agents/skills/hardware-test/scripts/https_idf/stall.py:15",
+        ".agents/skills/hardware-test/scripts/https_idf/stall.py:16",
+        "esphome/components/http_request/http_request_arduino.cpp:82",
+        "esphome/mqtt.py:218",
+        "esphome/mqtt.py:89",
+        "esphome/mqtt.py:90"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 6
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "expressjs/express",
+      "repository_id": "express",
+      "commit_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 6,
+      "locations": [
+        "examples/auth/index.js:25",
+        "examples/auth/index.js:50",
+        "examples/cookie-sessions/index.js:13",
+        "examples/mvc/index.js:43",
+        "examples/session/index.js:19",
+        "examples/session/redis.js:23"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 6
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "fastapi/fastapi",
+      "repository_id": "fastapi",
+      "commit_sha": "05e6df7e906c3decba377c37548019973f40bf15",
+      "rule_id": "FUSE-SW003",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": [
+        "scripts/docs.py:105",
+        "scripts/docs.py:319"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "An unsafe YAML loading call was reported. Input provenance and runtime reachability were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "fastapi/fastapi",
+      "repository_id": "fastapi",
+      "commit_sha": "05e6df7e906c3decba377c37548019973f40bf15",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 26,
+      "locations": [
+        "docs_src/app_testing/app_b/main.py:6",
+        "docs_src/app_testing/app_b_non_an/main.py:4",
+        "docs_src/bigger_applications/app/dependencies.py:12",
+        "docs_src/security/tutorial004.py:13",
+        "docs_src/security/tutorial004.py:136",
+        "docs_src/security/tutorial004_non_an.py:12",
+        "docs_src/security/tutorial004_non_an.py:133",
+        "docs_src/security/tutorial005.py:163",
+        "docs_src/security/tutorial005.py:17",
+        "docs_src/security/tutorial005_non_an.py:16",
+        "docs_src/security/tutorial005_non_an.py:162",
+        "tests/test_response_model_as_return_annotation.py:195"
+      ],
+      "locations_omitted": 14,
+      "path_context_counts": {
+        "other": 11,
+        "test": 15
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "fastify/fastify",
+      "repository_id": "fastify",
+      "commit_sha": "804b8d601d80aefe844f2a43e020a9c1c7310d7e",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 28,
+      "locations": [
+        "test/constrained-routes.test.js:1008",
+        "test/constrained-routes.test.js:1051",
+        "test/constrained-routes.test.js:1060",
+        "test/constrained-routes.test.js:1105",
+        "test/constrained-routes.test.js:1114",
+        "test/constrained-routes.test.js:134",
+        "test/constrained-routes.test.js:143",
+        "test/constrained-routes.test.js:209",
+        "test/constrained-routes.test.js:218",
+        "test/constrained-routes.test.js:284",
+        "test/constrained-routes.test.js:328",
+        "test/constrained-routes.test.js:782"
+      ],
+      "locations_omitted": 16,
+      "path_context_counts": {
+        "other": 28
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
       "repository": "pallets/flask",
+      "repository_id": "flask",
       "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
       "rule_id": "FUSE001",
       "severity": "medium",
@@ -33,197 +543,749 @@
         "tests/static/config.toml:2",
         "tests/test_basic.py:415",
         "tests/test_config.py:11",
-        "tests/test_config.py:15",
         "tests/test_config.py:120",
         "tests/test_config.py:124",
         "tests/test_config.py:137",
+        "tests/test_config.py:15",
         "tests/test_reqctx.py:215"
       ],
-      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
-      "reason": "All matches are under test paths. Their values and deployment relevance were not adjudicated.",
-      "human_review_required": true
-    },
-    {
-      "repository": "yaml/pyyaml",
-      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
-      "rule_id": "FUSE001",
-      "severity": "medium",
-      "occurrences": 1,
-      "locations": ["lib/yaml/parser.py:222"],
-      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
-      "reason": "The match is a parser token-name comparison against the YAML format label, not a credential assignment.",
-      "root_cause_hypothesis": "Credential-name matching treats a generic parser token field as a secret-bearing identifier.",
-      "human_review_required": true
-    },
-    {
-      "repository": "yaml/pyyaml",
-      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
-      "rule_id": "FUSE-SW003",
-      "severity": "medium",
-      "occurrences": 1,
-      "locations": ["tests/legacy_tests/test_recursive.py:35"],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1,
+        "test": 7
+      },
       "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "The match is in a legacy test file. The campaign did not execute or adjudicate the test context.",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
       "human_review_required": true
-    },
-    {
-      "repository": "encode/httpx",
-      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-      "rule_id": "FUSE003",
-      "severity": "high",
-      "occurrences": 2,
-      "locations": ["httpx/_config.py:43", "httpx/_config.py:44"],
-      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
-      "reason": "These lines implement the explicit verify=False opt-out path. This does not show that an HTTPX consumer selects that path.",
-      "root_cause_hypothesis": "A source-level TLS bypass signal lacks caller reachability and default-configuration context.",
-      "human_review_required": true
-    },
-    {
-      "repository": "encode/httpx",
-      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-      "rule_id": "FUSE001",
-      "severity": "medium",
-      "occurrences": 24,
-      "locations_summary": "All findings are in tests/client/test_auth.py, tests/models/test_url.py, or tests/test_auth.py.",
-      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
-      "reason": "Matches are confined to tests. The campaign did not validate the literal values or their production use.",
-      "human_review_required": true
-    },
-    {
-      "repository": "DaveGamble/cJSON",
-      "commit_sha": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
-      "rule_id": "FUSE-GHA-002",
-      "severity": "info",
-      "occurrences": 2,
-      "locations": [".github/workflows/ci-fuzz.yml:8", ".github/workflows/ci-fuzz.yml:13"],
-      "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "The workflow contains action references to floating branches. This is a configuration-hardening signal, not evidence of a vulnerability.",
-      "human_review_required": false
     },
     {
       "repository": "fmtlib/fmt",
+      "repository_id": "fmt",
       "commit_sha": "eff23ba49edc3346823ceaecd4b1dde164371544",
       "rule_id": "FUSE001",
       "severity": "medium",
       "occurrences": 1,
-      "locations": ["support/docopt.py:415"],
+      "locations": [
+        "support/docopt.py:415"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
       "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "The finding is in support code; whether it is vendored, included in shipped artifacts, or used at runtime was not established.",
-      "human_review_required": true
-    },
-    {
-      "repository": "micropython/micropython",
-      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
-      "rule_id": "FUSE-GHA-002",
-      "severity": "info",
-      "occurrences": 1,
-      "locations": [".github/workflows/ports_zephyr.yml:24"],
-      "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "The workflow references an action through a floating branch. This is a configuration-hardening signal, not evidence of a vulnerability.",
-      "human_review_required": false
-    },
-    {
-      "repository": "micropython/micropython",
-      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
-      "rule_id": "FUSE003",
-      "severity": "high",
-      "occurrences": 2,
-      "locations": ["examples/network/https_client.py:40", "examples/network/https_client.py:41"],
-      "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "The example explicitly disables certificate and hostname verification. Example use does not establish production use by consumers.",
-      "human_review_required": true
-    },
-    {
-      "repository": "micropython/micropython",
-      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
-      "rule_id": "FUSE003",
-      "severity": "high",
-      "occurrences": 3,
-      "locations": ["extmod/modtls_axtls.c:42", "extmod/modtls_axtls.c:165", "extmod/modtls_axtls.c:460"],
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "The backend exposes or defaults to CERT_NONE in the matched locations. Affected build selection and runtime reachability were not assessed.",
-      "root_cause_hypothesis": "The source rule treats API constants and backend behavior like direct application configuration.",
-      "human_review_required": true
-    },
-    {
-      "repository": "micropython/micropython",
-      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
-      "rule_id": "FUSE-SW001",
-      "severity": "medium",
-      "occurrences": 4,
-      "locations": ["ports/esp32/tools/metrics_esp32.py:137", "tools/gen-cpydiff.py:123", "tools/gen-cpydiff.py:133", "tools/pyboard.py:176"],
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "Shell invocation appears in development or board tooling. Command dataflow, trust boundaries, and release inclusion were not assessed; no target scripts were run.",
-      "human_review_required": true
-    },
-    {
-      "repository": "micropython/micropython",
-      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
-      "rule_id": "FUSE001",
-      "severity": "medium",
-      "occurrences": 2,
-      "locations": ["tools/pyboard.py:275", "tools/pyboard.py:717"],
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "Credential-like values are reported in board tooling. Values were not copied or validated and runtime use is unknown.",
-      "human_review_required": true
-    },
-    {
-      "repository": "hathach/tinyusb",
-      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
-      "rule_id": "FUSE001",
-      "severity": "medium",
-      "occurrences": 1,
-      "locations": [".github/workflows/build_util.yml:167"],
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "A credential-like literal is reported in workflow configuration. The value was not copied or validated.",
-      "human_review_required": true
-    },
-    {
-      "repository": "hathach/tinyusb",
-      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
-      "rule_id": "FUSE-GHA-002",
-      "severity": "info",
-      "occurrences": 2,
-      "locations": [".github/workflows/cifuzz.yml:22", ".github/workflows/cifuzz.yml:28"],
-      "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "The workflows reference actions through floating branches. This is a configuration-hardening signal, not evidence of a vulnerability.",
-      "human_review_required": false
-    },
-    {
-      "repository": "hathach/tinyusb",
-      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
-      "rule_id": "FUSE-SW001",
-      "severity": "medium",
-      "occurrences": 2,
-      "locations": ["hw/mcu/sony/cxd56/tools/flash_writer.py:510", "tools/build_utils.py:496"],
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "Shell invocation appears in hardware or build tooling. Command provenance, caller input, and artifact inclusion were not assessed; no target code was executed.",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
       "human_review_required": true
     },
     {
       "repository": "FreeRTOS/FreeRTOS-Kernel",
+      "repository_id": "freertos-kernel",
       "commit_sha": "54c60e7cbab79a50c293a26e74f7c4f1bb3bbc51",
       "rule_id": "FUSE-GHA-002",
       "severity": "info",
       "occurrences": 7,
-      "locations_summary": "All matches are in auto-release.yml, ci.yml, or unit-tests.yml workflows.",
+      "locations": [
+        ".github/workflows/auto-release.yml:165",
+        ".github/workflows/auto-release.yml:206",
+        ".github/workflows/ci.yml:14",
+        ".github/workflows/ci.yml:24",
+        ".github/workflows/ci.yml:35",
+        ".github/workflows/ci.yml:48",
+        ".github/workflows/unit-tests.yml:23"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 7
+      },
       "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "Workflow action references use floating branches. This is configuration-hardening guidance, not vulnerability evidence.",
-      "human_review_required": false
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "FreeRTOS/FreeRTOS-Plus-TCP",
+      "repository_id": "freertos-plus-tcp",
+      "commit_sha": "b86ad086e9870099bb0ac18a75dcb7f6dd508cc7",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 9,
+      "locations": [
+        ".github/workflows/ci.yml:114",
+        ".github/workflows/ci.yml:126",
+        ".github/workflows/ci.yml:136",
+        ".github/workflows/ci.yml:146",
+        ".github/workflows/ci.yml:166",
+        ".github/workflows/ci.yml:178",
+        ".github/workflows/ci.yml:449",
+        ".github/workflows/ci.yml:469",
+        ".github/workflows/release.yml:24"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 9
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "golangci/golangci-lint",
+      "repository_id": "golangci-lint",
+      "commit_sha": "f34cda838e63b5235cd928a22ac26e87316068d9",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": [
+        "pkg/golinters/gosec/testdata/gosec_rules_config.go:7",
+        "pkg/golinters/gosec/testdata/gosec_severity_confidence.go:28"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
     },
     {
       "repository": "gorilla/mux",
+      "repository_id": "gorilla-mux",
       "commit_sha": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
       "rule_id": "FUSE-GHA-002",
       "severity": "info",
       "occurrences": 1,
-      "locations": [".github/workflows/security.yml:29"],
+      "locations": [
+        ".github/workflows/security.yml:29"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 1
+      },
       "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "The workflow references an action through a floating branch. This is a configuration-hardening signal, not evidence of a vulnerability.",
-      "human_review_required": false
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "step-security/harden-runner",
+      "repository_id": "harden-runner",
+      "commit_sha": "aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 6,
+      "locations": [
+        "src/bravo-config.test.ts:22",
+        "src/npmrc.test.ts:10",
+        "src/policy-utils.test.ts:241",
+        "src/secure-registry.test.ts:182",
+        "src/secure-registry.test.ts:351",
+        "src/secure-registry.test.ts:537"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 6
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "encode/httpx",
+      "repository_id": "httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 24,
+      "locations": [
+        "tests/client/test_auth.py:359",
+        "tests/client/test_auth.py:372",
+        "tests/client/test_auth.py:387",
+        "tests/client/test_auth.py:402",
+        "tests/client/test_auth.py:431",
+        "tests/client/test_auth.py:462",
+        "tests/client/test_auth.py:494",
+        "tests/client/test_auth.py:507",
+        "tests/client/test_auth.py:518",
+        "tests/client/test_auth.py:529",
+        "tests/client/test_auth.py:542",
+        "tests/client/test_auth.py:559"
+      ],
+      "locations_omitted": 12,
+      "path_context_counts": {
+        "test": 24
+      },
+      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
+      "confidence": "low",
+      "reason": "All grouped matches are in test, example, or documentation paths; literal validity and inclusion in shipped artifacts remain unverified.",
+      "human_review_required": true
+    },
+    {
+      "repository": "encode/httpx",
+      "repository_id": "httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 2,
+      "locations": [
+        "httpx/_config.py:43",
+        "httpx/_config.py:44"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "kubernetes-sigs/kind",
+      "repository_id": "kind",
+      "commit_sha": "688af97dff2a4d048973cabc737fba4592d6ccf5",
+      "rule_id": "FUSE-SW002",
+      "severity": "low",
+      "occurrences": 2,
+      "locations": [
+        "images/kindnetd/Dockerfile:17",
+        "images/local-path-provisioner/Dockerfile:16"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "An explicit mutable latest tag is a reproducibility and supply-chain hygiene signal, not proof that a vulnerable image was used.",
+      "human_review_required": true
+    },
+    {
+      "repository": "kubernetes-sigs/kind",
+      "repository_id": "kind",
+      "commit_sha": "688af97dff2a4d048973cabc737fba4592d6ccf5",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 9,
+      "locations": [
+        "pkg/cluster/internal/kubeadm/config.go:237",
+        "pkg/cluster/internal/kubeadm/config.go:270",
+        "pkg/cluster/internal/kubeadm/config.go:380",
+        "pkg/cluster/internal/kubeadm/config.go:419",
+        "pkg/cluster/internal/kubeadm/config.go:542",
+        "pkg/cluster/internal/kubeadm/config.go:587",
+        "pkg/cluster/internal/kubeadm/const.go:20",
+        "pkg/internal/patch/kubeyaml_test.go:131",
+        "pkg/internal/patch/kubeyaml_test.go:160"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 9
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "kubernetes-sigs/kustomize",
+      "repository_id": "kustomize",
+      "commit_sha": "046e4a1610746b2c8223985b1190463f56c9f2f7",
+      "rule_id": "FUSE-SW002",
+      "severity": "low",
+      "occurrences": 13,
+      "locations": [
+        "cmd/config/internal/commands/e2e/e2econtainerconfig/Dockerfile:16",
+        "cmd/config/internal/commands/e2e/e2econtainerenvgenerator/Dockerfile:16",
+        "cmd/config/internal/commands/e2e/e2econtainermountbind/Dockerfile:16",
+        "cmd/config/internal/commands/e2e/e2econtainersimplegenerator/Dockerfile:16",
+        "functions/examples/application-cr/image/Dockerfile:13",
+        "functions/examples/injection-tshirt-sizes/image/Dockerfile:13",
+        "functions/examples/template-go-nginx/image/Dockerfile:13",
+        "functions/examples/validator-kubeval/image/Dockerfile:17",
+        "functions/examples/validator-kubeval/image/Dockerfile:4",
+        "functions/examples/validator-resource-requests/image/Dockerfile:13",
+        "hack/krmFunctionBenchmark/example_tshirt/execfn/Dockerfile:4",
+        "hack/krmFunctionBenchmark/label_namespace/execfn/Dockerfile:4"
+      ],
+      "locations_omitted": 1,
+      "path_context_counts": {
+        "example": 7,
+        "other": 6
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "An explicit mutable latest tag is a reproducibility and supply-chain hygiene signal, not proof that a vulnerable image was used.",
+      "human_review_required": true
+    },
+    {
+      "repository": "kubernetes-sigs/kustomize",
+      "repository_id": "kustomize",
+      "commit_sha": "046e4a1610746b2c8223985b1190463f56c9f2f7",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 7,
+      "locations": [
+        "api/filters/replacement/replacement_test.go:2273",
+        "api/filters/replacement/replacement_test.go:2301",
+        "api/filters/replacement/replacement_test.go:2426",
+        "api/filters/replacement/replacement_test.go:2454",
+        "api/ifc/ifc.go:56",
+        "api/krusty/nameprefixsuffixpatch_test.go:54",
+        "kustomize/commands/edit/add/addsecret_test.go:258"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 7
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "repository_id": "micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 1,
+      "locations": [
+        ".github/workflows/ports_zephyr.yml:24"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 1
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "repository_id": "micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 4,
+      "locations": [
+        "ports/esp32/tools/metrics_esp32.py:137",
+        "tools/gen-cpydiff.py:123",
+        "tools/gen-cpydiff.py:133",
+        "tools/pyboard.py:176"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 4
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "repository_id": "micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": [
+        "tools/pyboard.py:275",
+        "tools/pyboard.py:717"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "repository_id": "micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 5,
+      "locations": [
+        "examples/network/https_client.py:40",
+        "examples/network/https_client.py:41",
+        "extmod/modtls_axtls.c:165",
+        "extmod/modtls_axtls.c:42",
+        "extmod/modtls_axtls.c:460"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 5
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "ninja-build/ninja",
+      "repository_id": "ninja",
+      "commit_sha": "2777a9dfe96769fc7ef3884922f84ded6690ca29",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 1,
+      "locations": [
+        ".github/workflows/linux.yml:58"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 1
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "ninja-build/ninja",
+      "repository_id": "ninja",
+      "commit_sha": "2777a9dfe96769fc7ef3884922f84ded6690ca29",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 3,
+      "locations": [
+        "configure.py:201",
+        "misc/output_test.py:116",
+        "pcons-build.py:136"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 3
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "docker-library/official-images",
+      "repository_id": "official-images",
+      "commit_sha": "c788a3606c4d0231711ae26d9e6de137e60d1002",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 28,
+      "locations": [
+        "test/tests/ghost-basics/run.sh:21",
+        "test/tests/ghost-basics/run.sh:29",
+        "test/tests/ghost-basics/run.sh:44",
+        "test/tests/mongo-basics/run.sh:28",
+        "test/tests/mongo-basics/run.sh:32",
+        "test/tests/mysql-basics/run.sh:10",
+        "test/tests/mysql-basics/run.sh:29",
+        "test/tests/mysql-basics/run.sh:8",
+        "test/tests/mysql-initdb/run.sh:14",
+        "test/tests/mysql-initdb/run.sh:16",
+        "test/tests/mysql-initdb/run.sh:35",
+        "test/tests/mysql-log-bin/run.sh:12"
+      ],
+      "locations_omitted": 16,
+      "path_context_counts": {
+        "test": 28
+      },
+      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
+      "confidence": "low",
+      "reason": "All grouped matches are in test, example, or documentation paths; literal validity and inclusion in shipped artifacts remain unverified.",
+      "human_review_required": true
+    },
+    {
+      "repository": "openthread/openthread",
+      "repository_id": "openthread",
+      "commit_sha": "d777e99756e5f6d9e9e70987d867c29288bb0363",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 18,
+      "locations": [
+        "tests/scripts/thread-cert/node.py:117",
+        "tests/scripts/thread-cert/node.py:156",
+        "tests/scripts/thread-cert/node.py:245",
+        "tests/scripts/thread-cert/node.py:247",
+        "tests/scripts/thread-cert/node.py:251",
+        "tests/scripts/thread-cert/node.py:94",
+        "tests/scripts/thread-cert/pktverify/pcap_reader.py:66",
+        "tests/scripts/thread-cert/run_cert_suite.py:56",
+        "tests/toranj/ncp/wpan.py:350",
+        "tests/toranj/ncp/wpan.py:388",
+        "tests/toranj/ncp/wpan.py:609",
+        "tests/toranj/ncp/wpan.py:623"
+      ],
+      "locations_omitted": 6,
+      "path_context_counts": {
+        "other": 17,
+        "test": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "openthread/openthread",
+      "repository_id": "openthread",
+      "commit_sha": "d777e99756e5f6d9e9e70987d867c29288bb0363",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        "src/cli/cli_tcp.hpp:222"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "openthread/openthread",
+      "repository_id": "openthread",
+      "commit_sha": "d777e99756e5f6d9e9e70987d867c29288bb0363",
+      "rule_id": "FUSE002",
+      "severity": "high",
+      "occurrences": 20,
+      "locations": [],
+      "locations_omitted": 20,
+      "path_context_counts": {
+        "path_and_content_not_reviewed": 20
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "The report indicates private-key material; its contents were not inspected, copied, or validated, so sensitivity cannot be determined here.",
+      "human_review_required": true
+    },
+    {
+      "repository": "raspberrypi/pico-sdk",
+      "repository_id": "pico-sdk",
+      "commit_sha": "079c6f39023649b154152db30f1d781e884879bc",
+      "rule_id": "FUSE002",
+      "severity": "high",
+      "occurrences": 1,
+      "locations": [],
+      "locations_omitted": 1,
+      "path_context_counts": {
+        "path_and_content_not_reviewed": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "The report indicates private-key material; its contents were not inspected, copied, or validated, so sensitivity cannot be determined here.",
+      "human_review_required": true
+    },
+    {
+      "repository": "pypa/pip",
+      "repository_id": "pip",
+      "commit_sha": "5b4d45102eb54ceb77740f83c80ef09017565a67",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        "src/pip/_internal/commands/configuration.py:269"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "pypa/pip",
+      "repository_id": "pip",
+      "commit_sha": "5b4d45102eb54ceb77740f83c80ef09017565a67",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 5,
+      "locations": [
+        "src/pip/_internal/utils/misc.py:510",
+        "tests/unit/test_utils.py:798",
+        "tests/unit/test_utils.py:843",
+        "tests/unit/test_utils.py:851",
+        "tests/unit/test_vcs.py:601"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1,
+        "test": 4
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "pypa/pip",
+      "repository_id": "pip",
+      "commit_sha": "5b4d45102eb54ceb77740f83c80ef09017565a67",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 12,
+      "locations": [
+        "src/pip/_internal/network/session.py:292",
+        "src/pip/_internal/network/session.py:303",
+        "src/pip/_vendor/truststore/_macos.py:371",
+        "src/pip/_vendor/truststore/_macos.py:372",
+        "src/pip/_vendor/truststore/_windows.py:458",
+        "src/pip/_vendor/truststore/_windows.py:561",
+        "src/pip/_vendor/truststore/_windows.py:562",
+        "src/pip/_vendor/urllib3/connection.py:1056",
+        "src/pip/_vendor/urllib3/connection.py:1099",
+        "src/pip/_vendor/urllib3/contrib/pyopenssl.py:443",
+        "src/pip/_vendor/urllib3/contrib/pyopenssl.py:86",
+        "src/pip/_vendor/urllib3/util/ssl_.py:316"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 12
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "platformio/platformio-core",
+      "repository_id": "platformio-core",
+      "commit_sha": "d8c21353ee2eccae6ecb5a3a95f8e75612e8887a",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 3,
+      "locations": [
+        ".github/workflows/core.yml:46",
+        ".github/workflows/docs.yml:27",
+        ".github/workflows/examples.yml:66"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 3
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "python-poetry/poetry",
+      "repository_id": "poetry",
+      "commit_sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
+      "rule_id": "FUSE-GHA-003",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        ".github/workflows/docs.yaml:51"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 1
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "A privileged pull_request_target pattern warrants review; this static signal does not establish whether later workflow steps expose a harmful capability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "repository_id": "pyyaml",
+      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "rule_id": "FUSE-SW003",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        "tests/legacy_tests/test_recursive.py:35"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "test": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "An unsafe YAML loading call was reported. Input provenance and runtime reachability were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "repository_id": "pyyaml",
+      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        "lib/yaml/parser.py:222"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
     },
     {
       "repository": "RIOT-OS/RIOT",
+      "repository_id": "riot",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 11,
+      "locations": [
+        ".github/workflows/check-commits.yml:16",
+        ".github/workflows/deploy-guides.yml:46",
+        ".github/workflows/release-test.yml:104",
+        ".github/workflows/release-test.yml:111",
+        ".github/workflows/static-test.yml:22",
+        ".github/workflows/sync_codeberg.yml:32",
+        ".github/workflows/test-guides.yml:24",
+        ".github/workflows/test-on-iotlab.yml:140",
+        ".github/workflows/tools-buildtest.yml:57",
+        ".github/workflows/tools-buildtest.yml:59",
+        ".github/workflows/tools-test.yml:19"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 11
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "RIOT-OS/RIOT",
+      "repository_id": "riot",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        "examples/advanced/suit_update/tests-with-config/01-run.py:48"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "RIOT-OS/RIOT",
+      "repository_id": "riot",
       "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
       "rule_id": "FUSE001",
       "severity": "medium",
@@ -234,115 +1296,510 @@
         ".github/workflows/sync_codeberg.yml:29",
         ".github/workflows/test-on-iotlab.yml:49"
       ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 4
+      },
       "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "Credential-like literals were reported in workflow configuration. Values were not copied or validated.",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
       "human_review_required": true
     },
     {
-      "repository": "RIOT-OS/RIOT",
-      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "repository": "BurntSushi/ripgrep",
+      "repository_id": "ripgrep",
+      "commit_sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
       "rule_id": "FUSE-GHA-002",
       "severity": "info",
-      "occurrences": 11,
-      "locations_summary": "All matches are in GitHub workflow files.",
+      "occurrences": 8,
+      "locations": [
+        ".github/workflows/ci.yml:138",
+        ".github/workflows/ci.yml:220",
+        ".github/workflows/ci.yml:234",
+        ".github/workflows/ci.yml:247",
+        ".github/workflows/ci.yml:262",
+        ".github/workflows/ci.yml:281",
+        ".github/workflows/release.yml:165",
+        ".github/workflows/release.yml:327"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 8
+      },
       "provisional_disposition": "LIKELY_VALID_SIGNAL",
-      "reason": "Workflow action references use floating branches. This is configuration-hardening guidance, not vulnerability evidence.",
-      "human_review_required": false
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "serde-rs/serde",
+      "repository_id": "serde",
+      "commit_sha": "5be4690236e16d8a16d80f76703e59091ac3be2e",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 2,
+      "locations": [
+        ".github/workflows/ci.yml:50",
+        ".github/workflows/ci.yml:91"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 2
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "testcontainers/testcontainers-python",
+      "repository_id": "testcontainers-python",
+      "commit_sha": "6146aa1170f415fcc825ed9bddc4eacbeb937a12",
+      "rule_id": "FUSE-SW002",
+      "severity": "low",
+      "occurrences": 1,
+      "locations": [
+        "tests/core/image_fixtures/sample/Dockerfile:1"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 1
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "An explicit mutable latest tag is a reproducibility and supply-chain hygiene signal, not proof that a vulnerable image was used.",
+      "human_review_required": true
+    },
+    {
+      "repository": "testcontainers/testcontainers-python",
+      "repository_id": "testcontainers-python",
+      "commit_sha": "6146aa1170f415fcc825ed9bddc4eacbeb937a12",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 39,
+      "locations": [
+        "docs/modules/valkey_example.py:46",
+        "src/testcontainers/community/keycloak/__init__.py:27",
+        "tests/community/arangodb/test_arangodb.py:63",
+        "tests/community/cratedb/test_cratedb.py:19",
+        "tests/community/db2/test_db2.py:32",
+        "tests/community/db2/test_db2.py:33",
+        "tests/community/generic/test_sql.py:179",
+        "tests/community/generic/test_sql.py:53",
+        "tests/community/generic/test_sql.py:64",
+        "tests/community/generic/test_sql.py:76",
+        "tests/community/generic/test_sql.py:92",
+        "tests/community/influxdb/test_influxdb.py:100"
+      ],
+      "locations_omitted": 27,
+      "path_context_counts": {
+        "other": 2,
+        "test": 37
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "testcontainers/testcontainers-python",
+      "repository_id": "testcontainers-python",
+      "commit_sha": "6146aa1170f415fcc825ed9bddc4eacbeb937a12",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 3,
+      "locations": [
+        "docs/modules/keycloak_example.py:99",
+        "src/testcontainers/core/wait_strategies.py:345",
+        "src/testcontainers/core/wait_strategies.py:346"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 3
+      },
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "confidence": "low",
+      "reason": "A TLS verification bypass pattern is present in source; runtime reachability, defaults, and consumer use were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "repository_id": "tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 2,
+      "locations": [
+        ".github/workflows/cifuzz.yml:22",
+        ".github/workflows/cifuzz.yml:28"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 2
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "repository_id": "tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": [
+        "hw/mcu/sony/cxd56/tools/flash_writer.py:510",
+        "tools/build_utils.py:496"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "other": 2
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "A shell-enabled process call was reported. Dataflow, input trust, call reachability, and production inclusion were not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "repository_id": "tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [
+        ".github/workflows/build_util.yml:167"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 1
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    },
+    {
+      "repository": "tokio-rs/tokio",
+      "repository_id": "tokio",
+      "commit_sha": "0dfdc6ac20029a0c0271626379504318d4f1c7f2",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 8,
+      "locations": [
+        ".github/workflows/ci.yml:1068",
+        ".github/workflows/loom.yml:116",
+        ".github/workflows/loom.yml:134",
+        ".github/workflows/loom.yml:41",
+        ".github/workflows/loom.yml:59",
+        ".github/workflows/loom.yml:75",
+        ".github/workflows/loom.yml:93",
+        ".github/workflows/stress-test.yml:32"
+      ],
+      "locations_omitted": 0,
+      "path_context_counts": {
+        "workflow": 8
+      },
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "confidence": "low",
+      "reason": "Floating GitHub Action references are a supply-chain hardening signal; presence does not establish a vulnerability or workflow reachability.",
+      "human_review_required": true
+    },
+    {
+      "repository": "vuejs/core",
+      "repository_id": "vue-core",
+      "commit_sha": "009507782ab7bd1ee3b280b91406e54b904f12d5",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 56,
+      "locations": [
+        "packages-private/template-explorer/src/theme.ts:103",
+        "packages-private/template-explorer/src/theme.ts:107",
+        "packages-private/template-explorer/src/theme.ts:11",
+        "packages-private/template-explorer/src/theme.ts:111",
+        "packages-private/template-explorer/src/theme.ts:115",
+        "packages-private/template-explorer/src/theme.ts:119",
+        "packages-private/template-explorer/src/theme.ts:123",
+        "packages-private/template-explorer/src/theme.ts:127",
+        "packages-private/template-explorer/src/theme.ts:131",
+        "packages-private/template-explorer/src/theme.ts:135",
+        "packages-private/template-explorer/src/theme.ts:139",
+        "packages-private/template-explorer/src/theme.ts:143"
+      ],
+      "locations_omitted": 44,
+      "path_context_counts": {
+        "other": 56
+      },
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "confidence": "low",
+      "reason": "Credential-like assignment heuristics matched source or configuration. Values were not copied or validated, and deployment relevance is unknown.",
+      "human_review_required": true
+    }
+  ],
+  "clusters": [
+    {
+      "rule_id": "FUSE001",
+      "occurrences": 328,
+      "repositories": 26,
+      "root_cause_hypothesis": "Credential-name/literal heuristics recur across real projects. Test-only matches look like likely false positives; non-test matches remain protected human-review items because values were not copied or adjudicated.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE-GHA-002",
+      "occurrences": 56,
+      "repositories": 13,
+      "root_cause_hypothesis": "Unpinned GitHub Action references are configuration-hardening signals, not vulnerabilities by themselves.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE003",
+      "occurrences": 49,
+      "repositories": 7,
+      "root_cause_hypothesis": "TLS bypass patterns are source-level signals; the scan does not establish a reachable insecure deployment.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE-SW001",
+      "occurrences": 31,
+      "repositories": 7,
+      "root_cause_hypothesis": "Shell-enabled process calls lack taint and caller analysis, leaving development tools and examples difficult to distinguish from exploitable paths.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE002",
+      "occurrences": 21,
+      "repositories": 2,
+      "root_cause_hypothesis": "Private-key marker matches require a separate sensitive-content review. Key paths and contents were excluded from this review artifact.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE-SW002",
+      "occurrences": 17,
+      "repositories": 4,
+      "root_cause_hypothesis": "Mutable latest tags are reproducibility hardening signals, not confirmed vulnerabilities.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE-SW003",
+      "occurrences": 3,
+      "repositories": 2,
+      "root_cause_hypothesis": "Unsafe YAML call sites are reported without establishing whether the input is attacker controlled.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE-GHA-003",
+      "occurrences": 1,
+      "repositories": 1,
+      "root_cause_hypothesis": "Privileged pull_request_target patterns require workflow-step and permission context beyond the trigger pattern.",
+      "canonical_adjudication": false
+    },
+    {
+      "rule_id": "FUSE004",
+      "occurrences": 1,
+      "repositories": 1,
+      "root_cause_hypothesis": "Plain HTTP signals need deployment and reachability context.",
+      "canonical_adjudication": false
+    }
+  ],
+  "classification_observations": [
+    {
+      "repository": "micropython/micropython",
+      "repository_id": "micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "manifest_primary_category": "Embedded firmware",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "repository_id": "tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "manifest_primary_category": "Embedded firmware",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "eclipse-threadx/threadx",
+      "repository_id": "threadx",
+      "commit_sha": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+      "manifest_primary_category": "RTOS",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
     },
     {
       "repository": "RIOT-OS/RIOT",
+      "repository_id": "riot",
       "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
-      "rule_id": "FUSE-SW001",
-      "severity": "medium",
-      "occurrences": 1,
-      "locations": ["examples/advanced/suit_update/tests-with-config/01-run.py:48"],
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason": "Shell invocation appears in an example test script. Input provenance and relevance to deployed firmware are unknown; target scripts were not executed.",
-      "human_review_required": true
+      "manifest_primary_category": "RTOS",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "raspberrypi/pico-sdk",
+      "repository_id": "pico-sdk",
+      "commit_sha": "079c6f39023649b154152db30f1d781e884879bc",
+      "manifest_primary_category": "Embedded firmware",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "python-poetry/poetry",
+      "repository_id": "poetry",
+      "commit_sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
+      "manifest_primary_category": "Dependency-heavy",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "pypa/pip",
+      "repository_id": "pip",
+      "commit_sha": "5b4d45102eb54ceb77740f83c80ef09017565a67",
+      "manifest_primary_category": "Dependency-heavy",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "actions/runner-images",
+      "repository_id": "runner-images",
+      "commit_sha": "1ede08b87c78b9a8871f4761a20f9b5fd94796c4",
+      "manifest_primary_category": "GitHub-Actions-heavy",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "esphome/esphome",
+      "repository_id": "esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "manifest_primary_category": "Embedded firmware",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "vuejs/core",
+      "repository_id": "vue-core",
+      "commit_sha": "009507782ab7bd1ee3b280b91406e54b904f12d5",
+      "manifest_primary_category": "JavaScript/TypeScript",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "sveltejs/svelte",
+      "repository_id": "svelte",
+      "commit_sha": "0f61bdd1b0a70eedeaca46b05858c6a00e747b31",
+      "manifest_primary_category": "JavaScript/TypeScript",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
+    },
+    {
+      "repository": "docker-library/official-images",
+      "repository_id": "official-images",
+      "commit_sha": "c788a3606c4d0231711ae26d9e6de137e60d1002",
+      "manifest_primary_category": "Docker-heavy",
+      "fuse_primary_type": "unknown",
+      "fuse_confidence": "unknown",
+      "provisional_disposition": "INSUFFICIENT_EVIDENCE",
+      "reason": "The generic scan did not assign a project type. This may reflect unsupported or ambiguous classification signals and is not by itself evidence of an incorrect analysis."
     }
   ],
   "coverage_observations": [
     {
       "repository": "libexpat/libexpat",
+      "repository_id": "libexpat",
       "commit_sha": "3050ac82db88a48c373525ad18d15770146ccd61",
-      "scan_status": "COMPLETED_PARTIAL",
       "files_scanned": 154,
+      "files_selected": 162,
       "files_skipped": 8,
-      "skip_reasons": {"too_large": 8},
+      "limits_reached": [],
       "finding_count": 0,
-      "interpretation": "No findings were emitted in the scanned scope; this is not a clean result for skipped inputs."
+      "interpretation": "Findings describe only scanned inputs; skipped files were not treated as clean."
     },
     {
       "repository": "eclipse-threadx/threadx",
+      "repository_id": "threadx",
       "commit_sha": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
-      "scan_status": "COMPLETED_PARTIAL",
       "files_scanned": 3866,
+      "files_selected": 3868,
       "files_skipped": 2,
-      "skip_reasons": {"binary_or_nul": 1, "too_large": 1},
+      "limits_reached": [],
       "finding_count": 0,
-      "interpretation": "No findings were emitted in the scanned scope; this is not a clean result for skipped inputs."
+      "interpretation": "Findings describe only scanned inputs; skipped files were not treated as clean."
     },
     {
       "repository": "RIOT-OS/RIOT",
+      "repository_id": "riot",
       "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
-      "scan_status": "COMPLETED_PARTIAL",
-      "files_discovered": 10682,
       "files_scanned": 8802,
+      "files_selected": 10682,
       "files_skipped": 1880,
-      "skip_reasons": {"scan_time_limit": 1879, "too_large": 1},
-      "limits_reached": ["scan-time"],
+      "limits_reached": [
+        "scan-time"
+      ],
       "finding_count": 16,
-      "interpretation": "The bounded 300-second baseline reached its scan-time limit. Findings describe only the scanned subset."
+      "interpretation": "Findings describe only scanned inputs; skipped files were not treated as clean."
+    },
+    {
+      "repository": "apache/commons-lang",
+      "repository_id": "commons-lang",
+      "commit_sha": "150202040e2eec357c7153f9e027fbde4a0d3daa",
+      "files_scanned": 687,
+      "files_selected": 688,
+      "files_skipped": 1,
+      "limits_reached": [],
+      "finding_count": 5,
+      "interpretation": "Findings describe only scanned inputs; skipped files were not treated as clean."
+    },
+    {
+      "repository": "PyCQA/bandit",
+      "repository_id": "bandit",
+      "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+      "files_scanned": 212,
+      "files_selected": 213,
+      "files_skipped": 1,
+      "limits_reached": [],
+      "finding_count": 33,
+      "interpretation": "Findings describe only scanned inputs; skipped files were not treated as clean."
+    },
+    {
+      "repository": "esphome/esphome",
+      "repository_id": "esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "files_scanned": 12346,
+      "files_selected": 14027,
+      "files_skipped": 1681,
+      "limits_reached": [
+        "scan-time"
+      ],
+      "finding_count": 35,
+      "interpretation": "Findings describe only scanned inputs; skipped files were not treated as clean."
     }
   ],
-  "clusters": [
-    {
-      "cluster_id": "credential-like-literals-in-tests",
-      "rule_id": "FUSE001",
-      "repositories": ["pallets/flask", "encode/httpx"],
-      "occurrences": 32,
-      "provisional_root_cause": "Test code and fixtures contain credential-shaped literals; build inclusion and whether any value is active are unknown.",
-      "action": "Retain findings as provisional; collect more repos before considering rule changes."
-    },
-    {
-      "cluster_id": "generic-token-field-matched-as-secret",
-      "rule_id": "FUSE001",
-      "repositories": ["yaml/pyyaml"],
-      "occurrences": 1,
-      "provisional_root_cause": "Generic parser token metadata appears to satisfy the credential-name heuristic.",
-      "action": "Investigate with a minimal positive, negative, and parser-context regression before changing the detector."
-    },
-    {
-      "cluster_id": "conditional-tls-opt-out-reported-as-high",
-      "rule_id": "FUSE003",
-      "repositories": ["encode/httpx", "micropython/micropython"],
-      "occurrences": 7,
-      "provisional_root_cause": "The rule reports explicit bypass branches, API declarations, or examples without proving consumer reachability or selected platform configuration.",
-      "action": "Compare more default, example, and backend cases; keep opt-out signals separate from confirmed vulnerable defaults."
-    },
-    {
-      "cluster_id": "shell-invocation-in-development-tools",
-      "rule_id": "FUSE-SW001",
-      "repositories": ["micropython/micropython", "hathach/tinyusb", "RIOT-OS/RIOT"],
-      "occurrences": 7,
-      "provisional_root_cause": "Static rule reports shell use without command argument provenance or build inclusion context.",
-      "action": "Review dataflow and release inclusion before assigning security impact."
-    },
-    {
-      "cluster_id": "floating-github-action-refs",
-      "rule_id": "FUSE-GHA-002",
-      "repositories": ["DaveGamble/cJSON", "micropython/micropython", "hathach/tinyusb", "FreeRTOS/FreeRTOS-Kernel", "gorilla/mux", "RIOT-OS/RIOT"],
-      "occurrences": 24,
-      "provisional_root_cause": "Action references point to moving branches, creating dependency drift risk without demonstrating a vulnerability.",
-      "action": "Treat as informational pinning guidance and review as a separate supply-chain hardening signal."
-    },
-    {
-      "cluster_id": "credential-like-values-in-workflow-files",
-      "rule_id": "FUSE001",
-      "repositories": ["hathach/tinyusb", "RIOT-OS/RIOT"],
-      "occurrences": 5,
-      "provisional_root_cause": "Credential-like patterns were reported in workflow configuration; they may be placeholders or references but values remain unvalidated.",
-      "action": "Keep values out of artifacts and require human review before treating these as exposed credentials."
-    }
-  ]
+  "remaining_human_review_queue": {
+    "groups": 63,
+    "findings": 507,
+    "all_provisional_groups_require_human_review": true
+  }
 }
