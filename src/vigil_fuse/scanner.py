@@ -1024,6 +1024,7 @@ def scan(
     if not sbom_too_large:
         rule_definition_by_id = {rule.id: rule for rule in enabled_rules}
         for rule_id, rule in rule_definition_by_id.items():
+            rule_status: _AnalyzerStatusValue
             if rule_id in rule_errors:
                 rule_status = "failed"
                 detail = rule_errors[rule_id]
