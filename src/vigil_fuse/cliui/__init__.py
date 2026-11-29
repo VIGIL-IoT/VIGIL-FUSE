@@ -3,20 +3,22 @@
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 import os
 from pathlib import Path
 import shutil
 import sys
+import textwrap
 from typing import Callable, TextIO
 
 from .. import __version__
-from ..model import ScanResult
+from ..finding_query import filter_review_findings, paginate_findings
+from ..model import Finding, ScanResult
 from ..profiles import PROFILES
 from ..scan_events import ScanEvent, ScanEventSink, ScanEventType, StageStatus
 from ..terminal import _paint, _unicode_available, supports_color
-from ..text_safety import safe_terminal_text
+from ..text_safety import safe_report_text, safe_terminal_text
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,13 @@ COMMANDS = (
     ),
     Command("firmware", "Analysis", "<image> [options]", "Scan a firmware image"),
     Command("ghidra", "Analysis", "<binary> [options]", "Analyze one binary with Ghidra"),
-    Command("findings", "Review", "", "Review the latest scan findings"),
+    Command(
+        "findings",
+        "Review",
+        "[filter/page/next/prev/clear]",
+        "Sort and filter findings from the latest scan",
+    ),
+    Command("finding", "Review", "<index|id|fingerprint>", "Inspect one finding"),
     Command("baseline", "Review", "<action> [options]", "Run a baseline command"),
     Command("target", "Session", "[directory]", "Show or change the current target"),
     Command("status", "Session", "", "Show session status"),
@@ -49,6 +57,26 @@ COMMANDS = (
     Command("exit", "Session", "", "Exit the session"),
 )
 REGISTRY = {command.name: command for command in COMMANDS}
+_FINDING_FILTER_ALIASES = {
+    "severity": "severity",
+    "confidence": "confidence",
+    "analyzer": "analyzer",
+    "rule": "rule",
+    "rule-id": "rule",
+    "applicability": "applicability",
+    "validation": "validation",
+    "validation-status": "validation",
+    "search": "search",
+    "q": "search",
+    "file": "file",
+    "cwe": "cwe",
+    "component": "component",
+}
+_FINDING_PAGE_SIZE = 20
+_MAX_EVIDENCE_CHARS = 1200
+_MAX_DETAIL_CHARS = 2000
+_MAX_FLOW_PATHS = 5
+_MAX_FLOW_STEPS = 12
 
 
 def parse_input(line: str) -> list[str]:
@@ -369,10 +397,16 @@ class Session:
     last_result: str | None = None
     result: ScanResult | None = None
     output: Path | None = None
+    finding_filters: dict[str, str] = field(default_factory=dict)
+    finding_page: int = 0
+    visible_findings: list[Finding] = field(default_factory=list)
 
     def save_result(self, result: ScanResult, output: Path | None) -> None:
         self.result = result
         self.output = output
+        self.finding_filters.clear()
+        self.finding_page = 0
+        self.visible_findings = []
 
     def footer(self, width: int) -> str:
         name = safe_terminal_text(self.target.name or str(self.target))
@@ -406,21 +440,346 @@ class Session:
         if self.output is not None:
             _print(f"Output: {self.output}")
 
-    def findings(self) -> None:
-        if self.result is None:
-            _print("No scan result in this session.")
+    def _change_finding_view(self, args: list[str]) -> None:
+        if not args:
             return
-        _print(f"{len(self.result.findings)} findings")
-        for finding in self.result.findings:
-            location = (
-                f"{finding.file}:{finding.start_line}" if finding.start_line else finding.file
+        action = args[0].casefold()
+        if action in {"next", "prev", "previous"}:
+            if len(args) != 1:
+                raise ValueError(f"Usage: /findings {action}")
+            self.finding_page += -1 if action in {"prev", "previous"} else 1
+            return
+        if action == "page":
+            if len(args) != 2:
+                raise ValueError("Usage: /findings page <number>")
+            try:
+                page_number = int(args[1])
+            except ValueError as error:
+                raise ValueError("Page number must be a positive integer") from error
+            if page_number < 1:
+                raise ValueError("Page number must be a positive integer")
+            self.finding_page = page_number - 1
+            return
+        if action == "clear":
+            if len(args) == 1 or args[1].casefold() == "all":
+                self.finding_filters.clear()
+            else:
+                for raw_name in args[1:]:
+                    name = _FINDING_FILTER_ALIASES.get(raw_name.casefold())
+                    if name is None:
+                        raise ValueError(f"Unknown finding filter: {raw_name}")
+                    self.finding_filters.pop(name, None)
+            self.finding_page = 0
+            return
+
+        index = 1 if action == "filter" else 0
+        if index == len(args):
+            raise ValueError("Usage: /findings filter <field> <value>")
+        updates: dict[str, str] = {}
+        while index < len(args):
+            raw_name = args[index].casefold().lstrip("-")
+            name = _FINDING_FILTER_ALIASES.get(raw_name)
+            if name is None:
+                raise ValueError(
+                    "Finding filters: severity, confidence, analyzer, rule, applicability, "
+                    "validation, search, file, cwe, component"
+                )
+            index += 1
+            if index >= len(args):
+                raise ValueError(f"Filter {raw_name} requires a value")
+            if name == "search":
+                updates[name] = " ".join(args[index:])
+                break
+            updates[name] = args[index]
+            index += 1
+        self.finding_filters.update(updates)
+        self.finding_page = 0
+
+    @staticmethod
+    def _fit(value: object, width: int) -> str:
+        text = safe_report_text(str(value), limit=2000) or ""
+        if width < 1:
+            return ""
+        if len(text) <= width:
+            return text
+        if width <= 3:
+            return text[:width]
+        return text[: width - 3] + "..."
+
+    def _render_findings(self) -> list[Finding]:
+        if self.result is None:
+            self.visible_findings = []
+            _print("No scan result in this session. Run /scan to create one; no scan was started.")
+            return []
+
+        findings = filter_review_findings(self.result.findings, self.finding_filters)
+        page, self.finding_page, max_page = paginate_findings(
+            findings, self.finding_page, _FINDING_PAGE_SIZE
+        )
+        self.visible_findings = page
+        width = shutil.get_terminal_size((80, 24)).columns
+        _print(
+            self._fit(
+                f"Findings: {len(findings)} match / {len(self.result.findings)} total "
+                f"| page {self.finding_page + 1}/{max_page + 1}",
+                width,
             )
+        )
+        if self.finding_filters:
+            filters = ", ".join(
+                f"{name}={self._fit(value, 80)}"
+                for name, value in sorted(self.finding_filters.items())
+            )
+            _print(self._fit(f"Filters: {filters}", width))
+        if not self.result.findings:
+            _print("The scan result contains no findings. This is not a security verdict.")
+            return []
+        if not findings:
+            _print("No findings match these filters. Use /findings clear to remove them.")
+            return []
+
+        if width < 90:
+            for index, finding in enumerate(page, 1):
+                location = (
+                    f"{finding.file}:{finding.start_line}" if finding.start_line else finding.file
+                )
+                _print(
+                    self._fit(
+                        f"[{index}] {str(finding.severity).upper()} / {finding.confidence} "
+                        f"/ app: {finding.applicability}",
+                        width,
+                    )
+                )
+                rule_width = min(20, max(8, (width - 18) // 2))
+                location_width = max(8, width - 7 - rule_width)
+                _print(
+                    f"    {self._fit(finding.rule_id, rule_width)} | "
+                    f"{self._fit(location, location_width)}"
+                )
+                _print(f"    {self._fit(finding.title, max(1, width - 4))}")
+        else:
+            file_width = max(18, width - 79)
             _print(
-                f"\n{finding.severity.upper()} / {finding.confidence} confidence\n"
-                f"{finding.rule_id}: {finding.title}\n{location}\n"
-                f"What this means: {finding.explanation}\n"
-                f"What to do: {finding.remediation}"
+                f"{'#':>3} {'SEVERITY':<9} {'CONF':<8} {'APPLICABILITY':<15} "
+                f"{'RULE':<20} {'FILE:LINE':<{file_width}}"
             )
+            for index, finding in enumerate(page, 1):
+                location = (
+                    f"{finding.file}:{finding.start_line}" if finding.start_line else finding.file
+                )
+                _print(
+                    f"{index:>3} {self._fit(finding.severity, 9):<9} "
+                    f"{self._fit(finding.confidence, 8):<8} "
+                    f"{self._fit(finding.applicability, 15):<15} "
+                    f"{self._fit(finding.rule_id, 20):<20} "
+                    f"{self._fit(location, file_width)}"
+                )
+                _print(f"    {self._fit(finding.title, max(12, width - 4))}")
+        _print(self._fit("Use /finding <index|exact-id|exact-fingerprint> for details.", width))
+        _print(
+            self._fit(
+                "Use /findings next, prev, page N, or clear to navigate and refine the list.", width
+            )
+        )
+        return page
+
+    def findings(self, args: list[str] | None = None) -> None:
+        self._change_finding_view(args or [])
+        self._render_findings()
+
+    @staticmethod
+    def _detail_value(value: object, limit: int = _MAX_DETAIL_CHARS) -> str | None:
+        return safe_report_text(value, limit=limit)
+
+    @staticmethod
+    def _detail_width() -> int:
+        return max(20, shutil.get_terminal_size((80, 24)).columns - 1)
+
+    def _print_detail_field(self, label: str, value: object, limit: int) -> None:
+        cleaned = self._detail_value(value, limit)
+        if not cleaned:
+            return
+        prefix = f"{label}: "
+        width = self._detail_width()
+        lines = textwrap.wrap(
+            cleaned,
+            width=max(1, width - len(prefix)),
+            break_long_words=True,
+            break_on_hyphens=False,
+        )
+        _print(prefix + lines[0])
+        for line in lines[1:]:
+            _print(" " * len(prefix) + line)
+
+    def _print_indented(self, value: object, indent: int, limit: int = 1000) -> None:
+        cleaned = self._detail_value(value, limit)
+        if not cleaned:
+            return
+        padding = " " * indent
+        lines = textwrap.wrap(
+            cleaned,
+            width=max(1, self._detail_width() - indent),
+            break_long_words=True,
+            break_on_hyphens=False,
+        )
+        for line in lines:
+            _print(padding + line)
+
+    def finding_detail(self, selector: str) -> None:
+        if self.result is None:
+            _print("No scan result in this session. Run /scan to create one; no scan was started.")
+            return
+        matches = [
+            finding
+            for finding in self.result.findings
+            if selector == finding.id or selector == finding.fingerprint
+        ]
+        unique_matches = list({id(finding): finding for finding in matches}.values())
+        if len(unique_matches) > 1:
+            _print("That exact ID or fingerprint is ambiguous. Use the visible numeric index.")
+            return
+        if unique_matches:
+            finding = unique_matches[0]
+            visible_index = next(
+                (index for index, item in enumerate(self.visible_findings, 1) if item is finding),
+                None,
+            )
+        elif selector.isdecimal():
+            if not self.visible_findings:
+                self._render_findings()
+            index = int(selector)
+            if index < 1 or index > len(self.visible_findings):
+                _print(
+                    "Numeric index is outside the current visible page. Run /findings to review it."
+                )
+                return
+            try:
+                finding = self.visible_findings[index - 1]
+            except IndexError:
+                _print(
+                    "Numeric index is outside the current visible page. Run /findings to review it."
+                )
+                return
+            visible_index = index
+        else:
+            _print(
+                "No exact finding ID or fingerprint matched. Use /findings to see numeric indexes."
+            )
+            return
+
+        title = self._detail_value(finding.title, 240) or "Untitled finding"
+        self._print_detail_field(
+            f"Finding {visible_index if visible_index is not None else '*'}", title, 240
+        )
+        self._print_detail_field(
+            "Note", "Security signal for review; this output does not confirm exploitability.", 200
+        )
+        for label, value, limit in (
+            ("ID", finding.id, 240),
+            ("Fingerprint", finding.fingerprint, 320),
+            ("Rule", finding.rule_id, 240),
+            ("Analyzer", finding.analyzer, 160),
+            ("Category", finding.category, 160),
+            ("Location", f"{finding.file}:{finding.start_line or '?'}", 1000),
+            ("Severity", finding.severity, 80),
+            ("Confidence", finding.confidence, 80),
+            ("Applicability", finding.applicability, 100),
+            (
+                "Validation",
+                f"{finding.validation_status} ({finding.validation_method})",
+                200,
+            ),
+        ):
+            self._print_detail_field(label, value, limit)
+
+        analyzer_statuses = [
+            status
+            for status in self.result.analyzers
+            if status.name.casefold() == finding.analyzer.casefold()
+        ]
+        if analyzer_statuses:
+            for status in analyzer_statuses:
+                self._print_detail_field(
+                    "Analyzer coverage",
+                    f"{status.status}; findings recorded: {status.findings}",
+                    300,
+                )
+        elif self.result.analyzers:
+            self._print_detail_field(
+                "Coverage",
+                "scan-level analyzer records are present, but none has a direct name match "
+                "for this finding.",
+                300,
+            )
+        else:
+            self._print_detail_field(
+                "Coverage", "no direct analyzer coverage record is available for this finding.", 300
+            )
+
+        for label, value, limit in (
+            ("Explanation", finding.explanation, _MAX_DETAIL_CHARS),
+            ("Potential impact", finding.potential_impact, _MAX_DETAIL_CHARS),
+            ("Remediation", finding.remediation, _MAX_DETAIL_CHARS),
+            ("Evidence", finding.evidence, _MAX_EVIDENCE_CHARS),
+        ):
+            self._print_detail_field(label, value, limit)
+        for reference in finding.references[:8]:
+            self._print_detail_field("Reference", reference, 500)
+        if len(finding.references) > 8:
+            _print(f"References omitted from display: {len(finding.references) - 8}")
+
+        if finding.component is not None:
+            component = finding.component
+            self._print_detail_field(
+                "Component",
+                ", ".join(
+                    value
+                    for value in (
+                        self._detail_value(component.name, 240),
+                        self._detail_value(component.version, 120),
+                        self._detail_value(component.ecosystem, 120),
+                    )
+                    if value
+                ),
+                500,
+            )
+            self._print_detail_field("Package URL", component.purl, 1000)
+        if finding.vex_review is not None:
+            review = finding.vex_review
+            self._print_detail_field("VEX review", review.state, 160)
+            for label, review_value in (
+                ("Justification", review.justification),
+                ("Detail", review.detail),
+            ):
+                self._print_detail_field(f"  {label}", review_value, 1000)
+
+        if finding.code_flow:
+            self._print_detail_field(
+                "Code flow", "reported locations; labels are shown only when provided.", 200
+            )
+            for path_number, path in enumerate(finding.code_flow[:_MAX_FLOW_PATHS], 1):
+                self._print_indented(f"Path {path_number}:", 2)
+                for location in path[:_MAX_FLOW_STEPS]:
+                    file_name = self._detail_value(location.file, 700) or "unknown file"
+                    kinds = ", ".join(
+                        cleaned
+                        for kind in location.kinds[:5]
+                        if (cleaned := self._detail_value(kind, 80))
+                    )
+                    suffix = f" ({kinds})" if kinds else ""
+                    self._print_indented(f"{file_name}:{location.line}{suffix}", 4)
+                if len(path) > _MAX_FLOW_STEPS:
+                    self._print_indented(
+                        f"{len(path) - _MAX_FLOW_STEPS} additional locations omitted", 4
+                    )
+            if len(finding.code_flow) > _MAX_FLOW_PATHS:
+                self._print_indented(
+                    f"{len(finding.code_flow) - _MAX_FLOW_PATHS} additional paths omitted", 2
+                )
+        else:
+            _print("Code flow: not provided by this finding.")
+        self._print_detail_field("Reasoning", "opt in with the existing CLI command:", 160)
+        self._print_indented("vigil-fuse reason <findings.json> --finding <exact-id>", 2, limit=200)
 
     def execute(self, line: str, dispatch: Callable[..., int]) -> bool:
         try:
@@ -431,8 +790,10 @@ class Session:
             if name not in REGISTRY:
                 raise ValueError("Unknown command. Type /help for available commands.")
             args = words[1:]
-            if name in {"help", "status", "findings", "clear", "version", "exit", "tools"} and args:
+            if name in {"help", "status", "clear", "version", "exit", "tools"} and args:
                 raise ValueError(f"/{name} takes no arguments")
+            if name == "finding" and len(args) != 1:
+                raise ValueError("Usage: /finding <index|exact-id|exact-fingerprint>")
             if name == "exit":
                 return False
             if name == "help":
@@ -440,7 +801,9 @@ class Session:
             elif name == "status":
                 self.status()
             elif name == "findings":
-                self.findings()
+                self.findings(args)
+            elif name == "finding":
+                self.finding_detail(args[0])
             elif name == "version":
                 _print(f"FUSE {__version__}")
             elif name == "clear":

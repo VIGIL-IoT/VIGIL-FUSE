@@ -11,6 +11,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 from typing import Any, Callable
 
+from ..finding_query import sort_findings
 from .backend import (
     CommandResult,
     Runner,
@@ -457,6 +458,7 @@ class FuseApp:
                 ]
         else:
             filtered = filter_findings(all_findings, self.search.get(), field, value)
+        filtered = sort_findings(filtered)
         self.findings, self.page, max_page = paginate_findings(filtered, self.page, PAGE_SIZE)
         self.table.delete(*self.table.get_children())
         for index, item in enumerate(self.findings):
