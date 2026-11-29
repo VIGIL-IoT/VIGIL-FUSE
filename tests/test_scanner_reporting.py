@@ -45,6 +45,81 @@ class ScannerAndReporterTests(unittest.TestCase):
         self.assertEqual(1, result.files_scanned)
         self.assertEqual(["FUSE004"], [finding.rule_id for finding in result.findings])
 
+    def test_malformed_python_inputs_leave_ast_rules_partial_and_continue(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "01_bad_process.py").write_text(
+                "import subprocess\nsubprocess.run('cmd', shell=True)\nthis is ((\n",
+                encoding="utf-8",
+            )
+            (root / "02_good_process.py").write_text(
+                "import subprocess\nsubprocess.run('cmd', shell=True)\n", encoding="utf-8"
+            )
+            (root / "03_safe_process.py").write_text(
+                "import subprocess\nsubprocess.run(['cmd'], shell=False)\n", encoding="utf-8"
+            )
+            (root / "04_bad_yaml.py").write_text(
+                "import yaml\nyaml.unsafe_load(data)\nthis is ((\n", encoding="utf-8"
+            )
+            (root / "05_good_yaml.py").write_text(
+                "import yaml\nyaml.unsafe_load(data)\n", encoding="utf-8"
+            )
+            (root / "06_safe_yaml.py").write_text(
+                "import yaml\nyaml.safe_load(data)\n", encoding="utf-8"
+            )
+            (root / "07_bad_eval.py").write_text(
+                "import builtins\nbuiltins.eval(user_input)\nthis is ((\n", encoding="utf-8"
+            )
+            (root / "08_good_eval.py").write_text(
+                "import builtins as interpreter\ninterpreter.eval(user_input)\n", encoding="utf-8"
+            )
+            (root / "09_bad_sql.py").write_text(
+                "from flask import request\ncursor.execute(request.args.get('id'))\nthis is ((\n",
+                encoding="utf-8",
+            )
+            (root / "10_good_sql.py").write_text(
+                "from flask import request\n\n"
+                "def find_user(cursor):\n"
+                "    user_id = request.args.get('id', '')\n"
+                "    query = f\"SELECT * FROM users WHERE id = '{user_id}'\"\n"
+                "    return cursor.execute(query)\n",
+                encoding="utf-8",
+            )
+            (root / "11_safe_sql.py").write_text(
+                "from flask import request\n\n"
+                "def find_user(cursor):\n"
+                "    user_id = request.args.get('id', '')\n"
+                '    return cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))\n',
+                encoding="utf-8",
+            )
+
+            result = scan(root, profile="generic")
+            report = json.loads(to_json(result))
+
+        statuses = {item["name"]: item for item in report["coverage"]["analyzers"]}
+        self.assertEqual("partial", statuses["native-rule:FUSE-SW001"]["status"])
+        self.assertEqual("partial", statuses["native-rule:FUSE-SW003"]["status"])
+        self.assertEqual("partial", statuses["native-rule:FUSE-SW004"]["status"])
+        self.assertEqual("partial", statuses["native-rule:FUSE-SW005"]["status"])
+        self.assertIn(
+            "1 selected input(s) could not be parsed",
+            statuses["native-rule:FUSE-SW001"]["detail"],
+        )
+        self.assertIn(
+            "1 selected input(s) could not be parsed",
+            statuses["native-rule:FUSE-SW003"]["detail"],
+        )
+        for rule_id in ("FUSE-SW004", "FUSE-SW005"):
+            self.assertIn(
+                "1 selected input(s) could not be parsed",
+                statuses[f"native-rule:{rule_id}"]["detail"],
+            )
+        self.assertEqual(
+            {"FUSE-SW001", "FUSE-SW003", "FUSE-SW004", "FUSE-SW005"},
+            {finding.rule_id for finding in result.findings},
+        )
+        self.assertNotIn("failed", [item["status"] for item in report["coverage"]["analyzers"]])
+
     def test_kconfig_only_rules_skip_unrelated_source_files(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
