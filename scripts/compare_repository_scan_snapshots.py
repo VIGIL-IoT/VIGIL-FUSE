@@ -202,7 +202,8 @@ def compare_snapshots(
 
         scan_changed_fields: Counter[str] = Counter()
         scan_changed = 0
-        for finding_id in common_ids:
+        changed_ids: list[str] = []
+        for finding_id in sorted(common_ids):
             old = baseline[finding_id]
             new = candidate[finding_id]
             rule = _rule_id(old)
@@ -210,6 +211,7 @@ def compare_snapshots(
             bucket["retained"] += 1
             changes = _changed_fields(old, new, shared_only=not schemas_match)
             if changes:
+                changed_ids.append(finding_id)
                 scan_changed += 1
                 bucket["changed"] += 1
                 for field in changes:
@@ -239,8 +241,11 @@ def compare_snapshots(
                 "candidate_findings": candidate_count,
                 "retained": retained_count,
                 "added": len(added_ids),
+                "added_ids": sorted(added_ids),
                 "removed": len(removed_ids),
+                "removed_ids": sorted(removed_ids),
                 "changed": scan_changed,
+                "changed_ids": changed_ids,
                 "changed_fields": dict(sorted(scan_changed_fields.items())),
                 "rules": {
                     rule: {
