@@ -31,6 +31,15 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def scan_runtime_from_log(path: Path) -> float | None:
+    try:
+        content = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    match = re.search(r"SCAN COMPLETE elapsed=([0-9]+(?:\.[0-9]+)?)s", content)
+    return round(float(match.group(1)), 3) if match else None
+
+
 def write_results(path: Path, document: dict) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -143,6 +152,17 @@ def report_record(report: dict) -> dict:
         item.get("status", "unknown") for item in analyzer_items if isinstance(item, dict)
     )
     support = coverage.get("support") if isinstance(coverage, dict) else None
+    scan = report.get("scan", {})
+    scan_started = scan.get("started_at") if isinstance(scan, dict) else None
+    scan_finished = scan.get("completed_at") if isinstance(scan, dict) else None
+    scan_runtime = None
+    if isinstance(scan_started, str) and isinstance(scan_finished, str):
+        try:
+            start_dt = datetime.fromisoformat(scan_started.replace("Z", "+00:00"))
+            finish_dt = datetime.fromisoformat(scan_finished.replace("Z", "+00:00"))
+            scan_runtime = round(max(0.0, (finish_dt - start_dt).total_seconds()), 3)
+        except ValueError:
+            pass
     languages = inventory.get("languages", []) if isinstance(inventory, dict) else []
     if isinstance(languages, dict):
         languages = sorted(str(language) for language in languages)
@@ -156,7 +176,11 @@ def report_record(report: dict) -> dict:
     else:
         languages = []
     return {
-        "scan_profile": report.get("scan", {}).get("profile") if isinstance(report.get("scan"), dict) else None,
+        "scan_profile": scan.get("profile") if isinstance(scan, dict) else None,
+        "scan_started_at_utc": scan_started,
+        "scan_finished_at_utc": scan_finished,
+        "scan_runtime_seconds": scan_runtime,
+        "scan_runtime_source": "report timestamps" if scan_runtime is not None else None,
         "analysis_performed": summary.get("analysis_performed"),
         "files_discovered": summary.get("files_discovered"),
         "files_selected": summary.get("files_selected"),
@@ -250,6 +274,8 @@ def main() -> int:
     parser.add_argument("--report-schema", required=True, type=Path, help="fuse-report schema bundled in the public RC1 wheel")
     parser.add_argument("--ids", nargs="*", help="optional repository IDs to run")
     parser.add_argument("--limit", type=int, help="maximum new repositories to attempt")
+    parser.add_argument("--max-scan-seconds", type=int, help="override the manifest scan-time limit for a supplemental run")
+    parser.add_argument("--process-timeout-seconds", type=int, help="override the outer CLI process timeout")
     parser.add_argument("--rerun", action="store_true", help="append another attempt even when the latest scan completed")
     args = parser.parse_args()
 
@@ -264,6 +290,20 @@ def main() -> int:
     repositories = manifest.get("repositories")
     if not isinstance(repositories, list) or len(repositories) != 30:
         parser.error("campaign manifest must contain exactly 30 frozen repositories")
+    max_scan_seconds = (
+        manifest["scan_profile"]["max_scan_seconds"]
+        if args.max_scan_seconds is None
+        else args.max_scan_seconds
+    )
+    if not 1 <= max_scan_seconds <= 3600:
+        parser.error("--max-scan-seconds must be between 1 and 3600")
+    process_timeout_seconds = (
+        max(manifest["scan_profile"]["outer_process_timeout_seconds"], max_scan_seconds + 60)
+        if args.process_timeout_seconds is None
+        else args.process_timeout_seconds
+    )
+    if process_timeout_seconds < max_scan_seconds:
+        parser.error("--process-timeout-seconds must be at least --max-scan-seconds")
     schema_path = args.report_schema.expanduser().resolve()
     schema_hash = hashlib.sha256(schema_path.read_bytes()).hexdigest()
     expected_schema_hash = manifest["release_candidate"]["report_schema_sha256"]
@@ -313,6 +353,7 @@ def main() -> int:
         return_code = None
         timed_out = False
         timeout_stage = None
+        cli_process_seconds = None
         report = None
         validity = {
             "json_parses": False,
@@ -325,7 +366,7 @@ def main() -> int:
         command_template = (
             "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic "
             "--no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history "
-            "--no-offline-vulnerabilities --no-network --max-scan-seconds 300 "
+            f"--no-offline-vulnerabilities --no-network --max-scan-seconds {max_scan_seconds} "
             "--output-dir <external-output>"
         )
         stage = "git_checkout"
@@ -338,9 +379,10 @@ def main() -> int:
                 "--profile", repository.get("profile", "generic"),
                 "--no-sbom", "--no-vulnerabilities", "--no-firmware", "--no-ghidra",
                 "--no-git-history", "--no-offline-vulnerabilities", "--no-network",
-                "--max-scan-seconds", str(manifest["scan_profile"]["max_scan_seconds"]),
+                "--max-scan-seconds", str(max_scan_seconds),
                 "--output-dir", str(output_base),
             ]
+            cli_start_clock = time.perf_counter()
             completed = subprocess.run(
                 command,
                 cwd=workspace,
@@ -348,9 +390,10 @@ def main() -> int:
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=manifest["scan_profile"]["outer_process_timeout_seconds"],
+                timeout=process_timeout_seconds,
                 check=False,
             )
+            cli_process_seconds = round(time.perf_counter() - cli_start_clock, 3)
             return_code = completed.returncode
             (output_base / "scan.log").write_text(
                 completed.stdout + completed.stderr, encoding="utf-8"
@@ -386,6 +429,8 @@ def main() -> int:
             outcome = "TIMED_OUT"
             timeout_stage = stage
             failure_kind = f"{stage}_timeout"
+            if stage == "fuse_scan":
+                cli_process_seconds = round(time.perf_counter() - cli_start_clock, 3)
             stdout = error.stdout or ""
             stderr = error.stderr or ""
             if isinstance(stdout, bytes):
@@ -402,6 +447,13 @@ def main() -> int:
                 f"{failure_kind}: {detail}\n", encoding="utf-8"
             )
         finished = utc_now()
+        metrics = report_record(report) if isinstance(report, dict) else None
+        log_scan_runtime = scan_runtime_from_log(output_base / "scan.log")
+        if metrics and log_scan_runtime is not None:
+            metrics["scan_runtime_seconds"] = log_scan_runtime
+            metrics["scan_runtime_source"] = "FUSE console elapsed timer"
+        attempt_elapsed = round(time.perf_counter() - start_clock, 3)
+        scan_runtime = metrics.get("scan_runtime_seconds") if metrics else None
         record = {
             "attempt": attempt_number,
             "status": outcome,
@@ -419,9 +471,16 @@ def main() -> int:
             "python_version": platform.python_version(),
             "jsonschema_version": distribution_version("jsonschema"),
             "command_template": command_template,
-            "started_at_utc": started,
-            "finished_at_utc": finished,
-            "runtime_seconds": round(time.perf_counter() - start_clock, 3),
+            "attempt_started_at_utc": started,
+            "attempt_finished_at_utc": finished,
+            "scan_started_at_utc": metrics.get("scan_started_at_utc") if metrics else None,
+            "scan_finished_at_utc": metrics.get("scan_finished_at_utc") if metrics else None,
+            "runtime_seconds": scan_runtime if scan_runtime is not None else cli_process_seconds,
+            "cli_process_seconds": cli_process_seconds,
+            "attempt_elapsed_seconds": attempt_elapsed,
+            "preparation_seconds": round(max(0.0, attempt_elapsed - (cli_process_seconds or 0.0)), 3),
+            "max_scan_seconds": max_scan_seconds,
+            "outer_process_timeout_seconds": process_timeout_seconds,
             "exit_code": return_code,
             "cli_exit_reason": "incomplete_coverage" if outcome == "COMPLETED_PARTIAL" else None,
             "output_directory": output_base.relative_to(workspace).as_posix(),
@@ -433,7 +492,7 @@ def main() -> int:
                 "log": "scan.log",
             },
             "report_validity": validity,
-            "scan_metrics": report_record(report) if isinstance(report, dict) else None,
+            "scan_metrics": metrics,
         }
         records.setdefault(repo_id, {"repository": repository["repository"], "attempts": []})
         records[repo_id]["attempts"].append(record)

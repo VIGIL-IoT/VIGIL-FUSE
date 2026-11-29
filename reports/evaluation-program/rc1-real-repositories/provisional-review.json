@@ -18,9 +18,10 @@
     "hathach/tinyusb",
     "FreeRTOS/FreeRTOS-Kernel",
     "eclipse-threadx/threadx",
-    "gorilla/mux"
+    "gorilla/mux",
+    "RIOT-OS/RIOT"
   ],
-  "findings_reviewed_provisionally": 64,
+  "findings_reviewed_provisionally": 81,
   "records": [
     {
       "repository": "pallets/flask",
@@ -220,6 +221,44 @@
       "provisional_disposition": "LIKELY_VALID_SIGNAL",
       "reason": "The workflow references an action through a floating branch. This is a configuration-hardening signal, not evidence of a vulnerability.",
       "human_review_required": false
+    },
+    {
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 4,
+      "locations": [
+        ".github/workflows/deploy-guides.yml:40",
+        ".github/workflows/release-test.yml:66",
+        ".github/workflows/sync_codeberg.yml:29",
+        ".github/workflows/test-on-iotlab.yml:49"
+      ],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "Credential-like literals were reported in workflow configuration. Values were not copied or validated.",
+      "human_review_required": true
+    },
+    {
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 11,
+      "locations_summary": "All matches are in GitHub workflow files.",
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "Workflow action references use floating branches. This is configuration-hardening guidance, not vulnerability evidence.",
+      "human_review_required": false
+    },
+    {
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": ["examples/advanced/suit_update/tests-with-config/01-run.py:48"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "Shell invocation appears in an example test script. Input provenance and relevance to deployed firmware are unknown; target scripts were not executed.",
+      "human_review_required": true
     }
   ],
   "coverage_observations": [
@@ -242,6 +281,18 @@
       "skip_reasons": {"binary_or_nul": 1, "too_large": 1},
       "finding_count": 0,
       "interpretation": "No findings were emitted in the scanned scope; this is not a clean result for skipped inputs."
+    },
+    {
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "scan_status": "COMPLETED_PARTIAL",
+      "files_discovered": 10682,
+      "files_scanned": 8802,
+      "files_skipped": 1880,
+      "skip_reasons": {"scan_time_limit": 1879, "too_large": 1},
+      "limits_reached": ["scan-time"],
+      "finding_count": 16,
+      "interpretation": "The bounded 300-second baseline reached its scan-time limit. Findings describe only the scanned subset."
     }
   ],
   "clusters": [
@@ -272,18 +323,26 @@
     {
       "cluster_id": "shell-invocation-in-development-tools",
       "rule_id": "FUSE-SW001",
-      "repositories": ["micropython/micropython", "hathach/tinyusb"],
-      "occurrences": 6,
+      "repositories": ["micropython/micropython", "hathach/tinyusb", "RIOT-OS/RIOT"],
+      "occurrences": 7,
       "provisional_root_cause": "Static rule reports shell use without command argument provenance or build inclusion context.",
       "action": "Review dataflow and release inclusion before assigning security impact."
     },
     {
       "cluster_id": "floating-github-action-refs",
       "rule_id": "FUSE-GHA-002",
-      "repositories": ["DaveGamble/cJSON", "micropython/micropython", "hathach/tinyusb", "FreeRTOS/FreeRTOS-Kernel", "gorilla/mux"],
-      "occurrences": 13,
+      "repositories": ["DaveGamble/cJSON", "micropython/micropython", "hathach/tinyusb", "FreeRTOS/FreeRTOS-Kernel", "gorilla/mux", "RIOT-OS/RIOT"],
+      "occurrences": 24,
       "provisional_root_cause": "Action references point to moving branches, creating dependency drift risk without demonstrating a vulnerability.",
       "action": "Treat as informational pinning guidance and review as a separate supply-chain hardening signal."
+    },
+    {
+      "cluster_id": "credential-like-values-in-workflow-files",
+      "rule_id": "FUSE001",
+      "repositories": ["hathach/tinyusb", "RIOT-OS/RIOT"],
+      "occurrences": 5,
+      "provisional_root_cause": "Credential-like patterns were reported in workflow configuration; they may be placeholders or references but values remain unvalidated.",
+      "action": "Keep values out of artifacts and require human review before treating these as exposed credentials."
     }
   ]
 }
