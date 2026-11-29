@@ -93,5 +93,14 @@
     "stable_0_6_0_created": false,
     "rc2_created": false,
     "candidate_wheel_uploaded": false
+  },
+  "pull_request": {
+    "number": 30,
+    "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
+    "base": "main",
+    "head": "test/0.6-rc1-real-repository-campaign",
+    "state": "OPEN",
+    "merged": false,
+    "hosted_checks": "See live pull request status"
   }
 }

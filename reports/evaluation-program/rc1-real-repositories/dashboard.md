@@ -9,6 +9,7 @@ Updated: 2026-11-30
 - PyPI version: `0.6.0rc1`
 - Public wheel SHA-256: `7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0`
 - Campaign branch: `test/0.6-rc1-real-repository-campaign`
+- Review PR: [#30](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30), open against `main`, intentionally unmerged. Hosted checks are tracked on the PR.
 - Stable `0.6.0`: not created. RC2: not created.
 
 ## Cohort and scan scale

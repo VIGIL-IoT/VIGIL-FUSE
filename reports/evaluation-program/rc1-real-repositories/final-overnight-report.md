@@ -194,4 +194,4 @@ Stable `0.6.0`: not created. RC2: not created.
 
 ## Pull request
 
-PR status: pending creation after the final artifact and hosted-check review.
+PR: [#30, RC1 real-repository campaign findings and fix](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30), open against `main` and intentionally unmerged. Current hosted-check status is available on the PR.
