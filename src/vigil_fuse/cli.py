@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Callable, Literal, TextIO, TypedDict
 
 from . import __version__
+from . import user_state
 from .attribution import citation_cff_text, scan_provenance_json
 from .applicability import analyze_report, write_report as write_applicability_report
 from .analyzer_sandbox import AnalyzerSandbox, parse_image_assignments
@@ -112,7 +113,7 @@ from .limits import (
     MAX_CONFIGURABLE_SCAN_SECONDS,
     MAX_CONFIGURABLE_SOURCE_BYTES,
 )
-from .terminal import show_banner
+from .terminal import show_banner, show_first_run_welcome
 from .target_labels import report_target_label
 from .zephyr_hardening import resolve_hardening_report_path
 
@@ -196,6 +197,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"FUSE {__version__}")
     commands = parser.add_subparsers(dest="command")
     register_frontier_commands(commands)
+    commands.add_parser("welcome", help="show the FUSE first-run welcome again")
     inspect_parser = commands.add_parser("inspect", help="inspect repository characteristics")
     inspect_parser.add_argument("target", type=Path)
     add_commands(commands)
@@ -1989,103 +1991,9 @@ def _interactive_launch(*, confirm: bool = True) -> int:
 
 def _interactive_shell() -> int:
     """Start the FUSE shell without running a scan until requested."""
-    import shlex
+    from .cliui import run_session
 
-    from .terminal import read_command
-
-    _safe_print(f"\n  Workspace: {Path.cwd()}\n")
-
-    while True:
-        try:
-            command = read_command().strip()
-        except (EOFError, KeyboardInterrupt):
-            _safe_print("\nSession ended. — VIGIL")
-            return 0
-
-        if not command:
-            continue
-
-        name, _, tail = command.partition(" ")
-        name = name.casefold()
-        tail = tail.strip()
-
-        if name in {"/exit", "exit", "quit", "/quit"}:
-            _safe_print("\nSession ended. — VIGIL")
-            return 0
-
-        if name in {"/help", "help", "?"}:
-            _safe_print(
-                "\nFUSE COMMANDS\n"
-                "  /help                 Show this list\n"
-                "  /scan                 Open the interactive scan menu\n"
-                "  /scan PATH [OPTIONS]  Scan a target directly, e.g. /scan . --plan\n"
-                "  /doctor               Check optional analyzers and runtime\n"
-                "  /baseline ...         Run a baseline subcommand (see /baseline --help)\n"
-                "  /pwd                  Show the current workspace\n"
-                "  /cd PATH              Change workspace\n"
-                "  /version              Show the FUSE version\n"
-                "  /clear                Clear the screen\n"
-                "  /exit                 Close FUSE\n"
-            )
-            continue
-
-        if name in {"/pwd", "pwd"}:
-            _safe_print(f"Workspace: {Path.cwd()}")
-            continue
-
-        if name in {"/version", "version"}:
-            _safe_print(f"FUSE v{__version__} — by VIGIL")
-            continue
-
-        if name in {"/clear", "clear"}:
-            sys.stdout.write("\033[2J\033[H")
-            sys.stdout.flush()
-
-            # Restore the FUSE startup screen.
-            show_banner()
-            _safe_print(f"\n  Workspace: {Path.cwd()}\n")
-            continue
-
-        if name in {"/cd", "cd"}:
-            if not tail:
-                _safe_print("Usage: /cd PATH")
-                continue
-            try:
-                destination = Path(tail.strip("\"'")).expanduser()
-                if not destination.is_dir():
-                    _safe_print(f"Not a directory: {destination}")
-                    continue
-                os.chdir(destination)
-                _safe_print(f"Workspace: {Path.cwd()}")
-            except OSError as error:
-                _safe_print(f"Cannot change workspace: {error}")
-            continue
-
-        # Route shell commands through the existing CLI parser and scanner.
-        # shlex in non-POSIX mode preserves Windows backslashes in paths.
-        if name in {"/scan", "scan", "/doctor", "doctor", "/baseline", "baseline"}:
-            if name in {"/scan", "scan"} and not tail:
-                _interactive_launch(confirm=False)
-                continue
-            try:
-                args = [part.strip("\"'") for part in shlex.split(tail, posix=False)]
-            except ValueError as error:
-                _safe_print(f"Invalid command arguments: {error}")
-                continue
-            try:
-                main(
-                    [name.lstrip("/"), *args],
-                    _show_banner=False,
-                    _interactive_scan=name in {"/scan", "scan"},
-                )
-            except SystemExit as error:
-                # argparse raises SystemExit for --help and invalid syntax;
-                # returning to the shell should not terminate this session.
-                if error.code not in (0, None):
-                    _safe_print("Command failed. Type /help for examples.")
-            continue
-
-        _safe_print(f"Unknown command: {name}. Type /help for commands.")
+    return run_session(main)
 
 
 def main(
@@ -2100,12 +2008,20 @@ def main(
     if not actual_argv and sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty():
         if _show_banner:
             show_banner()
+            if not os.environ.get("CI") and not os.environ.get("GITHUB_ACTIONS"):
+                if not user_state.welcome_seen():
+                    show_first_run_welcome()
+                    user_state.mark_welcome_seen()
         return _interactive_shell()
 
     parser = _parser()
     args = parser.parse_args(actual_argv)
     if args.command is None:
         parser.print_help()
+        return 0
+    if args.command == "welcome":
+        show_banner()
+        show_first_run_welcome()
         return 0
     if args.command in {"digital-twin", "flight-bus", "seu", "physical-reachability"}:
         return run_frontier_command(args)

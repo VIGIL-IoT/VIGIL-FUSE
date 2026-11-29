@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import shutil
 import sys
+import textwrap
 
 from . import __version__
 
@@ -174,6 +175,63 @@ def show_banner() -> None:
             "",
         ]
     )
+    print("\n".join(lines), file=sys.stderr)
+
+
+def show_first_run_welcome() -> None:
+    """Render the concise first-run guide to stderr on an interactive terminal."""
+    if not sys.stdout.isatty() or not sys.stderr.isatty():
+        return
+
+    columns = max(1, shutil.get_terminal_size(fallback=(80, 24)).columns)
+    width = min(columns, 68)
+    color = supports_color()
+
+    def wrap(value: str, indent: str = "  ") -> list[str]:
+        if len(indent) >= width:
+            indent = ""
+        content_width = max(1, width - len(indent))
+        return [
+            indent + line
+            for line in textwrap.wrap(
+                value,
+                width=content_width,
+                break_long_words=True,
+                break_on_hyphens=False,
+            )
+        ]
+
+    lines = [""]
+    lines.extend(
+        _paint(line, "#FB7185", color, bold=True) for line in wrap("Thank you for getting FUSE.")
+    )
+    lines.extend(wrap("FUSE is the Firmware & Unified Security Engine by VIGIL."))
+    lines.extend(
+        wrap(
+            "Your analysis starts locally. Optional analyzers and local reasoning "
+            "run only when you explicitly enable them."
+        )
+    )
+    lines.append("")
+    lines.extend(_paint(line, "#A78BFA", color, bold=True) for line in wrap("QUICK START"))
+
+    quick_start = (
+        ("/target .", "set the current repository"),
+        ("/plan", "preview analysis"),
+        ("/scan", "run FUSE"),
+        ("/findings", "review findings"),
+        ("/help", "explore commands"),
+    )
+    for command, description in quick_start:
+        if width >= 52:
+            lines.extend(wrap(f"{command:<14} {description}"))
+        else:
+            lines.extend(wrap(command))
+            lines.extend(wrap(description, indent="    " if width >= 6 else ""))
+
+    lines.append("")
+    lines.extend(_paint(line, "#60A5FA", color, bold=True) for line in wrap("Welcome to FUSE."))
+    lines.append("")
     print("\n".join(lines), file=sys.stderr)
 
 

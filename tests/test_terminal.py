@@ -8,8 +8,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from vigil_fuse import user_state
 from vigil_fuse.cli import main
-from vigil_fuse.terminal import read_command, show_banner
+from vigil_fuse.terminal import read_command, show_banner, show_first_run_welcome
 from vigil_fuse.text_safety import safe_terminal_text
 
 
@@ -42,6 +43,23 @@ class TerminalBannerTests(unittest.TestCase):
             redirect_stderr(output),
         ):
             show_banner()
+        return output.getvalue()
+
+    def render_welcome(self, width=80, encoding="utf-8", no_color=False):
+        output = TTYBuffer(encoding)
+        environment = {"TERM": "xterm-256color"}
+        if no_color:
+            environment["NO_COLOR"] = ""
+        with (
+            patch.dict(os.environ, environment, clear=True),
+            patch(
+                "vigil_fuse.terminal.shutil.get_terminal_size",
+                return_value=os.terminal_size((width, 24)),
+            ),
+            redirect_stdout(TTYBuffer()),
+            redirect_stderr(output),
+        ):
+            show_first_run_welcome()
         return output.getvalue()
 
     def test_read_command_uses_shell_prompt(self):
@@ -83,6 +101,128 @@ class TerminalBannerTests(unittest.TestCase):
         self.assertTrue(banner.startswith("FUSE by VIGIL\n"))
         self.assertTrue(all(len(line) <= 25 for line in banner.splitlines()))
 
+    def test_welcome_content_color_ascii_and_narrow_layout(self):
+        welcome = self.render_welcome(no_color=True)
+        plain = re.sub(r"\x1b\[[0-9;]*m", "", welcome)
+        for phrase in (
+            "Thank you for getting FUSE",
+            "Firmware & Unified Security Engine",
+            "QUICK START",
+            "/target",
+            "/plan",
+            "/scan",
+            "/findings",
+            "/help",
+        ):
+            self.assertIn(phrase, plain)
+        self.assertNotIn("\x1b[", welcome)
+        ascii_welcome = self.render_welcome(encoding="ascii", no_color=True)
+        ascii_welcome.encode("ascii")
+        narrow = self.render_welcome(width=25, no_color=True)
+        self.assertTrue(all(len(line) <= 25 for line in narrow.splitlines()))
+        self.assertIn("/target", narrow)
+        self.assertIn("/findings", narrow)
+
+    def test_welcome_is_silent_when_either_stream_is_redirected(self):
+        for stdout, stderr in ((StringIO(), TTYBuffer()), (TTYBuffer(), StringIO())):
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                show_first_run_welcome()
+            self.assertEqual("", stderr.getvalue())
+
+    def test_first_run_state_controls_only_interactive_launch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            state_path = Path(temporary) / "welcome.json"
+            with patch("vigil_fuse.user_state.welcome_state_path", return_value=state_path):
+                launches = []
+                for _ in range(2):
+                    stdout, stderr = TTYBuffer(), TTYBuffer()
+                    with (
+                        patch.dict(os.environ, {"TERM": "dumb"}, clear=True),
+                        patch("sys.stdin", TTYBuffer()),
+                        patch("builtins.input", return_value="/exit"),
+                        redirect_stdout(stdout),
+                        redirect_stderr(stderr),
+                    ):
+                        self.assertEqual(0, main([]))
+                    launches.append((stdout.getvalue(), stderr.getvalue()))
+
+            first = re.sub(r"\x1b\[[0-9;]*m", "", launches[0][1])
+            second = re.sub(r"\x1b\[[0-9;]*m", "", launches[1][1])
+            self.assertIn("███████", first)
+            self.assertIn("Thank you for getting FUSE", first)
+            self.assertIn("Current target:", launches[0][0])
+            self.assertIn("███████", second)
+            self.assertNotIn("Thank you for getting FUSE", second)
+            self.assertTrue(state_path.exists())
+
+    def test_ci_tty_does_not_start_first_run_onboarding(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            state_path = Path(temporary) / "welcome.json"
+            for marker in ("CI", "GITHUB_ACTIONS"):
+                with self.subTest(marker=marker):
+                    stdout, stderr = TTYBuffer(), TTYBuffer()
+                    with (
+                        patch("vigil_fuse.user_state.welcome_state_path", return_value=state_path),
+                        patch.dict(os.environ, {marker: "true", "TERM": "dumb"}, clear=True),
+                        patch("sys.stdin", TTYBuffer()),
+                        patch("builtins.input", return_value="/exit"),
+                        redirect_stdout(stdout),
+                        redirect_stderr(stderr),
+                    ):
+                        self.assertEqual(0, main([]))
+                    self.assertNotIn("Thank you for getting FUSE", stderr.getvalue())
+            self.assertFalse(state_path.exists())
+
+    def test_replay_command_renders_and_returns_without_starting_shell(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            state_path = Path(temporary) / "welcome.json"
+            with patch("vigil_fuse.user_state.welcome_state_path", return_value=state_path):
+                state_path.write_text('{"version":1,"welcome_seen":true}\n')
+                stdout, stderr = TTYBuffer(), TTYBuffer()
+                with (
+                    patch("sys.stdin", TTYBuffer()),
+                    patch("vigil_fuse.cli._interactive_shell", side_effect=AssertionError),
+                    patch("vigil_fuse.cli.scan") as scan,
+                    redirect_stdout(stdout),
+                    redirect_stderr(stderr),
+                ):
+                    self.assertEqual(0, main(["welcome"]))
+                self.assertTrue(user_state.welcome_seen())
+                scan.assert_not_called()
+        plain = re.sub(r"\x1b\[[0-9;]*m", "", stderr.getvalue())
+        self.assertIn("███████", plain)
+        self.assertIn("Thank you for getting FUSE", plain)
+
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()) as redirected:
+            self.assertEqual(0, main(["welcome"]))
+        self.assertEqual("", redirected.getvalue())
+
+    def test_help_version_doctor_and_non_tty_do_not_show_welcome(self):
+        for argv in (["--help"], ["--version"]):
+            stdout, stderr = TTYBuffer(), TTYBuffer()
+            with (
+                patch("sys.stdin", TTYBuffer()),
+                redirect_stdout(stdout),
+                redirect_stderr(stderr),
+                self.assertRaises(SystemExit),
+            ):
+                main(list(argv))
+            self.assertNotIn("Thank you for getting FUSE", stderr.getvalue())
+
+        stdout, stderr = TTYBuffer(), TTYBuffer()
+        with (
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
+            patch("vigil_fuse.cli._doctor", return_value=0),
+        ):
+            self.assertEqual(0, main(["doctor"]))
+        self.assertNotIn("Thank you for getting FUSE", stderr.getvalue())
+
+        stdout, stderr = StringIO(), StringIO()
+        with patch("sys.stdin", StringIO()), redirect_stdout(stdout), redirect_stderr(stderr):
+            self.assertEqual(0, main([]))
+        self.assertNotIn("Thank you for getting FUSE", stdout.getvalue() + stderr.getvalue())
+
     def test_redirected_either_stream_is_silent(self):
         for stdout, stderr in ((StringIO(), TTYBuffer()), (TTYBuffer(), StringIO())):
             with redirect_stdout(stdout), redirect_stderr(stderr):
@@ -101,6 +241,7 @@ class TerminalBannerTests(unittest.TestCase):
                 self.assertEqual(0, code)
                 self.assertNotIn("\x1b[", out.getvalue() + err.getvalue())
                 self.assertNotIn("████", out.getvalue() + err.getvalue())
+                self.assertNotIn("Thank you for getting FUSE", out.getvalue() + err.getvalue())
                 json.loads(out.getvalue())
 
     def test_untrusted_control_and_bidirectional_characters_are_visible_escapes(self):
