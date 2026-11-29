@@ -3024,6 +3024,5039 @@
           "cli_process_seconds": null
         }
       ]
+    },
+    "pico-sdk": {
+      "repository": "raspberrypi/pico-sdk",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "raspberrypi/pico-sdk",
+          "commit_sha": "079c6f39023649b154152db30f1d781e884879bc",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:41:39+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:42:53+00:00",
+          "scan_started_at_utc": "2026-11-29T17:41:57Z",
+          "scan_finished_at_utc": "2026-11-29T17:42:51Z",
+          "runtime_seconds": 56.15,
+          "cli_process_seconds": 58.687,
+          "attempt_elapsed_seconds": 73.824,
+          "preparation_seconds": 15.137,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/pico-sdk-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:41:57Z",
+            "scan_finished_at_utc": "2026-11-29T17:42:51Z",
+            "scan_runtime_seconds": 56.15,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 851,
+            "files_selected": 851,
+            "files_scanned": 851,
+            "files_skipped": 0,
+            "source_bytes_read": 16354340,
+            "finding_count": 1,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 1,
+              "medium": 0,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE002": 1
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 1
+            },
+            "finding_identity_sha256": "c06eed778b1b3898fcd29f38bdc9cbc88c226d585e64788379dc571c27c7e563",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0.593,
+              "complete": false
+            },
+            "detected_languages": [
+              "C",
+              "C/C++",
+              "JavaScript",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 10,
+              "skipped": 5
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "chi": {
+      "repository": "go-chi/chi",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "go-chi/chi",
+          "commit_sha": "c64ed7d6635f33a8b2feaff7dcfa55677023ac7d",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:42:58+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:43:43+00:00",
+          "scan_started_at_utc": "2026-11-29T17:43:28Z",
+          "scan_finished_at_utc": "2026-11-29T17:43:43Z",
+          "runtime_seconds": 15.99,
+          "cli_process_seconds": 27.799,
+          "attempt_elapsed_seconds": 45.749,
+          "preparation_seconds": 17.95,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/chi-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:43:28Z",
+            "scan_finished_at_utc": "2026-11-29T17:43:43Z",
+            "scan_runtime_seconds": 15.99,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 96,
+            "files_selected": 96,
+            "files_scanned": 96,
+            "files_skipped": 0,
+            "source_bytes_read": 395540,
+            "finding_count": 0,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {},
+            "finding_counts_by_analyzer": {},
+            "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.77,
+              "complete": true
+            },
+            "detected_languages": [
+              "Go"
+            ],
+            "analyzer_status_counts": {
+              "completed": 7,
+              "skipped": 8
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ripgrep": {
+      "repository": "BurntSushi/ripgrep",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "BurntSushi/ripgrep",
+          "commit_sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:43:44+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:44:17+00:00",
+          "scan_started_at_utc": "2026-11-29T17:44:11Z",
+          "scan_finished_at_utc": "2026-11-29T17:44:17Z",
+          "runtime_seconds": 6.88,
+          "cli_process_seconds": 8.492,
+          "attempt_elapsed_seconds": 33.895,
+          "preparation_seconds": 25.403,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/ripgrep-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:44:11Z",
+            "scan_finished_at_utc": "2026-11-29T17:44:17Z",
+            "scan_runtime_seconds": 6.88,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 130,
+            "files_selected": 130,
+            "files_scanned": 130,
+            "files_skipped": 0,
+            "source_bytes_read": 2070422,
+            "finding_count": 8,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 8,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-GHA-002": 8
+            },
+            "finding_counts_by_analyzer": {
+              "github-actions-static": 8
+            },
+            "finding_identity_sha256": "fb53cbe9b01829fa6c09a734c77b36a4234b49e32268221f073a507c0427e694",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Rust"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tokio": {
+      "repository": "tokio-rs/tokio",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "tokio-rs/tokio",
+          "commit_sha": "0dfdc6ac20029a0c0271626379504318d4f1c7f2",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:44:17+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:45:04+00:00",
+          "scan_started_at_utc": "2026-11-29T17:44:31Z",
+          "scan_finished_at_utc": "2026-11-29T17:45:04Z",
+          "runtime_seconds": 34.09,
+          "cli_process_seconds": 35.723,
+          "attempt_elapsed_seconds": 46.623,
+          "preparation_seconds": 10.9,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/tokio-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:44:31Z",
+            "scan_finished_at_utc": "2026-11-29T17:45:04Z",
+            "scan_runtime_seconds": 34.09,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 846,
+            "files_selected": 846,
+            "files_scanned": 846,
+            "files_skipped": 0,
+            "source_bytes_read": 6187698,
+            "finding_count": 8,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 8,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-GHA-002": 8
+            },
+            "finding_counts_by_analyzer": {
+              "github-actions-static": 8
+            },
+            "finding_identity_sha256": "a4fa51159af1bf178c963c0d66f52e98df6fda8b23ac34ccc754c150751d6b47",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Rust"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "docker-commons-plugin": {
+      "repository": "jenkinsci/docker-commons-plugin",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "jenkinsci/docker-commons-plugin",
+          "commit_sha": "289085ab6896f6214b798e28e72561ba7862cf76",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:45:04+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:45:14+00:00",
+          "scan_started_at_utc": "2026-11-29T17:45:11Z",
+          "scan_finished_at_utc": "2026-11-29T17:45:14Z",
+          "runtime_seconds": 3.62,
+          "cli_process_seconds": 5.279,
+          "attempt_elapsed_seconds": 10.021,
+          "preparation_seconds": 4.742,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/docker-commons-plugin-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:45:11Z",
+            "scan_finished_at_utc": "2026-11-29T17:45:14Z",
+            "scan_runtime_seconds": 3.62,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 65,
+            "files_selected": 65,
+            "files_scanned": 65,
+            "files_skipped": 0,
+            "source_bytes_read": 259327,
+            "finding_count": 2,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 2
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 2
+            },
+            "finding_identity_sha256": "ff3d9a4ddcd2a2db97c056485efcc8d8d31899d9edccf3f226a339478061dc35",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Java"
+            ],
+            "analyzer_status_counts": {
+              "completed": 8,
+              "skipped": 7
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "commons-lang": {
+      "repository": "apache/commons-lang",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "apache/commons-lang",
+          "commit_sha": "150202040e2eec357c7153f9e027fbde4a0d3daa",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:54:05+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:54:58+00:00",
+          "scan_started_at_utc": "2026-11-29T17:54:31Z",
+          "scan_finished_at_utc": "2026-11-29T17:54:57Z",
+          "runtime_seconds": 26.76,
+          "cli_process_seconds": 28.952,
+          "attempt_elapsed_seconds": 52.433,
+          "preparation_seconds": 23.481,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 2,
+          "cli_exit_reason": "incomplete_coverage",
+          "output_directory": "reports/commons-lang-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:54:31Z",
+            "scan_finished_at_utc": "2026-11-29T17:54:57Z",
+            "scan_runtime_seconds": 26.76,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 688,
+            "files_selected": 688,
+            "files_scanned": 687,
+            "files_skipped": 1,
+            "source_bytes_read": 10042969,
+            "finding_count": 5,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 5,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 5
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 5
+            },
+            "finding_identity_sha256": "014981e0e376ca989c7447a11d652108386e5186a0831c71bd9f37cb9906e814",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "partial",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Java"
+            ],
+            "analyzer_status_counts": {
+              "completed": 2,
+              "partial": 4,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "partial",
+                "version": "0.6.0rc1",
+                "findings": 5
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "partial",
+                "version": "1.9.0",
+                "findings": 5
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "partial",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "partial",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "express": {
+      "repository": "expressjs/express",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "expressjs/express",
+          "commit_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:54:58+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:55:16+00:00",
+          "scan_started_at_utc": "2026-11-29T17:55:05Z",
+          "scan_finished_at_utc": "2026-11-29T17:55:16Z",
+          "runtime_seconds": 11.41,
+          "cli_process_seconds": 13.084,
+          "attempt_elapsed_seconds": 18.128,
+          "preparation_seconds": 5.044,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/express-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:55:05Z",
+            "scan_finished_at_utc": "2026-11-29T17:55:16Z",
+            "scan_runtime_seconds": 11.41,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 150,
+            "files_selected": 150,
+            "files_scanned": 150,
+            "files_skipped": 0,
+            "source_bytes_read": 582511,
+            "finding_count": 6,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 6,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 6
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 6
+            },
+            "finding_identity_sha256": "4b62097e1f5b353f8c76ba0d8776bbc321d0030784201d97613477720f61cfe5",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-frontend",
+              "confidence": "medium",
+              "evidence_score": 0.85,
+              "complete": true
+            },
+            "detected_languages": [
+              "JavaScript"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 6
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 6
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "fastify": {
+      "repository": "fastify/fastify",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "fastify/fastify",
+          "commit_sha": "804b8d601d80aefe844f2a43e020a9c1c7310d7e",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:55:16+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:55:45+00:00",
+          "scan_started_at_utc": "2026-11-29T17:55:25Z",
+          "scan_finished_at_utc": "2026-11-29T17:55:45Z",
+          "runtime_seconds": 19.69,
+          "cli_process_seconds": 21.616,
+          "attempt_elapsed_seconds": 28.702,
+          "preparation_seconds": 7.086,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/fastify-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:55:25Z",
+            "scan_finished_at_utc": "2026-11-29T17:55:45Z",
+            "scan_runtime_seconds": 19.69,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 325,
+            "files_selected": 325,
+            "files_scanned": 325,
+            "files_skipped": 0,
+            "source_bytes_read": 2367757,
+            "finding_count": 28,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 28,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 28
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 28
+            },
+            "finding_identity_sha256": "8a3a7e2eae9a7b0a1bdd8733384bca9e5410778524b5388a16b8c9bb2ce755df",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-backend",
+              "confidence": "medium",
+              "evidence_score": 0.85,
+              "complete": true
+            },
+            "detected_languages": [
+              "JavaScript",
+              "TypeScript"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 28
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 28
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "awesome-compose": {
+      "repository": "docker/awesome-compose",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "docker/awesome-compose",
+          "commit_sha": "503c0dcef31b07fb77b2d4c5556bfafdf86f4f1a",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:55:45+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:56:11+00:00",
+          "scan_started_at_utc": "2026-11-29T17:55:59Z",
+          "scan_finished_at_utc": "2026-11-29T17:56:10Z",
+          "runtime_seconds": 13.1,
+          "cli_process_seconds": 14.762,
+          "attempt_elapsed_seconds": 26.027,
+          "preparation_seconds": 11.265,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/awesome-compose-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:55:59Z",
+            "scan_finished_at_utc": "2026-11-29T17:56:10Z",
+            "scan_runtime_seconds": 13.1,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 246,
+            "files_selected": 246,
+            "files_scanned": 246,
+            "files_skipped": 0,
+            "source_bytes_read": 3520450,
+            "finding_count": 1,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE004": 1
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 1
+            },
+            "finding_identity_sha256": "1c5142090849a7a5d445f824eb838204683731a2307ea138b5b515feb105ab60",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-backend",
+              "confidence": "medium",
+              "evidence_score": 0.843,
+              "complete": true
+            },
+            "detected_languages": [
+              "Go",
+              "Java",
+              "JavaScript",
+              "Python",
+              "Rust",
+              "TypeScript"
+            ],
+            "analyzer_status_counts": {
+              "completed": 7,
+              "skipped": 8
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "skipped",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "testcontainers-python": {
+      "repository": "testcontainers/testcontainers-python",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "testcontainers/testcontainers-python",
+          "commit_sha": "6146aa1170f415fcc825ed9bddc4eacbeb937a12",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:56:11+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:56:33+00:00",
+          "scan_started_at_utc": "2026-11-29T17:56:20Z",
+          "scan_finished_at_utc": "2026-11-29T17:56:32Z",
+          "runtime_seconds": 13.43,
+          "cli_process_seconds": 15.594,
+          "attempt_elapsed_seconds": 21.694,
+          "preparation_seconds": 6.1,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/testcontainers-python-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:56:20Z",
+            "scan_finished_at_utc": "2026-11-29T17:56:32Z",
+            "scan_runtime_seconds": 13.43,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 307,
+            "files_selected": 307,
+            "files_scanned": 307,
+            "files_skipped": 0,
+            "source_bytes_read": 880195,
+            "finding_count": 43,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 3,
+              "medium": 39,
+              "low": 1,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-SW002": 1,
+              "FUSE001": 39,
+              "FUSE003": 3
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 43
+            },
+            "finding_identity_sha256": "0b933297a76972adbb4503c49e6eca982e0405a86bbfc0b650d37865586058f4",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.77,
+              "complete": true
+            },
+            "detected_languages": [
+              "JavaScript",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 10,
+              "skipped": 5
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 43
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 39
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 3
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "harden-runner": {
+      "repository": "step-security/harden-runner",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "step-security/harden-runner",
+          "commit_sha": "aebdcf6156ab6691adf63218240e476564a1ed4c",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:56:45+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:56:58+00:00",
+          "scan_started_at_utc": "2026-11-29T17:56:55Z",
+          "scan_finished_at_utc": "2026-11-29T17:56:58Z",
+          "runtime_seconds": 3.05,
+          "cli_process_seconds": 4.557,
+          "attempt_elapsed_seconds": 12.842,
+          "preparation_seconds": 8.285,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/harden-runner-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:56:55Z",
+            "scan_finished_at_utc": "2026-11-29T17:56:58Z",
+            "scan_runtime_seconds": 3.05,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 47,
+            "files_selected": 47,
+            "files_scanned": 47,
+            "files_skipped": 0,
+            "source_bytes_read": 745493,
+            "finding_count": 6,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 6,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 6
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 6
+            },
+            "finding_identity_sha256": "62bbd55da53eb5b830433d017f05dd4548900aeadf9f2b1b5d51750c3ba3a6f1",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "JavaScript",
+              "TypeScript"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 6
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 6
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "actions-toolkit": {
+      "repository": "actions/toolkit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "actions/toolkit",
+          "commit_sha": "0c3a9c332b678ff1e776f93d728a4ad279803abe",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:56:59+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:57:18+00:00",
+          "scan_started_at_utc": "2026-11-29T17:57:07Z",
+          "scan_finished_at_utc": "2026-11-29T17:57:18Z",
+          "runtime_seconds": 11.68,
+          "cli_process_seconds": 13.479,
+          "attempt_elapsed_seconds": 19.704,
+          "preparation_seconds": 6.225,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/actions-toolkit-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:57:07Z",
+            "scan_finished_at_utc": "2026-11-29T17:57:18Z",
+            "scan_runtime_seconds": 11.68,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 218,
+            "files_selected": 218,
+            "files_scanned": 218,
+            "files_skipped": 0,
+            "source_bytes_read": 1995886,
+            "finding_count": 9,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 9,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 9
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 9
+            },
+            "finding_identity_sha256": "5b7bea830b60ae45c1849c8c2d7c1c6ad2446f6e630f4ca8640719f623ea5e28",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "JavaScript",
+              "PowerShell",
+              "TypeScript"
+            ],
+            "analyzer_status_counts": {
+              "completed": 7,
+              "skipped": 8
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 9
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 9
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "poetry": {
+      "repository": "python-poetry/poetry",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "python-poetry/poetry",
+          "commit_sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:57:18+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:58:15+00:00",
+          "scan_started_at_utc": "2026-11-29T17:57:54Z",
+          "scan_finished_at_utc": "2026-11-29T17:58:15Z",
+          "runtime_seconds": 23.61,
+          "cli_process_seconds": 25.266,
+          "attempt_elapsed_seconds": 56.513,
+          "preparation_seconds": 31.247,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/poetry-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:57:54Z",
+            "scan_finished_at_utc": "2026-11-29T17:58:15Z",
+            "scan_runtime_seconds": 23.61,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 686,
+            "files_selected": 686,
+            "files_scanned": 686,
+            "files_skipped": 0,
+            "source_bytes_read": 3115413,
+            "finding_count": 1,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 1,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-GHA-003": 1
+            },
+            "finding_counts_by_analyzer": {
+              "github-actions-static": 1
+            },
+            "finding_identity_sha256": "8125c6450fd03a46e931bb52d2d77de2f39934286510020948d7edaf8a749be4",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0.713,
+              "complete": false
+            },
+            "detected_languages": [
+              "C",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 9,
+              "skipped": 6
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "pip": {
+      "repository": "pypa/pip",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "pypa/pip",
+          "commit_sha": "5b4d45102eb54ceb77740f83c80ef09017565a67",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:58:15+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:58:59+00:00",
+          "scan_started_at_utc": "2026-11-29T17:58:31Z",
+          "scan_finished_at_utc": "2026-11-29T17:58:59Z",
+          "runtime_seconds": 29.61,
+          "cli_process_seconds": 31.583,
+          "attempt_elapsed_seconds": 44.209,
+          "preparation_seconds": 12.626,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/pip-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:58:31Z",
+            "scan_finished_at_utc": "2026-11-29T17:58:59Z",
+            "scan_runtime_seconds": 29.61,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 773,
+            "files_selected": 773,
+            "files_scanned": 773,
+            "files_skipped": 0,
+            "source_bytes_read": 7210078,
+            "finding_count": 18,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 12,
+              "medium": 6,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-SW001": 1,
+              "FUSE001": 5,
+              "FUSE003": 12
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 18
+            },
+            "finding_identity_sha256": "8c02f9a1d3c332f04c553ec9e81fa144f038121cedcbfa75b868ca51b5b4a916",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0.85,
+              "complete": false
+            },
+            "detected_languages": [
+              "C",
+              "JavaScript",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 11,
+              "skipped": 4
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 18
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 5
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 12
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "bandit": {
+      "repository": "PyCQA/bandit",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "PyCQA/bandit",
+          "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T17:58:59+00:00",
+          "attempt_finished_at_utc": "2026-11-29T17:59:18+00:00",
+          "scan_started_at_utc": "2026-11-29T17:59:10Z",
+          "scan_finished_at_utc": "2026-11-29T17:59:17Z",
+          "runtime_seconds": 7.9,
+          "cli_process_seconds": 9.839,
+          "attempt_elapsed_seconds": 18.448,
+          "preparation_seconds": 8.609,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 2,
+          "cli_exit_reason": "incomplete_coverage",
+          "output_directory": "reports/bandit-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T17:59:10Z",
+            "scan_finished_at_utc": "2026-11-29T17:59:17Z",
+            "scan_runtime_seconds": 7.9,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 213,
+            "files_selected": 213,
+            "files_scanned": 212,
+            "files_skipped": 1,
+            "source_bytes_read": 714223,
+            "finding_count": 33,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 20,
+              "medium": 13,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-SW001": 2,
+              "FUSE001": 11,
+              "FUSE003": 20
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 33
+            },
+            "finding_identity_sha256": "2578e31340693a5e0c0e3e94f35f2ff6ddb0cbf9f29d72fef22629c408053a88",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "partial",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 2,
+              "failed": 2,
+              "partial": 4,
+              "skipped": 7
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "partial",
+                "version": "0.6.0rc1",
+                "findings": 33
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "partial",
+                "version": "1.9.0",
+                "findings": 11
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "partial",
+                "version": "1.4.0",
+                "findings": 20
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "partial",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "failed",
+                "version": "1.0.0",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "failed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "fastapi": {
+      "repository": "fastapi/fastapi",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "fastapi/fastapi",
+          "commit_sha": "05e6df7e906c3decba377c37548019973f40bf15",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:24:38+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:25:30+00:00",
+          "scan_started_at_utc": "2026-11-29T18:24:53Z",
+          "scan_finished_at_utc": "2026-11-29T18:25:30Z",
+          "runtime_seconds": 38.23,
+          "cli_process_seconds": 39.2,
+          "attempt_elapsed_seconds": 51.998,
+          "preparation_seconds": 12.798,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/fastapi-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:24:53Z",
+            "scan_finished_at_utc": "2026-11-29T18:25:30Z",
+            "scan_runtime_seconds": 38.23,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 1283,
+            "files_selected": 1283,
+            "files_scanned": 1283,
+            "files_skipped": 0,
+            "source_bytes_read": 5066467,
+            "finding_count": 28,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 28,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-SW003": 2,
+              "FUSE001": 26
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 28
+            },
+            "finding_identity_sha256": "d19a2d6412456347ce7f668a05ebedafa0425c11f454464983308aecfc159b6c",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-backend",
+              "confidence": "medium",
+              "evidence_score": 0.85,
+              "complete": true
+            },
+            "detected_languages": [
+              "JavaScript",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 8,
+              "skipped": 7
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 28
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 26
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "caddy": {
+      "repository": "caddyserver/caddy",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "caddyserver/caddy",
+          "commit_sha": "679806f92d49e5b494200f2e90a93f228203a418",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:25:30+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:25:54+00:00",
+          "scan_started_at_utc": "2026-11-29T18:25:37Z",
+          "scan_finished_at_utc": "2026-11-29T18:25:54Z",
+          "runtime_seconds": 16.88,
+          "cli_process_seconds": 18.016,
+          "attempt_elapsed_seconds": 23.463,
+          "preparation_seconds": 5.447,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/caddy-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:25:37Z",
+            "scan_finished_at_utc": "2026-11-29T18:25:54Z",
+            "scan_runtime_seconds": 16.88,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 457,
+            "files_selected": 457,
+            "files_scanned": 457,
+            "files_skipped": 0,
+            "source_bytes_read": 4832818,
+            "finding_count": 7,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 1,
+              "medium": 6,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 6,
+              "FUSE003": 1
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 7
+            },
+            "finding_identity_sha256": "ca0a9fc355f81d556be238f0bc1e8e31f469f505e3faeeaa468af26a10230375",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Go",
+              "JavaScript"
+            ],
+            "analyzer_status_counts": {
+              "completed": 7,
+              "skipped": 8
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 7
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 6
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": {
+      "repository": "kubernetes-sigs/kind",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "kubernetes-sigs/kind",
+          "commit_sha": "688af97dff2a4d048973cabc737fba4592d6ccf5",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:25:54+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:26:08+00:00",
+          "scan_started_at_utc": "2026-11-29T18:26:00Z",
+          "scan_finished_at_utc": "2026-11-29T18:26:08Z",
+          "runtime_seconds": 8.81,
+          "cli_process_seconds": 9.776,
+          "attempt_elapsed_seconds": 14.552,
+          "preparation_seconds": 4.776,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/kind-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:26:00Z",
+            "scan_finished_at_utc": "2026-11-29T18:26:08Z",
+            "scan_runtime_seconds": 8.81,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 264,
+            "files_selected": 264,
+            "files_scanned": 264,
+            "files_skipped": 0,
+            "source_bytes_read": 833482,
+            "finding_count": 11,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 9,
+              "low": 2,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-SW002": 2,
+              "FUSE001": 9
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 11
+            },
+            "finding_identity_sha256": "f1efadf30fce00dbdac421f05aa267235173a1350995c3c6a0a5021784a68553",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-frontend",
+              "confidence": "medium",
+              "evidence_score": 0.88,
+              "complete": true
+            },
+            "detected_languages": [
+              "Go",
+              "JavaScript",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 7,
+              "skipped": 8
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 11
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 9
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "docker-compose": {
+      "repository": "docker/compose",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "docker/compose",
+          "commit_sha": "60046ef6022f64924562cb01806aaee0353ea5a1",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:26:08+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:26:43+00:00",
+          "scan_started_at_utc": "2026-11-29T18:26:20Z",
+          "scan_finished_at_utc": "2026-11-29T18:26:42Z",
+          "runtime_seconds": 23.08,
+          "cli_process_seconds": 24.312,
+          "attempt_elapsed_seconds": 34.079,
+          "preparation_seconds": 9.767,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/docker-compose-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:26:20Z",
+            "scan_finished_at_utc": "2026-11-29T18:26:42Z",
+            "scan_runtime_seconds": 23.08,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 948,
+            "files_selected": 948,
+            "files_scanned": 948,
+            "files_skipped": 0,
+            "source_bytes_read": 4032959,
+            "finding_count": 14,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 12,
+              "low": 1,
+              "info": 1,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-GHA-002": 1,
+              "FUSE-SW002": 1,
+              "FUSE001": 12
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 13,
+              "github-actions-static": 1
+            },
+            "finding_identity_sha256": "7050fe32a9afa9eddb891874614341870cb7e5c8ea0f108364dc09b5f524f666",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "kubernetes",
+              "confidence": "medium",
+              "evidence_score": 0.933,
+              "complete": true
+            },
+            "detected_languages": [
+              "Go"
+            ],
+            "analyzer_status_counts": {
+              "completed": 10,
+              "skipped": 5
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 13
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 12
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rustlings": {
+      "repository": "rust-lang/rustlings",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "rust-lang/rustlings",
+          "commit_sha": "5d9373619f84922d1375253137db2f8521301f61",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:26:43+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:26:59+00:00",
+          "scan_started_at_utc": "2026-11-29T18:26:47Z",
+          "scan_finished_at_utc": "2026-11-29T18:26:58Z",
+          "runtime_seconds": 11.43,
+          "cli_process_seconds": 12.052,
+          "attempt_elapsed_seconds": 16.113,
+          "preparation_seconds": 4.061,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/rustlings-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:26:47Z",
+            "scan_finished_at_utc": "2026-11-29T18:26:58Z",
+            "scan_runtime_seconds": 11.43,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 237,
+            "files_selected": 237,
+            "files_scanned": 237,
+            "files_skipped": 0,
+            "source_bytes_read": 404363,
+            "finding_count": 0,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {},
+            "finding_counts_by_analyzer": {},
+            "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-frontend",
+              "confidence": "medium",
+              "evidence_score": 0.85,
+              "complete": true
+            },
+            "detected_languages": [
+              "Rust"
+            ],
+            "analyzer_status_counts": {
+              "completed": 5,
+              "skipped": 10
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "commons-io": {
+      "repository": "apache/commons-io",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "apache/commons-io",
+          "commit_sha": "2692e2477a8b0eaa15a3536d840946b8bbc1d514",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:27:09+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:27:34+00:00",
+          "scan_started_at_utc": "2026-11-29T18:27:15Z",
+          "scan_finished_at_utc": "2026-11-29T18:27:34Z",
+          "runtime_seconds": 19.27,
+          "cli_process_seconds": 20.001,
+          "attempt_elapsed_seconds": 24.611,
+          "preparation_seconds": 4.61,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/commons-io-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:27:15Z",
+            "scan_finished_at_utc": "2026-11-29T18:27:34Z",
+            "scan_runtime_seconds": 19.27,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 610,
+            "files_selected": 610,
+            "files_scanned": 610,
+            "files_skipped": 0,
+            "source_bytes_read": 5761125,
+            "finding_count": 0,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {},
+            "finding_counts_by_analyzer": {},
+            "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.713,
+              "complete": true
+            },
+            "detected_languages": [
+              "Java"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "runner-images": {
+      "repository": "actions/runner-images",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "actions/runner-images",
+          "commit_sha": "1ede08b87c78b9a8871f4761a20f9b5fd94796c4",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:27:34+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:27:45+00:00",
+          "scan_started_at_utc": "2026-11-29T18:27:38Z",
+          "scan_finished_at_utc": "2026-11-29T18:27:45Z",
+          "runtime_seconds": 7.08,
+          "cli_process_seconds": 7.914,
+          "attempt_elapsed_seconds": 11.591,
+          "preparation_seconds": 3.677,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/runner-images-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:27:38Z",
+            "scan_finished_at_utc": "2026-11-29T18:27:45Z",
+            "scan_runtime_seconds": 7.08,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 176,
+            "files_selected": 176,
+            "files_scanned": 176,
+            "files_skipped": 0,
+            "source_bytes_read": 638218,
+            "finding_count": 0,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {},
+            "finding_counts_by_analyzer": {},
+            "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0.197,
+              "complete": true
+            },
+            "detected_languages": [
+              "PowerShell",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "openthread": {
+      "repository": "openthread/openthread",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "openthread/openthread",
+          "commit_sha": "d777e99756e5f6d9e9e70987d867c29288bb0363",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:27:45+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:29:01+00:00",
+          "scan_started_at_utc": "2026-11-29T18:27:58Z",
+          "scan_finished_at_utc": "2026-11-29T18:29:01Z",
+          "runtime_seconds": 63.12,
+          "cli_process_seconds": 63.743,
+          "attempt_elapsed_seconds": 75.339,
+          "preparation_seconds": 11.596,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/openthread-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:27:58Z",
+            "scan_finished_at_utc": "2026-11-29T18:29:01Z",
+            "scan_runtime_seconds": 63.12,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 2289,
+            "files_selected": 2289,
+            "files_scanned": 2289,
+            "files_skipped": 0,
+            "source_bytes_read": 28247951,
+            "finding_count": 39,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 20,
+              "medium": 19,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE-SW001": 18,
+              "FUSE001": 1,
+              "FUSE002": 20
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 39
+            },
+            "finding_identity_sha256": "bf72cfe8362baa8032949eaec166e4cd3666de7bc4b4dd6265925fa7bd1f06e1",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "embedded",
+              "subtype": "zephyr",
+              "confidence": "low",
+              "evidence_score": 0.537,
+              "complete": true
+            },
+            "detected_languages": [
+              "C",
+              "C++",
+              "C/C++",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 10,
+              "skipped": 5
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 39
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 1
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 20
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 18
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "completed",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "completed",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "esphome": {
+      "repository": "esphome/esphome",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "esphome/esphome",
+          "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:29:01+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:34:27+00:00",
+          "scan_started_at_utc": "2026-11-29T18:29:26Z",
+          "scan_finished_at_utc": "2026-11-29T18:34:27Z",
+          "runtime_seconds": 302.35,
+          "cli_process_seconds": 302.945,
+          "attempt_elapsed_seconds": 325.976,
+          "preparation_seconds": 23.031,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 2,
+          "cli_exit_reason": "incomplete_coverage",
+          "output_directory": "reports/esphome-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:29:26Z",
+            "scan_finished_at_utc": "2026-11-29T18:34:27Z",
+            "scan_runtime_seconds": 302.35,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 14027,
+            "files_selected": 14027,
+            "files_scanned": 12346,
+            "files_skipped": 1681,
+            "source_bytes_read": 38879520,
+            "finding_count": 35,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 6,
+              "medium": 29,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 29,
+              "FUSE003": 6
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 35
+            },
+            "finding_identity_sha256": "fcd023e235edcbc9f0cf8e1f9a874ce99f20e48fcdd920becce5da0141e30eeb",
+            "discovery_complete": true,
+            "limits_reached": [
+              "scan-time"
+            ],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "partial",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0.93,
+              "complete": false
+            },
+            "detected_languages": [
+              "C",
+              "C++",
+              "C/C++",
+              "JavaScript",
+              "Python"
+            ],
+            "analyzer_status_counts": {
+              "completed": 2,
+              "partial": 10,
+              "skipped": 3
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "partial",
+                "version": "0.6.0rc1",
+                "findings": 35
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "partial",
+                "version": "1.9.0",
+                "findings": 29
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "partial",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "partial",
+                "version": "1.4.0",
+                "findings": 6
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "partial",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "partial",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "partial",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "partial",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "partial",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "partial",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "golangci-lint": {
+      "repository": "golangci/golangci-lint",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED",
+          "failure_kind": null,
+          "timed_out": false,
+          "timeout_stage": null,
+          "scan_invoked": true,
+          "repository": "golangci/golangci-lint",
+          "commit_sha": "f34cda838e63b5235cd928a22ac26e87316068d9",
+          "fuse_version": "0.6.0rc1",
+          "fuse_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+          "fuse_wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+          "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+          "host_platform": "Windows-11-10.0.26300-SP0",
+          "python_version": "3.14.7",
+          "jsonschema_version": "4.26.0",
+          "command_template": "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic --no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history --no-offline-vulnerabilities --no-network --max-scan-seconds 300 --output-dir <external-output>",
+          "attempt_started_at_utc": "2026-11-29T18:34:27+00:00",
+          "attempt_finished_at_utc": "2026-11-29T18:35:33+00:00",
+          "scan_started_at_utc": "2026-11-29T18:34:34Z",
+          "scan_finished_at_utc": "2026-11-29T18:35:32Z",
+          "runtime_seconds": 58.79,
+          "cli_process_seconds": 59.736,
+          "attempt_elapsed_seconds": 65.969,
+          "preparation_seconds": 6.233,
+          "max_scan_seconds": 300,
+          "outer_process_timeout_seconds": 360,
+          "exit_code": 0,
+          "cli_exit_reason": null,
+          "output_directory": "reports/golangci-lint-attempt-01",
+          "report_paths": {
+            "json": "findings.json",
+            "sarif": "findings.sarif",
+            "text": "findings.txt",
+            "provenance": "FUSE_SCAN_PROVENANCE.json",
+            "log": "scan.log"
+          },
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true,
+            "schema_error_count": 0,
+            "schema_error_paths": []
+          },
+          "scan_metrics": {
+            "scan_profile": "generic",
+            "scan_started_at_utc": "2026-11-29T18:34:34Z",
+            "scan_finished_at_utc": "2026-11-29T18:35:32Z",
+            "scan_runtime_seconds": 58.79,
+            "scan_runtime_source": "FUSE console elapsed timer",
+            "analysis_performed": true,
+            "files_discovered": 1688,
+            "files_selected": 1688,
+            "files_scanned": 1688,
+            "files_skipped": 0,
+            "source_bytes_read": 9207467,
+            "finding_count": 2,
+            "finding_counts_by_severity": {
+              "critical": 0,
+              "high": 0,
+              "medium": 2,
+              "low": 0,
+              "info": 0,
+              "unknown": 0
+            },
+            "finding_counts_by_rule": {
+              "FUSE001": 2
+            },
+            "finding_counts_by_analyzer": {
+              "fuse-native": 2
+            },
+            "finding_identity_sha256": "e75e4c3e035fcf6bee0149ac6ed16e1e794856af61e542cd3573d69610a8c543",
+            "discovery_complete": true,
+            "limits_reached": [],
+            "support": {
+              "capability_id": "source.generic",
+              "label": "basic",
+              "status": "completed",
+              "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+              "limitations": [
+                "No build resolution",
+                "No runtime or device validation"
+              ]
+            },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.77,
+              "complete": true
+            },
+            "detected_languages": [
+              "Go"
+            ],
+            "analyzer_status_counts": {
+              "completed": 6,
+              "skipped": 9
+            },
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.6.0rc1",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "completed",
+                "version": "1.9.0",
+                "findings": 2
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "completed",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "findings": 0
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              },
+              {
+                "name": "github-actions-static",
+                "status": "completed",
+                "version": null,
+                "findings": 0
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 }
