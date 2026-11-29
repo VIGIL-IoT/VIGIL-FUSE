@@ -9,6 +9,7 @@ from typing import Any
 
 from . import __version__
 from .path_safety import assert_no_path_aliases, is_path_alias, safe_write_text
+from .report_compatibility import require_canonical_report
 from .text_safety import safe_report_text
 
 MAX_APPLICABILITY_INPUT_BYTES = 50 * 1024 * 1024
@@ -64,6 +65,7 @@ def _read_report(path: Path) -> tuple[dict[str, Any], str]:
         raise ValueError("Applicability input is not a FUSE report")
     if not isinstance(report.get("schema_version"), str):
         raise ValueError("FUSE report is missing its schema version")
+    require_canonical_report(report)
     if not isinstance(report.get("findings"), list):
         raise ValueError("FUSE report is missing its findings array")
     if len(report["findings"]) > MAX_APPLICABILITY_FINDINGS:

@@ -25,6 +25,9 @@ def test_only_the_protected_publish_job_receives_oidc_permission() -> None:
     publish = jobs["publish"]
 
     assert workflow["permissions"] == {}
+    assert build["outputs"]["release_version"] == (
+        "${{ steps.verify_release_artifacts.outputs.version }}"
+    )
     assert build["permissions"] == {"contents": "read"}
     assert "id-token" not in build["permissions"]
     assert publish["needs"] == "build"
@@ -50,7 +53,17 @@ def test_only_the_protected_publish_job_receives_oidc_permission() -> None:
     assert "python -m build" not in publish_commands
     assert "pip install" not in publish_commands
     assert "sha256sum --check SHA256SUMS" in publish_commands
-    assert "RELEASE_TAG" in publish_commands
+    assert "PACKAGE_VERSION" in publish_commands
+    publish_verification = next(
+        step
+        for step in steps
+        if step.get("name") == "Verify artifact digests and release filenames"
+    )
+    assert publish_verification["env"]["PACKAGE_VERSION"] == (
+        "${{ needs.build.outputs.release_version }}"
+    )
+    assert "${PACKAGE_VERSION}" in publish_verification["run"]
+    assert "RELEASE_TAG" not in publish_verification["run"]
 
 
 def test_build_job_uses_explicit_tool_pins_and_uploads_checked_hashes() -> None:
@@ -65,7 +78,14 @@ def test_build_job_uses_explicit_tool_pins_and_uploads_checked_hashes() -> None:
     assert "python -m build" in commands
     assert "python -m twine check dist/*" in commands
     assert "(cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)" in commands
-    assert "RELEASE_TAG" in commands
+    release_verification = next(
+        step for step in steps if step.get("id") == "verify_release_artifacts"
+    )
+    assert release_verification["env"]["RELEASE_TAG"] == (
+        "${{ github.event.release.tag_name || inputs.release_tag }}"
+    )
+    assert "scripts/verify_release_artifacts.py" in release_verification["run"]
+    assert '"version=$FUSE_RELEASE_VERSION"' in release_verification["run"]
 
     upload = next(step for step in steps if "upload-artifact" in step.get("uses", ""))
     assert upload["uses"] == "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
