@@ -13,6 +13,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from ..finding_query import filter_findings as filter_findings
+from ..finding_query import paginate_findings as paginate_findings
+
 PROFILES = frozenset({"generic", "esp-idf", "zephyr", "embedded-linux", "rtl"})
 REPORT_FILES = (
     "findings.json",
@@ -149,36 +152,6 @@ def load_report(path: Path) -> dict[str, Any]:
     ):
         raise ValueError("Not a supported FUSE findings report")
     return data
-
-
-def filter_findings(
-    findings: list[dict[str, Any]], text: str, field: str, value: str
-) -> list[dict[str, Any]]:
-    needle = text.casefold().strip()
-    result = []
-    for finding in findings:
-        location = finding.get("location") or {}
-        searchable = " ".join(
-            str(finding.get(key, "")) for key in ("rule_id", "title", "analyzer", "category")
-        )
-        searchable += " " + str(location.get("file", ""))
-        selected = str(finding.get(field, "unknown")).casefold()
-        if (not needle or needle in searchable.casefold()) and (
-            value == "all" or selected == value.casefold()
-        ):
-            result.append(finding)
-    return result
-
-
-def paginate_findings(
-    findings: list[dict[str, Any]], page: int, page_size: int = 250
-) -> tuple[list[dict[str, Any]], int, int]:
-    if page_size < 1:
-        raise ValueError("Page size must be positive")
-    max_page = max(0, (len(findings) - 1) // page_size)
-    current_page = min(max(0, page), max_page)
-    start = current_page * page_size
-    return findings[start : start + page_size], current_page, max_page
 
 
 def export_reports(source: Path, destination: Path) -> list[Path]:

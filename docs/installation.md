@@ -32,7 +32,7 @@ To install the latest release instead, use `python -m pip install vigil-fuse`.
 
 ## Interactive terminal
 
-Run vigil-fuse from the project folder to open an interactive session without starting a scan. Type /help to list commands. /target [directory] displays or changes the current target; /profile [name] selects a profile; /scan, /plan, /findings, /baseline, and /doctor provide the main scan and review actions. The optional cliui extra enables command suggestions, editing, and in-memory command-name history. Paths and option values are not saved in that history.
+Run vigil-fuse from the project folder to open an interactive session without starting a scan. Type /help to list commands. /target [directory] displays or changes the current target; /profile [name] selects a profile; /scan, /plan, /findings, /finding, /baseline, and /doctor provide the main scan and review actions. /findings filters and pages the latest in-memory scan result; /finding accepts a visible page index or exact finding ID or fingerprint. This review remains available in basic input mode without the optional cliui extra. The cliui extra enables command suggestions, editing, and in-memory command-name history. Paths and option values are not saved in that history.
 
 After an interactive scan, FUSE can ask whether to create a PDF report. XeLaTeX uses Times New Roman. If only pdfLaTeX is installed, the PDF uses a Times-compatible font and reports that fallback. If compilation fails or neither engine is available, FUSE retains the LaTeX source and JSON, text, and SARIF outputs remain available.
 
