@@ -1,0 +1,92 @@
+{
+  "schema_version": "vigil_fuse_continuation_work_queue_v1",
+  "updated_at_utc": "2026-11-29T20:21:05Z",
+  "campaign_target_end_utc": "2026-11-30T06:19:10Z",
+  "current_task_id": "P1-01",
+  "tasks": [
+    {
+      "id": "P1-01",
+      "priority": "P1",
+      "status": "RUNNING",
+      "title": "Deep review RuleInputError and adversarial parser failure matrix",
+      "acceptance": ["recognized input parser failures become partial", "later valid files are analyzed", "later findings are emitted", "unexpected worker and programming exceptions remain failures"]
+    },
+    {
+      "id": "P1-02",
+      "priority": "P1",
+      "status": "PENDING",
+      "title": "Complete PR30 candidate differential on original 50 pinned repositories",
+      "acceptance": ["all exact manifest SHAs scanned", "separate immutable RC1 and candidate records", "each delta classified", "no unexplained removal or coverage regression"]
+    },
+    {
+      "id": "P2-01",
+      "priority": "P2",
+      "status": "PENDING",
+      "title": "Add parser-stress real repositories beyond Bandit",
+      "acceptance": ["at least five suitable public repositories when available", "exact SHA pins", "passive RC1 and candidate scans"]
+    },
+    {
+      "id": "P3-01",
+      "priority": "P3",
+      "status": "PENDING",
+      "title": "Expand candidate determinism to at least 10 repositories",
+      "acceptance": ["multiple identical runs", "compare stable findings, fingerprints, order, coverage, identity, manifests and SARIF semantics"]
+    },
+    {
+      "id": "P3-02",
+      "priority": "P3",
+      "status": "PENDING",
+      "title": "Profile ESPHome and RIOT scan-time outliers",
+      "acceptance": ["attribute time to discovery, filtering, rules, or reporting", "no target builds or execution", "do not weaken scan limits"]
+    },
+    {
+      "id": "P3-03",
+      "priority": "P3",
+      "status": "PENDING",
+      "title": "Find historically supported vulnerable/fixed source pairs",
+      "acceptance": ["credible public ground truth", "supported rule semantics", "passive scans only", "no unsupported accuracy claims"]
+    },
+    {
+      "id": "P4-01",
+      "priority": "P4",
+      "status": "PENDING",
+      "title": "Review 12 unknown project identity observations",
+      "acceptance": ["document evidence and conservative outcome", "implement only generalized fixes with positive, negative and ambiguous controls"]
+    },
+    {
+      "id": "P4-02",
+      "priority": "P4",
+      "status": "PENDING",
+      "title": "Enrich and prioritize provisional human review queue",
+      "acceptance": ["safe deterministic context", "no canonical human adjudications", "no credential values", "review-first/normal/low-information/contextual labels"]
+    },
+    {
+      "id": "P4-03",
+      "priority": "P4",
+      "status": "PENDING",
+      "title": "Investigate recurring detector context clusters",
+      "acceptance": ["inspect FUSE001, FUSE003, FUSE-SW001/2/3 and FUSE-GHA-002", "avoid broad suppression", "add generalized controls for any fix"]
+    },
+    {
+      "id": "P5-01",
+      "priority": "P5",
+      "status": "PENDING",
+      "title": "Expand pinned passive cohort toward 75 then 100 repositories",
+      "acceptance": ["fill meaningful diversity gaps", "public permissive targets", "exact SHA pins", "external checkouts"]
+    },
+    {
+      "id": "P5-02",
+      "priority": "P5",
+      "status": "PENDING",
+      "title": "Revalidate controlled Dynamic Evidence and Windows path boundaries",
+      "acceptance": ["auth required, Docker-only, network disabled, bounded resources, runtime observation binding and cleanup", "no arbitrary third-party execution"]
+    },
+    {
+      "id": "P6-01",
+      "priority": "P6",
+      "status": "PENDING",
+      "title": "Bounded Dolphin protocol-quality follow-up",
+      "acceptance": ["only if higher-priority deterministic work is complete", "balanced safe cases", "measure false dismissal, false escalation, contradiction, abstention and repeatability"]
+    }
+  ]
+}

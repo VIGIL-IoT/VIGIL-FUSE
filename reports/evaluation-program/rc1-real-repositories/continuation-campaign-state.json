@@ -1,0 +1,76 @@
+{
+  "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
+  "campaign_start_utc": "2026-11-29T20:19:10Z",
+  "campaign_target_end_utc": "2026-11-30T06:19:10Z",
+  "last_checkpoint_utc": "2026-11-29T20:21:05Z",
+  "current_build_under_test": "PR30_CANDIDATE",
+  "build_identities": {
+    "RC1": {
+      "version": "0.6.0rc1",
+      "tag": "v0.6.0-rc1",
+      "commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "distribution": "published PyPI artifact"
+    },
+    "PR30_CANDIDATE": {
+      "version": "0.6.0rc1",
+      "commit": "5b9c278d7447b467d5dbb4e42a751b676baa2e84",
+      "fix_commit": "2979f58eba17ae1bb45f57f132353e4804648915",
+      "distribution": "unpublished local candidate wheel or isolated candidate source build"
+    },
+    "MAIN": {
+      "commit": "10366bf58887ccf143bfaf77e36c1f8e605af631"
+    },
+    "RC2": null
+  },
+  "pull_request_30": {
+    "state": "OPEN",
+    "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
+    "head_commit": "5b9c278d7447b467d5dbb4e42a751b676baa2e84",
+    "merge_state": "CLEAN",
+    "hosted_checks": "PASS",
+    "merged": false
+  },
+  "completed_tasks": [
+    "Public PyPI RC1 baseline scanned on 50 pinned repositories; 44 complete, 6 partial, 0 failed.",
+    "All 50 baseline JSON, schema, SARIF, text, and provenance bundles validated.",
+    "Bandit malformed-input defect fixed on PR30 candidate; 33 RC1 identities retained and 25 additional findings recovered.",
+    "Candidate source scans of Bandit, FastAPI, and PyYAML completed; FastAPI and PyYAML matched RC1.",
+    "Local full suite, coverage, Ruff, format, mypy, docs, build, Twine, and candidate wheel smoke passed.",
+    "PR30 hosted FUSE CI, CodeQL, and Ghidra checks passed; PR remains open and unmerged."
+  ],
+  "running_task": "P1-01 Deep review RuleInputError boundaries and build an adversarial parser failure matrix.",
+  "pending_tasks": [
+    "P1-02 Complete immutable RC1 versus PR30 candidate differential on the original 50 exact SHAs.",
+    "P2-01 Find and pin at least five additional parser-stress public Python repositories; scan with RC1 and candidate.",
+    "P3-01 Expand candidate determinism comparisons to at least 10 representative repositories.",
+    "P3-02 Investigate ESPHome and RIOT performance outliers with passive FUSE profiling.",
+    "P3-03 Find historical vulnerable/fixed pairs aligned with supported FUSE rules and compare passively.",
+    "P4-01 Investigate all 12 prior unknown project identities without tuning to isolated repositories.",
+    "P4-02 Enrich the 330-item provisional human-review queue with safe context and priority labels.",
+    "P4-03 Investigate recurring rule context clusters without broad suppression or copying secret values.",
+    "P5-01 Expand the pinned passive cohort toward 75 and then 100 if diversity, disk, and time permit.",
+    "P5-02 Revalidate controlled Dynamic Evidence fixtures and Windows-specific path handling.",
+    "P6-01 Run a bounded Dolphin protocol-quality follow-up only after deterministic validation work."
+  ],
+  "repositories_baselined": 50,
+  "repositories_candidate_scanned": {
+    "count": 3,
+    "repositories": ["PyCQA/bandit", "fastapi/fastapi", "yaml/pyyaml"],
+    "full_original_cohort_differential_complete": false
+  },
+  "repositories_rc2_scanned": 0,
+  "known_defects": [
+    "RC1 Python AST workers can fail the affected rule on malformed selected Python input; RC1 reports partial analysis and does not mark the failed rules clean."
+  ],
+  "fixed_defects": [
+    "PR30 candidate catches the typed RuleInputError for recognized parser input failures, records bounded partial coverage, and continues to later files."
+  ],
+  "historical_pairs_completed": 2,
+  "review_queue_size": 330,
+  "rc_decision": "RC2_RECOMMENDED",
+  "release_boundary": {
+    "stable_0_6_0_created": false,
+    "rc2_created": false,
+    "rc1_immutable": true
+  }
+}
