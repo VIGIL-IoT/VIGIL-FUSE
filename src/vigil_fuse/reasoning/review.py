@@ -20,7 +20,7 @@ from .context import (
 )
 from .investigation import InvestigationBudget, ReadOnlyRepositoryTools, REQUEST_TYPES
 from .providers import ReasoningProvider
-from .review_protocol import validate_review_response
+from .review_protocol import GroundingError, validate_review_response
 
 REVIEW_ARTIFACT_SCHEMA = "reasoning_review_artifact_v1"
 
@@ -92,14 +92,22 @@ def review_report(
         packet_hashes.append(report_hash(encode_context(packet)))
         try:
             response = provider.review(packet)
+        except Exception:
+            failure_code = "provider_unavailable"
+            review_status = "failed"
+            verdict = None
+            break
+        try:
             if len(response) > limits.max_model_response_bytes:
                 raise ValueError("oversized_response")
             verdict = validate_review_response(response, packet)
         except Exception as error:
             failure_code = (
-                "oversized_response"
+                "grounding_failure"
+                if isinstance(error, GroundingError)
+                else "oversized_response"
                 if str(error) == "oversized_response"
-                else "invalid_or_unavailable_provider_response"
+                else "invalid_structured_response"
             )
             review_status = "failed"
             verdict = None

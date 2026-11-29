@@ -1,0 +1,56 @@
+{
+  "schema_version": "historical_evaluation_cases_v1",
+  "evaluation_category": "HISTORICAL_REAL_WORLD",
+  "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+  "cases": [
+    {
+      "case_id": "jenkins-docker-commons-CVE-2022-20617-vulnerable",
+      "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+      "category": "HISTORICAL_REAL_WORLD",
+      "tier": "historical",
+      "coverage_id": "java_command_injection",
+      "coverage_status": "NOT_SUPPORTED",
+      "ground_truth_confidence": "high",
+      "split": "locked",
+      "language": "Java",
+      "cwe": "CWE-78",
+      "rule": "none",
+      "project": "jenkinsci/docker-commons-plugin",
+      "truth": "POSITIVE",
+      "prediction": "UNKNOWN",
+      "analysis_status": "unsupported",
+      "ground_truth_provenance": "CWE-Bench-Java paired commit and Jenkins advisory 2022-01-12",
+      "evidence_refs": [
+        "sha256:9609a2410fa4bf0ae560c8dccbd95d2b11674d8dafd123900ea0de1ce327fd4c"
+      ],
+      "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+      "revision_role": "vulnerable",
+      "revision": "7078a70448719715ae2c91b6a7fd718de76cf5a2"
+    },
+    {
+      "case_id": "jenkins-docker-commons-CVE-2022-20617-fixed",
+      "benchmark": "CWE-Bench-Java/Jenkins-advisory",
+      "category": "HISTORICAL_REAL_WORLD",
+      "tier": "historical",
+      "coverage_id": "java_command_injection",
+      "coverage_status": "NOT_SUPPORTED",
+      "ground_truth_confidence": "high",
+      "split": "locked",
+      "language": "Java",
+      "cwe": "CWE-78",
+      "rule": "none",
+      "project": "jenkinsci/docker-commons-plugin",
+      "truth": "NEGATIVE",
+      "prediction": "UNKNOWN",
+      "analysis_status": "unsupported",
+      "ground_truth_provenance": "CWE-Bench-Java paired commit and Jenkins advisory 2022-01-12",
+      "evidence_refs": [
+        "sha256:ce9c8c8e480a34de7fb7b4b1d0d9222df51687a6c64f81a0bea262cdd640f49a",
+        "sha256:764ab3bf0059240795855a224b989e9413b96a4dd475ae0d90d0205d58265721"
+      ],
+      "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+      "revision_role": "fixed",
+      "revision": "c069b79c31c5aa80a01b0c462f0dc6b41751f059"
+    }
+  ]
+}

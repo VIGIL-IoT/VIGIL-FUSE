@@ -11,6 +11,7 @@ import uuid
 from .analyzer_runtime import AnalyzerOutputLimitError, _run
 from .analyzer_sandbox import container_user, validate_image_reference
 from .evidence_graph import text
+from .path_safety import assert_no_path_aliases
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,7 @@ class SandboxPolicy:
     temporary_mb: int = 1024
     working_directory: str = "/work"
     environment: tuple[str, ...] = ("HOME=/work", "TMPDIR=/work")
+    executable_scratch: bool = False
 
     def validate(self) -> None:
         if (
@@ -36,6 +38,7 @@ class SandboxPolicy:
             or self.devices
             or self.working_directory != "/work"
             or self.environment != ("HOME=/work", "TMPDIR=/work")
+            or type(self.executable_scratch) is not bool
         ):
             raise ValueError("Unsupported sandbox policy")
         for value, maximum in (
@@ -112,11 +115,12 @@ def container_command(
         "core=0",
         "--workdir=/work",
         "--tmpfs",
-        f"/work:rw,nosuid,nodev,noexec,size={policy.temporary_mb}m,mode=1777",
+        f"/work:rw,nosuid,nodev,{'exec' if policy.executable_scratch else 'noexec'},size={policy.temporary_mb}m,mode=1777",
     ]
     for variable in policy.environment:
         command.extend(("--env", variable))
     for index, source in enumerate(request.inputs):
+        assert_no_path_aliases(source)
         if source.is_symlink() or not source.exists() or "," in str(source.resolve()):
             raise ValueError("Invalid analyzer input mount")
         command.extend(

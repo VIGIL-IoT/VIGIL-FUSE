@@ -5,7 +5,7 @@ Synthetic and controlled fixtures only. This is engineering telemetry, not a fie
 
 | Cases | Pass | Fail | False positive | False negative | Abstain | Unsupported | Not analyzed | Partial |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 26 | 25 | 0 | 0 | 0 | 0 | 1 | 0 | 9 |
+| 29 | 28 | 0 | 0 | 0 | 0 | 1 | 0 | 9 |
 
 | Class | Status | Maturity | Cases | Pass | Fail | Abstain |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -18,9 +18,11 @@ Synthetic and controlled fixtures only. This is engineering telemetry, not a fie
 | esp_idf_deep_sleep_validation | PARTIAL | 2 | 2 | 2 | 0 | 0 |
 | python_subprocess_shell_true | SUPPORTED | 2 | 2 | 2 | 0 | 0 |
 | docker_mutable_image_tag | SUPPORTED | 1 | 2 | 2 | 0 | 0 |
-| python_unsafe_yaml | SUPPORTED | 2 | 2 | 2 | 0 | 0 |
+| docker_privileged_user | NOT_SUPPORTED | 0 | 0 | 0 | 0 | 0 |
+| python_unsafe_yaml | SUPPORTED | 2 | 5 | 5 | 0 | 0 |
 | python_dynamic_eval | PARTIAL | 1 | 2 | 2 | 0 | 0 |
 | general_command_injection | PARTIAL | 2 | 0 | 0 | 0 | 0 |
+| java_command_injection | NOT_SUPPORTED | 0 | 0 | 0 | 0 | 0 |
 | dependency_vulnerability_matching | REQUIRES_EXTERNAL_ANALYZER | 2 | 0 | 0 | 0 | 0 |
 | git_history_secret_detection | REQUIRES_EXTERNAL_ANALYZER | 1 | 0 | 0 | 0 | 0 |
 | iac_misconfiguration | REQUIRES_EXTERNAL_ANALYZER | 1 | 0 | 0 | 0 | 0 |
@@ -47,3 +49,7 @@ Known false-negative or unsupported-gap cases: 1.
 A missing native signal for an unsupported language is reported as unsupported, not as a clean result.
 
 Architecture and controlled fixture telemetry. It does not measure field accuracy, precision, recall, exploitability, or comprehensive repository coverage.
+
+## Tiered research evaluation
+
+Controlled synthetic, internal regression, historical real-world, and live public repository results are kept separate in the [tiered evaluation dashboard](evaluation-program-dashboard.md).

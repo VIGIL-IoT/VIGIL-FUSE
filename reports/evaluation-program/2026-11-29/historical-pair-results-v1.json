@@ -1,0 +1,57 @@
+{
+  "schema_version": "historical_pair_scan_results_v1",
+  "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+  "benchmark": "CWE-Bench-Java/Jenkins advisory",
+  "evaluation_category": "HISTORICAL_REAL_WORLD",
+  "split": "locked",
+  "fuse": {
+    "version": "0.5.0",
+    "commit": "98c932cb94c244a36f27e70f8bf84731c57a6b4b",
+    "analyzer_fingerprint": "4df3494c76b88711a11dd409a69a2ff4c1cf9a0cdf7c55e885bfaf9c83cadfc3",
+    "working_tree_dirty": true
+  },
+  "scan_policy": {
+    "profile": "generic",
+    "network": "disabled",
+    "sbom": "disabled",
+    "dependency_advisories": "disabled",
+    "firmware_analysis": "disabled",
+    "git_history": "disabled",
+    "builds_scripts_runtime_and_fuzzing": "not run",
+    "public_services_or_maintainers": "not contacted"
+  },
+  "coverage_id": "java_command_injection",
+  "coverage_status": "NOT_SUPPORTED",
+  "target_specific_signal": "NOT_ANALYZED",
+  "pair_discrimination": "NOT_ASSESSED",
+  "revisions": {
+    "vulnerable": {
+      "revision": "7078a70448719715ae2c91b6a7fd718de76cf5a2",
+      "files_scanned": 59,
+      "discovery_complete": true,
+      "analysis_capability": "source.generic",
+      "analysis_status": "completed",
+      "finding_count": 2,
+      "signal_counts_by_rule": {
+        "FUSE001": 2
+      },
+      "target_specific_CWE_78_status": "NOT_ANALYZED",
+      "report_sha256": "a45a8827ceacf4d740794172fa1860d093f270d64949b62ec361f947be4834cd"
+    },
+    "fixed": {
+      "revision": "c069b79c31c5aa80a01b0c462f0dc6b41751f059",
+      "files_scanned": 61,
+      "discovery_complete": true,
+      "analysis_capability": "source.generic",
+      "analysis_status": "completed",
+      "finding_count": 2,
+      "signal_counts_by_rule": {
+        "FUSE001": 2
+      },
+      "target_specific_CWE_78_status": "NOT_ANALYZED",
+      "report_sha256": "c7e786c316fe486575691c85b26524ffa3e1354b8d2d37fd5353494206ab15b8"
+    }
+  },
+  "interpretation": "Both passive source scans completed discovery. Each reported two FUSE001 signals, unrelated to Java CWE-78 command-injection semantics. These are not false negatives, and their persistence is not evidence of a vulnerability signal persisting across the fix.",
+  "pair_manifest_sha256": "ddc712600781b948a7fbb55e198d4fd59b321e92ddab42c546de2eec68fc02e4"
+}

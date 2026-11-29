@@ -503,7 +503,7 @@
       "coverage_id": "python_unsafe_yaml",
       "coverage_status": "SUPPORTED",
       "detector_rule_versions": {
-        "FUSE-SW003": "1.0.0"
+        "FUSE-SW003": "1.1.0"
       },
       "expected_applicability": "unknown",
       "expected_rule_ids": [
@@ -532,7 +532,7 @@
       "coverage_id": "python_unsafe_yaml",
       "coverage_status": "SUPPORTED",
       "detector_rule_versions": {
-        "FUSE-SW003": "1.0.0"
+        "FUSE-SW003": "1.1.0"
       },
       "expected_applicability": "unknown",
       "expected_rule_ids": [],
@@ -676,6 +676,81 @@
       "observed_rule_ids": [],
       "observed_signal": "unsupported",
       "outcome": "unsupported"
+    },
+    {
+      "case_id": "yaml_explicit_unsafe",
+      "coverage_id": "python_unsafe_yaml",
+      "coverage_status": "SUPPORTED",
+      "detector_rule_versions": {
+        "FUSE-SW003": "1.1.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-SW003": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 2,
+      "observed_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "yaml_explicit_safe",
+      "coverage_id": "python_unsafe_yaml",
+      "coverage_status": "SUPPORTED",
+      "detector_rule_versions": {
+        "FUSE-SW003": "1.1.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 2,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "yaml_explicit_rebound",
+      "coverage_id": "python_unsafe_yaml",
+      "coverage_status": "SUPPORTED",
+      "detector_rule_versions": {
+        "FUSE-SW003": "1.1.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 2,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
     }
   ],
   "classes": [
@@ -762,11 +837,20 @@
     },
     {
       "abstained": 0,
-      "case_count": 2,
+      "case_count": 0,
+      "coverage_id": "docker_privileged_user",
+      "failed": 0,
+      "maturity_level": 0,
+      "passed": 0,
+      "status": "NOT_SUPPORTED"
+    },
+    {
+      "abstained": 0,
+      "case_count": 5,
       "coverage_id": "python_unsafe_yaml",
       "failed": 0,
       "maturity_level": 2,
-      "passed": 2,
+      "passed": 5,
       "status": "SUPPORTED"
     },
     {
@@ -786,6 +870,15 @@
       "maturity_level": 2,
       "passed": 0,
       "status": "PARTIAL"
+    },
+    {
+      "abstained": 0,
+      "case_count": 0,
+      "coverage_id": "java_command_injection",
+      "failed": 0,
+      "maturity_level": 0,
+      "passed": 0,
+      "status": "NOT_SUPPORTED"
     },
     {
       "abstained": 0,
@@ -944,7 +1037,7 @@
     "nvidia_style_synthetic_host_test_literal"
   ],
   "dataset_id": "fuse-controlled-coverage-v1",
-  "dataset_sha256": "569dcf5a3626103f99a45374a167634d137937634f1a07cabacb933ce5abc274",
+  "dataset_sha256": "ebea455b9e8c3465fec51bba68fc1f4e4dd48cf171a37f4b5abb9f953de06e8d",
   "evaluation_scope": "native deterministic rules over bounded controlled source fixtures only",
   "false_negative_case_ids": [],
   "false_positive_case_ids": [],
@@ -962,11 +1055,11 @@
     "sql_injection_c_known_gap"
   ],
   "registry_schema": "security_coverage_registry_v1",
-  "registry_sha256": "d85b595b6d267b8e83f7c3d9b398beaa76c33a7209deccc0c7ae846bc45406d3",
+  "registry_sha256": "bd39c52900a77d69cd916e2021016a7712f5bca12e925696338b79800236154a",
   "rule_versions": {
     "FUSE-SW001": "1.0.0",
     "FUSE-SW002": "1.0.0",
-    "FUSE-SW003": "1.0.0",
+    "FUSE-SW003": "1.1.0",
     "FUSE-SW004": "1.0.0",
     "FUSE-SW005": "1.0.0",
     "FUSE001": "1.9.0",
@@ -980,13 +1073,13 @@
   "schema_version": "security_coverage_report_v1",
   "summary": {
     "abstentions": 0,
-    "case_count": 26,
+    "case_count": 29,
     "failed": 0,
     "false_negatives": 0,
     "false_positives": 0,
     "not_analyzed_cases": 0,
     "partial_cases": 9,
-    "passed": 25,
+    "passed": 28,
     "unsupported_cases": 1
   },
   "tool": {

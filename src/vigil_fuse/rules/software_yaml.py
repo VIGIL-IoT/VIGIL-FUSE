@@ -39,9 +39,22 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
             and isinstance(node.func, ast.Attribute)
             and isinstance(node.func.value, ast.Name)
             and node.func.value.id in imports
-            and node.func.attr == "unsafe_load"
         ):
-            yield rule.finding(source, node.lineno, "PyYAML unsafe_load call")
+            if node.func.attr == "unsafe_load":
+                yield rule.finding(source, node.lineno, "PyYAML unsafe_load call")
+            elif node.func.attr in {"load", "load_all"}:
+                loader = next(
+                    (keyword.value for keyword in node.keywords if keyword.arg == "Loader"), None
+                )
+                if (
+                    isinstance(loader, ast.Attribute)
+                    and isinstance(loader.value, ast.Name)
+                    and loader.value.id in imports
+                    and loader.attr in {"Loader", "UnsafeLoader", "CLoader", "CUnsafeLoader"}
+                ):
+                    yield rule.finding(
+                        source, node.lineno, "PyYAML load call with an explicit unsafe Loader"
+                    )
 
 
 RULE = RuleDefinition(
@@ -50,14 +63,15 @@ RULE = RuleDefinition(
     severity="medium",
     confidence="high",
     category="software-deserialization",
-    explanation="An imported PyYAML module is called with unsafe_load. FUSE does not establish whether input is attacker controlled or this code runs.",
+    explanation="An imported PyYAML module uses unsafe_load or an explicit unsafe Loader. FUSE does not establish whether input is attacker controlled or this code runs.",
     potential_impact="If untrusted YAML reaches this loader, object construction can execute code.",
     remediation="Use yaml.safe_load for untrusted input and validate the resulting data.",
     scanner=_scan,
+    version="1.1.0",
     references=("https://cwe.mitre.org/data/definitions/502.html",),
     prefilter=lambda source: (
         PurePosixPath(source.path).suffix.casefold() == ".py"
         and "yaml" in source.text
-        and "unsafe_load" in source.text
+        and any(marker in source.text for marker in ("unsafe_load", "load"))
     ),
 )

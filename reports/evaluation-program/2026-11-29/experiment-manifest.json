@@ -1,0 +1,95 @@
+{
+  "schema_version": "experiment_manifest_v1",
+  "baseline_fuse_sha": "98c932cb94c244a36f27e70f8bf84731c57a6b4b",
+  "fuse_sha": "98c932cb94c244a36f27e70f8bf84731c57a6b4b",
+  "working_tree_dirty": true,
+  "analyzer_fingerprint": "4df3494c76b88711a11dd409a69a2ff4c1cf9a0cdf7c55e885bfaf9c83cadfc3",
+  "date": "2026-11-29T08:58:49+00:00",
+  "os": "Windows",
+  "os_release": "11",
+  "python": "3.14.7",
+  "docker_version": "Docker version 28.5.1, build e180ab8",
+  "cpu_architecture": "AMD64",
+  "cpu_model": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpus": 16,
+  "available_ram_bytes": 8481370112,
+  "enabled_analyzers": [
+    "native credential and secret rules",
+    "native Python AST rules",
+    "native Docker and configuration rules",
+    "existing security-coverage fixtures",
+    "bounded read-only reasoning review protocol"
+  ],
+  "unavailable_analyzers": [
+    "CodeQL",
+    "Joern",
+    "external dependency-advisory services",
+    "binary and firmware analyzers",
+    "target runtime and fuzz analysis unless explicitly opted in"
+  ],
+  "evaluation_splits": {
+    "development": 39,
+    "validation": 0,
+    "locked": 2
+  },
+  "validation_split_case_count": 0,
+  "cohort_version": "real-world-v1",
+  "model": {
+    "status": "unavailable",
+    "model": "dolphin-mistral:7b",
+    "digest": null,
+    "cases": 0,
+    "requested_settings": {
+      "provider": "ollama",
+      "model": "dolphin-mistral:7b",
+      "endpoint": "http://127.0.0.1:11434",
+      "context_tokens": 8192,
+      "temperature": 0,
+      "keep_alive": 0,
+      "connection_timeout": 2.0,
+      "generation_timeout": 30
+    },
+    "reason": "Local API or installed Dolphin unavailable; no download or substitute"
+  },
+  "random_seeds": [],
+  "runtime_image": null,
+  "runtime_pilot_image_digest": "sha256:33d0bf0c951c2f933c1e16c871c0d29b8fc5cadd18dda517cbd16e83e8a245e7",
+  "runtime_limits": {
+    "network": "none",
+    "filesystem": "read-only-input",
+    "devices": [],
+    "cpu": 1,
+    "memory_mb": 2048,
+    "pids": 64,
+    "timeout": 30,
+    "stdout_limit": 8388608,
+    "stderr_limit": 1048576,
+    "artifact_size": 8388608,
+    "temporary_mb": 1024,
+    "working_directory": "/work",
+    "environment": [
+      "HOME=/work",
+      "TMPDIR=/work"
+    ],
+    "executable_scratch": true
+  },
+  "experiment_code_sha256": {
+    "scripts/run_evaluation_program.py": "7a5921e275d9ae16ce5e5a8696aafb682e538c995f0cb46d61a10ea5c224b4a2",
+    "scripts/prepare_evaluation_program.py": "7651d6aca2bf210054197233ee56e16773d22964cc79b5c3f674d2edf1d40167",
+    "scripts/benchmark_repository_cohort.py": "5f69210d6b7bb1f454809ea216f930c2ff7513d8c7a2fafb4893ffa7a74cafa3",
+    "scripts/compare_repository_scan_snapshots.py": "1f9b08b4a67c5cc6a7076e08cf540d7276786971463976519fcfe06d053e4b90",
+    "src/vigil_fuse/dynamic_evidence.py": "dd3d2a327db1e3fee999c62004b0dc950d74ab1d5de0f95dfa73d6140bf0a93d",
+    "src/vigil_fuse/resources/dynamic_runner.py": "a3521f8a027e10450e0f16601860e5f3312ee544e987a18089a12a247d53abe8"
+  },
+  "benchmark_hashes": {
+    "cohort-v1.json": "00431fdf21a115b3f3747438a015fba82040f28c4cbf6841c4e05a8e02c74929",
+    "evaluation-splits-v1.json": "0a9c0c43cc0d8d995406f7fcc0a1d08f4d5922efac36f2865a31402cf8549578",
+    "historical-cases-v1.json": "0c40ea67836aea2f3515c8d475b4884ca610cefaf1387ca1a7457470ac058fce",
+    "historical-pairs-v1.json": "ddc712600781b948a7fbb55e198d4fd59b321e92ddab42c546de2eec68fc02e4",
+    "sources-v2.json": "fdcb49090726a907a2860f73c74f65f02611048eb49943b7ee339e00dc921d49",
+    "yaml-development-v1.json": "4040ec27e73a6a8375f47225d2cb51f33ea9c192709148411e1a57881f739f6d"
+  },
+  "limitations": [
+    "A dirty run is identified by analyzer fingerprint and artifact hashes, not misrepresented as an immutable commit."
+  ]
+}

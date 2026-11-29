@@ -1,0 +1,79 @@
+{
+  "schema_version": "evaluation_splits_v1",
+  "frozen_on": "2026-11-29",
+  "cohort_version": "real-world-v1",
+  "policy": "Group both revisions of a vulnerability pair in one split. Do not tune against locked labels. Only explicitly supported completed cases with reliable binary truth enter confusion metrics.",
+  "development": {
+    "categories": {
+      "CONTROLLED_SYNTHETIC": [
+        "credential_signal_positive",
+        "credential_placeholder_negative",
+        "nvidia_style_host_test_signal",
+        "private_key_marker_positive",
+        "private_key_marker_negative",
+        "tls_bypass_positive",
+        "tls_bypass_negative",
+        "plaintext_http_positive",
+        "plaintext_http_negative",
+        "plaintext_mqtt_positive",
+        "plaintext_mqtt_negative",
+        "esp_boot_validation_positive",
+        "esp_boot_validation_negative",
+        "esp_deep_sleep_positive",
+        "esp_deep_sleep_negative",
+        "python_shell_true_positive",
+        "python_shell_true_negative",
+        "docker_mutable_tag_positive",
+        "docker_mutable_tag_negative",
+        "python_yaml_unsafe_positive",
+        "python_yaml_unsafe_negative",
+        "python_dynamic_eval_positive",
+        "python_dynamic_eval_negative",
+        "sql_injection_python_dynamic_query_positive",
+        "sql_injection_python_parameterized_negative",
+        "sql_injection_c_known_gap",
+        "yaml_explicit_unsafe",
+        "yaml_explicit_safe",
+        "yaml_explicit_rebound"
+      ],
+      "INTERNAL_REGRESSION": [
+        "host-test-credential",
+        "test-credential-production-reference",
+        "production-credential",
+        "insufficient-build-evidence",
+        "python-shell",
+        "sql-source-sink",
+        "sql-parameterized-negative-control",
+        "docker-config",
+        "dependency-presence-only",
+        "dependency-static-reachability"
+      ]
+    },
+    "case_count": 39
+  },
+  "validation": {
+    "categories": {},
+    "case_count": 0,
+    "reason": "No independent validation labels were acquired; do not relabel development fixtures as validation."
+  },
+  "locked": {
+    "categories": {
+      "HISTORICAL_REAL_WORLD": [
+        "jenkins-docker-commons-CVE-2022-20617-vulnerable",
+        "jenkins-docker-commons-CVE-2022-20617-fixed"
+      ]
+    },
+    "case_count": 2,
+    "pair_groups": [
+      "jenkins-docker-commons-CVE-2022-20617"
+    ],
+    "reason": "One advisory-backed Java command-injection pair. FUSE Java semantics are unsupported, so both rows remain unscored and were not used for tuning."
+  },
+  "LIVE_PUBLIC_REPOSITORY": {
+    "case_count": 15,
+    "interpretation": "Pinned passive signal cohort; no vulnerability labels or accuracy scores."
+  },
+  "limitations": [
+    "All development cases are authored. Controlled expected-signal labels do not establish vulnerability truth. The locked historical pair is unsupported by FUSE for Java CWE-78."
+  ]
+}

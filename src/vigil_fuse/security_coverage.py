@@ -708,7 +708,17 @@ def render_coverage_dashboard(report: dict[str, Any]) -> str:
             "A missing native signal for an unsupported language is reported as unsupported, not as a clean result.",
         ]
     )
-    lines.extend(["", report["interpretation"], ""])
+    lines.extend(
+        [
+            "",
+            report["interpretation"],
+            "",
+            "## Tiered research evaluation",
+            "",
+            "Controlled synthetic, internal regression, historical real-world, and live public repository results are kept separate in the [tiered evaluation dashboard](evaluation-program-dashboard.md).",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 

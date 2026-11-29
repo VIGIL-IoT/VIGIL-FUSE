@@ -91,7 +91,32 @@ class RepositoryBenchmarkTests(unittest.TestCase):
                 repetitions=1,
                 timeout_seconds=60,
                 sample_interval_ms=5,
+                report_root=temporary_root / "retained",
             )
+            self.assertTrue(
+                (temporary_root / "retained/example/all/run-00/findings.json").is_file()
+            )
+
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            invalid_plans = (
+                ("../checkouts/example", "all"),
+                ("example", "../all"),
+            )
+            for index, (repository_id, scan_id) in enumerate(invalid_plans):
+                manifest["repositories"][0]["id"] = repository_id
+                manifest["repositories"][0]["scans"][0]["id"] = scan_id
+                manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaisesRegex(RepositoryBenchmarkError, "simple path components"):
+                    run_benchmark(
+                        manifest_path=manifest_path,
+                        checkouts_root=checkouts_root,
+                        warmups=0,
+                        repetitions=1,
+                        timeout_seconds=60,
+                        sample_interval_ms=5,
+                        report_root=temporary_root / f"retained-invalid-{index}",
+                    )
+            self.assertFalse((checkout / "all").exists())
 
         scope = report["scopes"][0]
         rss = scope["process_tree_rss_bytes"]

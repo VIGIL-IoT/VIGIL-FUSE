@@ -206,7 +206,7 @@ def test_malformed_model_output_is_a_failed_review_not_a_scan_failure(tmp_path: 
         finding_id="FUSE-HW-014:src/debug_uart.c:12",
     )
     assert artifact["authority"]["review_status"] == "failed"
-    assert artifact["findings"][0]["failure_code"] == "invalid_or_unavailable_provider_response"
+    assert artifact["findings"][0]["failure_code"] == "invalid_structured_response"
     assert "review" not in artifact["findings"][0]
 
 

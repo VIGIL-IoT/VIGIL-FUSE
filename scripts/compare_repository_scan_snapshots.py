@@ -26,8 +26,15 @@ def _scan_specs(manifest: dict[str, Any]) -> list[tuple[str, str]]:
             raise ValueError("Each repository manifest entry must be an object")
         repository_id = repository.get("id")
         scans = repository.get("scans")
-        if not isinstance(repository_id, str) or not repository_id:
-            raise ValueError("Each repository must have a non-empty ID")
+        repository_path = Path(repository_id) if isinstance(repository_id, str) else Path()
+        if (
+            not isinstance(repository_id, str)
+            or not repository_id
+            or repository_path.is_absolute()
+            or len(repository_path.parts) != 1
+            or repository_id in {".", ".."}
+        ):
+            raise ValueError("Each repository must have a safe, non-empty ID")
         if not isinstance(scans, list):
             raise ValueError(f"Repository {repository_id!r} must contain a scans list")
         for scan in scans:
@@ -48,11 +55,19 @@ def _scan_specs(manifest: dict[str, Any]) -> list[tuple[str, str]]:
     return specs
 
 
-def _read_findings(report_root: Path, scan_id: str) -> tuple[str, dict[str, dict[str, Any]]]:
+def _read_findings(
+    report_root: Path, repository_id: str, scan_id: str
+) -> tuple[str, dict[str, dict[str, Any]]]:
     root = report_root.resolve()
-    report_path = (root / scan_id / "findings.json").resolve()
-    if not report_path.is_relative_to(root):
+    candidates = (
+        root / scan_id / "findings.json",
+        root / repository_id / scan_id / "run-00" / "findings.json",
+        root / repository_id / scan_id / "findings.json",
+    )
+    resolved = [path.resolve() for path in candidates]
+    if any(not path.is_relative_to(root) for path in resolved):
         raise ValueError(f"Scan report path escapes its report root: {scan_id!r}")
+    report_path = next((path for path in resolved if path.is_file()), resolved[0])
     report = _read_object(report_path)
     schema_version = report.get("schema_version")
     if not isinstance(schema_version, str) or not schema_version:
@@ -97,17 +112,23 @@ def _changed_fields(
 def _provenance(manifest: dict[str, Any]) -> dict[str, Any]:
     fuse = manifest.get("fuse")
     if not isinstance(fuse, dict):
+        source_revision = manifest.get("source_revision")
+        tool = manifest.get("tool")
+        source_revision = source_revision if isinstance(source_revision, dict) else {}
+        tool = tool if isinstance(tool, dict) else {}
         return {
-            "version": None,
-            "commit": None,
-            "source_tree_sha256": None,
-            "source_tree_dirty": None,
+            "version": tool.get("version"),
+            "commit": source_revision.get("commit"),
+            "source_tree_sha256": source_revision.get("source_tree_sha256"),
+            "source_tree_dirty": source_revision.get("working_tree_dirty"),
+            "analyzer_fingerprint": source_revision.get("analyzer_fingerprint"),
         }
     return {
         "version": fuse.get("version"),
         "commit": fuse.get("commit"),
         "source_tree_sha256": fuse.get("source_tree_sha256"),
         "source_tree_dirty": fuse.get("source_tree_dirty"),
+        "analyzer_fingerprint": fuse.get("analyzer_fingerprint"),
     }
 
 
@@ -141,8 +162,8 @@ def compare_snapshots(
     scans: list[dict[str, Any]] = []
 
     for repository_id, scan_id in baseline_specs:
-        baseline_schema, baseline = _read_findings(baseline_report_root, scan_id)
-        candidate_schema, candidate = _read_findings(candidate_report_root, scan_id)
+        baseline_schema, baseline = _read_findings(baseline_report_root, repository_id, scan_id)
+        candidate_schema, candidate = _read_findings(candidate_report_root, repository_id, scan_id)
         schemas_match = baseline_schema == candidate_schema
         if not schemas_match and not allow_schema_mismatch:
             raise ValueError(
