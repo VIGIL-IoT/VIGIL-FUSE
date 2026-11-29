@@ -14,9 +14,13 @@
     "fmtlib/fmt",
     "google/googletest",
     "littlefs-project/littlefs",
-    "micropython/micropython"
+    "micropython/micropython",
+    "hathach/tinyusb",
+    "FreeRTOS/FreeRTOS-Kernel",
+    "eclipse-threadx/threadx",
+    "gorilla/mux"
   ],
-  "findings_reviewed_provisionally": 51,
+  "findings_reviewed_provisionally": 64,
   "records": [
     {
       "repository": "pallets/flask",
@@ -161,6 +165,83 @@
       "provisional_disposition": "NEEDS_HUMAN_REVIEW",
       "reason": "Credential-like values are reported in board tooling. Values were not copied or validated and runtime use is unknown.",
       "human_review_required": true
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": [".github/workflows/build_util.yml:167"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "A credential-like literal is reported in workflow configuration. The value was not copied or validated.",
+      "human_review_required": true
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 2,
+      "locations": [".github/workflows/cifuzz.yml:22", ".github/workflows/cifuzz.yml:28"],
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "The workflows reference actions through floating branches. This is a configuration-hardening signal, not evidence of a vulnerability.",
+      "human_review_required": false
+    },
+    {
+      "repository": "hathach/tinyusb",
+      "commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": ["hw/mcu/sony/cxd56/tools/flash_writer.py:510", "tools/build_utils.py:496"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "Shell invocation appears in hardware or build tooling. Command provenance, caller input, and artifact inclusion were not assessed; no target code was executed.",
+      "human_review_required": true
+    },
+    {
+      "repository": "FreeRTOS/FreeRTOS-Kernel",
+      "commit_sha": "54c60e7cbab79a50c293a26e74f7c4f1bb3bbc51",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 7,
+      "locations_summary": "All matches are in auto-release.yml, ci.yml, or unit-tests.yml workflows.",
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "Workflow action references use floating branches. This is configuration-hardening guidance, not vulnerability evidence.",
+      "human_review_required": false
+    },
+    {
+      "repository": "gorilla/mux",
+      "commit_sha": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 1,
+      "locations": [".github/workflows/security.yml:29"],
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "The workflow references an action through a floating branch. This is a configuration-hardening signal, not evidence of a vulnerability.",
+      "human_review_required": false
+    }
+  ],
+  "coverage_observations": [
+    {
+      "repository": "libexpat/libexpat",
+      "commit_sha": "3050ac82db88a48c373525ad18d15770146ccd61",
+      "scan_status": "COMPLETED_PARTIAL",
+      "files_scanned": 154,
+      "files_skipped": 8,
+      "skip_reasons": {"too_large": 8},
+      "finding_count": 0,
+      "interpretation": "No findings were emitted in the scanned scope; this is not a clean result for skipped inputs."
+    },
+    {
+      "repository": "eclipse-threadx/threadx",
+      "commit_sha": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+      "scan_status": "COMPLETED_PARTIAL",
+      "files_scanned": 3866,
+      "files_skipped": 2,
+      "skip_reasons": {"binary_or_nul": 1, "too_large": 1},
+      "finding_count": 0,
+      "interpretation": "No findings were emitted in the scanned scope; this is not a clean result for skipped inputs."
     }
   ],
   "clusters": [
@@ -191,10 +272,18 @@
     {
       "cluster_id": "shell-invocation-in-development-tools",
       "rule_id": "FUSE-SW001",
-      "repositories": ["micropython/micropython"],
-      "occurrences": 4,
+      "repositories": ["micropython/micropython", "hathach/tinyusb"],
+      "occurrences": 6,
       "provisional_root_cause": "Static rule reports shell use without command argument provenance or build inclusion context.",
       "action": "Review dataflow and release inclusion before assigning security impact."
+    },
+    {
+      "cluster_id": "floating-github-action-refs",
+      "rule_id": "FUSE-GHA-002",
+      "repositories": ["DaveGamble/cJSON", "micropython/micropython", "hathach/tinyusb", "FreeRTOS/FreeRTOS-Kernel", "gorilla/mux"],
+      "occurrences": 13,
+      "provisional_root_cause": "Action references point to moving branches, creating dependency drift risk without demonstrating a vulnerability.",
+      "action": "Treat as informational pinning guidance and review as a separate supply-chain hardening signal."
     }
   ]
 }

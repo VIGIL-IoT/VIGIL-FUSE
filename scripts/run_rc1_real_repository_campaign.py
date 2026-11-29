@@ -69,7 +69,7 @@ def git(checkout: Path, args: list[str], env: dict[str, str], hooks: Path) -> st
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=120,
+        timeout=300,
         env=env,
     )
     return result.stdout.strip()
@@ -312,6 +312,7 @@ def main() -> int:
         failure_kind = None
         return_code = None
         timed_out = False
+        timeout_stage = None
         report = None
         validity = {
             "json_parses": False,
@@ -327,8 +328,10 @@ def main() -> int:
             "--no-offline-vulnerabilities --no-network --max-scan-seconds 300 "
             "--output-dir <external-output>"
         )
+        stage = "git_checkout"
         try:
             prepare_checkout(repository, checkout, workspace)
+            stage = "fuse_scan"
             command = [
                 str(args.fuse_cli), "scan", str(checkout),
                 "--target-label", repository["repository"],
@@ -381,11 +384,15 @@ def main() -> int:
         except subprocess.TimeoutExpired as error:
             timed_out = True
             outcome = "TIMED_OUT"
-            failure_kind = type(error).__name__
-            partial = error.stdout or ""
-            if isinstance(partial, bytes):
-                partial = partial.decode("utf-8", errors="replace")
-            (output_base / "scan.log").write_text(partial, encoding="utf-8")
+            timeout_stage = stage
+            failure_kind = f"{stage}_timeout"
+            stdout = error.stdout or ""
+            stderr = error.stderr or ""
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode("utf-8", errors="replace")
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", errors="replace")
+            (output_base / "scan.log").write_text(stdout + stderr, encoding="utf-8")
         except Exception as error:  # record a resumable per-repository failure and continue
             failure_kind = type(error).__name__
             outcome = "FAILED"
@@ -400,6 +407,8 @@ def main() -> int:
             "status": outcome,
             "failure_kind": failure_kind,
             "timed_out": timed_out,
+            "timeout_stage": timeout_stage,
+            "scan_invoked": stage == "fuse_scan",
             "repository": repository["repository"],
             "commit_sha": repository["commit_sha"],
             "fuse_version": manifest["release_candidate"]["pypi_version"],
