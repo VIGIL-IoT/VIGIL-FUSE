@@ -929,7 +929,7 @@ def scan(
     for rule_id, count in rule_input_errors.items():
         rule_incomplete.setdefault(
             rule_id,
-            f"{count} selected input(s) could not be parsed by this rule; other inputs were analyzed.",
+            f"{count} selected input(s) could not be parsed by this rule.",
         )
     if event_tracker is not None and rtl_sources:
         event_tracker.plan_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")

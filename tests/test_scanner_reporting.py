@@ -166,6 +166,7 @@ class ScannerAndReporterTests(unittest.TestCase):
         self.assertIn(
             "1 selected input(s) could not be parsed", statuses["native-rule:FUSE-SW001"].detail
         )
+        self.assertNotIn("other inputs were analyzed", statuses["native-rule:FUSE-SW001"].detail)
 
     def test_unexpected_rule_failure_is_not_masked_by_prior_input_error(self) -> None:
         calls: list[str] = []
