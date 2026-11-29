@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-29T20:21:05Z",
-  "current_build_under_test": "PR30_CANDIDATE",
+  "last_checkpoint_utc": "2026-11-29T21:20:07Z",
+  "current_build_under_test": "PR30_CANDIDATE local wheel; full original 50-repository differential in progress",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -13,9 +13,13 @@
     },
     "PR30_CANDIDATE": {
       "version": "0.6.0rc1",
-      "commit": "5b9c278d7447b467d5dbb4e42a751b676baa2e84",
+      "commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
       "fix_commit": "2979f58eba17ae1bb45f57f132353e4804648915",
-      "distribution": "unpublished local candidate wheel or isolated candidate source build"
+      "artifact_kind": "local-wheel",
+      "artifact_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "sdist_sha256": "586716bd2fee2d144743b4c90203b3424cc821725fa349d111a2021f5d12aefb",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+      "distribution": "unpublished candidate wheel built from the exact recorded commit"
     },
     "MAIN": {
       "commit": "10366bf58887ccf143bfaf77e36c1f8e605af631"
@@ -25,7 +29,7 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "5b9c278d7447b467d5dbb4e42a751b676baa2e84",
+    "head_commit": "0ed059016a6d64ff27b279d45316886ad3a0b59e",
     "merge_state": "CLEAN",
     "hosted_checks": "PASS",
     "merged": false
@@ -36,11 +40,15 @@
     "Bandit malformed-input defect fixed on PR30 candidate; 33 RC1 identities retained and 25 additional findings recovered.",
     "Candidate source scans of Bandit, FastAPI, and PyYAML completed; FastAPI and PyYAML matched RC1.",
     "Local full suite, coverage, Ruff, format, mypy, docs, build, Twine, and candidate wheel smoke passed.",
-    "PR30 hosted FUSE CI, CodeQL, and Ghidra checks passed; PR remains open and unmerged."
+    "PR30 hosted FUSE CI, CodeQL, and Ghidra checks passed; PR remains open and unmerged.",
+    "Deep review found parser-input partial status could mask a later unexpected rule failure; status precedence was fixed and regression-tested.",
+    "Malformed-only parser coverage detail no longer claims other inputs were analyzed.",
+    "Strict mypy failure introduced by status precedence was fixed with an explicit analyzer-status literal annotation; full mypy and focused parser tests passed, and hosted checks passed on the updated code.",
+    "Fresh PR30 candidate wheel and sdist built from source commit 7a9da1dbb95215584eb383549e2989eb27d73372; Twine checks, isolated install, pip check, version, CLI help, and exact RC1 schema byte parity passed.",
+    "Candidate wheel scans recorded for 21 of the original 50 pinned repositories, including the controlled Bandit retest; the complete differential remains in progress."
   ],
-  "running_task": "P1-01 Deep review RuleInputError boundaries and build an adversarial parser failure matrix.",
+  "running_task": "P1-03 Complete the RC1 versus PR30 candidate differential across the original 50 exact repository SHAs.",
   "pending_tasks": [
-    "P1-02 Complete immutable RC1 versus PR30 candidate differential on the original 50 exact SHAs.",
     "P2-01 Find and pin at least five additional parser-stress public Python repositories; scan with RC1 and candidate.",
     "P3-01 Expand candidate determinism comparisons to at least 10 representative repositories.",
     "P3-02 Investigate ESPHome and RIOT performance outliers with passive FUSE profiling.",
@@ -54,16 +62,47 @@
   ],
   "repositories_baselined": 50,
   "repositories_candidate_scanned": {
-    "count": 3,
-    "repositories": ["PyCQA/bandit", "fastapi/fastapi", "yaml/pyyaml"],
+    "count": 21,
+    "scanned_candidate_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+    "artifact_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+    "artifact_kind": "local-wheel",
+    "repositories": [
+      "bandit",
+      "flask",
+      "requests",
+      "pyyaml",
+      "httpx",
+      "cjson",
+      "libexpat",
+      "fmt",
+      "googletest",
+      "littlefs",
+      "micropython",
+      "pico-sdk",
+      "tinyusb",
+      "freertos-kernel",
+      "threadx",
+      "riot",
+      "gorilla-mux",
+      "chi",
+      "ripgrep",
+      "tokio",
+      "docker-commons-plugin"
+    ],
+    "status_counts": {
+      "COMPLETED": 17,
+      "COMPLETED_PARTIAL": 4
+    },
+    "invalid_attempts_excluded": 1,
     "full_original_cohort_differential_complete": false
   },
   "repositories_rc2_scanned": 0,
-  "known_defects": [
-    "RC1 Python AST workers can fail the affected rule on malformed selected Python input; RC1 reports partial analysis and does not mark the failed rules clean."
-  ],
+  "known_defects": [],
   "fixed_defects": [
-    "PR30 candidate catches the typed RuleInputError for recognized parser input failures, records bounded partial coverage, and continues to later files."
+    "PR30 candidate catches the typed RuleInputError for recognized parser input failures, records bounded partial coverage, and continues to later files.",
+    "Per-rule failed status now takes precedence over prior input-level partial errors, preserving unexpected worker failures as failed.",
+    "Malformed-only input detail no longer states that other inputs were analyzed.",
+    "A strict mypy error for dynamic per-rule analyzer status was corrected with the existing Literal status type; hosted quality checks pass."
   ],
   "historical_pairs_completed": 2,
   "review_queue_size": 330,
@@ -72,5 +111,13 @@
     "stable_0_6_0_created": false,
     "rc2_created": false,
     "rc1_immutable": true
+  },
+  "evidence_artifacts": {
+    "candidate_results": "candidate-cohort-results.json",
+    "candidate_build_directory": "C:\\Users\\Shantanu\\AppData\\Local\\Temp\\VIGIL-FUSE-pr30-candidate-build-7a9da1d",
+    "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+    "candidate_sdist_sha256": "586716bd2fee2d144743b4c90203b3424cc821725fa349d111a2021f5d12aefb",
+    "candidate_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "candidate_venv": "C:\\Users\\Shantanu\\AppData\\Local\\Temp\\vigil-fuse-pr30-candidate-7a9da1d-20261129"
   }
 }
