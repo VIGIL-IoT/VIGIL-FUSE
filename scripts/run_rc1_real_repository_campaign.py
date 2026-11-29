@@ -353,14 +353,31 @@ def main() -> int:
                 completed.stdout + completed.stderr, encoding="utf-8"
             )
             report, validity = validate_reports(output_base, schema_path)
-            if return_code == 0 and all(validity[key] for key in (
+            reports_valid = all(validity[key] for key in (
                 "json_parses", "json_schema_valid", "sarif_parses",
                 "sarif_structure_valid", "text_valid", "provenance_parses"
-            )):
+            ))
+            if reports_valid and return_code == 0:
                 outcome = "COMPLETED"
+            elif reports_valid and return_code == 2 and isinstance(report, dict):
+                coverage = report.get("coverage", {})
+                analyzers = coverage.get("analyzers", []) if isinstance(coverage, dict) else []
+                partial = (
+                    report.get("summary", {}).get("files_skipped", 0) > 0
+                    or not coverage.get("discovery_complete", True)
+                    or bool(coverage.get("limits_reached", []))
+                    or any(
+                        isinstance(item, dict)
+                        and item.get("status") in {"partial", "unavailable", "failed", "timeout"}
+                        for item in analyzers
+                    )
+                )
+                outcome = "COMPLETED_PARTIAL" if partial else "FAILED_WITH_VALID_REPORT"
+                if not partial:
+                    failure_kind = "nonzero_cli_exit_without_partial_coverage"
             elif return_code is not None:
-                outcome = "INVALID_REPORT" if report is not None else "FAILED"
-                failure_kind = "nonzero_cli_exit" if return_code != 0 else "report_validation_failed"
+                outcome = "INVALID_REPORT" if report is not None and not reports_valid else "FAILED_WITH_VALID_REPORT"
+                failure_kind = "report_validation_failed" if not reports_valid else "nonzero_cli_exit"
         except subprocess.TimeoutExpired as error:
             timed_out = True
             outcome = "TIMED_OUT"
@@ -397,6 +414,7 @@ def main() -> int:
             "finished_at_utc": finished,
             "runtime_seconds": round(time.perf_counter() - start_clock, 3),
             "exit_code": return_code,
+            "cli_exit_reason": "incomplete_coverage" if outcome == "COMPLETED_PARTIAL" else None,
             "output_directory": output_base.relative_to(workspace).as_posix(),
             "report_paths": {
                 "json": "findings.json",

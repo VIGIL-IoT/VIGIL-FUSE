@@ -9,9 +9,14 @@
     "psf/requests",
     "yaml/pyyaml",
     "encode/httpx",
-    "DaveGamble/cJSON"
+    "DaveGamble/cJSON",
+    "libexpat/libexpat",
+    "fmtlib/fmt",
+    "google/googletest",
+    "littlefs-project/littlefs",
+    "micropython/micropython"
   ],
-  "findings_reviewed_provisionally": 38,
+  "findings_reviewed_provisionally": 51,
   "records": [
     {
       "repository": "pallets/flask",
@@ -89,6 +94,73 @@
       "provisional_disposition": "LIKELY_VALID_SIGNAL",
       "reason": "The workflow contains action references to floating branches. This is a configuration-hardening signal, not evidence of a vulnerability.",
       "human_review_required": false
+    },
+    {
+      "repository": "fmtlib/fmt",
+      "commit_sha": "eff23ba49edc3346823ceaecd4b1dde164371544",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": ["support/docopt.py:415"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "The finding is in support code; whether it is vendored, included in shipped artifacts, or used at runtime was not established.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 1,
+      "locations": [".github/workflows/ports_zephyr.yml:24"],
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "The workflow references an action through a floating branch. This is a configuration-hardening signal, not evidence of a vulnerability.",
+      "human_review_required": false
+    },
+    {
+      "repository": "micropython/micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 2,
+      "locations": ["examples/network/https_client.py:40", "examples/network/https_client.py:41"],
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "The example explicitly disables certificate and hostname verification. Example use does not establish production use by consumers.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 3,
+      "locations": ["extmod/modtls_axtls.c:42", "extmod/modtls_axtls.c:165", "extmod/modtls_axtls.c:460"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "The backend exposes or defaults to CERT_NONE in the matched locations. Affected build selection and runtime reachability were not assessed.",
+      "root_cause_hypothesis": "The source rule treats API constants and backend behavior like direct application configuration.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE-SW001",
+      "severity": "medium",
+      "occurrences": 4,
+      "locations": ["ports/esp32/tools/metrics_esp32.py:137", "tools/gen-cpydiff.py:123", "tools/gen-cpydiff.py:133", "tools/pyboard.py:176"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "Shell invocation appears in development or board tooling. Command dataflow, trust boundaries, and release inclusion were not assessed; no target scripts were run.",
+      "human_review_required": true
+    },
+    {
+      "repository": "micropython/micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 2,
+      "locations": ["tools/pyboard.py:275", "tools/pyboard.py:717"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "Credential-like values are reported in board tooling. Values were not copied or validated and runtime use is unknown.",
+      "human_review_required": true
     }
   ],
   "clusters": [
@@ -111,10 +183,18 @@
     {
       "cluster_id": "conditional-tls-opt-out-reported-as-high",
       "rule_id": "FUSE003",
-      "repositories": ["encode/httpx"],
-      "occurrences": 2,
-      "provisional_root_cause": "The rule reports a conditional library opt-out branch without proving any caller selects it.",
-      "action": "Compare more default and opt-out APIs; do not infer a vulnerable default from these findings."
+      "repositories": ["encode/httpx", "micropython/micropython"],
+      "occurrences": 7,
+      "provisional_root_cause": "The rule reports explicit bypass branches, API declarations, or examples without proving consumer reachability or selected platform configuration.",
+      "action": "Compare more default, example, and backend cases; keep opt-out signals separate from confirmed vulnerable defaults."
+    },
+    {
+      "cluster_id": "shell-invocation-in-development-tools",
+      "rule_id": "FUSE-SW001",
+      "repositories": ["micropython/micropython"],
+      "occurrences": 4,
+      "provisional_root_cause": "Static rule reports shell use without command argument provenance or build inclusion context.",
+      "action": "Review dataflow and release inclusion before assigning security impact."
     }
   ]
 }
