@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from vigil_fuse import __version__
 from vigil_fuse.report_pdf import _render_report, write_pdf_report
 from vigil_fuse.terminal import _ASCII_MARK
 
@@ -56,7 +57,7 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("by VIGIL", report)
         self.assertIn("Static evidence. Explicit coverage.", report)
         self.assertIn("LOCAL ANALYSIS / Type /help to begin", report)
-        self.assertIn("v0.5.0", report)
+        self.assertIn(f"v{__version__}", report)
 
     def test_writer_prefers_xelatex_for_times_new_roman_pdf(self) -> None:
         def compile_xelatex(arguments: list[str], **options: object) -> SimpleNamespace:
