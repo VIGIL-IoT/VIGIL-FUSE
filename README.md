@@ -88,8 +88,10 @@ The project homepage and evaluation report are maintained separately from the Py
 
 FUSE is distributed under the custom [VIGIL-FUSE Restricted Use License, version 1.2](LICENSE), which is not an OSI-approved open-source license. See the license for current permissions and [CITATION.cff](CITATION.cff) for contributor attribution.
 
+Optional [software security adapters](docs/software-security-analysis.md) cover trusted local Semgrep rules, existing CodeQL databases, Docker-isolated Trivy configuration and redacted secret checks, explicit local container images, and bounded SBOM package inventory. Unavailable and partial lanes remain explicit.
+
 ## Language composition
 
-The [language-composition workflow](https://github.com/VIGIL-IoT/VIGIL-FUSE/actions/workflows/language-composition.yml) classifies the tracked `main` tree and uploads reproducible SVG and JSON files as a seven-day workflow artifact. Run it locally with Docker Desktop using the steps in [the measurement guide](docs/language-composition.md).
+![FUSE language composition](assets/generated/language-composition.svg)
 
-Optional [software security adapters](docs/software-security-analysis.md) cover trusted local Semgrep rules, existing CodeQL databases, Docker-isolated Trivy configuration and redacted secret checks, explicit local container images, and bounded SBOM package inventory. Unavailable and partial lanes remain explicit.
+GitHub Linguist classifies the tracked main source tree using a pinned container. Every detected language is shown by byte share. Regenerate staged changes with `python scripts/generate_language_composition.py --ref (git write-tree)` in PowerShell. See the [measurement methodology](docs/language-composition.md) for exclusions and CI drift checks.

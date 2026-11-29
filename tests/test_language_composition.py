@@ -20,8 +20,7 @@ from scripts.generate_language_composition import (
 
 def _inventory() -> dict[str, object]:
     return {
-        "commit": "0123456789abcdef0123456789abcdef01234567",
-        "generated_at": "2026-11-23T10:00:00Z",
+        "input_sha256": "0" * 64,
         "files": [
             {
                 "path": "src/main.py",
@@ -87,8 +86,7 @@ def test_aggregates_all_languages_by_bytes_and_sorts_without_a_bucket() -> None:
 def test_tiny_language_percentage_never_rounds_to_zero() -> None:
     assert format_percentage(1, 1_000_000) == "0.0001%"
     raw = {
-        "commit": "0123456789abcdef0123456789abcdef01234567",
-        "generated_at": "2026-11-23T10:00:00Z",
+        "input_sha256": "0" * 64,
         "files": [
             {"path": "main.py", "bytes": 999_999, "language": "Python", "text": True},
             {"path": "tiny.rs", "bytes": 1, "language": "Rust", "text": True},
@@ -99,8 +97,7 @@ def test_tiny_language_percentage_never_rounds_to_zero() -> None:
 
 def test_zero_byte_language_does_not_divide_by_zero() -> None:
     raw = {
-        "commit": "0123456789abcdef0123456789abcdef01234567",
-        "generated_at": "2026-11-23T10:00:00Z",
+        "input_sha256": "0" * 64,
         "files": [{"path": "empty.py", "bytes": 0, "language": "Python", "text": True}],
     }
     data = aggregate_inventory(raw)
@@ -274,3 +271,29 @@ def test_linguist_fixture_classifications(tmp_path: Path) -> None:
     assert {path: actual[path] for path in expected} == expected
     assert actual["notes & draft.unknown"] is None
     assert "image.png" in {item["path"] for item in data["non_language_assets"]}
+
+
+@pytest.mark.skipif(
+    not os.environ.get("FUSE_LINGUIST_IMAGE"), reason="requires pinned Linguist image"
+)
+def test_tracked_graph_is_stable_and_detects_same_size_source_drift(tmp_path: Path) -> None:
+    from scripts.generate_language_composition import read_linguist_inventory
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    source = repo / "main.py"
+    source.write_text("value = 1\n", encoding="utf-8")
+
+    def inventory() -> dict:
+        subprocess.run(["git", "add", "--all"], cwd=repo, check=True)
+        tree = subprocess.check_output(["git", "write-tree"], cwd=repo, text=True).strip()
+        return aggregate_inventory(
+            read_linguist_inventory(repo, tree, os.environ["FUSE_LINGUIST_IMAGE"])
+        )
+
+    first = inventory()
+    write_outputs(first, repo / "assets" / "generated")
+    assert inventory() == first
+    source.write_text("value = 2\n", encoding="utf-8")
+    assert inventory()["input_sha256"] != first["input_sha256"]

@@ -1,0 +1,273 @@
+{
+  "baseline_main": "8b090cc66a68df00e44356af5e966007927a534c",
+  "scope": "Canonical remote branches before final cleanup. Release tags are preserved. No real local inference was executed.",
+  "branches": [
+    {
+      "branch": "codex/binary-detection-completeness",
+      "tip": "d35c3f753d68646b841ea01f1f7ab2ffc9552d97",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/binary_intelligence.py",
+        "tests/test_binary_detection_comparison.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "codex/project-completion-review",
+      "tip": "6020e7959a1566c6c6293de17f35f0b355223058",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "docs/PROJECT_COMPLETION.md",
+        "scripts/validate_docs.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "codex/readme-cli-artwork",
+      "tip": "a81b5a96cc91a9c9839041c7b5785d438f9b8e22",
+      "classification": "SUPERSEDED_BY_STRONGER_MAIN",
+      "unique_patch_commits": [
+        "27c7d9b241546865f735fe2155c120e26de9ddaa",
+        "a81b5a96cc91a9c9839041c7b5785d438f9b8e22"
+      ],
+      "main_evidence": [
+        "docs/figures/fuse-cli-artwork.svg",
+        "tests/test_report_pdf.py"
+      ],
+      "reason": "The two unique commits change only README banner text. Main embeds the CLI SVG artwork and preserves PDF banner tests."
+    },
+    {
+      "branch": "feat/attack-paths-v1",
+      "tip": "3304e2656a018488994695fa4ddd46cc3243d14d",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/attack_paths.py",
+        "tests/test_attack_paths.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/binary-intelligence-v1",
+      "tip": "4ff3e77d4d72e09a9f1a6f90408b0d043f481d03",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/binary_intelligence.py",
+        "tests/test_binary_intelligence.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/cross-layer-correlation",
+      "tip": "bbd7f816f0dcc5d3929c5c13077e0b00ce101d3c",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/cross_layer.py",
+        "tests/test_cross_layer.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/cyber-physical-frontier",
+      "tip": "5d9f34352b4dc67aea7c2c372a0d9964a81ccc53",
+      "classification": "SUPERSEDED_BY_STRONGER_MAIN",
+      "unique_patch_commits": [
+        "5d9f34352b4dc67aea7c2c372a0d9964a81ccc53"
+      ],
+      "main_evidence": [
+        "src/vigil_fuse/bus_exposure.py",
+        "src/vigil_fuse/flight_policy.py",
+        "tests/test_flight_bus.py",
+        "tests/test_hardware_advisories.py"
+      ],
+      "reason": "External-memory BOM/netlist and hardware-advisory capability remains in the scanner. Old cFS bus regex implementation is superseded by bounded masked-C bus graph extraction and explicit flight-policy observations FUSE-FSW-001/002/003 wired through frontier_cli."
+    },
+    {
+      "branch": "feat/dependency-reachability",
+      "tip": "e1f217b62ba2ce1f0bb53b0a4f0257260d03f0ab",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/dependency_reachability.py",
+        "tests/test_dependency_reachability.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/evidence-graph-v1",
+      "tip": "c4242aedd76ecf09c8e05867fd5481c49cda082d",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/evidence_graph.py",
+        "tests/test_evidence_graph.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/firmware-rootfs-intelligence",
+      "tip": "ec4da507ecf96f2ed9f05b6f86e0e60de3efd5c1",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/firmware_rootfs.py",
+        "tests/test_firmware_rootfs.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/fuse-agent-skill",
+      "tip": "aded584efa0267021ee49b3414eee414674d8a6e",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "agent-skills/fuse/SKILL.md",
+        "agent-skills/fuse/README.md"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/fuse-github-action",
+      "tip": "19f1f00408125331c0dc0f6c73364c8e2f431e9b",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "action.yml",
+        "tests/test_github_action.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/fuse-gui",
+      "tip": "2274d0018f76931c37a9a26bf5b7404d97b2e891",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/gui/app.py",
+        "tests/test_gui.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/independent-security-benchmark",
+      "tip": "d6ed276a3de0f92c00d027fbe508dbc768e5f1ce",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/independent_benchmark.py",
+        "tests/test_independent_benchmark.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/live-language-composition",
+      "tip": "21802eae8f1383844c7f2d34507e5afdd207b079",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "scripts/generate_language_composition.py",
+        "tests/test_language_composition.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/rtl-security-analysis",
+      "tip": "eb6be768d55b773bfd6caf5c91a6b9076cea08d3",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/rtl_analysis.py",
+        "tests/test_rtl_analysis.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/runtime-evidence",
+      "tip": "a796ba7f142d4a7a92294a5938c0689bc267a2b8",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/runtime_evidence.py",
+        "tests/test_runtime_evidence.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/semantic-flow-analysis",
+      "tip": "d0894190966285486aefe483e0eca2e3e7298bf4",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/semantic_flow.py",
+        "tests/test_semantic_flow.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "feat/universal-software-security-engine-v2",
+      "tip": "cac4cc56440848c8642226c5e90fc51ab9fefcb8",
+      "classification": "SUPERSEDED_BY_STRONGER_MAIN",
+      "unique_patch_commits": [
+        "cac4cc56440848c8642226c5e90fc51ab9fefcb8"
+      ],
+      "main_evidence": [
+        "src/vigil_fuse/rules/software_process.py",
+        "tests/test_software_process.py"
+      ],
+      "reason": "Unique shell-rule commit is already adapted: software_process.py and its focused regression test are identical to the branch tip; rule registration and controlled fixtures retained."
+    },
+    {
+      "branch": "fix/fuse001-unittest-context",
+      "tip": "336f799830c2e42f7f3bb2f65bd9a416d2b98a61",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/rules/credentials.py",
+        "tests/test_rules.py"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "fix/self-security-remediation",
+      "tip": "df780e471be4afefb40f4b9e07a52cb47a6b3b45",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "src/vigil_fuse/path_safety.py",
+        "tests/test_path_safety.py",
+        "docs/security/self-security-remediation-2026-11.md"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    },
+    {
+      "branch": "generated-metrics",
+      "tip": "cd6399529f1bf2d3f385bd91ea5f87777e7f1904",
+      "classification": "GENERATED_ONLY",
+      "unique_patch_commits": [
+        "f97039e1d750aeb9afd8dbad679f4deb6f71387a",
+        "2399dea09cfb7ba36d25ad5d609349702e2b8fb7",
+        "cd6399529f1bf2d3f385bd91ea5f87777e7f1904"
+      ],
+      "main_evidence": [
+        "scripts/generate_language_composition.py",
+        "tests/test_language_composition.py"
+      ],
+      "reason": "Unrelated history contains only the two generated language assets. Regenerated from current source on main with pinned Linguist and drift checks; no runtime dependency on this branch."
+    },
+    {
+      "branch": "integration/full-standalone-reconciliation",
+      "tip": "2c91faf48cf0887c1eef5e5bf15df67e2551e7ee",
+      "classification": "FULLY_ABSORBED",
+      "unique_patch_commits": [],
+      "main_evidence": [
+        "docs/standalone-fuse-final-migration.md",
+        "migration/full-parity-ledger.json"
+      ],
+      "reason": "All branch commits are ancestors of main or have patch-equivalent commits on main; current implementation and regression evidence retained."
+    }
+  ]
+}

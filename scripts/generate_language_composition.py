@@ -22,7 +22,7 @@ LINGUIST_IMAGE = (
 FORBIDDEN_BUCKETS = {"other", "misc", "miscellaneous", "remaining", "everything else"}
 LANGUAGE_ALIASES = {"Open Policy Agent": "Rego"}
 HDL_LANGUAGES = {"Verilog", "SystemVerilog"}
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 
 
 def _docker_path(path: Path) -> str:
@@ -156,8 +156,8 @@ def aggregate_inventory(raw: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "schema_version": SCHEMA_VERSION,
-        "commit": raw["commit"],
-        "generated_at": raw["generated_at"],
+        "input_sha256": raw["input_sha256"],
+        "excluded_paths": raw.get("excluded_paths", []),
         "total_classified_bytes": total_bytes,
         "total_classified_files": sum(language["files"] for language in languages),
         "language_count": len(languages),
@@ -254,7 +254,7 @@ def render_svg(data: dict[str, Any]) -> str:
                 f'font-family="Segoe UI, Arial, sans-serif">{label}</text>',
             ]
         )
-    source = f"main @ {data['commit'][:7]}  ·  generated {data['generated_at']}"
+    source = f"Tracked main source | input SHA256 {data['input_sha256'][:16]}"
     footer = (
         f"Unclassified text: {len(data['unclassified_files'])}  ·  "
         f"Non-language assets: {len(data['non_language_assets'])}"
@@ -285,6 +285,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=root, help="Git repository to inspect")
     parser.add_argument("--ref", default="HEAD", help="Git commit or ref to inspect")
+    parser.add_argument("--check", action="store_true", help="fail if committed outputs differ")
     parser.add_argument("--output-dir", type=Path, default=root / "assets" / "generated")
     parser.add_argument(
         "--image",
@@ -295,7 +296,23 @@ def main() -> int:
     try:
         raw = read_linguist_inventory(args.repo.resolve(), args.ref, args.image)
         data = aggregate_inventory(raw)
-        svg_path, json_path = write_outputs(data, args.output_dir)
+        if args.check:
+            svg_path = args.output_dir / "language-composition.svg"
+            json_path = args.output_dir / "language-composition.json"
+            expected_json = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+            if (
+                not svg_path.is_file()
+                or not json_path.is_file()
+                or svg_path.read_text(encoding="utf-8") != render_svg(data)
+                or json_path.read_text(encoding="utf-8") != expected_json
+            ):
+                print(
+                    "Language composition assets are stale; regenerate from the staged tree.",
+                    file=sys.stderr,
+                )
+                return 1
+        else:
+            svg_path, json_path = write_outputs(data, args.output_dir)
     except subprocess.CalledProcessError as error:
         detail = (error.stderr or "").strip()
         print(
@@ -306,7 +323,7 @@ def main() -> int:
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(f"language composition generation failed: {error}", file=sys.stderr)
         return 1
-    print(f"Generated {svg_path} and {json_path} from {data['commit']}")
+    print(f"Language composition input SHA256: {data['input_sha256']}")
     print(f"Languages: {', '.join(language['name'] for language in data['languages'])}")
     return 0
 

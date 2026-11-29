@@ -1,6 +1,6 @@
 require "json"
 require "optparse"
-require "time"
+require "digest"
 require "rugged"
 require "linguist"
 
@@ -12,13 +12,19 @@ end.parse!
 
 repository = Rugged::Repository.new(options[:repo])
 object = repository.rev_parse(options[:ref])
-commit = object.is_a?(Rugged::Commit) ? object : object.target
+object = object.target if object.is_a?(Rugged::Tag)
+tree = object.is_a?(Rugged::Tree) ? object : object.tree
 files = []
+inputs = []
+excluded = %w[assets/generated/language-composition.json assets/generated/language-composition.svg]
 
-commit.tree.walk(:preorder) do |directory, entry|
+tree.walk(:preorder) do |directory, entry|
   next unless entry[:type] == :blob
 
   path = File.join(directory, entry[:name]).tr("\\", "/").sub(%r{\A/}, "")
+  next if excluded.include?(path)
+
+  inputs << [path, entry[:oid], entry[:filemode]]
   blob = Linguist::LazyBlob.new(repository, entry[:oid], path)
   begin
     language = blob.language
@@ -39,8 +45,8 @@ end
 
 puts JSON.generate(
   {
-    commit: commit.oid,
-    generated_at: commit.time.utc.iso8601,
+    input_sha256: Digest::SHA256.hexdigest(JSON.generate(inputs.sort)),
+    excluded_paths: excluded,
     files: files.sort_by { |file| file[:path] },
   },
 )

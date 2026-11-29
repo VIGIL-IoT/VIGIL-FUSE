@@ -1,6 +1,6 @@
 # Repository language composition
 
-The README chart is generated from the current `main` commit. It walks Git's committed tree and uses the pinned GitHub Linguist image to classify each tracked blob. The JSON inventory records the path, byte count, detected language, MIME type, and Linguist generated/vendor flags for every file. Its `generated_at` value is the source commit time, keeping output reproducible for a given commit. Linguist's `Open Policy Agent` label is shown as `Rego`; `.v` and `.vh` HDL files are kept as `Verilog`, while `.sv` and `.svh` files are kept as `SystemVerilog`.
+The README chart is generated from the current `main` commit. It walks Git's committed tree and uses the pinned GitHub Linguist image to classify each tracked blob. The JSON inventory records the path, byte count, detected language, MIME type, and Linguist generated/vendor flags for every file. The inventory records a SHA256 fingerprint of sorted source paths, blob IDs, and file modes. Commit timestamps and commit IDs are excluded so committing the generated assets does not invalidate them. Linguist's `Open Policy Agent` label is shown as `Rego`; `.v` and `.vh` HDL files are kept as `Verilog`, while `.sv` and `.svh` files are kept as `SystemVerilog`.
 
 The compact SVG is a line graph sorted by byte share. Every point is individually labeled with the language name and exact percentage.
 
@@ -11,7 +11,10 @@ Tracked textual files with no Linguist language are listed in `unclassified_file
 To regenerate locally, install Docker Desktop, then run:
 
 ```powershell
-python scripts/generate_language_composition.py --ref main
+git add -- <changed-source-files>
+python scripts/generate_language_composition.py --ref (git write-tree)
+python scripts/generate_language_composition.py --ref (git write-tree) --check
+git add -- assets/generated/language-composition.svg assets/generated/language-composition.json
 ```
 
-The script runs the official Linguist container pinned by digest with network access disabled. It writes `assets/generated/language-composition.svg` and `assets/generated/language-composition.json`. The `language-composition` workflow generates the same files from `main` and uploads them as a seven-day GitHub Actions artifact. No long-lived generated branch is required.
+The script runs the official Linguist container pinned by digest with network access disabled. It writes `assets/generated/language-composition.svg` and `assets/generated/language-composition.json`. The `language-composition` workflow regenerates from `main` and fails when the committed files differ, then uploads the verified files as an additional artifact. It never commits changes or creates branches. The two output paths are excluded from measurement to prevent recursive self-measurement; all other tracked files, including generated or vendored content, remain included. The staged-tree command includes the final source edits before committing; `--ref main --check` verifies a committed main tree.
