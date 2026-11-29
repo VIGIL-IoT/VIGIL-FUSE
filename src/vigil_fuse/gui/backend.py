@@ -15,6 +15,7 @@ from typing import Any
 
 from ..finding_query import filter_findings as filter_findings
 from ..finding_query import paginate_findings as paginate_findings
+from ..report_compatibility import require_canonical_report
 
 PROFILES = frozenset({"generic", "esp-idf", "zephyr", "embedded-linux", "rtl"})
 REPORT_FILES = (
@@ -151,6 +152,7 @@ def load_report(path: Path) -> dict[str, Any]:
         or not isinstance(data.get("coverage"), dict)
     ):
         raise ValueError("Not a supported FUSE findings report")
+    require_canonical_report(data)
     return data
 
 

@@ -1,8 +1,10 @@
-**Current release:** `0.5.0`, published from the canonical `v0.5.0` tag through GitHub Trusted Publishing.
+**Current stable release:** `0.5.0`, published from the canonical `v0.5.0` tag through GitHub Trusted Publishing.
+
+**Source candidate:** `0.6.0rc1`, prepared on the release-readiness branch. It is not stable and does not replace 0.5.0.
 
 # Release process
 
-VIGIL-FUSE remains in the 0.x alpha series. Version 0.5.0 is the current canonical release and includes the reviewed standalone migration and security adapters. Shantanu is the copyright holder for current and future releases. VIGIL-IoT remains the project organization and repository namespace. The source is available under a custom license, not an OSI-approved open-source license.
+VIGIL-FUSE remains in the 0.x alpha series. Version 0.5.0 is the current canonical stable release and includes the reviewed standalone migration and security adapters. The 0.6.0rc1 source candidate is undergoing separate release validation. Shantanu is the copyright holder for current and future releases. VIGIL-IoT remains the project organization and repository namespace. The source is available under a custom license, not an OSI-approved open-source license.
 
 The license has not received external legal review. PyPI Support issue [#12999](https://github.com/pypi/support/issues/12999) remains open. A successful upload is not PyPI policy approval. The current owner decision and historical license record are in the [rights and distribution record](governance/rights-review-packet.md).
 
@@ -50,4 +52,4 @@ PyPI's [Terms of Service](https://policies.python.org/pypi.org/Terms-of-Service/
 
 ## Current release status
 
-The 0.4.0 acceptance record above is historical. Version 0.5.0 is the current canonical release. Any future package or GitHub release requires a separate explicit release decision and the same clean build, hosted checks, security review, and public-install verification.
+The 0.4.0 acceptance record above is historical. Version 0.5.0 remains the latest stable package. The 0.6.0rc1 candidate uses the Git tag `v0.6.0-rc1` and PyPI version `0.6.0rc1`; the existing trusted-publishing workflow validates those filenames before upload. A GitHub prerelease and PyPI RC may be created only after the readiness pull request is merged with required checks passing. Stable 0.6.0 requires a later release decision and is not part of this candidate.

@@ -1,0 +1,58 @@
+{
+  "schema_version": "real_repository_campaign_v1",
+  "campaign": "FUSE 0.6 release-candidate passive repository review",
+  "status": "TEMPLATE_ONLY_NOT_EXECUTED",
+  "target_repository_count": 30,
+  "repository_selection": {
+    "freeze_commit_sha_before_scan": true,
+    "require_meaningful_fuse_scope": true,
+    "review_license_and_access_constraints": true,
+    "primary_category_is_exclusive": true,
+    "secondary_categories_may_overlap": true,
+    "do_not_build_or_execute_targets": true,
+    "do_not_contact_repository_owners": true
+  },
+  "category_targets": [
+    {"category": "Python", "primary_repository_target": 4, "scope_note": "Selected Python source and configuration rules."},
+    {"category": "C/C++", "primary_repository_target": 4, "scope_note": "Native source rules; optional semantic observations remain experimental."},
+    {"category": "Embedded firmware", "primary_repository_target": 4, "scope_note": "Firmware, build, and platform context only where supported."},
+    {"category": "RTOS", "primary_repository_target": 3, "scope_note": "Zephyr or other supported RTOS configuration and source scopes."},
+    {"category": "Go", "primary_repository_target": 2, "scope_note": "Bounded supported source and configuration checks; no general recall claim."},
+    {"category": "Rust", "primary_repository_target": 2, "scope_note": "Bounded supported source and configuration checks; no general recall claim."},
+    {"category": "Java", "primary_repository_target": 2, "scope_note": "Build and workflow configuration scope; Java command-injection semantics are unsupported."},
+    {"category": "JavaScript/TypeScript", "primary_repository_target": 2, "scope_note": "Only supported native source and configuration checks."},
+    {"category": "Docker-heavy", "primary_repository_target": 2, "scope_note": "Static container configuration review; do not build images."},
+    {"category": "GitHub-Actions-heavy", "primary_repository_target": 2, "scope_note": "Workflow configuration checks only."},
+    {"category": "Dependency-heavy", "primary_repository_target": 2, "scope_note": "Passive manifests; external advisory analysis only when explicitly available."},
+    {"category": "Security-related", "primary_repository_target": 1, "scope_note": "Select only when the repository has a meaningful supported FUSE analysis scope."}
+  ],
+  "repositories": [],
+  "repository_record_template": {
+    "repository": null,
+    "commit_sha": null,
+    "language_project_type": [],
+    "scan_completion": null,
+    "runtime_seconds": null,
+    "files_scanned": null,
+    "coverage_status": null,
+    "analyzer_failures": [],
+    "finding_counts_by_severity": {
+      "critical": null,
+      "high": null,
+      "medium": null,
+      "low": null,
+      "info": null,
+      "unknown": null
+    },
+    "interesting_findings": [],
+    "human_adjudications": [],
+    "obvious_false_positives": [],
+    "known_false_negatives_if_ground_truth_exists": [],
+    "report_validity": null,
+    "json_validity": null,
+    "sarif_validity": null,
+    "cli_issues": [],
+    "crashes": [],
+    "notes": []
+  }
+}
