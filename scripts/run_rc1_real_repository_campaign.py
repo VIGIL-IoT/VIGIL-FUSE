@@ -1,0 +1,404 @@
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+import time
+
+from jsonschema import Draft202012Validator
+import jsonschema
+
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "reports" / "evaluation-program" / "rc1-real-repositories"
+MANIFEST = HERE / "campaign-manifest.json"
+RESULTS = HERE / "repository-results.json"
+REPOSITORY_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+SEVERITIES = ("critical", "high", "medium", "low", "info", "unknown")
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def write_results(path: Path, document: dict) -> None:
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def git_environment(workspace: Path) -> tuple[dict[str, str], Path]:
+    config = workspace / "empty.gitconfig"
+    config.touch(exist_ok=True)
+    template = workspace / "empty-git-template"
+    template.mkdir(exist_ok=True)
+    hooks = workspace / "empty-git-hooks"
+    hooks.mkdir(exist_ok=True)
+    env = os.environ.copy()
+    for key in tuple(env):
+        if key.startswith("GIT_CONFIG_"):
+            env.pop(key)
+    env.update(
+        {
+            "GIT_CONFIG_GLOBAL": str(config),
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_LFS_SKIP_SMUDGE": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_ALLOW_PROTOCOL": "https",
+            "GIT_TEMPLATE_DIR": str(template),
+        }
+    )
+    return env, hooks
+
+
+def git(checkout: Path, args: list[str], env: dict[str, str], hooks: Path) -> str:
+    result = subprocess.run(
+        ["git", "-c", f"core.hooksPath={hooks}", "-C", str(checkout), *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=120,
+        env=env,
+    )
+    return result.stdout.strip()
+
+
+def prepare_checkout(repository: dict, checkout: Path, workspace: Path) -> None:
+    name = repository["repository"]
+    commit = repository["commit_sha"]
+    if not REPOSITORY_RE.fullmatch(name) or not SHA_RE.fullmatch(commit):
+        raise ValueError("Invalid repository identity in frozen manifest")
+    if not ID_RE.fullmatch(repository["id"]):
+        raise ValueError("Invalid repository ID in frozen manifest")
+    remote = f"https://github.com/{name}.git"
+    env, hooks = git_environment(workspace)
+    if not checkout.exists():
+        checkout.mkdir(parents=True)
+    if not (checkout / ".git").exists():
+        if any(checkout.iterdir()):
+            raise RuntimeError("Refusing to initialize a non-empty checkout directory")
+        subprocess.run(
+            ["git", "-c", f"core.hooksPath={hooks}", "init", "--quiet", str(checkout)],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env=env,
+        )
+    origin = git(checkout, ["remote", "get-url", "origin"], env, hooks) if git(
+        checkout, ["remote"], env, hooks
+    ) else None
+    if origin is None:
+        git(checkout, ["remote", "add", "origin", remote], env, hooks)
+    elif origin != remote:
+        raise RuntimeError("Existing checkout origin does not match the frozen public repository")
+    git(checkout, ["fetch", "--no-tags", "--depth=1", "--filter=blob:none", "origin", commit], env, hooks)
+    git(checkout, ["checkout", "--detach", commit], env, hooks)
+    if git(checkout, ["rev-parse", "HEAD"], env, hooks) != commit:
+        raise RuntimeError("Fetched checkout does not match the frozen commit SHA")
+    if git(checkout, ["status", "--porcelain", "--untracked-files=all"], env, hooks):
+        raise RuntimeError("Pinned checkout is not clean after checkout")
+
+
+def report_record(report: dict) -> dict:
+    findings = report.get("findings", [])
+    severity_counts = Counter(
+        item.get("severity", "unknown") if isinstance(item, dict) else "unknown"
+        for item in findings
+    )
+    rule_counts = Counter(
+        item.get("rule_id", "unknown") if isinstance(item, dict) else "unknown"
+        for item in findings
+    )
+    analyzer_counts = Counter(
+        item.get("analyzer", "unknown") if isinstance(item, dict) else "unknown"
+        for item in findings
+    )
+    identities = sorted(
+        (str(item.get("id", "")), str(item.get("rule_id", "")))
+        for item in findings
+        if isinstance(item, dict)
+    )
+    identity_hash = hashlib.sha256(
+        json.dumps(identities, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    summary = report.get("summary", {})
+    coverage = report.get("coverage", {})
+    analyzer_items = coverage.get("analyzers", []) if isinstance(coverage, dict) else []
+    analyzer_status_counts = Counter(
+        item.get("status", "unknown") for item in analyzer_items if isinstance(item, dict)
+    )
+    support = coverage.get("support") if isinstance(coverage, dict) else None
+    return {
+        "files_discovered": summary.get("files_discovered"),
+        "files_selected": summary.get("files_selected"),
+        "files_scanned": summary.get("files_scanned"),
+        "files_skipped": summary.get("files_skipped"),
+        "source_bytes_read": summary.get("source_bytes_read"),
+        "finding_count": summary.get("finding_count", len(findings)),
+        "finding_counts_by_severity": {key: severity_counts.get(key, 0) for key in SEVERITIES},
+        "finding_counts_by_rule": dict(sorted(rule_counts.items())),
+        "finding_counts_by_analyzer": dict(sorted(analyzer_counts.items())),
+        "finding_identity_sha256": identity_hash,
+        "discovery_complete": coverage.get("discovery_complete") if isinstance(coverage, dict) else None,
+        "limits_reached": coverage.get("limits_reached", []) if isinstance(coverage, dict) else [],
+        "support": support,
+        "analyzer_status_counts": dict(sorted(analyzer_status_counts.items())),
+        "analyzers": [
+            {key: item.get(key) for key in ("name", "status", "version", "findings")}
+            for item in analyzer_items
+            if isinstance(item, dict)
+        ],
+    }
+
+
+def validate_reports(output: Path, schema_path: Path) -> tuple[dict | None, dict]:
+    validity = {
+        "json_parses": False,
+        "json_schema_valid": False,
+        "sarif_parses": False,
+        "sarif_structure_valid": False,
+        "text_valid": False,
+        "provenance_parses": False,
+        "schema_error_count": None,
+        "schema_error_paths": [],
+    }
+    report = None
+    try:
+        report = json.loads((output / "findings.json").read_text(encoding="utf-8"))
+        validity["json_parses"] = isinstance(report, dict)
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        errors = list(validator.iter_errors(report))
+        validity["schema_error_count"] = len(errors)
+        validity["schema_error_paths"] = [
+            "/" + "/".join(str(part) for part in error.absolute_path)
+            for error in errors[:10]
+        ]
+        validity["json_schema_valid"] = not errors
+    except (OSError, UnicodeError, ValueError, TypeError):
+        pass
+    try:
+        sarif = json.loads((output / "findings.sarif").read_text(encoding="utf-8"))
+        validity["sarif_parses"] = isinstance(sarif, dict)
+        runs = sarif.get("runs") if isinstance(sarif, dict) else None
+        validity["sarif_structure_valid"] = (
+            sarif.get("version") == "2.1.0"
+            and isinstance(runs, list)
+            and bool(runs)
+            and all(
+                isinstance(run, dict)
+                and isinstance(run.get("tool"), dict)
+                and isinstance(run["tool"].get("driver"), dict)
+                and isinstance(run["tool"]["driver"].get("name"), str)
+                and isinstance(run.get("results"), list)
+                for run in runs
+            )
+        )
+    except (OSError, UnicodeError, ValueError):
+        pass
+    try:
+        text = (output / "findings.txt").read_text(encoding="utf-8")
+        validity["text_valid"] = bool(text.strip())
+    except (OSError, UnicodeError):
+        pass
+    try:
+        json.loads((output / "FUSE_SCAN_PROVENANCE.json").read_text(encoding="utf-8"))
+        validity["provenance_parses"] = True
+    except (OSError, UnicodeError, ValueError):
+        pass
+    return report, validity
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run pinned, passive FUSE RC1 scans.")
+    parser.add_argument("--workspace", required=True, type=Path, help="external directory for target checkouts and raw reports")
+    parser.add_argument("--fuse-cli", required=True, type=Path, help="vigil-fuse executable from the isolated public PyPI RC1 environment")
+    parser.add_argument("--report-schema", required=True, type=Path, help="fuse-report schema bundled in the public RC1 wheel")
+    parser.add_argument("--ids", nargs="*", help="optional repository IDs to run")
+    parser.add_argument("--limit", type=int, help="maximum new repositories to attempt")
+    parser.add_argument("--rerun", action="store_true", help="append another attempt even when the latest scan completed")
+    args = parser.parse_args()
+
+    workspace = args.workspace.expanduser().resolve()
+    root = ROOT.resolve()
+    if workspace == root or workspace.is_relative_to(root) or root.is_relative_to(workspace):
+        parser.error("--workspace must be separate from the VIGIL-FUSE repository")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
+    workspace.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    repositories = manifest.get("repositories")
+    if not isinstance(repositories, list) or len(repositories) != 30:
+        parser.error("campaign manifest must contain exactly 30 frozen repositories")
+    schema_path = args.report_schema.expanduser().resolve()
+    schema_hash = hashlib.sha256(schema_path.read_bytes()).hexdigest()
+    expected_schema_hash = manifest["release_candidate"]["report_schema_sha256"]
+    if schema_hash != expected_schema_hash:
+        parser.error("report schema hash does not match the public RC1 wheel manifest")
+    Draft202012Validator.check_schema(json.loads(schema_path.read_text(encoding="utf-8")))
+    version = subprocess.run(
+        [str(args.fuse_cli), "--version"], capture_output=True, text=True, timeout=15
+    )
+    if version.returncode != 0 or "0.6.0rc1" not in version.stdout + version.stderr:
+        parser.error("the selected FUSE CLI does not identify itself as 0.6.0rc1")
+
+    result_path = RESULTS
+    if result_path.exists():
+        results = json.loads(result_path.read_text(encoding="utf-8"))
+    else:
+        results = {"schema_version": "rc1_real_repository_results_v1", "records": {}}
+    records = results.setdefault("records", {})
+    selected = set(args.ids or [])
+    known_ids = {repo["id"] for repo in repositories}
+    if selected - known_ids:
+        parser.error(f"unknown repository IDs: {', '.join(sorted(selected - known_ids))}")
+    attempted = 0
+
+    for repository in repositories:
+        repo_id = repository["id"]
+        if selected and repo_id not in selected:
+            continue
+        prior = records.get(repo_id, {}).get("attempts", [])
+        if prior and prior[-1].get("status") == "COMPLETED" and not args.rerun:
+            continue
+        if args.limit is not None and attempted >= args.limit:
+            break
+        attempted += 1
+        attempt_number = len(prior) + 1
+        checkout = workspace / "checkouts" / repo_id
+        output_base = workspace / "reports" / f"{repo_id}-attempt-{attempt_number:02d}"
+        suffix = 1
+        while output_base.exists():
+            suffix += 1
+            output_base = workspace / "reports" / f"{repo_id}-attempt-{attempt_number:02d}-{suffix}"
+        output_base.mkdir(parents=True)
+        started = utc_now()
+        start_clock = time.perf_counter()
+        outcome = "FAILED"
+        failure_kind = None
+        return_code = None
+        timed_out = False
+        report = None
+        validity = {
+            "json_parses": False,
+            "json_schema_valid": False,
+            "sarif_parses": False,
+            "sarif_structure_valid": False,
+            "text_valid": False,
+            "provenance_parses": False,
+        }
+        command_template = (
+            "vigil-fuse scan <checkout> --target-label <owner/repo> --profile generic "
+            "--no-sbom --no-vulnerabilities --no-firmware --no-ghidra --no-git-history "
+            "--no-offline-vulnerabilities --no-network --max-scan-seconds 300 "
+            "--output-dir <external-output>"
+        )
+        try:
+            prepare_checkout(repository, checkout, workspace)
+            command = [
+                str(args.fuse_cli), "scan", str(checkout),
+                "--target-label", repository["repository"],
+                "--profile", repository.get("profile", "generic"),
+                "--no-sbom", "--no-vulnerabilities", "--no-firmware", "--no-ghidra",
+                "--no-git-history", "--no-offline-vulnerabilities", "--no-network",
+                "--max-scan-seconds", str(manifest["scan_profile"]["max_scan_seconds"]),
+                "--output-dir", str(output_base),
+            ]
+            completed = subprocess.run(
+                command,
+                cwd=workspace,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=manifest["scan_profile"]["outer_process_timeout_seconds"],
+                check=False,
+            )
+            return_code = completed.returncode
+            (output_base / "scan.log").write_text(
+                completed.stdout + completed.stderr, encoding="utf-8"
+            )
+            report, validity = validate_reports(output_base, schema_path)
+            if return_code == 0 and all(validity[key] for key in (
+                "json_parses", "json_schema_valid", "sarif_parses",
+                "sarif_structure_valid", "text_valid", "provenance_parses"
+            )):
+                outcome = "COMPLETED"
+            elif return_code is not None:
+                outcome = "INVALID_REPORT" if report is not None else "FAILED"
+                failure_kind = "nonzero_cli_exit" if return_code != 0 else "report_validation_failed"
+        except subprocess.TimeoutExpired as error:
+            timed_out = True
+            outcome = "TIMED_OUT"
+            failure_kind = type(error).__name__
+            partial = error.stdout or ""
+            if isinstance(partial, bytes):
+                partial = partial.decode("utf-8", errors="replace")
+            (output_base / "scan.log").write_text(partial, encoding="utf-8")
+        except Exception as error:  # record a resumable per-repository failure and continue
+            failure_kind = type(error).__name__
+            outcome = "FAILED"
+            detail = str(error).replace(str(workspace), "<campaign-workspace>")
+            detail = detail.replace(str(root), "<repository>")[:1000]
+            (output_base / "scan.log").write_text(
+                f"{failure_kind}: {detail}\n", encoding="utf-8"
+            )
+        finished = utc_now()
+        record = {
+            "attempt": attempt_number,
+            "status": outcome,
+            "failure_kind": failure_kind,
+            "timed_out": timed_out,
+            "repository": repository["repository"],
+            "commit_sha": repository["commit_sha"],
+            "fuse_version": manifest["release_candidate"]["pypi_version"],
+            "fuse_source_commit": manifest["release_candidate"]["source_commit"],
+            "fuse_wheel_sha256": manifest["release_candidate"]["wheel_sha256"],
+            "report_schema_sha256": schema_hash,
+            "host_platform": platform.platform(),
+            "python_version": platform.python_version(),
+            "jsonschema_version": jsonschema.__version__,
+            "command_template": command_template,
+            "started_at_utc": started,
+            "finished_at_utc": finished,
+            "runtime_seconds": round(time.perf_counter() - start_clock, 3),
+            "exit_code": return_code,
+            "output_directory": output_base.relative_to(workspace).as_posix(),
+            "report_paths": {
+                "json": "findings.json",
+                "sarif": "findings.sarif",
+                "text": "findings.txt",
+                "provenance": "FUSE_SCAN_PROVENANCE.json",
+                "log": "scan.log",
+            },
+            "report_validity": validity,
+            "scan_metrics": report_record(report) if isinstance(report, dict) else None,
+        }
+        records.setdefault(repo_id, {"repository": repository["repository"], "attempts": []})
+        records[repo_id]["attempts"].append(record)
+        write_results(result_path, results)
+        print(
+            f"{repo_id}: {outcome}; exit={return_code}; "
+            f"runtime={record['runtime_seconds']}s; output={record['output_directory']}",
+            flush=True,
+        )
+
+    print(f"Attempted {attempted} repositories; results saved to {result_path}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
