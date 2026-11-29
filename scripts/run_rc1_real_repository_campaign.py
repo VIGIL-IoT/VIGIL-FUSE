@@ -288,8 +288,19 @@ def main() -> int:
     workspace.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     repositories = manifest.get("repositories")
-    if not isinstance(repositories, list) or len(repositories) != 30:
-        parser.error("campaign manifest must contain exactly 30 frozen repositories")
+    target_count = manifest.get("selection_protocol", {}).get("target_repository_count")
+    if (
+        not isinstance(repositories, list)
+        or not isinstance(target_count, int)
+        or isinstance(target_count, bool)
+        or len(repositories) != target_count
+    ):
+        parser.error("campaign manifest repository count must match its frozen target count")
+    repository_ids = [
+        repository.get("id") for repository in repositories if isinstance(repository, dict)
+    ]
+    if len(repository_ids) != len(repositories) or len(set(repository_ids)) != len(repository_ids):
+        parser.error("campaign manifest repository IDs must be present and unique")
     max_scan_seconds = (
         manifest["scan_profile"]["max_scan_seconds"]
         if args.max_scan_seconds is None
