@@ -42,6 +42,8 @@
             "schema_error_paths": []
           },
           "scan_metrics": {
+            "scan_profile": "generic",
+            "analysis_performed": true,
             "files_discovered": 102,
             "files_selected": 102,
             "files_scanned": 102,
@@ -75,6 +77,16 @@
                 "No runtime or device validation"
               ]
             },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-backend",
+              "confidence": "medium",
+              "evidence_score": 0.937,
+              "complete": true
+            },
+            "detected_languages": [
+              "Python"
+            ],
             "analyzer_status_counts": {
               "completed": 7,
               "skipped": 8
@@ -216,6 +228,8 @@
             "schema_error_paths": []
           },
           "scan_metrics": {
+            "scan_profile": "generic",
+            "analysis_performed": true,
             "files_discovered": 63,
             "files_selected": 63,
             "files_scanned": 63,
@@ -245,6 +259,16 @@
                 "No runtime or device validation"
               ]
             },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.77,
+              "complete": true
+            },
+            "detected_languages": [
+              "Python"
+            ],
             "analyzer_status_counts": {
               "completed": 7,
               "skipped": 8
@@ -386,6 +410,8 @@
             "schema_error_paths": []
           },
           "scan_metrics": {
+            "scan_profile": "generic",
+            "analysis_performed": true,
             "files_discovered": 57,
             "files_selected": 57,
             "files_scanned": 57,
@@ -420,6 +446,17 @@
                 "No runtime or device validation"
               ]
             },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "evidence_score": 0.77,
+              "complete": true
+            },
+            "detected_languages": [
+              "C/C++",
+              "Python"
+            ],
             "analyzer_status_counts": {
               "completed": 7,
               "skipped": 8
@@ -561,6 +598,8 @@
             "schema_error_paths": []
           },
           "scan_metrics": {
+            "scan_profile": "generic",
+            "analysis_performed": true,
             "files_discovered": 68,
             "files_selected": 68,
             "files_scanned": 68,
@@ -595,6 +634,16 @@
                 "No runtime or device validation"
               ]
             },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": "web-backend",
+              "confidence": "medium",
+              "evidence_score": 0.85,
+              "complete": true
+            },
+            "detected_languages": [
+              "Python"
+            ],
             "analyzer_status_counts": {
               "completed": 7,
               "skipped": 8
@@ -736,6 +785,8 @@
             "schema_error_paths": []
           },
           "scan_metrics": {
+            "scan_profile": "generic",
+            "analysis_performed": true,
             "files_discovered": 153,
             "files_selected": 153,
             "files_scanned": 153,
@@ -769,6 +820,18 @@
                 "No runtime or device validation"
               ]
             },
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "low",
+              "evidence_score": 0.537,
+              "complete": true
+            },
+            "detected_languages": [
+              "C",
+              "C/C++",
+              "Python"
+            ],
             "analyzer_status_counts": {
               "completed": 6,
               "skipped": 9

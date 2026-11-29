@@ -1,0 +1,120 @@
+{
+  "schema_version": "provisional_machine_review_v1",
+  "review_status": "PARTIAL_COHORT",
+  "canonical_adjudication": false,
+  "human_adjudications": [],
+  "field_accuracy_claim": false,
+  "repositories_reviewed": [
+    "pallets/flask",
+    "psf/requests",
+    "yaml/pyyaml",
+    "encode/httpx",
+    "DaveGamble/cJSON"
+  ],
+  "findings_reviewed_provisionally": 38,
+  "records": [
+    {
+      "repository": "pallets/flask",
+      "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 8,
+      "locations": [
+        "tests/static/config.toml:2",
+        "tests/test_basic.py:415",
+        "tests/test_config.py:11",
+        "tests/test_config.py:15",
+        "tests/test_config.py:120",
+        "tests/test_config.py:124",
+        "tests/test_config.py:137",
+        "tests/test_reqctx.py:215"
+      ],
+      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
+      "reason": "All matches are under test paths. Their values and deployment relevance were not adjudicated.",
+      "human_review_required": true
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": ["lib/yaml/parser.py:222"],
+      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
+      "reason": "The match is a parser token-name comparison against the YAML format label, not a credential assignment.",
+      "root_cause_hypothesis": "Credential-name matching treats a generic parser token field as a secret-bearing identifier.",
+      "human_review_required": true
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "rule_id": "FUSE-SW003",
+      "severity": "medium",
+      "occurrences": 1,
+      "locations": ["tests/legacy_tests/test_recursive.py:35"],
+      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
+      "reason": "The match is in a legacy test file. The campaign did not execute or adjudicate the test context.",
+      "human_review_required": true
+    },
+    {
+      "repository": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "rule_id": "FUSE003",
+      "severity": "high",
+      "occurrences": 2,
+      "locations": ["httpx/_config.py:43", "httpx/_config.py:44"],
+      "provisional_disposition": "EXPECTED_SIGNAL_NOT_VULNERABILITY",
+      "reason": "These lines implement the explicit verify=False opt-out path. This does not show that an HTTPX consumer selects that path.",
+      "root_cause_hypothesis": "A source-level TLS bypass signal lacks caller reachability and default-configuration context.",
+      "human_review_required": true
+    },
+    {
+      "repository": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "rule_id": "FUSE001",
+      "severity": "medium",
+      "occurrences": 24,
+      "locations_summary": "All findings are in tests/client/test_auth.py, tests/models/test_url.py, or tests/test_auth.py.",
+      "provisional_disposition": "LIKELY_FALSE_POSITIVE",
+      "reason": "Matches are confined to tests. The campaign did not validate the literal values or their production use.",
+      "human_review_required": true
+    },
+    {
+      "repository": "DaveGamble/cJSON",
+      "commit_sha": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+      "rule_id": "FUSE-GHA-002",
+      "severity": "info",
+      "occurrences": 2,
+      "locations": [".github/workflows/ci-fuzz.yml:8", ".github/workflows/ci-fuzz.yml:13"],
+      "provisional_disposition": "LIKELY_VALID_SIGNAL",
+      "reason": "The workflow contains action references to floating branches. This is a configuration-hardening signal, not evidence of a vulnerability.",
+      "human_review_required": false
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "credential-like-literals-in-tests",
+      "rule_id": "FUSE001",
+      "repositories": ["pallets/flask", "encode/httpx"],
+      "occurrences": 32,
+      "provisional_root_cause": "Test code and fixtures contain credential-shaped literals; build inclusion and whether any value is active are unknown.",
+      "action": "Retain findings as provisional; collect more repos before considering rule changes."
+    },
+    {
+      "cluster_id": "generic-token-field-matched-as-secret",
+      "rule_id": "FUSE001",
+      "repositories": ["yaml/pyyaml"],
+      "occurrences": 1,
+      "provisional_root_cause": "Generic parser token metadata appears to satisfy the credential-name heuristic.",
+      "action": "Investigate with a minimal positive, negative, and parser-context regression before changing the detector."
+    },
+    {
+      "cluster_id": "conditional-tls-opt-out-reported-as-high",
+      "rule_id": "FUSE003",
+      "repositories": ["encode/httpx"],
+      "occurrences": 2,
+      "provisional_root_cause": "The rule reports a conditional library opt-out branch without proving any caller selects it.",
+      "action": "Compare more default and opt-out APIs; do not infer a vulnerable default from these findings."
+    }
+  ]
+}

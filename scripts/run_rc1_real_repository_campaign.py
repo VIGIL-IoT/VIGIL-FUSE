@@ -136,12 +136,28 @@ def report_record(report: dict) -> dict:
     ).hexdigest()
     summary = report.get("summary", {})
     coverage = report.get("coverage", {})
+    identity = report.get("project_identity", {})
+    inventory = report.get("project_inventory", {})
     analyzer_items = coverage.get("analyzers", []) if isinstance(coverage, dict) else []
     analyzer_status_counts = Counter(
         item.get("status", "unknown") for item in analyzer_items if isinstance(item, dict)
     )
     support = coverage.get("support") if isinstance(coverage, dict) else None
+    languages = inventory.get("languages", []) if isinstance(inventory, dict) else []
+    if isinstance(languages, dict):
+        languages = sorted(str(language) for language in languages)
+    elif isinstance(languages, list):
+        languages = sorted(
+            str(item.get("language", item.get("name", "unknown")))
+            if isinstance(item, dict)
+            else str(item)
+            for item in languages
+        )
+    else:
+        languages = []
     return {
+        "scan_profile": report.get("scan", {}).get("profile") if isinstance(report.get("scan"), dict) else None,
+        "analysis_performed": summary.get("analysis_performed"),
         "files_discovered": summary.get("files_discovered"),
         "files_selected": summary.get("files_selected"),
         "files_scanned": summary.get("files_scanned"),
@@ -155,6 +171,11 @@ def report_record(report: dict) -> dict:
         "discovery_complete": coverage.get("discovery_complete") if isinstance(coverage, dict) else None,
         "limits_reached": coverage.get("limits_reached", []) if isinstance(coverage, dict) else [],
         "support": support,
+        "project_identity": {
+            key: identity.get(key)
+            for key in ("primary_type", "subtype", "confidence", "evidence_score", "complete")
+        } if isinstance(identity, dict) else None,
+        "detected_languages": languages,
         "analyzer_status_counts": dict(sorted(analyzer_status_counts.items())),
         "analyzers": [
             {key: item.get(key) for key in ("name", "status", "version", "findings")}
