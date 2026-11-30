@@ -1,0 +1,828 @@
+{
+  "schema_version": "vigil_fuse_cohort_100_repeat_validation_v1",
+  "status": "COMPLETE_FINDING_REPEATABILITY_WITH_CACHE_ORDER_SENSITIVITY",
+  "manifest": "cohort-100-manifest.json",
+  "claim_boundary": "Passive scans at exact manifest commits. Findings are unadjudicated static signals, not validated vulnerabilities.",
+  "builds": {
+    "RC1": {
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0"
+    },
+    "PR30_CANDIDATE": {
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb"
+    }
+  },
+  "method": {
+    "environment": "Windows 11, Python 3.14.7, isolated verified wheels, shared pinned checkouts, no network during FUSE scans",
+    "targets": 5,
+    "primary_and_repeat_pairs_per_build": 5,
+    "counterbalanced_reverse_order_pairs": 3,
+    "target_execution": "none",
+    "target_builds": "none",
+    "target_scripts_or_fuzzers": "none"
+  },
+  "results": {
+    "repositories": {
+      "prettier": {
+        "target": {
+          "repository": "prettier/prettier",
+          "commit_sha": "ecd7fc5529548a6f9df4f82dce9c023d8b696fd0"
+        },
+        "primary": {
+          "RC1": {
+            "status": "COMPLETED",
+            "runtime_seconds": 18.14,
+            "cli_process_seconds": 19.038,
+            "native_rules_seconds": 7.43,
+            "files_selected": 6465,
+            "files_scanned": 6465,
+            "files_skipped": 0,
+            "finding_count": 1,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 3356,
+              "TypeScript": 13
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED",
+            "runtime_seconds": 223.09,
+            "cli_process_seconds": 224.068,
+            "native_rules_seconds": 210.15,
+            "files_selected": 6465,
+            "files_scanned": 6465,
+            "files_skipped": 0,
+            "finding_count": 1,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 2889,
+              "TypeScript": 13
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 1,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        },
+        "repeat": {
+          "RC1": {
+            "status": "COMPLETED",
+            "runtime_seconds": 17.99,
+            "cli_process_seconds": 18.801,
+            "native_rules_seconds": 7.74,
+            "files_selected": 6465,
+            "files_scanned": 6465,
+            "files_skipped": 0,
+            "finding_count": 1,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 2727,
+              "TypeScript": 13
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED",
+            "runtime_seconds": 228.22,
+            "cli_process_seconds": 228.885,
+            "native_rules_seconds": 216.55,
+            "files_selected": 6465,
+            "files_scanned": 6465,
+            "files_skipped": 0,
+            "finding_count": 1,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 2935,
+              "TypeScript": 13
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 1,
+            "changed_common_objects": 0
+          },
+          "candidate_repeat_vs_candidate_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 1,
+            "changed_common_objects": 0
+          },
+          "rc1_repeat_vs_rc1_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 1,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        }
+      },
+      "tailwindcss": {
+        "target": {
+          "repository": "tailwindlabs/tailwindcss",
+          "commit_sha": "f95406ebb8d9c53d377e0ebb5467c318704c93cf"
+        },
+        "primary": {
+          "RC1": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 1.91,
+            "cli_process_seconds": 2.631,
+            "native_rules_seconds": 1.35,
+            "files_selected": 449,
+            "files_scanned": 448,
+            "files_skipped": 1,
+            "finding_count": 0,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project manifest count limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 7,
+              "Rust": 61,
+              "TypeScript": 316
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 20.59,
+            "cli_process_seconds": 21.401,
+            "native_rules_seconds": 19.31,
+            "files_selected": 449,
+            "files_scanned": 448,
+            "files_skipped": 1,
+            "finding_count": 0,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project manifest count limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 7,
+              "Rust": 61,
+              "TypeScript": 316
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 0,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        },
+        "repeat": {
+          "RC1": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 1.7,
+            "cli_process_seconds": 2.471,
+            "native_rules_seconds": 1.18,
+            "files_selected": 449,
+            "files_scanned": 448,
+            "files_skipped": 1,
+            "finding_count": 0,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project manifest count limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 7,
+              "Rust": 61,
+              "TypeScript": 316
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 18.98,
+            "cli_process_seconds": 19.875,
+            "native_rules_seconds": 17.85,
+            "files_selected": 449,
+            "files_scanned": 448,
+            "files_skipped": 1,
+            "finding_count": 0,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project manifest count limit reached."
+              ]
+            },
+            "language_inventory": {
+              "JavaScript": 7,
+              "Rust": 61,
+              "TypeScript": 316
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 0,
+            "changed_common_objects": 0
+          },
+          "candidate_repeat_vs_candidate_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 0,
+            "changed_common_objects": 0
+          },
+          "rc1_repeat_vs_rc1_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 0,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        }
+      },
+      "mynewt-core": {
+        "target": {
+          "repository": "apache/mynewt-core",
+          "commit_sha": "d13ae7f14d60391cf535574ce35bc05374104aea"
+        },
+        "primary": {
+          "RC1": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 18.86,
+            "cli_process_seconds": 19.606,
+            "native_rules_seconds": 11.97,
+            "files_selected": 4423,
+            "files_scanned": 4422,
+            "files_skipped": 1,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "C": 1309,
+              "C/C++": 1288,
+              "Python": 12,
+              "Rust": 3
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 111.57,
+            "cli_process_seconds": 112.313,
+            "native_rules_seconds": 104.04,
+            "files_selected": 4423,
+            "files_scanned": 4422,
+            "files_skipped": 1,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "C": 1030,
+              "C/C++": 1111,
+              "Python": 12,
+              "Rust": 3
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        },
+        "repeat": {
+          "RC1": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 20.77,
+            "cli_process_seconds": 21.381,
+            "native_rules_seconds": 13.26,
+            "files_selected": 4423,
+            "files_scanned": 4422,
+            "files_skipped": 1,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "C": 1020,
+              "C/C++": 1102,
+              "Python": 12,
+              "Rust": 3
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 86.81,
+            "cli_process_seconds": 87.406,
+            "native_rules_seconds": 79.77,
+            "files_selected": 4423,
+            "files_scanned": 4422,
+            "files_skipped": 1,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "complete": false,
+              "limitations": [
+                "Project identity time limit reached."
+              ]
+            },
+            "language_inventory": {
+              "C": 1255,
+              "C/C++": 1226,
+              "Python": 12,
+              "Rust": 3
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "candidate_repeat_vs_candidate_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "rc1_repeat_vs_rc1_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        }
+      },
+      "bat": {
+        "target": {
+          "repository": "sharkdp/bat",
+          "commit_sha": "c47644f027f726615eb239e249178e13bc21c3d2"
+        },
+        "primary": {
+          "RC1": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 2.73,
+            "cli_process_seconds": 3.578,
+            "native_rules_seconds": 1.22,
+            "files_selected": 215,
+            "files_scanned": 214,
+            "files_skipped": 1,
+            "finding_count": 3,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "hybrid",
+              "subtype": "software-rtl-firmware",
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "C": 4,
+              "C++": 2,
+              "Go": 2,
+              "Java": 2,
+              "JavaScript": 4,
+              "Julia": 2,
+              "PowerShell": 2,
+              "Python": 7,
+              "R": 2,
+              "Rust": 63,
+              "SystemVerilog": 2,
+              "TypeScript": 4,
+              "Verilog": 2
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 9.32,
+            "cli_process_seconds": 10.313,
+            "native_rules_seconds": 7.65,
+            "files_selected": 215,
+            "files_scanned": 214,
+            "files_skipped": 1,
+            "finding_count": 3,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "hybrid",
+              "subtype": "software-rtl-firmware",
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "C": 4,
+              "C++": 2,
+              "Go": 2,
+              "Java": 2,
+              "JavaScript": 4,
+              "Julia": 2,
+              "PowerShell": 2,
+              "Python": 7,
+              "R": 2,
+              "Rust": 63,
+              "SystemVerilog": 2,
+              "TypeScript": 4,
+              "Verilog": 2
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 3,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        },
+        "repeat": {
+          "RC1": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 2.63,
+            "cli_process_seconds": 3.303,
+            "native_rules_seconds": 1.17,
+            "files_selected": 215,
+            "files_scanned": 214,
+            "files_skipped": 1,
+            "finding_count": 3,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "hybrid",
+              "subtype": "software-rtl-firmware",
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "C": 4,
+              "C++": 2,
+              "Go": 2,
+              "Java": 2,
+              "JavaScript": 4,
+              "Julia": 2,
+              "PowerShell": 2,
+              "Python": 7,
+              "R": 2,
+              "Rust": 63,
+              "SystemVerilog": 2,
+              "TypeScript": 4,
+              "Verilog": 2
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED_PARTIAL",
+            "runtime_seconds": 8.55,
+            "cli_process_seconds": 9.43,
+            "native_rules_seconds": 6.82,
+            "files_selected": 215,
+            "files_scanned": 214,
+            "files_skipped": 1,
+            "finding_count": 3,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "hybrid",
+              "subtype": "software-rtl-firmware",
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "C": 4,
+              "C++": 2,
+              "Go": 2,
+              "Java": 2,
+              "JavaScript": 4,
+              "Julia": 2,
+              "PowerShell": 2,
+              "Python": 7,
+              "R": 2,
+              "Rust": 63,
+              "SystemVerilog": 2,
+              "TypeScript": 4,
+              "Verilog": 2
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 3,
+            "changed_common_objects": 0
+          },
+          "candidate_repeat_vs_candidate_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 3,
+            "changed_common_objects": 0
+          },
+          "rc1_repeat_vs_rc1_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 3,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        }
+      },
+      "cargo": {
+        "target": {
+          "repository": "rust-lang/cargo",
+          "commit_sha": "dbaabd2d3c045323c87087dcb31f05bdef67aaad"
+        },
+        "primary": {
+          "RC1": {
+            "status": "COMPLETED",
+            "runtime_seconds": 9.35,
+            "cli_process_seconds": 10.309,
+            "native_rules_seconds": 4.06,
+            "files_selected": 2121,
+            "files_scanned": 2121,
+            "files_skipped": 0,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "JavaScript": 1,
+              "Python": 2,
+              "Rust": 1390
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED",
+            "runtime_seconds": 49.47,
+            "cli_process_seconds": 50.305,
+            "native_rules_seconds": 43.43,
+            "files_selected": 2121,
+            "files_scanned": 2121,
+            "files_skipped": 0,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "JavaScript": 1,
+              "Python": 2,
+              "Rust": 1390
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        },
+        "repeat": {
+          "RC1": {
+            "status": "COMPLETED",
+            "runtime_seconds": 10.33,
+            "cli_process_seconds": 11.276,
+            "native_rules_seconds": 4.66,
+            "files_selected": 2121,
+            "files_scanned": 2121,
+            "files_skipped": 0,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "JavaScript": 1,
+              "Python": 2,
+              "Rust": 1390
+            }
+          },
+          "PR30_CANDIDATE": {
+            "status": "COMPLETED",
+            "runtime_seconds": 48.44,
+            "cli_process_seconds": 49.044,
+            "native_rules_seconds": 42.76,
+            "files_selected": 2121,
+            "files_scanned": 2121,
+            "files_skipped": 0,
+            "finding_count": 4,
+            "limits_reached": [],
+            "valid_report_bundle": true,
+            "project_identity": {
+              "primary_type": "software",
+              "subtype": null,
+              "confidence": "medium",
+              "complete": true,
+              "limitations": []
+            },
+            "language_inventory": {
+              "JavaScript": 1,
+              "Python": 2,
+              "Rust": 1390
+            }
+          },
+          "finding_object_comparison": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "candidate_repeat_vs_candidate_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "rc1_repeat_vs_rc1_primary": {
+            "candidate_added": 0,
+            "candidate_removed": 0,
+            "common": 4,
+            "changed_common_objects": 0
+          },
+          "coverage_and_analyzer_state_equal": true
+        }
+      }
+    },
+    "finding_identity": {
+      "primary_pairs_with_added_removed_or_changed": 0,
+      "repeat_pairs_with_added_removed_or_changed": 0,
+      "same_build_repeat_pairs_with_added_removed_or_changed": 0,
+      "valid_report_bundles": 26,
+      "report_bundles_attempted": 26,
+      "timeouts": 0
+    },
+    "coverage": {
+      "stable_partial_repositories": [
+        "tailwindcss",
+        "mynewt-core",
+        "bat"
+      ],
+      "project_identity_budget_limited_repositories": [
+        "prettier",
+        "tailwindcss",
+        "mynewt-core"
+      ],
+      "interpretation": "Prettier and Mynewt Core identity remained unknown/incomplete because the explicit identity time limit was reached. Tailwind CSS identity remained unknown because the manifest count limit was reached. Language inventory counts varied under these explicit budgets; they are preserved per attempt and do not alter finding objects or scan coverage status.",
+      "build_pairs_compared_for_status_files_limits_and_analyzer_states": 13,
+      "build_pair_comparisons_all_equal": true
+    }
+  },
+  "performance_order_experiment": {
+    "candidate_first_repeat_pairs": {
+      "prettier": {
+        "candidate_runtime_seconds": 228.22,
+        "rc1_second_runtime_seconds": 17.99,
+        "candidate_native_rules_seconds": 216.55,
+        "rc1_native_rules_seconds": 7.74
+      },
+      "mynewt-core": {
+        "candidate_runtime_seconds": 86.81,
+        "rc1_second_runtime_seconds": 20.77,
+        "candidate_native_rules_seconds": 79.77,
+        "rc1_native_rules_seconds": 13.26
+      },
+      "cargo": {
+        "candidate_runtime_seconds": 48.44,
+        "rc1_second_runtime_seconds": 10.33,
+        "candidate_native_rules_seconds": 42.76,
+        "rc1_native_rules_seconds": 4.66
+      }
+    },
+    "rc1_first_then_candidate_pairs": {
+      "prettier": {
+        "rc1_runtime_seconds": 18.71,
+        "candidate_runtime_seconds": 18.52,
+        "rc1_native_rules_seconds": 7.68,
+        "candidate_native_rules_seconds": 7.78,
+        "coverage_and_analyzer_state_equal": true
+      },
+      "mynewt-core": {
+        "rc1_runtime_seconds": 19.67,
+        "candidate_runtime_seconds": 17.95,
+        "rc1_native_rules_seconds": 12.7,
+        "candidate_native_rules_seconds": 10.9,
+        "coverage_and_analyzer_state_equal": true
+      },
+      "cargo": {
+        "rc1_runtime_seconds": 9.34,
+        "candidate_runtime_seconds": 10.04,
+        "rc1_native_rules_seconds": 3.85,
+        "candidate_native_rules_seconds": 4.26,
+        "coverage_and_analyzer_state_equal": true
+      }
+    },
+    "interpretation": "Large runtimes occurred when a target was scanned first: candidate-first pairs showed native-rule spikes, while counterbalanced RC1-first pairs ran at similar times for both builds. This strongly supports scan-order, filesystem-cache, antivirus, or other first-reader host effects. No process-tree storage telemetry was collected, so the cause is not proven and no product performance regression is established."
+  },
+  "limitations": [
+    "Order experiments reused pinned working trees, not controlled cold-storage snapshots.",
+    "Only five repositories were repeated in the main paired batch and three in the reverse-order check.",
+    "Project identity inventories are explicitly time/count bounded and can vary; incomplete identity is not a false-clean result.",
+    "No optimization or product source change was made."
+  ]
+}

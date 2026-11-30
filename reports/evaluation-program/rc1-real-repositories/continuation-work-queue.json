@@ -1,8 +1,8 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-30T03:34:57Z",
+  "updated_at_utc": "2026-11-30T04:04:22Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "current_task_id": "P4-05",
+  "current_task_id": "P5-04",
   "tasks": [
     {
       "id": "P0-01",
@@ -310,7 +310,7 @@
     {
       "id": "P4-05",
       "priority": "P4",
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "title": "Repeat selected pinned repositories on exact RC1 and candidate artifacts",
       "acceptance": [
         "same frozen repository SHAs",
@@ -319,35 +319,45 @@
         "record runtime and scan-time limits"
       ],
       "progress": {
-        "repositories_completed": 1,
+        "repositories_completed": 5,
         "target_repositories": 5,
-        "build_pairs_completed": 1
+        "build_pairs_completed": 5,
+        "report_bundles_valid": 26
       },
-      "result": "ESPHome pair completed. RC1 paired attempt partial at 41 findings; candidate completed at 74; 73 common objects match a separate completed RC1 retry with one candidate-only object."
+      "result": "Repeated five pinned targets on both exact builds. All 26 report bundles were valid. Finding objects were unchanged within and between builds; three partials kept the same status, selected/scanned/skipped counts, limits, and analyzer states."
     },
     {
       "id": "P4-06",
       "priority": "P4",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Assess repeatability of non-ESPHome partial coverage and performance outliers",
       "acceptance": [
         "bounded repeats only",
         "report partial analyzer and skipped-input states",
         "preserve primary first-valid outcomes",
         "no speculative optimization"
-      ]
+      ],
+      "result": "Ran three reverse-order pairs with RC1 first. Prettier 18.71s RC1 and 18.52s candidate; Mynewt Core 19.67s and 17.95s; Cargo 9.34s and 10.04s. Native-rule times were similar after the first scan. Earlier candidate-first slow runs are recorded as cache/order-confounded; host storage telemetry was not collected, so cause is not proven."
     },
     {
       "id": "P5-04",
       "priority": "P5",
-      "status": "PENDING",
+      "status": "RUNNING",
       "title": "Consider a final 10 to 20 repository passive expansion if higher-priority validation is complete",
       "acceptance": [
         "strategic diversity not volume-only",
         "public permissive repositories and exact SHA pins",
         "passive scan only with both exact artifacts",
         "report integrity and explicit claim boundaries"
-      ]
+      ],
+      "progress": {
+        "new_repositories_frozen": 0,
+        "new_repositories_scanned_rc1": 0,
+        "new_repositories_scanned_candidate": 0,
+        "target_new_repositories": 10,
+        "scan_order_protocol": "balance RC1-first and candidate-first across targets"
+      },
+      "result": "Selecting a final 10-repository permissive cross-ecosystem extension with exact default-branch SHA pins. Scans remain passive, with no target builds or scripts."
     }
   ]
 }

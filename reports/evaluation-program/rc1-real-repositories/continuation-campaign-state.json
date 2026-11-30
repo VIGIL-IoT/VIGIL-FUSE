@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-30T03:34:57Z",
-  "current_build_under_test": "PR30_CANDIDATE 755c01a; exact 100-repository primary cohort complete with 100 valid bundles; primary differential is 31 findings, with ESPHome scan-time sensitivity recorded separately.",
+  "last_checkpoint_utc": "2026-11-30T04:04:22Z",
+  "current_build_under_test": "RC1 and PR30 candidate 755c01a. Five exact pinned cross-build repeat pairs completed with object-identical findings; three reverse-order pairs show similar runtimes after the first scan. Freezing a final 10-repository extension.",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -33,11 +33,11 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "12db040872381e3972200848530c5101d942102c",
+    "head_commit": "17990187b3608ee34f8e6e51f6a9fae3637ae235",
     "last_checked_merge_state": "BLOCKED_BY_REQUIRED_PATH_AUDIT",
-    "last_checked_hosted_checks": "31 hosted checks succeeded; both Quality, self-scan, and coverage jobs failed at the required full-history path audit on historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220. PR remains open and unmerged.",
+    "last_checked_hosted_checks": "31 hosted checks succeeded; both Quality, self-scan, and coverage jobs failed only at required full-history path audit on historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220. PR remains open and unmerged.",
     "merged": false,
-    "last_checked_at_utc": "2026-11-30T03:32:10Z",
+    "last_checked_at_utc": "2026-11-30T04:04:22Z",
     "mergeable": "MERGEABLE"
   },
   "completed_tasks": [
@@ -77,15 +77,16 @@
     "Merged RC1 summaries for all 100 pins: 90 complete, 10 partial, 100 valid bundles, 998 findings, 103710 files scanned, 3577 skipped, 0 failures and 0 outer timeouts.",
     "Recorded current primary 100-cohort difference as 31 net added findings, 0 removed, 0 changed common objects; all 25 new repositories have no RC1 differential. The previous 75-repository exact comparison remains preserved separately.",
     "Repeated ESPHome with both immutable RC1 and candidate: paired RC1 retry hit the scan-time cap at 41 findings, candidate retry completed at 74; candidate completion retry preserves all 73 findings from a separate completed RC1 retry and adds one.",
-    "Added 196 new addition findings to the unadjudicated human review packet; combined pending review queue is 888 and no canonical human adjudications were made."
+    "Added 196 new addition findings to the unadjudicated human review packet; combined pending review queue is 888 and no canonical human adjudications were made.",
+    "Repeated five pinned cohort repositories on exact RC1 and candidate artifacts: all 26 reports valid; finding objects were unchanged within and between builds; repeated partial statuses and analyzer states matched.",
+    "Ran three counterbalanced RC1-first then candidate performance pairs on Prettier, Mynewt Core, and Cargo. Runtime and native-rule timings were close in reverse order, strongly supporting a scan-order or cache effect; host cause is not proven."
   ],
-  "running_task": "P4-05 Repeat selected high-value repositories on immutable RC1 and candidate for coverage and finding stability; keep public target analysis passive.",
+  "running_task": "P5-04 Freeze and passively scan a final 10-repository cross-ecosystem extension on both RC1 and candidate with balanced scan order.",
   "pending_tasks": [
-    "Repeat selected pinned cohort repositories on exact RC1 and candidate artifacts; compare full finding objects, coverage, report integrity, and runtime.",
-    "Investigate whether non-ESPHome partial coverage observations are stable across repeats; do not label skipped inputs clean.",
-    "Recheck PR #30 required hosted checks after the next checkpoint; do not rewrite history or bypass required checks.",
-    "Continue bounded performance and package-parity review if useful time and disk remain.",
-    "Prepare the final continuation dashboard and campaign report near 2026-11-30T06:19:10Z; stable 0.6.0 remains prohibited."
+    "Freeze a final 10 public permissive repositories at exact default-branch SHAs and scan passively with both verified builds.",
+    "Compare finding objects, report validity, coverage and runtimes; retain balanced scan order and identity-budget limitations.",
+    "Refresh PR #30 hosted checks after the next checkpoint; do not rewrite history or bypass required checks.",
+    "Prepare the final campaign report near 2026-11-30T06:19:10Z; stable 0.6.0 remains prohibited."
   ],
   "repositories_baselined": 100,
   "repositories_candidate_scanned": {
@@ -279,5 +280,19 @@
       "COMPLETED": 5
     }
   },
-  "repositories_selected": 100
+  "repositories_selected": 100,
+  "repeat_validation": {
+    "artifact": "cohort-100-repeat-validation.json",
+    "repositories": 5,
+    "primary_repeat_build_pairs": 5,
+    "counterbalanced_reverse_order_pairs": 3,
+    "valid_report_bundles": 26,
+    "finding_identity_changes": 0,
+    "stable_partial_repositories": [
+      "tailwindcss",
+      "mynewt-core",
+      "bat"
+    ],
+    "performance_assessment": "candidate-first runtime spikes are cache/order-confounded; no product regression established"
+  }
 }
