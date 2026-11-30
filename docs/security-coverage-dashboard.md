@@ -1,6 +1,6 @@
 # FUSE security coverage evaluation
 
-Dataset: `fuse-controlled-coverage-v1`; FUSE `0.6.0rc2`.
+Dataset: `fuse-controlled-coverage-v1`; FUSE `0.6.0rc3`.
 Synthetic and controlled fixtures only. This is engineering telemetry, not a field-accuracy claim.
 
 | Cases | Pass | Fail | False positive | False negative | Abstain | Unsupported | Not analyzed | Partial |
