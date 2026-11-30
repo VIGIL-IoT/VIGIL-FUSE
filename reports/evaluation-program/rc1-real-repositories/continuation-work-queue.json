@@ -1,8 +1,8 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-29T21:31:10Z",
+  "updated_at_utc": "2026-11-30T01:32:04Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "current_task_id": "P1-03",
+  "current_task_id": "P5-03",
   "tasks": [
     {
       "id": "P0-01",
@@ -38,7 +38,7 @@
     {
       "id": "P1-03",
       "priority": "P1",
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "title": "Complete PR30 candidate differential on original 50 pinned repositories",
       "acceptance": [
         "all exact manifest SHAs scanned",
@@ -47,114 +47,221 @@
         "no unexplained removal or coverage regression"
       ],
       "progress": {
-        "candidate_repositories_with_valid_attempts": 31,
+        "candidate_repositories_with_valid_attempts": 50,
         "total_pinned_repositories": 50,
-        "completed_status_counts": {
-          "COMPLETED": 26,
+        "candidate_status_counts": {
+          "COMPLETED": 45,
           "COMPLETED_PARTIAL": 5
         },
-        "candidate_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
-        "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0"
-      }
+        "baseline_status_counts": {
+          "COMPLETED": 44,
+          "COMPLETED_PARTIAL": 6
+        },
+        "baseline_findings": 507,
+        "candidate_findings": 574,
+        "added": 67,
+        "removed": 0,
+        "changed": 0,
+        "report_validity_failures": 0,
+        "pinned_sha_mismatches": 0
+      },
+      "result": "Latest exact candidate 755c01a comparison completed on the frozen 50 RC1 targets. All 507 baseline identities and common fields retained. Added 24 FUSE-SW001 and 1 FUSE-SW003 parser-recovery findings, 41 FUSE001 signals after broader file coverage, and one named-checkout FUSE-GHA-003 detection. No removals, changed findings, potential regressions, or unexplained differences."
     },
     {
       "id": "P2-01",
       "priority": "P2",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Add parser-stress real repositories beyond Bandit",
       "acceptance": [
         "at least five suitable public repositories when available",
         "exact SHA pins",
         "passive RC1 and candidate scans"
-      ]
+      ],
+      "progress": {
+        "pinned_repositories": 5,
+        "rc1_scans": 5,
+        "candidate_scans": 5,
+        "valid_report_pairs": 5,
+        "all_target_shas_match": true,
+        "candidate_status_counts": {
+          "COMPLETED": 5
+        },
+        "finding_added": 0,
+        "finding_removed": 0,
+        "finding_changed": 0
+      },
+      "result": "Five parser-stress repositories rerun on exact candidate 755c01a. All five completed with valid reports; 25 findings on RC1 and candidate, with 0 added, 0 removed, 0 changed. Full-repository scans did not trigger parser-induced partial coverage; direct authored malformed-input tests cover the exception matrix."
     },
     {
       "id": "P3-01",
       "priority": "P3",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Expand candidate determinism to at least 10 repositories",
       "acceptance": [
         "multiple identical runs",
         "compare stable findings, fingerprints, order, coverage, identity, manifests and SARIF semantics"
-      ]
+      ],
+      "progress": {
+        "selected_representative_repositories": 12,
+        "paired_scan_runs": 24,
+        "report_bundles_validated": 26,
+        "finding_and_fingerprint_pairs_stable": 12,
+        "coverage_and_analyzer_state_pairs_stable": 12,
+        "input_manifest_pairs_stable": 12,
+        "sarif_semantics_pairs_stable": 12,
+        "project_identity_classification_pairs_stable": 12,
+        "full_canonical_report_semantics_pairs_stable": 10,
+        "time_bounded_identity_inventory_variance_pairs": 2,
+        "unexplained_differences": 0
+      },
+      "result": "Repeated candidate scans across 12 exact pinned checkouts: all 12 pairs retained identical ordered finding objects/fingerprints, coverage/analyzer states, input-manifest digests, and SARIF results; all 26 report bundles parsed and validated against schema/SARIF/text/provenance hashes. Ten full canonical reports were byte-semantically stable after excluding timestamps/provenance hashes. ESPHome and RIOT retained unknown/incomplete classifications and explicit two-second identity-limit notices, but observed inventory counts/language totals varied; this is disclosed bounded metadata variance, not an exact report-determinism pass."
     },
     {
       "id": "P3-02",
       "priority": "P3",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Profile ESPHome and RIOT scan-time outliers",
       "acceptance": [
         "attribute time to discovery, filtering, rules, or reporting",
         "no target builds or execution",
         "do not weaken scan limits"
-      ]
+      ],
+      "progress": {
+        "repositories_profiled": 2,
+        "discovery_stage_seconds": {
+          "esphome": {
+            "range": [
+              4.8,
+              6.51
+            ]
+          },
+          "riot": {
+            "range": [
+              5.15,
+              5.52
+            ]
+          }
+        },
+        "native_rule_stage_seconds": {
+          "esphome": {
+            "fast_runs": [
+              26.43,
+              27.51,
+              31.12
+            ],
+            "slow_run": 285.64
+          },
+          "riot": {
+            "fast_runs": [
+              37.4,
+              38.23
+            ],
+            "slow_run": 244.44
+          }
+        },
+        "report_generation_seconds": {
+          "range": [
+            0.03,
+            0.08
+          ]
+        },
+        "worker_failures_or_timeouts": 0,
+        "scan_limits_changed": false,
+        "code_optimization": false
+      },
+      "result": "Stage timings localize run-to-run variability to native-rule processing, while discovery and report generation remained low and repeatable. Direct per-file worker timing showed no errors/timeouts in instrumented runs; a normal shutdown exited in 0.031 seconds. Large RIOT generated/vendor headers contribute measurable bounded work. The cause of isolated 244-286 second native-rule runs remains unverified; no safe generalized optimization was established, so the existing 300-second cap and coverage semantics remain unchanged. Details in performance-outliers.json."
     },
     {
       "id": "P3-03",
       "priority": "P3",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Find historically supported vulnerable/fixed source pairs",
       "acceptance": [
         "credible public ground truth",
         "supported rule semantics",
         "passive scans only",
         "no unsupported accuracy claims"
-      ]
+      ],
+      "progress": {
+        "credible_advisory_pairs_selected": 2,
+        "source_snapshots_downloaded": 4,
+        "passive_scans_completed": 0,
+        "pending_scans": [
+          "openlit-vulnerable",
+          "openlit-fixed",
+          "typst-vulnerable",
+          "typst-fixed"
+        ],
+        "scope": "Only advisory-supported GitHub Actions workflow files; no repository builds or scripts."
+      },
+      "result": "Two supported advisory-pinned workflow pairs scanned passively under RC1 and candidate 755c01a. Eight valid reports. OpenLIT: RC1 detected neither revision; candidate detected only the affected workflow. Typst: both revisions signal the workflow pattern, so the fixed-revision result remains human-review evidence. No accuracy metric computed."
     },
     {
       "id": "P4-01",
       "priority": "P4",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Review 12 unknown project identity observations",
       "acceptance": [
         "document evidence and conservative outcome",
         "implement only generalized fixes with positive, negative and ambiguous controls"
-      ]
+      ],
+      "result": "Reviewed all 12 baseline unknown identities: 3 became classified after candidate inventory completed; 7 remain unknown because inventory is incomplete; 2 remain unknown with complete but weak/mixed markers. No generalized classifier defect or fix established.",
+      "progress": {
+        "baseline_unknowns": 12,
+        "candidate_classified_after_complete_inventory": 3,
+        "candidate_unknown_incomplete_inventory": 7,
+        "candidate_unknown_complete_weak_or_mixed": 2,
+        "classifier_fixes": 0
+      }
     },
     {
       "id": "P4-02",
       "priority": "P4",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Enrich and prioritize provisional human review queue",
       "acceptance": [
         "safe deterministic context",
         "no canonical human adjudications",
         "no credential values",
         "review-first/normal/low-information/contextual labels"
-      ]
+      ],
+      "result": "Added 362 candidate-signal occurrences to the safe unadjudicated queue: 67 candidate-only deltas plus 295 findings from 25 expanded repositories. No evidence or source values copied. Combined pending human-review queue is 692."
     },
     {
       "id": "P4-03",
       "priority": "P4",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Investigate recurring detector context clusters",
       "acceptance": [
         "inspect FUSE001, FUSE003, FUSE-SW001/2/3 and FUSE-GHA-002",
         "avoid broad suppression",
         "add generalized controls for any fix"
-      ]
+      ],
+      "result": "Recorded path-only context clusters for 362 new review occurrences. FUSE001 includes test, fixture, example, documentation, and other paths; these are routing hints only and do not establish false positives. No detector change was justified."
     },
     {
       "id": "P5-01",
       "priority": "P5",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Expand pinned passive cohort toward 75 then 100 repositories",
       "acceptance": [
         "fill meaningful diversity gaps",
         "public permissive targets",
         "exact SHA pins",
         "external checkouts"
-      ]
+      ],
+      "result": "Frozen and scanned 75 unique public repositories: 50 original pins, 5 parser-stress pins, and 20 new diverse pins. RC1 802 findings, candidate 869; 67 added, 0 removed, 0 changed. All 150 report bundles valid."
     },
     {
       "id": "P5-02",
       "priority": "P5",
-      "status": "PENDING",
+      "status": "COMPLETED",
       "title": "Revalidate controlled Dynamic Evidence and Windows path boundaries",
       "acceptance": [
         "auth required, Docker-only, network disabled, bounded resources, runtime observation binding and cleanup",
         "no arbitrary third-party execution"
-      ]
+      ],
+      "result": "Controlled Dynamic Evidence used authored fixtures only, digest-pinned local Docker, network none, readonly input, CPU 1, memory 2048 MB, PIDs 64, timeout 30 seconds; no leftover containers. Existing focused 34-test security/path suite passed; full suite passed after current candidate changes. No public cohort code executed."
     },
     {
       "id": "P6-01",
@@ -166,6 +273,26 @@
         "balanced safe cases",
         "measure false dismissal, false escalation, contradiction, abstention and repeatability"
       ]
+    },
+    {
+      "id": "P5-03",
+      "priority": "P5",
+      "status": "RUNNING",
+      "title": "Complete the frozen passive cohort expansion from 75 to 100",
+      "acceptance": [
+        "25 additions are public, licensed, under the repository-size limit, and pinned to exact default-branch SHAs",
+        "run immutable RC1 and candidate 755c01a using passive scanning only",
+        "validate every report bundle and compare finding identities, deltas, and coverage states",
+        "update the campaign ledger and state with observed results"
+      ],
+      "progress": {
+        "additions_frozen": 25,
+        "candidate_repositories_with_valid_attempts": 0,
+        "rc1_repositories_with_valid_attempts": 0,
+        "total_additions": 25,
+        "target_unique_cohort": 100
+      },
+      "result": "Frozen at 2026-11-30T01:32:04Z; exact-pinned scans are next."
     }
   ]
 }

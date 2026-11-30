@@ -297,6 +297,12 @@ def main() -> int:
         type=Path,
         help="fuse-report schema bundled with the selected build",
     )
+    parser.add_argument(
+        "--manifest-file",
+        type=Path,
+        default=MANIFEST,
+        help="frozen repository manifest (defaults to the original RC1 cohort)",
+    )
     parser.add_argument("--ids", nargs="*", help="optional repository IDs to run")
     parser.add_argument("--limit", type=int, help="maximum new repositories to attempt")
     parser.add_argument(
@@ -370,7 +376,11 @@ def main() -> int:
     if not reports_workspace.is_relative_to(workspace):
         parser.error("--reports-subdir must stay within the external workspace")
     reports_workspace.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest_path = args.manifest_file.expanduser().resolve()
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        parser.error(f"unable to read campaign manifest: {error}")
     repositories = manifest.get("repositories")
     target_count = manifest.get("selection_protocol", {}).get("target_repository_count")
     if (

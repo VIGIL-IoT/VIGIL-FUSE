@@ -1,0 +1,500 @@
+{
+  "schema_version": "vigil_fuse_historical_supported_pairs_results_v1",
+  "method": "Passive source scans of advisory-pinned workflow snapshots using the public RC1 PyPI package and the PR30 candidate wheel. Only the cited workflow files were included. No repository build, third-party script, runtime, network, or remote service interaction occurred.",
+  "builds": {
+    "RC1": {
+      "version": "0.6.0rc1",
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0"
+    },
+    "PR30_CANDIDATE": {
+      "source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0"
+    }
+  },
+  "supported_pairs_attempted": 2,
+  "passive_scans_completed": 8,
+  "report_bundles_valid": 8,
+  "detected_only_vulnerable_count": 0,
+  "detected_both_count": 1,
+  "detected_neither_count": 1,
+  "accuracy_metrics_computed": false,
+  "pairs": [
+    {
+      "pair_id": "openlit-pull-request-target-checkout",
+      "repository": "openlit/openlit",
+      "advisory_id": "CVE-2026-27941",
+      "advisory_url": "https://github.com/openlit/openlit/security/advisories/GHSA-9jgv-x8cq-296q",
+      "ground_truth": "advisory-supported affected/fixed workflow revisions; not independent exploitability validation",
+      "supported_rule": "FUSE-GHA-003",
+      "build_outcomes": {
+        "RC1": {
+          "vulnerable_detected": false,
+          "fixed_detected": false,
+          "classification": "DETECTED_NEITHER"
+        },
+        "PR30_CANDIDATE": {
+          "vulnerable_detected": false,
+          "fixed_detected": false,
+          "classification": "DETECTED_NEITHER"
+        }
+      },
+      "candidate_matches_rc1_relevant_rule_outcomes": true,
+      "candidate_minus_rc1_finding_identity_equal_by_role": {
+        "vulnerable": true,
+        "fixed": true
+      },
+      "scans": [
+        {
+          "pair_id": "openlit-pull-request-target-checkout",
+          "repository": "openlit/openlit",
+          "role": "vulnerable",
+          "build": "RC1",
+          "commit_sha": "f0fc8fa9f2a14eff70750aa81005076fe96e861b",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/pylint.yml",
+              "sha256": "b5439d9401377a8dbcd72c50bcb449aa5c886568b250ab15c2e7d6a905d6d52b"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 1.242,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 1,
+          "files_scanned": 1,
+          "files_skipped": 0,
+          "finding_count": 0,
+          "finding_counts_by_rule": {},
+          "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 0,
+          "relevant_rule_signals": [],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        },
+        {
+          "pair_id": "openlit-pull-request-target-checkout",
+          "repository": "openlit/openlit",
+          "role": "vulnerable",
+          "build": "PR30_CANDIDATE",
+          "commit_sha": "f0fc8fa9f2a14eff70750aa81005076fe96e861b",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/pylint.yml",
+              "sha256": "b5439d9401377a8dbcd72c50bcb449aa5c886568b250ab15c2e7d6a905d6d52b"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 1.037,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 1,
+          "files_scanned": 1,
+          "files_skipped": 0,
+          "finding_count": 0,
+          "finding_counts_by_rule": {},
+          "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 0,
+          "relevant_rule_signals": [],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        },
+        {
+          "pair_id": "openlit-pull-request-target-checkout",
+          "repository": "openlit/openlit",
+          "role": "fixed",
+          "build": "RC1",
+          "commit_sha": "4a62039a1659d6cbb8913172693f587b5fc2546c",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/pylint.yml",
+              "sha256": "7ece5ac9a6bb0942fc1918969d3b5b2c40fb1e41980d5da7a8ef559d4ba2590a"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 0.715,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 1,
+          "files_scanned": 1,
+          "files_skipped": 0,
+          "finding_count": 0,
+          "finding_counts_by_rule": {},
+          "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 0,
+          "relevant_rule_signals": [],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        },
+        {
+          "pair_id": "openlit-pull-request-target-checkout",
+          "repository": "openlit/openlit",
+          "role": "fixed",
+          "build": "PR30_CANDIDATE",
+          "commit_sha": "4a62039a1659d6cbb8913172693f587b5fc2546c",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/pylint.yml",
+              "sha256": "7ece5ac9a6bb0942fc1918969d3b5b2c40fb1e41980d5da7a8ef559d4ba2590a"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 0.797,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 1,
+          "files_scanned": 1,
+          "files_skipped": 0,
+          "finding_count": 0,
+          "finding_counts_by_rule": {},
+          "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 0,
+          "relevant_rule_signals": [],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        }
+      ],
+      "interpretation": "A matching static signal is evidence of pattern discrimination on these exact workflow snapshots only; it is not counted as a TP or accuracy metric."
+    },
+    {
+      "pair_id": "typst-packages-pull-request-target-checkout",
+      "repository": "typst/packages",
+      "advisory_id": "GHSA-j5gp-pf74-5pj6",
+      "advisory_url": "https://github.com/typst/packages/security/advisories/GHSA-j5gp-pf74-5pj6",
+      "ground_truth": "advisory-supported affected/fixed workflow revisions; not independent exploitability validation",
+      "supported_rule": "FUSE-GHA-003",
+      "build_outcomes": {
+        "RC1": {
+          "vulnerable_detected": true,
+          "fixed_detected": true,
+          "classification": "DETECTED_BOTH"
+        },
+        "PR30_CANDIDATE": {
+          "vulnerable_detected": true,
+          "fixed_detected": true,
+          "classification": "DETECTED_BOTH"
+        }
+      },
+      "candidate_matches_rc1_relevant_rule_outcomes": true,
+      "candidate_minus_rc1_finding_identity_equal_by_role": {
+        "vulnerable": true,
+        "fixed": true
+      },
+      "scans": [
+        {
+          "pair_id": "typst-packages-pull-request-target-checkout",
+          "repository": "typst/packages",
+          "role": "vulnerable",
+          "build": "RC1",
+          "commit_sha": "6fc12cafee561bce6c8dcfc7f439c5d00481a98b",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/test_pr.yml",
+              "sha256": "542922708e49f3db829d3f537dbbfb9e53d9c486fab8d48b48901f9b1d4dca0d"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 1.174,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 1,
+          "files_scanned": 1,
+          "files_skipped": 0,
+          "finding_count": 2,
+          "finding_counts_by_rule": {
+            "FUSE-GHA-003": 2
+          },
+          "finding_identity_sha256": "580d2ee472d38a2401ab0af3835c7eb163dd7e2a31a350e9a752fd5476c0cd84",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 2,
+          "relevant_rule_signals": [
+            {
+              "id": "FUSE-GHA-003:.github/workflows/test_pr.yml:38",
+              "fingerprint": "d278f33320b9af8ce71630592189a0deb417158f9125814d938c24a6e54137a3",
+              "rule_id": "FUSE-GHA-003",
+              "severity": "medium",
+              "confidence": "high",
+              "applicability": "candidate",
+              "validation_status": "not-validated",
+              "path": ".github/workflows/test_pr.yml",
+              "start_line": 38
+            },
+            {
+              "id": "FUSE-GHA-003:.github/workflows/test_pr.yml:60",
+              "fingerprint": "ee5a0b8cee98a9a670bcf5c0afad542490161b28580fccbe5b5c3fd71520299e",
+              "rule_id": "FUSE-GHA-003",
+              "severity": "medium",
+              "confidence": "high",
+              "applicability": "candidate",
+              "validation_status": "not-validated",
+              "path": ".github/workflows/test_pr.yml",
+              "start_line": 60
+            }
+          ],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        },
+        {
+          "pair_id": "typst-packages-pull-request-target-checkout",
+          "repository": "typst/packages",
+          "role": "vulnerable",
+          "build": "PR30_CANDIDATE",
+          "commit_sha": "6fc12cafee561bce6c8dcfc7f439c5d00481a98b",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/test_pr.yml",
+              "sha256": "542922708e49f3db829d3f537dbbfb9e53d9c486fab8d48b48901f9b1d4dca0d"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 1.033,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 1,
+          "files_scanned": 1,
+          "files_skipped": 0,
+          "finding_count": 2,
+          "finding_counts_by_rule": {
+            "FUSE-GHA-003": 2
+          },
+          "finding_identity_sha256": "580d2ee472d38a2401ab0af3835c7eb163dd7e2a31a350e9a752fd5476c0cd84",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 2,
+          "relevant_rule_signals": [
+            {
+              "id": "FUSE-GHA-003:.github/workflows/test_pr.yml:38",
+              "fingerprint": "d278f33320b9af8ce71630592189a0deb417158f9125814d938c24a6e54137a3",
+              "rule_id": "FUSE-GHA-003",
+              "severity": "medium",
+              "confidence": "high",
+              "applicability": "candidate",
+              "validation_status": "not-validated",
+              "path": ".github/workflows/test_pr.yml",
+              "start_line": 38
+            },
+            {
+              "id": "FUSE-GHA-003:.github/workflows/test_pr.yml:60",
+              "fingerprint": "ee5a0b8cee98a9a670bcf5c0afad542490161b28580fccbe5b5c3fd71520299e",
+              "rule_id": "FUSE-GHA-003",
+              "severity": "medium",
+              "confidence": "high",
+              "applicability": "candidate",
+              "validation_status": "not-validated",
+              "path": ".github/workflows/test_pr.yml",
+              "start_line": 60
+            }
+          ],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        },
+        {
+          "pair_id": "typst-packages-pull-request-target-checkout",
+          "repository": "typst/packages",
+          "role": "fixed",
+          "build": "RC1",
+          "commit_sha": "7dcd854203942f500ffdc9a0bf84c5367104cb27",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/test.yml",
+              "sha256": "0eca3e901824d7745d53b0d36a59fa5ef150291fae9eb39fca7eeff87b4d5f14"
+            },
+            {
+              "path": ".github/workflows/lint.yml",
+              "sha256": "3b50c7a43b0f72a13ba7263034f63bb4c0b67b6ec5537c37b57c7010c796e420"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 1.16,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 2,
+          "files_scanned": 2,
+          "files_skipped": 0,
+          "finding_count": 1,
+          "finding_counts_by_rule": {
+            "FUSE-GHA-003": 1
+          },
+          "finding_identity_sha256": "cc13e9e15831616a88a4f2965cbbed5ef25771c3521aba2066b90b3ef543bd18",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 1,
+          "relevant_rule_signals": [
+            {
+              "id": "FUSE-GHA-003:.github/workflows/lint.yml:15",
+              "fingerprint": "f3303b9d9ce24f8e785161403b92647f51a9380a8ee671aecdbb8aebe7c5c69f",
+              "rule_id": "FUSE-GHA-003",
+              "severity": "medium",
+              "confidence": "high",
+              "applicability": "candidate",
+              "validation_status": "not-validated",
+              "path": ".github/workflows/lint.yml",
+              "start_line": 15
+            }
+          ],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        },
+        {
+          "pair_id": "typst-packages-pull-request-target-checkout",
+          "repository": "typst/packages",
+          "role": "fixed",
+          "build": "PR30_CANDIDATE",
+          "commit_sha": "7dcd854203942f500ffdc9a0bf84c5367104cb27",
+          "workflow_content": [
+            {
+              "path": ".github/workflows/test.yml",
+              "sha256": "0eca3e901824d7745d53b0d36a59fa5ef150291fae9eb39fca7eeff87b4d5f14"
+            },
+            {
+              "path": ".github/workflows/lint.yml",
+              "sha256": "3b50c7a43b0f72a13ba7263034f63bb4c0b67b6ec5537c37b57c7010c796e420"
+            }
+          ],
+          "exit_code": 0,
+          "runtime_seconds": 1.1,
+          "version": "0.6.0rc1",
+          "scan_status": "COMPLETED",
+          "files_selected": 2,
+          "files_scanned": 2,
+          "files_skipped": 0,
+          "finding_count": 1,
+          "finding_counts_by_rule": {
+            "FUSE-GHA-003": 1
+          },
+          "finding_identity_sha256": "cc13e9e15831616a88a4f2965cbbed5ef25771c3521aba2066b90b3ef543bd18",
+          "project_identity": {
+            "primary_type": "unknown",
+            "subtype": null,
+            "confidence": "unknown",
+            "complete": true
+          },
+          "relevant_rule_signal_count": 1,
+          "relevant_rule_signals": [
+            {
+              "id": "FUSE-GHA-003:.github/workflows/lint.yml:15",
+              "fingerprint": "f3303b9d9ce24f8e785161403b92647f51a9380a8ee671aecdbb8aebe7c5c69f",
+              "rule_id": "FUSE-GHA-003",
+              "severity": "medium",
+              "confidence": "high",
+              "applicability": "candidate",
+              "validation_status": "not-validated",
+              "path": ".github/workflows/lint.yml",
+              "start_line": 15
+            }
+          ],
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_utf8": true,
+            "provenance_parses": true,
+            "provenance_artifact_hashes_match": true
+          },
+          "target_execution": "none"
+        }
+      ],
+      "interpretation": "A matching static signal is evidence of pattern discrimination on these exact workflow snapshots only; it is not counted as a TP or accuracy metric."
+    }
+  ],
+  "limitations": [
+    "Two advisory-backed pairs do not estimate precision/recall.",
+    "The OpenLIT scan covers only the named Pylint workflow; the advisory discusses additional workflows not included here.",
+    "The Typst fixed revision scan covers the replacement test.yml and lint.yml files listed in the manifest.",
+    "The candidate parser fix is unrelated to FUSE-GHA-003; RC1 and candidate outcomes are expected to match."
+  ]
+}

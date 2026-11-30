@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-29T21:31:10Z",
-  "current_build_under_test": "PR30_CANDIDATE local wheel; original 50-repository differential in progress",
+  "last_checkpoint_utc": "2026-11-30T01:32:04Z",
+  "current_build_under_test": "PR30_CANDIDATE 755c01a; 75 pinned comparisons complete; 25 additions frozen to complete the 100-repository passive cohort.",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -13,13 +13,17 @@
     },
     "PR30_CANDIDATE": {
       "version": "0.6.0rc1",
-      "commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
       "fix_commit": "2979f58eba17ae1bb45f57f132353e4804648915",
       "artifact_kind": "local-wheel",
-      "artifact_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
-      "sdist_sha256": "586716bd2fee2d144743b4c90203b3424cc821725fa349d111a2021f5d12aefb",
+      "artifact_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
       "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
-      "distribution": "unpublished candidate wheel built from the exact recorded commit"
+      "distribution": "unpublished candidate wheel built from exact PR head",
+      "fix_commits": [
+        "2979f58eba17ae1bb45f57f132353e4804648915",
+        "755c01a12f985b6b7cb6d3a19248647bc9581d09"
+      ]
     },
     "MAIN": {
       "commit": "10366bf58887ccf143bfaf77e36c1f8e605af631"
@@ -29,10 +33,12 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "af8f88233cc247438f365b130947cddac334143b",
-    "last_checked_merge_state": "BLOCKED",
-    "last_checked_hosted_checks": "FAIL: repository path audit found a historical checkpoint blob",
-    "merged": false
+    "head_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "last_checked_merge_state": "BLOCKED_BY_REQUIRED_PATH_AUDIT",
+    "last_checked_hosted_checks": "FUSE CI test, wheel, Docker, CodeQL, Ghidra, and Vercel checks passed. The two latest Quality, self-scan, and coverage jobs failed only at the required full-history personal-path audit on historical Git blob 14f87d513664674fc98c73f6d9f8114c3f6b6220. PR remains open and unmerged.",
+    "merged": false,
+    "last_checked_at_utc": "2026-11-30T01:20:47Z",
+    "mergeable": "MERGEABLE"
   },
   "completed_tasks": [
     "Public PyPI RC1 baseline scanned on 50 pinned repositories; 44 complete, 6 partial, 0 failed.",
@@ -47,29 +53,50 @@
     "Fresh PR30 candidate wheel and sdist built from source commit 7a9da1dbb95215584eb383549e2989eb27d73372; Twine checks, isolated install, pip check, version, CLI help, and exact RC1 schema byte parity passed.",
     "Candidate wheel scans recorded for 21 of the original 50 pinned repositories, including the controlled Bandit retest; the complete differential remains in progress.",
     "Candidate wheel scans recorded for 31 of the original 50 pinned repositories; all current candidate attempt identities match their manifest SHA, build ID, wheel hash, and report schema.",
-    "Hosted path audit flagged absolute local build and virtual-environment paths in checkpoint commit af8f882; those values have been removed from the current checkpoint, while history rewriting remains prohibited."
+    "Hosted path audit flagged absolute local build and virtual-environment paths in checkpoint commit af8f882; those values have been removed from the current checkpoint, while history rewriting remains prohibited.",
+    "Immutable first-valid RC1 versus first-valid candidate comparison complete for all 50 exact pinned SHAs: 507 versus 568 findings, 61 additions, 0 removals, 0 changed common findings, matching 44 complete/6 partial status counts, and 50 valid report bundles. 25 Bandit additions classified as EXPECTED_RECOVERY; 36 RIOT/ESPHome FUSE001 additions classified as EXPECTED_COVERAGE_CHANGE and confirmed by later RC1/candidate repeats. Three identity changes track RC1 inventory timeouts. No potential regression or unexplained delta found.",
+    "Supplemental candidate repeats match RC1 later retry ID sets exactly: ESPHome 73/73 complete; RIOT 19/19 partial with one skipped file and no scan-time limit.",
+    "Five additional pinned parser-stress repositories scanned with published RC1 and candidate: 5/5 complete, 5/5 report bundles valid, 25 findings each build, 0 added/removed/changed findings, and matching identity/analyzer/coverage summaries. Full-repository scans did not trigger parser partial states; authored malformed-input tests remain direct parser coverage.",
+    "Reviewed all 12 baseline unknown identities: 3 became classified after candidate inventory completed; 7 remain unknown because inventory is incomplete; 2 remain unknown with complete but weak/mixed markers. No generalized classifier defect or fix established.",
+    "Repeated candidate scans across 12 exact pinned checkouts: all 12 pairs retained identical ordered finding objects/fingerprints, coverage/analyzer states, input-manifest digests, and SARIF results; all 26 report bundles parsed and validated against schema/SARIF/text/provenance hashes. Ten full canonical reports were byte-semantically stable after excluding timestamps/provenance hashes. ESPHome and RIOT retained unknown/incomplete classifications and explicit two-second identity-limit notices, but observed inventory counts/language totals varied; this is disclosed bounded metadata variance, not an exact report-determinism pass.",
+    "Stage timings localize run-to-run variability to native-rule processing, while discovery and report generation remained low and repeatable. Direct per-file worker timing showed no errors/timeouts in instrumented runs; a normal shutdown exited in 0.031 seconds. Large RIOT generated/vendor headers contribute measurable bounded work. The cause of isolated 244-286 second native-rule runs remains unverified; no safe generalized optimization was established, so the existing 300-second cap and coverage semantics remain unchanged. Details in performance-outliers.json.",
+    "Named GitHub Actions steps containing sibling uses/with checkout fields are recognized by FUSE-GHA-003; regression matrix passes and latest hosted tests, wheel installs, CodeQL, and Ghidra checks passed.",
+    "Candidate wheel built from exact commit 755c01a12f985b6b7cb6d3a19248647bc9581d09; wheel 7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb, sdist 6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505, schema 1.15 hash matches RC1; isolated install and Twine checks passed.",
+    "Latest candidate versus immutable RC1 differential on the original 50 pins: 507 versus 574 findings, 67 additions, 0 removals, 0 changed findings, 50 valid report bundles, 45 complete and 5 partial candidate reports.",
+    "Five parser-stress repositories rerun on candidate 755c01a: 5 complete, 25 findings each build, 0 additions, 0 removals, 0 changed findings, 5 valid report pairs.",
+    "Twenty new diverse public repositories scanned at exact frozen SHAs with RC1 and candidate: each build 19 complete and 1 partial, 20 valid report bundles, 270 findings per build, 0 finding additions/removals/changes. Rust analyzer partial coverage was identical on both builds due one binary/NUL input.",
+    "Combined 75 unique pinned repositories validated: RC1 802 findings, 68 complete and 7 partial; candidate 869 findings, 69 complete and 6 partial; 150 valid report bundles, 0 failures, 0 timeouts, 67 additions, 0 removals, 0 changed findings.",
+    "Historical supported pairs rerun with candidate 755c01a: OpenLIT advisory-pinned workflow is detected only in the affected revision; Typst fixed revision still emits the workflow pattern signal and remains unadjudicated; 8 report bundles valid and no accuracy metric computed.",
+    "Post-fix self-scan from clean source archives: RC1 selected/scanned 787 files and candidate 804, both 13 matching finding IDs, same severity and rule counts, 0 skipped files, valid schema 1.15 and SARIF 2.1.0.",
+    "Controlled Dynamic Evidence regression used only authored fixtures in digest-pinned local Docker image: vulnerable case reproduced signed overflow in 2/2 trials; fixed and two bounded fuzzer seeds had no relevant observation; network none, readonly input, bounded resources, no leftover containers, no third-party execution.",
+    "Provisional review packet now includes 362 new unadjudicated occurrences from candidate additions and expanded repositories, with safe locations only; combined pending queue is 692. Path-only context clusters were recorded without assigning false-positive labels.",
+    "Frozen 25 new eligible public repositories at exact default-branch SHAs to complete the 100-repository passive cohort; no target builds, scripts, fuzzers, or services will be run."
   ],
-  "running_task": "P1-03 Complete the RC1 versus PR30 candidate differential across the original 50 exact repository SHAs.",
+  "running_task": "P5-03 Run RC1 and candidate 755c01a on the frozen 25 additions and compare the complete 100-repository cohort.",
   "pending_tasks": [
-    "P2-01 Find and pin at least five additional parser-stress public Python repositories; scan with RC1 and candidate.",
-    "P3-01 Expand candidate determinism comparisons to at least 10 representative repositories.",
-    "P3-02 Investigate ESPHome and RIOT performance outliers with passive FUSE profiling.",
-    "P3-03 Find historical vulnerable/fixed pairs aligned with supported FUSE rules and compare passively.",
-    "P4-01 Investigate all 12 prior unknown project identities without tuning to isolated repositories.",
-    "P4-02 Enrich the 330-item provisional human-review queue with safe context and priority labels.",
-    "P4-03 Investigate recurring rule context clusters without broad suppression or copying secret values.",
-    "P5-01 Expand the pinned passive cohort toward 75 and then 100 if diversity, disk, and time permit.",
-    "P5-02 Revalidate controlled Dynamic Evidence fixtures and Windows-specific path handling.",
-    "P6-01 Run a bounded Dolphin protocol-quality follow-up only after deterministic validation work."
+    "Run immutable RC1 and candidate 755c01a across 25 frozen public additions and complete the 100-repository differential.",
+    "Investigate any finding or coverage deltas; retain unadjudicated static-signal claim boundaries.",
+    "Recheck PR #30 full-history path audit after the next checkpoint; do not rewrite history or bypass required checks.",
+    "Complete final campaign reporting near the target end time; stable 0.6.0 remains prohibited."
   ],
-  "repositories_baselined": 50,
+  "repositories_baselined": 75,
   "repositories_candidate_scanned": {
-    "count": 31,
-    "scanned_candidate_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
-    "artifact_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+    "count": 75,
+    "scanned_candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "artifact_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
     "artifact_kind": "local-wheel",
+    "source_cohorts": {
+      "original_rc1_baseline": 50,
+      "parser_stress": 5,
+      "new_diverse": 20
+    },
+    "status_counts": {
+      "COMPLETED": 69,
+      "COMPLETED_PARTIAL": 6
+    },
+    "valid_report_bundles": 75,
+    "invalid_attempts_excluded": 0,
     "repositories": [
-      "bandit",
       "flask",
       "requests",
       "pyyaml",
@@ -99,14 +126,53 @@
       "actions-toolkit",
       "poetry",
       "pip",
-      "fastapi"
-    ],
-    "status_counts": {
-      "COMPLETED": 26,
-      "COMPLETED_PARTIAL": 5
-    },
-    "invalid_attempts_excluded": 1,
-    "full_original_cohort_differential_complete": false
+      "bandit",
+      "fastapi",
+      "caddy",
+      "kind",
+      "docker-compose",
+      "rustlings",
+      "commons-io",
+      "runner-images",
+      "openthread",
+      "esphome",
+      "golangci-lint",
+      "vue-core",
+      "svelte",
+      "freertos-plus-tcp",
+      "runc",
+      "serde",
+      "clap",
+      "official-images",
+      "platformio-core",
+      "ninja",
+      "kustomize",
+      "black",
+      "astroid",
+      "pylint",
+      "mypy",
+      "parso",
+      "sqlalchemy",
+      "libuv",
+      "contiki-ng",
+      "bytes",
+      "junit-framework",
+      "sveltekit",
+      "actionlint",
+      "gitleaks",
+      "mcuboot",
+      "rust-analyzer",
+      "pytest",
+      "jinja",
+      "meson",
+      "google-benchmark",
+      "actions-checkout",
+      "gorilla-websocket",
+      "serde-json",
+      "vite",
+      "c-ares",
+      "libssh2"
+    ]
   },
   "repositories_rc2_scanned": 0,
   "known_defects": [
@@ -120,8 +186,8 @@
     "The current campaign checkpoint no longer stores local build or environment paths."
   ],
   "historical_pairs_completed": 2,
-  "review_queue_size": 330,
-  "rc_decision": "RC2_RECOMMENDED",
+  "review_queue_size": 692,
+  "rc_decision": "RC2_REQUIRED",
   "release_boundary": {
     "stable_0_6_0_created": false,
     "rc2_created": false,
@@ -129,15 +195,48 @@
   },
   "evidence_artifacts": {
     "candidate_results": "reports/evaluation-program/rc1-real-repositories/candidate-cohort-results.json",
-    "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
-    "candidate_sdist_sha256": "586716bd2fee2d144743b4c90203b3424cc821725fa349d111a2021f5d12aefb",
-    "candidate_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+    "candidate_wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+    "candidate_sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+    "candidate_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "candidate_differential": "reports/evaluation-program/rc1-real-repositories/rc1-vs-candidate-differential.json",
+    "expanded_parser_manifest": "reports/evaluation-program/rc1-real-repositories/expanded-repository-manifest.json",
+    "expanded_parser_results": "reports/evaluation-program/rc1-real-repositories/expanded-repository-results.json",
+    "project_identity_review": "reports/evaluation-program/rc1-real-repositories/project-identity-review.json",
+    "candidate_determinism": "reports/evaluation-program/rc1-real-repositories/determinism-expanded.json",
+    "performance_outliers": "reports/evaluation-program/rc1-real-repositories/performance-outliers.json",
+    "candidate_75_results": "reports/evaluation-program/rc1-real-repositories/cohort-75-results-candidate.json",
+    "rc1_75_results": "reports/evaluation-program/rc1-real-repositories/cohort-75-results-rc1.json",
+    "cohort_75_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-75-manifest.json",
+    "cohort_75_validation": "reports/evaluation-program/rc1-real-repositories/cohort-75-validation.json",
+    "postfix_differential_50": "reports/evaluation-program/rc1-real-repositories/rc1-vs-candidate-postfix-differential.json",
+    "candidate_human_review": "reports/evaluation-program/rc1-real-repositories/human-review-priority-postfix-additions.json",
+    "provisional_signal_clusters": "reports/evaluation-program/rc1-real-repositories/false-positive-clusters-postfix.json",
+    "self_scan_comparison": "reports/evaluation-program/rc1-real-repositories/self-scan-postfix-comparison.json",
+    "dynamic_evidence_validation": "reports/evaluation-program/rc1-real-repositories/controlled-dynamic-evidence-postfix.json",
+    "historical_pairs_postfix": "reports/evaluation-program/rc1-real-repositories/historical-supported-pairs-postfix.json",
+    "cohort_100_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-100-manifest.json",
+    "cohort_100_additions_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-100-additions-manifest.json"
   },
   "release_blockers": [
     {
       "severity": "BLOCKER",
       "status": "OPEN",
-      "summary": "PR #30 required repository path audit detects a historical absolute-path blob from checkpoint commit af8f882; no force push, history rewrite, or gate bypass is allowed."
+      "summary": "PR #30 required repository-path audit fails on historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220 in commit af8f882. Current checkpoint tree is sanitized; history rewrite and check bypass remain prohibited. Keep PR open and unmerged."
     }
-  ]
+  ],
+  "repositories_parser_stress": {
+    "count": 5,
+    "manifest": "reports/evaluation-program/rc1-real-repositories/expanded-repository-manifest.json",
+    "rc1_scanned": 5,
+    "candidate_scanned": 5,
+    "candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "valid_report_pairs": 5,
+    "finding_added": 0,
+    "finding_removed": 0,
+    "finding_changed": 0,
+    "candidate_status_counts": {
+      "COMPLETED": 5
+    }
+  },
+  "repositories_selected": 100
 }

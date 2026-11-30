@@ -1,0 +1,851 @@
+{
+  "schema_version": "vigil_fuse_project_identity_review_v1",
+  "comparison": "first valid immutable RC1 and first valid PR30 candidate scan for the frozen original 50-repository cohort",
+  "baseline_unknown_count": 12,
+  "candidate_classified_count": 3,
+  "candidate_unknown_count": 9,
+  "candidate_unknown_incomplete_inventory_count": 7,
+  "candidate_unknown_complete_low_or_mixed_signal_count": 2,
+  "classifier_changes_made": 0,
+  "claim_boundary": "This is a bounded-evidence review, not human ground truth. Unknown remains conservative when inventory is incomplete or markers are weak.",
+  "repositories": [
+    {
+      "repository_id": "micropython",
+      "repository": "micropython/micropython",
+      "target_commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.77,
+          "domains": {
+            "software": 0.77,
+            "firmware": 0.677,
+            "embedded": 0.693,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 2377,
+          "languages": {
+            "C": 648,
+            "C++": 1,
+            "C/C++": 575,
+            "Python": 187
+          },
+          "dependency_manifests": {
+            "pyproject.toml": 1,
+            "requirements.txt": 1
+          },
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "hybrid",
+          "subtype": "software-firmware",
+          "confidence": "high",
+          "evidence_score": 0.841,
+          "domains": {
+            "software": 0.871,
+            "firmware": 0.841,
+            "embedded": 0.858,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 6907,
+          "languages": {
+            "C": 1181,
+            "C++": 3,
+            "C/C++": 1194,
+            "JavaScript": 7,
+            "Python": 2003
+          },
+          "dependency_manifests": {
+            "package.json": 1,
+            "pyproject.toml": 2,
+            "requirements.txt": 2
+          },
+          "limitations": []
+        }
+      },
+      "review_outcome": "RC1_UNKNOWN_DUE_TO_INCOMPLETE_BASELINE_INVENTORY",
+      "expected_classification": "hybrid",
+      "rationale": "RC1 identity returned unknown because its bounded inventory hit the time limit. Candidate completed a broader mixed C/C++ and Python inventory and classified hybrid software-firmware with high confidence. This is an inventory completeness difference, not a classifier-code change.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "pico-sdk",
+      "repository": "raspberrypi/pico-sdk",
+      "target_commit_sha": "079c6f39023649b154152db30f1d781e884879bc",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.593,
+          "domains": {
+            "software": 0.537,
+            "firmware": 0.593,
+            "embedded": 0.274,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 903,
+          "languages": {
+            "C": 74,
+            "C/C++": 481,
+            "JavaScript": 1,
+            "Python": 3
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "software",
+          "subtype": null,
+          "confidence": "low",
+          "evidence_score": 0.537,
+          "domains": {
+            "software": 0.537,
+            "firmware": 0.705,
+            "embedded": 0.274,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 1400,
+          "languages": {
+            "C": 168,
+            "C++": 16,
+            "C/C++": 573,
+            "JavaScript": 1,
+            "Python": 25
+          },
+          "dependency_manifests": {},
+          "limitations": []
+        }
+      },
+      "review_outcome": "RC1_UNKNOWN_DUE_TO_INCOMPLETE_BASELINE_INVENTORY",
+      "expected_classification": "software",
+      "rationale": "RC1 identity returned unknown because its bounded inventory hit the time limit. Candidate completed the inventory but only supported a low-confidence software label; firmware subtype evidence did not independently clear the classifier threshold. Retain low confidence and request human taxonomy confirmation only if needed.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "tinyusb",
+      "repository": "hathach/tinyusb",
+      "target_commit_sha": "d4e2fc345e5fa41c4f4595399ed428c8dad34382",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.944,
+          "domains": {
+            "software": 0.758,
+            "firmware": 0.781,
+            "embedded": 0.944,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 1584,
+          "languages": {
+            "C": 250,
+            "C/C++": 368,
+            "JavaScript": 5,
+            "Python": 35
+          },
+          "dependency_manifests": {
+            "requirements.txt": 1
+          },
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "hybrid",
+          "subtype": "firmware-software",
+          "confidence": "medium",
+          "evidence_score": 0.758,
+          "domains": {
+            "software": 0.758,
+            "firmware": 0.835,
+            "embedded": 0.944,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 2889,
+          "languages": {
+            "C": 464,
+            "C++": 11,
+            "C/C++": 838,
+            "JavaScript": 5,
+            "Python": 114
+          },
+          "dependency_manifests": {
+            "requirements.txt": 2
+          },
+          "limitations": []
+        }
+      },
+      "review_outcome": "RC1_UNKNOWN_DUE_TO_INCOMPLETE_BASELINE_INVENTORY",
+      "expected_classification": "hybrid",
+      "rationale": "RC1 identity returned unknown because its bounded inventory hit the time limit. Candidate completed a broader C/C++ and Python inventory and classified hybrid firmware-software with medium confidence. This is an inventory completeness difference, not a classifier-code change.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "threadx",
+      "repository": "eclipse-threadx/threadx",
+      "target_commit_sha": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.537,
+          "domains": {
+            "software": 0.537,
+            "firmware": 0.343,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 2077,
+          "languages": {
+            "C": 677,
+            "C/C++": 246
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.537,
+          "domains": {
+            "software": 0.537,
+            "firmware": 0.343,
+            "embedded": 0.274,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 8755,
+          "languages": {
+            "C": 1934,
+            "C/C++": 1212,
+            "PowerShell": 8,
+            "Python": 4
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate inventory remains incomplete due the identity time limit. Its partial C/C++ and firmware indicators cannot support a final classification under the conservative incomplete-inventory contract.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "riot",
+      "repository": "RIOT-OS/RIOT",
+      "target_commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.741,
+          "domains": {
+            "software": 0.741,
+            "firmware": 0.0,
+            "embedded": 0.274,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 1821,
+          "languages": {
+            "C": 64,
+            "C/C++": 548,
+            "Python": 1,
+            "Rust": 1
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.741,
+          "domains": {
+            "software": 0.741,
+            "firmware": 0.716,
+            "embedded": 0.274,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 5099,
+          "languages": {
+            "C": 628,
+            "C++": 24,
+            "C/C++": 1744,
+            "Python": 1,
+            "Rust": 1
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate inventory remains incomplete due the identity time limit. Partial C/C++ and firmware indicators cannot support a final classification under the conservative incomplete-inventory contract.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "poetry",
+      "repository": "python-poetry/poetry",
+      "target_commit_sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.713,
+          "domains": {
+            "software": 0.713,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 1017,
+          "languages": {
+            "C": 1,
+            "Python": 452
+          },
+          "dependency_manifests": {
+            "pyproject.toml": 101
+          },
+          "limitations": [
+            "Project manifest count limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.713,
+          "domains": {
+            "software": 0.713,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 1017,
+          "languages": {
+            "C": 1,
+            "Python": 452
+          },
+          "dependency_manifests": {
+            "pyproject.toml": 101
+          },
+          "limitations": [
+            "Project manifest count limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate inventory stopped at the project-manifest count limit. Despite strong Python and pyproject counts, incomplete evidence correctly leaves identity unknown.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "pip",
+      "repository": "pypa/pip",
+      "target_commit_sha": "5b4d45102eb54ceb77740f83c80ef09017565a67",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.85,
+          "domains": {
+            "software": 0.85,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 1095,
+          "languages": {
+            "C": 1,
+            "JavaScript": 1,
+            "Python": 694
+          },
+          "dependency_manifests": {
+            "pyproject.toml": 20,
+            "requirements.txt": 1
+          },
+          "limitations": [
+            "Project manifest count limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.85,
+          "domains": {
+            "software": 0.85,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 1095,
+          "languages": {
+            "C": 1,
+            "JavaScript": 1,
+            "Python": 694
+          },
+          "dependency_manifests": {
+            "pyproject.toml": 20,
+            "requirements.txt": 1
+          },
+          "limitations": [
+            "Project manifest count limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate inventory stopped at the project-manifest count limit. Despite strong Python and pyproject counts, incomplete evidence correctly leaves identity unknown.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "runner-images",
+      "repository": "actions/runner-images",
+      "target_commit_sha": "1ede08b87c78b9a8871f4761a20f9b5fd94796c4",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.197,
+          "domains": {
+            "software": 0.197,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 285,
+          "languages": {
+            "PowerShell": 151,
+            "Python": 1
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.197,
+          "domains": {
+            "software": 0.197,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 285,
+          "languages": {
+            "PowerShell": 151,
+            "Python": 1
+          },
+          "dependency_manifests": {},
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_LOW_OR_MIXED_SIGNAL",
+      "expected_classification": "unknown",
+      "rationale": "The inventory completed. The observed files are mostly PowerShell build/provisioning material with weak independent project markers, so unknown is conservative for this infrastructure repository.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "esphome",
+      "repository": "esphome/esphome",
+      "target_commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.93,
+          "domains": {
+            "software": 0.765,
+            "firmware": 0.593,
+            "embedded": 0.93,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 7462,
+          "languages": {
+            "C": 12,
+            "C++": 1646,
+            "C/C++": 1631,
+            "JavaScript": 11,
+            "Python": 2825
+          },
+          "dependency_manifests": {
+            "package.json": 2,
+            "pyproject.toml": 1,
+            "requirements.txt": 3
+          },
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.93,
+          "domains": {
+            "software": 0.765,
+            "firmware": 0.593,
+            "embedded": 0.93,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 6644,
+          "languages": {
+            "C": 8,
+            "C++": 1568,
+            "C/C++": 1539,
+            "JavaScript": 11,
+            "Python": 2487
+          },
+          "dependency_manifests": {
+            "package.json": 2,
+            "pyproject.toml": 1,
+            "requirements.txt": 3
+          },
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate identity inventory remains incomplete due its time limit. Strong embedded, firmware, C/C++, and Python indicators are not enough to override the explicit incomplete-evidence state.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "vue-core",
+      "repository": "vuejs/core",
+      "target_commit_sha": "009507782ab7bd1ee3b280b91406e54b904f12d5",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.85,
+          "domains": {
+            "software": 0.85,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 704,
+          "languages": {
+            "JavaScript": 31,
+            "TypeScript": 491
+          },
+          "dependency_manifests": {
+            "package.json": 22
+          },
+          "limitations": [
+            "Project manifest count limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.85,
+          "domains": {
+            "software": 0.85,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 704,
+          "languages": {
+            "JavaScript": 31,
+            "TypeScript": 491
+          },
+          "dependency_manifests": {
+            "package.json": 22
+          },
+          "limitations": [
+            "Project manifest count limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate inventory stopped at the project-manifest count limit. TypeScript and package manifests are visible, but the bounded inventory is incomplete, so unknown is conservative.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "svelte",
+      "repository": "sveltejs/svelte",
+      "target_commit_sha": "0f61bdd1b0a70eedeaca46b05858c6a00e747b31",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.85,
+          "domains": {
+            "software": 0.85,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 4169,
+          "languages": {
+            "JavaScript": 1537,
+            "TypeScript": 90
+          },
+          "dependency_manifests": {
+            "package.json": 3
+          },
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.85,
+          "domains": {
+            "software": 0.85,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": false
+        },
+        "inventory": {
+          "files_observed": 3790,
+          "languages": {
+            "JavaScript": 1389,
+            "TypeScript": 90
+          },
+          "dependency_manifests": {
+            "package.json": 3
+          },
+          "limitations": [
+            "Project identity time limit reached."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_INCOMPLETE_INVENTORY",
+      "expected_classification": "unknown",
+      "rationale": "Candidate inventory hit the identity time limit. JavaScript and TypeScript indicators are visible, but the bounded inventory is incomplete, so unknown is conservative.",
+      "classifier_code_changed_in_candidate": false
+    },
+    {
+      "repository_id": "official-images",
+      "repository": "docker-library/official-images",
+      "target_commit_sha": "c788a3606c4d0231711ae26d9e6de137e60d1002",
+      "baseline": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.423,
+          "domains": {
+            "software": 0.423,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 417,
+          "languages": {
+            "C": 1,
+            "C++": 1,
+            "Go": 1,
+            "Java": 3,
+            "JavaScript": 1,
+            "Julia": 2,
+            "Python": 7,
+            "Rust": 1
+          },
+          "dependency_manifests": {
+            "cargo.toml": 1,
+            "composer.json": 1,
+            "gemfile": 3
+          },
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ]
+        }
+      },
+      "candidate": {
+        "identity": {
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.423,
+          "domains": {
+            "software": 0.423,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "complete": true
+        },
+        "inventory": {
+          "files_observed": 417,
+          "languages": {
+            "C": 1,
+            "C++": 1,
+            "Go": 1,
+            "Java": 3,
+            "JavaScript": 1,
+            "Julia": 2,
+            "Python": 7,
+            "Rust": 1
+          },
+          "dependency_manifests": {
+            "cargo.toml": 1,
+            "composer.json": 1,
+            "gemfile": 3
+          },
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ]
+        }
+      },
+      "review_outcome": "UNKNOWN_CONSERVATIVE_LOW_OR_MIXED_SIGNAL",
+      "expected_classification": "unknown",
+      "rationale": "The inventory completed with a low mixed-language score and no sufficiently independent project markers. The repository primarily records container image build definitions, so unknown is appropriate.",
+      "classifier_code_changed_in_candidate": false
+    }
+  ],
+  "conclusion": "All 12 RC1 unknown identities were reviewed. Three became classified after candidate inventory completion; seven remain unknown because their bounded identity inventory is incomplete; two remain unknown after complete but weak or mixed evidence. No generalized classifier defect was established and no tuning was performed."
+}

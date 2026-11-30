@@ -1,0 +1,128 @@
+{
+  "schema_version": "vigil_fuse_controlled_dynamic_postfix_validation_v1",
+  "created_at_utc": "2026-11-30T01:19:06Z",
+  "status": "COMPLETE",
+  "candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+  "method": "Only authored regression fixtures were executed in a locally available digest-pinned Docker image. No public cohort code or service was run.",
+  "image_digest": "sha256:33d0bf0c951c2f933c1e16c871c0d29b8fc5cadd18dda517cbd16e83e8a245e7",
+  "authorization_required": true,
+  "third_party_execution": "NONE",
+  "remote_services_probed": false,
+  "outcomes": [
+    {
+      "case_id": "vulnerable",
+      "state": "REPRODUCED",
+      "completeness": "completed",
+      "trials": 2,
+      "observations": [
+        {
+          "tool": "UBSan",
+          "error_class": "signed-integer-overflow"
+        },
+        {
+          "tool": "UBSan",
+          "error_class": "signed-integer-overflow"
+        }
+      ],
+      "fuzz": null
+    },
+    {
+      "case_id": "fixed",
+      "state": "EXECUTED_NO_RELEVANT_OBSERVATION",
+      "completeness": "completed",
+      "trials": 2,
+      "observations": [],
+      "fuzz": null
+    },
+    {
+      "case_id": "fuzzer-17",
+      "state": "EXECUTED_NO_RELEVANT_OBSERVATION",
+      "completeness": "completed",
+      "trials": 2,
+      "observations": [],
+      "fuzz": {
+        "engine": "libFuzzer",
+        "seed": 17,
+        "runs": 100,
+        "seconds": 2,
+        "corpus": "corpus",
+        "corpus_sha256": "e0b05aa440ab37e5ab4fc782af303e23e52c5609ec2218e3ad71284d8dbd2740",
+        "ground_truth_vulnerabilities": null
+      }
+    },
+    {
+      "case_id": "fuzzer-29",
+      "state": "EXECUTED_NO_RELEVANT_OBSERVATION",
+      "completeness": "completed",
+      "trials": 2,
+      "observations": [],
+      "fuzz": {
+        "engine": "libFuzzer",
+        "seed": 29,
+        "runs": 100,
+        "seconds": 2,
+        "corpus": "corpus",
+        "corpus_sha256": "e0b05aa440ab37e5ab4fc782af303e23e52c5609ec2218e3ad71284d8dbd2740",
+        "ground_truth_vulnerabilities": null
+      }
+    }
+  ],
+  "sandbox_plans": [
+    {
+      "plan_file": "fixed-plan.json",
+      "network": "none",
+      "filesystem": "read-only-input",
+      "cpu": 1,
+      "memory_mb": 2048,
+      "pids": 64,
+      "timeout_seconds": 30,
+      "stdout_limit_bytes": 8388608,
+      "stderr_limit_bytes": 1048576,
+      "temporary_mb": 1024
+    },
+    {
+      "plan_file": "fuzzer-17-plan.json",
+      "network": "none",
+      "filesystem": "read-only-input",
+      "cpu": 1,
+      "memory_mb": 2048,
+      "pids": 64,
+      "timeout_seconds": 30,
+      "stdout_limit_bytes": 8388608,
+      "stderr_limit_bytes": 1048576,
+      "temporary_mb": 1024
+    },
+    {
+      "plan_file": "fuzzer-29-plan.json",
+      "network": "none",
+      "filesystem": "read-only-input",
+      "cpu": 1,
+      "memory_mb": 2048,
+      "pids": 64,
+      "timeout_seconds": 30,
+      "stdout_limit_bytes": 8388608,
+      "stderr_limit_bytes": 1048576,
+      "temporary_mb": 1024
+    },
+    {
+      "plan_file": "vulnerable-plan.json",
+      "network": "none",
+      "filesystem": "read-only-input",
+      "cpu": 1,
+      "memory_mb": 2048,
+      "pids": 64,
+      "timeout_seconds": 30,
+      "stdout_limit_bytes": 8388608,
+      "stderr_limit_bytes": 1048576,
+      "temporary_mb": 1024
+    }
+  ],
+  "cleanup": {
+    "leftover_containers_for_image": 0,
+    "docker_ps_filter_observed_empty": true
+  },
+  "limitations": [
+    "Fixture runtime observations do not establish behavior on third-party targets.",
+    "Fuzzer cases ran for 100 executions or two seconds per trial, with two repetitions."
+  ]
+}
