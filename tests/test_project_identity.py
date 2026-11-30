@@ -7,7 +7,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from vigil_fuse.project_identity import inspect_project_identity
+from vigil_fuse.project_identity import (
+    MAX_MANIFEST_BYTES,
+    MAX_MANIFEST_FILES,
+    MAX_TOTAL_MANIFEST_BYTES,
+    inspect_project_identity,
+)
+from vigil_fuse.repo_dna import inspect_repository
 
 
 class ProjectIdentityTests(unittest.TestCase):
@@ -199,22 +205,105 @@ class ProjectIdentityTests(unittest.TestCase):
             self.assertFalse(depth_limited.complete)
             self.assertTrue(any("depth limit" in item for item in depth_limited.limitations))
 
-    def test_identity_time_budget_is_finite_and_checked_per_directory(self) -> None:
-        for budget in (0, -1, float("inf"), float("nan"), float("-inf"), True):
-            with self.subTest(budget=budget), self.assertRaises(ValueError):
-                inspect_project_identity(".", budget_seconds=budget)
-
+    def test_identity_traversal_does_not_consult_wall_clock(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary) / "empty"
-            root.mkdir()
-            (root / "nested").mkdir()
-            with patch(
-                "vigil_fuse.project_identity.time.monotonic",
-                side_effect=(0.0, 0.25, 0.75),
-            ):
-                identity = inspect_project_identity(root, budget_seconds=0.5)
-            self.assertFalse(identity.complete)
-            self.assertIn("Project identity time limit reached.", identity.limitations)
+            root = Path(temporary)
+            self._write(root, "a.py", "pass\n")
+            self._write(root, "nested/b.py", "pass\n")
+            with patch("time.monotonic", side_effect=AssertionError("identity consulted time")):
+                first = inspect_project_identity(root)
+                second = inspect_project_identity(root)
+            self.assertEqual(first, second)
+
+    def test_traversal_order_is_stable_across_creation_orders(self) -> None:
+        files = {
+            "z/platformio.ini": "[env:demo]\nplatform=espressif32\n",
+            "a/sdkconfig": "CONFIG_IDF_TARGET=esp32\n",
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            first_root = Path(temporary) / "first"
+            second_root = Path(temporary) / "second"
+            first_root.mkdir()
+            second_root.mkdir()
+            for relative in ("z/platformio.ini", "a/sdkconfig"):
+                self._write(first_root, relative, files[relative])
+            for relative in ("a/sdkconfig", "z/platformio.ini"):
+                self._write(second_root, relative, files[relative])
+
+            first = inspect_project_identity(first_root, max_paths=1)
+            second = inspect_project_identity(second_root, max_paths=1)
+            self.assertEqual(first, second)
+            self.assertFalse(first.complete)
+            self.assertEqual(1, first.inventory["files_observed"])
+            self.assertIn("ESP-IDF marker: sdkconfig", first.supporting_signals)
+            self.assertNotIn("PlatformIO configuration present", first.supporting_signals)
+            self.assertIn("Project identity path limit reached.", first.limitations)
+
+            first_dna = inspect_repository(first_root)
+            second_dna = inspect_repository(second_root)
+            self.assertEqual(first_dna, second_dna)
+            self.assertEqual(
+                first_dna["project_identity"],
+                second_dna["project_identity"],
+            )
+
+    def test_directory_limit_is_deterministic_and_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self._write(root, "root.py", "pass\n")
+            self._write(root, "a/first.py", "pass\n")
+            self._write(root, "z/last.py", "pass\n")
+            first = inspect_project_identity(root, max_directories=2)
+            second = inspect_project_identity(root, max_directories=2)
+            self.assertEqual(first, second)
+            self.assertFalse(first.complete)
+            self.assertEqual(2, first.inventory["files_observed"])
+            self.assertIn("Project identity directory limit reached.", first.limitations)
+
+    def test_manifest_count_limit_is_deterministic_and_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = json.dumps({"dependencies": {}})
+            for index in range(MAX_MANIFEST_FILES + 1):
+                self._write(root, f"components/component-{index:02}/package.json", manifest)
+            first = inspect_project_identity(root)
+            second = inspect_project_identity(root)
+            self.assertEqual(first, second)
+            self.assertFalse(first.complete)
+            self.assertIn("Project manifest count limit reached.", first.limitations)
+            self.assertEqual(
+                MAX_MANIFEST_FILES + 1,
+                first.inventory["dependency_manifests"]["package.json"],
+            )
+
+    def test_individual_manifest_byte_limit_is_deterministic(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = json.dumps({"dependencies": {}, "padding": "x" * MAX_MANIFEST_BYTES})
+            self.assertGreater(len(manifest.encode("utf-8")), MAX_MANIFEST_BYTES)
+            self._write(root, "package.json", manifest)
+            first = inspect_project_identity(root)
+            second = inspect_project_identity(root)
+            self.assertEqual(first, second)
+            self.assertFalse(first.complete)
+            self.assertIn(
+                "A selected project manifest could not be fully inspected.", first.limitations
+            )
+
+    def test_total_manifest_byte_limit_is_deterministic(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = json.dumps({"dependencies": {}, "padding": "x" * 250_000})
+            manifest_size = len(manifest.encode("utf-8"))
+            self.assertLessEqual(manifest_size, MAX_MANIFEST_BYTES)
+            self.assertGreater(manifest_size * 5, MAX_TOTAL_MANIFEST_BYTES)
+            for index in range(5):
+                self._write(root, f"components/component-{index:02}/package.json", manifest)
+            first = inspect_project_identity(root)
+            second = inspect_project_identity(root)
+            self.assertEqual(first, second)
+            self.assertFalse(first.complete)
+            self.assertIn("Total project manifest byte limit reached.", first.limitations)
 
     def test_symbolic_links_are_excluded_and_make_identity_incomplete(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

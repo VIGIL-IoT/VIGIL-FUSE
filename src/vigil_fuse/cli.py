@@ -1012,7 +1012,6 @@ def _scan_plan(
         target,
         max_paths=max_discovered_paths,
         max_directories=max_discovered_directories,
-        budget_seconds=min(float(max_scan_seconds), 2.0),
     )
     selected_build_dir = None
     if build_dir is not None:
