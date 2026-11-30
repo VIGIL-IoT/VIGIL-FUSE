@@ -2,7 +2,7 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-30T05:44:29Z",
+  "last_checkpoint_utc": "2026-11-30T06:19:18Z",
   "current_build_under_test": "Published RC1 and exact PR30 candidate have each completed passive scans on 120 unique pinned repositories. All cohort 111-120 report bundles validate and full finding objects match. The provisional review queue is enriched to 1318 occurrences.",
   "build_identities": {
     "RC1": {
@@ -84,17 +84,15 @@
     "Recorded two Babel Git checkout setup failures caused by Windows path length; the exact pinned scan succeeded from a short external workspace. No target scripts or builds ran.",
     "Scanned cohort 111-120 on both exact builds: 20/20 report bundles valid, 10/10 repository pairs with identical full finding objects, 301 findings on each build, all complete coverage.",
     "Enriched 430 additional candidate findings from cohorts 101-120 with safe path role, identity, rule, severity, confidence, applicability, validation, and priority context. No source evidence or snippets copied; combined provisional queue is 1318 with zero human adjudications.",
-    "Completed a bounded local Dolphin protocol experiment with four synthetic cases and six total calls, including two exact repeats. Zero false dismissals, zero false escalations, zero claim-rationale contradictions, four abstentions, and 12 evidence requests. Exact responses repeated in 2/2 selected pairs. The model asked for an environment variable value once; no value was available or sent. Findings remain advisory and no real FUSE finding was adjudicated."
+    "Completed a bounded local Dolphin protocol experiment with four synthetic cases and six total calls, including two exact repeats. Zero false dismissals, zero false escalations, zero claim-rationale contradictions, four abstentions, and 12 evidence requests. Exact responses repeated in 2/2 selected pairs. The model asked for an environment variable value once; no value was available or sent. Findings remain advisory and no real FUSE finding was adjudicated.",
+    "Uniqueness audit found the cohort-120 alias python-poetry duplicates poetry at the same repository and SHA. Preserved all 120 raw scan rows, corrected the cohort to 119 distinct repository/SHA pairs, subtracted one identical finding and 686 files per build, and removed one duplicate provisional review occurrence. No replacement repository was scanned.",
+    "Final local validation completed and final report written. PR30 remains blocked by two historical path-audit check failures; no merge or RC2 was created."
   ],
-  "running_task": "Run the final requested local validation, refresh PR #30 checks, and write final campaign artifacts.",
-  "pending_tasks": [
-    "Run the campaign-requested final local validation commands or report previously observed results when unchanged.",
-    "Refresh PR #30 hosted checks at the latest campaign head; keep it open while required path-audit checks fail.",
-    "Write final-continuation-validation.json and final-10-hour-report.md near 2026-11-30T06:19:10Z. Stable 0.6.0 remains prohibited."
-  ],
+  "running_task": "",
+  "pending_tasks": [],
   "repositories_baselined": 120,
   "repositories_candidate_scanned": {
-    "count": 120,
+    "count": 119,
     "scanned_candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
     "artifact_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
     "artifact_kind": "local-wheel",
@@ -104,18 +102,18 @@
       "new_diverse": 20,
       "new_diverse_additions": 25,
       "final_10_extension_101_110": 10,
-      "final_10_extension_111_120": 10
+      "final_10_extension_111_120": 9
     },
     "status_counts": {
-      "COMPLETED": 109,
+      "COMPLETED": 108,
       "COMPLETED_PARTIAL": 11
     },
-    "valid_report_bundles": 120,
+    "valid_report_bundles": 119,
     "invalid_attempts_excluded": 0,
-    "findings": 1459,
-    "files_discovered": 165745,
-    "files_selected": 165745,
-    "files_scanned": 145913,
+    "findings": 1458,
+    "files_discovered": 165059,
+    "files_selected": 165059,
+    "files_scanned": 145227,
     "files_skipped": 19832,
     "outer_timeouts": 0,
     "failures": 0,
@@ -237,11 +235,21 @@
       "tailscale",
       "golang-tools",
       "scikit-learn",
-      "python-poetry",
       "flatbuffers",
       "gimli"
     ],
-    "failed_setup_attempts_excluded": 2
+    "failed_setup_attempts_excluded": 2,
+    "manifest_rows_scanned": 120,
+    "duplicate_repository_commit_rows_excluded": 1,
+    "raw_valid_report_bundles": 120,
+    "severity_counts": {
+      "critical": 0,
+      "high": 132,
+      "medium": 1199,
+      "low": 23,
+      "info": 104,
+      "unknown": 0
+    }
   },
   "repositories_rc2_scanned": 0,
   "known_defects": [
@@ -255,7 +263,7 @@
     "The current campaign checkpoint no longer stores local build or environment paths."
   ],
   "historical_pairs_completed": 2,
-  "review_queue_size": 1318,
+  "review_queue_size": 1317,
   "rc_decision": "RC2_REQUIRED",
   "release_boundary": {
     "stable_0_6_0_created": false,
@@ -298,7 +306,10 @@
     "cohort_120_candidate_first_candidate_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-candidate.json",
     "cohort_120_candidate_first_rc1_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-rc1.json",
     "human_review_cohort120_additions": "reports/evaluation-program/rc1-real-repositories/human-review-priority-cohort120-additions.json",
-    "dolphin_protocol_followup": "reports/evaluation-program/rc1-real-repositories/dolphin-protocol-followup.json"
+    "dolphin_protocol_followup": "reports/evaluation-program/rc1-real-repositories/dolphin-protocol-followup.json",
+    "cohort_120_uniqueness_correction": "reports/evaluation-program/rc1-real-repositories/cohort-120-uniqueness-correction.json",
+    "final_validation": "reports/evaluation-program/rc1-real-repositories/final-continuation-validation.json",
+    "final_report": "reports/evaluation-program/rc1-real-repositories/final-10-hour-report.md"
   },
   "release_blockers": [
     {
@@ -321,7 +332,7 @@
       "COMPLETED": 5
     }
   },
-  "repositories_selected": 120,
+  "repositories_selected": 119,
   "repeat_validation": {
     "artifact": "cohort-100-repeat-validation.json",
     "repositories": 5,
@@ -337,17 +348,17 @@
     "performance_assessment": "candidate-first runtime spikes are cache/order-confounded; no product regression established"
   },
   "repositories_rc1_scanned": {
-    "count": 120,
+    "count": 119,
     "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
     "artifact_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
     "artifact_kind": "public-pypi-wheel",
     "status_counts": {
-      "COMPLETED": 109,
+      "COMPLETED": 108,
       "COMPLETED_PARTIAL": 11
     },
-    "valid_report_bundles": 120,
-    "findings": 1430,
-    "files_scanned": 152981,
+    "valid_report_bundles": 119,
+    "findings": 1429,
+    "files_scanned": 152295,
     "files_skipped": 12737,
     "new_extension_findings": 131,
     "new_extension_files_scanned": 38065,
@@ -472,14 +483,24 @@
       "tailscale",
       "golang-tools",
       "scikit-learn",
-      "python-poetry",
       "flatbuffers",
       "gimli"
     ],
-    "files_discovered": 165718,
-    "files_selected": 165718,
+    "files_discovered": 165032,
+    "files_selected": 165032,
     "new_cohort_111_120_findings": 301,
     "new_cohort_111_120_files_scanned": 11206,
-    "new_cohort_111_120_files_skipped": 0
+    "new_cohort_111_120_files_skipped": 0,
+    "manifest_rows_scanned": 120,
+    "duplicate_repository_commit_rows_excluded": 1,
+    "raw_valid_report_bundles": 120,
+    "severity_counts": {
+      "critical": 0,
+      "high": 132,
+      "medium": 1170,
+      "low": 23,
+      "info": 104,
+      "unknown": 0
+    }
   }
 }

@@ -1,8 +1,8 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-30T05:44:29Z",
+  "updated_at_utc": "2026-11-30T06:19:18Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "current_task_id": "P6-01",
+  "current_task_id": "FINAL-01",
   "tasks": [
     {
       "id": "P0-01",
@@ -353,7 +353,7 @@
     {
       "id": "P5-05",
       "priority": "P5",
-      "status": "COMPLETED",
+      "status": "PARTIAL",
       "title": "Extend passive cohort 110 to 120 with scientific Python, Swift, Go, Rust, and cross-language tooling repositories",
       "acceptance": [
         "10 public repositories with exact default-branch SHA pins",
@@ -368,9 +368,11 @@
         "target_new_repositories": 10,
         "valid_report_bundles": 20,
         "full_finding_object_pairs_matched": 10,
-        "scan_order_protocol": "Five RC1-first and five candidate-first"
+        "scan_order_protocol": "Five RC1-first and five candidate-first",
+        "unique_repository_commit_pairs": 9,
+        "duplicate_repository_commit_rows": 1
       },
-      "result": "Completed cohort 111-120. All 20 bundles passed JSON/schema/SARIF/text/provenance validation. All ten repository pairs have identical full finding objects, same file coverage, no scan-time limit, and no unexplained analyzer or project-identity difference."
+      "result": "Ten scan rows were frozen and all 20 bundles validated with exact pair equality, but a uniqueness audit found python-poetry and poetry were the same repository and SHA. Count nine distinct additions; one duplicate finding occurrence was excluded from aggregate and review-queue counts. No replacement was scanned."
     },
     {
       "id": "P6-02",
@@ -406,6 +408,21 @@
       ],
       "progress": {
         "status": "Completed six local-only synthetic protocol calls; four unique cases, two repeat pairs; evidence recorded in dolphin-protocol-followup.json."
+      }
+    },
+    {
+      "id": "FINAL-01",
+      "priority": "FINAL",
+      "status": "COMPLETED",
+      "title": "Complete final validation and campaign report",
+      "acceptance": [
+        "corrected unique-repository counts",
+        "final local checks recorded",
+        "latest PR checks recorded",
+        "no RC2 or stable release unless every gate passes"
+      ],
+      "progress": {
+        "status": "Final validation, corrected uniqueness accounting, report, and release decision recorded."
       }
     }
   ]

@@ -14,8 +14,8 @@
   "cohort_manifest": "cohort-120-manifest.json",
   "method": "Generated from exact candidate finding IDs and fingerprints for cohorts 101-120. Only repository, rule, severity, confidence, applicability, validation status, project identity, relative path, and line metadata are included. Source evidence and snippets are omitted. Each candidate object was verified identical to its paired RC1 object. Context labels are routing hints only and do not adjudicate findings.",
   "existing_pending_queue": 888,
-  "new_candidate_occurrences": 430,
-  "combined_pending_occurrences": 1318,
+  "new_candidate_occurrences": 429,
+  "combined_pending_occurrences": 1317,
   "canonical_human_adjudications": 0,
   "priority_order": [
     "Critical/high severity and FUSE-GHA-003",
@@ -24,18 +24,18 @@
     "Low, informational, unknown, and path-context routing hints"
   ],
   "records_by_priority_rank": {
-    "1": 15,
+    "1": 14,
     "3": 401,
     "4": 14
   },
   "records_by_priority_label": {
     "LOW_INFORMATION": 14,
-    "REVIEW_FIRST": 15,
+    "REVIEW_FIRST": 14,
     "REVIEW_NORMAL": 401
   },
   "records_by_rule": {
     "FUSE-GHA-002": 14,
-    "FUSE-GHA-003": 2,
+    "FUSE-GHA-003": 1,
     "FUSE-GHA-004": 1,
     "FUSE001": 397,
     "FUSE002": 8,
@@ -45,10 +45,10 @@
   "records_by_severity": {
     "high": 13,
     "info": 14,
-    "medium": 403
+    "medium": 402
   },
   "records_by_path_role": {
-    "CI_CONFIGURATION": 28,
+    "CI_CONFIGURATION": 27,
     "DOCUMENTATION": 2,
     "EXAMPLE": 15,
     "SOURCE_OR_CONFIGURATION": 262,
@@ -553,42 +553,6 @@
       "priority_rank": 1,
       "priority_label": "REVIEW_FIRST",
       "origin": "cohort110_addition",
-      "differential_classification": "NO_RC1_DIFFERENTIAL_FOR_THIS_CANDIDATE_OBJECT",
-      "provisional_disposition": "NEEDS_HUMAN_REVIEW",
-      "reason_human_review_needed": "Static source signals are not human-adjudicated; source context, build inclusion, runtime reachability, and deployment use remain unverified.",
-      "finding_evidence_copied": false,
-      "source_snippet_copied": false
-    },
-    {
-      "finding_id": "FUSE-GHA-003:.github/workflows/docs.yaml:51",
-      "fingerprint": "d00e99287b6427f765eb4a7c7dffef909d69b00995674d957225bba328c002c9",
-      "repository_id": "python-poetry",
-      "repository": "python-poetry/poetry",
-      "target_commit_sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
-      "cohort": "120",
-      "rule_id": "FUSE-GHA-003",
-      "severity": "medium",
-      "confidence": "high",
-      "applicability": "candidate",
-      "validation_status": "not-validated",
-      "file": ".github/workflows/docs.yaml",
-      "start_line": 51,
-      "end_line": 51,
-      "path_role": "CI_CONFIGURATION",
-      "project_identity": {
-        "primary_type": "unknown",
-        "subtype": null,
-        "confidence": "unknown",
-        "complete": false
-      },
-      "build_reference_evidence": "NOT_EVALUATED_BY_GENERIC_PROFILE",
-      "code_flow_available": false,
-      "reachability_status": "NOT_EVALUATED",
-      "same_rule_occurrences_in_repository": 1,
-      "correlation_group": "python-poetry:FUSE-GHA-003",
-      "priority_rank": 1,
-      "priority_label": "REVIEW_FIRST",
-      "origin": "cohort120_addition",
       "differential_classification": "NO_RC1_DIFFERENTIAL_FOR_THIS_CANDIDATE_OBJECT",
       "provisional_disposition": "NEEDS_HUMAN_REVIEW",
       "reason_human_review_needed": "Static source signals are not human-adjudicated; source context, build inclusion, runtime reachability, and deployment use remain unverified.",
@@ -15535,5 +15499,11 @@
       "finding_evidence_copied": false,
       "source_snippet_copied": false
     }
-  ]
+  ],
+  "uniqueness_correction": {
+    "excluded_duplicate_repository_id": "python-poetry",
+    "same_repository_as": "poetry",
+    "duplicate_candidate_occurrences_excluded": 1,
+    "correction_artifact": "cohort-120-uniqueness-correction.json"
+  }
 }
