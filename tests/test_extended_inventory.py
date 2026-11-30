@@ -238,6 +238,50 @@ class GitHubActionsTests(unittest.TestCase):
         self.assertIn("does not determine whether a later step executes", finding.explanation)
         self.assertEqual(14, finding.start_line)
 
+    def test_named_checkout_steps_with_sibling_with_mapping_are_recognized(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            workflows = root / ".github" / "workflows"
+            workflows.mkdir(parents=True)
+            checkout_sha = "0123456789abcdef0123456789abcdef01234567"
+            (workflows / "review.yml").write_text(
+                "name: review\n"
+                "on: pull_request_target\n"
+                "jobs:\n"
+                "  review:\n"
+                "    runs-on: ubuntu-latest\n"
+                "    steps:\n"
+                "      - name: Checkout pull request source\n"
+                f"        uses: actions/checkout@{checkout_sha}\n"
+                "        with:\n"
+                "          ref: ${{ github.event.pull_request.head.sha }}\n"
+                "      - name: Checkout fixed branch\n"
+                f"        uses: actions/checkout@{checkout_sha}\n"
+                "        with:\n"
+                "          ref: main\n",
+                encoding="utf-8",
+            )
+            (workflows / "ordinary-pr.yml").write_text(
+                "name: ordinary pull request\n"
+                "on: pull_request\n"
+                "jobs:\n"
+                "  test:\n"
+                "    runs-on: ubuntu-latest\n"
+                "    steps:\n"
+                "      - name: Checkout pull request source\n"
+                f"        uses: actions/checkout@{checkout_sha}\n"
+                "        with:\n"
+                "          ref: ${{ github.event.pull_request.head.sha }}\n",
+                encoding="utf-8",
+            )
+            inventory, findings = inspect_github_actions(root)
+
+        self.assertEqual("completed", inventory.status)
+        matching = [item for item in findings if item.rule_id == "FUSE-GHA-003"]
+        self.assertEqual(1, len(matching))
+        self.assertEqual(".github/workflows/review.yml", matching[0].file)
+        self.assertEqual(10, matching[0].start_line)
+
     def test_pull_request_target_inline_trigger_and_quoted_head_ref_are_recognized(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

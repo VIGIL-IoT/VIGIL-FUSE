@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from pathlib import PurePosixPath
 
 from ..model import Finding, SourceFile
-from .base import RuleDefinition
+from .base import RuleDefinition, RuleInputError
 
 
 _SOURCE_ATTRIBUTES = frozenset({"args", "form", "values", "query_params", "GET", "POST"})
@@ -172,7 +172,7 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
     try:
         tree = ast.parse(source.text)
     except (SyntaxError, ValueError, RecursionError):
-        raise ValueError("Python source could not be parsed") from None
+        raise RuleInputError("Python source could not be parsed") from None
     findings: dict[int, Finding] = {}
     _analyze_block(tree.body, set(), findings, source, rule)
     yield from (findings[line] for line in sorted(findings))

@@ -733,6 +733,7 @@ def scan(
     firmware_input_rejected = False
     rule_timeouts: dict[str, str] = {}
     rule_incomplete: dict[str, str] = {}
+    rule_input_errors: Counter[str] = Counter()
     rule_errors: dict[str, str] = {}
     disabled_after_error: set[str] = set()
     rule_finding_counts: Counter[str] = Counter()
@@ -844,6 +845,7 @@ def scan(
             findings.extend(execution.findings)
             rule_finding_counts.update(finding.rule_id for finding in execution.findings)
             rule_runs.update(execution.completed_rule_ids)
+            rule_input_errors.update(execution.input_errors)
             for rule_id, detail in execution.timed_out.items():
                 rule_timeouts.setdefault(rule_id, detail)
                 disabled_after_error.add(rule_id)
@@ -898,6 +900,7 @@ def scan(
                 platform_findings += len(execution.findings)
                 rule_finding_counts.update(finding.rule_id for finding in execution.findings)
                 rule_runs.update(execution.completed_rule_ids)
+                rule_input_errors.update(execution.input_errors)
                 for rule_id, detail in execution.timed_out.items():
                     rule_timeouts.setdefault(rule_id, detail)
                     disabled_after_error.add(rule_id)
@@ -923,6 +926,11 @@ def scan(
         rule_executor.close()
 
     native_findings_count = len(findings)
+    for rule_id, count in rule_input_errors.items():
+        rule_incomplete.setdefault(
+            rule_id,
+            f"{count} selected input(s) could not be parsed by this rule.",
+        )
     if event_tracker is not None and rtl_sources:
         event_tracker.plan_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")
         event_tracker.start_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")
@@ -967,7 +975,9 @@ def scan(
         else "One or more selected files were skipped; review coverage details."
         if skipped
         else "One or more isolated rules timed out or failed; review per-rule analyzer statuses."
-        if rule_timeouts or rule_incomplete or rule_errors
+        if rule_timeouts or rule_errors
+        else "One or more rules could not analyze every selected input; review per-rule coverage."
+        if rule_incomplete
         else "Native rules completed."
         if files_scanned and enabled_rules
         else "SBOM input is routed to inventory/advisory analyzers; native text rules were skipped."
@@ -1014,15 +1024,16 @@ def scan(
     if not sbom_too_large:
         rule_definition_by_id = {rule.id: rule for rule in enabled_rules}
         for rule_id, rule in rule_definition_by_id.items():
-            if rule_id in rule_timeouts:
-                rule_status: _AnalyzerStatusValue = "partial"
+            rule_status: _AnalyzerStatusValue
+            if rule_id in rule_errors:
+                rule_status = "failed"
+                detail = rule_errors[rule_id]
+            elif rule_id in rule_timeouts:
+                rule_status = "partial"
                 detail = rule_timeouts[rule_id]
             elif rule_id in rule_incomplete:
                 rule_status = "partial"
                 detail = rule_incomplete[rule_id]
-            elif rule_id in rule_errors:
-                rule_status = "failed"
-                detail = rule_errors[rule_id]
             elif rule_runs[rule_id]:
                 rule_status = "partial" if limits_reached or skipped else "completed"
                 detail = f"Evaluated {rule_runs[rule_id]} selected input(s)."

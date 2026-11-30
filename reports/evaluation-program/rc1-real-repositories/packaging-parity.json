@@ -1,0 +1,91 @@
+{
+  "schema_version": "rc1_packaging_parity_v1",
+  "status": "PASS",
+  "pypi_version": "0.6.0rc1",
+  "tag": "v0.6.0-rc1",
+  "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+  "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+  "sdist_sha256": "3b8d23cf277003a790391bc93870b17c47fe75e8c846e235ea790afffe1f36a0",
+  "comparison_scope": "Tracked src/vigil_fuse package files at the immutable RC tag compared byte-for-byte with the installed public PyPI wheel and the public PyPI source distribution.",
+  "wheel": {
+    "tag_package_files": 171,
+    "wheel_package_files": 171,
+    "matched_files": 171,
+    "missing_from_wheel": [],
+    "extra_in_wheel": [],
+    "content_mismatches": []
+  },
+  "sdist": {
+    "tag_package_files": 171,
+    "sdist_package_files": 171,
+    "matched_files": 171,
+    "missing_from_sdist": [],
+    "extra_in_sdist": [],
+    "content_mismatches": []
+  },
+  "report_schema": {
+    "version": "1.15",
+    "tag_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "wheel_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "identical": true
+  },
+  "limitations": [
+    "This compares packaged Python and JSON source files, not platform-specific wheels or behavior under every Python version.",
+    "No target repository build or execution was performed."
+  ],
+  "behavioral_subset": {
+    "status": "PASS",
+    "repository": "PyCQA/bandit",
+    "repository_commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+    "configuration": "generic passive scan; optional analyzers disabled; network disabled; 300 second scan cap",
+    "public_pypi": {
+      "version": "0.6.0rc1",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "finding_count": 33,
+      "finding_identity_sha256": "2578e31340693a5e0c0e3e94f35f2ff6ddb0cbf9f29d72fef22629c408053a88",
+      "input_manifest_sha256": "46d253b217f93fa93caf60d94e1a3f9c2a116f77f6b29f57a7a54023e769856c",
+      "report_validity": {
+        "json_parses": true,
+        "json_schema_valid": true,
+        "sarif_parses": true,
+        "sarif_structure_valid": true,
+        "text_valid": true,
+        "provenance_parses": true,
+        "schema_error_count": 0,
+        "schema_error_paths": []
+      }
+    },
+    "tagged_source": {
+      "tag": "v0.6.0-rc1",
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "version": "0.6.0rc1",
+      "finding_count": 33,
+      "finding_identity_sha256": "2578e31340693a5e0c0e3e94f35f2ff6ddb0cbf9f29d72fef22629c408053a88",
+      "input_manifest_sha256": "46d253b217f93fa93caf60d94e1a3f9c2a116f77f6b29f57a7a54023e769856c",
+      "report_validity": {
+        "json_parses": true,
+        "json_schema_valid": true,
+        "sarif_parses": true,
+        "sarif_structure_valid": true,
+        "text_valid": true,
+        "provenance_parses": true,
+        "schema_error_count": 0,
+        "schema_error_paths": []
+      }
+    },
+    "comparisons": {
+      "findings_equal_in_order": true,
+      "summary_equal": true,
+      "coverage_equal": true,
+      "project_identity_equal": true,
+      "target_equal": true,
+      "input_manifest_sha256_equal": true,
+      "sarif_results_equal": true,
+      "both_report_bundles_valid": true
+    },
+    "limitations": [
+      "One target repository and one Python 3.14.7 Windows host were compared.",
+      "This complements byte parity for the packaged src/vigil_fuse files; it does not cover every platform or runtime environment."
+    ]
+  }
+}

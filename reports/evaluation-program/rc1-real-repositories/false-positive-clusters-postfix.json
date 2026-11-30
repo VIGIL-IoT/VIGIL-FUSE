@@ -1,0 +1,167 @@
+{
+  "schema_version": "vigil_fuse_provisional_signal_clusters_v1",
+  "build": {
+    "version": "0.6.0rc1",
+    "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+    "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "distribution": "unpublished local wheel built from exact PR head"
+  },
+  "source": "human-review-priority-postfix-additions.json",
+  "review_status": "UNADJUDICATED_PATH_CONTEXT_ONLY",
+  "claim_boundary": "Path names are used only to route human review. A test, fixture, example, vendor, or generated path does not prove a false positive and no source content was inspected.",
+  "new_occurrences": 362,
+  "clusters_by_rule": {
+    "FUSE-GHA-002": {
+      "occurrences": 9,
+      "path_context_counts": {
+        "other_path": 9
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE-GHA-003": {
+      "occurrences": 1,
+      "path_context_counts": {
+        "other_path": 1
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE-SW001": {
+      "occurrences": 37,
+      "path_context_counts": {
+        "example_or_sample_path": 24,
+        "other_path": 12,
+        "test_path": 1
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE-SW002": {
+      "occurrences": 5,
+      "path_context_counts": {
+        "other_path": 5
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE-SW003": {
+      "occurrences": 1,
+      "path_context_counts": {
+        "example_or_sample_path": 1
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE001": {
+      "occurrences": 268,
+      "path_context_counts": {
+        "documentation_path": 1,
+        "example_or_sample_path": 12,
+        "fixture_path": 8,
+        "other_path": 180,
+        "test_path": 67
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE002": {
+      "occurrences": 32,
+      "path_context_counts": {
+        "example_or_sample_path": 4,
+        "other_path": 28
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    },
+    "FUSE003": {
+      "occurrences": 9,
+      "path_context_counts": {
+        "other_path": 9
+      },
+      "disposition": "NEEDS_HUMAN_REVIEW"
+    }
+  },
+  "repository_context": {
+    "actionlint": {
+      "other_path": 5
+    },
+    "actions-checkout": {
+      "other_path": 2
+    },
+    "astroid": {
+      "other_path": 5
+    },
+    "bandit": {
+      "example_or_sample_path": 25
+    },
+    "black": {
+      "other_path": 2
+    },
+    "c-ares": {
+      "other_path": 2
+    },
+    "contiki-ng": {
+      "example_or_sample_path": 4,
+      "other_path": 3
+    },
+    "esphome": {
+      "fixture_path": 8,
+      "other_path": 1,
+      "test_path": 30
+    },
+    "gitleaks": {
+      "other_path": 117
+    },
+    "jinja": {
+      "example_or_sample_path": 1,
+      "other_path": 33,
+      "test_path": 1
+    },
+    "junit-framework": {
+      "documentation_path": 1
+    },
+    "libssh2": {
+      "other_path": 11
+    },
+    "mcuboot": {
+      "example_or_sample_path": 2,
+      "other_path": 20
+    },
+    "meson": {
+      "other_path": 9
+    },
+    "mypy": {
+      "other_path": 8,
+      "test_path": 1
+    },
+    "parso": {
+      "other_path": 3,
+      "test_path": 1
+    },
+    "pylint": {
+      "other_path": 1,
+      "test_path": 4
+    },
+    "pytest": {
+      "other_path": 2
+    },
+    "riot": {
+      "test_path": 3
+    },
+    "rust-analyzer": {
+      "other_path": 1
+    },
+    "serde-json": {
+      "other_path": 1
+    },
+    "sqlalchemy": {
+      "example_or_sample_path": 9,
+      "other_path": 16,
+      "test_path": 26
+    },
+    "sveltekit": {
+      "other_path": 2,
+      "test_path": 2
+    }
+  },
+  "limitations": [
+    "No source text, secret-like value, or evidence field was copied.",
+    "No false-positive rate or field accuracy metric is computed."
+  ]
+}

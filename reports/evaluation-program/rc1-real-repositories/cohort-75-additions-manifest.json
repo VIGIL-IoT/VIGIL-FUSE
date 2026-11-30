@@ -1,0 +1,456 @@
+{
+  "schema_version": "vigil_fuse_cohort_75_additions_manifest_v1",
+  "campaign": "FUSE 0.6 RC1 and PR30 candidate passive scan of 20 new repositories",
+  "status": "FROZEN_FOR_SCAN",
+  "frozen_at_utc": "2026-11-30T00:42:31Z",
+  "cohort_totals": {
+    "new_repositories": 20,
+    "unique_campaign_repositories_after_completion": 75
+  },
+  "claim_boundary": "Purposive static repository signals only. The cohort is not independently adjudicated and supports no field accuracy or vulnerability prevalence claim.",
+  "selection_protocol": {
+    "repository_visibility": "public",
+    "unique_repositories": 75,
+    "frozen_default_branch_commit_before_scan": true,
+    "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint",
+    "metadata_observed_at_utc": "2026-11-30T00:42:31Z",
+    "clone_size_limit_kb": 200000,
+    "licenses": "OSI or otherwise recognized open-source license reported by GitHub; every new repository has a SPDX identifier",
+    "do_not_build_or_execute_targets": true,
+    "do_not_run_target_scripts_or_fuzzers": true,
+    "do_not_probe_remote_services": true,
+    "do_not_contact_owners": true,
+    "target_repository_count": 20
+  },
+  "builds": {
+    "RC1": {
+      "version": "0.6.0rc1",
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+    },
+    "PR30_CANDIDATE": {
+      "version": "0.6.0rc1",
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+    }
+  },
+  "execution_safety": {
+    "mode": "PASSIVE_STATIC_SOURCE_AND_CONFIGURATION_ANALYSIS",
+    "target_builds_executed": false,
+    "target_scripts_executed": false,
+    "target_runtime_executed": false,
+    "target_fuzzers_executed": false,
+    "remote_services_probed": false,
+    "network_during_scan": false,
+    "repository_owner_contacted": false,
+    "raw_reports_location": "External campaign directory; tracked summaries exclude source snippets and evidence values."
+  },
+  "scan_profile": {
+    "profile": "generic",
+    "reasoning": false,
+    "sbom": false,
+    "vulnerabilities": false,
+    "firmware": false,
+    "ghidra": false,
+    "git_history": false,
+    "semgrep": false,
+    "codeql": false,
+    "iac": false,
+    "trivy_secrets": false,
+    "network_policy": "offline; no-network enforced",
+    "max_scan_seconds": 300,
+    "outer_process_timeout_seconds": 360,
+    "output_format": "JSON, SARIF, and text report bundle"
+  },
+  "repositories": [
+    {
+      "id": "sqlalchemy",
+      "repository": "sqlalchemy/sqlalchemy",
+      "repository_url": "https://github.com/sqlalchemy/sqlalchemy",
+      "commit_sha": "6c517d6f07eb5a11b463ba51a7d8f638a696ec91",
+      "default_branch": "main",
+      "clone_size_kb": 104527,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "database access",
+        "test suite"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Python database toolkit and SQL query construction",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "libuv",
+      "repository": "libuv/libuv",
+      "repository_url": "https://github.com/libuv/libuv",
+      "commit_sha": "de4c8602d54255c4e7f3fa91dd6f44b682679724",
+      "default_branch": "v1.x",
+      "clone_size_kb": 18425,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "CMake",
+        "platform-specific code"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Cross-platform C asynchronous I/O library",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "contiki-ng",
+      "repository": "contiki-ng/contiki-ng",
+      "repository_url": "https://github.com/contiki-ng/contiki-ng",
+      "commit_sha": "839ecdc0b25dc3002b51fb92c71ddccf3719e2f4",
+      "default_branch": "develop",
+      "clone_size_kb": 84978,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "embedded",
+        "RTOS"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Embedded IoT operating system",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "bytes",
+      "repository": "tokio-rs/bytes",
+      "repository_url": "https://github.com/tokio-rs/bytes",
+      "commit_sha": "67edc2b999d669eb4f471aff576e213dbcb58871",
+      "default_branch": "master",
+      "clone_size_kb": 3132,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Rust",
+      "secondary_categories": [
+        "Cargo workspace"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Rust byte buffer utility crate",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "junit-framework",
+      "repository": "junit-team/junit-framework",
+      "repository_url": "https://github.com/junit-team/junit-framework",
+      "commit_sha": "5f34d9b462689e61f5fa4a654e250da175dccb59",
+      "default_branch": "main",
+      "clone_size_kb": 45295,
+      "license": "EPL-2.0",
+      "profile": "generic",
+      "primary_category": "Java",
+      "secondary_categories": [
+        "Gradle",
+        "test fixtures"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Java unit testing framework",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "sveltekit",
+      "repository": "sveltejs/kit",
+      "repository_url": "https://github.com/sveltejs/kit",
+      "commit_sha": "cc9f767c505d50609bc40fd8c4a09795d5111a01",
+      "default_branch": "main",
+      "clone_size_kb": 47222,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "TypeScript",
+      "secondary_categories": [
+        "JavaScript",
+        "monorepo"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Svelte application framework",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "actionlint",
+      "repository": "rhysd/actionlint",
+      "repository_url": "https://github.com/rhysd/actionlint",
+      "commit_sha": "011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7",
+      "default_branch": "main",
+      "clone_size_kb": 79676,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "GitHub Actions",
+        "workflow fixtures"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "GitHub Actions workflow linter",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "gitleaks",
+      "repository": "gitleaks/gitleaks",
+      "repository_url": "https://github.com/gitleaks/gitleaks",
+      "commit_sha": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "default_branch": "master",
+      "clone_size_kb": 5653,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "GitHub Actions",
+        "configuration"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Secret detection scanner",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "mcuboot",
+      "repository": "mcu-tools/mcuboot",
+      "repository_url": "https://github.com/mcu-tools/mcuboot",
+      "commit_sha": "e78d55046bc3a62dcc74ede71ac389019f9d5a3d",
+      "default_branch": "main",
+      "clone_size_kb": 8352,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "embedded",
+        "Zephyr"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Secure bootloader for microcontroller systems",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "rust-analyzer",
+      "repository": "rust-analyzer/rust-analyzer",
+      "repository_url": "https://github.com/rust-analyzer/rust-analyzer",
+      "commit_sha": "ba291236b586462d48adc87b4744e1499f68212b",
+      "default_branch": "master",
+      "clone_size_kb": 127715,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Rust",
+      "secondary_categories": [
+        "Cargo workspace",
+        "parser tests"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Rust language server and compiler tooling",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "pytest",
+      "repository": "pytest-dev/pytest",
+      "repository_url": "https://github.com/pytest-dev/pytest",
+      "commit_sha": "f8229198459edd2083b38436fce6ba54eb30d826",
+      "default_branch": "main",
+      "clone_size_kb": 43247,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "test suite",
+        "packaging"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Python testing framework",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "jinja",
+      "repository": "pallets/jinja",
+      "repository_url": "https://github.com/pallets/jinja",
+      "commit_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+      "default_branch": "main",
+      "clone_size_kb": 6934,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "template parser",
+        "test suite"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Python template engine",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "meson",
+      "repository": "mesonbuild/meson",
+      "repository_url": "https://github.com/mesonbuild/meson",
+      "commit_sha": "9a14260092867a55fca1d11c50d268ac0de5490b",
+      "default_branch": "master",
+      "clone_size_kb": 50323,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "C/C++",
+        "build configuration"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Build system for native projects",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "google-benchmark",
+      "repository": "google/benchmark",
+      "repository_url": "https://github.com/google/benchmark",
+      "commit_sha": "48ece68f18fff770e873d398d58bd27afe15ea7e",
+      "default_branch": "main",
+      "clone_size_kb": 3755,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "C++",
+      "secondary_categories": [
+        "CMake",
+        "test suite"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "C++ microbenchmark library",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "actions-checkout",
+      "repository": "actions/checkout",
+      "repository_url": "https://github.com/actions/checkout",
+      "commit_sha": "f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a",
+      "default_branch": "main",
+      "clone_size_kb": 6682,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "TypeScript",
+      "secondary_categories": [
+        "GitHub Actions",
+        "workflow configuration"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "GitHub Actions repository checkout action",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "gorilla-websocket",
+      "repository": "gorilla/websocket",
+      "repository_url": "https://github.com/gorilla/websocket",
+      "commit_sha": "e064f32e3674d9d79a8fd417b5bc06fa5c6cad8f",
+      "default_branch": "main",
+      "clone_size_kb": 436,
+      "license": "BSD-2-Clause",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "network protocol library",
+        "test suite"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Go WebSocket implementation",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "serde-json",
+      "repository": "serde-rs/json",
+      "repository_url": "https://github.com/serde-rs/json",
+      "commit_sha": "f51fa15a7015c7d02817a46d2db44c899a0016e8",
+      "default_branch": "master",
+      "clone_size_kb": 3139,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Rust",
+      "secondary_categories": [
+        "Cargo workspace",
+        "parser tests"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Rust JSON serialization and parsing library",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "vite",
+      "repository": "vitejs/vite",
+      "repository_url": "https://github.com/vitejs/vite",
+      "commit_sha": "7d0c054f41ba1107a1d7d9ddae23930d9d6b4f8e",
+      "default_branch": "main",
+      "clone_size_kb": 78370,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "TypeScript",
+      "secondary_categories": [
+        "JavaScript",
+        "monorepo"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Frontend development server and bundler",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "c-ares",
+      "repository": "c-ares/c-ares",
+      "repository_url": "https://github.com/c-ares/c-ares",
+      "commit_sha": "80116649066cd51f4d0d3a53c834163e3c015256",
+      "default_branch": "main",
+      "clone_size_kb": 10873,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "CMake",
+        "network protocol library"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "Asynchronous DNS library in C",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    },
+    {
+      "id": "libssh2",
+      "repository": "libssh2/libssh2",
+      "repository_url": "https://github.com/libssh2/libssh2",
+      "commit_sha": "dd1546700d0ed8ff7138bc1ccc288286fb3ab2b4",
+      "default_branch": "master",
+      "clone_size_kb": 8946,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "CMake",
+        "network protocol library"
+      ],
+      "selection_cohort": "new_20",
+      "selection_note": "SSH2 client-side library in C",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint, frozen on 2026-11-30 UTC"
+    }
+  ],
+  "release_candidate": {
+    "package": "vigil-fuse",
+    "pypi_version": "0.6.0rc1",
+    "pypi_index": "https://pypi.org/simple",
+    "tag": "v0.6.0-rc1",
+    "tag_object": "d719726cdf6f8426159c7a50d2e0c333fe50c2bb",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "wheel_filename": "vigil_fuse-0.6.0rc1-py3-none-any.whl",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+    "sdist_filename": "vigil_fuse-0.6.0rc1.tar.gz",
+    "sdist_sha256": "3b8d23cf277003a790391bc93870b17c47fe75e8c846e235ea790afffe1f36a0",
+    "report_schema_version": "1.15",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "report_schema_source": "Schema bundled in the public PyPI wheel; current main has different schema bytes and is not used to validate RC1 results.",
+    "schema_validator": "jsonschema 4.26.0",
+    "version_verified": true,
+    "pip_check": "passed",
+    "wheel_hash_verified_against_pypi": true,
+    "sdist_hash_verified_against_pypi": true
+  },
+  "candidate_release": {
+    "version": "0.6.0rc1",
+    "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+    "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+  }
+}
