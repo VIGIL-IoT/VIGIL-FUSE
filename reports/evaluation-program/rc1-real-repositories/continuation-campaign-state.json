@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-30T04:04:22Z",
-  "current_build_under_test": "RC1 and PR30 candidate 755c01a. Five exact pinned cross-build repeat pairs completed with object-identical findings; three reverse-order pairs show similar runtimes after the first scan. Freezing a final 10-repository extension.",
+  "last_checkpoint_utc": "2026-11-30T04:14:27Z",
+  "current_build_under_test": "RC1 and PR30 candidate 755c01a; 110 unique repositories frozen, with 100 scanned per build and final 10 queued under a balanced first-scan order.",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -33,11 +33,11 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "17990187b3608ee34f8e6e51f6a9fae3637ae235",
+    "head_commit": "36682510f725054de4adead6b17587a7df9c6bd1",
     "last_checked_merge_state": "BLOCKED_BY_REQUIRED_PATH_AUDIT",
-    "last_checked_hosted_checks": "31 hosted checks succeeded; both Quality, self-scan, and coverage jobs failed only at required full-history path audit on historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220. PR remains open and unmerged.",
+    "last_checked_hosted_checks": "31 hosted checks succeeded; both Quality, self-scan, and coverage jobs failed on required full-history path audit, which detects historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220 from commit af8f882. PR remains open and unmerged.",
     "merged": false,
-    "last_checked_at_utc": "2026-11-30T04:04:22Z",
+    "last_checked_at_utc": "2026-11-30T04:14:27Z",
     "mergeable": "MERGEABLE"
   },
   "completed_tasks": [
@@ -81,12 +81,13 @@
     "Repeated five pinned cohort repositories on exact RC1 and candidate artifacts: all 26 reports valid; finding objects were unchanged within and between builds; repeated partial statuses and analyzer states matched.",
     "Ran three counterbalanced RC1-first then candidate performance pairs on Prettier, Mynewt Core, and Cargo. Runtime and native-rule timings were close in reverse order, strongly supporting a scan-order or cache effect; host cause is not proven."
   ],
-  "running_task": "P5-04 Freeze and passively scan a final 10-repository cross-ecosystem extension on both RC1 and candidate with balanced scan order.",
+  "running_task": "P5-04 Passively scan the final 10 pinned repositories on RC1 and PR30 candidate in balanced order.",
   "pending_tasks": [
-    "Freeze a final 10 public permissive repositories at exact default-branch SHAs and scan passively with both verified builds.",
-    "Compare finding objects, report validity, coverage and runtimes; retain balanced scan order and identity-budget limitations.",
-    "Refresh PR #30 hosted checks after the next checkpoint; do not rewrite history or bypass required checks.",
-    "Prepare the final campaign report near 2026-11-30T06:19:10Z; stable 0.6.0 remains prohibited."
+    "Passively scan the five RC1-first repositories with RC1 and candidate 755c01a.",
+    "Passively scan the five candidate-first repositories with candidate 755c01a and RC1.",
+    "Validate all 20 final-cohort report bundles; compare finding objects, coverage, analyzer states, and runtime.",
+    "Refresh PR #30 hosted checks after final checkpoint; preserve open status while required checks fail.",
+    "Prepare final campaign report near 2026-11-30T06:19:10Z; stable 0.6.0 remains prohibited."
   ],
   "repositories_baselined": 100,
   "repositories_candidate_scanned": {
@@ -257,7 +258,10 @@
     "dynamic_evidence_validation": "reports/evaluation-program/rc1-real-repositories/controlled-dynamic-evidence-postfix.json",
     "historical_pairs_postfix": "reports/evaluation-program/rc1-real-repositories/historical-supported-pairs-postfix.json",
     "cohort_100_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-100-manifest.json",
-    "cohort_100_additions_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-100-additions-manifest.json"
+    "cohort_100_additions_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-100-additions-manifest.json",
+    "cohort_110_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-110-manifest.json",
+    "cohort_110_scan_order": "reports/evaluation-program/rc1-real-repositories/cohort-110-scan-order.json",
+    "cohort_110_selection_validation": "reports/evaluation-program/rc1-real-repositories/cohort-110-selection-validation.json"
   },
   "release_blockers": [
     {
@@ -280,7 +284,7 @@
       "COMPLETED": 5
     }
   },
-  "repositories_selected": 100,
+  "repositories_selected": 110,
   "repeat_validation": {
     "artifact": "cohort-100-repeat-validation.json",
     "repositories": 5,

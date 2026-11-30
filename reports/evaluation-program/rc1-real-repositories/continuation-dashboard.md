@@ -58,3 +58,10 @@ The review queue contains 888 unadjudicated occurrences: 692 previously pending 
 - `human-review-priority-cohort100-additions.json`
 - `continuation-campaign-state.json`
 - `continuation-work-queue.json`
+
+## Final 10-repository extension frozen
+
+Updated: 2026-11-30T04:14:27Z
+
+The cohort is frozen at 110 unique public repositories. The final ten were checked against GitHub public REST metadata and exact default-branch commit endpoints. All are unarchived, have explicit SPDX licenses, and are below the 200,000 KB selection cap. Five are assigned RC1-first and five candidate-first; all scans remain passive and offline. No final-extension scans have completed yet.
+Frozen artifacts: `cohort-110-manifest.json`, `cohort-110-scan-order.json`, `cohort-110-selection-validation.json`.

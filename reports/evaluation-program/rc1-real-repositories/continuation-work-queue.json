@@ -1,6 +1,6 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-30T04:04:22Z",
+  "updated_at_utc": "2026-11-30T04:14:27Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
   "current_task_id": "P5-04",
   "tasks": [
@@ -351,13 +351,14 @@
         "report integrity and explicit claim boundaries"
       ],
       "progress": {
-        "new_repositories_frozen": 0,
+        "new_repositories_frozen": 10,
         "new_repositories_scanned_rc1": 0,
         "new_repositories_scanned_candidate": 0,
         "target_new_repositories": 10,
-        "scan_order_protocol": "balance RC1-first and candidate-first across targets"
+        "frozen_unique_cohort": 110,
+        "scan_order_protocol": "Five RC1-first and five candidate-first; exact same commit pins per pair"
       },
-      "result": "Selecting a final 10-repository permissive cross-ecosystem extension with exact default-branch SHA pins. Scans remain passive, with no target builds or scripts."
+      "result": "Final 10 frozen at exact public default-branch SHAs. All are unarchived, explicitly licensed, and no larger than 155643 KB. Balanced passive scans are queued; no target code execution."
     }
   ]
 }
