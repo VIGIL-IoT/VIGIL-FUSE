@@ -1,0 +1,1144 @@
+{
+  "schema_version": "vigil_fuse_cohort_100_validation_v1",
+  "status": "COMPLETE_WITH_RUNTIME_SENSITIVITY_AND_RELEASE_BLOCKER",
+  "manifest": "cohort-100-manifest.json",
+  "claim_boundary": "Purposive passive static scans of pinned public source. The cohort is unadjudicated and supports no field precision, recall, vulnerability prevalence, or general accuracy claim.",
+  "safety": {
+    "mode": "PASSIVE_STATIC_SOURCE_AND_CONFIGURATION_ANALYSIS",
+    "target_builds_executed": false,
+    "target_scripts_executed": false,
+    "target_runtime_executed": false,
+    "target_fuzzers_executed": false,
+    "remote_services_probed": false,
+    "network_during_scan": false,
+    "repository_owner_contacted": false,
+    "raw_reports_location": "External campaign directory; tracked summaries exclude source snippets and evidence values."
+  },
+  "builds": {
+    "RC1": {
+      "version": "0.6.0rc1",
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+      "distribution": "immutable published PyPI RC1"
+    },
+    "PR30_CANDIDATE": {
+      "version": "0.6.0rc1",
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+      "distribution": "unpublished exact-source candidate wheel"
+    }
+  },
+  "cohort": {
+    "unique_pinned_repositories": 100,
+    "original_baseline": 50,
+    "parser_stress_extension": 5,
+    "new_diverse_extension_before_last25": 20,
+    "new_extension": 25,
+    "all_target_commits_match_manifest": true
+  },
+  "primary_aggregates": {
+    "RC1": {
+      "repositories": 100,
+      "statuses": {
+        "COMPLETED": 90,
+        "COMPLETED_PARTIAL": 10
+      },
+      "findings": 998,
+      "files_discovered": 107287,
+      "files_selected": 107287,
+      "files_scanned": 103710,
+      "files_skipped": 3577,
+      "source_bytes_read": 686265962,
+      "findings_by_severity": {
+        "critical": 0,
+        "high": 119,
+        "medium": 766,
+        "low": 23,
+        "info": 90,
+        "unknown": 0
+      },
+      "findings_by_rule": {
+        "FUSE-GHA-002": 90,
+        "FUSE-SW002": 23,
+        "FUSE001": 694,
+        "FUSE003": 64,
+        "FUSE004": 20,
+        "FUSE-SW001": 48,
+        "FUSE002": 55,
+        "FUSE-SW003": 3,
+        "FUSE-GHA-003": 1
+      },
+      "findings_by_analyzer": {
+        "fuse-native": 907,
+        "github-actions-static": 91
+      },
+      "timeouts": 0,
+      "valid_report_bundles": 100
+    },
+    "PR30_CANDIDATE": {
+      "repositories": 100,
+      "statuses": {
+        "COMPLETED": 90,
+        "COMPLETED_PARTIAL": 10
+      },
+      "findings": 1029,
+      "files_discovered": 107314,
+      "files_selected": 107314,
+      "files_scanned": 106210,
+      "files_skipped": 1104,
+      "source_bytes_read": 695155630,
+      "findings_by_severity": {
+        "critical": 0,
+        "high": 119,
+        "medium": 797,
+        "low": 23,
+        "info": 90,
+        "unknown": 0
+      },
+      "findings_by_rule": {
+        "FUSE001": 699,
+        "FUSE-SW003": 4,
+        "FUSE003": 64,
+        "FUSE-GHA-002": 90,
+        "FUSE-SW001": 72,
+        "FUSE002": 55,
+        "FUSE004": 20,
+        "FUSE-SW002": 23,
+        "FUSE-GHA-003": 2
+      },
+      "findings_by_analyzer": {
+        "fuse-native": 937,
+        "github-actions-static": 92
+      },
+      "timeouts": 0,
+      "valid_report_bundles": 100
+    }
+  },
+  "report_integrity": {
+    "RC1_valid_bundles": 100,
+    "candidate_valid_bundles": 100,
+    "required_bundle_parts": [
+      "JSON",
+      "schema",
+      "SARIF",
+      "text",
+      "provenance"
+    ],
+    "invalid_bundles": 0,
+    "outer_timeouts": 0
+  },
+  "differential": {
+    "original_75_prior_exact_object_comparison": {
+      "artifact": "cohort-75-validation.json",
+      "rc1_findings": 802,
+      "candidate_findings": 869,
+      "added": 67,
+      "removed": 0,
+      "changed_common": 0,
+      "scope": "Earlier first-valid candidate attempts on the same first 75 pinned repositories. Preserved as a separate immutable comparison."
+    },
+    "new_25_exact_object_comparison": {
+      "repositories": 25,
+      "findings_compared": 196,
+      "per_repository": {
+        "arduinocore-api": {
+          "finding_count": 2,
+          "added": 0,
+          "removed": 0,
+          "common": 2,
+          "changed_common": 0
+        },
+        "bat": {
+          "finding_count": 3,
+          "added": 0,
+          "removed": 0,
+          "common": 3,
+          "changed_common": 0
+        },
+        "cargo": {
+          "finding_count": 4,
+          "added": 0,
+          "removed": 0,
+          "common": 4,
+          "changed_common": 0
+        },
+        "click": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "client-golang": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "cobra": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "fiber": {
+          "finding_count": 50,
+          "added": 0,
+          "removed": 0,
+          "common": 50,
+          "changed_common": 0
+        },
+        "fsnotify": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "gin": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "go-cmp": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "gopacket": {
+          "finding_count": 25,
+          "added": 0,
+          "removed": 0,
+          "common": 25,
+          "changed_common": 0
+        },
+        "hcl": {
+          "finding_count": 3,
+          "added": 0,
+          "removed": 0,
+          "common": 3,
+          "changed_common": 0
+        },
+        "mynewt-core": {
+          "finding_count": 4,
+          "added": 0,
+          "removed": 0,
+          "common": 4,
+          "changed_common": 0
+        },
+        "nats-go": {
+          "finding_count": 10,
+          "added": 0,
+          "removed": 0,
+          "common": 10,
+          "changed_common": 0
+        },
+        "platform-ststm32": {
+          "finding_count": 3,
+          "added": 0,
+          "removed": 0,
+          "common": 3,
+          "changed_common": 0
+        },
+        "pluggy": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "prettier": {
+          "finding_count": 1,
+          "added": 0,
+          "removed": 0,
+          "common": 1,
+          "changed_common": 0
+        },
+        "regex": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "sqlfluff": {
+          "finding_count": 8,
+          "added": 0,
+          "removed": 0,
+          "common": 8,
+          "changed_common": 0
+        },
+        "tailwindcss": {
+          "finding_count": 0,
+          "added": 0,
+          "removed": 0,
+          "common": 0,
+          "changed_common": 0
+        },
+        "tornado": {
+          "finding_count": 35,
+          "added": 0,
+          "removed": 0,
+          "common": 35,
+          "changed_common": 0
+        },
+        "undici": {
+          "finding_count": 7,
+          "added": 0,
+          "removed": 0,
+          "common": 7,
+          "changed_common": 0
+        },
+        "wabt": {
+          "finding_count": 2,
+          "added": 0,
+          "removed": 0,
+          "common": 2,
+          "changed_common": 0
+        },
+        "workerd": {
+          "finding_count": 38,
+          "added": 0,
+          "removed": 0,
+          "common": 38,
+          "changed_common": 0
+        },
+        "zmk": {
+          "finding_count": 1,
+          "added": 0,
+          "removed": 0,
+          "common": 1,
+          "changed_common": 0
+        }
+      },
+      "added": 0,
+      "removed": 0,
+      "changed_common": 0
+    },
+    "current_100_primary": {
+      "rc1_findings": 998,
+      "candidate_findings": 1029,
+      "net_added": 31,
+      "removed": 0,
+      "changed_common": 0,
+      "coverage_status_counts_equal": true,
+      "esphome_current_primary_vs_immutable_rc1_first_valid": {
+        "added": 3,
+        "removed": 0,
+        "common": 35,
+        "changed_common": 0
+      },
+      "derivation": "The prior exact 75-repository comparison had 67 additions. The new 25 repositories have 0 additions/removals/changes by full finding-object comparison. The current ESPHome candidate primary report has 3 additions, 0 removals, and 0 changed common objects versus the immutable RC1 first-valid ESPHome report. Current full-cohort aggregate is 31 findings higher (1029 vs 998); run-to-run ESPHome coverage variance is separately disclosed."
+    }
+  },
+  "esphome_runtime_sensitivity": {
+    "max_scan_seconds": 300,
+    "candidate_primary": {
+      "status": "COMPLETED_PARTIAL",
+      "runtime_seconds": 302.39,
+      "files_scanned": 12940,
+      "files_skipped": 1087,
+      "findings": 38,
+      "limits_reached": [
+        "scan-time"
+      ]
+    },
+    "rc1_first_valid": {
+      "status": "COMPLETED_PARTIAL",
+      "runtime_seconds": 301.0,
+      "files_scanned": 12346,
+      "files_skipped": 1681,
+      "findings": 35,
+      "limits_reached": [
+        "scan-time"
+      ]
+    },
+    "rc1_paired_repeat": {
+      "status": "COMPLETED_PARTIAL",
+      "runtime_seconds": 302.33,
+      "files_scanned": 13571,
+      "files_skipped": 456,
+      "findings": 41,
+      "limits_reached": [
+        "scan-time"
+      ]
+    },
+    "candidate_paired_repeat": {
+      "status": "COMPLETED",
+      "runtime_seconds": 45.72,
+      "files_scanned": 14027,
+      "files_skipped": 0,
+      "findings": 74,
+      "limits_reached": []
+    },
+    "candidate_retry_vs_rc1_first_valid": {
+      "added": 39,
+      "removed": 0,
+      "common": 35,
+      "changed_common": 0
+    },
+    "candidate_retry_vs_rc1_paired_partial_repeat": {
+      "added": 33,
+      "removed": 0,
+      "common": 41,
+      "changed_common": 0
+    },
+    "candidate_retry_vs_rc1_completed_repeat_73_findings": {
+      "added": 1,
+      "removed": 0,
+      "common": 73,
+      "changed_common": 0
+    },
+    "candidate_full_cohort_if_retry_substituted": {
+      "findings": 1065,
+      "status_counts": {
+        "COMPLETED": 91,
+        "COMPLETED_PARTIAL": 9
+      },
+      "added_vs_rc1_100": 67,
+      "note": "Supplemental completed-scan sensitivity only. The primary first-valid result remains unchanged."
+    },
+    "interpretation": "The scan-time cap produces meaningful coverage variability on ESPHome for both builds. In the current paired attempt, RC1 hit the cap at 41 findings while candidate completed at 74. A separate completed RC1 retry had 73 findings; the candidate completion retry preserves those 73 full finding objects and adds one. Retries remain supplemental and do not replace first-valid primary scans.",
+    "rc1_completed_repeat_73_findings": {
+      "status": "COMPLETED",
+      "runtime_seconds": 65.0,
+      "files_scanned": 14027,
+      "files_skipped": 0,
+      "findings": 73,
+      "limits_reached": [],
+      "source_report": "external campaign workspace reports/esphome-attempt-02/findings.json"
+    }
+  },
+  "partial_coverage": {
+    "candidate_partial_count": 10,
+    "rc1_partial_count": 10,
+    "candidate_partial_repositories": [
+      {
+        "repository_id": "bandit",
+        "repository": "PyCQA/bandit",
+        "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 212,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 58,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 212,
+        "rc1_files_skipped": 1,
+        "rc1_finding_count": 33,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "failed"
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "failed"
+          }
+        ]
+      },
+      {
+        "repository_id": "bat",
+        "repository": "sharkdp/bat",
+        "commit_sha": "c47644f027f726615eb239e249178e13bc21c3d2",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 214,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 3,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 214,
+        "rc1_files_skipped": 1,
+        "rc1_finding_count": 3,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "partial"
+          },
+          {
+            "name": "rtl-security-analysis",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "partial"
+          },
+          {
+            "name": "rtl-security-analysis",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "commons-lang",
+        "repository": "apache/commons-lang",
+        "commit_sha": "150202040e2eec357c7153f9e027fbde4a0d3daa",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 687,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 5,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 687,
+        "rc1_files_skipped": 1,
+        "rc1_finding_count": 5,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "esphome",
+        "repository": "esphome/esphome",
+        "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [
+          "scan-time"
+        ],
+        "candidate_files_scanned": 12940,
+        "candidate_files_skipped": 1087,
+        "candidate_finding_count": 38,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [
+          "scan-time"
+        ],
+        "rc1_files_scanned": 12346,
+        "rc1_files_skipped": 1681,
+        "rc1_finding_count": 35,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "libexpat",
+        "repository": "libexpat/libexpat",
+        "commit_sha": "3050ac82db88a48c373525ad18d15770146ccd61",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 154,
+        "candidate_files_skipped": 8,
+        "candidate_finding_count": 0,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 154,
+        "rc1_files_skipped": 8,
+        "rc1_finding_count": 0,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "mynewt-core",
+        "repository": "apache/mynewt-core",
+        "commit_sha": "d13ae7f14d60391cf535574ce35bc05374104aea",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 4422,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 4,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 4422,
+        "rc1_files_skipped": 1,
+        "rc1_finding_count": 4,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "riot",
+        "repository": "RIOT-OS/RIOT",
+        "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 10681,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 19,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [
+          "scan-time"
+        ],
+        "rc1_files_scanned": 8802,
+        "rc1_files_skipped": 1880,
+        "rc1_finding_count": 16,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "rust-analyzer",
+        "repository": "rust-analyzer/rust-analyzer",
+        "commit_sha": "ba291236b586462d48adc87b4744e1499f68212b",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 1641,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 1,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 1641,
+        "rc1_files_skipped": 1,
+        "rc1_finding_count": 1,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "tailwindcss",
+        "repository": "tailwindlabs/tailwindcss",
+        "commit_sha": "f95406ebb8d9c53d377e0ebb5467c318704c93cf",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 448,
+        "candidate_files_skipped": 1,
+        "candidate_finding_count": 0,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 448,
+        "rc1_files_skipped": 1,
+        "rc1_finding_count": 0,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ]
+      },
+      {
+        "repository_id": "threadx",
+        "repository": "eclipse-threadx/threadx",
+        "commit_sha": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+        "candidate_status": "COMPLETED_PARTIAL",
+        "candidate_limits_reached": [],
+        "candidate_files_scanned": 3866,
+        "candidate_files_skipped": 2,
+        "candidate_finding_count": 0,
+        "rc1_status": "COMPLETED_PARTIAL",
+        "rc1_limits_reached": [],
+        "rc1_files_scanned": 3866,
+        "rc1_files_skipped": 2,
+        "rc1_finding_count": 0,
+        "candidate_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ],
+        "rc1_partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "partial"
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "partial"
+          }
+        ]
+      }
+    ],
+    "interpretation": "A partial scan is not a clean result. For rows without an explicit limit, metrics show skipped selected inputs or partial analyzer state; the table records observations and does not infer causes."
+  },
+  "release_gate": {
+    "PR30_state": "OPEN",
+    "merge_state": "BLOCKED",
+    "reason": "Required full-history repository-path audit fails on historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220 from commit af8f882. No history rewrite or required-check bypass is authorized.",
+    "RC2": "NOT_CREATED",
+    "stable_0_6_0": "NOT_CREATED",
+    "decision": "RC2_REQUIRED"
+  },
+  "limitations": [
+    "Raw reports are stored outside the repository workspace; summary records are sanitized and path-relative.",
+    "The repository cohort is purposive and unadjudicated.",
+    "ESPHome primary scan-time partiality varies across repeats; stability under the 300-second cap remains a release risk.",
+    "The PR remains blocked by the required path audit, so no RC2 source, tag, or package can be created."
+  ],
+  "candidate_rerun_consistency_vs_prior_75": {
+    "repositories_compared": 75,
+    "repositories_with_any_metric_change": [
+      {
+        "repository_id": "esphome",
+        "changed_metrics": [
+          "finding_count",
+          "finding_counts_by_severity",
+          "finding_counts_by_rule",
+          "finding_counts_by_analyzer",
+          "files_scanned",
+          "files_skipped",
+          "source_bytes_read",
+          "status"
+        ]
+      },
+      {
+        "repository_id": "junit-framework",
+        "changed_metrics": [
+          "files_scanned",
+          "source_bytes_read"
+        ]
+      }
+    ],
+    "repositories_with_finding_or_status_change": [
+      "esphome"
+    ],
+    "current_candidate_original_75_findings": 833,
+    "current_candidate_original_75_statuses": {
+      "COMPLETED": 68,
+      "COMPLETED_PARTIAL": 7
+    },
+    "interpretation": "Only ESPHome changed finding and status metrics: its first candidate run completed with 74 findings, while this primary run was scan-time partial with 38. JUnit framework changed inventory file and byte counts only; its finding metrics and status stayed equal."
+  }
+}

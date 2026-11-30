@@ -1,0 +1,95 @@
+{
+  "schema_version": "vigil_fuse_final_continuation_validation_v1",
+  "finalized_at_utc": "2026-11-30T06:19:18Z",
+  "campaign_start_utc": "2026-11-29T20:19:10Z",
+  "target_end_utc": "2026-11-30T06:19:10Z",
+  "main_sha": "10366bf58887ccf143bfaf77e36c1f8e605af631",
+  "rc1_source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+  "candidate_source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+  "pr30_status": "OPEN, unmerged",
+  "pr30_head_at_last_check": "22e250791847df3a716bb7c0d7e8cdcddf441e22",
+  "pr30_required_check_failures": 2,
+  "path_audit_blocker_blob": "14f87d513664674fc98c73f6d9f8114c3f6b6220",
+  "path_audit_blocker_commit": "af8f882",
+  "merge_sha": null,
+  "rc2_created": false,
+  "stable_0_6_0_created_or_published": false,
+  "unique_repository_commit_pairs": 119,
+  "manifest_rows": 120,
+  "duplicate_alias": "poetry and python-poetry are python-poetry/poetry at the same SHA; raw ledgers retained, duplicate excluded from aggregate and queue",
+  "rc1": {
+    "findings": 1429,
+    "files_discovered": 165032,
+    "files_scanned": 152295,
+    "files_skipped": 12737,
+    "complete": 108,
+    "partial": 11,
+    "failed": 0,
+    "timeouts": 0,
+    "severity": {
+      "critical": 0,
+      "high": 132,
+      "medium": 1170,
+      "low": 23,
+      "info": 104
+    }
+  },
+  "candidate": {
+    "findings": 1458,
+    "files_discovered": 165059,
+    "files_scanned": 145227,
+    "files_skipped": 19832,
+    "complete": 108,
+    "partial": 11,
+    "failed": 0,
+    "timeouts": 0,
+    "severity": {
+      "critical": 0,
+      "high": 132,
+      "medium": 1199,
+      "low": 23,
+      "info": 104
+    }
+  },
+  "report_integrity": "120 raw bundles per build valid; corrected unique pairs 119",
+  "original_50_delta": {
+    "added": 67,
+    "removed": 0,
+    "changed": 0
+  },
+  "review_queue": {
+    "pending": 1317,
+    "new": 429,
+    "human_adjudications": 0
+  },
+  "dolphin": {
+    "synthetic_cases": 4,
+    "calls": 6,
+    "false_dismissals": 0,
+    "false_escalations": 0,
+    "contradictions": 0,
+    "abstentions": 4,
+    "evidence_requests": 12,
+    "exact_repeat_pairs": "2/2"
+  },
+  "final_local_validation": {
+    "pytest": "1008 passed, 14 skipped, 287 subtests, one upstream warning",
+    "coverage": "77%, threshold 75% passed",
+    "ruff": "passed",
+    "format": "289 files passed",
+    "mypy": "149 source files passed",
+    "docs": "165 Markdown files passed",
+    "build": "passed",
+    "twine": "8 artifacts passed",
+    "isolated_wheel_install_cli": "passed",
+    "environment_note": "Repository src scoped on PYTHONPATH; malformed inherited Git config override disabled for tests."
+  },
+  "release_decision": "BLOCKED. No merge or RC2 because two required path-audit checks fail on historical content.",
+  "artifacts": [
+    "cohort-120-uniqueness-correction.json",
+    "cohort-120-validation.json",
+    "human-review-priority-cohort120-additions.json",
+    "dolphin-protocol-followup.json",
+    "continuation-dashboard.md"
+  ]
+}

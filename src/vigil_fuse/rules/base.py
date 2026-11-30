@@ -12,6 +12,10 @@ Scanner = Callable[[SourceFile, "RuleDefinition"], Iterable[Finding]]
 Prefilter = Callable[[SourceFile], bool]
 
 
+class RuleInputError(Exception):
+    """A rule could not analyze one selected input, but may continue on others."""
+
+
 @dataclass(frozen=True)
 class RuleDefinition:
     id: str

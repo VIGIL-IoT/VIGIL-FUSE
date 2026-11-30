@@ -4,6 +4,7 @@ import json
 import sys
 
 from .model import SourceFile
+from .rules.base import RuleInputError
 from .rules.registry import RULES
 
 
@@ -44,6 +45,8 @@ def main() -> int:
             _write({"event": "rule-start", "rule_id": rule_id})
             try:
                 findings = [finding.to_dict() for finding in rule.scan(source)]
+            except RuleInputError:
+                _write({"event": "rule-input-error", "rule_id": rule_id})
             except Exception as error:
                 _write({"event": "rule-error", "rule_id": rule_id, "error": type(error).__name__})
             else:

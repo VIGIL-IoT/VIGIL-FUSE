@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from pathlib import PurePosixPath
 
 from ..model import Finding, SourceFile
-from .base import RuleDefinition
+from .base import RuleDefinition, RuleInputError
 
 
 def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
@@ -14,7 +14,7 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
     try:
         tree = ast.parse(source.text)
     except (SyntaxError, ValueError, RecursionError):
-        raise ValueError("Python source could not be parsed") from None
+        raise RuleInputError("Python source could not be parsed") from None
 
     module_aliases: set[str] = set()
     function_aliases: set[str] = set()
