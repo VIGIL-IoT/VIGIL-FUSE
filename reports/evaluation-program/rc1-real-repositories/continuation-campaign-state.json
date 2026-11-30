@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-30T05:08:52Z",
-  "current_build_under_test": "RC1 and PR30 candidate scanned on 110 unique pinned repositories. A new 10-repository permissive extension is frozen at cohort 120 and queued for balanced RC1/candidate scans.",
+  "last_checkpoint_utc": "2026-11-30T05:32:32Z",
+  "current_build_under_test": "Published RC1 and exact PR30 candidate have each completed passive scans on 120 unique pinned repositories. All cohort 111-120 report bundles validate and full finding objects match. The provisional review queue is enriched to 1318 occurrences.",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -33,11 +33,11 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "7247b92e0ad3103924e9ea08af34663200142440",
+    "head_commit": "2617433ace676af1c7736b61a6bd9e1af59aff4c",
     "last_checked_merge_state": "BLOCKED_BY_REQUIRED_PATH_AUDIT",
     "last_checked_hosted_checks": "31 hosted checks succeeded; both required Quality, self-scan, and coverage jobs failed on the full-history path audit due historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220 from commit af8f882. PR remains open and unmerged.",
     "merged": false,
-    "last_checked_at_utc": "2026-11-30T05:08:52Z",
+    "last_checked_at_utc": "2026-11-30T05:32:32Z",
     "mergeable": "MERGEABLE"
   },
   "completed_tasks": [
@@ -81,19 +81,20 @@
     "Repeated five pinned cohort repositories on exact RC1 and candidate artifacts: all 26 reports valid; finding objects were unchanged within and between builds; repeated partial statuses and analyzer states matched.",
     "Ran three counterbalanced RC1-first then candidate performance pairs on Prettier, Mynewt Core, and Cargo. Runtime and native-rule timings were close in reverse order, strongly supporting a scan-order or cache effect; host cause is not proven.",
     "Scanned the final 10 repositories of cohort 101-110 on both RC1 and PR30 candidate: 20/20 primary report bundles valid; 9 complete and 1 partial per build. Nine repository pairs have identical full finding objects. A Babel time-cap difference in the candidate-first primary pair was resolved by a reverse-order repeat with exact 26-finding object parity; runtime remains order-sensitive and host cause is unverified.",
-    "Recorded two Babel Git checkout setup failures caused by Windows path length; the exact pinned scan succeeded from a short external workspace. No target scripts or builds ran."
+    "Recorded two Babel Git checkout setup failures caused by Windows path length; the exact pinned scan succeeded from a short external workspace. No target scripts or builds ran.",
+    "Scanned cohort 111-120 on both exact builds: 20/20 report bundles valid, 10/10 repository pairs with identical full finding objects, 301 findings on each build, all complete coverage.",
+    "Enriched 430 additional candidate findings from cohorts 101-120 with safe path role, identity, rule, severity, confidence, applicability, validation, and priority context. No source evidence or snippets copied; combined provisional queue is 1318 with zero human adjudications."
   ],
-  "running_task": "P5-05 Passively scan the final 10 pinned repositories in cohort 111-120 with balanced RC1-first and candidate-first order.",
+  "running_task": "P6-01 Bounded Dolphin protocol-quality follow-up after queue enrichment, then final local validation and campaign report.",
   "pending_tasks": [
-    "Passively scan the five RC1-first cohort 111-120 repositories with RC1 then candidate.",
-    "Passively scan the five candidate-first cohort 111-120 repositories with candidate then RC1.",
-    "Validate all 20 cohort 111-120 report bundles and compare findings, coverage, analyzer states, identity, and runtime.",
-    "Refresh PR #30 checks after the next checkpoint; required Quality/self-scan checks remain a merge gate.",
-    "Prepare final campaign report near 2026-11-30T06:19:10Z; stable 0.6.0 remains prohibited."
+    "Complete a bounded, balanced Dolphin protocol-quality review if time and local materials permit.",
+    "Run the campaign-requested final local validation commands or report previously observed results when unchanged.",
+    "Refresh PR #30 hosted checks at the latest campaign head; keep it open while required path-audit checks fail.",
+    "Write final-continuation-validation.json and final-10-hour-report.md near 2026-11-30T06:19:10Z. Stable 0.6.0 remains prohibited."
   ],
-  "repositories_baselined": 110,
+  "repositories_baselined": 120,
   "repositories_candidate_scanned": {
-    "count": 110,
+    "count": 120,
     "scanned_candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
     "artifact_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
     "artifact_kind": "local-wheel",
@@ -102,18 +103,19 @@
       "parser_stress": 5,
       "new_diverse": 20,
       "new_diverse_additions": 25,
-      "final_10_extension_101_110": 10
+      "final_10_extension_101_110": 10,
+      "final_10_extension_111_120": 10
     },
     "status_counts": {
-      "COMPLETED": 99,
+      "COMPLETED": 109,
       "COMPLETED_PARTIAL": 11
     },
-    "valid_report_bundles": 110,
+    "valid_report_bundles": 120,
     "invalid_attempts_excluded": 0,
-    "findings": 1158,
-    "files_discovered": 154539,
-    "files_selected": 154539,
-    "files_scanned": 134707,
+    "findings": 1459,
+    "files_discovered": 165745,
+    "files_selected": 165745,
+    "files_scanned": 145913,
     "files_skipped": 19832,
     "outer_timeouts": 0,
     "failures": 0,
@@ -227,7 +229,17 @@
       "vcpkg",
       "elixir",
       "phoenix",
-      "echo"
+      "echo",
+      "swift-format",
+      "tauri",
+      "go-git",
+      "grpc-go",
+      "tailscale",
+      "golang-tools",
+      "scikit-learn",
+      "python-poetry",
+      "flatbuffers",
+      "gimli"
     ],
     "failed_setup_attempts_excluded": 2
   },
@@ -243,7 +255,7 @@
     "The current campaign checkpoint no longer stores local build or environment paths."
   ],
   "historical_pairs_completed": 2,
-  "review_queue_size": 888,
+  "review_queue_size": 1318,
   "rc_decision": "RC2_REQUIRED",
   "release_boundary": {
     "stable_0_6_0_created": false,
@@ -279,7 +291,13 @@
     "cohort_110_validation": "reports/evaluation-program/rc1-real-repositories/cohort-110-validation.json",
     "cohort_120_manifest": "reports/evaluation-program/rc1-real-repositories/cohort-120-manifest.json",
     "cohort_120_scan_order": "reports/evaluation-program/rc1-real-repositories/cohort-120-scan-order.json",
-    "cohort_120_selection_validation": "reports/evaluation-program/rc1-real-repositories/cohort-120-selection-validation.json"
+    "cohort_120_selection_validation": "reports/evaluation-program/rc1-real-repositories/cohort-120-selection-validation.json",
+    "cohort_120_validation": "reports/evaluation-program/rc1-real-repositories/cohort-120-validation.json",
+    "cohort_120_rc1_first_rc1_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-rc1.json",
+    "cohort_120_rc1_first_candidate_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-candidate.json",
+    "cohort_120_candidate_first_candidate_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-candidate.json",
+    "cohort_120_candidate_first_rc1_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-rc1.json",
+    "human_review_cohort120_additions": "reports/evaluation-program/rc1-real-repositories/human-review-priority-cohort120-additions.json"
   },
   "release_blockers": [
     {
@@ -318,17 +336,17 @@
     "performance_assessment": "candidate-first runtime spikes are cache/order-confounded; no product regression established"
   },
   "repositories_rc1_scanned": {
-    "count": 110,
+    "count": 120,
     "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
     "artifact_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
     "artifact_kind": "public-pypi-wheel",
     "status_counts": {
-      "COMPLETED": 99,
+      "COMPLETED": 109,
       "COMPLETED_PARTIAL": 11
     },
-    "valid_report_bundles": 110,
-    "findings": 1129,
-    "files_scanned": 141775,
+    "valid_report_bundles": 120,
+    "findings": 1430,
+    "files_scanned": 152981,
     "files_skipped": 12737,
     "new_extension_findings": 131,
     "new_extension_files_scanned": 38065,
@@ -445,7 +463,22 @@
       "vcpkg",
       "elixir",
       "phoenix",
-      "echo"
-    ]
+      "echo",
+      "swift-format",
+      "tauri",
+      "go-git",
+      "grpc-go",
+      "tailscale",
+      "golang-tools",
+      "scikit-learn",
+      "python-poetry",
+      "flatbuffers",
+      "gimli"
+    ],
+    "files_discovered": 165718,
+    "files_selected": 165718,
+    "new_cohort_111_120_findings": 301,
+    "new_cohort_111_120_files_scanned": 11206,
+    "new_cohort_111_120_files_skipped": 0
   }
 }

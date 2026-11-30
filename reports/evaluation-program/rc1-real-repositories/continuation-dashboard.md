@@ -85,3 +85,19 @@ Evidence: `cohort-110-validation.json`, the four `cohort-110-order-*-results-*.j
 
 A second balanced extension is frozen at 120 unique repositories. It adds scientific Python, Swift, Go tooling and networking, Rust, and cross-language serialization targets. Every repository is public, unarchived, pinned to an exact default-branch commit, licensed Apache-2.0, BSD-3-Clause, or MIT, and under the 200,000 KB cap. Ten scans per build remain pending.
 Evidence: `cohort-120-manifest.json`, `cohort-120-scan-order.json`, and `cohort-120-selection-validation.json`.
+
+## Cohort 111-120 validation
+
+Updated: 2026-11-30T05:32:32Z
+
+| Build | Complete | Partial | Valid bundles | Findings | Files scanned | Files skipped | Runtime total (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PyPI RC1 | 10 | 0 | 10/10 | 301 | 11,206 | 0 | 192.14 |
+| PR30 candidate | 10 | 0 | 10/10 | 301 | 11,206 | 0 | 250.42 |
+
+All ten pairs have identical full finding objects, identical discovered/selected/scanned/skipped counts, completed coverage, and no scan-time limit. The 301 findings per build remain unadjudicated. Evidence: `cohort-120-validation.json` and four `cohort-120-order-*-results-*.json` ledgers.
+
+## Review queue enrichment
+
+Added 430 safe metadata records for cohorts 101-120. The combined unadjudicated queue now contains 1,318 occurrences. Each new record includes path role, project identity, rule and severity, confidence, applicability, validation state, same-rule group count, and provisional routing priority. No source evidence or snippets were copied, and no human adjudications were created.
+Evidence: `human-review-priority-cohort120-additions.json`.
