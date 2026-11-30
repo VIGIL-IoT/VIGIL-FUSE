@@ -2967,5 +2967,15 @@
       }
     }
   },
-  "unexplained_metric_differences": {}
+  "unexplained_metric_differences": {},
+  "historical_ref_cleanup": {
+    "pr_number": 30,
+    "pr_state": "CLOSED",
+    "pr_closed_at_utc": "2026-11-30T09:22:05Z",
+    "branch": "test/0.6-rc1-real-repository-campaign",
+    "branch_head": "afd8e91cce49bd97774241ab6680471ef233b31e",
+    "remote_branch_absent_after_close": true,
+    "audit_policy_changed": false,
+    "note": "The initial clean-replacement CI runs began before this branch was deleted and the history-aware audit saw the old blob. Required checks must be evaluated from runs started after this remote ref cleanup."
+  }
 }
