@@ -1,6 +1,6 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-30T05:32:32Z",
+  "updated_at_utc": "2026-11-30T05:44:29Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
   "current_task_id": "P6-01",
   "tasks": [
@@ -264,17 +264,6 @@
       "result": "Controlled Dynamic Evidence used authored fixtures only, digest-pinned local Docker, network none, readonly input, CPU 1, memory 2048 MB, PIDs 64, timeout 30 seconds; no leftover containers. Existing focused 34-test security/path suite passed; full suite passed after current candidate changes. No public cohort code executed."
     },
     {
-      "id": "P6-01",
-      "priority": "P6",
-      "status": "PENDING",
-      "title": "Bounded Dolphin protocol-quality follow-up",
-      "acceptance": [
-        "only if higher-priority deterministic work is complete",
-        "balanced safe cases",
-        "measure false dismissal, false escalation, contradiction, abstention and repeatability"
-      ]
-    },
-    {
       "id": "P5-03",
       "priority": "P5",
       "status": "COMPLETED",
@@ -407,7 +396,7 @@
     {
       "id": "P6-01",
       "priority": "P6",
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "title": "Bounded Dolphin protocol-quality follow-up",
       "acceptance": [
         "balanced safe cases",
@@ -416,7 +405,7 @@
         "do not let this task consume the campaign window"
       ],
       "progress": {
-        "status": "Reviewing the task protocol and available local harness before deciding a bounded case set."
+        "status": "Completed six local-only synthetic protocol calls; four unique cases, two repeat pairs; evidence recorded in dolphin-protocol-followup.json."
       }
     }
   ]

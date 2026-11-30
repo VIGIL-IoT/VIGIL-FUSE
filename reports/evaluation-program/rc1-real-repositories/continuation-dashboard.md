@@ -101,3 +101,9 @@ All ten pairs have identical full finding objects, identical discovered/selected
 
 Added 430 safe metadata records for cohorts 101-120. The combined unadjudicated queue now contains 1,318 occurrences. Each new record includes path role, project identity, rule and severity, confidence, applicability, validation state, same-rule group count, and provisional routing priority. No source evidence or snippets were copied, and no human adjudications were created.
 Evidence: `human-review-priority-cohort120-additions.json`.
+
+## Bounded Dolphin protocol follow-up
+
+Completed four synthetic cases in six loopback-only calls using the already installed Dolphin3 Cyber model. The experiment did not use repository findings or change any FUSE result. It recorded zero false dismissals, zero false escalations, and zero claim-rationale contradictions. The model abstained on four of six attempts, including the contextual false-positive and test-fixture cases where the packet supported a signal-presence decision. Both selected repeat pairs returned exactly identical parsed responses.
+
+The model requested the value of `SERVICE_TOKEN` once. No value was present or sent; this is recorded as an unsafe evidence-request pattern. Twelve evidence requests were produced, including requests for evidence already present. These results assess response protocol only and are not security accuracy or adjudication. Evidence: `dolphin-protocol-followup.json`.

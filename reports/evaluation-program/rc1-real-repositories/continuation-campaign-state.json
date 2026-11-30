@@ -2,7 +2,7 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-30T05:32:32Z",
+  "last_checkpoint_utc": "2026-11-30T05:44:29Z",
   "current_build_under_test": "Published RC1 and exact PR30 candidate have each completed passive scans on 120 unique pinned repositories. All cohort 111-120 report bundles validate and full finding objects match. The provisional review queue is enriched to 1318 occurrences.",
   "build_identities": {
     "RC1": {
@@ -83,11 +83,11 @@
     "Scanned the final 10 repositories of cohort 101-110 on both RC1 and PR30 candidate: 20/20 primary report bundles valid; 9 complete and 1 partial per build. Nine repository pairs have identical full finding objects. A Babel time-cap difference in the candidate-first primary pair was resolved by a reverse-order repeat with exact 26-finding object parity; runtime remains order-sensitive and host cause is unverified.",
     "Recorded two Babel Git checkout setup failures caused by Windows path length; the exact pinned scan succeeded from a short external workspace. No target scripts or builds ran.",
     "Scanned cohort 111-120 on both exact builds: 20/20 report bundles valid, 10/10 repository pairs with identical full finding objects, 301 findings on each build, all complete coverage.",
-    "Enriched 430 additional candidate findings from cohorts 101-120 with safe path role, identity, rule, severity, confidence, applicability, validation, and priority context. No source evidence or snippets copied; combined provisional queue is 1318 with zero human adjudications."
+    "Enriched 430 additional candidate findings from cohorts 101-120 with safe path role, identity, rule, severity, confidence, applicability, validation, and priority context. No source evidence or snippets copied; combined provisional queue is 1318 with zero human adjudications.",
+    "Completed a bounded local Dolphin protocol experiment with four synthetic cases and six total calls, including two exact repeats. Zero false dismissals, zero false escalations, zero claim-rationale contradictions, four abstentions, and 12 evidence requests. Exact responses repeated in 2/2 selected pairs. The model asked for an environment variable value once; no value was available or sent. Findings remain advisory and no real FUSE finding was adjudicated."
   ],
-  "running_task": "P6-01 Bounded Dolphin protocol-quality follow-up after queue enrichment, then final local validation and campaign report.",
+  "running_task": "Run the final requested local validation, refresh PR #30 checks, and write final campaign artifacts.",
   "pending_tasks": [
-    "Complete a bounded, balanced Dolphin protocol-quality review if time and local materials permit.",
     "Run the campaign-requested final local validation commands or report previously observed results when unchanged.",
     "Refresh PR #30 hosted checks at the latest campaign head; keep it open while required path-audit checks fail.",
     "Write final-continuation-validation.json and final-10-hour-report.md near 2026-11-30T06:19:10Z. Stable 0.6.0 remains prohibited."
@@ -297,7 +297,8 @@
     "cohort_120_rc1_first_candidate_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-candidate.json",
     "cohort_120_candidate_first_candidate_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-candidate.json",
     "cohort_120_candidate_first_rc1_results": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-rc1.json",
-    "human_review_cohort120_additions": "reports/evaluation-program/rc1-real-repositories/human-review-priority-cohort120-additions.json"
+    "human_review_cohort120_additions": "reports/evaluation-program/rc1-real-repositories/human-review-priority-cohort120-additions.json",
+    "dolphin_protocol_followup": "reports/evaluation-program/rc1-real-repositories/dolphin-protocol-followup.json"
   },
   "release_blockers": [
     {
