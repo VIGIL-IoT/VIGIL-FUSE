@@ -46,7 +46,7 @@ from .scan_events import ScanEventTracker, StageStatus
 from .path_safety import assert_no_path_aliases, is_path_alias
 from .rtl_analysis import RTL_SUFFIXES, analyze_rtl
 from .platform_context import inspect_project_context
-from .project_identity import MAX_IDENTITY_SECONDS, inspect_project_identity
+from .project_identity import inspect_project_identity
 from .profiles import ScanProfile, get_profile
 from .rule_execution import (
     DEFAULT_RULE_TIMEOUT_SECONDS,
@@ -444,7 +444,6 @@ def scan(
         requested,
         max_paths=max_discovered_paths,
         max_directories=max_discovered_directories,
-        budget_seconds=min(float(max_scan_seconds), MAX_IDENTITY_SECONDS),
     )
     if event_tracker is not None:
         event_tracker.finish_stage("project-identity", StageStatus.COMPLETE)
