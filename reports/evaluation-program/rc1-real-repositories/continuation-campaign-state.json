@@ -2,8 +2,8 @@
   "schema_version": "vigil_fuse_autonomous_continuation_state_v1",
   "campaign_start_utc": "2026-11-29T20:19:10Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "last_checkpoint_utc": "2026-11-30T01:32:04Z",
-  "current_build_under_test": "PR30_CANDIDATE 755c01a; 75 pinned comparisons complete; 25 additions frozen to complete the 100-repository passive cohort.",
+  "last_checkpoint_utc": "2026-11-30T03:34:57Z",
+  "current_build_under_test": "PR30_CANDIDATE 755c01a; exact 100-repository primary cohort complete with 100 valid bundles; primary differential is 31 findings, with ESPHome scan-time sensitivity recorded separately.",
   "build_identities": {
     "RC1": {
       "version": "0.6.0rc1",
@@ -33,11 +33,11 @@
   "pull_request_30": {
     "state": "OPEN",
     "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/30",
-    "head_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "head_commit": "12db040872381e3972200848530c5101d942102c",
     "last_checked_merge_state": "BLOCKED_BY_REQUIRED_PATH_AUDIT",
-    "last_checked_hosted_checks": "FUSE CI test, wheel, Docker, CodeQL, Ghidra, and Vercel checks passed. The two latest Quality, self-scan, and coverage jobs failed only at the required full-history personal-path audit on historical Git blob 14f87d513664674fc98c73f6d9f8114c3f6b6220. PR remains open and unmerged.",
+    "last_checked_hosted_checks": "31 hosted checks succeeded; both Quality, self-scan, and coverage jobs failed at the required full-history path audit on historical blob 14f87d513664674fc98c73f6d9f8114c3f6b6220. PR remains open and unmerged.",
     "merged": false,
-    "last_checked_at_utc": "2026-11-30T01:20:47Z",
+    "last_checked_at_utc": "2026-11-30T03:32:10Z",
     "mergeable": "MERGEABLE"
   },
   "completed_tasks": [
@@ -70,32 +70,48 @@
     "Post-fix self-scan from clean source archives: RC1 selected/scanned 787 files and candidate 804, both 13 matching finding IDs, same severity and rule counts, 0 skipped files, valid schema 1.15 and SARIF 2.1.0.",
     "Controlled Dynamic Evidence regression used only authored fixtures in digest-pinned local Docker image: vulnerable case reproduced signed overflow in 2/2 trials; fixed and two bounded fuzzer seeds had no relevant observation; network none, readonly input, bounded resources, no leftover containers, no third-party execution.",
     "Provisional review packet now includes 362 new unadjudicated occurrences from candidate additions and expanded repositories, with safe locations only; combined pending queue is 692. Path-only context clusters were recorded without assigning false-positive labels.",
-    "Frozen 25 new eligible public repositories at exact default-branch SHAs to complete the 100-repository passive cohort; no target builds, scripts, fuzzers, or services will be run."
+    "Frozen 25 new eligible public repositories at exact default-branch SHAs to complete the 100-repository passive cohort; no target builds, scripts, fuzzers, or services will be run.",
+    "Frozen 25 additional public, licensed repositories at exact default-branch commits; the 100-repository manifest is unique and complete.",
+    "Scanned all 100 pinned repositories with candidate wheel 7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb: 90 complete, 10 partial, 100 valid report bundles, 1029 findings, 106210 files scanned, 1104 skipped, 0 failures and 0 outer timeouts.",
+    "Scanned the 25 new additions with immutable RC1: 22 complete, 3 partial, all 25 report bundles valid, 196 findings; full finding objects match candidate exactly across the 25 additions.",
+    "Merged RC1 summaries for all 100 pins: 90 complete, 10 partial, 100 valid bundles, 998 findings, 103710 files scanned, 3577 skipped, 0 failures and 0 outer timeouts.",
+    "Recorded current primary 100-cohort difference as 31 net added findings, 0 removed, 0 changed common objects; all 25 new repositories have no RC1 differential. The previous 75-repository exact comparison remains preserved separately.",
+    "Repeated ESPHome with both immutable RC1 and candidate: paired RC1 retry hit the scan-time cap at 41 findings, candidate retry completed at 74; candidate completion retry preserves all 73 findings from a separate completed RC1 retry and adds one.",
+    "Added 196 new addition findings to the unadjudicated human review packet; combined pending review queue is 888 and no canonical human adjudications were made."
   ],
-  "running_task": "P5-03 Run RC1 and candidate 755c01a on the frozen 25 additions and compare the complete 100-repository cohort.",
+  "running_task": "P4-05 Repeat selected high-value repositories on immutable RC1 and candidate for coverage and finding stability; keep public target analysis passive.",
   "pending_tasks": [
-    "Run immutable RC1 and candidate 755c01a across 25 frozen public additions and complete the 100-repository differential.",
-    "Investigate any finding or coverage deltas; retain unadjudicated static-signal claim boundaries.",
-    "Recheck PR #30 full-history path audit after the next checkpoint; do not rewrite history or bypass required checks.",
-    "Complete final campaign reporting near the target end time; stable 0.6.0 remains prohibited."
+    "Repeat selected pinned cohort repositories on exact RC1 and candidate artifacts; compare full finding objects, coverage, report integrity, and runtime.",
+    "Investigate whether non-ESPHome partial coverage observations are stable across repeats; do not label skipped inputs clean.",
+    "Recheck PR #30 required hosted checks after the next checkpoint; do not rewrite history or bypass required checks.",
+    "Continue bounded performance and package-parity review if useful time and disk remain.",
+    "Prepare the final continuation dashboard and campaign report near 2026-11-30T06:19:10Z; stable 0.6.0 remains prohibited."
   ],
-  "repositories_baselined": 75,
+  "repositories_baselined": 100,
   "repositories_candidate_scanned": {
-    "count": 75,
+    "count": 100,
     "scanned_candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
     "artifact_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
     "artifact_kind": "local-wheel",
     "source_cohorts": {
       "original_rc1_baseline": 50,
       "parser_stress": 5,
-      "new_diverse": 20
+      "new_diverse": 20,
+      "new_diverse_additions": 25
     },
     "status_counts": {
-      "COMPLETED": 69,
-      "COMPLETED_PARTIAL": 6
+      "COMPLETED": 90,
+      "COMPLETED_PARTIAL": 10
     },
-    "valid_report_bundles": 75,
+    "valid_report_bundles": 100,
     "invalid_attempts_excluded": 0,
+    "findings": 1029,
+    "files_discovered": 107314,
+    "files_selected": 107314,
+    "files_scanned": 106210,
+    "files_skipped": 1104,
+    "outer_timeouts": 0,
+    "failures": 0,
     "repositories": [
       "flask",
       "requests",
@@ -171,7 +187,32 @@
       "serde-json",
       "vite",
       "c-ares",
-      "libssh2"
+      "libssh2",
+      "regex",
+      "cobra",
+      "gin",
+      "fiber",
+      "fsnotify",
+      "client-golang",
+      "undici",
+      "prettier",
+      "tailwindcss",
+      "tornado",
+      "sqlfluff",
+      "arduinocore-api",
+      "platform-ststm32",
+      "zmk",
+      "mynewt-core",
+      "bat",
+      "cargo",
+      "workerd",
+      "go-cmp",
+      "pluggy",
+      "click",
+      "hcl",
+      "wabt",
+      "gopacket",
+      "nats-go"
     ]
   },
   "repositories_rc2_scanned": 0,
@@ -186,7 +227,7 @@
     "The current campaign checkpoint no longer stores local build or environment paths."
   ],
   "historical_pairs_completed": 2,
-  "review_queue_size": 692,
+  "review_queue_size": 888,
   "rc_decision": "RC2_REQUIRED",
   "release_boundary": {
     "stable_0_6_0_created": false,

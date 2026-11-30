@@ -1,8 +1,8 @@
 {
   "schema_version": "vigil_fuse_continuation_work_queue_v1",
-  "updated_at_utc": "2026-11-30T01:32:04Z",
+  "updated_at_utc": "2026-11-30T03:34:57Z",
   "campaign_target_end_utc": "2026-11-30T06:19:10Z",
-  "current_task_id": "P5-03",
+  "current_task_id": "P4-05",
   "tasks": [
     {
       "id": "P0-01",
@@ -277,7 +277,7 @@
     {
       "id": "P5-03",
       "priority": "P5",
-      "status": "RUNNING",
+      "status": "COMPLETED",
       "title": "Complete the frozen passive cohort expansion from 75 to 100",
       "acceptance": [
         "25 additions are public, licensed, under the repository-size limit, and pinned to exact default-branch SHAs",
@@ -287,12 +287,67 @@
       ],
       "progress": {
         "additions_frozen": 25,
-        "candidate_repositories_with_valid_attempts": 0,
-        "rc1_repositories_with_valid_attempts": 0,
+        "candidate_repositories_with_valid_attempts": 25,
+        "rc1_repositories_with_valid_attempts": 25,
         "total_additions": 25,
         "target_unique_cohort": 100
       },
-      "result": "Frozen at 2026-11-30T01:32:04Z; exact-pinned scans are next."
+      "result": "Completed 100-repository cohort. Candidate primary: 90 complete, 10 partial, 1029 findings, 100/100 valid bundles. RC1 full cohort: 90 complete, 10 partial, 998 findings, 100/100 valid bundles. The 25 new repositories have 196 exact full-object matches and no differential. ESPHome runtime cap variability is separately recorded."
+    },
+    {
+      "id": "P4-04",
+      "priority": "P4",
+      "status": "COMPLETED",
+      "title": "Consolidate 100-repository differential, partial coverage, and review queue",
+      "acceptance": [
+        "exact candidate and RC1 artifact identities",
+        "report bundles validate",
+        "full object comparison for additions",
+        "unadjudicated queue boundary preserved"
+      ],
+      "result": "Created cohort-100-results-rc1.json, cohort-100-validation.json, cohort-100-partial-coverage.json, and human-review-priority-cohort100-additions.json. RC1 998 findings, candidate 1029, 31 net added; new 25 exact-match, 196 review additions, queue 888."
+    },
+    {
+      "id": "P4-05",
+      "priority": "P4",
+      "status": "RUNNING",
+      "title": "Repeat selected pinned repositories on exact RC1 and candidate artifacts",
+      "acceptance": [
+        "same frozen repository SHAs",
+        "no target build, runtime, script, or fuzzing",
+        "compare full finding objects, coverage states, and report validity",
+        "record runtime and scan-time limits"
+      ],
+      "progress": {
+        "repositories_completed": 1,
+        "target_repositories": 5,
+        "build_pairs_completed": 1
+      },
+      "result": "ESPHome pair completed. RC1 paired attempt partial at 41 findings; candidate completed at 74; 73 common objects match a separate completed RC1 retry with one candidate-only object."
+    },
+    {
+      "id": "P4-06",
+      "priority": "P4",
+      "status": "PENDING",
+      "title": "Assess repeatability of non-ESPHome partial coverage and performance outliers",
+      "acceptance": [
+        "bounded repeats only",
+        "report partial analyzer and skipped-input states",
+        "preserve primary first-valid outcomes",
+        "no speculative optimization"
+      ]
+    },
+    {
+      "id": "P5-04",
+      "priority": "P5",
+      "status": "PENDING",
+      "title": "Consider a final 10 to 20 repository passive expansion if higher-priority validation is complete",
+      "acceptance": [
+        "strategic diversity not volume-only",
+        "public permissive repositories and exact SHA pins",
+        "passive scan only with both exact artifacts",
+        "report integrity and explicit claim boundaries"
+      ]
     }
   ]
 }
