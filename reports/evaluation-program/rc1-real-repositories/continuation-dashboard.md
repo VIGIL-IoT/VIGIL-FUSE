@@ -65,3 +65,23 @@ Updated: 2026-11-30T04:14:27Z
 
 The cohort is frozen at 110 unique public repositories. The final ten were checked against GitHub public REST metadata and exact default-branch commit endpoints. All are unarchived, have explicit SPDX licenses, and are below the 200,000 KB selection cap. Five are assigned RC1-first and five candidate-first; all scans remain passive and offline. No final-extension scans have completed yet.
 Frozen artifacts: `cohort-110-manifest.json`, `cohort-110-scan-order.json`, `cohort-110-selection-validation.json`.
+
+## Cohort 101-110 RC1 and candidate validation
+
+Updated: 2026-11-30T05:08:52Z
+
+| Build | Complete | Partial | Valid bundles | Findings | Files scanned | Files skipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PyPI RC1 | 9 | 1 | 10/10 | 131 | 38,065 | 9,160 |
+| PR30 candidate | 9 | 1 | 10/10 | 129 | 28,497 | 18,728 |
+
+Nine repository pairs have identical full finding objects. Babel was partial under both builds. In the candidate-first primary pair, candidate scanned 8,910 files and RC1 scanned 18,478 before their respective time caps; two RC1 finding IDs were absent from that candidate report. A reverse-order Babel pair scanned 25,757 files on RC1 and 27,635 on candidate, and all 26 full finding objects matched. Candidate finished the native-rule stage in 136.82 seconds. The outcomes indicate run-order sensitivity, but storage telemetry was not collected, so the host cause is unverified. Both reverse-order reports remain partial: RC1 hit the time cap and candidate skipped three files.
+
+Two candidate Babel attempts failed at Windows Git checkout because of deeply nested paths. The exact SHA scan succeeded from a short external workspace. These setup failures did not invoke FUSE and are excluded from scan results. All 22 completed bundles passed JSON, schema, SARIF, text, and provenance validation.
+
+Evidence: `cohort-110-validation.json`, the four `cohort-110-order-*-results-*.json` ledgers, and the two `cohort-110-babel-order-recheck-results-*.json` ledgers. Raw reports remain in external temporary workspaces.
+
+## Cohort 111-120 frozen
+
+A second balanced extension is frozen at 120 unique repositories. It adds scientific Python, Swift, Go tooling and networking, Rust, and cross-language serialization targets. Every repository is public, unarchived, pinned to an exact default-branch commit, licensed Apache-2.0, BSD-3-Clause, or MIT, and under the 200,000 KB cap. Ten scans per build remain pending.
+Evidence: `cohort-120-manifest.json`, `cohort-120-scan-order.json`, and `cohort-120-selection-validation.json`.
