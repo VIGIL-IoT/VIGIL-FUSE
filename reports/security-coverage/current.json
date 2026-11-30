@@ -1084,7 +1084,7 @@
   },
   "tool": {
     "name": "FUSE security coverage evaluator",
-    "version": "0.6.0rc2"
+    "version": "0.6.0rc3"
   },
   "unsupported_case_ids": [
     "sql_injection_c_known_gap"
