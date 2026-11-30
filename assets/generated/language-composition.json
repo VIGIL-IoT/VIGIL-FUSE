@@ -1,250 +1,250 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "8c12deb6b3c214297ed516935e3a010710bf3311648a057c4b3511a10991c56d",
+  "input_sha256": "f7142daa0c3fd1ade2f8d5a59c7eee6ec8e099909bbb3b124db2f0b4d7c834f7",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
   ],
-  "total_classified_bytes": 23455282,
-  "total_classified_files": 1410,
+  "total_classified_bytes": 30358821,
+  "total_classified_files": 1493,
   "language_count": 34,
   "languages": [
     {
       "name": "JSON",
-      "bytes": 16361253,
-      "files": 570,
-      "percentage": 69.75508970644651,
+      "bytes": 23192214,
+      "files": 648,
+      "percentage": 76.39365837032999,
       "color": "#292929"
     },
     {
       "name": "Python",
-      "bytes": 2821880,
-      "files": 289,
-      "percentage": 12.030893510468132,
+      "bytes": 2863331,
+      "files": 290,
+      "percentage": 9.43162779608602,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "bytes": 1184105,
-      "files": 162,
-      "percentage": 5.048351156042379,
+      "bytes": 1215232,
+      "files": 166,
+      "percentage": 4.002895896385436,
       "color": "#083fa1"
     },
     {
       "name": "HTML",
       "bytes": 1070870,
       "files": 9,
-      "percentage": 4.565581432787719,
+      "percentage": 3.527376771317964,
       "color": "#e34c26"
     },
     {
       "name": "Text",
       "bytes": 874201,
       "files": 167,
-      "percentage": 3.7270965235037465,
+      "percentage": 2.8795617590024327,
       "color": "hsl(180, 72%, 64%)"
     },
     {
       "name": "SVG",
       "bytes": 520773,
       "files": 69,
-      "percentage": 2.2202802763147336,
+      "percentage": 1.7153927025031703,
       "color": "#ff9900"
     },
     {
       "name": "CSV",
       "bytes": 173843,
       "files": 23,
-      "percentage": 0.7411678103038796,
+      "percentage": 0.5726276392617486,
       "color": "#237346"
     },
     {
       "name": "JavaScript",
       "bytes": 116537,
       "files": 5,
-      "percentage": 0.49684757574008276,
+      "percentage": 0.38386536815774236,
       "color": "#f1e05a"
     },
     {
       "name": "CSS",
       "bytes": 86794,
       "files": 3,
-      "percentage": 0.37004031757111255,
+      "percentage": 0.28589384284719094,
       "color": "#663399"
     },
     {
       "name": "YAML",
       "bytes": 66452,
       "files": 29,
-      "percentage": 0.28331358369513526,
+      "percentage": 0.21888860572022872,
       "color": "#cb171e"
     },
     {
       "name": "PowerShell",
       "bytes": 43269,
       "files": 3,
-      "percentage": 0.18447443948872583,
+      "percentage": 0.14252529767213293,
       "color": "#012456"
     },
     {
       "name": "Java",
       "bytes": 29786,
       "files": 2,
-      "percentage": 0.12699058574524918,
+      "percentage": 0.09811316453955837,
       "color": "#b07219"
     },
     {
       "name": "Go Checksums",
       "bytes": 16405,
       "files": 1,
-      "percentage": 0.06994160206643434,
+      "percentage": 0.05403701283393054,
       "color": "#00ADD8"
     },
     {
       "name": "Go",
       "bytes": 14259,
       "files": 3,
-      "percentage": 0.060792276980511255,
+      "percentage": 0.04696822712581625,
       "color": "#00ADD8"
     },
     {
       "name": "Julia",
       "bytes": 11606,
       "files": 7,
-      "percentage": 0.0494813918672988,
+      "percentage": 0.03822941608964327,
       "color": "#a270ba"
     },
     {
       "name": "TOML",
       "bytes": 11277,
       "files": 5,
-      "percentage": 0.04807872273716428,
+      "percentage": 0.03714571129096219,
       "color": "#9c4221"
     },
     {
       "name": "C++",
       "bytes": 11212,
       "files": 2,
-      "percentage": 0.04780159965674256,
+      "percentage": 0.03693160547967261,
       "color": "#f34b7d"
     },
     {
       "name": "R",
       "bytes": 10426,
       "files": 5,
-      "percentage": 0.04445054209964306,
+      "percentage": 0.034342572130847904,
       "color": "#198CE7"
     },
     {
       "name": "TeX",
       "bytes": 8502,
       "files": 2,
-      "percentage": 0.0362476989191603,
+      "percentage": 0.02800504011667647,
       "color": "#3D6117"
     },
     {
       "name": "C",
       "bytes": 4944,
       "files": 20,
-      "percentage": 0.021078407840076276,
+      "percentage": 0.01628521740024094,
       "color": "#555555"
     },
     {
       "name": "Rego",
       "bytes": 3852,
       "files": 1,
-      "percentage": 0.01642274008899147,
+      "percentage": 0.01268823977057607,
       "color": "#7d9199"
     },
     {
       "name": "Go Module",
       "bytes": 3167,
       "files": 1,
-      "percentage": 0.013502289164547243,
+      "percentage": 0.010431893913139775,
       "color": "#00ADD8"
     },
     {
       "name": "SystemVerilog",
       "bytes": 2831,
       "files": 13,
-      "percentage": 0.012069776010367302,
+      "percentage": 0.009325131565550586,
       "color": "#DAE1C2"
     },
     {
       "name": "Ruby",
       "bytes": 1479,
       "files": 1,
-      "percentage": 0.0063056159375956345,
+      "percentage": 0.004871730690727417,
       "color": "#701516"
     },
     {
       "name": "CMake",
       "bytes": 1326,
       "files": 1,
-      "percentage": 0.005653310840602982,
+      "percentage": 0.004367758550307339,
       "color": "#DA3434"
     },
     {
       "name": "Shell",
       "bytes": 1249,
       "files": 1,
-      "percentage": 0.0053250265761034124,
+      "percentage": 0.0041141255123181494,
       "color": "#89e051"
     },
     {
       "name": "XML",
       "bytes": 992,
       "files": 2,
-      "percentage": 0.004229324550436017,
+      "percentage": 0.0032675840738347513,
       "color": "#0060ac"
     },
     {
       "name": "Dockerfile",
       "bytes": 776,
       "files": 3,
-      "percentage": 0.0033084232370346263,
+      "percentage": 0.002556093993241701,
       "color": "#384d54"
     },
     {
       "name": "INI",
       "bytes": 428,
       "files": 4,
-      "percentage": 0.0018247488987768298,
+      "percentage": 0.0014098044189528969,
       "color": "#d1dbe0"
     },
     {
       "name": "Git Attributes",
       "bytes": 264,
       "files": 1,
-      "percentage": 0.001125546049712811,
+      "percentage": 0.0008695989873915064,
       "color": "#F44D27"
     },
     {
       "name": "Verilog",
       "bytes": 251,
       "files": 3,
-      "percentage": 0.001070121433628468,
+      "percentage": 0.0008267778251335913,
       "color": "#DAE1C2"
     },
     {
       "name": "Ignore List",
       "bytes": 187,
       "files": 1,
-      "percentage": 0.0007972617852132411,
+      "percentage": 0.0006159659494023171,
       "color": "#000000"
     },
     {
       "name": "Tcl",
       "bytes": 55,
       "files": 1,
-      "percentage": 0.0002344887603568356,
+      "percentage": 0.00018116645570656384,
       "color": "#e4cc98"
     },
     {
       "name": "KiCad Layout",
       "bytes": 31,
       "files": 1,
-      "percentage": 0.00013216639220112552,
+      "percentage": 0.00010211200230733598,
       "color": "#2f4aab"
     }
   ],
@@ -2428,6 +2428,744 @@
     {
       "path": "reports/evaluation-program/2026-11-29/research-report.json",
       "bytes": 335547,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/aggregate-results.json",
+      "bytes": 74267,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/campaign-manifest.json",
+      "bytes": 35412,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/candidate-cohort-results.json",
+      "bytes": 470969,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/clean-install-results.json",
+      "bytes": 2641,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/clean-replacement-candidate-parity.json",
+      "bytes": 87880,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-additions-manifest.json",
+      "bytes": 22637,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-additions-results-rc1.json",
+      "bytes": 181941,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-esphome-repeat-candidate.json",
+      "bytes": 7508,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-esphome-repeat-rc1.json",
+      "bytes": 7498,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-manifest.json",
+      "bytes": 79826,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-ordercheck-candidate-after-rc1-results.json",
+      "bytes": 7336,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-ordercheck-rc1-first-results-candidate.json",
+      "bytes": 14708,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-ordercheck-rc1-first-results-rc1.json",
+      "bytes": 14665,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-partial-coverage.json",
+      "bytes": 18093,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-repeat-results-candidate.json",
+      "bytes": 37337,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-repeat-results-rc1.json",
+      "bytes": 44421,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-repeat-validation.json",
+      "bytes": 27443,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-results-candidate.json",
+      "bytes": 728747,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-results-rc1.json",
+      "bytes": 339224,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-100-validation.json",
+      "bytes": 32520,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-babel-order-recheck-results-candidate.json",
+      "bytes": 7383,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-babel-order-recheck-results-rc1.json",
+      "bytes": 7414,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-manifest.json",
+      "bytes": 87711,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-order-candidate-first-results-candidate.json",
+      "bytes": 41149,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-order-candidate-first-results-rc1.json",
+      "bytes": 36453,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-order-rc1-first-results-candidate.json",
+      "bytes": 36338,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-order-rc1-first-results-rc1.json",
+      "bytes": 36304,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-scan-order.json",
+      "bytes": 1674,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-selection-validation.json",
+      "bytes": 9081,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-110-validation.json",
+      "bytes": 36295,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-manifest.json",
+      "bytes": 96085,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-candidate.json",
+      "bytes": 36720,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-rc1.json",
+      "bytes": 36651,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-candidate.json",
+      "bytes": 36418,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-rc1.json",
+      "bytes": 36376,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-scan-order.json",
+      "bytes": 1702,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-selection-validation.json",
+      "bytes": 9689,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-uniqueness-correction.json",
+      "bytes": 3660,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-validation.json",
+      "bytes": 23131,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-additions-manifest.json",
+      "bytes": 17723,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-manifest.json",
+      "bytes": 61541,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-new20-results-candidate.json",
+      "bytes": 62740,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-new20-results-rc1.json",
+      "bytes": 62720,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-results-candidate.json",
+      "bytes": 239857,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-results-rc1.json",
+      "bytes": 239831,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-75-validation.json",
+      "bytes": 549484,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/continuation-campaign-state.json",
+      "bytes": 27190,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/continuation-dashboard.md",
+      "bytes": 9655,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/continuation-work-queue.json",
+      "bytes": 19939,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/controlled-dynamic-evidence-postfix.json",
+      "bytes": 3624,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/dashboard.md",
+      "bytes": 6491,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/determinism-expanded.json",
+      "bytes": 40662,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/determinism-results.json",
+      "bytes": 3233,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/dolphin-protocol-followup.json",
+      "bytes": 16377,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/dolphin-review-results.json",
+      "bytes": 8915,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/expanded-repository-manifest.json",
+      "bytes": 6616,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/expanded-repository-results-candidate.json",
+      "bytes": 36267,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/expanded-repository-results-rc1.json",
+      "bytes": 36226,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/expanded-repository-results.json",
+      "bytes": 31955,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/false-positive-clusters-postfix.json",
+      "bytes": 3992,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/final-10-hour-report.md",
+      "bytes": 2753,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/final-continuation-validation.json",
+      "bytes": 2976,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/final-overnight-report.md",
+      "bytes": 12228,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/final-validation.json",
+      "bytes": 4116,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/historical-pair-results.json",
+      "bytes": 6534,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/historical-supported-pairs-manifest.json",
+      "bytes": 4368,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/historical-supported-pairs-postfix.json",
+      "bytes": 20481,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/historical-supported-pairs.json",
+      "bytes": 19100,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/human-review-priority-cohort100-additions.json",
+      "bytes": 133584,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/human-review-priority-cohort120-additions.json",
+      "bytes": 674276,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/human-review-priority-postfix-additions.json",
+      "bytes": 246274,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/packaging-parity.json",
+      "bytes": 3557,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/performance-outliers.json",
+      "bytes": 21759,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/performance-summary.json",
+      "bytes": 24988,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/project-identity-review.json",
+      "bytes": 26234,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/provisional-review.json",
+      "bytes": 70082,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/rc1-vs-candidate-differential.json",
+      "bytes": 854023,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/rc1-vs-candidate-postfix-differential.json",
+      "bytes": 3584,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/regression-summary.json",
+      "bytes": 6399,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/repository-results.json",
+      "bytes": 392762,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/repository-structure-observations.json",
+      "bytes": 29296,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/rc1-real-repositories/self-scan-postfix-comparison.json",
+      "bytes": 2369,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -9519,7 +10257,7 @@
     },
     {
       "path": "scripts/compare_repository_scan_snapshots.py",
-      "bytes": 12923,
+      "bytes": 13158,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -9655,6 +10393,15 @@
     {
       "path": "scripts/run_evaluation_program.py",
       "bytes": 44377,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/run_rc1_real_repository_campaign.py",
+      "bytes": 28266,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10428,7 +11175,7 @@
     },
     {
       "path": "src/vigil_fuse/github_actions.py",
-      "bytes": 23877,
+      "bytes": 23966,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10878,7 +11625,7 @@
     },
     {
       "path": "src/vigil_fuse/rule_execution.py",
-      "bytes": 15626,
+      "bytes": 16056,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10887,7 +11634,7 @@
     },
     {
       "path": "src/vigil_fuse/rule_worker.py",
-      "bytes": 1933,
+      "bytes": 2081,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10905,7 +11652,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/base.py",
-      "bytes": 11174,
+      "bytes": 11292,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10986,7 +11733,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_dynamic_eval.py",
-      "bytes": 3365,
+      "bytes": 3385,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10995,7 +11742,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_process.py",
-      "bytes": 2900,
+      "bytes": 2920,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11004,7 +11751,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_sql.py",
-      "bytes": 8554,
+      "bytes": 8574,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11013,7 +11760,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_yaml.py",
-      "bytes": 3256,
+      "bytes": 3276,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11058,7 +11805,7 @@
     },
     {
       "path": "src/vigil_fuse/scanner.py",
-      "bytes": 50875,
+      "bytes": 51376,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12786,7 +13533,7 @@
     },
     {
       "path": "tests/test_compare_repository_scan_snapshots.py",
-      "bytes": 12517,
+      "bytes": 12780,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12957,7 +13704,7 @@
     },
     {
       "path": "tests/test_extended_inventory.py",
-      "bytes": 26214,
+      "bytes": 28248,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13371,7 +14118,7 @@
     },
     {
       "path": "tests/test_rule_execution.py",
-      "bytes": 13579,
+      "bytes": 14372,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13425,7 +14172,7 @@
     },
     {
       "path": "tests/test_scanner_reporting.py",
-      "bytes": 45345,
+      "bytes": 53839,
       "language": "Python",
       "classification": "language",
       "generated": false,
