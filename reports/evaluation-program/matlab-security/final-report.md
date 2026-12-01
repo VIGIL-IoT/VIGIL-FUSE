@@ -62,7 +62,7 @@ The RTL security analyzer remained partial because Verible was unavailable or sa
 
 ## Release boundary
 
-No version bump, package publication, release tag, or stable-artifact change was made during this campaign. The published `v0.6.0` wheel remains unchanged; no `0.6.1` or `0.7.0` release was created. PR #47 merged as `fb8996901ccf0e3be7cf62a6c82b56cdc14b6132` after its required checks passed. The parser-coverage follow-up is tracked separately in PR #49.
+No version bump, package publication, release tag, or stable-artifact change was made during this campaign. The published `v0.6.0` wheel remains unchanged; no `0.6.1` or `0.7.0` release was created. PR #47 merged as `fb8996901ccf0e3be7cf62a6c82b56cdc14b6132`, and the parser-coverage follow-up in PR #49 merged as `8dc6b16bc0e3348115249c593fceab6d7008cec8` after their required checks passed.
 
 ## Reproducibility and limits
 
