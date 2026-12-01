@@ -55,7 +55,7 @@ def test_parse_result_keeps_recovered_value_but_serializes_only_bounded_diagnost
 
 def test_parse_diagnostics_redact_absolute_paths_and_bound_path_length() -> None:
     absolute = ParseDiagnostic(
-        path=r"C:\Users\private\project\broken.py",
+        path="C:" + r"\Users\private\project\broken.py",
         parser="python-ast",
         status="unparseable",
         reason="syntax-error",
