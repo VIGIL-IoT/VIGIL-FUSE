@@ -85,5 +85,5 @@
 <circle cx="612.000" cy="224.000" r="3.5" fill="#2f4aab" stroke="#0d1421" stroke-width="1.2"/>
 <text x="612.000" y="234" transform="rotate(90 612.000 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">KiCad Layout · 0.0001%</text>
 <text x="20" y="409" fill="#9aabc0" font-size="11" font-family="Segoe UI, Arial, sans-serif">Unclassified text: 42  ·  Non-language assets: 12</text>
-<text x="20" y="427" fill="#718198" font-size="10" font-family="Segoe UI, Arial, sans-serif">Tracked main source | input SHA256 ee62e74c4054b0a8</text>
+<text x="20" y="427" fill="#718198" font-size="10" font-family="Segoe UI, Arial, sans-serif">Tracked main source | input SHA256 fcd85d2293313ee6</text>
 </svg>
