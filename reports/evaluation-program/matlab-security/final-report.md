@@ -54,6 +54,12 @@ The two builds used Python 3.14.0 and 3.14.7, respectively, so wall times are no
 
 No high-quality public vulnerable/fixed MATLAB revision pair was identified in a focused search for the supported command-execution rule. Vendor documentation confirms MATLAB `system` invokes an operating-system command, but it is not a repository ground-truth pair. A public issue about .NET ACL interoperability was excluded because it is not a substantiated security disclosure for the implemented rules. See `historical-pairs.json`.
 
+## Self-scan
+
+The local self-scan at the parser-fix commit returned exit code 0 with valid JSON and complete discovery: 873 files scanned and 13 findings (12 medium, 1 low, 0 high or critical). Rule counts were FUSE001: 6, FUSE-SW001: 1, and six RTL signals across four RTL rules. Intentional MATLAB fixtures were excluded; both MATLAB analyzers were skipped.
+
+The RTL security analyzer remained partial because Verible was unavailable or sandboxed. It structurally analyzed 16 of 16 selected RTL inputs. The scan completed its report and discovery, while compilation-sensitive RTL conclusions remain incomplete. These signals are not vulnerability adjudications. Aggregate details are in `self-scan-results.json`.
+
 ## Release boundary
 
 No version bump, package publication, release tag, or stable-artifact change was made during this campaign. The published `v0.6.0` wheel remains unchanged; no `0.6.1` or `0.7.0` release was created. PR #47 merged as `fb8996901ccf0e3be7cf62a6c82b56cdc14b6132` after its required checks passed. The parser-coverage follow-up is tracked separately in PR #49.
