@@ -37,6 +37,20 @@
       ]
     },
     {
+      "id": "source.matlab",
+      "input": "MATLAB .m source files",
+      "profile": "generic",
+      "label": "experimental",
+      "scope": "Tree-sitter parsing with conservative .m classification and bounded intraprocedural input-to-command and input-to-evaluation flows.",
+      "limitations": [
+        "Objective-C and ambiguous .m files are reported as unsupported by the MATLAB rules",
+        "Only selected input/getenv sources, system/unix/dos sinks, and eval/evalin sinks are modeled",
+        "Only straight-line assignments, simple aliases, string construction, and a shell-safe validatestring allowlist are covered",
+        "Function parameters, interprocedural flow, runtime reachability, command-form sinks, dynamic dispatch, filesystem paths, and network flows are not analyzed",
+        "GNU Octave-specific constructs are unsupported; no MATLAB runtime or Code Analyzer is invoked"
+      ]
+    },
+    {
       "id": "source.esp-idf",
       "input": "ESP-IDF source and configuration files",
       "profile": "esp-idf",

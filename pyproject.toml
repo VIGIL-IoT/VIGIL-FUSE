@@ -35,6 +35,7 @@ classifiers = [
 [project.optional-dependencies]
 cliui = ["prompt-toolkit>=3.0.53,<4"]
 esp-idf = ["PyYAML>=6.0.4,<7"]
+matlab = ["tree-sitter>=0.25,<0.28", "tree-sitter-matlab>=1.3.4,<1.4"]
 research = ["jsonschema>=4.26.0,<5", "matplotlib>=3.10,<4", "psutil>=7.2.2,<8"]
 test = ["jsonschema>=4.26.0,<5", "psutil>=7.2.2,<8", "pytest>=9.0.3,<10", "PyYAML>=6.0.4,<7"]
 dev = [

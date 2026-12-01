@@ -38,6 +38,21 @@ class ProjectIdentityTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
+    def test_inventory_keeps_m_files_ambiguous_without_reclassifying_the_project(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self._write(root, "pyproject.toml", "[project]\nname='sample'\n")
+            self._write(root, "app.py", "pass\n")
+            self._write(root, "examples/ambiguous.m", "value = 1;\n")
+
+            identity = inspect_project_identity(root)
+
+            self.assertEqual("software", identity.primary_type)
+            self.assertEqual(
+                {"MATLAB / Objective-C (ambiguous)": 1, "Python": 1},
+                identity.inventory["languages"],
+            )
+
     def test_classifies_software_and_web_subtypes_from_independent_markers(self) -> None:
         cases = (
             (

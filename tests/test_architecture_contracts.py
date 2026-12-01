@@ -132,6 +132,7 @@ class ArchitectureContractTests(unittest.TestCase):
             "vigil_fuse.rules.software_sql",
             "vigil_fuse.rules.software_yaml",
             "vigil_fuse.rules.tls",
+            "vigil_fuse.rules.matlab_security",
         }
         for module in sorted(expected_rule_modules):
             with self.subTest(module=module):
@@ -140,6 +141,10 @@ class ArchitectureContractTests(unittest.TestCase):
                     allowed_dependencies.add("vigil_fuse.python_parser")
                 if module == "vigil_fuse.rules.tls":
                     allowed_dependencies.add("vigil_fuse.parse_resilience")
+                if module == "vigil_fuse.rules.matlab_security":
+                    allowed_dependencies.update(
+                        {"vigil_fuse.matlab_parser", "vigil_fuse.parse_resilience"}
+                    )
                 self.assertLessEqual(
                     graph[module],
                     allowed_dependencies,
@@ -147,7 +152,13 @@ class ArchitectureContractTests(unittest.TestCase):
 
         rule_ids = [rule.id for rule in RULES]
         self.assertEqual(len(rule_ids), len(set(rule_ids)))
-        expected_ids = {importlib.import_module(module).RULE.id for module in expected_rule_modules}
+        expected_ids: set[str] = set()
+        for module in expected_rule_modules:
+            definition = importlib.import_module(module)
+            module_rules = getattr(definition, "RULES", None)
+            if module_rules is None:
+                module_rules = (definition.RULE,)
+            expected_ids.update(rule.id for rule in module_rules)
         self.assertEqual(expected_ids, set(rule_ids))
 
     def test_reporters_do_not_depend_on_scan_or_analyzer_orchestration(self) -> None:
