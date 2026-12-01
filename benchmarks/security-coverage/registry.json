@@ -4,102 +4,232 @@
     {
       "id": "hardcoded_credentials",
       "name": "Credential-like literals",
-      "cwe_ids": ["CWE-798", "CWE-259"],
+      "cwe_ids": [
+        "CWE-798",
+        "CWE-259"
+      ],
       "status": "SUPPORTED",
       "analyzer": "native credential rules",
-      "rule_ids": ["FUSE001"],
-      "rule_versions": {"FUSE001": "1.9.0"},
-      "languages": ["C", "C++", "Python", "selected configuration text"],
-      "required_evidence": ["credential-like assignment or comparison", "selected file content"],
-      "limitations": ["Validity, use, deployment, and runtime access are not established."],
-      "positive_fixtures": ["FUSE001-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE001-secure.fixture"],
-      "benchmark_cases": ["credential_signal_positive", "credential_placeholder_negative", "nvidia_style_host_test_signal"],
+      "rule_ids": [
+        "FUSE001"
+      ],
+      "rule_versions": {
+        "FUSE001": "1.9.0"
+      },
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "selected configuration text"
+      ],
+      "required_evidence": [
+        "credential-like assignment or comparison",
+        "selected file content"
+      ],
+      "limitations": [
+        "Validity, use, deployment, and runtime access are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE001-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE001-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "credential_signal_positive",
+        "credential_placeholder_negative",
+        "nvidia_style_host_test_signal"
+      ],
       "maturity_level": 2,
       "maturity_basis": "Conservative syntax and path-aware filtering with controlled positive and negative fixtures."
     },
     {
       "id": "private_key_material",
       "name": "Private-key material",
-      "cwe_ids": ["CWE-321"],
+      "cwe_ids": [
+        "CWE-321"
+      ],
       "status": "SUPPORTED",
       "analyzer": "native private-key marker rule",
-      "rule_ids": ["FUSE002"],
-      "rule_versions": {"FUSE002": "1.1.0"},
-      "languages": ["selected text input"],
-      "required_evidence": ["private-key marker in selected text"],
-      "limitations": ["Key validity, deployment, use, and binary-only material are not established."],
-      "positive_fixtures": ["FUSE002-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE002-secure.fixture"],
-      "benchmark_cases": ["private_key_marker_positive", "private_key_marker_negative"],
+      "rule_ids": [
+        "FUSE002"
+      ],
+      "rule_versions": {
+        "FUSE002": "1.1.0"
+      },
+      "languages": [
+        "selected text input"
+      ],
+      "required_evidence": [
+        "private-key marker in selected text"
+      ],
+      "limitations": [
+        "Key validity, deployment, use, and binary-only material are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE002-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE002-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "private_key_marker_positive",
+        "private_key_marker_negative"
+      ],
       "maturity_level": 1,
       "maturity_basis": "Bounded marker detection with controlled fixture pairs."
     },
     {
       "id": "tls_verification_bypass",
       "name": "TLS verification bypass candidates",
-      "cwe_ids": ["CWE-295"],
+      "cwe_ids": [
+        "CWE-295"
+      ],
       "status": "SUPPORTED",
       "analyzer": "native TLS rules",
-      "rule_ids": ["FUSE003"],
-      "rule_versions": {"FUSE003": "1.4.0"},
-      "languages": ["C", "C++", "Python"],
-      "required_evidence": ["recognized verification bypass syntax"],
-      "limitations": ["General control flow and runtime reachability are not proven."],
-      "positive_fixtures": ["FUSE003-vulnerable.fixture", "FUSE003-python-ast-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE003-secure.fixture", "FUSE003-python-ast-secure.fixture"],
-      "benchmark_cases": ["tls_bypass_positive", "tls_bypass_negative"],
+      "rule_ids": [
+        "FUSE003"
+      ],
+      "rule_versions": {
+        "FUSE003": "1.4.0"
+      },
+      "languages": [
+        "C",
+        "C++",
+        "Python"
+      ],
+      "required_evidence": [
+        "recognized verification bypass syntax"
+      ],
+      "limitations": [
+        "General control flow and runtime reachability are not proven."
+      ],
+      "positive_fixtures": [
+        "FUSE003-vulnerable.fixture",
+        "FUSE003-python-ast-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE003-secure.fixture",
+        "FUSE003-python-ast-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "tls_bypass_positive",
+        "tls_bypass_negative"
+      ],
       "maturity_level": 2,
       "maturity_basis": "Selected syntax and bounded Python AST checks with regression fixtures."
     },
     {
       "id": "plaintext_http",
       "name": "Plaintext HTTP endpoint candidates",
-      "cwe_ids": ["CWE-319"],
+      "cwe_ids": [
+        "CWE-319"
+      ],
       "status": "SUPPORTED",
       "analyzer": "native endpoint rule",
-      "rule_ids": ["FUSE004"],
-      "rule_versions": {"FUSE004": "1.2.0"},
-      "languages": ["C", "C++", "Python", "selected configuration text"],
-      "required_evidence": ["literal plaintext HTTP endpoint"],
-      "limitations": ["Endpoint reachability, credentials, and deployment are not established."],
-      "positive_fixtures": ["FUSE004-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE004-secure.fixture"],
-      "benchmark_cases": ["plaintext_http_positive", "plaintext_http_negative"],
+      "rule_ids": [
+        "FUSE004"
+      ],
+      "rule_versions": {
+        "FUSE004": "1.2.0"
+      },
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "selected configuration text"
+      ],
+      "required_evidence": [
+        "literal plaintext HTTP endpoint"
+      ],
+      "limitations": [
+        "Endpoint reachability, credentials, and deployment are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE004-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE004-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "plaintext_http_positive",
+        "plaintext_http_negative"
+      ],
       "maturity_level": 1,
       "maturity_basis": "Literal endpoint pattern with controlled fixture pair."
     },
     {
       "id": "plaintext_mqtt",
       "name": "Plaintext MQTT endpoint candidates",
-      "cwe_ids": ["CWE-319"],
+      "cwe_ids": [
+        "CWE-319"
+      ],
       "status": "SUPPORTED",
       "analyzer": "native endpoint rule",
-      "rule_ids": ["FUSE005"],
-      "rule_versions": {"FUSE005": "1.1.0"},
-      "languages": ["C", "C++", "Python", "selected configuration text"],
-      "required_evidence": ["literal plaintext MQTT endpoint"],
-      "limitations": ["Broker configuration, reachability, and deployment are not established."],
-      "positive_fixtures": ["FUSE005-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE005-secure.fixture"],
-      "benchmark_cases": ["plaintext_mqtt_positive", "plaintext_mqtt_negative"],
+      "rule_ids": [
+        "FUSE005"
+      ],
+      "rule_versions": {
+        "FUSE005": "1.1.0"
+      },
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "selected configuration text"
+      ],
+      "required_evidence": [
+        "literal plaintext MQTT endpoint"
+      ],
+      "limitations": [
+        "Broker configuration, reachability, and deployment are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE005-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE005-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "plaintext_mqtt_positive",
+        "plaintext_mqtt_negative"
+      ],
       "maturity_level": 1,
       "maturity_basis": "Literal endpoint pattern with controlled fixture pair."
     },
     {
       "id": "esp_idf_boot_validation",
       "name": "ESP-IDF boot-image validation settings",
-      "cwe_ids": ["CWE-693"],
+      "cwe_ids": [
+        "CWE-693"
+      ],
       "status": "PARTIAL",
       "analyzer": "ESP-IDF configuration rules",
-      "rule_ids": ["FUSE006"],
-      "rule_versions": {"FUSE006": "1.2.0"},
-      "languages": ["ESP-IDF configuration"],
-      "required_evidence": ["selected configuration values"],
-      "limitations": ["Effective build configuration and device enforcement require verification."],
-      "positive_fixtures": ["FUSE006-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE006-secure.fixture"],
-      "benchmark_cases": ["esp_boot_validation_positive", "esp_boot_validation_negative"],
+      "rule_ids": [
+        "FUSE006"
+      ],
+      "rule_versions": {
+        "FUSE006": "1.2.0"
+      },
+      "languages": [
+        "ESP-IDF configuration"
+      ],
+      "required_evidence": [
+        "selected configuration values"
+      ],
+      "limitations": [
+        "Effective build configuration and device enforcement require verification."
+      ],
+      "positive_fixtures": [
+        "FUSE006-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE006-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "esp_boot_validation_positive",
+        "esp_boot_validation_negative"
+      ],
       "maturity_level": 2,
       "maturity_basis": "Selected ESP-IDF configuration keys with explicit applicability limits."
     },
@@ -109,133 +239,276 @@
       "cwe_ids": [],
       "status": "PARTIAL",
       "analyzer": "ESP-IDF configuration rules",
-      "rule_ids": ["FUSE007"],
-      "rule_versions": {"FUSE007": "1.2.0"},
-      "languages": ["ESP-IDF configuration"],
-      "required_evidence": ["selected configuration values"],
-      "limitations": ["Effective build configuration and device enforcement require verification."],
-      "positive_fixtures": ["FUSE007-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE007-secure.fixture"],
-      "benchmark_cases": ["esp_deep_sleep_positive", "esp_deep_sleep_negative"],
+      "rule_ids": [
+        "FUSE007"
+      ],
+      "rule_versions": {
+        "FUSE007": "1.2.0"
+      },
+      "languages": [
+        "ESP-IDF configuration"
+      ],
+      "required_evidence": [
+        "selected configuration values"
+      ],
+      "limitations": [
+        "Effective build configuration and device enforcement require verification."
+      ],
+      "positive_fixtures": [
+        "FUSE007-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE007-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "esp_deep_sleep_positive",
+        "esp_deep_sleep_negative"
+      ],
       "maturity_level": 2,
       "maturity_basis": "Selected ESP-IDF configuration keys with explicit applicability limits."
     },
     {
       "id": "python_subprocess_shell_true",
       "name": "Python subprocess shell=True candidates",
-      "cwe_ids": ["CWE-78"],
+      "cwe_ids": [
+        "CWE-78"
+      ],
       "status": "SUPPORTED",
       "analyzer": "Python AST rule",
-      "rule_ids": ["FUSE-SW001"],
-      "rule_versions": {"FUSE-SW001": "1.0.0"},
-      "languages": ["Python"],
-      "required_evidence": ["recognized subprocess call with shell=True"],
-      "limitations": ["Input taint, call reachability, and runtime exploitability are not established."],
-      "positive_fixtures": ["FUSE-SW001-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE-SW001-secure.fixture"],
-      "benchmark_cases": ["python_shell_true_positive", "python_shell_true_negative"],
+      "rule_ids": [
+        "FUSE-SW001"
+      ],
+      "rule_versions": {
+        "FUSE-SW001": "1.0.0"
+      },
+      "languages": [
+        "Python"
+      ],
+      "required_evidence": [
+        "recognized subprocess call with shell=True"
+      ],
+      "limitations": [
+        "Input taint, call reachability, and runtime exploitability are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE-SW001-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE-SW001-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "python_shell_true_positive",
+        "python_shell_true_negative"
+      ],
       "maturity_level": 2,
       "maturity_basis": "AST call and keyword handling with controlled positive and negative fixtures."
     },
     {
       "id": "docker_mutable_image_tag",
       "name": "Mutable Docker image tag candidates",
-      "cwe_ids": ["CWE-829"],
+      "cwe_ids": [
+        "CWE-829"
+      ],
       "status": "SUPPORTED",
       "analyzer": "Dockerfile rule",
-      "rule_ids": ["FUSE-SW002"],
-      "rule_versions": {"FUSE-SW002": "1.0.0"},
-      "languages": ["Dockerfile"],
-      "required_evidence": ["mutable image tag declaration"],
-      "limitations": ["Registry content and runtime image identity are not verified."],
-      "positive_fixtures": ["FUSE-SW002-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE-SW002-secure.fixture"],
-      "benchmark_cases": ["docker_mutable_tag_positive", "docker_mutable_tag_negative"],
+      "rule_ids": [
+        "FUSE-SW002"
+      ],
+      "rule_versions": {
+        "FUSE-SW002": "1.0.0"
+      },
+      "languages": [
+        "Dockerfile"
+      ],
+      "required_evidence": [
+        "mutable image tag declaration"
+      ],
+      "limitations": [
+        "Registry content and runtime image identity are not verified."
+      ],
+      "positive_fixtures": [
+        "FUSE-SW002-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE-SW002-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "docker_mutable_tag_positive",
+        "docker_mutable_tag_negative"
+      ],
       "maturity_level": 1,
       "maturity_basis": "Bounded Dockerfile syntax with explicit image-resolution limitations."
     },
     {
       "id": "docker_privileged_user",
       "name": "Dockerfile root user configuration",
-      "cwe_ids": ["CWE-250"],
+      "cwe_ids": [
+        "CWE-250"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No effective image-user or deployment privilege analysis",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["Dockerfile"],
-      "required_evidence": ["effective image user", "orchestrator overrides and runtime context"],
-      "limitations": ["A USER root directive alone does not establish deployed privilege or exploitability."],
+      "languages": [
+        "Dockerfile"
+      ],
+      "required_evidence": [
+        "effective image user",
+        "orchestrator overrides and runtime context"
+      ],
+      "limitations": [
+        "A USER root directive alone does not establish deployed privilege or exploitability."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
-      "benchmark_cases": ["docker-config"],
+      "benchmark_cases": [
+        "docker-config"
+      ],
       "maturity_level": 0,
       "maturity_basis": "No Docker user or deployment privilege analyzer is implemented."
     },
     {
       "id": "python_unsafe_yaml",
       "name": "Python unsafe YAML load candidates",
-      "cwe_ids": ["CWE-502"],
+      "cwe_ids": [
+        "CWE-502"
+      ],
       "status": "SUPPORTED",
       "analyzer": "Python AST rule",
-      "rule_ids": ["FUSE-SW003"],
-      "rule_versions": {"FUSE-SW003": "1.1.0"},
-      "languages": ["Python"],
-      "required_evidence": ["recognized unsafe YAML loader call"],
-      "limitations": ["Input trust and runtime reachability are not established."],
-      "positive_fixtures": ["FUSE-SW003-vulnerable.fixture", "tests/fixtures/security-coverage/yaml_explicit_unsafe.fixture"],
-      "negative_fixtures": ["FUSE-SW003-secure.fixture", "tests/fixtures/security-coverage/yaml_explicit_safe.fixture", "tests/fixtures/security-coverage/yaml_explicit_rebound.fixture"],
-      "benchmark_cases": ["python_yaml_unsafe_positive", "python_yaml_unsafe_negative", "yaml_explicit_unsafe", "yaml_explicit_safe", "yaml_explicit_rebound"],
+      "rule_ids": [
+        "FUSE-SW003"
+      ],
+      "rule_versions": {
+        "FUSE-SW003": "1.1.0"
+      },
+      "languages": [
+        "Python"
+      ],
+      "required_evidence": [
+        "recognized unsafe YAML loader call"
+      ],
+      "limitations": [
+        "Input trust and runtime reachability are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE-SW003-vulnerable.fixture",
+        "tests/fixtures/security-coverage/yaml_explicit_unsafe.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE-SW003-secure.fixture",
+        "tests/fixtures/security-coverage/yaml_explicit_safe.fixture",
+        "tests/fixtures/security-coverage/yaml_explicit_rebound.fixture"
+      ],
+      "benchmark_cases": [
+        "python_yaml_unsafe_positive",
+        "python_yaml_unsafe_negative",
+        "yaml_explicit_unsafe",
+        "yaml_explicit_safe",
+        "yaml_explicit_rebound"
+      ],
       "maturity_level": 2,
       "maturity_basis": "AST import and call checks with controlled safe and unsafe fixtures."
     },
     {
       "id": "python_dynamic_eval",
       "name": "Python dynamic eval and exec candidates",
-      "cwe_ids": ["CWE-95"],
+      "cwe_ids": [
+        "CWE-95"
+      ],
       "status": "PARTIAL",
       "analyzer": "Python AST rule",
-      "rule_ids": ["FUSE-SW004"],
-      "rule_versions": {"FUSE-SW004": "1.0.0"},
-      "languages": ["Python"],
-      "required_evidence": ["recognized dynamic evaluation call"],
-      "limitations": ["Input control and data flow are not established."],
-      "positive_fixtures": ["FUSE-SW004-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE-SW004-secure.fixture"],
-      "benchmark_cases": ["python_dynamic_eval_positive", "python_dynamic_eval_negative"],
+      "rule_ids": [
+        "FUSE-SW004"
+      ],
+      "rule_versions": {
+        "FUSE-SW004": "1.0.0"
+      },
+      "languages": [
+        "Python"
+      ],
+      "required_evidence": [
+        "recognized dynamic evaluation call"
+      ],
+      "limitations": [
+        "Input control and data flow are not established."
+      ],
+      "positive_fixtures": [
+        "FUSE-SW004-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE-SW004-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "python_dynamic_eval_positive",
+        "python_dynamic_eval_negative"
+      ],
       "maturity_level": 1,
       "maturity_basis": "Bounded AST recognition with controlled fixtures."
     },
     {
       "id": "general_command_injection",
       "name": "General command injection and shell injection",
-      "cwe_ids": ["CWE-78", "CWE-88"],
+      "cwe_ids": [
+        "CWE-78",
+        "CWE-88"
+      ],
       "status": "PARTIAL",
       "analyzer": "selected Python subprocess AST rule",
-      "rule_ids": ["FUSE-SW001"],
-      "rule_versions": {"FUSE-SW001": "1.0.0"},
-      "languages": ["Python"],
-      "required_evidence": ["supported API call shape", "production and input context for interpretation"],
-      "limitations": ["No general interprocedural taint analysis; other languages and APIs are not covered."],
-      "positive_fixtures": ["FUSE-SW001-vulnerable.fixture"],
-      "negative_fixtures": ["FUSE-SW001-secure.fixture"],
-      "benchmark_cases": ["python_shell_true_positive", "python_shell_true_negative"],
+      "rule_ids": [
+        "FUSE-SW001"
+      ],
+      "rule_versions": {
+        "FUSE-SW001": "1.0.0"
+      },
+      "languages": [
+        "Python"
+      ],
+      "required_evidence": [
+        "supported API call shape",
+        "production and input context for interpretation"
+      ],
+      "limitations": [
+        "No general interprocedural taint analysis; other languages and APIs are not covered."
+      ],
+      "positive_fixtures": [
+        "FUSE-SW001-vulnerable.fixture"
+      ],
+      "negative_fixtures": [
+        "FUSE-SW001-secure.fixture"
+      ],
+      "benchmark_cases": [
+        "python_shell_true_positive",
+        "python_shell_true_negative"
+      ],
       "maturity_level": 2,
       "maturity_basis": "One sound syntax-based subset is tested; broad sink and source coverage is absent."
     },
     {
       "id": "java_command_injection",
       "name": "Java command injection",
-      "cwe_ids": ["CWE-78"],
+      "cwe_ids": [
+        "CWE-78"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No Java semantic command-injection analyzer",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["Java"],
-      "required_evidence": ["Java source-to-sink semantics", "build and reachability context"],
-      "limitations": ["Generic Java source inventory does not analyze command construction or taint."],
+      "languages": [
+        "Java"
+      ],
+      "required_evidence": [
+        "Java source-to-sink semantics",
+        "build and reachability context"
+      ],
+      "limitations": [
+        "Generic Java source inventory does not analyze command construction or taint."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
-      "benchmark_cases": ["jenkins-docker-commons-CVE-2022-20617-vulnerable", "jenkins-docker-commons-CVE-2022-20617-fixed"],
+      "benchmark_cases": [
+        "jenkins-docker-commons-CVE-2022-20617-vulnerable",
+        "jenkins-docker-commons-CVE-2022-20617-fixed"
+      ],
       "maturity_level": 0,
       "maturity_basis": "One pinned historical pair documents the analysis boundary; Java semantic coverage remains unsupported."
     },
@@ -247,9 +520,16 @@
       "analyzer": "Syft, OSV-Scanner, or Trivy when explicitly selected",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["package manifests and SBOM formats"],
-      "required_evidence": ["bounded package inventory", "advisory database response"],
-      "limitations": ["Missing tools or databases are unavailable coverage, not a clean result."],
+      "languages": [
+        "package manifests and SBOM formats"
+      ],
+      "required_evidence": [
+        "bounded package inventory",
+        "advisory database response"
+      ],
+      "limitations": [
+        "Missing tools or databases are unavailable coverage, not a clean result."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -259,14 +539,23 @@
     {
       "id": "git_history_secret_detection",
       "name": "Secret exposure in Git history",
-      "cwe_ids": ["CWE-798"],
+      "cwe_ids": [
+        "CWE-798"
+      ],
       "status": "REQUIRES_EXTERNAL_ANALYZER",
       "analyzer": "Gitleaks when explicitly selected",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["Git history"],
-      "required_evidence": ["available repository history", "Gitleaks result"],
-      "limitations": ["History scan availability and repository depth are reported separately."],
+      "languages": [
+        "Git history"
+      ],
+      "required_evidence": [
+        "available repository history",
+        "Gitleaks result"
+      ],
+      "limitations": [
+        "History scan availability and repository depth are reported separately."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -281,9 +570,16 @@
       "analyzer": "Trivy configuration adapter when explicitly selected",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["supported IaC formats"],
-      "required_evidence": ["explicitly selected IaC scope", "Trivy result"],
-      "limitations": ["Only supported formats and selected policy checks are covered."],
+      "languages": [
+        "supported IaC formats"
+      ],
+      "required_evidence": [
+        "explicitly selected IaC scope",
+        "Trivy result"
+      ],
+      "limitations": [
+        "Only supported formats and selected policy checks are covered."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -293,14 +589,26 @@
     {
       "id": "cpp_semantic_flows",
       "name": "C and C++ semantic source-to-sink paths",
-      "cwe_ids": ["CWE-78", "CWE-89", "CWE-22"],
+      "cwe_ids": [
+        "CWE-78",
+        "CWE-89",
+        "CWE-22"
+      ],
       "status": "EXPERIMENTAL",
       "analyzer": "optional Clang LibTooling observations",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["C", "C++"],
-      "required_evidence": ["selected compile database", "Clang AST observations"],
-      "limitations": ["Observations do not create findings by themselves; builds and data flow may be incomplete."],
+      "languages": [
+        "C",
+        "C++"
+      ],
+      "required_evidence": [
+        "selected compile database",
+        "Clang AST observations"
+      ],
+      "limitations": [
+        "Observations do not create findings by themselves; builds and data flow may be incomplete."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -315,9 +623,17 @@
       "analyzer": "optional Ghidra metadata and bounded binary analysis",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["supported ELF and firmware inputs"],
-      "required_evidence": ["supported binary", "available analyzer", "bounded xref observations"],
-      "limitations": ["Static binary observations do not prove runtime reachability or exploitability."],
+      "languages": [
+        "supported ELF and firmware inputs"
+      ],
+      "required_evidence": [
+        "supported binary",
+        "available analyzer",
+        "bounded xref observations"
+      ],
+      "limitations": [
+        "Static binary observations do not prove runtime reachability or exploitability."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -332,9 +648,16 @@
       "analyzer": "native bounded metadata plus optional Binwalk and Ghidra",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["supported firmware formats"],
-      "required_evidence": ["bounded input inventory", "available extraction-free analyzer observations"],
-      "limitations": ["No general firmware format support, extraction, execution, or device validation."],
+      "languages": [
+        "supported firmware formats"
+      ],
+      "required_evidence": [
+        "bounded input inventory",
+        "available extraction-free analyzer observations"
+      ],
+      "limitations": [
+        "No general firmware format support, extraction, execution, or device validation."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -349,9 +672,16 @@
       "analyzer": "hardware inventory, netlist, BOM, and reachability candidates",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["KiCad and selected hardware metadata"],
-      "required_evidence": ["explicit hardware artifacts", "operator or build context"],
-      "limitations": ["Net connectivity does not prove population, enclosure access, or runtime exposure."],
+      "languages": [
+        "KiCad and selected hardware metadata"
+      ],
+      "required_evidence": [
+        "explicit hardware artifacts",
+        "operator or build context"
+      ],
+      "limitations": [
+        "Net connectivity does not prove population, enclosure access, or runtime exposure."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -366,9 +696,17 @@
       "analyzer": "bounded Verilog and SystemVerilog structural checks",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["Verilog", "SystemVerilog"],
-      "required_evidence": ["selected RTL files", "bounded parser observations"],
-      "limitations": ["RTL presence does not establish synthesis, implementation, or circuit behavior."],
+      "languages": [
+        "Verilog",
+        "SystemVerilog"
+      ],
+      "required_evidence": [
+        "selected RTL files",
+        "bounded parser observations"
+      ],
+      "limitations": [
+        "RTL presence does not establish synthesis, implementation, or circuit behavior."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -378,14 +716,24 @@
     {
       "id": "cicd_workflow_security",
       "name": "CI and workflow security configuration",
-      "cwe_ids": ["CWE-829", "CWE-250"],
+      "cwe_ids": [
+        "CWE-829",
+        "CWE-250"
+      ],
       "status": "PARTIAL",
       "analyzer": "bounded GitHub Actions static checks",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["GitHub Actions YAML"],
-      "required_evidence": ["workflow files", "bounded permission and expression checks"],
-      "limitations": ["Workflow behavior, third-party action behavior, and deployed secrets are not executed."],
+      "languages": [
+        "GitHub Actions YAML"
+      ],
+      "required_evidence": [
+        "workflow files",
+        "bounded permission and expression checks"
+      ],
+      "limitations": [
+        "Workflow behavior, third-party action behavior, and deployed secrets are not executed."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -395,31 +743,59 @@
     {
       "id": "sql_injection",
       "name": "SQL injection and query construction",
-      "cwe_ids": ["CWE-89"],
+      "cwe_ids": [
+        "CWE-89"
+      ],
       "status": "PARTIAL",
       "analyzer": "FUSE native Python AST source-to-sink heuristic",
-      "rule_ids": ["FUSE-SW005"],
-      "rule_versions": {"FUSE-SW005": "1.0.0"},
-      "languages": ["Python"],
-      "required_evidence": ["Common request or console input flows into SQL execution query text"],
-      "limitations": ["Python only; local flow only; aliases, sanitizers, interprocedural flow, database semantics, and other languages are not resolved."],
-      "positive_fixtures": ["sql_injection_concatenated_query.py"],
-      "negative_fixtures": ["sql_injection_parameterized_query.py"],
-      "benchmark_cases": ["sql_injection_python_dynamic_query_positive", "sql_injection_python_parameterized_negative", "sql_injection_c_known_gap"],
+      "rule_ids": [
+        "FUSE-SW005"
+      ],
+      "rule_versions": {
+        "FUSE-SW005": "1.0.0"
+      },
+      "languages": [
+        "Python"
+      ],
+      "required_evidence": [
+        "Common request or console input flows into SQL execution query text"
+      ],
+      "limitations": [
+        "Python only; local flow only; aliases, sanitizers, interprocedural flow, database semantics, and other languages are not resolved."
+      ],
+      "positive_fixtures": [
+        "sql_injection_concatenated_query.py"
+      ],
+      "negative_fixtures": [
+        "sql_injection_parameterized_query.py"
+      ],
+      "benchmark_cases": [
+        "sql_injection_python_dynamic_query_positive",
+        "sql_injection_python_parameterized_negative",
+        "sql_injection_c_known_gap"
+      ],
       "maturity_level": 2,
       "maturity_basis": "Intraprocedural Python AST tracking for selected request/input sources, dynamic query construction, and execute sinks; only synthetic fixtures have been evaluated."
     },
     {
       "id": "path_traversal",
       "name": "Path traversal and unsafe file access",
-      "cwe_ids": ["CWE-22"],
+      "cwe_ids": [
+        "CWE-22"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No general path-sensitive taint analyzer",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["None claimed"],
-      "required_evidence": ["untrusted path source and validated filesystem sink"],
-      "limitations": ["Repository-tool path protections are not product detector coverage."],
+      "languages": [
+        "None claimed"
+      ],
+      "required_evidence": [
+        "untrusted path source and validated filesystem sink"
+      ],
+      "limitations": [
+        "Repository-tool path protections are not product detector coverage."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -429,14 +805,22 @@
     {
       "id": "unsafe_deserialization",
       "name": "Unsafe deserialization beyond selected YAML checks",
-      "cwe_ids": ["CWE-502"],
+      "cwe_ids": [
+        "CWE-502"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No general pickle or object deserialization analysis",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["None claimed"],
-      "required_evidence": ["untrusted input and deserialization sink"],
-      "limitations": ["The selected YAML rule does not imply support for other serializers."],
+      "languages": [
+        "None claimed"
+      ],
+      "required_evidence": [
+        "untrusted input and deserialization sink"
+      ],
+      "limitations": [
+        "The selected YAML rule does not imply support for other serializers."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -446,14 +830,22 @@
     {
       "id": "ssrf",
       "name": "Server-side request forgery",
-      "cwe_ids": ["CWE-918"],
+      "cwe_ids": [
+        "CWE-918"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No request-destination taint analysis",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["None claimed"],
-      "required_evidence": ["untrusted URL source and network request sink"],
-      "limitations": ["Literal endpoint checks are not SSRF coverage."],
+      "languages": [
+        "None claimed"
+      ],
+      "required_evidence": [
+        "untrusted URL source and network request sink"
+      ],
+      "limitations": [
+        "Literal endpoint checks are not SSRF coverage."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -463,14 +855,22 @@
     {
       "id": "xxe",
       "name": "XML external entity processing",
-      "cwe_ids": ["CWE-611"],
+      "cwe_ids": [
+        "CWE-611"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No general XML parser configuration analyzer",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["None claimed"],
-      "required_evidence": ["XML parser configuration and untrusted document input"],
-      "limitations": ["XML safety utilities protect FUSE inputs and are not target-code detection."],
+      "languages": [
+        "None claimed"
+      ],
+      "required_evidence": [
+        "XML parser configuration and untrusted document input"
+      ],
+      "limitations": [
+        "XML safety utilities protect FUSE inputs and are not target-code detection."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -480,14 +880,23 @@
     {
       "id": "authorization_logic",
       "name": "Authentication and authorization logic flaws",
-      "cwe_ids": ["CWE-862", "CWE-863"],
+      "cwe_ids": [
+        "CWE-862",
+        "CWE-863"
+      ],
       "status": "NOT_SUPPORTED",
       "analyzer": "No general authorization policy or control-flow analysis",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["None claimed"],
-      "required_evidence": ["identity, policy decision, and protected operation flow"],
-      "limitations": ["Configuration presence does not establish correct authorization behavior."],
+      "languages": [
+        "None claimed"
+      ],
+      "required_evidence": [
+        "identity, policy decision, and protected operation flow"
+      ],
+      "limitations": [
+        "Configuration presence does not establish correct authorization behavior."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
@@ -502,14 +911,122 @@
       "analyzer": "External lab, device, or operator validation",
       "rule_ids": [],
       "rule_versions": {},
-      "languages": ["Target runtime and device"],
-      "required_evidence": ["authorized runtime or physical test observations"],
-      "limitations": ["FUSE does not execute target firmware or validate physical devices."],
+      "languages": [
+        "Target runtime and device"
+      ],
+      "required_evidence": [
+        "authorized runtime or physical test observations"
+      ],
+      "limitations": [
+        "FUSE does not execute target firmware or validate physical devices."
+      ],
       "positive_fixtures": [],
       "negative_fixtures": [],
       "benchmark_cases": [],
       "maturity_level": 0,
       "maturity_basis": "Outside the deterministic static scanner's current execution boundary."
+    },
+    {
+      "id": "matlab_command_injection",
+      "name": "MATLAB external input to operating-system commands",
+      "cwe_ids": [
+        "CWE-78"
+      ],
+      "status": "PARTIAL",
+      "analyzer": "Tree-sitter MATLAB intraprocedural rule",
+      "rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "languages": [
+        "MATLAB"
+      ],
+      "required_evidence": [
+        "input or getenv result reaches system, unix, or dos through a supported local flow"
+      ],
+      "limitations": [
+        "Only input and getenv sources and system, unix, and dos sinks are modeled.",
+        "The flow is intraprocedural and straight-line; control-flow constructs, command-form sinks, and dynamic dispatch are unsupported.",
+        "Function resolution, caller trust, execution, and deployment are not established."
+      ],
+      "positive_fixtures": [
+        "mat001-dynamic-command.m",
+        "mat001-dynamic-dos.m",
+        "mat001-dynamic-unix.m",
+        "mat001-getenv-command.m",
+        "mat001-malformed-tail.m",
+        "parser-torture-long-flow.m"
+      ],
+      "negative_fixtures": [
+        "mat001-command-form.m",
+        "mat001-constant-command.m",
+        "mat001-control-flow.m",
+        "mat001-dynamic-dispatch.m",
+        "mat001-shadowed-sink.m",
+        "mat001-validated-command.m"
+      ],
+      "benchmark_cases": [
+        "matlab_command_input_positive",
+        "matlab_command_getenv_positive",
+        "matlab_command_constant_negative",
+        "matlab_command_allowlist_negative",
+        "matlab_command_shadowed_negative",
+        "matlab_command_unix_positive",
+        "matlab_command_dos_positive",
+        "matlab_command_long_alias_positive",
+        "matlab_command_malformed_partial",
+        "matlab_command_control_flow_abstains"
+      ],
+      "maturity_level": 1,
+      "maturity_basis": "Bounded Tree-sitter flow with controlled source, sink, alias, conversion, allowlist, and shadowing fixtures."
+    },
+    {
+      "id": "matlab_dynamic_code_evaluation",
+      "name": "MATLAB external input to dynamic code evaluation",
+      "cwe_ids": [
+        "CWE-95"
+      ],
+      "status": "PARTIAL",
+      "analyzer": "Tree-sitter MATLAB intraprocedural rule",
+      "rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "languages": [
+        "MATLAB"
+      ],
+      "required_evidence": [
+        "input or getenv result reaches eval or the code argument of evalin through a supported local flow"
+      ],
+      "limitations": [
+        "Only input and getenv sources and eval and evalin sinks are modeled.",
+        "The flow is intraprocedural and straight-line; interprocedural flow and runtime reachability are absent.",
+        "A dynamic-evaluation finding is not proof that the input is attacker-controlled or that the call executes."
+      ],
+      "positive_fixtures": [
+        "mat002-dynamic-eval.m",
+        "mat002-dynamic-evaluation.m",
+        "mat002-malformed-tail.m"
+      ],
+      "negative_fixtures": [
+        "mat002-constant-evaluation.m",
+        "mat002-parameter-context.m",
+        "mat002-string-negative.m"
+      ],
+      "benchmark_cases": [
+        "matlab_evalin_input_positive",
+        "matlab_eval_constant_negative",
+        "matlab_eval_string_negative",
+        "matlab_eval_direct_input_positive",
+        "matlab_eval_parameter_context",
+        "matlab_eval_malformed_partial"
+      ],
+      "maturity_level": 1,
+      "maturity_basis": "Bounded Tree-sitter flow with controlled tainted, constant, and string-literal controls."
     }
   ]
 }

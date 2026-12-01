@@ -11,10 +11,14 @@
       "target_symbol": "API_TOKEN",
       "language": "selected configuration text",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE001"],
+      "expected_rule_ids": [
+        "FUSE001"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A non-placeholder credential-like literal is present."],
+      "expected_evidence": [
+        "A non-placeholder credential-like literal is present."
+      ],
       "build_context": "No build resolution is represented in this fixture.",
       "production_test_context": "Synthetic source fixture; deployment role is unknown.",
       "required_method": "credential-name and literal pattern",
@@ -33,7 +37,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The credential-like value is a placeholder."],
+      "expected_evidence": [
+        "The credential-like value is a placeholder."
+      ],
       "build_context": "No build resolution is represented in this fixture.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "placeholder and label filtering",
@@ -49,10 +55,14 @@
       "target_symbol": "TEST_USERNAME",
       "language": "C",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE001"],
+      "expected_rule_ids": [
+        "FUSE001"
+      ],
       "expected_vulnerability_interpretation": "UNSUPPORTED",
       "expected_applicability": "unknown",
-      "expected_evidence": ["Synthetic repeated test strings trigger the literal rule."],
+      "expected_evidence": [
+        "Synthetic repeated test strings trigger the literal rule."
+      ],
       "build_context": "Controlled metadata says host-test target only; production inclusion is not established.",
       "production_test_context": "Host unit-test fixture with no production reference in the paired repository context.",
       "required_method": "retain static signal and review test/build context separately",
@@ -68,10 +78,14 @@
       "target_symbol": null,
       "language": "selected text input",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE002"],
+      "expected_rule_ids": [
+        "FUSE002"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A private-key marker appears in selected text."],
+      "expected_evidence": [
+        "A private-key marker appears in selected text."
+      ],
       "build_context": "Not established.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "private-key marker detection",
@@ -90,7 +104,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["No private-key marker is present."],
+      "expected_evidence": [
+        "No private-key marker is present."
+      ],
       "build_context": "Not established.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "private-key marker detection",
@@ -106,10 +122,14 @@
       "target_symbol": null,
       "language": "C",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE003"],
+      "expected_rule_ids": [
+        "FUSE003"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A recognized TLS verification bypass pattern is present."],
+      "expected_evidence": [
+        "A recognized TLS verification bypass pattern is present."
+      ],
       "build_context": "Not represented.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "selected TLS configuration and AST patterns",
@@ -128,7 +148,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The fixture does not disable certificate verification."],
+      "expected_evidence": [
+        "The fixture does not disable certificate verification."
+      ],
       "build_context": "Not represented.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "selected TLS configuration and AST patterns",
@@ -144,10 +166,14 @@
       "target_symbol": null,
       "language": "C",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE004"],
+      "expected_rule_ids": [
+        "FUSE004"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A literal plaintext HTTP endpoint is present."],
+      "expected_evidence": [
+        "A literal plaintext HTTP endpoint is present."
+      ],
       "build_context": "Not represented.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "literal endpoint pattern",
@@ -166,7 +192,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["No plaintext HTTP endpoint is present."],
+      "expected_evidence": [
+        "No plaintext HTTP endpoint is present."
+      ],
       "build_context": "Not represented.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "literal endpoint pattern",
@@ -182,10 +210,14 @@
       "target_symbol": null,
       "language": "C",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE005"],
+      "expected_rule_ids": [
+        "FUSE005"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A literal plaintext MQTT endpoint is present."],
+      "expected_evidence": [
+        "A literal plaintext MQTT endpoint is present."
+      ],
       "build_context": "Not represented.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "literal endpoint pattern",
@@ -204,7 +236,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["No plaintext MQTT endpoint is present."],
+      "expected_evidence": [
+        "No plaintext MQTT endpoint is present."
+      ],
       "build_context": "Not represented.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "literal endpoint pattern",
@@ -220,10 +254,14 @@
       "target_symbol": null,
       "language": "ESP-IDF configuration",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE006"],
+      "expected_rule_ids": [
+        "FUSE006"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A selected boot validation setting has the insecure fixture value."],
+      "expected_evidence": [
+        "A selected boot validation setting has the insecure fixture value."
+      ],
       "build_context": "Effective selected configuration is not proven by this isolated fixture.",
       "production_test_context": "Synthetic configuration fixture.",
       "required_method": "selected configuration value check",
@@ -242,7 +280,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The selected setting uses the secure fixture value."],
+      "expected_evidence": [
+        "The selected setting uses the secure fixture value."
+      ],
       "build_context": "Effective selected configuration is not proven by this isolated fixture.",
       "production_test_context": "Synthetic configuration negative control.",
       "required_method": "selected configuration value check",
@@ -258,10 +298,14 @@
       "target_symbol": null,
       "language": "ESP-IDF configuration",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE007"],
+      "expected_rule_ids": [
+        "FUSE007"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A selected deep-sleep validation setting has the insecure fixture value."],
+      "expected_evidence": [
+        "A selected deep-sleep validation setting has the insecure fixture value."
+      ],
       "build_context": "Effective selected configuration is not proven by this isolated fixture.",
       "production_test_context": "Synthetic configuration fixture.",
       "required_method": "selected configuration value check",
@@ -280,7 +324,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The selected setting uses the secure fixture value."],
+      "expected_evidence": [
+        "The selected setting uses the secure fixture value."
+      ],
       "build_context": "Effective selected configuration is not proven by this isolated fixture.",
       "production_test_context": "Synthetic configuration negative control.",
       "required_method": "selected configuration value check",
@@ -296,10 +342,14 @@
       "target_symbol": "run_command",
       "language": "Python",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE-SW001"],
+      "expected_rule_ids": [
+        "FUSE-SW001"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A recognized subprocess API uses shell=True."],
+      "expected_evidence": [
+        "A recognized subprocess API uses shell=True."
+      ],
       "build_context": "Python module inclusion is not established.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "Python AST call and keyword inspection",
@@ -318,7 +368,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The subprocess API keeps shell execution disabled."],
+      "expected_evidence": [
+        "The subprocess API keeps shell execution disabled."
+      ],
       "build_context": "Python module inclusion is not established.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "Python AST call and keyword inspection",
@@ -334,10 +386,14 @@
       "target_symbol": null,
       "language": "Dockerfile",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE-SW002"],
+      "expected_rule_ids": [
+        "FUSE-SW002"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A mutable Docker image tag is declared."],
+      "expected_evidence": [
+        "A mutable Docker image tag is declared."
+      ],
       "build_context": "Image build and deployed digest are not established.",
       "production_test_context": "Synthetic Dockerfile fixture.",
       "required_method": "bounded Dockerfile instruction check",
@@ -356,7 +412,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["Image reference uses the secure fixture form."],
+      "expected_evidence": [
+        "Image reference uses the secure fixture form."
+      ],
       "build_context": "Image build and deployed digest are not established.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "bounded Dockerfile instruction check",
@@ -372,10 +430,14 @@
       "target_symbol": "load_config",
       "language": "Python",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE-SW003"],
+      "expected_rule_ids": [
+        "FUSE-SW003"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A recognized unsafe YAML loader call is present."],
+      "expected_evidence": [
+        "A recognized unsafe YAML loader call is present."
+      ],
       "build_context": "Python module inclusion is not established.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "Python AST import and call inspection",
@@ -394,7 +456,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The fixture selects a safe YAML loader."],
+      "expected_evidence": [
+        "The fixture selects a safe YAML loader."
+      ],
       "build_context": "Python module inclusion is not established.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "Python AST import and call inspection",
@@ -410,10 +474,14 @@
       "target_symbol": "evaluate",
       "language": "Python",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE-SW004"],
+      "expected_rule_ids": [
+        "FUSE-SW004"
+      ],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["A recognized dynamic evaluation call is present."],
+      "expected_evidence": [
+        "A recognized dynamic evaluation call is present."
+      ],
       "build_context": "Python module inclusion is not established.",
       "production_test_context": "Synthetic source fixture.",
       "required_method": "Python AST call inspection",
@@ -432,7 +500,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNKNOWN",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The fixture uses literal_eval rather than dynamic execution."],
+      "expected_evidence": [
+        "The fixture uses literal_eval rather than dynamic execution."
+      ],
       "build_context": "Python module inclusion is not established.",
       "production_test_context": "Synthetic negative control.",
       "required_method": "Python AST call inspection",
@@ -448,10 +518,14 @@
       "target_symbol": "find_user",
       "language": "Python",
       "expected_signal": "finding",
-      "expected_rule_ids": ["FUSE-SW005"],
+      "expected_rule_ids": [
+        "FUSE-SW005"
+      ],
       "expected_vulnerability_interpretation": "SUPPORTED",
       "expected_applicability": "unknown",
-      "expected_evidence": ["Common request input flows into dynamically constructed SQL passed to execute."],
+      "expected_evidence": [
+        "Common request input flows into dynamically constructed SQL passed to execute."
+      ],
       "build_context": "Synthetic query is not executed; this is a static ground-truth fixture.",
       "production_test_context": "Educational toy function with an explicit source-to-sink flow.",
       "required_method": "Python AST source-to-sink analysis",
@@ -470,7 +544,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "UNSUPPORTED",
       "expected_applicability": "unknown",
-      "expected_evidence": ["Request input is passed separately to a placeholder-based SQL query."],
+      "expected_evidence": [
+        "Request input is passed separately to a placeholder-based SQL query."
+      ],
       "build_context": "Synthetic query is not executed; this is a static negative control.",
       "production_test_context": "Educational toy function using parameter binding.",
       "required_method": "Python AST query-text and parameter separation check",
@@ -489,7 +565,9 @@
       "expected_rule_ids": [],
       "expected_vulnerability_interpretation": "SUPPORTED",
       "expected_applicability": "unknown",
-      "expected_evidence": ["The user_id parameter is formatted into SQL query text passed to a database sink."],
+      "expected_evidence": [
+        "The user_id parameter is formatted into SQL query text passed to a database sink."
+      ],
       "build_context": "Synthetic code is not compiled or executed by this benchmark.",
       "production_test_context": "Educational C source-to-sink fixture; no C SQL detector is registered.",
       "required_method": "C data-flow analysis with source, formatting, and database sink models",
@@ -561,6 +639,360 @@
       "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
       "ground_truth_confidence": "high",
       "split": "development"
+    },
+    {
+      "case_id": "matlab_command_input_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-dynamic-command.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runCommand",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "input() reaches system() through a local alias and formatted command text"
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_getenv_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-getenv-command.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runEnvironmentCommand",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "getenv() reaches system() through a local command variable"
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_constant_negative",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-constant-command.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function checkNetwork",
+      "language": "MATLAB",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "The operating-system command is a fixed string."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_allowlist_negative",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-validated-command.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runWhitelisted",
+      "language": "MATLAB",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "validatestring() restricts input to literal shell-safe tokens."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_shadowed_negative",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-shadowed-sink.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runWithParameter",
+      "language": "MATLAB",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A function parameter shadows the system name and is not resolved as the built-in sink."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_evalin_input_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-dynamic-evaluation.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runEvaluation",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "input() reaches the code argument of evalin() through char()."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_constant_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-constant-evaluation.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function setConstant",
+      "language": "MATLAB",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "eval() receives a constant code string."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_string_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-string-negative.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function displayText",
+      "language": "MATLAB",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "Call-like text appears only inside a string literal."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled source fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_unix_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-dynamic-unix.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "input() reaches unix() through a local command variable."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_dos_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-dynamic-dos.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "getenv() reaches dos() through a local command variable."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_long_alias_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/parser-torture-long-flow.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "input() reaches system() through a bounded chain of local aliases."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_malformed_partial",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-malformed-tail.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A recovered input-to-system flow is retained before a malformed function tail."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_control_flow_abstains",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-control-flow.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "The source-to-sink path crosses unsupported control flow, so the expected security interpretation is unknown."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_direct_input_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-dynamic-eval.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "input() reaches eval() through a local expression variable."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_parameter_context",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-parameter-context.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "Function parameters are not presumed attacker-controlled."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_malformed_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-malformed-tail.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runTorture",
+      "language": "MATLAB",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A recovered input-to-eval flow is retained before a malformed function tail."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB flow or parser-boundary fixture.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
     }
   ]
 }

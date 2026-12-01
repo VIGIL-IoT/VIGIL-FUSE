@@ -1,6 +1,6 @@
 # FUSE architecture
 
-FUSE is a [VIGIL](https://github.com/VIGIL-IoT) Project in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT). The initial implementation is a small Python package with a CLI boundary and no runtime dependencies.
+FUSE is a [VIGIL](https://github.com/VIGIL-IoT) Project in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT). It is a Python package with a CLI boundary. The core install includes Tree-sitter and the MATLAB grammar for bounded, source-only MATLAB security analysis; optional system analyzers remain separate.
 
 ## Current system architecture
 

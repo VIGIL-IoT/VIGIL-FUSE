@@ -1,6 +1,6 @@
 # Installation and setup
 
-FUSE requires Python 3.11 or newer. The core Python package has no runtime dependencies. Optional analysis tools remain separate executables and are only used when requested.
+FUSE requires Python 3.11 or newer. The core package installs Tree-sitter and the MATLAB grammar parser for source-only MATLAB analysis. MATLAB itself and optional external analysis tools remain separate and are not launched unless configured for a scan.
 
 ## Install the current source
 
@@ -18,7 +18,7 @@ For development, include the test, documentation, and interactive terminal tools
 python -m pip install -e ".[dev,cliui]"
 ~~~
 
-The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing. It is not required for core scanning. The research extra is for optional Python analysis scripts and does not enable R or Julia.
+The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing. The research extra is for optional Python analysis scripts and does not enable R or Julia.
 
 ## Published package status
 

@@ -47,7 +47,7 @@ vigil-fuse --version
 vigil-fuse doctor
 ```
 
-The native scanner has no runtime dependencies. Optional analyzer stages need their own executables on `PATH`.
+The native scanner uses Python and its declared core parser packages. Optional analyzer stages need their own executables on `PATH`.
 
 ## Interactive terminal launch
 

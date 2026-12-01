@@ -13,7 +13,7 @@ authors = [
 ]
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["tree-sitter>=0.25,<0.28", "tree-sitter-matlab>=1.3.4,<1.4"]
 license = "LicenseRef-VIGIL-FUSE-Restricted-Use-1.2"
 license-files = ["LICENSE"]
 keywords = ["embedded security", "firmware analysis", "IoT", "static analysis"]
