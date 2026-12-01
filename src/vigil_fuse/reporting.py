@@ -84,6 +84,11 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                     "detail": item.detail,
                     "findings": item.findings,
                     "configuration_sha256": item.configuration_sha256,
+                    **(
+                        {"parse_coverage": item.parse_coverage.to_report_dict()}
+                        if item.parse_coverage is not None
+                        else {}
+                    ),
                 }
                 for item in result.analyzers
             ],
@@ -590,10 +595,28 @@ def _to_text(result: ScanResult) -> str:
         )
     if result.analyzers:
         lines.append("Analyzers:")
-        lines.extend(
-            f"  {item.name}: {item.status}" + (f" ({item.detail})" if item.detail else "")
-            for item in result.analyzers
-        )
+        for analyzer_status in result.analyzers:
+            lines.append(
+                f"  {analyzer_status.name}: {analyzer_status.status}"
+                + (f" ({analyzer_status.detail})" if analyzer_status.detail else "")
+            )
+            if analyzer_status.parse_coverage is not None:
+                coverage = analyzer_status.parse_coverage
+                lines.append(
+                    f"    {coverage.parser}: full={coverage.fully_parsed_files}, "
+                    f"partial={coverage.partially_parsed_files}, "
+                    f"unparseable={coverage.unparseable_files}, "
+                    f"unsupported={coverage.unsupported_files}, "
+                    f"failed={coverage.failed_files}, "
+                    f"not_processed={coverage.not_processed_files}"
+                )
+                lines.extend(
+                    f"    Parse diagnostic: {diagnostic.path}: {diagnostic.reason}"
+                    + (f" at line {diagnostic.line}" if diagnostic.line is not None else "")
+                    for diagnostic in coverage.diagnostics
+                )
+                if coverage.diagnostics_omitted:
+                    lines.append(f"    {coverage.diagnostics_omitted} parse diagnostic(s) omitted")
     if result.artifacts:
         lines.append("Artifacts:")
         lines.extend(f"  {artifact.path} [{artifact.media_type}]" for artifact in result.artifacts)

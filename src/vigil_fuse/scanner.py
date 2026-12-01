@@ -20,6 +20,7 @@ from .hardware_advisories import findings_from_matches, match_hardware_bom
 from .bus_exposure import external_memory_findings
 from .hardware_netlist import inspect_kicad_netlist
 from .input_types import MAX_SBOM_DETECTION_BYTES
+from .parse_resilience import ParseCoverageAccumulator
 from .limits import (
     DEFAULT_MAX_DISCOVERED_DIRECTORIES,
     DEFAULT_MAX_DISCOVERED_PATHS,
@@ -39,6 +40,7 @@ from .model import (
     HardwareBOMInventory,
     HardwareInventory,
     NetlistInventory,
+    RTLAnalysis,
     ScanResult,
     SourceFile,
 )
@@ -663,6 +665,7 @@ def scan(
         )
     netlist_inventory = NetlistInventory()
     netlist_findings: tuple[Finding, ...] = ()
+    netlist_failed = False
     selected_netlist: str | Path | None = hardware_netlist
     auto_selected_netlist = False
     if selected_netlist is None and requested.is_dir():
@@ -700,19 +703,31 @@ def scan(
             event_tracker.start_stage(
                 "hardware-netlist", "KiCad netlist review", analyzer="kicad-netlist-static"
             )
-        netlist_inventory, netlist_findings = inspect_kicad_netlist(
-            requested,
-            selected_netlist,
-            strict_format=not auto_selected_netlist,
-            hardware_bom=hardware_bom_inventory,
-        )
+        try:
+            netlist_inventory, netlist_findings = inspect_kicad_netlist(
+                requested,
+                selected_netlist,
+                strict_format=not auto_selected_netlist,
+                hardware_bom=hardware_bom_inventory,
+            )
+        except Exception:
+            netlist_failed = True
+            netlist_inventory = NetlistInventory(
+                status="invalid",
+                path=Path(selected_netlist).name,
+                limitations=("FUSE netlist analyzer failed unexpectedly.",),
+            )
         if event_tracker is not None:
-            netlist_state = {
-                "parsed": StageStatus.COMPLETE,
-                "partial": StageStatus.PARTIAL,
-                "invalid": StageStatus.FAILED,
-                "not-detected": StageStatus.SKIPPED,
-            }[netlist_inventory.status]
+            netlist_state = (
+                StageStatus.FAILED
+                if netlist_failed
+                else {
+                    "parsed": StageStatus.COMPLETE,
+                    "partial": StageStatus.PARTIAL,
+                    "invalid": StageStatus.PARTIAL,
+                    "not-detected": StageStatus.SKIPPED,
+                }[netlist_inventory.status]
+            )
             event_tracker.finish_stage(
                 "hardware-netlist",
                 netlist_state,
@@ -737,6 +752,8 @@ def scan(
     disabled_after_error: set[str] = set()
     rule_finding_counts: Counter[str] = Counter()
     rule_runs: Counter[str] = Counter()
+    parse_selected_files: Counter[str] = Counter()
+    parse_coverage_accumulators: dict[str, ParseCoverageAccumulator] = {}
     rule_prefilter_skips: Counter[str] = Counter()
     platform_findings = 0
     if not discovery_complete:
@@ -821,9 +838,8 @@ def scan(
                 rtl_sources.append(source)
             generated_esp_config_selected = profile == "esp-idf" and bool(generated_config_sources)
             source_rules_list = []
+            parser_selected_rules: set[str] = set()
             for rule in enabled_rules:
-                if rule.id in disabled_after_error:
-                    continue
                 if (
                     generated_esp_config_selected
                     and rule.id in _KCONFIG_RULE_IDS
@@ -833,6 +849,14 @@ def scan(
                     continue
                 if not rule.may_scan(source):
                     rule_prefilter_skips[rule.id] += 1
+                    continue
+                if rule.parser_name and rule.may_parse(source):
+                    parser_selected_rules.add(rule.id)
+                    parse_selected_files[rule.id] += 1
+                    parse_coverage_accumulators.setdefault(
+                        rule.id, ParseCoverageAccumulator(rule.parser_name)
+                    )
+                if rule.id in disabled_after_error:
                     continue
                 source_rules_list.append(rule)
             source_rules = tuple(source_rules_list)
@@ -845,11 +869,43 @@ def scan(
             rule_finding_counts.update(finding.rule_id for finding in execution.findings)
             rule_runs.update(execution.completed_rule_ids)
             rule_input_errors.update(execution.input_errors)
+            for rule_id, parse_result in execution.parse_results.items():
+                accumulator = parse_coverage_accumulators.get(rule_id)
+                if accumulator is None:
+                    candidate_rule = next(
+                        (item for item in source_rules if item.id == rule_id), None
+                    )
+                    if candidate_rule is None or candidate_rule.parser_name is None:
+                        rule_errors.setdefault(
+                            rule_id,
+                            "rule worker returned parse coverage for an unregistered parser",
+                        )
+                        disabled_after_error.add(rule_id)
+                        continue
+                    accumulator = ParseCoverageAccumulator(candidate_rule.parser_name)
+                    parse_coverage_accumulators[rule_id] = accumulator
+                if parse_result.parser != accumulator.parser:
+                    rule_errors.setdefault(
+                        rule_id, "rule worker returned a result for an unexpected parser"
+                    )
+                    accumulator.record_failure(source.path)
+                    disabled_after_error.add(rule_id)
+                    continue
+                accumulator.record(parse_result)
+                if parse_result.status in {"partial", "unparseable", "unsupported"}:
+                    rule_incomplete.setdefault(
+                        rule_id,
+                        "One or more selected inputs were not fully parsed.",
+                    )
             for rule_id, detail in execution.timed_out.items():
                 rule_timeouts.setdefault(rule_id, detail)
                 disabled_after_error.add(rule_id)
             for rule_id, detail in execution.failed.items():
                 rule_errors.setdefault(rule_id, detail)
+                if rule_id in parser_selected_rules and rule_id not in execution.parse_results:
+                    accumulator = parse_coverage_accumulators.get(rule_id)
+                    if accumulator is not None:
+                        accumulator.record_failure(source.path)
                 disabled_after_error.add(rule_id)
             if execution.scan_deadline_reached:
                 limits_reached.add("scan-time")
@@ -933,12 +989,24 @@ def scan(
     if event_tracker is not None and rtl_sources:
         event_tracker.plan_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")
         event_tracker.start_stage("rtl-analysis", "RTL structural analysis", analyzer="rtl-static")
-    rtl_analysis, rtl_findings, rtl_status = analyze_rtl(
-        rtl_sources,
-        hardware_items,
-        requested if requested.is_dir() else requested.parent,
-        deadline=scan_deadline,
-    )
+    try:
+        rtl_analysis, rtl_findings, rtl_status = analyze_rtl(
+            rtl_sources,
+            hardware_items,
+            requested if requested.is_dir() else requested.parent,
+            deadline=scan_deadline,
+        )
+    except Exception:
+        rtl_analysis = RTLAnalysis(
+            status="partial",
+            limitations=("FUSE RTL analyzer failed unexpectedly.",),
+        )
+        rtl_findings = ()
+        rtl_status = AnalyzerStatus(
+            name="rtl-security-analysis",
+            status="failed",
+            detail="FUSE RTL analyzer failed unexpectedly.",
+        )
     if event_tracker is not None and rtl_status is not None:
         event_tracker.finish_from_analyzer(
             "rtl-analysis",
@@ -1050,6 +1118,34 @@ def scan(
                     if rule_prefilter_skips[rule_id]
                     else "No selected input was passed to this rule."
                 )
+            parse_coverage = None
+            if rule.parser_name and rule_id in parse_coverage_accumulators:
+                parse_coverage = parse_coverage_accumulators[rule_id].build(
+                    parse_selected_files[rule_id]
+                )
+                if rule_status != "failed" and (
+                    parse_coverage.partially_parsed_files
+                    or parse_coverage.unparseable_files
+                    or parse_coverage.unsupported_files
+                    or parse_coverage.failed_files
+                    or parse_coverage.not_processed_files
+                ):
+                    rule_status = "partial"
+                    parse_counts = (
+                        f"full={parse_coverage.fully_parsed_files}, "
+                        f"partial={parse_coverage.partially_parsed_files}, "
+                        f"unparseable={parse_coverage.unparseable_files}, "
+                        f"unsupported={parse_coverage.unsupported_files}, "
+                        f"failed={parse_coverage.failed_files}, "
+                        f"not_processed={parse_coverage.not_processed_files}"
+                    )
+                    if parse_coverage.unparseable_files:
+                        detail = (
+                            f"{parse_coverage.unparseable_files} selected input(s) could not be parsed. "
+                            f"Parser coverage: {parse_counts}."
+                        )
+                    elif "not fully parsed" not in detail:
+                        detail += f" Parser coverage is incomplete: {parse_counts}."
             analyzer_status = (
                 *analyzer_status,
                 AnalyzerStatus(
@@ -1058,6 +1154,7 @@ def scan(
                     version=rule.version,
                     detail=detail,
                     findings=rule_finding_counts[rule_id],
+                    parse_coverage=parse_coverage,
                 ),
             )
     if dependency_status is not None:
@@ -1096,18 +1193,21 @@ def scan(
             AnalyzerStatus(
                 name="kicad-netlist-static",
                 status=(
-                    "completed"
+                    "failed"
+                    if netlist_failed
+                    else "completed"
                     if netlist_inventory.status == "parsed"
                     else "partial"
-                    if netlist_inventory.status == "partial"
-                    else "failed"
                 ),
                 detail=(
-                    f"Inspected {netlist_inventory.net_count} KiCad net(s) and recorded {len(netlist_inventory.debug_net_candidates)} debug-net candidate(s)."
+                    "FUSE netlist analyzer failed unexpectedly."
+                    if netlist_failed
+                    else f"Inspected {netlist_inventory.net_count} KiCad net(s) and recorded {len(netlist_inventory.debug_net_candidates)} debug-net candidate(s)."
                     if netlist_inventory.status == "parsed"
                     else "; ".join(netlist_inventory.limitations)
                 ),
                 findings=len(netlist_findings),
+                parse_coverage=netlist_inventory.parse_coverage,
             ),
         )
     if hardware_bom_inventory.status != "not-requested":

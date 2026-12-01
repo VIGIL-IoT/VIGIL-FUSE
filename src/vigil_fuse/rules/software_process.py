@@ -1,22 +1,23 @@
 from __future__ import annotations
 
 import ast
-from collections.abc import Iterable
 from pathlib import PurePosixPath
 
 from ..model import Finding, SourceFile
-from .base import RuleDefinition, RuleInputError
+from ..python_parser import parse_python_ast
+from .base import RuleDefinition, RuleInputError, RuleScanOutput
 
 
-def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
+def _scan(source: SourceFile, rule: RuleDefinition) -> RuleScanOutput | tuple[()]:
     if PurePosixPath(source.path).suffix.casefold() != ".py":
-        return
-    try:
-        tree = ast.parse(source.text)
-    except (SyntaxError, ValueError, RecursionError):
-        raise RuleInputError("Python source could not be parsed") from None
+        return ()
+    parsed = parse_python_ast(source.text, source.path)
+    if parsed.status != "full" or not isinstance(parsed.value, ast.Module):
+        raise RuleInputError("Python source could not be parsed", parse_result=parsed) from None
+    tree = parsed.value
     imports: set[str] = set()
     rebound: set[str] = set()
+    findings: list[Finding] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -47,7 +48,8 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
             and keyword.value.value is True
             for keyword in node.keywords
         ):
-            yield rule.finding(source, node.lineno, "subprocess call with shell=True")
+            findings.append(rule.finding(source, node.lineno, "subprocess call with shell=True"))
+    return RuleScanOutput(tuple(findings), parsed)
 
 
 RULE = RuleDefinition(
@@ -65,6 +67,8 @@ RULE = RuleDefinition(
     ),
     remediation="Avoid shell=True; pass a fixed executable and argument list without a shell.",
     scanner=_scan,
+    parser_name="python-ast",
+    parse_prefilter=lambda source: PurePosixPath(source.path).suffix.casefold() == ".py",
     references=("https://cwe.mitre.org/data/definitions/78.html",),
     prefilter=lambda source: (
         PurePosixPath(source.path).suffix.casefold() == ".py"

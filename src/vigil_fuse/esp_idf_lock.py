@@ -7,6 +7,14 @@ from pathlib import Path
 from typing import Literal
 
 from .model import AnalyzerStatus, ComponentLockInventory, ContextArtifact, ResolvedComponent
+from .parse_resilience import (
+    ParseCoverage,
+    ParseCoverageAccumulator,
+    ParseDiagnostic,
+    ParseReason,
+    ParseResult,
+    ParseState,
+)
 
 MAX_LOCK_BYTES = 4 * 1024 * 1024
 MAX_LOCK_COMPONENTS = 10_000
@@ -15,6 +23,45 @@ MAX_LOCK_YAML_DEPTH = 100
 _SAFE_NAME = re.compile(r"^[A-Za-z0-9_.+-]+(?:/[A-Za-z0-9_.+-]+)?$")
 _SAFE_VERSION = re.compile(r"^[A-Za-z0-9._+~*-]{1,120}$")
 _SHA256 = re.compile(r"^[a-fA-F0-9]{64}$")
+_LOCK_PARSER = "pyyaml-safe"
+
+
+def _lock_parse_coverage(
+    path: str,
+    outcome: ParseResult[object] | None = None,
+) -> ParseCoverage:
+    accumulator = ParseCoverageAccumulator(_LOCK_PARSER)
+    if outcome is not None:
+        accumulator.record(outcome)
+    return accumulator.build(selected_files=1)
+
+
+def _lock_parse_outcome(
+    path: str,
+    status: ParseState,
+    *,
+    value: object | None = None,
+    reason: ParseReason | None = None,
+    error_count: int = 1,
+) -> ParseResult[object]:
+    if status == "full":
+        return ParseResult.full(_LOCK_PARSER, value)
+    assert reason is not None
+    diagnostic = ParseDiagnostic(
+        path=path,
+        parser=_LOCK_PARSER,
+        status=status,
+        reason=reason,
+        error_count=error_count,
+        recovered_regions=0,
+    )
+    if status == "partial":
+        return ParseResult.partial(_LOCK_PARSER, value, (diagnostic,))
+    if status == "unparseable":
+        return ParseResult.unparseable(_LOCK_PARSER, (diagnostic,))
+    if status == "unsupported":
+        return ParseResult.unsupported(_LOCK_PARSER, (diagnostic,))
+    return ParseResult.failed(_LOCK_PARSER, diagnostic)
 
 
 def lock_parser_available() -> bool:
@@ -160,7 +207,12 @@ def inspect_dependencies_lock(
         return (
             inventory,
             artifact,
-            AnalyzerStatus("esp-idf-dependencies", "partial", detail=read_error),
+            AnalyzerStatus(
+                "esp-idf-dependencies",
+                "partial",
+                detail=read_error,
+                parse_coverage=_lock_parse_coverage(relative),
+            ),
         )
     assert data is not None
     if not lock_parser_available():
@@ -175,7 +227,12 @@ def inspect_dependencies_lock(
         return (
             inventory,
             artifact,
-            AnalyzerStatus("esp-idf-dependencies", "unavailable", detail=detail),
+            AnalyzerStatus(
+                "esp-idf-dependencies",
+                "unavailable",
+                detail=detail,
+                parse_coverage=_lock_parse_coverage(relative),
+            ),
         )
 
     try:
@@ -192,7 +249,12 @@ def inspect_dependencies_lock(
         return (
             inventory,
             artifact,
-            AnalyzerStatus("esp-idf-dependencies", "unavailable", detail=detail),
+            AnalyzerStatus(
+                "esp-idf-dependencies",
+                "unavailable",
+                detail=detail,
+                parse_coverage=_lock_parse_coverage(relative),
+            ),
         )
     try:
         lock_text = data.decode("utf-8-sig")
@@ -200,6 +262,26 @@ def inspect_dependencies_lock(
         document = _load_unique_yaml_mapping(lock_text)
     except (UnicodeDecodeError, yaml.YAMLError, RecursionError, ValueError) as error:
         detail = f"dependencies.lock could not be parsed safely ({type(error).__name__})."
+        reason: ParseReason = (
+            "invalid-source"
+            if isinstance(error, UnicodeDecodeError)
+            else "syntax-error"
+            if isinstance(error, yaml.YAMLError)
+            else "resource-limit"
+            if isinstance(error, RecursionError)
+            else "resource-limit"
+            if "limit" in str(error).casefold()
+            else "unsupported-syntax"
+        )
+        parse_state: ParseState = (
+            "unsupported"
+            if isinstance(error, ValueError) and "not supported" in str(error).casefold()
+            else "unparseable"
+        )
+        parse_coverage = _lock_parse_coverage(
+            relative,
+            _lock_parse_outcome(relative, parse_state, reason=reason, error_count=1),
+        )
         inventory = ComponentLockInventory(
             status="invalid",
             path=relative,
@@ -212,14 +294,19 @@ def inspect_dependencies_lock(
             artifact,
             AnalyzerStatus(
                 "esp-idf-dependencies",
-                "failed",
+                "partial",
                 version=getattr(yaml, "__version__", None),
                 detail=detail,
+                parse_coverage=parse_coverage,
             ),
         )
 
-    if not isinstance(document, dict):
-        detail = "dependencies.lock root must be a mapping."
+    except Exception as error:
+        detail = f"dependencies.lock parser failed internally ({type(error).__name__})."
+        parse_coverage = _lock_parse_coverage(
+            relative,
+            _lock_parse_outcome(relative, "failed", reason="analyzer-error"),
+        )
         inventory = ComponentLockInventory(
             status="invalid",
             path=relative,
@@ -235,6 +322,34 @@ def inspect_dependencies_lock(
                 "failed",
                 version=getattr(yaml, "__version__", None),
                 detail=detail,
+                parse_coverage=parse_coverage,
+            ),
+        )
+
+    parse_outcome = _lock_parse_outcome(relative, "full", value=document)
+
+    if not isinstance(document, dict):
+        detail = "dependencies.lock root must be a mapping."
+        parse_coverage = _lock_parse_coverage(
+            relative,
+            _lock_parse_outcome(relative, "unsupported", reason="unsupported-syntax"),
+        )
+        inventory = ComponentLockInventory(
+            status="invalid",
+            path=relative,
+            sha256=digest,
+            byte_size=byte_size,
+            limitations=(detail,),
+        )
+        return (
+            inventory,
+            artifact,
+            AnalyzerStatus(
+                "esp-idf-dependencies",
+                "partial",
+                version=getattr(yaml, "__version__", None),
+                detail=detail,
+                parse_coverage=parse_coverage,
             ),
         )
 
@@ -375,5 +490,6 @@ def inspect_dependencies_lock(
             "manifest freshness remains unverified."
         ),
         findings=0,
+        parse_coverage=_lock_parse_coverage(relative, parse_outcome),
     )
     return inventory, artifact, analyzer_status

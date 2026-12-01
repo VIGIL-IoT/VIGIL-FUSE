@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
+from .parse_resilience import ParseCoverage
 from .project_identity import ProjectIdentity
 
 Severity = Literal["critical", "high", "medium", "low", "info", "unknown"]
@@ -44,6 +45,7 @@ class AnalyzerStatus:
     detail: str | None = None
     findings: int = 0
     configuration_sha256: str | None = None
+    parse_coverage: ParseCoverage | None = None
 
 
 @dataclass(frozen=True)
@@ -187,6 +189,7 @@ class NetlistInventory:
     net_count: int = 0
     debug_net_candidates: tuple[str, ...] = ()
     limitations: tuple[str, ...] = ()
+    parse_coverage: ParseCoverage | None = None
 
 
 @dataclass(frozen=True)

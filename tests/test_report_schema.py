@@ -26,16 +26,27 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.16.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            (root / "broken.py").write_text(
+                "import subprocess\nsubprocess.run('cmd', shell=True)\nthis is ((\n",
+                encoding="utf-8",
+            )
             report = json.loads(to_json(scan(root)))
 
         Draft202012Validator(schema).validate(report)
+        process_rule = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "native-rule:FUSE-SW001"
+        )
+        self.assertEqual("partial", process_rule["status"])
+        self.assertEqual(1, process_rule["parse_coverage"]["unparseable_files"])
 
     def test_report_schema_rejects_unrecognized_fields(self) -> None:
         schema_path = (
@@ -43,11 +54,11 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.16.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         report = {
-            "schema_version": "1.15",
+            "schema_version": "1.16",
             "tool": {"name": "FUSE", "version": "test"},
             "target": ".",
             "unexpected": True,
@@ -84,7 +95,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.16.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         finding = Finding(
@@ -149,7 +160,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.16.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temporary:

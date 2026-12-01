@@ -77,7 +77,7 @@ def test_codeql_paths_survive_fuse_report_and_sarif(tmp_path: Path) -> None:
     report = json.loads(to_json(result))
     schema = json.loads(
         (
-            Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.15.schema.json"
+            Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.16.schema.json"
         ).read_text()
     )
     Draft202012Validator(schema).validate(report)

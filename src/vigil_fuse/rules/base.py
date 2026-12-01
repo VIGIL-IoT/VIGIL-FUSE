@@ -4,16 +4,34 @@ from dataclasses import dataclass
 import hashlib
 import re
 from pathlib import PurePosixPath
-from typing import Callable, Iterable
+from typing import Any, Callable, Iterable, Iterator
 
 from ..model import Confidence, Finding, Severity, SourceFile
+from ..parse_resilience import ParseResult
 
-Scanner = Callable[[SourceFile, "RuleDefinition"], Iterable[Finding]]
 Prefilter = Callable[[SourceFile], bool]
+
+
+@dataclass(frozen=True)
+class RuleScanOutput:
+    """Findings plus the parser outcome for one selected source file."""
+
+    findings: tuple[Finding, ...]
+    parse_result: ParseResult[Any]
+
+    def __iter__(self) -> Iterator[Finding]:
+        return iter(self.findings)
+
+
+Scanner = Callable[[SourceFile, "RuleDefinition"], Iterable[Finding] | RuleScanOutput]
 
 
 class RuleInputError(Exception):
     """A rule could not analyze one selected input, but may continue on others."""
+
+    def __init__(self, message: str, *, parse_result: ParseResult[Any] | None = None) -> None:
+        super().__init__(message)
+        self.parse_result = parse_result
 
 
 @dataclass(frozen=True)
@@ -30,6 +48,8 @@ class RuleDefinition:
     version: str = "1.0.0"
     references: tuple[str, ...] = ()
     prefilter: Prefilter | None = None
+    parser_name: str | None = None
+    parse_prefilter: Prefilter | None = None
 
     def finding(self, source: SourceFile, line: int, evidence: str) -> Finding:
         evidence = " ".join(evidence.strip().split())
@@ -59,12 +79,17 @@ class RuleDefinition:
             validation_method="generated-config" if source.generated_config else "static",
         )
 
-    def scan(self, source: SourceFile) -> Iterable[Finding]:
+    def scan(self, source: SourceFile) -> Iterable[Finding] | RuleScanOutput:
         return self.scanner(source, self)
 
     def may_scan(self, source: SourceFile) -> bool:
         """Return false only when a cheap rule-owned prefilter proves no match is possible."""
         return self.prefilter(source) if self.prefilter is not None else True
+
+    def may_parse(self, source: SourceFile) -> bool:
+        if self.parser_name is None:
+            return False
+        return self.parse_prefilter(source) if self.parse_prefilter is not None else True
 
 
 def is_comment_line(line: str) -> bool:

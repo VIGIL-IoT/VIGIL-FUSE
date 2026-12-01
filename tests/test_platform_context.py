@@ -4,6 +4,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from vigil_fuse.esp_idf_lock import lock_parser_available
 from vigil_fuse.platform_context import (
     detect_project_frameworks,
     inspect_project_context,
@@ -11,7 +14,6 @@ from vigil_fuse.platform_context import (
 )
 from vigil_fuse.reporting import to_json
 from vigil_fuse.scanner import scan
-from vigil_fuse.esp_idf_lock import lock_parser_available
 
 
 def _esp_idf_project(
@@ -417,8 +419,10 @@ class PlatformContextTests(unittest.TestCase):
             context, _, _, status = inspect_project_context(root, "esp-idf")
 
         self.assertEqual("invalid", context.component_lock.status)
-        self.assertEqual("failed", status.status)
+        self.assertEqual("partial", status.status)
         self.assertIn("could not be parsed safely", status.detail)
+        self.assertEqual(1, status.parse_coverage.unparseable_files)
+        self.assertEqual("syntax-error", status.parse_coverage.diagnostics[0].reason)
 
     @unittest.skipUnless(lock_parser_available(), "PyYAML optional dependency is not installed")
     def test_esp_idf_lock_rejects_yaml_aliases(self) -> None:
@@ -431,8 +435,26 @@ class PlatformContextTests(unittest.TestCase):
             context, _, _, status = inspect_project_context(root, "esp-idf")
 
         self.assertEqual("invalid", context.component_lock.status)
-        self.assertEqual("failed", status.status)
+        self.assertEqual("partial", status.status)
         self.assertIn("could not be parsed safely", status.detail)
+        self.assertEqual(1, status.parse_coverage.unsupported_files)
+        self.assertEqual("unsupported-syntax", status.parse_coverage.diagnostics[0].reason)
+
+    @unittest.skipUnless(lock_parser_available(), "PyYAML optional dependency is not installed")
+    def test_esp_idf_lock_parser_internal_error_remains_failed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "dependencies.lock").write_text("dependencies: {}\n", encoding="utf-8")
+            with patch(
+                "vigil_fuse.esp_idf_lock._load_unique_yaml_mapping",
+                side_effect=RuntimeError("simulated adapter defect"),
+            ):
+                context, _, _, status = inspect_project_context(root, "esp-idf")
+
+        self.assertEqual("invalid", context.component_lock.status)
+        self.assertEqual("failed", status.status)
+        self.assertIn("RuntimeError", status.detail)
+        self.assertEqual(1, status.parse_coverage.failed_files)
 
 
 if __name__ == "__main__":
