@@ -1,0 +1,193 @@
+{
+  "limitations": [
+    "Observed runtimes depend on the local host and are not universal performance claims.",
+    "No parser-only or semantic-only timing was available.",
+    "Repeat timings exist only for the three repositories in determinism.json."
+  ],
+  "profile": {
+    "finding_review_status": "unadjudicated; no vulnerability claims",
+    "fuse_version": "0.6.0 development build from PR #47 head",
+    "git_history": "disabled",
+    "network": "disabled",
+    "reports_include_source_paths": false,
+    "sbom_vulnerability_firmware_ghidra": "disabled",
+    "target_code_execution": "none",
+    "third_party_code_execution": "none"
+  },
+  "repositories": [
+    {
+      "baseline_wall_seconds": 4.979,
+      "commit_sha": "06fddf5228cbfa1132fa63b8e336b43c5ed04899",
+      "files_scanned": 499,
+      "finding_count": 0,
+      "repeat_wall_seconds": 5.085,
+      "repository": "petercorke/robotics-toolbox-matlab",
+      "source_bytes_read": 2491800,
+      "tracked_m_file_candidates": 467
+    },
+    {
+      "baseline_wall_seconds": 4.146,
+      "commit_sha": "0d260bd1e60072c9d5022e1f31742ea7e1479aae",
+      "files_scanned": 290,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "meco-group/lc_toolbox",
+      "source_bytes_read": 1411217,
+      "tracked_m_file_candidates": 286
+    },
+    {
+      "baseline_wall_seconds": 1.729,
+      "commit_sha": "4bff1bb2da7c95de0ce2713e7c710a0afa70c705",
+      "files_scanned": 77,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "iosr-surrey/matlabtoolbox",
+      "source_bytes_read": 506553,
+      "tracked_m_file_candidates": 74
+    },
+    {
+      "baseline_wall_seconds": 2.045,
+      "commit_sha": "9ce653c4c0c4b7c56e46194c24bf152db4ab6832",
+      "files_scanned": 209,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "dipum/dipum-toolbox",
+      "source_bytes_read": 553340,
+      "tracked_m_file_candidates": 208
+    },
+    {
+      "baseline_wall_seconds": 20.196,
+      "commit_sha": "7574c77680d7e82b79626300bf255498271a72df",
+      "files_scanned": 3437,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "chebfun/chebfun",
+      "source_bytes_read": 7045670,
+      "tracked_m_file_candidates": 3435
+    },
+    {
+      "baseline_wall_seconds": 11.846,
+      "commit_sha": "62184fc2272d0c5ad99c8a722a2ec5d2d0ccc8e1",
+      "files_scanned": 1706,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "yalmip/YALMIP",
+      "source_bytes_read": 3559394,
+      "tracked_m_file_candidates": 1701
+    },
+    {
+      "baseline_wall_seconds": 39.007,
+      "commit_sha": "b6c85b0323d20fb801cab3377c803a285d730847",
+      "files_scanned": 1802,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "MATPOWER/matpower",
+      "source_bytes_read": 24115205,
+      "tracked_m_file_candidates": 1780
+    },
+    {
+      "baseline_wall_seconds": 7.373,
+      "commit_sha": "775211298cf6a5ad2adb9fa711352236718ea7e6",
+      "files_scanned": 394,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "CERN/TIGRE",
+      "source_bytes_read": 2211882,
+      "tracked_m_file_candidates": 190
+    },
+    {
+      "baseline_wall_seconds": 10.294,
+      "commit_sha": "5e0be87059098662dc9b50fb378f9002b0ef173a",
+      "files_scanned": 675,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "sccn/eeglab",
+      "source_bytes_read": 6575890,
+      "tracked_m_file_candidates": 660
+    },
+    {
+      "baseline_wall_seconds": 62.554,
+      "commit_sha": "7aa6af622f3f95db0802c14ab07bc52b03b50dad",
+      "files_scanned": 5851,
+      "finding_count": 4,
+      "repeat_wall_seconds": 51.153,
+      "repository": "fieldtrip/fieldtrip",
+      "source_bytes_read": 32736954,
+      "tracked_m_file_candidates": 5335
+    },
+    {
+      "baseline_wall_seconds": 1.839,
+      "commit_sha": "baac49f643db6b39e75307d3b21307b32b29a7a9",
+      "files_scanned": 180,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "PRML/PRMLT",
+      "source_bytes_read": 140976,
+      "tracked_m_file_candidates": 180
+    },
+    {
+      "baseline_wall_seconds": 2.631,
+      "commit_sha": "27bcf50697a0a8ec95fbe729b418d0fd72b66f3b",
+      "files_scanned": 178,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "MatthewPeterKelly/OptimTraj",
+      "source_bytes_read": 511425,
+      "tracked_m_file_candidates": 178
+    },
+    {
+      "baseline_wall_seconds": 22.99,
+      "commit_sha": "08457dad8dbfd27d47072e7587e395e62951950a",
+      "files_scanned": 3514,
+      "finding_count": 3,
+      "repeat_wall_seconds": null,
+      "repository": "mtex-toolbox/mtex",
+      "source_bytes_read": 9702473,
+      "tracked_m_file_candidates": 3438
+    },
+    {
+      "baseline_wall_seconds": 63.803,
+      "commit_sha": "fa4ff98c78a217d527ae0ec08ecd90c56f66809b",
+      "files_scanned": 5024,
+      "finding_count": 0,
+      "repeat_wall_seconds": 47.078,
+      "repository": "SINTEF-AppliedCompSci/MRST",
+      "source_bytes_read": 25355033,
+      "tracked_m_file_candidates": 4895
+    },
+    {
+      "baseline_wall_seconds": 4.974,
+      "commit_sha": "df25e1837bc4019f2bbcd946bc49b0942827a847",
+      "files_scanned": 161,
+      "finding_count": 0,
+      "repeat_wall_seconds": null,
+      "repository": "LyricYang/MIMO_OFDM",
+      "source_bytes_read": 203782,
+      "tracked_m_file_candidates": 161
+    },
+    {
+      "baseline_wall_seconds": 3.726,
+      "commit_sha": "806c97d99f87f8a1e99a7c54e853c25c82aac301",
+      "files_scanned": 70,
+      "finding_count": 1,
+      "repeat_wall_seconds": null,
+      "repository": "matlab2tikz/matlab2tikz",
+      "source_bytes_read": 597514,
+      "tracked_m_file_candidates": 65
+    }
+  ],
+  "schema_version": "1.0",
+  "source_bytes_scope": "Total source bytes read by the full scanner, not MATLAB-only bytes.",
+  "summary": {
+    "baseline_runtime_median_seconds": 6.176,
+    "baseline_slowest_repository": "SINTEF-AppliedCompSci/MRST",
+    "baseline_slowest_runtime_seconds": 63.803,
+    "determinism_repeats": 3,
+    "files_scanned_total": 24067,
+    "repositories_measured": 16,
+    "source_bytes_read_total": 117719108,
+    "tracked_m_file_candidates": 23053
+  },
+  "timing_scope": "Wall time for the full FUSE CLI scan, not MATLAB parser-only time. Parser and semantic-analysis phase timings were not emitted.",
+  "validation_date": "2026-12-02"
+}
