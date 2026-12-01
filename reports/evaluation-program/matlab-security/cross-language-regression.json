@@ -1,0 +1,579 @@
+{
+  "development_build": {
+    "branch": "codex/fix-python-parser-test-path-coverage",
+    "package_version_label": "0.6.0 development source; not a published package",
+    "python": "3.14.7",
+    "source_commit": "a708d37e5d2ab90d65dde6f07ef33c9f47895878"
+  },
+  "interpretation": [
+    "On six targets without MATLAB files, generic findings, project identity, common rule status, discovery state, file counts, source byte counts, and language inventory match the published stable baseline.",
+    "On mixed CERN/TIGRE, generic finding sequence and project identity remain unchanged. The development scan adds 190 ambiguous MATLAB / Objective-C .m entries and returns partial aggregate coverage because the MATLAB analyzers identify unsupported syntax.",
+    "The psf/requests FUSE003 status is completed on both builds after the parser selection predicate was corrected; the fixed development report has six selected Python inputs, six fully parsed, and zero not processed.",
+    "Wall time is not compared: the baselines used different Python patch versions and sequential scans have cache effects.",
+    "This is a bounded source-only regression sample, not a universal compatibility guarantee."
+  ],
+  "repositories": [
+    {
+      "commit_sha": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": true,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "main",
+      "development": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 63,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 449217
+      },
+      "development_exit_code": 0,
+      "development_report_json_valid": true,
+      "expected_changes": [],
+      "focus": "Python package",
+      "license_spdx": "Apache-2.0",
+      "repository": "psf/requests",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 63,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 449217
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 0
+    },
+    {
+      "commit_sha": "322063822f66533bb81ef8e938fd07e5f6394917",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": true,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "develop",
+      "development": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 729,
+        "generic_finding_count_by_rule": {
+          "FUSE-GHA-002": 2
+        },
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "low",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 12670495
+      },
+      "development_exit_code": 0,
+      "development_report_json_valid": true,
+      "expected_changes": [],
+      "focus": "C++ library",
+      "license_spdx": "MIT",
+      "repository": "nlohmann/json",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 729,
+        "generic_finding_count_by_rule": {
+          "FUSE-GHA-002": 2
+        },
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "low",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 12670495
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 0
+    },
+    {
+      "commit_sha": "11b9130371e8447920edb65a75706a6c951e51fc",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": true,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "master",
+      "development": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 380,
+        "generic_finding_count_by_rule": {
+          "FUSE-GHA-002": 1
+        },
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "low",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 6120763
+      },
+      "development_exit_code": 0,
+      "development_report_json_valid": true,
+      "expected_changes": [],
+      "focus": "embedded firmware source",
+      "license_spdx": "NOASSERTION",
+      "repository": "arduino/ArduinoCore-avr",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 380,
+        "generic_finding_count_by_rule": {
+          "FUSE-GHA-002": 1
+        },
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "low",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 6120763
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 0
+    },
+    {
+      "commit_sha": "f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": true,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "main",
+      "development": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 86,
+        "generic_finding_count_by_rule": {
+          "FUSE001": 2
+        },
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 592049
+      },
+      "development_exit_code": 0,
+      "development_report_json_valid": true,
+      "expected_changes": [],
+      "focus": "GitHub Actions",
+      "license_spdx": "MIT",
+      "repository": "actions/checkout",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 86,
+        "generic_finding_count_by_rule": {
+          "FUSE001": 2
+        },
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 592049
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 0
+    },
+    {
+      "commit_sha": "3a144d79062aa1f59d2e4e99fc96aec3b5871e72",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": true,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "master",
+      "development": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 47,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "unknown",
+          "primary_type": "unknown",
+          "subtype": null
+        },
+        "source_bytes_read": 199996
+      },
+      "development_exit_code": 0,
+      "development_report_json_valid": true,
+      "expected_changes": [],
+      "focus": "Dockerfiles",
+      "license_spdx": "MIT",
+      "repository": "docker-library/python",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 47,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "unknown",
+          "primary_type": "unknown",
+          "subtype": null
+        },
+        "source_bytes_read": 199996
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 0
+    },
+    {
+      "commit_sha": "ef203c2b0a3fb793280f5114941416c425c5b461",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": true,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "main",
+      "development": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 111,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 0,
+            "not_processed": 0,
+            "partial": 0,
+            "selected": 0,
+            "status": "skipped",
+            "unparseable": 0,
+            "unsupported": 0
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "rtl",
+          "subtype": "fpga"
+        },
+        "source_bytes_read": 422674
+      },
+      "development_exit_code": 0,
+      "development_report_json_valid": true,
+      "expected_changes": [],
+      "focus": "RTL",
+      "license_spdx": "ISC",
+      "repository": "YosysHQ/picorv32",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 111,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "rtl",
+          "subtype": "fpga"
+        },
+        "source_bytes_read": 422674
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 0
+    },
+    {
+      "commit_sha": "775211298cf6a5ad2adb9fa711352236718ea7e6",
+      "comparisons": {
+        "common_rule_statuses_match": true,
+        "discovery_match": true,
+        "file_count_match": true,
+        "generic_findings_in_order_match": true,
+        "language_inventory_match": false,
+        "project_identity_match": true,
+        "source_byte_count_match": true
+      },
+      "default_branch": "master",
+      "development": {
+        "aggregate_native_status": "partial",
+        "ambiguous_m_file_count": 190,
+        "discovery_complete": true,
+        "files_scanned": 394,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {
+          "FUSE-MAT-001": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 178,
+            "not_processed": 0,
+            "partial": 7,
+            "selected": 190,
+            "status": "partial",
+            "unparseable": 0,
+            "unsupported": 5
+          },
+          "FUSE-MAT-002": {
+            "failed": 0,
+            "finding_count": 0,
+            "full": 177,
+            "not_processed": 0,
+            "partial": 8,
+            "selected": 190,
+            "status": "partial",
+            "unparseable": 0,
+            "unsupported": 5
+          }
+        },
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 2211882
+      },
+      "development_exit_code": 2,
+      "development_report_json_valid": true,
+      "expected_changes": [
+        "MATLAB / Objective-C ambiguous language inventory added for 190 .m inputs",
+        "aggregate native analyzer status is partial because newly enabled MATLAB parser reports unsupported syntax"
+      ],
+      "focus": "mixed MATLAB, C++, and Python",
+      "license_spdx": "BSD-3-Clause",
+      "repository": "CERN/TIGRE",
+      "stable": {
+        "aggregate_native_status": "completed",
+        "ambiguous_m_file_count": 0,
+        "discovery_complete": true,
+        "files_scanned": 394,
+        "generic_finding_count_by_rule": {},
+        "matlab_rule_coverage": {},
+        "project_identity": {
+          "complete": true,
+          "confidence": "medium",
+          "primary_type": "software",
+          "subtype": null
+        },
+        "source_bytes_read": 2211882
+      },
+      "stable_exit_code": 0,
+      "stable_report_json_valid": true,
+      "tracked_m_file_candidates": 190
+    }
+  ],
+  "result": "PASS_WITH_EXPECTED_MATLAB_COVERAGE_CHANGE",
+  "scan_profile": {
+    "network": "disabled",
+    "sbom_vulnerabilities_firmware_ghidra_git_history": "disabled",
+    "target_code_execution": "none",
+    "third_party_code_execution": "none"
+  },
+  "schema_version": "1.0",
+  "stable_baseline": {
+    "package": "vigil-fuse 0.6.0 from PyPI wheel",
+    "python": "3.14.0",
+    "wheel_sha256": "24fc3528ade354dc26676216e4e6f0267ee21292eb1fd2c706aef1686858d2ac"
+  },
+  "summary": {
+    "expected_mixed_repository_changes": 1,
+    "generic_finding_sequences_matched": 7,
+    "non_matlab_rule_statuses_matched": 7,
+    "project_identity_matched": 7,
+    "repositories": 7,
+    "unexpected_semantic_mismatches": 0
+  },
+  "validation_date": "2026-12-02"
+}

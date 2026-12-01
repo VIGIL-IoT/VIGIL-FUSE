@@ -40,9 +40,23 @@ Three pinned repositories were scanned twice. Parse counts, analyzer statuses, f
 
 The full-scan median wall time was 6.176 seconds; the slowest repository was MRST at 63.803 seconds. Parser-only and semantic-only timings were not available. Repeat timings varied by host load and are recorded in `performance.json`; these measurements are not universal performance claims.
 
+## Cross-language regression
+
+The published stable 0.6.0 wheel and the development source build were compared on seven pinned, source-only repositories covering Python, C++, embedded firmware, GitHub Actions, Dockerfiles, RTL, and a mixed MATLAB/C++/Python project. The development comparison used the parser-coverage fix in PR #49 at commit `a708d37`.
+
+Across all seven targets, ordered generic finding sequences, project identity, common non-MAT rule statuses, discovery state, scanned-file counts, and source-byte counts matched. The six targets without MATLAB files had matching language inventories and exit code 0 on both builds. `psf/requests` reports FUSE003 as completed on both builds; the fixed development report selects six Python inputs, fully parses all six, and reports zero unprocessed inputs.
+
+On mixed CERN/TIGRE, the language inventory adds 190 ambiguous `.m` inputs, and the aggregate native status changes from completed to partial because MATLAB analysis is now active. FUSE-MAT-001 parsed 178 inputs fully, 7 partially, and marked 5 unsupported; FUSE-MAT-002 parsed 177 fully, 8 partially, and marked 5 unsupported. Both had zero findings and zero failed or unprocessed inputs. This expected status change is documented as partial coverage, not as a vulnerability or a regression. The development scan returned exit code 2 for this mixed repository while the stable scan returned 0.
+
+The two builds used Python 3.14.0 and 3.14.7, respectively, so wall times are not compared. The exact pins and field-by-field comparisons are in `cross-language-regression.json`.
+
 ## Historical cases
 
 No high-quality public vulnerable/fixed MATLAB revision pair was identified in a focused search for the supported command-execution rule. Vendor documentation confirms MATLAB `system` invokes an operating-system command, but it is not a repository ground-truth pair. A public issue about .NET ACL interoperability was excluded because it is not a substantiated security disclosure for the implemented rules. See `historical-pairs.json`.
+
+## Release boundary
+
+No version bump, package publication, release tag, or stable-artifact change was made during this campaign. The published `v0.6.0` wheel remains unchanged; no `0.6.1` or `0.7.0` release was created. PR #47 merged as `fb8996901ccf0e3be7cf62a6c82b56cdc14b6132` after its required checks passed. The parser-coverage follow-up is tracked separately in PR #49.
 
 ## Reproducibility and limits
 
