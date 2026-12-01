@@ -4,6 +4,7 @@ import json
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -18,7 +19,7 @@ from vigil_fuse.scanner import scan
 
 FIXTURES = Path(__file__).parent / "fixtures" / "rtl"
 SCHEMA = (
-    Path(__file__).parents[1] / "src" / "vigil_fuse" / "schemas" / "fuse-report-1.15.schema.json"
+    Path(__file__).parents[1] / "src" / "vigil_fuse" / "schemas" / "fuse-report-1.16.schema.json"
 )
 RTL_RULES = {"FUSE-RTL-001", "FUSE-RTL-002", "FUSE-RTL-003", "FUSE-RTL-004"}
 
@@ -31,6 +32,25 @@ def _scan_fixture(name: str) -> tuple[object, dict[str, object]]:
 
 
 class RTLAnalysisTests(unittest.TestCase):
+    def test_unexpected_rtl_analyzer_error_is_reported_as_failed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "unit.sv").write_text("module unit; endmodule\n", encoding="utf-8")
+            with patch(
+                "vigil_fuse.scanner.analyze_rtl",
+                side_effect=RuntimeError("internal parser defect"),
+            ):
+                result = scan(root, profile="rtl")
+                report = json.loads(to_json(result))
+
+        analyzer = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "rtl-security-analysis"
+        )
+        self.assertEqual("failed", analyzer["status"])
+        self.assertNotIn("internal parser defect", json.dumps(report))
+
     def test_profile_selects_hdl_but_does_not_expand_generic_input_types(self) -> None:
         generic = get_profile("generic")
         rtl = get_profile("rtl")
@@ -45,6 +65,26 @@ class RTLAnalysisTests(unittest.TestCase):
         result, report = _scan_fixture("secure")
         analysis = report["hardware_inventory"]["rtl_analysis"]
         self.assertEqual("partial", analysis["status"])
+        rtl_status = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "rtl-security-analysis"
+        )
+        self.assertGreater(rtl_status["parse_coverage"]["partially_parsed_files"], 0)
+        self.assertEqual(
+            rtl_status["parse_coverage"]["selected_files"],
+            sum(
+                rtl_status["parse_coverage"][key]
+                for key in (
+                    "fully_parsed_files",
+                    "partially_parsed_files",
+                    "unparseable_files",
+                    "unsupported_files",
+                    "failed_files",
+                    "not_processed_files",
+                )
+            ),
+        )
         self.assertIn("secure_access", analysis["top_module_candidates"])
         self.assertEqual(1, analysis["package_count"])
         self.assertIn("security_defaults.svh", json.dumps(analysis["files"]))
@@ -119,6 +159,7 @@ class RTLAnalysisTests(unittest.TestCase):
         self.assertEqual("partial", analysis.status)
         self.assertEqual("time-limit", analysis.files[0]["parse_status"])
         self.assertEqual("partial", status.status if status else None)
+        self.assertEqual(1, status.parse_coverage.not_processed_files if status else None)
 
     def test_doctor_reports_builtin_backend_when_verible_is_missing(self) -> None:
         with (

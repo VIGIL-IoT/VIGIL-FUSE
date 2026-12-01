@@ -84,6 +84,7 @@ def main() -> int:
                 "assert files('vigil_fuse').joinpath('policies/production_iot.rego').is_file(); "
                 "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.12.schema.json').is_file(); "
                 "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.15.schema.json').is_file(); "
+                "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.16.schema.json').is_file(); "
                 "assert files('vigil_fuse').joinpath('hardware_advisories.json').is_file(); "
                 "assert files('vigil_fuse').joinpath('resources/citation.cff').is_file(); "
                 "print('package metadata and resources OK')",
@@ -105,7 +106,7 @@ def main() -> int:
         )
         scan = json.loads(output.read_text(encoding="utf-8"))
         assert scan["tool"]["name"] == "FUSE"
-        assert scan["schema_version"] == "1.15"
+        assert scan["schema_version"] == "1.16"
         assert scan["project_identity"]["schema_version"] == "1.0"
         assert scan["generated_by"]["repository"] == "https://github.com/VIGIL-IoT/VIGIL-FUSE"
         installed_module = Path(

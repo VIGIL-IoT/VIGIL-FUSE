@@ -1,22 +1,23 @@
 from __future__ import annotations
 
 import ast
-from collections.abc import Iterable
 from pathlib import PurePosixPath
 
 from ..model import Finding, SourceFile
-from .base import RuleDefinition, RuleInputError
+from ..python_parser import parse_python_ast
+from .base import RuleDefinition, RuleInputError, RuleScanOutput
 
 
-def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
+def _scan(source: SourceFile, rule: RuleDefinition) -> RuleScanOutput | tuple[()]:
     if PurePosixPath(source.path).suffix.casefold() != ".py":
-        return
-    try:
-        tree = ast.parse(source.text)
-    except (SyntaxError, ValueError, RecursionError):
-        raise RuleInputError("Python source could not be parsed") from None
+        return ()
+    parsed = parse_python_ast(source.text, source.path)
+    if parsed.status != "full" or not isinstance(parsed.value, ast.Module):
+        raise RuleInputError("Python source could not be parsed", parse_result=parsed) from None
+    tree = parsed.value
     imports: set[str] = set()
     rebound: set[str] = set()
+    findings: list[Finding] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -41,7 +42,7 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
             and node.func.value.id in imports
         ):
             if node.func.attr == "unsafe_load":
-                yield rule.finding(source, node.lineno, "PyYAML unsafe_load call")
+                findings.append(rule.finding(source, node.lineno, "PyYAML unsafe_load call"))
             elif node.func.attr in {"load", "load_all"}:
                 loader = next(
                     (keyword.value for keyword in node.keywords if keyword.arg == "Loader"), None
@@ -52,9 +53,12 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
                     and loader.value.id in imports
                     and loader.attr in {"Loader", "UnsafeLoader", "CLoader", "CUnsafeLoader"}
                 ):
-                    yield rule.finding(
-                        source, node.lineno, "PyYAML load call with an explicit unsafe Loader"
+                    findings.append(
+                        rule.finding(
+                            source, node.lineno, "PyYAML load call with an explicit unsafe Loader"
+                        )
                     )
+    return RuleScanOutput(tuple(findings), parsed)
 
 
 RULE = RuleDefinition(
@@ -67,6 +71,8 @@ RULE = RuleDefinition(
     potential_impact="If untrusted YAML reaches this loader, object construction can execute code.",
     remediation="Use yaml.safe_load for untrusted input and validate the resulting data.",
     scanner=_scan,
+    parser_name="python-ast",
+    parse_prefilter=lambda source: PurePosixPath(source.path).suffix.casefold() == ".py",
     version="1.1.0",
     references=("https://cwe.mitre.org/data/definitions/502.html",),
     prefilter=lambda source: (

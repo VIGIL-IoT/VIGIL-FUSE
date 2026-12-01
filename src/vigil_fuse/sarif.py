@@ -199,6 +199,11 @@ def to_sarif(result: ScanResult) -> str:
                 "status": analyzer.status,
                 "version": analyzer.version,
                 "configurationSha256": analyzer.configuration_sha256,
+                **(
+                    {"parseCoverage": analyzer.parse_coverage.to_report_dict()}
+                    if analyzer.parse_coverage is not None
+                    else {}
+                ),
             }
             for analyzer in result.analyzers
         ],

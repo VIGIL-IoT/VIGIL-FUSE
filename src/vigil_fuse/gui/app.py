@@ -543,6 +543,11 @@ class FuseApp:
             lines.append(
                 f"{item.get('name', 'unknown')}: {item.get('status', 'unknown')}\n  {item.get('detail', '')}"
             )
+            parse_coverage = item.get("parse_coverage")
+            if isinstance(parse_coverage, dict):
+                lines.append(
+                    "  Parse coverage\n" + json.dumps(parse_coverage, ensure_ascii=False, indent=2)
+                )
         lines += [
             "",
             "Discovery and limits",

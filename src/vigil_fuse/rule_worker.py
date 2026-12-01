@@ -4,7 +4,7 @@ import json
 import sys
 
 from .model import SourceFile
-from .rules.base import RuleInputError
+from .rules.base import RuleInputError, RuleScanOutput
 from .rules.registry import RULES
 
 
@@ -44,13 +44,38 @@ def main() -> int:
                 continue
             _write({"event": "rule-start", "rule_id": rule_id})
             try:
-                findings = [finding.to_dict() for finding in rule.scan(source)]
-            except RuleInputError:
-                _write({"event": "rule-input-error", "rule_id": rule_id})
+                output = rule.scan(source)
+                if isinstance(output, RuleScanOutput):
+                    findings = [finding.to_dict() for finding in output.findings]
+                    parse_result = output.parse_result.to_report_dict()
+                    if output.parse_result.status == "failed":
+                        _write(
+                            {
+                                "event": "rule-error",
+                                "rule_id": rule_id,
+                                "error": "ParserAdapterFailure",
+                                "parse_result": parse_result,
+                            }
+                        )
+                        continue
+                else:
+                    findings = [finding.to_dict() for finding in output]
+                    parse_result = None
+            except RuleInputError as error:
+                message: dict[str, object] = {
+                    "event": "rule-input-error",
+                    "rule_id": rule_id,
+                }
+                if error.parse_result is not None:
+                    message["parse_result"] = error.parse_result.to_report_dict()
+                _write(message)
             except Exception as error:
                 _write({"event": "rule-error", "rule_id": rule_id, "error": type(error).__name__})
             else:
-                _write({"event": "rule-result", "rule_id": rule_id, "findings": findings})
+                message = {"event": "rule-result", "rule_id": rule_id, "findings": findings}
+                if parse_result is not None:
+                    message["parse_result"] = parse_result
+                _write(message)
         _write({"event": "done"})
 
     return 0

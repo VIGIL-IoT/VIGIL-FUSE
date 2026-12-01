@@ -89,6 +89,7 @@ class ArchitectureContractTests(unittest.TestCase):
     def test_foundation_modules_remain_independent_of_application_layers(self) -> None:
         foundations = {
             "vigil_fuse.model",
+            "vigil_fuse.parse_resilience",
             "vigil_fuse.project_identity",
             "vigil_fuse.input_types",
             "vigil_fuse.limits",
@@ -102,7 +103,10 @@ class ArchitectureContractTests(unittest.TestCase):
         for module in sorted(foundations):
             with self.subTest(module=module):
                 allowed_foundation_imports = {
-                    "vigil_fuse.model": {"vigil_fuse.project_identity"},
+                    "vigil_fuse.model": {
+                        "vigil_fuse.project_identity",
+                        "vigil_fuse.parse_resilience",
+                    },
                     "vigil_fuse.project_identity": {"vigil_fuse.path_safety"},
                 }.get(module, set())
                 self.assertEqual(allowed_foundation_imports, graph[module])
@@ -122,11 +126,23 @@ class ArchitectureContractTests(unittest.TestCase):
         }
 
         self.assertEqual(expected_rule_modules, registered_rule_modules)
+        parser_backed_rules = {
+            "vigil_fuse.rules.software_dynamic_eval",
+            "vigil_fuse.rules.software_process",
+            "vigil_fuse.rules.software_sql",
+            "vigil_fuse.rules.software_yaml",
+            "vigil_fuse.rules.tls",
+        }
         for module in sorted(expected_rule_modules):
             with self.subTest(module=module):
+                allowed_dependencies = {"vigil_fuse.model", "vigil_fuse.rules.base"}
+                if module in parser_backed_rules:
+                    allowed_dependencies.add("vigil_fuse.python_parser")
+                if module == "vigil_fuse.rules.tls":
+                    allowed_dependencies.add("vigil_fuse.parse_resilience")
                 self.assertLessEqual(
                     graph[module],
-                    {"vigil_fuse.model", "vigil_fuse.rules.base"},
+                    allowed_dependencies,
                 )
 
         rule_ids = [rule.id for rule in RULES]

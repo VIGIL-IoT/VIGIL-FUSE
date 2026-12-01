@@ -13,6 +13,7 @@ from vigil_fuse.analyzers import AdapterResult
 from vigil_fuse.cli import main
 from vigil_fuse.config import load_config
 from vigil_fuse.model import AnalysisArtifact, AnalyzerStatus, Finding, SourceFile
+from vigil_fuse.parse_resilience import ParseDiagnostic, ParseResult
 from vigil_fuse.reporting import to_json, to_text
 from vigil_fuse.rule_execution import RuleExecutionResult
 from vigil_fuse.rules.base import RuleInputError
@@ -129,6 +130,16 @@ class ScannerAndReporterTests(unittest.TestCase):
             {"FUSE-SW001", "FUSE-SW003", "FUSE-SW004", "FUSE-SW005"},
             {finding.rule_id for finding in result.findings},
         )
+        self.assertNotIn("01_bad_process.py", [finding.file for finding in result.findings])
+        process_coverage = statuses["native-rule:FUSE-SW001"]["parse_coverage"]
+        self.assertEqual(4, process_coverage["selected_files"])
+        self.assertEqual(2, process_coverage["fully_parsed_files"])
+        self.assertEqual(2, process_coverage["unparseable_files"])
+        self.assertEqual(
+            ["01_bad_process.py", "02_deep_process.py"],
+            [item["path"] for item in process_coverage["diagnostics"]],
+        )
+        self.assertTrue(all("C:/" not in item["path"] for item in process_coverage["diagnostics"]))
         self.assertNotIn("failed", [item["status"] for item in report["coverage"]["analyzers"]])
 
     def test_ast_rules_translate_parser_errors_but_preserve_other_exceptions(self) -> None:
@@ -140,7 +151,7 @@ class ScannerAndReporterTests(unittest.TestCase):
             byte_size=13,
             generated_config=False,
         )
-        parser_errors = (SyntaxError, ValueError, RecursionError)
+        parser_errors = (SyntaxError, ValueError, RecursionError, MemoryError)
         for rule_id in ("FUSE-SW001", "FUSE-SW003", "FUSE-SW004", "FUSE-SW005"):
             for error_type in parser_errors:
                 with self.subTest(rule_id=rule_id, error_type=error_type.__name__):
@@ -160,13 +171,72 @@ class ScannerAndReporterTests(unittest.TestCase):
                 encoding="utf-8",
             )
             result = scan(root, profile="generic")
+            text_report = to_text(result)
+            sarif_report = json.loads(to_sarif(result))
+            cli_output = StringIO()
+            cli_error = StringIO()
+            with redirect_stdout(cli_output), redirect_stderr(cli_error):
+                exit_code = main(
+                    ["scan", str(root), "--output-dir", str(root / "reports"), "--format", "text"]
+                )
+            cli_text = (root / "reports" / "findings.txt").read_text(encoding="utf-8")
 
         statuses = {item.name: item for item in result.analyzers}
         self.assertEqual("partial", statuses["native-rule:FUSE-SW001"].status)
         self.assertIn(
             "1 selected input(s) could not be parsed", statuses["native-rule:FUSE-SW001"].detail
         )
+        coverage = statuses["native-rule:FUSE-SW001"].parse_coverage
+        self.assertEqual(1, coverage.selected_files)
+        self.assertEqual(1, coverage.unparseable_files)
+        self.assertEqual(0, coverage.fully_parsed_files)
         self.assertNotIn("other inputs were analyzed", statuses["native-rule:FUSE-SW001"].detail)
+        self.assertEqual(2, exit_code)
+        self.assertIn("python-ast: full=0", cli_text)
+        self.assertIn("python-ast: full=0", text_report)
+        sarif_analyzer = next(
+            item
+            for item in sarif_report["runs"][0]["properties"]["analyzers"]
+            if item["name"] == "native-rule:FUSE-SW001"
+        )
+        self.assertEqual(1, sarif_analyzer["parseCoverage"]["unparseable_files"])
+
+    def test_tls_lexical_check_still_runs_when_python_ast_is_unparseable(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "broken_tls.py").write_text(
+                'requests.get("https://device.example", verify=False)\nthis is ((\n',
+                encoding="utf-8",
+            )
+            result = scan(root, profile="generic")
+
+        self.assertIn("FUSE003", {finding.rule_id for finding in result.findings})
+        statuses = {item.name: item for item in result.analyzers}
+        self.assertEqual("partial", statuses["native-rule:FUSE003"].status)
+        self.assertEqual(1, statuses["native-rule:FUSE003"].parse_coverage.unparseable_files)
+
+    def test_parse_diagnostics_are_deterministic_across_repeated_scans(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in ("z_broken.py", "a_broken.py"):
+                (root / name).write_text(
+                    "import subprocess\nsubprocess.run('cmd', shell=True)\nthis is ((\n",
+                    encoding="utf-8",
+                )
+            first = scan(root, profile="generic")
+            second = scan(root, profile="generic")
+
+        def coverage(result):
+            analyzer = next(
+                item for item in result.analyzers if item.name == "native-rule:FUSE-SW001"
+            )
+            return analyzer.parse_coverage.to_report_dict()
+
+        self.assertEqual(coverage(first), coverage(second))
+        self.assertEqual(
+            ["a_broken.py", "z_broken.py"],
+            [item["path"] for item in coverage(first)["diagnostics"]],
+        )
 
     def test_unexpected_rule_failure_is_not_masked_by_prior_input_error(self) -> None:
         calls: list[str] = []
@@ -184,8 +254,28 @@ class ScannerAndReporterTests(unittest.TestCase):
                     calls.append(source.path)
                     if source.path == "a_malformed.py":
                         result.input_errors["FUSE-SW001"] = 1
+                        result.parse_results["FUSE-SW001"] = ParseResult.unparseable(
+                            "python-ast",
+                            (
+                                ParseDiagnostic(
+                                    source.path,
+                                    "python-ast",
+                                    "unparseable",
+                                    "syntax-error",
+                                ),
+                            ),
+                        )
                     else:
                         result.failed["FUSE-SW001"] = "rule raised RuntimeError"
+                        result.parse_results["FUSE-SW001"] = ParseResult.failed(
+                            "python-ast",
+                            ParseDiagnostic(
+                                source.path,
+                                "python-ast",
+                                "failed",
+                                "analyzer-error",
+                            ),
+                        )
                 return result
 
             def close(self) -> None:
@@ -248,7 +338,7 @@ class ScannerAndReporterTests(unittest.TestCase):
             result = scan(root)
             payload = json.loads(to_json(result))
 
-        self.assertEqual("1.15", payload["schema_version"])
+        self.assertEqual("1.16", payload["schema_version"])
         self.assertEqual(root.name, payload["target"])
         self.assertNotIn(str(root), to_json(result))
         self.assertEqual(1, payload["summary"]["files_discovered"])
@@ -894,7 +984,7 @@ class ScannerAndReporterTests(unittest.TestCase):
             report = json.loads(report_path.read_text(encoding="utf-8"))
             output_dir_created = (root / "scan-results").exists()
         self.assertEqual(0, exit_code)
-        self.assertEqual("1.15", report["schema_version"])
+        self.assertEqual("1.16", report["schema_version"])
         self.assertFalse(output_dir_created)
 
     def test_firmware_target_is_hashed_without_claiming_native_content_scan(self) -> None:

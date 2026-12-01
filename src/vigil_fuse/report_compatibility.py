@@ -8,7 +8,7 @@ from typing import Any
 def require_canonical_report(report: dict[str, Any]) -> None:
     """Reject incompatible report lineages with colliding version identifiers."""
     version = report.get("schema_version")
-    if version not in {"1.14", "1.15"}:
+    if version not in {"1.14", "1.15", "1.16"}:
         return
     identity = report.get("project_identity")
     generated = report.get("generated_by")
@@ -21,8 +21,8 @@ def require_canonical_report(report: dict[str, Any]) -> None:
         or (version == "1.14" and "software_security" in report)
     ):
         raise ValueError(f"Unsupported or ambiguous FUSE {version} report lineage")
-    if version == "1.15" and (
+    if version in {"1.15", "1.16"} and (
         not isinstance(identity.get("classifications"), list)
         or not isinstance(report.get("project_inventory"), dict)
     ):
-        raise ValueError("Invalid FUSE 1.15 identity or inventory")
+        raise ValueError(f"Invalid FUSE {version} identity or inventory")

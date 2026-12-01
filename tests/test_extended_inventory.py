@@ -7,6 +7,7 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
 from vigil_fuse.build_context import inspect_platformio
 from vigil_fuse.cli import main
@@ -530,7 +531,47 @@ class KiCadNetlistTests(unittest.TestCase):
 
         self.assertEqual("invalid", inventory.status)
         self.assertIn("DTD and entity", inventory.limitations[0])
+        self.assertEqual(1, inventory.parse_coverage.unsupported_files)
         self.assertFalse(findings)
+
+    def test_malformed_selected_netlist_is_partial_analysis_not_analyzer_failure(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "broken.net").write_text(
+                "<export><components/><nets><net></export>", encoding="utf-8"
+            )
+            result = scan(root, hardware_netlist="broken.net")
+            report = json.loads(to_json(result))
+
+        analyzer = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "kicad-netlist-static"
+        )
+        self.assertEqual("partial", analyzer["status"])
+        self.assertEqual(1, analyzer["parse_coverage"]["unparseable_files"])
+        self.assertNotIn("failed", [item["status"] for item in report["coverage"]["analyzers"]])
+
+    def test_unexpected_netlist_analyzer_error_is_reported_as_failed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            (root / "design.net").write_text("<export/>", encoding="utf-8")
+            with patch(
+                "vigil_fuse.scanner.inspect_kicad_netlist",
+                side_effect=RuntimeError("internal parser defect"),
+            ):
+                result = scan(root, hardware_netlist="design.net")
+                report = json.loads(to_json(result))
+
+        analyzer = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "kicad-netlist-static"
+        )
+        self.assertEqual("failed", analyzer["status"])
+        self.assertIn("failed unexpectedly", analyzer["detail"])
+        self.assertNotIn("internal parser defect", json.dumps(report))
 
     def test_utf16_netlist_with_entity_declaration_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
