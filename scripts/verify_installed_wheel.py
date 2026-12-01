@@ -56,6 +56,7 @@ def main() -> int:
         environment.pop("PYTHONPATH", None)
         environment["PYTHONNOUSERSITE"] = "1"
         run([str(python), "-m", "pip", "install", str(wheels[0])], cwd=outside, env=environment)
+        run([str(python), "-m", "pip", "check"], cwd=outside, env=environment)
         run([str(cli), "--version"], cwd=outside, env=environment)
         run([str(cli), "--help"], cwd=outside, env=environment)
         run([str(cli), "scan", "--help"], cwd=outside, env=environment)
@@ -122,6 +123,7 @@ def main() -> int:
             cwd=outside,
             env=environment,
         )
+        run([str(python), "-m", "pip", "check"], cwd=outside, env=environment)
         test_environment = dict(environment)
         for name in tuple(test_environment):
             if name.startswith("GIT_CONFIG_"):
