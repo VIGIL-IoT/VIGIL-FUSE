@@ -4,7 +4,7 @@
 <rect width="100%" height="100%" rx="16" fill="#0d1421"/>
 <text x="20" y="34" fill="#f4f7fb" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">FUSE · Language Composition</text>
 <text x="20" y="55" fill="#9aabc0" font-size="12" font-family="Segoe UI, Arial, sans-serif">Sorted by byte share · each point label gives its exact percentage</text>
-<text x="20" y="78" fill="#cbd5e1" font-size="12" font-family="Segoe UI, Arial, sans-serif">34 languages  ·  1,493 files  ·  30,371,296 bytes</text>
+<text x="20" y="78" fill="#cbd5e1" font-size="12" font-family="Segoe UI, Arial, sans-serif">34 languages  ·  1,493 files  ·  30,371,356 bytes</text>
 <line x1="44" y1="224.000" x2="612" y2="224.000" stroke="#26364a" stroke-width="1"/>
 <text x="36" y="227.000" text-anchor="end" fill="#91a2b7" font-size="10" font-family="Segoe UI, Arial, sans-serif">0%</text>
 <line x1="44" y1="194.000" x2="612" y2="194.000" stroke="#26364a" stroke-width="1"/>
@@ -15,12 +15,12 @@
 <text x="36" y="137.000" text-anchor="end" fill="#91a2b7" font-size="10" font-family="Segoe UI, Arial, sans-serif">75%</text>
 <line x1="44" y1="104.000" x2="612" y2="104.000" stroke="#26364a" stroke-width="1"/>
 <text x="36" y="107.000" text-anchor="end" fill="#91a2b7" font-size="10" font-family="Segoe UI, Arial, sans-serif">100%</text>
-<polyline points="44.000,132.365 61.212,212.671 78.424,219.165 95.636,219.769 112.848,220.546 130.061,221.942 147.273,223.313 164.485,223.540 181.697,223.657 198.909,223.737 216.121,223.829 233.333,223.882 250.545,223.935 267.758,223.944 284.970,223.954 302.182,223.955 319.394,223.956 336.606,223.959 353.818,223.966 371.030,223.980 388.242,223.985 405.455,223.987 422.667,223.989 439.879,223.994 457.091,223.995 474.303,223.995 491.515,223.996 508.727,223.997 525.939,223.998 543.152,223.999 560.364,223.999 577.576,223.999 594.788,224.000 612.000,224.000" fill="none" stroke="#7aa2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="44.000,132.365 61.212,212.671 78.424,219.164 95.636,219.769 112.848,220.546 130.061,221.942 147.273,223.313 164.485,223.540 181.697,223.657 198.909,223.737 216.121,223.829 233.333,223.882 250.545,223.935 267.758,223.944 284.970,223.954 302.182,223.955 319.394,223.956 336.606,223.959 353.818,223.966 371.030,223.980 388.242,223.985 405.455,223.987 422.667,223.989 439.879,223.994 457.091,223.995 474.303,223.995 491.515,223.996 508.727,223.997 525.939,223.998 543.152,223.999 560.364,223.999 577.576,223.999 594.788,224.000 612.000,224.000" fill="none" stroke="#7aa2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="44.000" cy="132.365" r="3.5" fill="#292929" stroke="#0d1421" stroke-width="1.2"/>
 <text x="44.000" y="234" transform="rotate(90 44.000 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">JSON · 76.36%</text>
 <circle cx="61.212" cy="212.671" r="3.5" fill="#3572A5" stroke="#0d1421" stroke-width="1.2"/>
 <text x="61.212" y="234" transform="rotate(90 61.212 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Python · 9.44%</text>
-<circle cx="78.424" cy="219.165" r="3.5" fill="#083fa1" stroke="#0d1421" stroke-width="1.2"/>
+<circle cx="78.424" cy="219.164" r="3.5" fill="#083fa1" stroke="#0d1421" stroke-width="1.2"/>
 <text x="78.424" y="234" transform="rotate(90 78.424 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Markdown · 4.03%</text>
 <circle cx="95.636" cy="219.769" r="3.5" fill="#e34c26" stroke="#0d1421" stroke-width="1.2"/>
 <text x="95.636" y="234" transform="rotate(90 95.636 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">HTML · 3.53%</text>
@@ -85,5 +85,5 @@
 <circle cx="612.000" cy="224.000" r="3.5" fill="#2f4aab" stroke="#0d1421" stroke-width="1.2"/>
 <text x="612.000" y="234" transform="rotate(90 612.000 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">KiCad Layout · 0.0001%</text>
 <text x="20" y="409" fill="#9aabc0" font-size="11" font-family="Segoe UI, Arial, sans-serif">Unclassified text: 42  ·  Non-language assets: 13</text>
-<text x="20" y="427" fill="#718198" font-size="10" font-family="Segoe UI, Arial, sans-serif">Tracked main source | input SHA256 4a189a99b0f77744</text>
+<text x="20" y="427" fill="#718198" font-size="10" font-family="Segoe UI, Arial, sans-serif">Tracked main source | input SHA256 390c1576ed8eaa2c</text>
 </svg>
