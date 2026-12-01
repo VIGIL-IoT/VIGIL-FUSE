@@ -163,6 +163,33 @@ def test_unparseable_matlab_input_is_reported_as_input_error() -> None:
     assert caught.value.parse_result.diagnostics[0].reason == "syntax-error"
 
 
+def test_matlab_parser_extra_is_optional_and_unavailable_is_reported() -> None:
+    missing_module = ModuleNotFoundError(
+        "No module named 'tree_sitter_matlab'", name="tree_sitter_matlab"
+    )
+    source = SourceFile(path="runner.m", text='function runner\nsystem("status")\nend\n')
+
+    with patch("vigil_fuse.matlab_parser._new_parser", side_effect=missing_module):
+        result = parse_matlab(source)
+
+    assert result.status == "unsupported"
+    assert result.value is None
+    assert result.diagnostics[0].reason == "dependency-unavailable"
+
+
+def test_matlab_rule_preserves_generic_scan_behavior_without_parser_extra() -> None:
+    missing_module = ModuleNotFoundError("No module named 'tree_sitter'", name="tree_sitter")
+    source = SourceFile(path="runner.m", text='system("status")\n')
+
+    with patch("vigil_fuse.matlab_parser._new_parser", side_effect=missing_module):
+        result = MAT001.scan(source)
+
+    assert result.findings == ()
+    assert result.parse_result is not None
+    assert result.parse_result.status == "unsupported"
+    assert result.parse_result.diagnostics[0].reason == "dependency-unavailable"
+
+
 @pytest.mark.parametrize(
     ("name", "reason"),
     [

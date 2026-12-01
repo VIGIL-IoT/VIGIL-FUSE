@@ -10,7 +10,7 @@ The grammar emits Tree-sitter language ABI 15. Its published `core` extra reques
 
 At dependency review on 2026-12-01, PyPI listed 1.3.4 as the latest grammar release and one package maintainer. This is a community parser dependency with a single-release maintainer listed by PyPI, so upgrades should recheck release provenance, grammar behavior, and platform artifacts.
 
-The grammar is a core dependency because MATLAB scanning is part of the default package capability. A missing or incompatible parser is an installation/import problem, not a clean scan. MATLAB and MathWorks components are not package dependencies.
+The parser libraries are supplied by the optional `matlab` extra, keeping the base installation dependency-free. Without this extra, MATLAB semantic rules report `unsupported` with a `dependency-unavailable` diagnostic, while other applicable rules continue. MATLAB and MathWorks components are not package dependencies.
 
 ## MATLAB and Objective-C classification
 

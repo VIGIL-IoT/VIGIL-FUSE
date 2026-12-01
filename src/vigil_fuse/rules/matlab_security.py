@@ -3,14 +3,15 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from pathlib import PurePosixPath
-from typing import Iterable
-
-from tree_sitter import Node, Tree
+from typing import TYPE_CHECKING, Iterable
 
 from ..matlab_parser import PARSER_NAME, parse_matlab
 from ..model import Finding, SourceFile
 from ..parse_resilience import ParseDiagnostic, ParseReason, ParseResult
 from .base import RuleDefinition, RuleInputError, RuleScanOutput
+
+if TYPE_CHECKING:
+    from tree_sitter import Node, Tree
 
 MAT001_ID = "FUSE-MAT-001"
 MAT002_ID = "FUSE-MAT-002"

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import re
 from pathlib import PurePosixPath
-from typing import Iterator
-
-from tree_sitter import Language, Node, Parser, Tree
-import tree_sitter_matlab
+from typing import TYPE_CHECKING, Iterator
 
 from .model import SourceFile
 from .parse_resilience import ParseDiagnostic, ParseReason, ParseResult, ParseState
+
+if TYPE_CHECKING:
+    from tree_sitter import Node, Parser, Tree
 
 PARSER_NAME = "tree-sitter-matlab"
 MAX_MATLAB_SOURCE_BYTES = 2 * 1024 * 1024
@@ -32,6 +32,9 @@ _MATLAB_ONLY_CALLS = frozenset({"input", "getenv", "evalin", "str2func"})
 
 def _new_parser() -> Parser:
     """Create a parser per input so concurrent rule workers do not share state."""
+    from tree_sitter import Language, Parser
+    import tree_sitter_matlab
+
     language = Language(tree_sitter_matlab.language())
     return Parser(language)
 
@@ -132,7 +135,20 @@ def parse_matlab(source: SourceFile) -> ParseResult[Tree]:
     if len(encoded) > MAX_MATLAB_SOURCE_BYTES:
         return _unsupported(source.path, "resource-limit")
 
-    tree = _new_parser().parse(encoded)
+    try:
+        tree = _new_parser().parse(encoded)
+    except ModuleNotFoundError as error:
+        if error.name not in {"tree_sitter", "tree_sitter_matlab"}:
+            raise
+        diagnostic = ParseDiagnostic(
+            path=source.path,
+            parser=PARSER_NAME,
+            status="unsupported",
+            reason="dependency-unavailable",
+            error_count=1,
+            recovered_regions=0,
+        )
+        return ParseResult.unsupported(PARSER_NAME, (diagnostic,))
     node_count = 0
     error_count = 0
     first_error: Node | None = None

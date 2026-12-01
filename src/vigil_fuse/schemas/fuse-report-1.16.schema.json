@@ -451,6 +451,7 @@
                             "invalid-source",
                             "resource-limit",
                             "unsupported-syntax",
+                            "dependency-unavailable",
                             "parser-error",
                             "analyzer-error",
                             "recovery-error"

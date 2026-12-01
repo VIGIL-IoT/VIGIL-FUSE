@@ -27,7 +27,7 @@ The standalone [ShivuXD/FUSE](https://github.com/ShivuXD/FUSE) repository was us
 
 ## Install and run
 
-FUSE requires Python 3.11 or newer. The core package installs the Tree-sitter runtime and MATLAB grammar used for bounded MATLAB source analysis. MATLAB itself is not required. Install from this checkout to use the current source:
+FUSE requires Python 3.11 or newer. The base package has no runtime dependencies. Install the `matlab` extra for bounded MATLAB source analysis; MATLAB itself is not required. Install from this checkout to use the current source:
 
 ```powershell
 python -m pip install .
@@ -37,10 +37,12 @@ vigil-fuse scan path/to/embedded-project --plan
 vigil-fuse scan path/to/embedded-project --output-dir .fuse-results
 ```
 
+To enable MATLAB parsing from this checkout, run `python -m pip install ".[matlab]"`.
+
 For development, install the optional CLI prompt and development tools:
 
 ```powershell
-python -m pip install -e ".[dev,cliui]"
+python -m pip install -e ".[dev,cliui,matlab]"
 ```
 
 The published 0.6.0 release remains unchanged. See [installation](docs/installation.md), [usage](docs/usage.md), [MATLAB security analysis](docs/matlab-security-analysis.md), and [release validation](docs/releasing.md).
