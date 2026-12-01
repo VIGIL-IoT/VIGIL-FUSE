@@ -4,24 +4,18 @@ FUSE is a local command-line tool for reviewing embedded and IoT project sources
 
 ## Install from PyPI
 
-The latest stable package is version 0.5.0. The source checkout is preparing a 0.6.0rc3 release candidate; it is not a stable release.
+The latest stable package is version 0.6.0.
 
 The published [`vigil-fuse` package](https://pypi.org/project/vigil-fuse/) requires Python 3.11 or newer. Install the isolated command-line tool with pipx:
 
 ```sh
-pipx install vigil-fuse==0.5.0
+pipx install vigil-fuse==0.6.0
 ```
 
 If you already have an active virtual environment, install with pip instead:
 
 ```sh
-python -m pip install vigil-fuse==0.5.0
-```
-
-If the `0.6.0rc3` prerelease is published and you explicitly want that candidate, opt in with `--pre`:
-
-```sh
-python -m pip install --pre vigil-fuse==0.6.0rc3
+python -m pip install vigil-fuse==0.6.0
 ```
 
 For pipx setup instructions on your operating system, see the [pipx installation guide](https://pipx.pypa.io/stable/installation/).
