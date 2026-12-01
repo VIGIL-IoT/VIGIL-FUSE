@@ -22,21 +22,13 @@ The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing
 
 ## Published package status
 
-The latest stable package is version 0.5.0:
+The stable package is version 0.6.0:
 
 ~~~powershell
-python -m pip install vigil-fuse==0.5.0
+python -m pip install vigil-fuse==0.6.0
 ~~~
 
 To install the latest release instead, use `python -m pip install vigil-fuse`.
-
-The source checkout is preparing the `0.6.0rc3` release candidate. If that prerelease is available on PyPI and you explicitly want to evaluate it, install it with:
-
-~~~powershell
-python -m pip install --pre vigil-fuse==0.6.0rc3
-~~~
-
-The prerelease does not replace the stable 0.5.0 package.
 
 ## Interactive terminal
 

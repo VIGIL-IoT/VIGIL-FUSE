@@ -17,11 +17,11 @@ FUSE is a local analysis tool for embedded and IoT repositories. It collects bou
 
 **Canonical repository:** [VIGIL-IoT/VIGIL-FUSE](https://github.com/VIGIL-IoT/VIGIL-FUSE)
 
-**Source version:** `0.6.0rc3` (release candidate)
+**Source version:** `0.6.0`
 
-**Latest stable PyPI package:** `0.5.0`.
+**Stable release:** `0.6.0`.
 
-The 0.6.0rc3 candidate is under release validation and is not a stable release. See the [readiness audit](docs/releases/0.6-readiness.md) and [draft release notes](docs/releases/0.6.0.md).
+See the [0.6.0 release notes](docs/releases/0.6.0.md) and [release audit](docs/releases/0.6-readiness.md) for scope, evidence, and limitations.
 
 The standalone [ShivuXD/FUSE](https://github.com/ShivuXD/FUSE) repository was used for competition and integration work. The canonical repository now carries its adapted production and research features. See the [final migration report](docs/standalone-fuse-final-migration.md) and [machine-readable parity ledger](migration/full-parity-ledger.json) for branch accounting, exclusions, and verification evidence.
 
@@ -43,7 +43,7 @@ For development, install the optional CLI prompt and development tools:
 python -m pip install -e ".[dev,cliui]"
 ```
 
-The `0.6.0rc3` source candidate contains the audited 0.6 changes. The published stable package remains `0.5.0`. See [installation](docs/installation.md), [usage](docs/usage.md), and [release validation](docs/releasing.md).
+The 0.6.0 source contains the audited 0.6 changes. See [installation](docs/installation.md), [usage](docs/usage.md), and [release validation](docs/releasing.md).
 
 ## CLI
 
