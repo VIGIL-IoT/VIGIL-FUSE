@@ -218,6 +218,7 @@ RULE = RuleDefinition(
     parser_name="python-ast",
     parse_prefilter=lambda source: (
         PurePosixPath(source.path.replace("\\", "/")).suffix.casefold() == ".py"
+        and not is_test_path(source.path)
     ),
     version="1.4.0",
     references=("https://cwe.mitre.org/data/definitions/295.html",),
