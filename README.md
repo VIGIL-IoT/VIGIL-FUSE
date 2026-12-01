@@ -1,7 +1,7 @@
 # FUSE
 
 <p align="center">
-  <img src="docs/figures/vigil-fuse-cybersecurity-scanner-banner.png" alt="VIGIL-FUSE cybersecurity scanner banner" />
+  <img src="https://raw.githubusercontent.com/VIGIL-IoT/VIGIL-FUSE/main/docs/figures/vigil-fuse-cybersecurity-scanner-banner.png" alt="VIGIL-FUSE cybersecurity scanner banner" />
 </p>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/VIGIL-IoT/VIGIL-FUSE/ci.yml?branch=main&label=CI)](https://github.com/VIGIL-IoT/VIGIL-FUSE/actions/workflows/ci.yml)
