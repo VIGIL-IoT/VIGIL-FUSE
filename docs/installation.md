@@ -14,6 +14,8 @@ vigil-fuse doctor
 
 To enable source-only MATLAB parsing from this checkout, run `python -m pip install ".[matlab]"`.
 
+The published PyPI `0.6.0` package does not include this development feature; it remains unchanged.
+
 For development, include the test, documentation, and interactive terminal tools:
 
 ~~~powershell

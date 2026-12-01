@@ -39,6 +39,8 @@ vigil-fuse scan path/to/embedded-project --output-dir .fuse-results
 
 To enable MATLAB parsing from this checkout, run `python -m pip install ".[matlab]"`.
 
+The published PyPI `0.6.0` package does not include this development feature; it remains unchanged.
+
 For development, install the optional CLI prompt and development tools:
 
 ```powershell
