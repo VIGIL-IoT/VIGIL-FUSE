@@ -215,6 +215,24 @@ class ScannerAndReporterTests(unittest.TestCase):
         self.assertEqual("partial", statuses["native-rule:FUSE003"].status)
         self.assertEqual(1, statuses["native-rule:FUSE003"].parse_coverage.unparseable_files)
 
+    def test_tls_parse_coverage_excludes_rule_skipped_test_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = 'import requests\nrequests.get("https://example.invalid", verify=False)\n'
+            (root / "application.py").write_text(source, encoding="utf-8")
+            tests = root / "tests"
+            tests.mkdir()
+            (tests / "test_transport.py").write_text(source, encoding="utf-8")
+            result = scan(root, profile="generic")
+
+        self.assertEqual(1, sum(finding.rule_id == "FUSE003" for finding in result.findings))
+        status = next(item for item in result.analyzers if item.name == "native-rule:FUSE003")
+        self.assertEqual("completed", status.status)
+        self.assertIsNotNone(status.parse_coverage)
+        self.assertEqual(1, status.parse_coverage.selected_files)
+        self.assertEqual(1, status.parse_coverage.fully_parsed_files)
+        self.assertEqual(0, status.parse_coverage.not_processed_files)
+
     def test_parse_diagnostics_are_deterministic_across_repeated_scans(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
