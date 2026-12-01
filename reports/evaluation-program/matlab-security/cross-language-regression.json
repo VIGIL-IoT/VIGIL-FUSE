@@ -5,6 +5,24 @@
     "python": "3.14.7",
     "source_commit": "a708d37e5d2ab90d65dde6f07ef33c9f47895878"
   },
+  "follow_up_fix": {
+    "commit": "a708d37e5d2ab90d65dde6f07ef33c9f47895878",
+    "issue_observed_before_fix": {
+      "not_processed_inputs": 4,
+      "repository": "psf/requests",
+      "rule": "FUSE003",
+      "status": "partial"
+    },
+    "post_fix_result": {
+      "fully_parsed_inputs": 6,
+      "not_processed_inputs": 0,
+      "selected_inputs": 6,
+      "status": "completed"
+    },
+    "pull_request": 49,
+    "resolution": "Exclude test paths from the parser selector and cover a production input plus a test-path copy in an integration regression test.",
+    "root_cause": "Test-path inputs passed the Python parser selector although the TLS rule intentionally skipped test paths."
+  },
   "interpretation": [
     "On six targets without MATLAB files, generic findings, project identity, common rule status, discovery state, file counts, source byte counts, and language inventory match the published stable baseline.",
     "On mixed CERN/TIGRE, generic finding sequence and project identity remain unchanged. The development scan adds 190 ambiguous MATLAB / Objective-C .m entries and returns partial aggregate coverage because the MATLAB analyzers identify unsupported syntax.",
