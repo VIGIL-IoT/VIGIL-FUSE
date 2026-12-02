@@ -24,6 +24,7 @@ MATLAB_SINKS = {
     **MATLAB_COMMAND_SINKS,
 }
 _DYNAMIC_DISPATCH = frozenset({"str2func", "feval"})
+_VALUE_PRESERVING_CALLS = frozenset({"char", "sprintf", "string"})
 _BOOLEAN_PREDICATES = frozenset(
     {
         "contains",
@@ -54,6 +55,11 @@ class _FlowValue:
     origin_function: str | None = None
     origin_line: int | None = None
     trace: tuple[str, ...] = ()
+    contextual: bool = False
+    callable_handle: bool = False
+    callable_arity: int | None = None
+    callable_return: _FlowValue | None = None
+    callable_name: str | None = None
 
     @property
     def tainted(self) -> bool:
@@ -65,6 +71,7 @@ class _Scope:
     statements: tuple[Node, ...]
     shadowed: frozenset[str]
     protected_shadowed: frozenset[str]
+    parameters: frozenset[str]
 
 
 def _node_text(node: Node) -> str:
@@ -94,6 +101,16 @@ def _function_arguments(node: Node) -> set[str]:
     return names
 
 
+def _function_parameters(node: Node) -> set[str]:
+    return {
+        _node_text(item)
+        for child in node.named_children
+        if child.type == "function_arguments"
+        for item in _walk(child)
+        if item.type == "identifier"
+    }
+
+
 def _all_defined_function_names(root: Node) -> set[str]:
     names: set[str] = set()
     for node in _walk(root):
@@ -111,7 +128,7 @@ def _scopes(root: Node) -> tuple[_Scope, ...]:
     def add_script(statements: list[Node]) -> None:
         if statements:
             protected = frozenset(project_shadowed)
-            scopes.append(_Scope(tuple(statements), protected, protected))
+            scopes.append(_Scope(tuple(statements), protected, protected, frozenset()))
 
     def visit(node: Node) -> None:
         if node.type == "source_file":
@@ -132,6 +149,7 @@ def _scopes(root: Node) -> tuple[_Scope, ...]:
             block = next((child for child in node.named_children if child.type == "block"), None)
             if block is None:
                 return
+            parameters = _function_parameters(node)
             params = _function_arguments(node)
             function_name = _function_name(node)
             if function_name is not None:
@@ -142,14 +160,23 @@ def _scopes(root: Node) -> tuple[_Scope, ...]:
                 if child.type in {"function_definition", "class_definition"}:
                     if function_statements:
                         protected = frozenset(params)
-                        scopes.append(_Scope(tuple(function_statements), protected, protected))
+                        scopes.append(
+                            _Scope(
+                                tuple(function_statements),
+                                protected,
+                                protected,
+                                frozenset(parameters),
+                            )
+                        )
                         function_statements = []
                     visit(child)
                 else:
                     function_statements.append(child)
             if function_statements:
                 protected = frozenset(params)
-                scopes.append(_Scope(tuple(function_statements), protected, protected))
+                scopes.append(
+                    _Scope(tuple(function_statements), protected, protected, frozenset(parameters))
+                )
             return
 
         if node.type == "class_definition":
@@ -196,31 +223,47 @@ def _static_string_values(node: Node) -> tuple[str, ...] | None:
 
 
 def _append_trace(value: _FlowValue, step: str) -> _FlowValue:
-    if not value.tainted or step in value.trace:
+    if (not value.tainted and not value.contextual) or step in value.trace:
         return value
     return _FlowValue(
         value.origin_function,
         value.origin_line,
         (*value.trace[-(_MAX_TRACE_PARTS - 1) :], step),
+        value.contextual,
+        value.callable_handle,
+        value.callable_arity,
+        value.callable_return,
+        value.callable_name,
     )
 
 
 def _combine(values: tuple[_FlowValue, ...], step: str | None = None) -> _FlowValue:
     origin = next((value for value in values if value.tainted), None)
-    if origin is None:
+    contextual = any(value.contextual for value in values)
+    callable_values = tuple(value for value in values if value.callable_handle)
+    callable_handle = bool(callable_values)
+    single_callable = callable_values[0] if len(values) == len(callable_values) == 1 else None
+    flows = tuple(
+        value for value in values if value.tainted or value.contextual or value.callable_handle
+    )
+    if not flows:
         return _FlowValue()
     trace: list[str] = []
-    for value in values:
-        if value.tainted:
-            for item in value.trace:
-                if item not in trace:
-                    trace.append(item)
+    for value in flows:
+        for item in value.trace:
+            if item not in trace:
+                trace.append(item)
     if step is not None and step not in trace:
         trace.append(step)
     return _FlowValue(
-        origin.origin_function,
-        origin.origin_line,
+        origin.origin_function if origin is not None else None,
+        origin.origin_line if origin is not None else None,
         tuple(trace[-_MAX_TRACE_PARTS:]),
+        contextual,
+        callable_handle,
+        single_callable.callable_arity if single_callable is not None else None,
+        single_callable.callable_return if single_callable is not None else None,
+        single_callable.callable_name if single_callable is not None else None,
     )
 
 
@@ -228,6 +271,49 @@ def _sink_argument_index(name: str, rule_id: str) -> int | None:
     if name not in MATLAB_SINKS[rule_id]:
         return None
     return 1 if rule_id == MAT002_ID and name == "evalin" else 0
+
+
+def _callable_is_rule_relevant(value: _FlowValue, rule: RuleDefinition) -> bool:
+    current = value
+    while current.callable_handle:
+        if current.contextual or current.callable_name in (
+            MATLAB_SOURCE_CALLS | MATLAB_SINKS[rule.id] | _DYNAMIC_DISPATCH
+        ):
+            return True
+        returned = current.callable_return
+        if returned is None:
+            return False
+        if returned.tainted:
+            return True
+        current = returned
+    return False
+
+
+def _record_sink_call(
+    call_name: str,
+    values: tuple[_FlowValue, ...],
+    line: int,
+    rule: RuleDefinition,
+    source: SourceFile,
+    findings: list[Finding],
+    limitations: set[str],
+) -> bool:
+    sink_index = _sink_argument_index(call_name, rule.id)
+    if sink_index is None:
+        return False
+    if len(values) > sink_index:
+        flow = values[sink_index]
+        if flow.contextual:
+            limitations.add("unsupported-syntax")
+        if flow.tainted:
+            path = " -> ".join(flow.trace[-5:])
+            evidence = (
+                f"{flow.origin_function}() at line {flow.origin_line} reaches "
+                f"{call_name}() at line {line} through {path}; no supported safe boundary "
+                "was found."
+            )
+            findings.append(rule.finding(source, line, evidence))
+    return True
 
 
 def _command_name(node: Node) -> str | None:
@@ -267,9 +353,10 @@ def _evaluate(
 
     if node.type == "identifier":
         name = _node_text(node)
-        return _append_trace(
-            environment.get(name, _FlowValue()), f"{name}@{node.start_point.row + 1}"
-        )
+        if name not in environment:
+            line = node.start_point.row + 1
+            return _FlowValue(trace=(f"unresolved:{name}@{line}",), contextual=True)
+        return _append_trace(environment[name], f"{name}@{node.start_point.row + 1}")
 
     if node.type in _STRING_TYPES or node.type in {"number", "boolean"}:
         return _FlowValue()
@@ -285,39 +372,146 @@ def _evaluate(
             return _combine(values)
         line = node.start_point.row + 1
 
+        if call_name in environment and environment[call_name].callable_handle:
+            function_value = environment[call_name]
+            if function_value.callable_return is not None and function_value.callable_arity == len(
+                arguments
+            ):
+                return _append_trace(function_value.callable_return, f"{call_name}()@{line}")
+            if function_value.callable_name in MATLAB_SOURCE_CALLS:
+                return _FlowValue(
+                    function_value.callable_name,
+                    line,
+                    (f"{function_value.callable_name}()@{line}",),
+                )
+            if function_value.callable_name is not None and _record_sink_call(
+                function_value.callable_name,
+                values,
+                line,
+                rule,
+                source,
+                findings,
+                limitations,
+            ):
+                return _FlowValue()
+            limitations.add("unsupported-syntax")
+            flow = _combine(values, f"{call_name}()@{line}")
+            return _FlowValue(
+                flow.origin_function,
+                flow.origin_line,
+                flow.trace,
+                contextual=True,
+                callable_handle=flow.callable_handle,
+            )
+
+        if call_name in environment and environment[call_name].contextual:
+            if any(value.tainted or value.contextual for value in values):
+                limitations.add("unsupported-syntax")
+            flow = _combine((*values, environment[call_name]), f"{call_name}()@{line}")
+            return _FlowValue(
+                flow.origin_function,
+                flow.origin_line,
+                flow.trace or (f"unknown-callable-return:{call_name}@{line}",),
+                contextual=True,
+            )
+
         if call_name in MATLAB_SOURCE_CALLS and call_name not in shadowed:
             return _FlowValue(call_name, line, (f"{call_name}()@{line}",))
 
         sink_index = _sink_argument_index(call_name, rule.id)
-        if sink_index is not None and call_name not in shadowed:
-            if len(values) > sink_index and values[sink_index].tainted:
+        if sink_index is not None and call_name in shadowed:
+            if len(values) > sink_index:
                 flow = values[sink_index]
-                path = " -> ".join(flow.trace[-5:])
-                evidence = (
-                    f"{flow.origin_function}() at line {flow.origin_line} reaches "
-                    f"{call_name}() at line {line} through {path}; no supported safe boundary "
-                    "was found."
-                )
-                findings.append(rule.finding(source, line, evidence))
+                if flow.tainted or flow.contextual:
+                    limitations.add("unsupported-syntax")
+            flow = _combine(values, f"{call_name}()@{line}")
+            return _FlowValue(
+                flow.origin_function,
+                flow.origin_line,
+                flow.trace or (f"shadowed-call-return:{call_name}@{line}",),
+                contextual=True,
+            )
+
+        if sink_index is not None and call_name not in shadowed:
+            _record_sink_call(call_name, values, line, rule, source, findings, limitations)
             return _FlowValue()
 
         if call_name in _DYNAMIC_DISPATCH and call_name not in shadowed:
-            if any(value.tainted for value in values):
+            if call_name == "feval" and values and values[0].callable_handle:
+                function_value = values[0]
+                if (
+                    function_value.callable_return is not None
+                    and function_value.callable_arity == len(arguments) - 1
+                ):
+                    return _append_trace(function_value.callable_return, f"feval()@{line}")
+                if function_value.callable_name in MATLAB_SOURCE_CALLS:
+                    return _FlowValue(
+                        function_value.callable_name,
+                        line,
+                        (f"{function_value.callable_name}()@{line}",),
+                    )
+                if function_value.callable_name is not None and _record_sink_call(
+                    function_value.callable_name,
+                    values[1:],
+                    line,
+                    rule,
+                    source,
+                    findings,
+                    limitations,
+                ):
+                    return _FlowValue()
                 limitations.add("unsupported-syntax")
-            return _FlowValue()
+                return _FlowValue(contextual=True, trace=(f"feval()@{line}",))
+            if any(value.tainted or value.contextual or value.callable_handle for value in values):
+                limitations.add("unsupported-syntax")
+                return _FlowValue()
+            return _FlowValue(
+                trace=(f"dynamic-dispatch:{call_name}@{line}",),
+                contextual=True,
+                callable_handle=call_name == "str2func",
+            )
         if call_name in {"eval", "evalin"} and call_name not in shadowed:
             limitations.add("unsupported-syntax")
 
         if call_name == "validatestring" and rule.id == MAT001_ID and call_name not in shadowed:
-            if values and values[0].tainted and len(arguments) > 1:
+            if values and (values[0].tainted or values[0].contextual) and len(arguments) > 1:
                 choices = _static_string_values(arguments[1])
                 if choices and all(_SAFE_COMMAND_TOKEN.fullmatch(item) for item in choices):
                     return _FlowValue()
 
-        if call_name in _BOOLEAN_PREDICATES:
+        if call_name in _BOOLEAN_PREDICATES and call_name not in shadowed:
             return _FlowValue()
 
-        return _combine(values, f"{call_name}()@{line}")
+        if any(value.callable_handle for value in values):
+            if any(_callable_is_rule_relevant(value, rule) for value in values):
+                limitations.add("unsupported-syntax")
+            without_callable_identity = tuple(
+                _FlowValue(
+                    value.origin_function,
+                    value.origin_line,
+                    value.trace,
+                    contextual=value.contextual,
+                )
+                for value in values
+            )
+            flow = _combine(without_callable_identity, f"{call_name}()@{line}")
+            return _FlowValue(
+                flow.origin_function,
+                flow.origin_line,
+                flow.trace or (f"unknown-callable-return:{call_name}@{line}",),
+                contextual=True,
+                callable_handle=True,
+            )
+
+        flow = _combine(values, f"{call_name}()@{line}")
+        if call_name in _VALUE_PRESERVING_CALLS and call_name not in shadowed:
+            return flow
+        return _FlowValue(
+            flow.origin_function,
+            flow.origin_line,
+            flow.trace or (f"unknown-call-return:{call_name}@{line}",),
+            contextual=True,
+        )
 
     if node.type == "binary_operator":
         left = node.child_by_field_name("left")
@@ -351,8 +545,84 @@ def _evaluate(
         )
         return _combine(values, f"{node.type}@{node.start_point.row + 1}")
 
+    if node.type == "field_expression":
+        field = node.child_by_field_name("field")
+        if field is not None and field.type == "function_call":
+            object_node = node.child_by_field_name("object")
+            values = (
+                (
+                    _evaluate(
+                        object_node,
+                        environment,
+                        shadowed,
+                        rule,
+                        source,
+                        findings,
+                        limitations,
+                        depth + 1,
+                    ),
+                )
+                if object_node is not None
+                else ()
+            )
+            values += tuple(
+                _evaluate(
+                    argument, environment, shadowed, rule, source, findings, limitations, depth + 1
+                )
+                for argument in _call_arguments(field)
+            )
+            method_name = _function_name(field)
+            if method_name in MATLAB_SINKS[rule.id] and any(
+                value.tainted or value.contextual for value in values
+            ):
+                limitations.add("unsupported-syntax")
+            return _combine(values, f"method:{method_name or 'unknown'}@{node.start_point.row + 1}")
+
     if node.type in {"function_definition", "class_definition"}:
         return _FlowValue()
+
+    if node.type == "handle_operator":
+        handle_node = next(iter(node.named_children), None)
+        handle_name = _node_text(handle_node) if handle_node is not None else ""
+        if handle_name in shadowed:
+            return _FlowValue(contextual=True, callable_handle=True)
+        return _FlowValue(callable_handle=True, callable_name=handle_name or None)
+
+    if node.type == "lambda":
+        argument_node = next(
+            (child for child in node.named_children if child.type == "arguments"), None
+        )
+        parameters = (
+            {_node_text(item) for item in _walk(argument_node) if item.type == "identifier"}
+            if argument_node is not None
+            else set()
+        )
+        lambda_environment = environment.copy()
+        lambda_shadowed = set(shadowed)
+        for name in parameters:
+            lambda_environment[name] = _FlowValue(
+                trace=(f"lambda-parameter:{name}",), contextual=True
+            )
+            lambda_shadowed.add(name)
+        body = node.child_by_field_name("expression")
+        body_value = _FlowValue()
+        if body is not None:
+            body_value = _evaluate(
+                body,
+                lambda_environment,
+                lambda_shadowed,
+                rule,
+                source,
+                findings,
+                limitations,
+                depth + 1,
+            )
+        return _FlowValue(
+            trace=body_value.trace,
+            callable_handle=True,
+            callable_arity=len(parameters),
+            callable_return=body_value,
+        )
 
     values = tuple(
         _evaluate(child, environment, shadowed, rule, source, findings, limitations, depth + 1)
@@ -397,7 +667,9 @@ def _analyze_scope(
     findings: list[Finding],
     limitations: set[str],
 ) -> None:
-    environment: dict[str, _FlowValue] = {}
+    environment: dict[str, _FlowValue] = {
+        name: _FlowValue(trace=(f"parameter:{name}",), contextual=True) for name in scope.parameters
+    }
     shadowed = set(scope.shadowed)
     for statement in scope.statements:
         if statement.type in {"ERROR"} or statement.is_missing or statement.has_error:

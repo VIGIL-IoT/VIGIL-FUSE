@@ -106,6 +106,7 @@ files = [
   "scripts/evaluate_security_coverage.py",
   "scripts/benchmark_reasoning_protocol.py",
   "scripts/verify_release_artifacts.py",
+  "scripts/evaluation/run_matlab_precision_sample.py",
 ]
 mypy_path = "src"
 explicit_package_bases = true

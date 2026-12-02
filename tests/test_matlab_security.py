@@ -47,6 +47,23 @@ def test_matlab_command_flow_tracks_input_alias_and_string_formatting() -> None:
     assert finding.validation_method == "static"
 
 
+@pytest.mark.parametrize(
+    ("name", "sink"),
+    [
+        ("mat001-concatenated-command.m", "system"),
+        ("mat001-converted-command.m", "unix"),
+    ],
+)
+def test_matlab_command_flow_tracks_concatenation_and_string_conversions(
+    name: str, sink: str
+) -> None:
+    result = MAT001.scan(_source(name))
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert f"reaches {sink}()" in result.findings[0].evidence
+
+
 def test_matlab_getenv_is_an_external_environment_source() -> None:
     result = MAT001.scan(_source("mat001-getenv-command.m"))
 
@@ -74,9 +91,13 @@ def test_matlab_command_rule_covers_supported_os_sinks(name: str, sink: str) -> 
     "name",
     [
         "mat001-constant-command.m",
+        "mat001-fixed-constant-variable.m",
         "mat001-validated-command.m",
         "mat001-shadowed-sink.m",
+        "mat001-validated-untrusted-commands.m",
+        "mat002-fixed-constant-variable.m",
         "mat002-string-negative.m",
+        "mat002-unrelated-input.m",
     ],
 )
 def test_matlab_rule_negative_controls_do_not_report(name: str) -> None:
@@ -121,12 +142,27 @@ def test_matlab_dynamic_evaluation_tracks_direct_eval() -> None:
     assert "input() at line 2 reaches eval() at line 3" in result.findings[0].evidence
 
 
+@pytest.mark.parametrize(
+    "name",
+    ["mat002-getenv-eval.m", "mat002-concatenated-eval.m"],
+)
+def test_matlab_dynamic_evaluation_tracks_environment_and_concatenated_values(
+    name: str,
+) -> None:
+    result = MAT002.scan(_source(name))
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert "reaches eval()" in result.findings[0].evidence
+
+
 def test_matlab_parameter_and_malformed_eval_context_are_explicit() -> None:
     parameter = MAT002.scan(_source("mat002-parameter-context.m"))
     malformed = MAT002.scan(_source("mat002-malformed-tail.m"))
 
-    assert parameter.parse_result.status == "full"
+    assert parameter.parse_result.status == "partial"
     assert parameter.findings == ()
+    assert any(item.reason == "unsupported-syntax" for item in parameter.parse_result.diagnostics)
     assert malformed.parse_result.status == "partial"
     assert len(malformed.findings) == 1
 
@@ -138,10 +174,427 @@ def test_literal_matlab_eval_is_not_reported() -> None:
     assert result.findings == ()
 
 
-def test_matlab_function_parameters_are_not_assumed_to_be_untrusted() -> None:
+def test_matlab_user_defined_sink_name_is_shadowed() -> None:
     result = MAT001.scan(_source("mat001-shadowed-sink.m"))
 
+    assert result.parse_result.status == "partial"
     assert result.findings == ()
+
+    safe_source = SourceFile(
+        path="shadowed-safe-call.m",
+        text='function runWithParameter(system)\nsystem("status");\nend\n',
+        encoding="utf-8",
+    )
+    safe_result = MAT001.scan(safe_source)
+
+    assert safe_result.parse_result.status == "full"
+    assert safe_result.findings == ()
+
+
+def test_matlab_shadowed_eval_handle_with_external_input_is_partial() -> None:
+    result = MAT002.scan(_source("mat002-shadowed-sink.m"))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+    safe_source = SourceFile(
+        path="shadowed-safe-eval.m",
+        text='function runWithParameter(eval)\neval("fixed code");\nend\n',
+        encoding="utf-8",
+    )
+    safe_result = MAT002.scan(safe_source)
+
+    assert safe_result.parse_result.status == "full"
+    assert safe_result.findings == ()
+
+
+def test_matlab_parameter_flow_is_partial_without_a_finding() -> None:
+    result = MAT001.scan(_source("mat001-parameter-context.m"))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+    assert any(item.reason == "unsupported-syntax" for item in result.parse_result.diagnostics)
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-anonymous-parameter-context.m"),
+        (MAT002, "mat002-anonymous-parameter-context.m"),
+        (MAT001, "mat001-nested-parameter-context.m"),
+        (MAT002, "mat002-nested-parameter-context.m"),
+    ],
+)
+def test_matlab_function_scope_parameters_are_partial_context(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture", "sink"),
+    [
+        (MAT001, "mat001-nested-local-source.m", "system"),
+        (MAT002, "mat002-nested-local-source.m", "eval"),
+    ],
+)
+def test_matlab_nested_scope_local_source_to_sink_is_supported(
+    rule, fixture: str, sink: str
+) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert f"reaches {sink}()" in result.findings[0].evidence
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-nested-captured-source.m"),
+        (MAT002, "mat002-nested-captured-source.m"),
+    ],
+)
+def test_matlab_nested_scope_captured_taint_remains_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-unresolved-value-context.m"),
+        (MAT002, "mat002-unresolved-value-context.m"),
+    ],
+)
+def test_matlab_unresolved_sink_values_are_partial_without_a_finding(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-member-method-context.m"),
+        (MAT002, "mat002-member-method-context.m"),
+    ],
+)
+def test_matlab_member_methods_named_like_sinks_are_not_builtin_sinks(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_anonymous_function_captures_local_tainted_value() -> None:
+    result = MAT001.scan(_source("mat001-anonymous-capture.m"))
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert "input() at line 2 reaches system() at line 3" in result.findings[0].evidence
+
+
+@pytest.mark.parametrize(("rule", "sink"), [(MAT001, "system"), (MAT002, "eval")])
+@pytest.mark.parametrize(
+    "lambda_body",
+    ['input("Command:", "s")', "command"],
+    ids=["direct-source", "captured-source"],
+)
+def test_matlab_anonymous_function_return_through_feval_tracks_input(
+    rule, sink: str, lambda_body: str
+) -> None:
+    setup = 'command = input("Command:", "s");\n' if lambda_body == "command" else ""
+    source = SourceFile(
+        path="anonymous-return.m",
+        text=(
+            "function run\n"
+            f"{setup}"
+            f"reader = @() {lambda_body};\n"
+            "command = feval(reader);\n"
+            f"{sink}(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = rule.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert f"reaches {sink}()" in result.findings[0].evidence
+
+
+@pytest.mark.parametrize(("rule", "sink"), [(MAT001, "system"), (MAT002, "eval")])
+@pytest.mark.parametrize(
+    "dynamic_expression",
+    [
+        'feval("input", "Command:", "s")',
+        'feval(str2func("input"), "Command:", "s")',
+    ],
+    ids=["literal-feval", "str2func-handle"],
+)
+def test_matlab_dynamic_input_inside_anonymous_function_is_partial(
+    rule, sink: str, dynamic_expression: str
+) -> None:
+    source = SourceFile(
+        path="anonymous-dynamic-source.m",
+        text=(
+            "function run\n"
+            f"reader = @() {dynamic_expression};\n"
+            "command = feval(reader);\n"
+            f"{sink}(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = rule.scan(source)
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_parameterized_anonymous_return_from_input_is_partial() -> None:
+    source = SourceFile(
+        path="anonymous-parameter-return.m",
+        text=(
+            "function run\n"
+            "reader = @(value) value;\n"
+            'command = feval(reader, input("Command:", "s"));\n'
+            "system(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = MAT001.scan(source)
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-caller-callback-return.m"),
+        (MAT002, "mat002-caller-callback-return.m"),
+    ],
+)
+def test_matlab_caller_supplied_callable_return_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-interprocedural-return.m"),
+        (MAT002, "mat002-interprocedural-return.m"),
+    ],
+)
+def test_matlab_user_function_return_to_sink_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-unknown-external-return.m"),
+        (MAT002, "mat002-unknown-external-return.m"),
+    ],
+)
+def test_matlab_unknown_external_return_to_sink_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-shadowed-call-return.m"),
+        (MAT002, "mat002-shadowed-call-return.m"),
+    ],
+)
+def test_matlab_shadowed_sink_return_to_sink_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-shadowed-sink-parameter.m"),
+        (MAT002, "mat002-shadowed-sink-parameter.m"),
+    ],
+)
+def test_matlab_shadowed_sink_parameter_call_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_contextual_callback_call_is_partial() -> None:
+    result = MAT001.scan(_source("mat001-contextual-callback.m"))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_direct_anonymous_function_call_with_input_tracks_flow() -> None:
+    source = SourceFile(
+        path="anonymous-direct-call.m",
+        text=(
+            "function run\n"
+            'reader = @() input("Command:", "s");\n'
+            "command = reader();\n"
+            "system(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = MAT001.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert "reaches system()" in result.findings[0].evidence
+
+
+def test_matlab_unused_parameterized_lambda_does_not_downgrade_coverage() -> None:
+    source = SourceFile(
+        path="benign-lambda.m",
+        text="function run\nincrement = @(value) value + 1;\nend\n",
+        encoding="utf-8",
+    )
+
+    result = MAT001.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert result.findings == ()
+
+
+def test_matlab_unused_source_lambda_does_not_create_partial_coverage() -> None:
+    source = SourceFile(
+        path="unused-source-lambda.m",
+        text='function run\nreader = @() input("Command:", "s");\nend\n',
+        encoding="utf-8",
+    )
+
+    result = MAT001.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "source_name", "source_arguments", "sink"),
+    [
+        (MAT001, "input", '"Command:", "s"', "system"),
+        (MAT001, "getenv", '"COMMAND"', "system"),
+        (MAT002, "input", '"Code:", "s"', "eval"),
+    ],
+)
+def test_matlab_named_source_function_handle_tracks_input(
+    rule, source_name: str, source_arguments: str, sink: str
+) -> None:
+    source = SourceFile(
+        path="named-source-handle.m",
+        text=(
+            "function run\n"
+            f"reader = @{source_name};\n"
+            f"command = reader({source_arguments});\n"
+            f"{sink}(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = rule.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert f"reaches {sink}()" in result.findings[0].evidence
+
+
+@pytest.mark.parametrize(("rule", "sink"), [(MAT001, "system"), (MAT002, "eval")])
+def test_matlab_named_sink_function_handle_tracks_input(rule, sink: str) -> None:
+    source = SourceFile(
+        path="named-sink-handle.m",
+        text=(
+            "function run\n"
+            'command = input("Command:", "s");\n'
+            f"handler = @{sink};\n"
+            "handler(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = rule.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert f"reaches {sink}()" in result.findings[0].evidence
+
+
+def test_matlab_named_handle_shadowed_by_parameter_remains_partial() -> None:
+    source = SourceFile(
+        path="shadowed-named-handle.m",
+        text=(
+            "function run(system)\n"
+            'command = input("Command:", "s");\n'
+            "handler = @system;\n"
+            "handler(command);\n"
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = MAT001.scan(source)
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_unknown_function_return_does_not_inherit_callback_identity() -> None:
+    result = MAT001.scan(_source("mat001-unknown-callback-return.m"))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_unrelated_function_handle_does_not_downgrade_coverage() -> None:
+    source = SourceFile(
+        path="unrelated-function-handle.m",
+        text=(
+            "function run(values)\n"
+            "arrayfun(@sin, values);\n"
+            "arrayfun(@(value) value, values);\n"
+            'system(input("Command:", "s"));\n'
+            "end\n"
+        ),
+        encoding="utf-8",
+    )
+
+    result = MAT001.scan(source)
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
 
 
 def test_malformed_matlab_recovers_safe_statements_and_resets_flow_at_error() -> None:
