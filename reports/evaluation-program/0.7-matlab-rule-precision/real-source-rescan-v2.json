@@ -1,0 +1,331 @@
+{
+  "schema_version": "fuse_matlab_precision_sample_v1",
+  "manifest_version": "fuse_matlab_precision_source_corpus_v1",
+  "scanner_base_commit": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "rule_source_sha256": "2a0630268f91af2e4a4b999e4b6c13478957ba6336657072fb1618715e8dad04",
+  "runner_source_sha256": "9e91faabfcf363a3e78cc66bfdbad09e15835584f4e4c9d5536c3c21d1613020",
+  "manifest_sha256": "0327a303059623b66a0074d813c79178495ce8277c8ea61f77a5776460a50cc3",
+  "analysis": "MAT-001 and MAT-002 over tracked .m files with lexical sink-token candidates",
+  "candidate_filter_note": "Comments and literals can create lexical candidates; final rule results use the MATLAB parser.",
+  "file_read_limit_bytes": 2097152,
+  "unreadable_file_note": "Symlinked, oversized, and non-UTF-8 MATLAB files are counted and skipped.",
+  "target_code_executed": false,
+  "network_accessed": false,
+  "passes": 2,
+  "repositories_attempted": 5,
+  "repositories_completed": 5,
+  "semantic_mismatches": 0,
+  "repositories": [
+    {
+      "repository": "mathworks/arithmetic",
+      "commit_sha": "60c9135d42ae22128eb65fc1a38e5efa8c92132d",
+      "repeat_semantic_match": true,
+      "runs": [
+        {
+          "pass": 1,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.268
+        },
+        {
+          "pass": 2,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.16
+        }
+      ]
+    },
+    {
+      "repository": "chebfun/chebfun",
+      "commit_sha": "7574c77680d7e82b79626300bf255498271a72df",
+      "repeat_semantic_match": true,
+      "runs": [
+        {
+          "pass": 1,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 20,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {
+                "system": 21
+              },
+              "parse_states": {
+                "full": 3,
+                "partial": 17
+              },
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 69,
+              "candidate_files_with_source_tokens": 3,
+              "source_token_occurrences": {
+                "input": 8
+              },
+              "sink_token_occurrences": {
+                "eval": 127,
+                "evalin": 10
+              },
+              "parse_states": {
+                "full": 3,
+                "partial": 66
+              },
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 96.298
+        },
+        {
+          "pass": 2,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 20,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {
+                "system": 21
+              },
+              "parse_states": {
+                "full": 3,
+                "partial": 17
+              },
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 69,
+              "candidate_files_with_source_tokens": 3,
+              "source_token_occurrences": {
+                "input": 8
+              },
+              "sink_token_occurrences": {
+                "eval": 127,
+                "evalin": 10
+              },
+              "parse_states": {
+                "full": 3,
+                "partial": 66
+              },
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 5.868
+        }
+      ]
+    },
+    {
+      "repository": "MathWorks-Teaching-Resources/examples-in-heat-transfer",
+      "commit_sha": "ec1999fb17875e6dfa13a5045cc049b81186d4ae",
+      "repeat_semantic_match": true,
+      "runs": [
+        {
+          "pass": 1,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.442
+        },
+        {
+          "pass": 2,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.171
+        }
+      ]
+    },
+    {
+      "repository": "mathworks-robotics/getting-started-ros",
+      "commit_sha": "fa6a46b5c731d65735b199c8ffb25eb4eff4e298",
+      "repeat_semantic_match": true,
+      "runs": [
+        {
+          "pass": 1,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 1.128
+        },
+        {
+          "pass": 2,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.281
+        }
+      ]
+    },
+    {
+      "repository": "mathworks/matlab-model-view-controller",
+      "commit_sha": "55ba0ce6e7d86c18c472db26730947fa22c1a8f7",
+      "repeat_semantic_match": true,
+      "runs": [
+        {
+          "pass": 1,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.349
+        },
+        {
+          "pass": 2,
+          "unreadable_or_oversized_m_files": 0,
+          "rules": {
+            "FUSE-MAT-001": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "FUSE-MAT-002": {
+              "sink_candidate_files": 0,
+              "candidate_files_with_source_tokens": 0,
+              "source_token_occurrences": {},
+              "sink_token_occurrences": {},
+              "parse_states": {},
+              "finding_count": 0,
+              "finding_fingerprints_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          },
+          "elapsed_seconds": 0.165
+        }
+      ]
+    }
+  ]
+}

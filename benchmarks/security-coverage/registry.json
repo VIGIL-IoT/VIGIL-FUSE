@@ -948,39 +948,76 @@
       ],
       "limitations": [
         "Only input and getenv sources and system, unix, and dos sinks are modeled.",
-        "The flow is intraprocedural and straight-line; control-flow constructs, command-form sinks, and dynamic dispatch are unsupported.",
-        "Function resolution, caller trust, execution, and deployment are not established."
+        "The flow is intraprocedural and straight-line; control-flow constructs and command-form sinks are unsupported. Static named handles and zero-argument anonymous returns are tracked; dynamic str2func/feval targets remain unsupported.",
+        "A function parameter or unresolved value reaching a supported sink has unknown caller trust, so the analyzer marks coverage partial and emits no finding.",
+        "Function resolution, execution, and deployment are not established.",
+        "Caller-supplied or project-shadowed sink names are not resolved to built-ins; tracked or caller-unknown values through these calls remain PARTIAL.",
+        "Parameterized anonymous returns are not specialized with caller arguments; relevant flows remain PARTIAL.",
+        "Unknown helper calls do not inherit a relevant passed function handle identity; affected return or invocation paths remain partial.",
+        "Caller-supplied callbacks and unmodeled local or external function returns remain contextual when they reach a supported sink; coverage is partial, and passed callback identity is not inferred."
       ],
       "positive_fixtures": [
+        "mat001-anonymous-capture.m",
+        "mat001-concatenated-command.m",
+        "mat001-converted-command.m",
         "mat001-dynamic-command.m",
         "mat001-dynamic-dos.m",
         "mat001-dynamic-unix.m",
         "mat001-getenv-command.m",
         "mat001-malformed-tail.m",
-        "parser-torture-long-flow.m"
+        "parser-torture-long-flow.m",
+        "mat001-anonymous-input-return.m",
+        "mat001-anonymous-captured-return.m",
+        "mat001-named-input-handle.m",
+        "mat001-named-getenv-handle.m",
+        "mat001-named-system-handle.m"
       ],
       "negative_fixtures": [
+        "mat001-anonymous-parameter-context.m",
         "mat001-command-form.m",
         "mat001-constant-command.m",
+        "mat001-fixed-constant-variable.m",
         "mat001-control-flow.m",
         "mat001-dynamic-dispatch.m",
-        "mat001-shadowed-sink.m",
-        "mat001-validated-command.m"
+        "mat001-member-method-context.m",
+        "mat001-parameter-context.m",
+        "mat001-nested-parameter-context.m",
+        "mat001-unresolved-value-context.m",
+        "mat001-validated-untrusted-commands.m",
+        "mat001-validated-command.m",
+        "mat001-unknown-callback-return.m",
+        "mat001-caller-callback-return.m",
+        "mat001-interprocedural-return.m",
+        "mat001-unknown-external-return.m"
       ],
       "benchmark_cases": [
         "matlab_command_input_positive",
         "matlab_command_getenv_positive",
         "matlab_command_constant_negative",
+        "matlab_command_fixed_variable_negative",
         "matlab_command_allowlist_negative",
-        "matlab_command_shadowed_negative",
+        "matlab_command_shadowed_callable_abstains",
         "matlab_command_unix_positive",
         "matlab_command_dos_positive",
         "matlab_command_long_alias_positive",
         "matlab_command_malformed_partial",
-        "matlab_command_control_flow_abstains"
+        "matlab_command_control_flow_abstains",
+        "matlab_command_parameter_context_partial",
+        "matlab_command_member_method_context_partial",
+        "matlab_command_unresolved_context_partial",
+        "matlab_command_anonymous_input_return_positive",
+        "matlab_command_anonymous_capture_return_positive",
+        "matlab_command_anonymous_dynamic_return_abstains",
+        "matlab_command_named_input_handle_positive",
+        "matlab_command_named_getenv_handle_positive",
+        "matlab_command_named_system_handle_positive",
+        "matlab_command_unknown_callback_return_abstains",
+        "matlab_command_caller_callback_return_abstains",
+        "matlab_command_interprocedural_return_abstains",
+        "matlab_command_unknown_external_return_abstains"
       ],
       "maturity_level": 1,
-      "maturity_basis": "Bounded Tree-sitter flow with controlled source, sink, alias, conversion, allowlist, and shadowing fixtures."
+      "maturity_basis": "Bounded Tree-sitter flow with controlled source, sink, alias, conversion, caller-unknown parameter, allowlist, and shadowing fixtures."
     },
     {
       "id": "matlab_dynamic_code_evaluation",
@@ -1004,29 +1041,61 @@
       ],
       "limitations": [
         "Only input and getenv sources and eval and evalin sinks are modeled.",
-        "The flow is intraprocedural and straight-line; interprocedural flow and runtime reachability are absent.",
-        "A dynamic-evaluation finding is not proof that the input is attacker-controlled or that the call executes."
+        "The flow is intraprocedural and straight-line; interprocedural flow and runtime reachability are absent. Static named handles and zero-argument anonymous returns are tracked; dynamic str2func/feval targets remain unsupported.",
+        "A function parameter or unresolved value reaching eval or evalin has unknown caller trust, so the analyzer marks coverage partial and emits no finding.",
+        "A dynamic-evaluation finding is not proof that the input is attacker-controlled or that the call executes.",
+        "Caller-supplied or project-shadowed sink names are not resolved to built-ins; tracked or caller-unknown values through these calls remain PARTIAL.",
+        "Parameterized anonymous returns are not specialized with caller arguments; relevant flows remain PARTIAL.",
+        "Unknown helper calls do not inherit a relevant passed function handle identity; affected return or invocation paths remain partial.",
+        "Caller-supplied callbacks and unmodeled local or external function returns remain contextual when they reach a supported sink; coverage is partial, and passed callback identity is not inferred."
       ],
       "positive_fixtures": [
+        "mat002-concatenated-eval.m",
         "mat002-dynamic-eval.m",
         "mat002-dynamic-evaluation.m",
-        "mat002-malformed-tail.m"
+        "mat002-getenv-eval.m",
+        "mat002-malformed-tail.m",
+        "mat002-anonymous-input-return.m",
+        "mat002-anonymous-captured-return.m",
+        "mat002-named-input-handle.m",
+        "mat002-named-eval-handle.m"
       ],
       "negative_fixtures": [
+        "mat002-anonymous-parameter-context.m",
         "mat002-constant-evaluation.m",
+        "mat002-fixed-constant-variable.m",
+        "mat002-member-method-context.m",
+        "mat002-nested-parameter-context.m",
         "mat002-parameter-context.m",
-        "mat002-string-negative.m"
+        "mat002-unresolved-value-context.m",
+        "mat002-unrelated-input.m",
+        "mat002-string-negative.m",
+        "mat002-caller-callback-return.m",
+        "mat002-interprocedural-return.m",
+        "mat002-unknown-external-return.m"
       ],
       "benchmark_cases": [
         "matlab_evalin_input_positive",
         "matlab_eval_constant_negative",
+        "matlab_eval_fixed_variable_negative",
         "matlab_eval_string_negative",
         "matlab_eval_direct_input_positive",
         "matlab_eval_parameter_context",
-        "matlab_eval_malformed_partial"
+        "matlab_eval_member_method_context_partial",
+        "matlab_eval_unresolved_context_partial",
+        "matlab_eval_malformed_partial",
+        "matlab_eval_anonymous_input_return_positive",
+        "matlab_eval_anonymous_capture_return_positive",
+        "matlab_eval_anonymous_dynamic_return_abstains",
+        "matlab_eval_named_input_handle_positive",
+        "matlab_eval_named_eval_handle_positive",
+        "matlab_eval_shadowed_callable_abstains",
+        "matlab_eval_caller_callback_return_abstains",
+        "matlab_eval_interprocedural_return_abstains",
+        "matlab_eval_unknown_external_return_abstains"
       ],
       "maturity_level": 1,
-      "maturity_basis": "Bounded Tree-sitter flow with controlled tainted, constant, and string-literal controls."
+      "maturity_basis": "Bounded Tree-sitter flow with controlled tainted, constant, unrelated-source, and caller-unknown context controls."
     }
   ]
 }

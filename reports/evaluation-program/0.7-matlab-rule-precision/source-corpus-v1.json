@@ -1,0 +1,36 @@
+{
+  "schema_version": "fuse_matlab_precision_source_corpus_v1",
+  "selection_basis": "Five public MATLAB-heavy repositories already frozen in the parser-stress campaign. These pins are reused to check the changed MATLAB rules without repeating the cross-language scan.",
+  "repositories": [
+    {
+      "repository": "mathworks/arithmetic",
+      "url": "https://github.com/mathworks/arithmetic",
+      "commit_sha": "60c9135d42ae22128eb65fc1a38e5efa8c92132d",
+      "checkout_directory": "arithmetic"
+    },
+    {
+      "repository": "chebfun/chebfun",
+      "url": "https://github.com/chebfun/chebfun",
+      "commit_sha": "7574c77680d7e82b79626300bf255498271a72df",
+      "checkout_directory": "chebfun"
+    },
+    {
+      "repository": "MathWorks-Teaching-Resources/examples-in-heat-transfer",
+      "url": "https://github.com/MathWorks-Teaching-Resources/examples-in-heat-transfer",
+      "commit_sha": "ec1999fb17875e6dfa13a5045cc049b81186d4ae",
+      "checkout_directory": "examples-in-heat-transfer"
+    },
+    {
+      "repository": "mathworks-robotics/getting-started-ros",
+      "url": "https://github.com/mathworks-robotics/getting-started-ros",
+      "commit_sha": "fa6a46b5c731d65735b199c8ffb25eb4eff4e298",
+      "checkout_directory": "getting-started-ros"
+    },
+    {
+      "repository": "mathworks/matlab-model-view-controller",
+      "url": "https://github.com/mathworks/matlab-model-view-controller",
+      "commit_sha": "55ba0ce6e7d86c18c472db26730947fa22c1a8f7",
+      "checkout_directory": "matlab-model-view-controller"
+    }
+  ]
+}
