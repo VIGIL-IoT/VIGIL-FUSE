@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 
 import pytest
@@ -115,3 +117,70 @@ def test_checkout_verification_sanitizes_git_timeouts(monkeypatch, tmp_path) -> 
     with pytest.raises(ValueError, match="Git metadata verification timed out") as error:
         run_parser_stress._git(tmp_path, "status", "--porcelain")
     assert str(tmp_path) not in str(error.value)
+
+
+def test_checkout_verification_disables_configured_git_fsmonitor(tmp_path: Path) -> None:
+    checkout = tmp_path / "repo"
+    checkout.mkdir()
+    subprocess.run(["git", "init", str(checkout)], check=True, capture_output=True, text=True)
+    subprocess.run(
+        ["git", "-C", str(checkout), "config", "user.name", "Parser Test"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(checkout), "config", "user.email", "parser@example.invalid"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    (checkout / "sample.py").write_text("value = 1\n", encoding="utf-8")
+    subprocess.run(
+        ["git", "-C", str(checkout), "add", "sample.py"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(checkout), "commit", "-m", "Add sample"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    commit_sha = subprocess.run(
+        ["git", "-C", str(checkout), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+    def git_shell_path(path: Path) -> str:
+        value = path.resolve().as_posix()
+        if os.name == "nt":
+            value = f"/{value[0].lower()}{value[2:]}"
+        return value
+
+    marker = tmp_path / "fsmonitor-ran.txt"
+    helper = tmp_path / "fsmonitor.sh"
+    helper.write_text(
+        f"#!/bin/sh\nprintf 'ran\\n' >> {shlex.quote(git_shell_path(marker))}\nprintf 'token\\n'\n",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(checkout),
+            "config",
+            "core.fsmonitor",
+            f"sh {shlex.quote(git_shell_path(helper))}",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    run_parser_stress.verify_checkout(checkout, commit_sha)
+
+    assert not marker.exists()

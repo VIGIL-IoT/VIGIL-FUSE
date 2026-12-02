@@ -40,7 +40,7 @@ def _sha256(value: Any) -> str:
 def _git(checkout: Path, *args: str) -> str:
     try:
         result = subprocess.run(
-            ["git", "-C", str(checkout), *args],
+            ["git", "-c", "core.fsmonitor=false", "-C", str(checkout), *args],
             check=False,
             capture_output=True,
             text=True,
