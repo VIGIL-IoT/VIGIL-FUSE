@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
+from scripts.evaluation import export_synthetic_ground_truth as exporter
 from scripts.evaluation.export_synthetic_ground_truth import OUTPUT_DIR, build_outputs
 
 
@@ -82,3 +84,31 @@ def test_synthetic_export_contains_no_finding_excerpts() -> None:
     assert '"evidence"' not in payload
     assert '"explanation"' not in payload
     assert '"title"' not in payload
+
+
+def test_ground_truth_source_digests_are_stable_across_checkout_line_endings(
+    monkeypatch, tmp_path: Path
+) -> None:
+    lf_root = tmp_path / "lf"
+    crlf_root = tmp_path / "crlf"
+    source_paths = (
+        Path("benchmarks/security-coverage/cases.json"),
+        Path("reports/security-coverage/current.json"),
+    )
+
+    for root in (lf_root, crlf_root):
+        for relative_path in source_paths:
+            content = (exporter.ROOT / relative_path).read_bytes().replace(b"\r\n", b"\n")
+            if root == crlf_root:
+                content = content.replace(b"\n", b"\r\n")
+            target = root / relative_path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+
+    monkeypatch.setattr(exporter, "ROOT", lf_root)
+    lf_output, _ = exporter.build_outputs()
+    monkeypatch.setattr(exporter, "ROOT", crlf_root)
+    crlf_output, _ = exporter.build_outputs()
+
+    assert lf_output["source_dataset_sha256"] == crlf_output["source_dataset_sha256"]
+    assert lf_output["source_evaluation_sha256"] == crlf_output["source_evaluation_sha256"]

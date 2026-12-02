@@ -19,6 +19,11 @@ def _read(path: Path) -> dict[str, Any]:
     return value
 
 
+def _sha256_lf_normalized(path: Path) -> str:
+    content = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
 def _label(case: dict[str, Any], result: dict[str, Any]) -> str:
     outcome = result.get("outcome")
     expected = case.get("expected_signal")
@@ -79,17 +84,18 @@ def build_outputs() -> tuple[dict[str, Any], dict[str, Any]]:
         else:
             supported.append(item)
 
-    dataset_bytes = (ROOT / "benchmarks" / "security-coverage" / "cases.json").read_bytes()
     supported_output = {
         "schema_version": "fuse_synthetic_ground_truth_v1",
         "dataset_version": DATASET_VERSION,
         "baseline_main_sha": BASELINE_MAIN_SHA,
         "source_dataset": "benchmarks/security-coverage/cases.json",
-        "source_dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
+        "source_dataset_sha256": _sha256_lf_normalized(
+            ROOT / "benchmarks" / "security-coverage" / "cases.json"
+        ),
         "source_evaluation": "reports/security-coverage/current.json",
-        "source_evaluation_sha256": hashlib.sha256(
-            (ROOT / "reports" / "security-coverage" / "current.json").read_bytes()
-        ).hexdigest(),
+        "source_evaluation_sha256": _sha256_lf_normalized(
+            ROOT / "reports" / "security-coverage" / "current.json"
+        ),
         "scanner_rule_versions": report.get("rule_versions", {}),
         "status": "controlled_synthetic_cases_only",
         "warning": "Fixture labels validate the declared detection contract only. They do not estimate real repository precision, recall, exploitability, or production reachability.",

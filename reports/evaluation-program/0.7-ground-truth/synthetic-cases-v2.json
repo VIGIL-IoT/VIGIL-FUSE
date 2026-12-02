@@ -3,7 +3,7 @@
   "dataset_version": "0.7-ground-truth-v2",
   "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
   "source_dataset": "benchmarks/security-coverage/cases.json",
-  "source_dataset_sha256": "5b4b60c6bf890151a19a0296240bd78932ed86d37ec383fb65cc13c58ff53129",
+  "source_dataset_sha256": "a4a4355feca32161ebca7745774d696ce9fb0f1d98174f08bbca5359669b541b",
   "source_evaluation": "reports/security-coverage/current.json",
   "source_evaluation_sha256": "ddd2489a968117eccc693c108e1c155376665a5e49878c5fcdf701627b698f91",
   "scanner_rule_versions": {
