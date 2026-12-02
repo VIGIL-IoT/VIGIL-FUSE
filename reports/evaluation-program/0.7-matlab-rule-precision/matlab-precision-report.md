@@ -2,7 +2,7 @@
 
 ## Result
 
-The active change improves uncertainty handling for `FUSE-MAT-001` and `FUSE-MAT-002`. Function and anonymous-function parameters, unresolved values, and sink-like member methods do not by themselves create findings. When those values reach a supported sink, affected coverage is partial. Statically named source and sink handles, plus zero-argument anonymous returns through direct local invocation or a statically known `feval`, are tracked. Caller-supplied callback parameters and unmodeled local or external helper returns remain contextual when they reach a supported sink. Tracked arguments retain source evidence, but callback identity is not inferred. Unrelated function handles do not downgrade coverage.
+The active change improves uncertainty handling for `FUSE-MAT-001` and `FUSE-MAT-002`. Function and anonymous-function parameters, unresolved values, and sink-like member methods do not by themselves create findings. When those values reach a supported sink, affected coverage is partial. Statically named source and sink handles, plus zero-argument anonymous returns through direct local invocation or a statically known `feval`, are tracked. Caller-supplied callback parameters and unmodeled local or external helper returns remain contextual when they reach a supported sink. Direct calls through contextual callbacks with tainted or unresolved arguments also mark coverage partial, even when their return is unused. Tracked arguments retain source evidence, but callback identity is not inferred. Unrelated function handles do not downgrade coverage.
 
 This is controlled behavior evidence, not a precision or recall estimate. The analyzer remains experimental and does not establish caller reachability, runtime execution, deployment, or exploitation.
 
@@ -10,22 +10,29 @@ This is controlled behavior evidence, not a precision or recall estimate. The an
 
 The machine-readable classifications are in [precision-matrix-v1.json](precision-matrix-v1.json). They cover modeled `input` and `getenv` flows, local assignments and aliases, concatenation, formatting and conversions, function and anonymous-function boundaries, static handles, unknown callback returns, member methods, constants, unrelated inputs, allowlist limits, malformed inputs, and unsupported return or control-flow propagation.
 
-Focused verification at this checkpoint:
+Verification after the MATLAB flow fixes:
 
-- Focused MATLAB rule and source-runner tests: 84 passed.
-- Ruff lint and formatting checks: passed.
-- Strict mypy across `src` and the sample runner: passed for 134 source files.
-- Security coverage benchmark: 71 cases, 58 passed, 12 abstentions, 1 explicitly unsupported, 0 failed, 0 false positives or false negatives, 0 not analyzed.
+- Focused MATLAB rule and source-runner tests: 89 passed.
+- Full repository suite: 1,116 passed, 14 skipped, 291 subtests passed.
+- Branch coverage: 78%, above the unchanged 75% threshold.
+- Ruff lint and formatting checks: passed; 297 files were already formatted.
+- Strict mypy across `src` and the sample runner: passed for 154 source files.
+- Documentation validation: 170 Markdown files passed.
+- Focused parser-torture, ground-truth, privacy, and coverage tests: 34 passed across the focused runs.
+- Security coverage benchmark: 76 cases, 58 passed, 17 abstentions, 1 explicitly unsupported, 0 failed, 0 false positives or false negatives, 0 not analyzed.
+- Generated support matrix matched its registry-derived output.
+- Windows wheel and sdist builds passed; Twine validation passed. Fresh base and `[matlab]` wheel installs passed `pip check`, CLI version/help smoke checks, and MATLAB parser import/parse smoke checks. The local artifacts retain the published `0.6.0` version metadata and were not published.
+- FUSE self-scan: 899 files scanned, 13 findings, 0 high or critical findings, and discovery complete. Overall analysis coverage is incomplete because multiple hardware netlists were detected without an explicit selection and Verible was unavailable for full RTL analysis.
 
 Unknown call returns become contextual at supported sinks. Only `sprintf`, `char`, and `string` are treated as value-preserving wrappers; boolean predicates are treated as clean only when they are not shadowed. The `validatestring` model only recognizes a constrained token pattern that excludes shell control syntax. It does not evaluate what an allowed command does. The `shutdown` and `reboot` fixture makes that limit explicit.
 
 ## Passive public-source sample
 
-Five repositories were pinned to immutable commits from the existing parser-stress cohort and scanned twice with the MATLAB-only runner after the callback and unknown-return changes. The runner reads tracked `.m` files with lexical sink candidates, limits file size, verifies clean checkouts, skips symlinks and unreadable inputs, disables Git fsmonitor for its subprocesses, and never executes repository source. Both passes matched with zero semantic mismatches and no unreadable or oversized files.
+Five repositories were pinned to immutable commits from the existing parser-stress cohort and scanned twice with the MATLAB-only runner at commit `f35d96b05abd544df8686af21815697f0088b10b`. The runner reads tracked `.m` files with lexical sink candidates, limits file size, verifies clean checkouts, skips symlinks and unreadable inputs, disables Git fsmonitor for its subprocesses, and never executes repository source. Both passes matched with zero semantic mismatches and no unreadable or oversized files.
 
-Only Chebfun had lexical candidates. MAT-001 had 20 candidate files, 19 full and 1 partial, with zero supported source-token candidates and zero findings per pass. Its 21 lexical `system(` matches were comments about equation systems. MAT-002 had 69 candidate files, 3 full and 66 partial, with 3 files containing lexical source tokens and zero findings per pass. Manual review of those three files found lexical comments or indexing, GUI or workspace context, and a caller-unknown function parameter. These remain unadjudicated, not confirmed safe or vulnerable.
+Only Chebfun had lexical candidates. MAT-001 had 20 candidate files, 15 full and 5 partial, with zero supported source-token candidates and zero findings per pass. Its 21 lexical `system(` matches were comments about equation systems. MAT-002 had 69 candidate files, 2 full and 67 partial, with 3 files containing lexical source tokens and zero findings per pass. Manual review of those three files found lexical comments or indexing, GUI or workspace context, and a caller-unknown function parameter. These remain unadjudicated, not confirmed safe or vulnerable.
 
-Repository pins, repeat-run measurements, and candidate notes are in [source-corpus-v1.json](source-corpus-v1.json), [real-source-rescan-v5.json](real-source-rescan-v5.json), and [real-source-review-v3.json](real-source-review-v3.json). The sample is too small and unlabelled to support accuracy claims.
+Repository pins, repeat-run measurements, and candidate notes are in [source-corpus-v1.json](source-corpus-v1.json), [real-source-rescan-v8.json](real-source-rescan-v8.json), and [real-source-review-v4.json](real-source-review-v4.json). The sample is too small and unlabelled to support accuracy claims.
 
 ## Evidence limits and next work
 
@@ -38,7 +45,7 @@ The official MathWorks references describe [`system`](https://www.mathworks.com/
 
 ## Privacy review
 
-The staged MATLAB precision files passed the current-file path audit, and all 13 changed JSON/SARIF/CFF files passed decoded-value checks. The repository-wide Git-object audit still finds 29 older path-bearing blobs outside protected `main`: 26 match the current machine profile, one matches another profile, and two use synthetic profiles. The current-profile blobs are reachable from existing 0.6.0 validation refs, including `origin/test/0.6-rc1-real-repository-campaign`; one synthetic blob is unreachable. These matches are in existing object history, not the staged precision files. I did not rewrite branch history or prune objects. The repository-wide history privacy gate remains open pending an authorized cleanup decision.
+The branch-diff and untracked-file privacy audit checked 69 files for raw Windows/Linux profile paths, and also scanned decoded JSON values; it found zero matches. The repository-wide Git-object audit still finds 29 older path-bearing blobs outside protected `main`: 26 match the current machine profile, one matches another profile, and two use synthetic profiles. The current-profile blobs are reachable from existing 0.6.0 validation refs, including `origin/test/0.6-rc1-real-repository-campaign`; one synthetic blob is unreachable. These matches are in existing object history, not the staged precision files. I did not rewrite branch history or prune objects. The repository-wide history privacy gate remains open pending an authorized cleanup decision.
 
 ## Security review
 
