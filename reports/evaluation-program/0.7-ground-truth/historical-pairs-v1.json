@@ -1,0 +1,42 @@
+{
+  "schema_version": "fuse_historical_pairs_v1",
+  "dataset_version": "0.7-ground-truth-v1",
+  "status": "scoped_source_only_review",
+  "pairs": [
+    {
+      "pair_id": "apispec-yaml-load-to-safe-load",
+      "repository": "marshmallow-code/apispec",
+      "affected_sha": "dbcf142edcde81addb35b41f0159f9f2ac052b180",
+      "fixed_sha": "56fe1c66d917490f86b1feec8b7b7934853c0e4c",
+      "rule_id": "FUSE-SW003",
+      "change_summary": "The affected revision uses unqualified yaml.load for YAML extracted from a Python docstring. The fixed revision changes the call to yaml.safe_load.",
+      "references": [
+        "https://github.com/marshmallow-code/apispec/commit/56fe1c66d917490f86b1feec8b7b7934853c0e4c",
+        "https://github.com/advisories/GHSA-rprw-h62v-c2w7"
+      ],
+      "security_assessment": {
+        "label": "INSUFFICIENT_EVIDENCE",
+        "rationale": "The source change is security relevant, and the historical advisory describes unsafe yaml.load behavior for affected PyYAML versions. The repository's lower-bounded dependency permits old versions, but the resolved runtime version and trust boundary of docstring input were not established. No target code or build was executed."
+      },
+      "scanner_pair_result": {
+        "affected_revision": {"finding_count": 0, "rule_state": "completed", "evaluated": 6, "prefilter_excluded": 33},
+        "fixed_revision": {"finding_count": 0, "rule_state": "completed", "evaluated": 6, "prefilter_excluded": 33},
+        "controlled_rule_controls": {
+          "yaml.unsafe_load_positive": 1,
+          "yaml.safe_load_negative": 0,
+          "unqualified_yaml.load_context": 0
+        },
+        "classification": "UNSUPPORTED",
+        "pair_outcome": "NEITHER_REVISION_SIGNAL",
+        "rationale": "The scanner's FUSE-SW003 semantics do not recognize unqualified yaml.load. The identical zero-signal pair result is therefore not a true-negative result and cannot measure vulnerability discrimination for this pattern."
+      },
+      "target_code_executed": false,
+      "builds_run": false,
+      "human_adjudication": "not_performed"
+    }
+  ],
+  "search_scope": {
+    "additional_historical_pairs": "not established by this version",
+    "matlab_historical_pairs": "not established; current-source sample results are not commit-pair evidence"
+  }
+}

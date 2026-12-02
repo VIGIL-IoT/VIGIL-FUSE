@@ -1,0 +1,48 @@
+{
+  "schema_version": "fuse_unsupported_cases_v1",
+  "dataset_version": "0.7-ground-truth-v1",
+  "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "source_evaluation_sha256": "f777cadd7fe70fa3bb1866a5bf453db25a4197f5ab84187247116bbcc901c6d7",
+  "status": "separate_from_supported_synthetic_controls",
+  "warning": "Unsupported or ambiguous cases are excluded from true-negative counts and accuracy calculations.",
+  "cases": [
+    {
+      "case_id": "sql_injection_c_known_gap",
+      "coverage_id": "sql_injection",
+      "fixture": "tests/fixtures/security-coverage/sql_injection_concatenated_query.c",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic known-gap fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "SUPPORTED",
+      "expected_applicability": "unknown",
+      "observed_signal": "unsupported",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "unsupported",
+      "coverage_status": "PARTIAL",
+      "label": "UNSUPPORTED",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_control_flow_abstains",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-control-flow.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "abstained",
+      "coverage_status": "PARTIAL",
+      "label": "AMBIGUOUS",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    }
+  ]
+}
