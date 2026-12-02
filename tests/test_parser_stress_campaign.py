@@ -184,3 +184,59 @@ def test_checkout_verification_disables_configured_git_fsmonitor(tmp_path: Path)
     run_parser_stress.verify_checkout(checkout, commit_sha)
 
     assert not marker.exists()
+
+
+@pytest.mark.parametrize("repository", ("..", "../outside", r"..\outside"))
+def test_parser_stress_rejects_manifest_paths_outside_checkout_root(
+    monkeypatch, tmp_path: Path, repository: str
+) -> None:
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "dataset_version": "test",
+                "repositories": [
+                    {"repository": repository, "commit_sha": "a" * 40, "group": "test"}
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    checkout_root = tmp_path / "checkouts"
+    checkout_root.mkdir()
+    output_path = tmp_path / "runs.json"
+    monkeypatch.setattr(run_parser_stress, "MANIFEST_PATH", manifest_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "run_parser_stress.py",
+            "--checkout-root",
+            str(checkout_root),
+            "--output",
+            str(output_path),
+        ],
+    )
+    monkeypatch.setattr(
+        run_parser_stress,
+        "run_repository",
+        lambda *_args, **_kwargs: {
+            "repository": repository,
+            "status": "completed",
+            "repeat_semantic_match": True,
+        },
+    )
+
+    with pytest.raises(ValueError, match="repository identifier"):
+        run_parser_stress.main()
+
+    assert not output_path.exists()
+
+
+def test_parser_stress_resolves_valid_repository_to_direct_checkout_child(
+    tmp_path: Path,
+) -> None:
+    checkout_root = tmp_path / "checkouts"
+
+    assert run_parser_stress._checkout_path(checkout_root, "owner/repository") == (
+        checkout_root.resolve() / "repository"
+    )

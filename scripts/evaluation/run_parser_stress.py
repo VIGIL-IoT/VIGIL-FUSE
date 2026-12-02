@@ -64,6 +64,23 @@ def verify_checkout(checkout: Path, commit_sha: str) -> None:
         raise ValueError("Repository checkout is not clean")
 
 
+def _checkout_path(checkout_root: Path, repository: str) -> Path:
+    if not isinstance(repository, str):
+        raise ValueError("Manifest repository identifier is invalid")
+    owner_and_repository = repository.split("/")
+    if len(owner_and_repository) != 2 or any(
+        not part or part in {".", ".."} or re.fullmatch(r"[A-Za-z0-9_.-]+", part) is None
+        for part in owner_and_repository
+    ):
+        raise ValueError("Manifest repository identifier is invalid")
+
+    resolved_root = checkout_root.expanduser().resolve()
+    checkout = (resolved_root / owner_and_repository[1]).resolve()
+    if checkout.parent != resolved_root:
+        raise ValueError("Repository checkout must stay directly under the checkout root")
+    return checkout
+
+
 def _parse_coverage(analyzer: Any) -> dict[str, Any] | None:
     coverage = getattr(analyzer, "parse_coverage", None)
     if coverage is None:
@@ -311,7 +328,7 @@ def main() -> int:
         raise SystemExit("No repositories were selected")
     records = []
     for repository in selected:
-        checkout = arguments.checkout_root / repository["repository"].rsplit("/", 1)[-1]
+        checkout = _checkout_path(arguments.checkout_root, repository["repository"])
         records.append(
             run_repository(repository, checkout, arguments.passes, arguments.max_scan_seconds)
         )
