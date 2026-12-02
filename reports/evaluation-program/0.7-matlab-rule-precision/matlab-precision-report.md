@@ -10,6 +10,8 @@ This is controlled behavior evidence, not a precision or recall estimate. The an
 
 The machine-readable classifications are in [precision-matrix-v1.json](precision-matrix-v1.json). They cover modeled `input` and `getenv` flows, local assignments and aliases, concatenation, formatting and conversions, function and anonymous-function boundaries, static handles, unknown callback returns, member methods, constants, unrelated inputs, allowlist limits, malformed inputs, and unsupported return or control-flow propagation.
 
+Nested function bodies are analyzed independently. A modeled input created and consumed inside one nested body is `SUPPORTED`. A tainted outer local captured by a nested body is not joined across scopes and remains `PARTIAL` with no finding. Anonymous functions retain their separate classifications: zero-argument local returns can be tracked, while caller-unknown parameters and unresolved dynamic dispatch remain partial.
+
 Verification after the MATLAB flow fixes:
 
 - Focused MATLAB rule and source-runner tests: 89 passed.
@@ -37,7 +39,7 @@ Repository pins, repeat-run measurements, and candidate notes are in [source-cor
 ## Evidence limits and next work
 
 - No accepted historical vulnerable/fixed MATLAB pair or adjudicated field label is available for an accuracy calculation.
-- Interprocedural returns, branch and loop joins, general MATLAB string semantics, unresolved string-based dispatch, parameterized anonymous return specialization, and runtime handle behavior remain unsupported or unverified.
+- Interprocedural returns, nested-scope captured-value joins, branch and loop joins, general MATLAB string semantics, unresolved string-based dispatch, parameterized anonymous return specialization, and runtime handle behavior remain unsupported or unverified.
 - The analyzer is not a MATLAB runtime and no MATLAB installation was used.
 - A higher maturity claim requires representative adjudicated vulnerable and fixed examples, caller-context evidence, and independent review of field samples.
 
@@ -45,7 +47,7 @@ The official MathWorks references describe [`system`](https://www.mathworks.com/
 
 ## Privacy review
 
-The branch-diff and untracked-file privacy audit checked 69 files for raw Windows/Linux profile paths, and also scanned decoded JSON values; it found zero matches. The repository-wide Git-object audit still finds 29 older path-bearing blobs outside protected `main`: 26 match the current machine profile, one matches another profile, and two use synthetic profiles. The current-profile blobs are reachable from existing 0.6.0 validation refs, including `origin/test/0.6-rc1-real-repository-campaign`; one synthetic blob is unreachable. These matches are in existing object history, not the staged precision files. I did not rewrite branch history or prune objects. The repository-wide history privacy gate remains open pending an authorized cleanup decision.
+The branch-diff and untracked-file privacy audit checked 73 files for raw Windows/Linux profile paths, and also scanned decoded JSON values; it found zero matches. The repository-wide Git-object audit still finds 29 older path-bearing blobs outside protected `main`: 26 match the current machine profile, one matches another profile, and two use synthetic profiles. The current-profile blobs are reachable from existing 0.6.0 validation refs, including `origin/test/0.6-rc1-real-repository-campaign`; one synthetic blob is unreachable. These matches are in existing object history, not the staged precision files. I did not rewrite branch history or prune objects. The repository-wide history privacy gate remains open pending an authorized cleanup decision.
 
 ## Security review
 

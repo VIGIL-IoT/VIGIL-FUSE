@@ -111,6 +111,24 @@
       ]
     },
     {
+      "case_id": "nested-function-local-source-to-sink",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A modeled source created and consumed inside one nested function body reaches its supported sink; the nested body is analyzed independently.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-nested-local-source.m",
+        "tests/fixtures/matlab-security/mat002-nested-local-source.m"
+      ]
+    },
+    {
+      "case_id": "nested-function-captured-taint",
+      "classification": "PARTIAL",
+      "expected_behavior": "A tainted outer local captured by a nested function is not joined across scopes; coverage is partial and no finding is emitted.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-nested-captured-source.m",
+        "tests/fixtures/matlab-security/mat002-nested-captured-source.m"
+      ]
+    },
+    {
       "case_id": "unresolved-value-to-sink",
       "classification": "PARTIAL",
       "expected_behavior": "An unresolved identifier reaching a supported sink is not assumed clean or attacker-controlled; coverage is partial and no finding is emitted.",

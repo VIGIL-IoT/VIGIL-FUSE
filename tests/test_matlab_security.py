@@ -233,6 +233,37 @@ def test_matlab_function_scope_parameters_are_partial_context(rule, fixture: str
 
 
 @pytest.mark.parametrize(
+    ("rule", "fixture", "sink"),
+    [
+        (MAT001, "mat001-nested-local-source.m", "system"),
+        (MAT002, "mat002-nested-local-source.m", "eval"),
+    ],
+)
+def test_matlab_nested_scope_local_source_to_sink_is_supported(
+    rule, fixture: str, sink: str
+) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "full"
+    assert len(result.findings) == 1
+    assert f"reaches {sink}()" in result.findings[0].evidence
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-nested-captured-source.m"),
+        (MAT002, "mat002-nested-captured-source.m"),
+    ],
+)
+def test_matlab_nested_scope_captured_taint_remains_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
     ("rule", "fixture"),
     [
         (MAT001, "mat001-unresolved-value-context.m"),
