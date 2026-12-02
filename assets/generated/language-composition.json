@@ -1,250 +1,264 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "785c7563cc4342c1aeb588c8376f1f937135744affa8fc42d30dbb588d4cb10d",
+  "input_sha256": "ba79978e38c1c887414f4b0416a6c1c31244ac7b62a8c33e1a47cb2836d960a1",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
   ],
-  "total_classified_bytes": 30372671,
-  "total_classified_files": 1493,
-  "language_count": 34,
+  "total_classified_bytes": 31432993,
+  "total_classified_files": 1634,
+  "language_count": 36,
   "languages": [
     {
       "name": "JSON",
-      "bytes": 23192211,
-      "files": 648,
-      "percentage": 76.35881282880916,
+      "bytes": 23976204,
+      "files": 679,
+      "percentage": 76.2771906575998,
       "color": "#292929"
     },
     {
       "name": "Python",
-      "bytes": 2867245,
-      "files": 290,
-      "percentage": 9.440213539336069,
+      "bytes": 3080057,
+      "files": 314,
+      "percentage": 9.798802805701639,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "bytes": 1225174,
-      "files": 166,
-      "percentage": 4.033803941707991,
+      "bytes": 1278901,
+      "files": 173,
+      "percentage": 4.068658049839542,
       "color": "#083fa1"
     },
     {
       "name": "HTML",
       "bytes": 1070870,
       "files": 9,
-      "percentage": 3.5257682803069903,
+      "percentage": 3.4068343412286572,
       "color": "#e34c26"
     },
     {
       "name": "Text",
       "bytes": 874201,
       "files": 167,
-      "percentage": 2.8782486729599777,
+      "percentage": 2.781157365447191,
       "color": "hsl(180, 72%, 64%)"
     },
     {
       "name": "SVG",
       "bytes": 520773,
       "files": 69,
-      "percentage": 1.7146104799278272,
+      "percentage": 1.6567719147839342,
       "color": "#ff9900"
     },
     {
       "name": "CSV",
       "bytes": 173843,
       "files": 23,
-      "percentage": 0.572366519888883,
+      "percentage": 0.5530590103207799,
       "color": "#237346"
     },
     {
       "name": "JavaScript",
       "bytes": 116537,
       "files": 5,
-      "percentage": 0.38369032476597137,
+      "percentage": 0.37074738635293175,
       "color": "#f1e05a"
     },
     {
       "name": "CSS",
       "bytes": 86794,
       "files": 3,
-      "percentage": 0.2857634746710291,
+      "percentage": 0.2761238804080795,
       "color": "#663399"
     },
     {
       "name": "YAML",
-      "bytes": 66449,
+      "bytes": 66554,
       "files": 29,
-      "percentage": 0.21877891476847722,
+      "percentage": 0.21173293933543014,
       "color": "#cb171e"
     },
     {
       "name": "PowerShell",
       "bytes": 43269,
       "files": 3,
-      "percentage": 0.14246030584534367,
+      "percentage": 0.13765472476642615,
       "color": "#012456"
     },
     {
       "name": "Java",
       "bytes": 29786,
       "files": 2,
-      "percentage": 0.09806842473617154,
+      "percentage": 0.0947603048809256,
       "color": "#b07219"
     },
     {
       "name": "Go Checksums",
       "bytes": 16405,
       "files": 1,
-      "percentage": 0.05401237184572934,
+      "percentage": 0.052190384797273365,
       "color": "#00ADD8"
     },
     {
       "name": "Go",
       "bytes": 14259,
       "files": 3,
-      "percentage": 0.04694680951833311,
+      "percentage": 0.04536316347603297,
       "color": "#00ADD8"
     },
     {
       "name": "Julia",
       "bytes": 11606,
       "files": 7,
-      "percentage": 0.03821198339783814,
+      "percentage": 0.036922987257369984,
       "color": "#a270ba"
     },
     {
       "name": "TOML",
-      "bytes": 11277,
+      "bytes": 11469,
       "files": 5,
-      "percentage": 0.03712877277075829,
+      "percentage": 0.036487139484299186,
       "color": "#9c4221"
     },
     {
       "name": "C++",
       "bytes": 11212,
       "files": 2,
-      "percentage": 0.03691476459215589,
+      "percentage": 0.03566952723846565,
       "color": "#f34b7d"
     },
     {
       "name": "R",
       "bytes": 10426,
       "files": 5,
-      "percentage": 0.034326911847825305,
+      "percentage": 0.03316896994186968,
       "color": "#198CE7"
+    },
+    {
+      "name": "MATLAB",
+      "bytes": 9224,
+      "files": 77,
+      "percentage": 0.029344962473029534,
+      "color": "#e16737"
     },
     {
       "name": "TeX",
       "bytes": 8502,
       "files": 2,
-      "percentage": 0.0279922697611942,
+      "percentage": 0.02704801289524036,
       "color": "#3D6117"
     },
     {
       "name": "C",
       "bytes": 4944,
       "files": 20,
-      "percentage": 0.0162777913078504,
+      "percentage": 0.015728696277825024,
       "color": "#555555"
     },
     {
       "name": "Rego",
       "bytes": 3852,
       "files": 1,
-      "percentage": 0.012682453907330046,
+      "percentage": 0.012254639575684059,
       "color": "#7d9199"
     },
     {
       "name": "Go Module",
       "bytes": 3167,
       "files": 1,
-      "percentage": 0.010427136948212424,
+      "percentage": 0.010075400710330066,
       "color": "#00ADD8"
     },
     {
       "name": "SystemVerilog",
       "bytes": 2831,
       "files": 13,
-      "percentage": 0.009320879286513853,
+      "percentage": 0.009006460186594385,
       "color": "#DAE1C2"
     },
     {
       "name": "Ruby",
       "bytes": 1479,
       "files": 1,
-      "percentage": 0.004869509171583889,
+      "percentage": 0.004705247126800811,
       "color": "#701516"
     },
     {
       "name": "CMake",
       "bytes": 1326,
       "files": 1,
-      "percentage": 0.0043657668434890036,
+      "percentage": 0.004218497424028313,
       "color": "#DA3434"
     },
     {
       "name": "Shell",
       "bytes": 1249,
       "files": 1,
-      "percentage": 0.004112249462683081,
+      "percentage": 0.003973531887338886,
       "color": "#89e051"
     },
     {
       "name": "XML",
       "bytes": 992,
       "files": 2,
-      "percentage": 0.0032660940488243527,
+      "percentage": 0.0031559196415053446,
       "color": "#0060ac"
     },
     {
       "name": "Dockerfile",
       "bytes": 776,
       "files": 3,
-      "percentage": 0.0025549284091609856,
+      "percentage": 0.0024687435905324066,
       "color": "#384d54"
     },
     {
       "name": "INI",
       "bytes": 428,
       "files": 4,
-      "percentage": 0.0014091615452588942,
+      "percentage": 0.0013616266195204511,
       "color": "#d1dbe0"
     },
     {
       "name": "Git Attributes",
-      "bytes": 264,
+      "bytes": 321,
       "files": 1,
-      "percentage": 0.0008692024484774487,
+      "percentage": 0.0010212199646403382,
       "color": "#F44D27"
     },
     {
       "name": "Verilog",
       "bytes": 251,
       "files": 3,
-      "percentage": 0.0008264008127569683,
+      "percentage": 0.0007985240221954047,
       "color": "#DAE1C2"
+    },
+    {
+      "name": "Objective-C",
+      "bytes": 212,
+      "files": 2,
+      "percentage": 0.0006744505685475132,
+      "color": "#438eff"
     },
     {
       "name": "Ignore List",
       "bytes": 187,
       "files": 1,
-      "percentage": 0.0006156850676715262,
+      "percentage": 0.0005949163033886083,
       "color": "#000000"
     },
     {
       "name": "Tcl",
       "bytes": 55,
       "files": 1,
-      "percentage": 0.0001810838434328018,
+      "percentage": 0.00017497538334959066,
       "color": "#e4cc98"
     },
     {
       "name": "KiCad Layout",
       "bytes": 31,
       "files": 1,
-      "percentage": 0.00010206543902576102,
+      "percentage": 9.862248879704202e-05,
       "color": "#2f4aab"
     }
   ],
@@ -256,6 +270,22 @@
     {
       "path": "tests/fixtures/rtl/multi_module/build.ys",
       "bytes": 72
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-001-secure.fixture",
+      "bytes": 18
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-001-vulnerable.fixture",
+      "bytes": 43
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-002-secure.fixture",
+      "bytes": 16
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-002-vulnerable.fixture",
+      "bytes": 59
     },
     {
       "path": "tests/fixtures/rules/FUSE-SW001-secure.fixture",
@@ -488,7 +518,7 @@
   "file_inventory": [
     {
       "path": ".gitattributes",
-      "bytes": 264,
+      "bytes": 321,
       "language": "Git Attributes",
       "classification": "language",
       "generated": false,
@@ -542,7 +572,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 7050,
+      "bytes": 7155,
       "language": "YAML",
       "classification": "language",
       "generated": false,
@@ -704,7 +734,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 10689,
+      "bytes": 11029,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -839,7 +869,7 @@
     },
     {
       "path": "benchmarks/security-coverage/cases.json",
-      "bytes": 26417,
+      "bytes": 77806,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -866,7 +896,7 @@
     },
     {
       "path": "benchmarks/security-coverage/registry.json",
-      "bytes": 24001,
+      "bytes": 36486,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -1001,7 +1031,7 @@
     },
     {
       "path": "docs/architecture.md",
-      "bytes": 24813,
+      "bytes": 24910,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1019,7 +1049,7 @@
     },
     {
       "path": "docs/architecture/polyglot-platform.md",
-      "bytes": 4073,
+      "bytes": 4171,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1145,7 +1175,7 @@
     },
     {
       "path": "docs/dependency-model.md",
-      "bytes": 5323,
+      "bytes": 5695,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1541,7 +1571,7 @@
     },
     {
       "path": "docs/finding-schema.md",
-      "bytes": 26337,
+      "bytes": 26751,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1622,7 +1652,7 @@
     },
     {
       "path": "docs/installation.md",
-      "bytes": 3694,
+      "bytes": 3964,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1675,8 +1705,17 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/matlab-security-analysis.md",
+      "bytes": 9972,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/methodology.md",
-      "bytes": 5195,
+      "bytes": 5249,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1686,6 +1725,15 @@
     {
       "path": "docs/native-engine-strategy.md",
       "bytes": 799,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/parser-resilience.md",
+      "bytes": 6924,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1874,7 +1922,7 @@
     },
     {
       "path": "docs/roadmap.md",
-      "bytes": 20311,
+      "bytes": 20378,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1910,7 +1958,7 @@
     },
     {
       "path": "docs/security-coverage-dashboard.md",
-      "bytes": 3015,
+      "bytes": 3146,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1937,7 +1985,7 @@
     },
     {
       "path": "docs/software-security-analysis.md",
-      "bytes": 10008,
+      "bytes": 11807,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1973,7 +2021,7 @@
     },
     {
       "path": "docs/traceability.md",
-      "bytes": 11624,
+      "bytes": 11628,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1982,7 +2030,7 @@
     },
     {
       "path": "docs/usage.md",
-      "bytes": 15839,
+      "bytes": 15861,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1991,7 +2039,7 @@
     },
     {
       "path": "docs/vulnerability-coverage-matrix.md",
-      "bytes": 5804,
+      "bytes": 8375,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2081,7 +2129,7 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 3644,
+      "bytes": 3836,
       "language": "TOML",
       "classification": "language",
       "generated": false,
@@ -2395,6 +2443,222 @@
       "mime_type": "application/json"
     },
     {
+      "path": "reports/evaluation-program/0.6.1-candidate-triage/decision.md",
+      "bytes": 3974,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/README.md",
+      "bytes": 5028,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/historical-pairs-v1.json",
+      "bytes": 2328,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/human-review-sample-v1.json",
+      "bytes": 208156,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/parser-stress-manifest-v1.json",
+      "bytes": 3076,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/parser-torture.json",
+      "bytes": 73442,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/parser-torture.md",
+      "bytes": 5176,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/synthetic-cases-v1.json",
+      "bytes": 37265,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/synthetic-cases-v2.json",
+      "bytes": 50429,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/unsupported-cases-v1.json",
+      "bytes": 2066,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/unsupported-cases-v2.json",
+      "bytes": 15602,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/matlab-precision-report.md",
+      "bytes": 8723,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/precision-matrix-v1.json",
+      "bytes": 14554,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v1.json",
+      "bytes": 12395,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v2.json",
+      "bytes": 12395,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v3.json",
+      "bytes": 12394,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v4.json",
+      "bytes": 12395,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v5.json",
+      "bytes": 12394,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v8.json",
+      "bytes": 12396,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-review-v1.json",
+      "bytes": 4071,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-review-v2.json",
+      "bytes": 4249,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-review-v3.json",
+      "bytes": 4414,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-review-v4.json",
+      "bytes": 4459,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-matlab-rule-precision/source-corpus-v1.json",
+      "bytes": 1555,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
       "path": "reports/evaluation-program/2026-11-29/dashboard.md",
       "bytes": 7906,
       "language": "Markdown",
@@ -2442,6 +2706,105 @@
     {
       "path": "reports/evaluation-program/2026-11-29/research-report.json",
       "bytes": 335547,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/corpus-manifest.json",
+      "bytes": 11463,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/cross-language-regression.json",
+      "bytes": 19053,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/determinism.json",
+      "bytes": 2751,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/false-positive-clusters.json",
+      "bytes": 1653,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/final-report.md",
+      "bytes": 7691,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/historical-pairs.json",
+      "bytes": 1725,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/parser-results.json",
+      "bytes": 13264,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/performance.json",
+      "bytes": 6505,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/provisional-review.json",
+      "bytes": 3043,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/real-repository-results.json",
+      "bytes": 34383,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/matlab-security/self-scan-results.json",
+      "bytes": 1888,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -9920,7 +10283,7 @@
     },
     {
       "path": "reports/security-coverage/current.json",
-      "bytes": 34567,
+      "bytes": 81845,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -10262,7 +10625,7 @@
     },
     {
       "path": "scripts/check_repository_paths.py",
-      "bytes": 5394,
+      "bytes": 5579,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10317,6 +10680,51 @@
     {
       "path": "scripts/evaluate_security_coverage.py",
       "bytes": 6390,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/evaluation/export_synthetic_ground_truth.py",
+      "bytes": 6004,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/evaluation/generate_human_review_sample.py",
+      "bytes": 16858,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/evaluation/merge_parser_campaign_results.py",
+      "bytes": 19656,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/evaluation/run_matlab_precision_sample.py",
+      "bytes": 9734,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/evaluation/run_parser_stress.py",
+      "bytes": 14073,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10523,7 +10931,7 @@
     },
     {
       "path": "scripts/verify_installed_wheel.py",
-      "bytes": 6204,
+      "bytes": 6475,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10613,7 +11021,7 @@
     },
     {
       "path": "site/data/support-matrix.json",
-      "bytes": 25583,
+      "bytes": 27153,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -10892,7 +11300,7 @@
     },
     {
       "path": "src/vigil_fuse/attribution.py",
-      "bytes": 2479,
+      "bytes": 2777,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -10901,7 +11309,7 @@
     },
     {
       "path": "src/vigil_fuse/baseline.py",
-      "bytes": 29374,
+      "bytes": 29390,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11054,7 +11462,7 @@
     },
     {
       "path": "src/vigil_fuse/esp_idf_lock.py",
-      "bytes": 13983,
+      "bytes": 17655,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11225,7 +11633,7 @@
     },
     {
       "path": "src/vigil_fuse/gui/app.py",
-      "bytes": 27500,
+      "bytes": 27753,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11279,7 +11687,7 @@
     },
     {
       "path": "src/vigil_fuse/hardware_netlist.py",
-      "bytes": 14865,
+      "bytes": 17372,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11332,8 +11740,26 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "src/vigil_fuse/matlab_parser.py",
+      "bytes": 6570,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "src/vigil_fuse/model.py",
-      "bytes": 17541,
+      "bytes": 17681,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/parse_resilience.py",
+      "bytes": 12125,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11405,7 +11831,16 @@
     },
     {
       "path": "src/vigil_fuse/project_identity.py",
-      "bytes": 28507,
+      "bytes": 28563,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/python_parser.py",
+      "bytes": 1675,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11441,7 +11876,7 @@
     },
     {
       "path": "src/vigil_fuse/reasoning/context.py",
-      "bytes": 19932,
+      "bytes": 19940,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11531,7 +11966,7 @@
     },
     {
       "path": "src/vigil_fuse/report_compatibility.py",
-      "bytes": 1115,
+      "bytes": 1139,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11549,7 +11984,7 @@
     },
     {
       "path": "src/vigil_fuse/reporting.py",
-      "bytes": 34803,
+      "bytes": 36106,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11630,7 +12065,7 @@
     },
     {
       "path": "src/vigil_fuse/rtl_analysis.py",
-      "bytes": 63477,
+      "bytes": 65256,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11639,7 +12074,7 @@
     },
     {
       "path": "src/vigil_fuse/rule_execution.py",
-      "bytes": 16056,
+      "bytes": 17306,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11648,7 +12083,7 @@
     },
     {
       "path": "src/vigil_fuse/rule_worker.py",
-      "bytes": 2081,
+      "bytes": 3244,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11666,7 +12101,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/base.py",
-      "bytes": 11292,
+      "bytes": 12115,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11694,6 +12129,15 @@
     {
       "path": "src/vigil_fuse/rules/esp_idf_deep_sleep_validation.py",
       "bytes": 2881,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/rules/matlab_security.py",
+      "bytes": 29858,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11729,7 +12173,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/registry.py",
-      "bytes": 977,
+      "bytes": 1065,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11747,7 +12191,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_dynamic_eval.py",
-      "bytes": 3385,
+      "bytes": 3712,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11756,7 +12200,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_process.py",
-      "bytes": 2920,
+      "bytes": 3247,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11765,7 +12209,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_sql.py",
-      "bytes": 8574,
+      "bytes": 8876,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11774,7 +12218,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/software_yaml.py",
-      "bytes": 3276,
+      "bytes": 3668,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11783,7 +12227,7 @@
     },
     {
       "path": "src/vigil_fuse/rules/tls.py",
-      "bytes": 7348,
+      "bytes": 7954,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11801,7 +12245,7 @@
     },
     {
       "path": "src/vigil_fuse/sarif.py",
-      "bytes": 10599,
+      "bytes": 10805,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11819,7 +12263,7 @@
     },
     {
       "path": "src/vigil_fuse/scanner.py",
-      "bytes": 51279,
+      "bytes": 56354,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11928,6 +12372,15 @@
     {
       "path": "src/vigil_fuse/schemas/fuse-report-1.15.schema.json",
       "bytes": 67638,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "src/vigil_fuse/schemas/fuse-report-1.16.schema.json",
+      "bytes": 72191,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -12125,7 +12578,7 @@
     },
     {
       "path": "src/vigil_fuse/security_coverage.py",
-      "bytes": 40137,
+      "bytes": 40613,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12260,7 +12713,7 @@
     },
     {
       "path": "src/vigil_fuse/support-matrix.json",
-      "bytes": 25583,
+      "bytes": 27153,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -12502,6 +12955,789 @@
       "mime_type": "text/plain"
     },
     {
+      "path": "tests/fixtures/matlab-security/ambiguous.m",
+      "bytes": 11,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/generic-analysis.m",
+      "bytes": 160,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-anonymous-capture.m",
+      "bytes": 100,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-anonymous-captured-return.m",
+      "bytes": 123,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-anonymous-dynamic-input.m",
+      "bytes": 113,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-anonymous-input-return.m",
+      "bytes": 104,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-anonymous-parameter-context.m",
+      "bytes": 72,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-caller-callback-return.m",
+      "bytes": 84,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-command-form.m",
+      "bytes": 78,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-concatenated-command.m",
+      "bytes": 106,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-constant-command.m",
+      "bytes": 48,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-contextual-callback.m",
+      "bytes": 82,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-control-flow.m",
+      "bytes": 99,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-converted-command.m",
+      "bytes": 104,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-dynamic-command.m",
+      "bytes": 129,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-dynamic-dispatch.m",
+      "bytes": 103,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-dynamic-dos.m",
+      "bytes": 71,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-dynamic-unix.m",
+      "bytes": 74,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-fixed-constant-variable.m",
+      "bytes": 70,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-getenv-command.m",
+      "bytes": 88,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-interprocedural-return.m",
+      "bytes": 139,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-malformed-boundary.m",
+      "bytes": 81,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-malformed-tail.m",
+      "bytes": 92,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-member-method-context.m",
+      "bytes": 83,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-named-getenv-handle.m",
+      "bytes": 98,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-named-input-handle.m",
+      "bytes": 94,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-named-system-handle.m",
+      "bytes": 96,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-nested-captured-source.m",
+      "bytes": 129,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-nested-local-source.m",
+      "bytes": 133,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-nested-parameter-context.m",
+      "bytes": 100,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-parameter-context.m",
+      "bytes": 79,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-shadowed-call-return.m",
+      "bytes": 121,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-shadowed-sink-parameter.m",
+      "bytes": 83,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-shadowed-sink.m",
+      "bytes": 119,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-unknown-callback-return.m",
+      "bytes": 169,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-unknown-external-return.m",
+      "bytes": 77,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-unparseable.m",
+      "bytes": 9,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-unresolved-value-context.m",
+      "bytes": 66,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-validated-command.m",
+      "bytes": 122,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat001-validated-untrusted-commands.m",
+      "bytes": 129,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-anonymous-captured-return.m",
+      "bytes": 109,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-anonymous-dynamic-input.m",
+      "bytes": 105,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-anonymous-input-return.m",
+      "bytes": 96,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-anonymous-parameter-context.m",
+      "bytes": 73,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-caller-callback-return.m",
+      "bytes": 88,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-concatenated-eval.m",
+      "bytes": 125,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-constant-evaluation.m",
+      "bytes": 43,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-dynamic-eval.m",
+      "bytes": 83,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-dynamic-evaluation.m",
+      "bytes": 117,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-fixed-constant-variable.m",
+      "bytes": 66,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-getenv-eval.m",
+      "bytes": 83,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-interprocedural-return.m",
+      "bytes": 155,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-malformed-tail.m",
+      "bytes": 97,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-member-method-context.m",
+      "bytes": 84,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-named-eval-handle.m",
+      "bytes": 88,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-named-input-handle.m",
+      "bytes": 86,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-nested-captured-source.m",
+      "bytes": 142,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-nested-local-source.m",
+      "bytes": 146,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-nested-parameter-context.m",
+      "bytes": 98,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-parameter-context.m",
+      "bytes": 52,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-shadowed-call-return.m",
+      "bytes": 139,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-shadowed-sink-parameter.m",
+      "bytes": 91,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-shadowed-sink.m",
+      "bytes": 112,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-string-negative.m",
+      "bytes": 70,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-unknown-external-return.m",
+      "bytes": 87,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-unrelated-input.m",
+      "bytes": 82,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/mat002-unresolved-value-context.m",
+      "bytes": 70,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/matlab-objective-c.m",
+      "bytes": 149,
+      "language": "Objective-C",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/octave-specific.m",
+      "bytes": 44,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-classdef.m",
+      "bytes": 172,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-comments-and-literals.m",
+      "bytes": 118,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-long-flow.m",
+      "bytes": 610,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-malformed-objective-c.m",
+      "bytes": 63,
+      "language": "Objective-C",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-matrix.m",
+      "bytes": 1272,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-multiline.m",
+      "bytes": 243,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-multiple-errors.m",
+      "bytes": 94,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-unclosed-block.m",
+      "bytes": 87,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/parser-torture-unclosed-string.m",
+      "bytes": 83,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/matlab-security/unclosed-string.m",
+      "bytes": 76,
+      "language": "MATLAB",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/error-after-sink.py",
+      "bytes": 58,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/error-before-sink.py",
+      "bytes": 58,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/error-between-flow.py",
+      "bytes": 82,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/multiple-syntax-errors.py",
+      "bytes": 39,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/single-syntax-error.py",
+      "bytes": 22,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/truncated.py",
+      "bytes": 57,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/unicode.py",
+      "bytes": 63,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/fixtures/parser-torture/python/valid.py",
+      "bytes": 34,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/fixtures/platformio/fragments/01-base.ini",
       "bytes": 70,
       "language": "INI",
@@ -12722,6 +13958,42 @@
       "bytes": 101,
       "language": "SystemVerilog",
       "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-001-secure.fixture",
+      "bytes": 18,
+      "language": null,
+      "classification": "unclassified",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-001-vulnerable.fixture",
+      "bytes": 43,
+      "language": null,
+      "classification": "unclassified",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-002-secure.fixture",
+      "bytes": 16,
+      "language": null,
+      "classification": "unclassified",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/rules/FUSE-MAT-002-vulnerable.fixture",
+      "bytes": 59,
+      "language": null,
+      "classification": "unclassified",
       "generated": false,
       "vendored": true,
       "mime_type": "text/plain"
@@ -13052,7 +14324,7 @@
     },
     {
       "path": "tests/fixtures/rules/benchmark.json",
-      "bytes": 15643,
+      "bytes": 17390,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -13448,7 +14720,7 @@
     },
     {
       "path": "tests/test_architecture_contracts.py",
-      "bytes": 5893,
+      "bytes": 7145,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13583,7 +14855,7 @@
     },
     {
       "path": "tests/test_dependency_policy.py",
-      "bytes": 1509,
+      "bytes": 1625,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13718,7 +14990,7 @@
     },
     {
       "path": "tests/test_extended_inventory.py",
-      "bytes": 28248,
+      "bytes": 30171,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13807,6 +15079,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_ground_truth_artifacts.py",
+      "bytes": 4746,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_gui.py",
       "bytes": 10939,
       "language": "Python",
@@ -13836,6 +15117,15 @@
     {
       "path": "tests/test_holdout_scan_summary.py",
       "bytes": 7724,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_human_review_sample.py",
+      "bytes": 4295,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13888,6 +15178,24 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_matlab_precision_sample.py",
+      "bytes": 5942,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_matlab_security.py",
+      "bytes": 26241,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_mermaid_render.py",
       "bytes": 2684,
       "language": "Python",
@@ -13924,6 +15232,33 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_parse_resilience.py",
+      "bytes": 5258,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_parser_stress_campaign.py",
+      "bytes": 8046,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_parser_torture_campaign.py",
+      "bytes": 5950,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_path_safety.py",
       "bytes": 3140,
       "language": "Python",
@@ -13952,7 +15287,7 @@
     },
     {
       "path": "tests/test_platform_context.py",
-      "bytes": 19957,
+      "bytes": 21162,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13979,7 +15314,7 @@
     },
     {
       "path": "tests/test_project_identity.py",
-      "bytes": 14696,
+      "bytes": 15366,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -14051,7 +15386,7 @@
     },
     {
       "path": "tests/test_report_compatibility.py",
-      "bytes": 3759,
+      "bytes": 4699,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -14069,7 +15404,7 @@
     },
     {
       "path": "tests/test_report_schema.py",
-      "bytes": 7307,
+      "bytes": 7795,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -14123,7 +15458,7 @@
     },
     {
       "path": "tests/test_rtl_analysis.py",
-      "bytes": 6791,
+      "bytes": 8435,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -14150,7 +15485,7 @@
     },
     {
       "path": "tests/test_rules.py",
-      "bytes": 28032,
+      "bytes": 28117,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -14186,7 +15521,7 @@
     },
     {
       "path": "tests/test_scanner_reporting.py",
-      "bytes": 53839,
+      "bytes": 59337,
       "language": "Python",
       "classification": "language",
       "generated": false,
