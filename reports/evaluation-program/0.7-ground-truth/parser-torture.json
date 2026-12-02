@@ -1,0 +1,86 @@
+{
+  "schema_version": "fuse_parser_torture_campaign_v1",
+  "campaign": "0.7 parser torture",
+  "status": "in_progress",
+  "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "scanner_version": "0.6.0",
+  "environment": {
+    "python": "3.14.7",
+    "tree_sitter": "0.27.0",
+    "tree_sitter_matlab": "1.3.4",
+    "matlab_runtime_required": false
+  },
+  "scope": {
+    "input_source": "authored bounded fixtures and temporary in-memory repositories",
+    "target_code_executed": false,
+    "public_builds_run": false,
+    "performance_claims": "none"
+  },
+  "python_ast": {
+    "adapter_contract": "strict AST parsing; parser errors do not produce recovered syntax findings",
+    "fixture_results": {
+      "valid": {"expected": "full", "observed": "full"},
+      "unicode": {"expected": "full", "observed": "full"},
+      "single_syntax_error": {"expected": "unparseable", "observed": "unparseable"},
+      "multiple_syntax_errors": {"expected": "unparseable", "observed": "unparseable"},
+      "error_before_sink": {"expected": "unparseable", "observed": "unparseable"},
+      "error_after_sink": {"expected": "unparseable", "observed": "unparseable"},
+      "error_between_source_and_sink": {"expected": "unparseable", "observed": "unparseable"},
+      "truncated_file": {"expected": "unparseable", "observed": "unparseable"},
+      "merge_conflict_markers": {"expected": "unparseable", "observed": "unparseable"},
+      "deep_nesting_256_levels": {"expected": "unparseable", "observed": "unparseable"},
+      "matrix_32_by_32": {"expected": "full", "observed": "full"},
+      "expression_4096_terms": {"expected": "full", "observed": "full"},
+      "line_65536_characters": {"expected": "full", "observed": "full"},
+      "64_large_comments_and_65536_character_literal": {"expected": "full", "observed": "full"},
+      "embedded_nul_direct_parser_input": {"expected": "unparseable", "observed": "unparseable"},
+      "repeated_malformed_tokens_64_lines": {"expected": "unparseable", "observed": "unparseable"},
+      "ast_node_limit_injected_at_10_nodes": {
+        "expected": "unparseable_resource_limit",
+        "observed": "unparseable_resource_limit"
+      }
+    },
+    "source_loader": {
+      "invalid_utf8": "decoded with the documented ISO-8859-1 fallback and parsed fully",
+      "embedded_nul": "skipped as binary_or_nul",
+      "65_bytes_with_64_byte_test_limit": "skipped as too_large"
+    }
+  },
+  "false_clean_regression": {
+    "selected_files": 10,
+    "fully_parsed_files": 7,
+    "unparseable_files": 3,
+    "not_processed_files": 0,
+    "failed_files": 0,
+    "finding_count": 0,
+    "native_rule": "FUSE-SW003",
+    "observed_analyzer_status": "partial",
+    "result": "passed"
+  },
+  "state_contract_tests": {
+    "generic_parse_result_states": ["full", "partial", "unparseable", "unsupported", "failed"],
+    "rtl_injected_analyzer_exception": "failed",
+    "matlab_recovery_and_unsupported_controls": "passed",
+    "result": "passed"
+  },
+  "focused_quality": {
+    "command_scope": [
+      "tests/test_matlab_security.py",
+      "tests/test_parser_torture_campaign.py",
+      "tests/test_parse_resilience.py",
+      "tests/test_rtl_analysis.py"
+    ],
+    "tests_passed": 65,
+    "tests_failed": 0,
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "git_diff_check": "passed"
+  },
+  "real_repository_validation": {
+    "parser_stress_repositories_attempted": 0,
+    "parser_stress_repositories_completed": 0,
+    "repeat_runs": 0,
+    "status": "pending"
+  },
+  "campaign_classification": "pending_real_repository_validation"
+}
