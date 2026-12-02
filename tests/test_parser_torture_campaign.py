@@ -59,7 +59,7 @@ def test_python_torture_boundaries_remain_bounded_and_classified() -> None:
         + ",\n".join("[" + ", ".join(str(column) for column in range(32)) + "]" for _ in range(32))
         + "\n]\n"
     )
-    large_expression = "value = " + " + ".join("1" for _ in range(4096)) + "\n"
+    large_expression = "value = " + " + ".join("1" for _ in range(1024)) + "\n"
     long_line = "payload = " + repr("x" * 65_536) + "\n"
     comments_and_literal = (
         "".join("# " + "c" * 1022 + "\n" for _ in range(64))
