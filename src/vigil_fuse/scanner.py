@@ -41,6 +41,7 @@ from .model import (
     HardwareInventory,
     NetlistInventory,
     RTLAnalysis,
+    RuleFact,
     ScanResult,
     SourceFile,
 )
@@ -55,6 +56,8 @@ from .rule_execution import (
     IsolatedRuleExecutor,
     validate_rule_timeout,
 )
+from .rule_packs.catalog import load_rule_packs
+from .rule_packs.engine import RulePackEngine
 from .rules.base import is_kconfig_input_path
 from .rules.registry import RULES
 from .target_labels import report_target_label
@@ -365,6 +368,7 @@ def scan(
     compile_commands: str | Path | None = None,
     hardware_bom: str | Path | None = None,
     hardware_netlist: str | Path | None = None,
+    rule_packs: tuple[str | Path, ...] = (),
     target_label: str | None = None,
     max_discovered_paths: int = MAX_DISCOVERED_PATHS,
     max_discovered_directories: int = MAX_DISCOVERED_DIRECTORIES,
@@ -390,6 +394,11 @@ def scan(
         raise ValueError("SBOM input must be a single file")
     if firmware_image and sbom_input:
         raise ValueError("A target cannot be both a firmware image and an SBOM")
+    if rule_packs and (firmware_image or sbom_input):
+        raise ValueError(
+            "--rule-pack applies to source and configuration files, not firmware or SBOM input"
+        )
+    loaded_rule_packs = load_rule_packs(rule_packs)
     if (
         platformio_config is not None
         or platformio_environments
@@ -546,15 +555,45 @@ def scan(
                     detail=dependency_status.detail,
                     analyzer=dependency_status.name,
                 )
-    available = tuple(rule.id for rule in RULES)
+    external_rule_ids = tuple(
+        f"{pack.pack_id}/{rule_id}" for pack in loaded_rule_packs for rule_id in pack.rule_ids
+    )
+    available = (*tuple(rule.id for rule in RULES), *external_rule_ids)
     unknown_rules = set(disabled_rules) - set(available)
     if unknown_rules:
         raise ValueError(f"Unknown rule IDs: {', '.join(sorted(unknown_rules))}")
     enabled_rules = tuple(rule for rule in RULES if rule.id not in disabled_rules)
+    enabled_external_rule_ids = tuple(
+        rule_id for rule_id in external_rule_ids if rule_id not in disabled_rules
+    )
     started_at = _timestamp()
     scan_deadline = time.monotonic() + max_scan_seconds
+    rule_pack_engine = (
+        RulePackEngine(
+            loaded_rule_packs,
+            deadline=scan_deadline,
+            disabled_rule_ids=disabled_rules,
+        )
+        if loaded_rule_packs
+        else None
+    )
 
     base = requested
+
+    def rule_pack_selects_candidate(path: Path) -> bool:
+        if rule_pack_engine is None:
+            return False
+        display_path = _display_path(path, base)
+        replaces_project_esp_config = (
+            profile == "esp-idf"
+            and build_dir is not None
+            and bool(generated_config_sources)
+            and is_kconfig_input_path(display_path)
+        )
+        return not replaces_project_esp_config and rule_pack_engine.has_selected_fact_rule_for_path(
+            display_path
+        )
+
     manifest = hashlib.sha256()
     sbom_too_large = sbom_input and requested.stat().st_size > MAX_SBOM_DETECTION_BYTES
     hardware_items: list[HardwareArtifact] = []
@@ -736,6 +775,12 @@ def scan(
                 coverage_status=netlist_inventory.status,
             )
     findings: list[Finding] = []
+    rule_pack_facts: list[RuleFact] = []
+    rule_pack_findings: list[Finding] = []
+    rule_pack_fact_rules_evaluated = 0
+    rule_pack_composites_evaluated = 0
+    rule_pack_context_incomplete = False
+    rule_pack_skipped_selected_input = False
     skipped: Counter[str] = Counter()
     if sbom_too_large:
         skipped["sbom_too_large"] += 1
@@ -784,6 +829,9 @@ def scan(
             remaining_files = len(candidates) - index
             if time.monotonic() >= scan_deadline:
                 skipped["scan_time_limit"] += remaining_files
+                rule_pack_skipped_selected_input = rule_pack_skipped_selected_input or any(
+                    rule_pack_selects_candidate(candidate) for candidate in candidates[index:]
+                )
                 limits_reached.add("scan-time")
                 _manifest_skipped_paths(manifest, candidates[index:], base, "scan_time_limit")
                 break
@@ -795,10 +843,16 @@ def scan(
             display_path = _display_path(path, base)
             if file_size is not None and file_size > max_file_bytes:
                 skipped["too_large"] += 1
+                rule_pack_skipped_selected_input = (
+                    rule_pack_skipped_selected_input or rule_pack_selects_candidate(path)
+                )
                 manifest.update(f"{display_path}\0skip:too_large\n".encode("utf-8"))
                 continue
             if file_size is not None and file_size > remaining_total_bytes:
                 skipped["total_source_bytes_limit"] += remaining_files
+                rule_pack_skipped_selected_input = rule_pack_skipped_selected_input or any(
+                    rule_pack_selects_candidate(candidate) for candidate in candidates[index:]
+                )
                 limits_reached.add("total-source-bytes")
                 _manifest_skipped_paths(
                     manifest, candidates[index:], base, "total_source_bytes_limit"
@@ -806,6 +860,9 @@ def scan(
                 break
             if remaining_total_bytes <= 0:
                 skipped["total_source_bytes_limit"] += remaining_files
+                rule_pack_skipped_selected_input = rule_pack_skipped_selected_input or any(
+                    rule_pack_selects_candidate(candidate) for candidate in candidates[index:]
+                )
                 limits_reached.add("total-source-bytes")
                 _manifest_skipped_paths(
                     manifest, candidates[index:], base, "total_source_bytes_limit"
@@ -819,6 +876,9 @@ def scan(
             files_scanned_bytes += bytes_read
             if files_scanned_bytes > max_source_bytes:
                 skipped["total_source_bytes_limit"] += remaining_files
+                rule_pack_skipped_selected_input = rule_pack_skipped_selected_input or any(
+                    rule_pack_selects_candidate(candidate) for candidate in candidates[index:]
+                )
                 limits_reached.add("total-source-bytes")
                 _manifest_skipped_paths(
                     manifest, candidates[index:], base, "total_source_bytes_limit"
@@ -826,6 +886,9 @@ def scan(
                 break
             if source is None:
                 skipped[reason or "read_error"] += 1
+                rule_pack_skipped_selected_input = (
+                    rule_pack_skipped_selected_input or rule_pack_selects_candidate(path)
+                )
                 manifest.update(f"{display_path}\0skip:{reason}\n".encode("utf-8"))
                 continue
             if source.encoding != "utf-8":
@@ -834,6 +897,18 @@ def scan(
                     encoding_fallback_files.append(source.path)
             files_scanned += 1
             manifest.update(f"{source.path}\0{source.sha256}\n".encode("utf-8"))
+            replaces_project_esp_config = (
+                profile == "esp-idf"
+                and build_dir is not None
+                and bool(generated_config_sources)
+                and is_kconfig_input_path(source.path)
+            )
+            if rule_pack_engine is not None and not replaces_project_esp_config:
+                pack_result = rule_pack_engine.evaluate_source(source)
+                rule_pack_facts.extend(pack_result.facts)
+                rule_pack_findings.extend(pack_result.findings)
+                rule_pack_fact_rules_evaluated += pack_result.evaluated_fact_rules
+                rule_pack_composites_evaluated += pack_result.evaluated_composites
             if Path(source.path).suffix.casefold() in RTL_SUFFIXES | {".ys"}:
                 rtl_sources.append(source)
             generated_esp_config_selected = profile == "esp-idf" and bool(generated_config_sources)
@@ -925,9 +1000,16 @@ def scan(
                 for rule in enabled_rules
                 if rule.id in platform_rule_ids and rule.id not in disabled_after_error
             )
-            for source in generated_config_sources:
+            for index, source in enumerate(generated_config_sources):
                 if time.monotonic() >= scan_deadline:
                     limits_reached.add("scan-time")
+                    rule_pack_context_incomplete = bool(
+                        rule_pack_engine
+                        and any(
+                            rule_pack_engine.has_selected_fact_rule_for_path(pending.path)
+                            for pending in generated_config_sources[index:]
+                        )
+                    )
                     for rule in enabled_platform_rules:
                         if rule.id in disabled_after_error:
                             continue
@@ -936,6 +1018,12 @@ def scan(
                         )
                     break
                 manifest.update(f"build-context:{source.path}\0{source.sha256}\n".encode("utf-8"))
+                if rule_pack_engine is not None:
+                    pack_result = rule_pack_engine.evaluate_source(source)
+                    rule_pack_facts.extend(pack_result.facts)
+                    rule_pack_findings.extend(pack_result.findings)
+                    rule_pack_fact_rules_evaluated += pack_result.evaluated_fact_rules
+                    rule_pack_composites_evaluated += pack_result.evaluated_composites
                 active_platform_rules = tuple(
                     rule for rule in enabled_platform_rules if rule.id not in disabled_after_error
                 )
@@ -964,12 +1052,26 @@ def scan(
                     disabled_after_error.add(rule_id)
                 if execution.scan_deadline_reached:
                     limits_reached.add("scan-time")
+                    rule_pack_context_incomplete = bool(
+                        rule_pack_engine
+                        and any(
+                            rule_pack_engine.has_selected_fact_rule_for_path(pending.path)
+                            for pending in generated_config_sources[index + 1 :]
+                        )
+                    )
                     for rule_id in execution.unfinished_rule_ids:
                         rule_incomplete.setdefault(
                             rule_id, "Not completed before the scan-wide time limit."
                         )
                     break
         elif build_dir is not None:
+            rule_pack_context_incomplete = bool(
+                rule_pack_engine
+                and any(
+                    rule_pack_engine.has_selected_fact_rule_for_path(source.path)
+                    for source in generated_config_sources
+                )
+            )
             platform_rule_ids = {"FUSE006", "FUSE007"} if profile == "esp-idf" else set()
             for rule_id in platform_rule_ids:
                 if rule_id in {rule.id for rule in enabled_rules}:
@@ -980,7 +1082,11 @@ def scan(
     finally:
         rule_executor.close()
 
+    if rule_pack_engine is not None and rule_pack_engine.limited:
+        limits_reached.add("rule-pack-budget")
     native_findings_count = len(findings)
+    native_limits_reached = limits_reached - {"rule-pack-budget"}
+    findings.extend(rule_pack_findings)
     for rule_id, count in rule_input_errors.items():
         rule_incomplete.setdefault(
             rule_id,
@@ -1034,11 +1140,11 @@ def scan(
         )
     )
     native_partial = not firmware_image and bool(
-        limits_reached or skipped or rule_timeouts or rule_incomplete or rule_errors
+        native_limits_reached or skipped or rule_timeouts or rule_incomplete or rule_errors
     )
     native_detail = (
         "Native scan hit one or more resource limits; review coverage details."
-        if limits_reached
+        if native_limits_reached
         else "One or more selected files were skipped; review coverage details."
         if skipped
         else "One or more isolated rules timed out or failed; review per-rule analyzer statuses."
@@ -1102,7 +1208,7 @@ def scan(
                 rule_status = "partial"
                 detail = rule_incomplete[rule_id]
             elif rule_runs[rule_id]:
-                rule_status = "partial" if limits_reached or skipped else "completed"
+                rule_status = "partial" if native_limits_reached or skipped else "completed"
                 detail = f"Evaluated {rule_runs[rule_id]} selected input(s)."
                 if rule_prefilter_skips[rule_id]:
                     detail += (
@@ -1157,6 +1263,45 @@ def scan(
                     parse_coverage=parse_coverage,
                 ),
             )
+    if rule_pack_engine is not None:
+        pack_evaluations = rule_pack_fact_rules_evaluated + rule_pack_composites_evaluated
+        rule_pack_partial = bool(
+            rule_pack_engine.limited
+            or not discovery_complete
+            or rule_pack_skipped_selected_input
+            or rule_pack_context_incomplete
+        )
+        rule_pack_status: _AnalyzerStatusValue = (
+            "partial" if rule_pack_partial else "completed" if pack_evaluations else "skipped"
+        )
+        rule_pack_detail = (
+            f"Evaluated {rule_pack_fact_rules_evaluated} fact-rule/file selection(s) and "
+            f"{rule_pack_composites_evaluated} composite(s); recorded {len(rule_pack_facts)} "
+            f"fact(s) and {len(rule_pack_findings)} finding(s)."
+        )
+        if rule_pack_engine.limitations:
+            rule_pack_detail += " " + " ".join(rule_pack_engine.limitations)
+        if rule_pack_context_incomplete:
+            rule_pack_detail += " Selected build-context inputs matching selected pack rules were not fully evaluated."
+        elif not rule_pack_engine.limitations and rule_pack_status == "partial":
+            rule_pack_detail += " Discovery or selected source-file processing was incomplete."
+        elif rule_pack_status == "skipped":
+            rule_pack_detail += " No selected file matched the supported path scope, or all pack rules were disabled."
+        pack_configuration = "\n".join(
+            f"{pack.pack_id}\0{pack.pack_version}\0{pack.sha256}\0{pack.source_kind}"
+            for pack in loaded_rule_packs
+        ).encode("utf-8")
+        analyzer_status = (
+            *analyzer_status,
+            AnalyzerStatus(
+                name="fuse-rule-packs",
+                status=rule_pack_status,
+                version="1.0.0",
+                detail=rule_pack_detail,
+                findings=len(rule_pack_findings),
+                configuration_sha256=hashlib.sha256(pack_configuration).hexdigest(),
+            ),
+        )
     if dependency_status is not None:
         analyzer_status = (*analyzer_status, dependency_status)
     if hardening_status is not None:
@@ -1281,7 +1426,7 @@ def scan(
         files_scanned=files_scanned,
         files_skipped_by_reason=dict(sorted(skipped.items())),
         rules_available=available,
-        rules_enabled=tuple(rule.id for rule in enabled_rules),
+        rules_enabled=(*tuple(rule.id for rule in enabled_rules), *enabled_external_rule_ids),
         analyzers=analyzer_status,
         findings=tuple(findings),
         unsupported_file_types=unsupported_file_types,
@@ -1305,6 +1450,13 @@ def scan(
         encoding_fallback_files=tuple(encoding_fallback_files),
         target_label=shareable_target,
         project_identity=project_identity,
+        rule_packs=tuple(pack.provenance for pack in loaded_rule_packs),
+        facts=tuple(
+            sorted(
+                rule_pack_facts,
+                key=lambda fact: (fact.file.casefold(), fact.line, fact.fact_type, fact.id),
+            )
+        ),
     )
     if event_tracker is not None:
         native_status = next(

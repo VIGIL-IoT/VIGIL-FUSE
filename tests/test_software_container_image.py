@@ -164,7 +164,7 @@ def test_container_image_cli_reports_lane_and_redacts_image_reference(tmp_path: 
 
     assert run.called
     report = json.loads((output / "findings.json").read_text(encoding="utf-8"))
-    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.16.schema.json"
+    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.17.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(report)
     assert report["software_security"]["lanes"]["container_image"] == "completed"

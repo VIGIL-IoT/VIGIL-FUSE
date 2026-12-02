@@ -72,7 +72,7 @@ version = { attr = "vigil_fuse.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-vigil_fuse = ["hardware_advisories.json", "schemas/*.json", "resources/ghidra/*.java", "policies/*.rego", "setup/*.json", "resources/powershell/*.ps1", "resources/powershell/*.psm1", "resources/*.cff", "resources/*.py", "support-matrix.json"]
+vigil_fuse = ["hardware_advisories.json", "schemas/*.json", "resources/ghidra/*.java", "policies/*.rego", "setup/*.json", "resources/powershell/*.ps1", "resources/powershell/*.psm1", "resources/*.cff", "resources/*.py", "support-matrix.json", "rule_packs/packs/*.toml", "rule_packs/fixtures/esp-idf-core/manifest.toml", "rule_packs/fixtures/esp-idf-core/*/*"]
 
 [tool.ruff]
 target-version = "py311"
@@ -87,6 +87,7 @@ python_version = "3.11"
 files = [
   "src/vigil_fuse",
   "scripts/benchmark_scan.py",
+  "scripts/benchmark_rule_pack_engine.py",
   "scripts/generate_language_composition.py",
   "scripts/benchmark_repository_cohort.py",
   "scripts/prepare_repository_benchmark_cohort.py",

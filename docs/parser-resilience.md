@@ -22,7 +22,7 @@ Schema 1.16 adds optional `coverage.analyzers[].parse_coverage`. The counts part
 
 Each analyzer retains at most 20 sorted diagnostics, and each file-level result at most 8. Paths are scan-root-relative and sanitized; absolute drive paths are reduced to a placeholder and basename. Diagnostics contain a bounded parser name, state, reason category, error count, and optional location/recovery count. No arbitrary exception message or target source content is included. Text, JSON, SARIF, provenance, and GUI coverage views expose the aggregate. Parse coverage is kept outside the provenance configuration hash because it describes scan results, not configuration.
 
-Schema 1.15 and earlier remain available. Baseline, reasoning, GUI, and applicability readers accept the canonical 1.16 lineage while continuing to reject the ambiguous noncanonical 1.14 lineage. Schema 1.15 itself is unchanged.
+Schema 1.16 and earlier remain available. Baseline, reasoning, GUI, and applicability readers accept the canonical 1.17 lineage while continuing to reject the ambiguous noncanonical 1.14 lineage. Earlier schemas remain unchanged.
 
 ## Current parser boundaries
 

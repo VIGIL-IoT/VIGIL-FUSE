@@ -43,7 +43,15 @@ def redact_sensitive_text(value: str) -> str:
 def load_report(raw: bytes) -> dict[str, Any]:
     """Check the canonical report boundary; never accept TXT, SARIF, PDF or context JSON."""
     report = strict_json(raw, MAX_REPORT_BYTES)
-    if report.get("schema_version") not in ("1.11", "1.12", "1.13", "1.14", "1.15", "1.16"):
+    if report.get("schema_version") not in (
+        "1.11",
+        "1.12",
+        "1.13",
+        "1.14",
+        "1.15",
+        "1.16",
+        "1.17",
+    ):
         raise ValueError("Unsupported canonical FUSE report schema")
     require_canonical_report(report)
     if not isinstance(report.get("tool"), dict) or report["tool"].get("name") != "FUSE":

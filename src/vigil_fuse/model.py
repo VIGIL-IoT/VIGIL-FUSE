@@ -408,6 +408,111 @@ class CodeFlowLocation:
 
 
 @dataclass(frozen=True)
+class RulePackProvenance:
+    pack_id: str
+    pack_version: str
+    sha256: str
+    source_kind: Literal["fuse-bundled", "external-local"]
+    publisher_category_claim: Literal["fuse-official", "third-party", "local-user"]
+    publisher_category_status: Literal["bundled", "unverified"]
+    claimed_maintainer: str
+    fact_rule_count: int
+    composite_rule_count: int
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "pack_id": self.pack_id,
+            "pack_version": self.pack_version,
+            "sha256": self.sha256,
+            "source_kind": self.source_kind,
+            "publisher_category_claim": self.publisher_category_claim,
+            "publisher_category_status": self.publisher_category_status,
+            "claimed_maintainer": self.claimed_maintainer,
+            "fact_rule_count": self.fact_rule_count,
+            "composite_rule_count": self.composite_rule_count,
+        }
+
+
+@dataclass(frozen=True)
+class RuleProvenance:
+    pack_id: str
+    pack_version: str
+    pack_sha256: str
+    source_kind: Literal["fuse-bundled", "external-local"]
+    publisher_category_claim: Literal["fuse-official", "third-party", "local-user"]
+    publisher_category_status: Literal["bundled", "unverified"]
+    rule_id: str
+    rule_version: str
+    detector: str
+    maturity: str
+    claimed_maturity: str
+    maturity_basis: Literal["bundled-synthetic-fixtures", "unverified-pack-claim"]
+    claimed_maintainer: str
+    scope: str | None = None
+    required_facts: tuple[str, ...] = ()
+    observed_fact_ids: tuple[str, ...] = ()
+    unknown_fact_types: tuple[str, ...] = ()
+    evaluation_reason: str | None = None
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "pack_id": self.pack_id,
+            "pack_version": self.pack_version,
+            "pack_sha256": self.pack_sha256,
+            "source_kind": self.source_kind,
+            "publisher_category_claim": self.publisher_category_claim,
+            "publisher_category_status": self.publisher_category_status,
+            "rule_id": self.rule_id,
+            "rule_version": self.rule_version,
+            "detector": self.detector,
+            "maturity": self.maturity,
+            "claimed_maturity": self.claimed_maturity,
+            "maturity_basis": self.maturity_basis,
+            "claimed_maintainer": self.claimed_maintainer,
+            **({"scope": self.scope} if self.scope is not None else {}),
+            "required_facts": list(self.required_facts),
+            "observed_fact_ids": list(self.observed_fact_ids),
+            "unknown_fact_types": list(self.unknown_fact_types),
+            **(
+                {"evaluation_reason": self.evaluation_reason}
+                if self.evaluation_reason is not None
+                else {}
+            ),
+        }
+
+
+@dataclass(frozen=True)
+class RuleFact:
+    id: str
+    fact_type: str
+    state: Literal["true", "false", "unknown"]
+    file: str
+    line: int
+    source_sha256: str
+    parser: str
+    configuration_source: Literal["project-config", "selected-build-config"]
+    applicability: Applicability
+    analyzer: str
+    observation: str
+    rule_provenance: RuleProvenance
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "id": self.id,
+            "fact_type": self.fact_type,
+            "state": self.state,
+            "location": {"file": self.file, "line": self.line},
+            "source_sha256": self.source_sha256,
+            "parser": self.parser,
+            "configuration_source": self.configuration_source,
+            "applicability": self.applicability,
+            "analyzer": self.analyzer,
+            "observation": self.observation,
+            "rule_provenance": self.rule_provenance.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
 class Finding:
     id: str
     fingerprint: str
@@ -442,6 +547,7 @@ class Finding:
     correlation_group: str | None = None
     precision: str | None = None
     code_flow: tuple[tuple[CodeFlowLocation, ...], ...] = ()
+    rule_provenance: RuleProvenance | None = None
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -487,6 +593,7 @@ class Finding:
             **({"external_severity": self.external_severity} if self.external_severity else {}),
             **({"correlation_group": self.correlation_group} if self.correlation_group else {}),
             **({"precision": self.precision} if self.precision else {}),
+            **({"rule_provenance": self.rule_provenance.to_dict()} if self.rule_provenance else {}),
             **(
                 {
                     "code_flow": [
@@ -556,6 +663,8 @@ class ScanResult:
     package_inventory_status: str = "not-requested"
     target_label: str | None = None
     project_identity: ProjectIdentity = field(default_factory=ProjectIdentity)
+    rule_packs: tuple[RulePackProvenance, ...] = ()
+    facts: tuple[RuleFact, ...] = ()
 
     @property
     def files_skipped(self) -> int:

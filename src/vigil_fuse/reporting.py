@@ -40,6 +40,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
             "started_at": result.started_at,
             "completed_at": result.completed_at,
             "input_manifest_sha256": result.input_manifest_sha256,
+            "rule_packs": [item.to_dict() for item in result.rule_packs],
         },
         "summary": {
             "files_discovered": result.files_discovered,
@@ -96,6 +97,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
         "project_identity": result.project_identity.to_report_dict(),
         "project_inventory": result.project_identity.inventory,
         "software_security": software_summary(result),
+        "facts": [fact.to_dict() for fact in result.facts],
         "hardware_inventory": {
             "scope": result.hardware_inventory.scope,
             "complete": result.hardware_inventory.complete,

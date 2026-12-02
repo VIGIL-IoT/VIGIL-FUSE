@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/schemas/rule-pack-1.0.schema.json",
+  "title": "FUSE Declarative Rule Pack 1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pack_id",
+    "pack_version",
+    "name",
+    "description",
+    "domain",
+    "license",
+    "maintainer",
+    "publisher_category_claim",
+    "references",
+    "facts",
+    "composites"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "pack_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,63}$" },
+    "pack_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$", "maxLength": 64 },
+    "name": { "$ref": "#/$defs/name" },
+    "description": { "$ref": "#/$defs/text" },
+    "domain": { "$ref": "#/$defs/shortText" },
+    "license": { "$ref": "#/$defs/shortText" },
+    "maintainer": { "$ref": "#/$defs/shortText" },
+    "publisher_category_claim": { "enum": ["fuse-official", "third-party", "local-user"] },
+    "references": { "$ref": "#/$defs/references" },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/fact" }
+    },
+    "composites": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/composite" }
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "references": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 9, "maxLength": 2048, "format": "uri", "pattern": "^https://[^/@\\s?#]+(?:[/?#][^\\s]*)?$" }
+    },
+    "maturity": {
+      "enum": ["EXPERIMENTAL", "VALIDATED_SYNTHETIC", "VALIDATED_HISTORICAL", "FIELD_REVIEWED", "STABLE"]
+    },
+    "fact": {
+      "type": "object",
+      "required": ["rule_id", "rule_version", "fact_type", "key", "paths", "maturity", "description", "references"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{0,63}$" },
+        "rule_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$", "maxLength": 64 },
+        "fact_type": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$" },
+        "key": { "type": "string", "pattern": "^CONFIG_[A-Z0-9_]{1,120}$" },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[/]$)[A-Za-z0-9._*/-]{1,128}$" }
+        },
+        "maturity": { "$ref": "#/$defs/maturity" },
+        "description": { "$ref": "#/$defs/text" },
+        "references": { "$ref": "#/$defs/references" }
+      },
+      "additionalProperties": false
+    },
+    "predicate": {
+      "type": "object",
+      "required": ["fact_type", "state"],
+      "properties": {
+        "fact_type": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$" },
+        "state": { "enum": ["true", "false"] }
+      },
+      "additionalProperties": false
+    },
+    "expression": {
+      "oneOf": [
+        { "$ref": "#/$defs/predicate" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "properties": {
+            "not": { "$ref": "#/$defs/expression" },
+            "all_of": { "$ref": "#/$defs/children" },
+            "any_of": { "$ref": "#/$defs/children" },
+            "none_of": { "$ref": "#/$defs/children" },
+            "count_at_least": { "$ref": "#/$defs/countAtLeast" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "children": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/expression" }
+    },
+    "countAtLeast": {
+      "type": "object",
+      "required": ["count", "of"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "of": { "$ref": "#/$defs/children" }
+      },
+      "additionalProperties": false
+    },
+    "composite": {
+      "type": "object",
+      "required": ["rule_id", "rule_version", "title", "description", "severity", "confidence", "category", "potential_impact", "remediation", "references", "maturity", "scope", "expression"],
+      "properties": {
+        "rule_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{0,63}$" },
+        "rule_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "description": { "$ref": "#/$defs/text" },
+        "severity": { "enum": ["critical", "high", "medium", "low", "info", "unknown"] },
+        "confidence": { "enum": ["high", "medium", "low"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "potential_impact": { "$ref": "#/$defs/text" },
+        "remediation": { "$ref": "#/$defs/text" },
+        "references": { "$ref": "#/$defs/references" },
+        "maturity": { "$ref": "#/$defs/maturity" },
+        "scope": { "const": "same_file" },
+        "expression": { "$ref": "#/$defs/expression" },
+        "cwe": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^CWE-[0-9]{1,5}$" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
