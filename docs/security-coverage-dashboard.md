@@ -5,7 +5,7 @@ Synthetic and controlled fixtures only. This is engineering telemetry, not a fie
 
 | Cases | Pass | Fail | False positive | False negative | Abstain | Unsupported | Not analyzed | Partial |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 71 | 58 | 0 | 0 | 0 | 12 | 1 | 0 | 51 |
+| 76 | 58 | 0 | 0 | 0 | 17 | 1 | 0 | 56 |
 
 | Class | Status | Maturity | Cases | Pass | Fail | Abstain |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -39,8 +39,8 @@ Synthetic and controlled fixtures only. This is engineering telemetry, not a fie
 | xxe | NOT_SUPPORTED | 0 | 0 | 0 | 0 | 0 |
 | authorization_logic | NOT_SUPPORTED | 0 | 0 | 0 | 0 | 0 |
 | runtime_exploitability | REQUIRES_RUNTIME_EVIDENCE | 0 | 0 | 0 | 0 | 0 |
-| matlab_command_injection | PARTIAL | 1 | 24 | 17 | 0 | 7 |
-| matlab_dynamic_code_evaluation | PARTIAL | 1 | 18 | 13 | 0 | 5 |
+| matlab_command_injection | PARTIAL | 1 | 27 | 17 | 0 | 10 |
+| matlab_dynamic_code_evaluation | PARTIAL | 1 | 20 | 13 | 0 | 7 |
 
 ## Coverage changes
 No previous coverage snapshot was supplied; changes remain unknown.

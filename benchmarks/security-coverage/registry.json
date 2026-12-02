@@ -954,7 +954,8 @@
         "Caller-supplied or project-shadowed sink names are not resolved to built-ins; tracked or caller-unknown values through these calls remain PARTIAL.",
         "Parameterized anonymous returns are not specialized with caller arguments; relevant flows remain PARTIAL.",
         "Unknown helper calls do not inherit a relevant passed function handle identity; affected return or invocation paths remain partial.",
-        "Caller-supplied callbacks and unmodeled local or external function returns remain contextual when they reach a supported sink; coverage is partial, and passed callback identity is not inferred."
+        "Caller-supplied callbacks and unmodeled local or external function returns remain contextual when they reach a supported sink; coverage is partial, and passed callback identity is not inferred.",
+        "Direct calls through a caller-supplied callback with tainted or contextual arguments remain unresolved; coverage is partial and callback identity is not inferred."
       ],
       "positive_fixtures": [
         "mat001-anonymous-capture.m",
@@ -988,7 +989,10 @@
         "mat001-unknown-callback-return.m",
         "mat001-caller-callback-return.m",
         "mat001-interprocedural-return.m",
-        "mat001-unknown-external-return.m"
+        "mat001-unknown-external-return.m",
+        "mat001-shadowed-call-return.m",
+        "mat001-shadowed-sink-parameter.m",
+        "mat001-contextual-callback.m"
       ],
       "benchmark_cases": [
         "matlab_command_input_positive",
@@ -1014,7 +1018,10 @@
         "matlab_command_unknown_callback_return_abstains",
         "matlab_command_caller_callback_return_abstains",
         "matlab_command_interprocedural_return_abstains",
-        "matlab_command_unknown_external_return_abstains"
+        "matlab_command_unknown_external_return_abstains",
+        "matlab_command_shadowed_sink_return_abstains",
+        "matlab_command_shadowed_sink_parameter_abstains",
+        "matlab_command_contextual_callback_abstains"
       ],
       "maturity_level": 1,
       "maturity_basis": "Bounded Tree-sitter flow with controlled source, sink, alias, conversion, caller-unknown parameter, allowlist, and shadowing fixtures."
@@ -1047,7 +1054,8 @@
         "Caller-supplied or project-shadowed sink names are not resolved to built-ins; tracked or caller-unknown values through these calls remain PARTIAL.",
         "Parameterized anonymous returns are not specialized with caller arguments; relevant flows remain PARTIAL.",
         "Unknown helper calls do not inherit a relevant passed function handle identity; affected return or invocation paths remain partial.",
-        "Caller-supplied callbacks and unmodeled local or external function returns remain contextual when they reach a supported sink; coverage is partial, and passed callback identity is not inferred."
+        "Caller-supplied callbacks and unmodeled local or external function returns remain contextual when they reach a supported sink; coverage is partial, and passed callback identity is not inferred.",
+        "Direct calls through a caller-supplied callback with tainted or contextual arguments remain unresolved; coverage is partial and callback identity is not inferred."
       ],
       "positive_fixtures": [
         "mat002-concatenated-eval.m",
@@ -1072,7 +1080,9 @@
         "mat002-string-negative.m",
         "mat002-caller-callback-return.m",
         "mat002-interprocedural-return.m",
-        "mat002-unknown-external-return.m"
+        "mat002-unknown-external-return.m",
+        "mat002-shadowed-call-return.m",
+        "mat002-shadowed-sink-parameter.m"
       ],
       "benchmark_cases": [
         "matlab_evalin_input_positive",
@@ -1092,7 +1102,9 @@
         "matlab_eval_shadowed_callable_abstains",
         "matlab_eval_caller_callback_return_abstains",
         "matlab_eval_interprocedural_return_abstains",
-        "matlab_eval_unknown_external_return_abstains"
+        "matlab_eval_unknown_external_return_abstains",
+        "matlab_eval_shadowed_sink_return_abstains",
+        "matlab_eval_shadowed_sink_parameter_abstains"
       ],
       "maturity_level": 1,
       "maturity_basis": "Bounded Tree-sitter flow with controlled tainted, constant, unrelated-source, and caller-unknown context controls."

@@ -405,6 +405,8 @@ def _evaluate(
             )
 
         if call_name in environment and environment[call_name].contextual:
+            if any(value.tainted or value.contextual for value in values):
+                limitations.add("unsupported-syntax")
             flow = _combine((*values, environment[call_name]), f"{call_name}()@{line}")
             return _FlowValue(
                 flow.origin_function,
@@ -422,7 +424,13 @@ def _evaluate(
                 flow = values[sink_index]
                 if flow.tainted or flow.contextual:
                     limitations.add("unsupported-syntax")
-            return _combine(values, f"{call_name}()@{line}")
+            flow = _combine(values, f"{call_name}()@{line}")
+            return _FlowValue(
+                flow.origin_function,
+                flow.origin_line,
+                flow.trace or (f"shadowed-call-return:{call_name}@{line}",),
+                contextual=True,
+            )
 
         if sink_index is not None and call_name not in shadowed:
             _record_sink_call(call_name, values, line, rule, source, findings, limitations)

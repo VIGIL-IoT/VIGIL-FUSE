@@ -11,7 +11,12 @@
     "matlab_command_interprocedural_return_abstains",
     "matlab_eval_interprocedural_return_abstains",
     "matlab_command_unknown_external_return_abstains",
-    "matlab_eval_unknown_external_return_abstains"
+    "matlab_eval_unknown_external_return_abstains",
+    "matlab_command_shadowed_sink_return_abstains",
+    "matlab_eval_shadowed_sink_return_abstains",
+    "matlab_command_shadowed_sink_parameter_abstains",
+    "matlab_eval_shadowed_sink_parameter_abstains",
+    "matlab_command_contextual_callback_abstains"
   ],
   "cases": [
     {
@@ -1838,6 +1843,121 @@
       "observed_rule_ids": [],
       "observed_signal": "no_finding",
       "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_shadowed_sink_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-sink return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_sink_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-sink return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_shadowed_sink_parameter_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_sink_parameter_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_contextual_callback_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
     }
   ],
   "classes": [
@@ -2112,8 +2232,8 @@
       "status": "REQUIRES_RUNTIME_EVIDENCE"
     },
     {
-      "abstained": 7,
-      "case_count": 24,
+      "abstained": 10,
+      "case_count": 27,
       "coverage_id": "matlab_command_injection",
       "failed": 0,
       "maturity_level": 1,
@@ -2121,8 +2241,8 @@
       "status": "PARTIAL"
     },
     {
-      "abstained": 5,
-      "case_count": 18,
+      "abstained": 7,
+      "case_count": 20,
       "coverage_id": "matlab_dynamic_code_evaluation",
       "failed": 0,
       "maturity_level": 1,
@@ -2142,7 +2262,7 @@
     "nvidia_style_synthetic_host_test_literal"
   ],
   "dataset_id": "fuse-controlled-coverage-v1",
-  "dataset_sha256": "52827941e15ecf214a501ea9cefb4c2da232afc95e999390848a2bc9027be0bd",
+  "dataset_sha256": "5d56afdf85136abefd533f08023fc75eda5ec76ccb9224985afc1ca063718023",
   "evaluation_scope": "native deterministic rules over bounded controlled source fixtures only",
   "false_negative_case_ids": [],
   "false_positive_case_ids": [],
@@ -2199,10 +2319,15 @@
     "matlab_command_interprocedural_return_abstains",
     "matlab_eval_interprocedural_return_abstains",
     "matlab_command_unknown_external_return_abstains",
-    "matlab_eval_unknown_external_return_abstains"
+    "matlab_eval_unknown_external_return_abstains",
+    "matlab_command_shadowed_sink_return_abstains",
+    "matlab_eval_shadowed_sink_return_abstains",
+    "matlab_command_shadowed_sink_parameter_abstains",
+    "matlab_eval_shadowed_sink_parameter_abstains",
+    "matlab_command_contextual_callback_abstains"
   ],
   "registry_schema": "security_coverage_registry_v1",
-  "registry_sha256": "6a9d99469a5ca82ef7bf4406e9f88d30f71e546a4537983cee4d8408309a10de",
+  "registry_sha256": "d6ec4d471a3b1debd545a199c14ce9bd5f69f7f5e97c2dbb224bd7e60eb91bcf",
   "rule_versions": {
     "FUSE-MAT-001": "1.0.0",
     "FUSE-MAT-002": "1.0.0",
@@ -2221,13 +2346,13 @@
   },
   "schema_version": "security_coverage_report_v1",
   "summary": {
-    "abstentions": 12,
-    "case_count": 71,
+    "abstentions": 17,
+    "case_count": 76,
     "failed": 0,
     "false_negatives": 0,
     "false_positives": 0,
     "not_analyzed_cases": 0,
-    "partial_cases": 51,
+    "partial_cases": 56,
     "passed": 58,
     "unsupported_cases": 1
   },

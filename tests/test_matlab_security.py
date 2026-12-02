@@ -389,6 +389,41 @@ def test_matlab_unknown_external_return_to_sink_is_partial(rule, fixture: str) -
     assert result.findings == ()
 
 
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-shadowed-call-return.m"),
+        (MAT002, "mat002-shadowed-call-return.m"),
+    ],
+)
+def test_matlab_shadowed_sink_return_to_sink_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+@pytest.mark.parametrize(
+    ("rule", "fixture"),
+    [
+        (MAT001, "mat001-shadowed-sink-parameter.m"),
+        (MAT002, "mat002-shadowed-sink-parameter.m"),
+    ],
+)
+def test_matlab_shadowed_sink_parameter_call_is_partial(rule, fixture: str) -> None:
+    result = rule.scan(_source(fixture))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
+def test_matlab_contextual_callback_call_is_partial() -> None:
+    result = MAT001.scan(_source("mat001-contextual-callback.m"))
+
+    assert result.parse_result.status == "partial"
+    assert result.findings == ()
+
+
 def test_matlab_direct_anonymous_function_call_with_input_tracks_flow() -> None:
     source = SourceFile(
         path="anonymous-direct-call.m",

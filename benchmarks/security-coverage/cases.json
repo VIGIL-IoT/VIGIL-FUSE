@@ -1557,6 +1557,111 @@
       "ground_truth_provenance": "controlled synthetic MATLAB unknown external return fixture",
       "ground_truth_confidence": "high",
       "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_shadowed_sink_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-shadowed-call-return.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runCommand",
+      "language": "MATLAB",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A project-defined function shadows a modeled command-sink name and its unresolved return reaches another supported sink. No finding is emitted and coverage remains partial."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB source fixture; no MATLAB runtime is used.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-sink return fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_sink_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-shadowed-call-return.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runEvaluation",
+      "language": "MATLAB",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A project-defined function shadows a modeled evaluation-sink name and its unresolved return reaches another supported sink. No finding is emitted and coverage remains partial."
+      ],
+      "build_context": "MATLAB function inclusion in a delivered product is not established.",
+      "production_test_context": "Synthetic controlled MATLAB source fixture; no MATLAB runtime is used.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-sink return fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_shadowed_sink_parameter_abstains",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-shadowed-sink-parameter.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runCommand(system)",
+      "language": "MATLAB",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A caller-supplied system callback receives input data. Callback identity is unresolved, so no finding is emitted and coverage is partial."
+      ],
+      "build_context": "MATLAB function inclusion and callback binding are not established.",
+      "production_test_context": "Synthetic controlled MATLAB source fixture; no MATLAB runtime is used.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_sink_parameter_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-shadowed-sink-parameter.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function runExpression(eval)",
+      "language": "MATLAB",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "A caller-supplied eval callback receives input data. Callback identity is unresolved, so no finding is emitted and coverage is partial."
+      ],
+      "build_context": "MATLAB function inclusion and callback binding are not established.",
+      "production_test_context": "Synthetic controlled MATLAB source fixture; no MATLAB runtime is used.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
+    },
+    {
+      "case_id": "matlab_command_contextual_callback_abstains",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-contextual-callback.m",
+      "source_path": "src/runner.m",
+      "target_symbol": "function processData(callback)",
+      "language": "MATLAB",
+      "expected_signal": "unknown",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "expected_evidence": [
+        "An unknown callback receives input data. Its identity and side effects are unresolved, so no finding is emitted and coverage is partial."
+      ],
+      "build_context": "MATLAB function inclusion and callback binding are not established.",
+      "production_test_context": "Synthetic controlled MATLAB source fixture; no MATLAB runtime is used.",
+      "required_method": "Tree-sitter MATLAB parsing with bounded intraprocedural flow.",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "ground_truth_confidence": "high",
+      "split": "regression"
     }
   ]
 }

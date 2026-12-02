@@ -273,6 +273,25 @@
         "tests/fixtures/matlab-security/mat001-unknown-external-return.m",
         "tests/fixtures/matlab-security/mat002-unknown-external-return.m"
       ]
+    },
+    {
+      "case_id": "shadowed-sink-call-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "A project-defined function shadowing a modeled sink can return an unknown value. If that value reaches another supported sink, no finding is emitted and coverage is partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-shadowed-call-return.m",
+        "tests/fixtures/matlab-security/mat002-shadowed-call-return.m"
+      ]
+    },
+    {
+      "case_id": "contextual-callback-invocation",
+      "classification": "PARTIAL",
+      "expected_behavior": "A caller-supplied or otherwise contextual callback called with tainted input has unresolved side effects. No finding is emitted and coverage is partial even when the callback return is unused.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-shadowed-sink-parameter.m",
+        "tests/fixtures/matlab-security/mat002-shadowed-sink-parameter.m",
+        "tests/fixtures/matlab-security/mat001-contextual-callback.m"
+      ]
     }
   ]
 }
