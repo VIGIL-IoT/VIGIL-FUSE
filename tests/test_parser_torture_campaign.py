@@ -24,15 +24,25 @@ FIXTURES = Path(__file__).parent / "fixtures" / "parser-torture" / "python"
         ("error-after-sink.py", "unparseable"),
         ("error-between-flow.py", "unparseable"),
         ("truncated.py", "unparseable"),
-        ("merge-conflict.py", "unparseable"),
+        ("merge-conflict", "unparseable"),
         ("unicode.py", "full"),
     ),
 )
 def test_authored_python_torture_fixtures_have_strict_parse_states(
     fixture: str, expected_status: str
 ) -> None:
-    path = FIXTURES / fixture
-    result = parse_python_ast(path.read_text(encoding="utf-8"), f"fixtures/{fixture}")
+    if fixture == "merge-conflict":
+        source = (
+            "<" * 7
+            + " HEAD\nimport yaml\nyaml.unsafe_load(data)\n"
+            + "=" * 7
+            + "\nyaml.safe_load(data)\n"
+            + ">" * 7
+            + " other-branch\n"
+        )
+    else:
+        source = (FIXTURES / fixture).read_text(encoding="utf-8")
+    result = parse_python_ast(source, f"fixtures/{fixture}")
 
     assert result.status == expected_status
     if expected_status == "unparseable":
