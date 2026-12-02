@@ -1,0 +1,1265 @@
+{
+  "schema_version": "fuse_synthetic_ground_truth_v1",
+  "dataset_version": "0.7-ground-truth-v2",
+  "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "source_dataset": "benchmarks/security-coverage/cases.json",
+  "source_dataset_sha256": "5b4b60c6bf890151a19a0296240bd78932ed86d37ec383fb65cc13c58ff53129",
+  "source_evaluation": "reports/security-coverage/current.json",
+  "source_evaluation_sha256": "ddd2489a968117eccc693c108e1c155376665a5e49878c5fcdf701627b698f91",
+  "scanner_rule_versions": {
+    "FUSE-MAT-001": "1.0.0",
+    "FUSE-MAT-002": "1.0.0",
+    "FUSE-SW001": "1.0.0",
+    "FUSE-SW002": "1.0.0",
+    "FUSE-SW003": "1.1.0",
+    "FUSE-SW004": "1.0.0",
+    "FUSE-SW005": "1.0.0",
+    "FUSE001": "1.9.0",
+    "FUSE002": "1.1.0",
+    "FUSE003": "1.4.0",
+    "FUSE004": "1.2.0",
+    "FUSE005": "1.1.0",
+    "FUSE006": "1.2.0",
+    "FUSE007": "1.2.0"
+  },
+  "status": "controlled_synthetic_cases_only",
+  "warning": "Fixture labels validate the declared detection contract only. They do not estimate real repository precision, recall, exploitability, or production reachability.",
+  "label_counts": {
+    "TRUE_POSITIVE": 32,
+    "FALSE_POSITIVE": 0,
+    "TRUE_NEGATIVE": 26,
+    "FALSE_NEGATIVE": 0
+  },
+  "cases": [
+    {
+      "case_id": "credential_signal_positive",
+      "coverage_id": "hardcoded_credentials",
+      "fixture": "tests/fixtures/rules/FUSE001-vulnerable.fixture",
+      "language": "selected configuration text",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic fixture from native rule regression set",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "credential_placeholder_negative",
+      "coverage_id": "hardcoded_credentials",
+      "fixture": "tests/fixtures/rules/FUSE001-secure.fixture",
+      "language": "selected configuration text",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic fixture from native rule regression set",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "nvidia_style_host_test_signal",
+      "coverage_id": "hardcoded_credentials",
+      "fixture": "tests/fixtures/security-coverage/nvidia_style_host_test.c",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic host-test regression; no vendor source copied",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE001"
+      ],
+      "expected_vulnerability_interpretation": "UNSUPPORTED",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "private_key_marker_positive",
+      "coverage_id": "private_key_material",
+      "fixture": "tests/fixtures/rules/FUSE002-vulnerable.fixture",
+      "language": "selected text input",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "private_key_marker_negative",
+      "coverage_id": "private_key_material",
+      "fixture": "tests/fixtures/rules/FUSE002-secure.fixture",
+      "language": "selected text input",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "tls_bypass_positive",
+      "coverage_id": "tls_verification_bypass",
+      "fixture": "tests/fixtures/rules/FUSE003-vulnerable.fixture",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE003"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE003"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "tls_bypass_negative",
+      "coverage_id": "tls_verification_bypass",
+      "fixture": "tests/fixtures/rules/FUSE003-secure.fixture",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "plaintext_http_positive",
+      "coverage_id": "plaintext_http",
+      "fixture": "tests/fixtures/rules/FUSE004-vulnerable.fixture",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE004"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE004"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "plaintext_http_negative",
+      "coverage_id": "plaintext_http",
+      "fixture": "tests/fixtures/rules/FUSE004-secure.fixture",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "plaintext_mqtt_positive",
+      "coverage_id": "plaintext_mqtt",
+      "fixture": "tests/fixtures/rules/FUSE005-vulnerable.fixture",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE005"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE005"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "plaintext_mqtt_negative",
+      "coverage_id": "plaintext_mqtt",
+      "fixture": "tests/fixtures/rules/FUSE005-secure.fixture",
+      "language": "C",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "esp_boot_validation_positive",
+      "coverage_id": "esp_idf_boot_validation",
+      "fixture": "tests/fixtures/rules/FUSE006-vulnerable.fixture",
+      "language": "ESP-IDF configuration",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE006"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE006"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "esp_boot_validation_negative",
+      "coverage_id": "esp_idf_boot_validation",
+      "fixture": "tests/fixtures/rules/FUSE006-secure.fixture",
+      "language": "ESP-IDF configuration",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "esp_deep_sleep_positive",
+      "coverage_id": "esp_idf_deep_sleep_validation",
+      "fixture": "tests/fixtures/rules/FUSE007-vulnerable.fixture",
+      "language": "ESP-IDF configuration",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE007"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE007"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "esp_deep_sleep_negative",
+      "coverage_id": "esp_idf_deep_sleep_validation",
+      "fixture": "tests/fixtures/rules/FUSE007-secure.fixture",
+      "language": "ESP-IDF configuration",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "python_shell_true_positive",
+      "coverage_id": "python_subprocess_shell_true",
+      "fixture": "tests/fixtures/rules/FUSE-SW001-vulnerable.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-SW001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "python_shell_true_negative",
+      "coverage_id": "python_subprocess_shell_true",
+      "fixture": "tests/fixtures/rules/FUSE-SW001-secure.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "docker_mutable_tag_positive",
+      "coverage_id": "docker_mutable_image_tag",
+      "fixture": "tests/fixtures/rules/FUSE-SW002-vulnerable.fixture",
+      "language": "Dockerfile",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-SW002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "docker_mutable_tag_negative",
+      "coverage_id": "docker_mutable_image_tag",
+      "fixture": "tests/fixtures/rules/FUSE-SW002-secure.fixture",
+      "language": "Dockerfile",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "python_yaml_unsafe_positive",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/rules/FUSE-SW003-vulnerable.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "python_yaml_unsafe_negative",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/rules/FUSE-SW003-secure.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "python_dynamic_eval_positive",
+      "coverage_id": "python_dynamic_eval",
+      "fixture": "tests/fixtures/rules/FUSE-SW004-vulnerable.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW004"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-SW004"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "python_dynamic_eval_negative",
+      "coverage_id": "python_dynamic_eval",
+      "fixture": "tests/fixtures/rules/FUSE-SW004-secure.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic native rule fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "sql_injection_python_dynamic_query_positive",
+      "coverage_id": "sql_injection",
+      "fixture": "tests/fixtures/security-coverage/sql_injection_concatenated_query.fixture",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic vulnerability fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW005"
+      ],
+      "expected_vulnerability_interpretation": "SUPPORTED",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-SW005"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "sql_injection_python_parameterized_negative",
+      "coverage_id": "sql_injection",
+      "fixture": "tests/fixtures/security-coverage/sql_injection_parameterized_query.py",
+      "language": "Python",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic secure fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNSUPPORTED",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "yaml_explicit_unsafe",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_unsafe.fixture",
+      "language": "Python",
+      "split": "development",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-SW003"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "yaml_explicit_safe",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_safe.fixture",
+      "language": "Python",
+      "split": "development",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "yaml_explicit_rebound",
+      "coverage_id": "python_unsafe_yaml",
+      "fixture": "tests/fixtures/security-coverage/yaml_explicit_rebound.fixture",
+      "language": "Python",
+      "split": "development",
+      "ground_truth_provenance": "authored development control derived from documented PyYAML loader semantics",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "SUPPORTED",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_input_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-dynamic-command.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_getenv_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-getenv-command.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_constant_negative",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-constant-command.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_fixed_variable_negative",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-fixed-constant-variable.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB fixed-variable fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_allowlist_negative",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-validated-command.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_evalin_input_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-dynamic-evaluation.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_constant_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-constant-evaluation.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_fixed_variable_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-fixed-constant-variable.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB fixed-variable fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_string_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-string-negative.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_unix_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-dynamic-unix.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_dos_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-dynamic-dos.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_long_alias_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/parser-torture-long-flow.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_malformed_partial",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-malformed-tail.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_direct_input_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-dynamic-eval.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_parameter_context_partial",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-parameter-context.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB parameter-flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_member_method_context_partial",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-member-method-context.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB member-method fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_unresolved_context_partial",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-unresolved-value-context.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB unresolved-value fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_parameter_context",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-parameter-context.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_member_method_context_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-member-method-context.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB member-method fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_unresolved_context_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-unresolved-value-context.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB unresolved-value fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "no_finding",
+      "expected_rule_ids": [],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "no_finding",
+      "observed_rule_ids": [],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_NEGATIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_malformed_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-malformed-tail.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_anonymous_input_return_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-anonymous-input-return.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB anonymous-return fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_anonymous_capture_return_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-anonymous-captured-return.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB captured-return fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_anonymous_input_return_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-anonymous-input-return.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB anonymous-return fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_anonymous_capture_return_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-anonymous-captured-return.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB captured-return fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_named_input_handle_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-named-input-handle.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-source-handle fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_named_getenv_handle_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-named-getenv-handle.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-source-handle fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_named_input_handle_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-named-input-handle.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-source-handle fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_command_named_system_handle_positive",
+      "coverage_id": "matlab_command_injection",
+      "fixture": "tests/fixtures/matlab-security/mat001-named-system-handle.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-sink-handle fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    },
+    {
+      "case_id": "matlab_eval_named_eval_handle_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "fixture": "tests/fixtures/matlab-security/mat002-named-eval-handle.m",
+      "language": "MATLAB",
+      "split": "regression",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-sink-handle fixture",
+      "ground_truth_confidence": "high",
+      "expected_signal": "finding",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "expected_applicability": "unknown",
+      "observed_signal": "finding",
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "evaluation_outcome": "pass",
+      "coverage_status": "PARTIAL",
+      "label": "TRUE_POSITIVE",
+      "label_scope": "controlled synthetic detection behavior; not field precision or exploitability"
+    }
+  ]
+}

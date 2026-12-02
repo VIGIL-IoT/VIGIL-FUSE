@@ -1,11 +1,13 @@
-# VIGIL-FUSE ground-truth program v1
+# VIGIL-FUSE ground-truth program
 
-This directory separates controlled tests, unsupported cases, historical source pairs, and real field findings awaiting human review. It is an evaluation program, not a release claim. The dataset is tied to protected main baseline `835216d88fdf4bc50718b10cbfb99cfae9e532b0`; no package or release is produced here.
+This directory separates controlled tests, unsupported cases, historical source pairs, and real field findings awaiting human review. It is an evaluation program, not a release claim. The v1 and v2 synthetic snapshots are tied to protected main baseline `835216d88fdf4bc50718b10cbfb99cfae9e532b0`; no package or release is produced here.
 
 ## Current evidence
 
-- `synthetic-cases-v1.json` contains 43 supported authored controls from the existing security-coverage benchmark: 23 expected signals and 20 expected no-signals. The test suite confirms the declared behavior. These labels describe constructed fixtures only.
-- `unsupported-cases-v1.json` keeps one unsupported SQL case and one MATLAB control-flow abstention outside true-negative counts.
+- `synthetic-cases-v1.json` preserves the original 43 supported authored controls: 23 expected signals and 20 expected no-signals.
+- `unsupported-cases-v1.json` preserves the original unsupported SQL case and MATLAB control-flow abstention.
+- `synthetic-cases-v2.json` extends that snapshot with the MATLAB precision controls: 58 supported cases, with 32 expected signals and 26 expected no-signals. These labels describe constructed fixtures only.
+- `unsupported-cases-v2.json` separates one unsupported SQL case and 17 MATLAB abstentions from true-negative counts.
 - `historical-pairs-v1.json` records the apispec `yaml.load` to `yaml.safe_load` change. FUSE 0.6.0 produces no signal for either revision because the unqualified call is outside FUSE-SW003's current semantics. The scanner result is `UNSUPPORTED`; the security assessment is `INSUFFICIENT_EVIDENCE` because the resolved PyYAML version and input trust boundary are not established.
 - `human-review-sample-v1.json` contains 150 pending packets sampled from the canonical 8,650 unadjudicated findings across 100 pinned repositories. The sample includes all 94 high-severity findings, 40 medium findings across credential, Python subprocess, and HTTP rules, all 11 low-severity Docker tag findings, and 5 GitHub Actions informational findings. MATLAB findings were absent from the source field aggregate.
 - `parser-torture.json` records authored parser controls plus repeat scans of ten pinned repositories. Its 20 to 30 repository goal remains open until more pinned repositories are scanned.
@@ -23,7 +25,7 @@ Do not combine these categories. Unsupported, ambiguous, incomplete, or pending-
 
 ## Reproduce
 
-From the repository root, export the separated synthetic and unsupported sets:
+From the repository root, export the current v2 synthetic and unsupported snapshots. The v1 files remain unchanged:
 
 ```powershell
 python scripts/evaluation/export_synthetic_ground_truth.py

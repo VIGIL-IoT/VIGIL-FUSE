@@ -8,6 +8,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = ROOT / "reports" / "evaluation-program" / "0.7-ground-truth"
+DATASET_VERSION = "0.7-ground-truth-v2"
+BASELINE_MAIN_SHA = "835216d88fdf4bc50718b10cbfb99cfae9e532b0"
 
 
 def _read(path: Path) -> dict[str, Any]:
@@ -80,8 +82,8 @@ def build_outputs() -> tuple[dict[str, Any], dict[str, Any]]:
     dataset_bytes = (ROOT / "benchmarks" / "security-coverage" / "cases.json").read_bytes()
     supported_output = {
         "schema_version": "fuse_synthetic_ground_truth_v1",
-        "dataset_version": "0.7-ground-truth-v1",
-        "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+        "dataset_version": DATASET_VERSION,
+        "baseline_main_sha": BASELINE_MAIN_SHA,
         "source_dataset": "benchmarks/security-coverage/cases.json",
         "source_dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
         "source_evaluation": "reports/security-coverage/current.json",
@@ -99,8 +101,8 @@ def build_outputs() -> tuple[dict[str, Any], dict[str, Any]]:
     }
     unsupported_output = {
         "schema_version": "fuse_unsupported_cases_v1",
-        "dataset_version": "0.7-ground-truth-v1",
-        "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+        "dataset_version": DATASET_VERSION,
+        "baseline_main_sha": BASELINE_MAIN_SHA,
         "source_evaluation_sha256": supported_output["source_evaluation_sha256"],
         "status": "separate_from_supported_synthetic_controls",
         "warning": "Unsupported or ambiguous cases are excluded from true-negative counts and accuracy calculations.",
@@ -112,10 +114,10 @@ def build_outputs() -> tuple[dict[str, Any], dict[str, Any]]:
 def main() -> int:
     supported, unsupported = build_outputs()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUTPUT_DIR / "synthetic-cases-v1.json").write_text(
+    (OUTPUT_DIR / "synthetic-cases-v2.json").write_text(
         json.dumps(supported, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    (OUTPUT_DIR / "unsupported-cases-v1.json").write_text(
+    (OUTPUT_DIR / "unsupported-cases-v2.json").write_text(
         json.dumps(unsupported, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(
