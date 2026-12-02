@@ -1,0 +1,34 @@
+{
+  "schema_version": "fuse_parser_stress_manifest_v1",
+  "dataset_version": "0.7-parser-stress-v1",
+  "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "source_policy": {
+    "target_code_executed": false,
+    "public_builds_run": false,
+    "submodules_initialized": false,
+    "scanner_profile": "generic",
+    "network_during_scan": false
+  },
+  "repositories": [
+    {"repository": "huggingface/trl", "commit_sha": "ca7d25d03a5772ab95f77f6cc41fb42588958372", "group": "parser-stress"},
+    {"repository": "joke2k/faker", "commit_sha": "b0f38add8d3d6a9ab2561f08920674971f073f25", "group": "parser-stress"},
+    {"repository": "dask/dask", "commit_sha": "62beea4a7024b1ff384ddd8901c14463de45288d", "group": "parser-stress"},
+    {"repository": "libsdl-org/SDL", "commit_sha": "28e0acbbdfbd669fbfe34cf44d945196698b48d0", "group": "parser-stress"},
+    {"repository": "microsoft/rnx-kit", "commit_sha": "bcaaf3489ee8b0767da8c8c2f140a9ac6e154996", "group": "parser-stress"},
+    {"repository": "chebfun/chebfun", "commit_sha": "7574c77680d7e82b79626300bf255498271a72df", "group": "matlab-source"},
+    {"repository": "mathworks/arithmetic", "commit_sha": "60c9135d42ae22128eb65fc1a38e5efa8c92132d", "group": "matlab-source"},
+    {"repository": "mathworks/matlab-model-view-controller", "commit_sha": "55ba0ce6e7d86c18c472db26730947fa22c1a8f7", "group": "matlab-source"},
+    {"repository": "mathworks-robotics/getting-started-ros", "commit_sha": "fa6a46b5c731d65735b199c8ffb25eb4eff4e298", "group": "matlab-source"},
+    {"repository": "MathWorks-Teaching-Resources/examples-in-heat-transfer", "commit_sha": "ec1999fb17875e6dfa13a5045cc049b81186d4ae", "group": "matlab-source"},
+    {"repository": "Textualize/rich", "commit_sha": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b", "group": "polyglot-parser-stress"},
+    {"repository": "openai/tiktoken", "commit_sha": "79dc2c0533685b893616c78160b5d9e40876e724", "group": "polyglot-parser-stress"},
+    {"repository": "abseil/abseil-cpp", "commit_sha": "c0e4b6431144b985d69bfcc8dd9fe5a3d51d7348", "group": "polyglot-parser-stress"},
+    {"repository": "wasm-micro-runtime/wasm-micro-runtime", "commit_sha": "198b8691ab6de23f4875f4c90fdbe344c9d0b786", "group": "polyglot-parser-stress"},
+    {"repository": "bytecodealliance/wasmtime", "commit_sha": "0e3ddc621f89769495c1e128bcc8aacfc3c7db79", "group": "polyglot-parser-stress"},
+    {"repository": "antlr/antlr4", "commit_sha": "45be27daf036f79eced0e3e215fdfee78b4b38d2", "group": "polyglot-parser-stress"},
+    {"repository": "actions/setup-python", "commit_sha": "5043d30437de73e5e7500b5c41676e0c30aa54f2", "group": "polyglot-parser-stress"},
+    {"repository": "deviantony/docker-elk", "commit_sha": "ae21fbe976c1392505befc0b47ae128d1a1436fb", "group": "polyglot-parser-stress"},
+    {"repository": "apollographql/apollo-client", "commit_sha": "0ff461cb235b98f9940b0e333ad7d6b5c2c71ffb", "group": "polyglot-parser-stress"},
+    {"repository": "FastLED/FastLED", "commit_sha": "73ccf91c85dd4d7e6a2156f53a5e6cb1a480f284", "group": "polyglot-parser-stress"}
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "fuse_parser_torture_campaign_v1",
   "campaign": "0.7 parser torture",
-  "status": "in_progress",
+  "status": "validated_scoped_sample",
   "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
   "scanner_version": "0.6.0",
   "environment": {
@@ -11,30 +11,83 @@
     "matlab_runtime_required": false
   },
   "scope": {
-    "input_source": "authored bounded fixtures and temporary in-memory repositories",
+    "input_source": "bounded authored fixtures, temporary in-memory repositories, and twenty pinned public source checkouts",
     "target_code_executed": false,
     "public_builds_run": false,
-    "performance_claims": "none"
+    "network_during_scan": false,
+    "network_control": "Network isolation was supplied by the recorded campaign environment; the runner does not enforce outbound network restrictions for future runs.",
+    "scan_profile": "generic",
+    "per_repository_scan_timeout_seconds": 120,
+    "timing_interpretation": "Two initial local runs on one Windows host. The first pass was not a controlled cold-cache benchmark. Reported times are descriptive for this exact sample only.",
+    "performance_claims": "none beyond the recorded host-local measurements"
   },
   "python_ast": {
     "adapter_contract": "strict AST parsing; parser errors do not produce recovered syntax findings",
     "fixture_results": {
-      "valid": {"expected": "full", "observed": "full"},
-      "unicode": {"expected": "full", "observed": "full"},
-      "single_syntax_error": {"expected": "unparseable", "observed": "unparseable"},
-      "multiple_syntax_errors": {"expected": "unparseable", "observed": "unparseable"},
-      "error_before_sink": {"expected": "unparseable", "observed": "unparseable"},
-      "error_after_sink": {"expected": "unparseable", "observed": "unparseable"},
-      "error_between_source_and_sink": {"expected": "unparseable", "observed": "unparseable"},
-      "truncated_file": {"expected": "unparseable", "observed": "unparseable"},
-      "merge_conflict_markers": {"expected": "unparseable", "observed": "unparseable"},
-      "deep_nesting_256_levels": {"expected": "unparseable", "observed": "unparseable"},
-      "matrix_32_by_32": {"expected": "full", "observed": "full"},
-      "expression_4096_terms": {"expected": "full", "observed": "full"},
-      "line_65536_characters": {"expected": "full", "observed": "full"},
-      "64_large_comments_and_65536_character_literal": {"expected": "full", "observed": "full"},
-      "embedded_nul_direct_parser_input": {"expected": "unparseable", "observed": "unparseable"},
-      "repeated_malformed_tokens_64_lines": {"expected": "unparseable", "observed": "unparseable"},
+      "valid": {
+        "expected": "full",
+        "observed": "full"
+      },
+      "unicode": {
+        "expected": "full",
+        "observed": "full"
+      },
+      "single_syntax_error": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "multiple_syntax_errors": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "error_before_sink": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "error_after_sink": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "error_between_source_and_sink": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "truncated_file": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "merge_conflict_markers": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "deep_nesting_256_levels": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "matrix_32_by_32": {
+        "expected": "full",
+        "observed": "full"
+      },
+      "expression_4096_terms": {
+        "expected": "full",
+        "observed": "full"
+      },
+      "line_65536_characters": {
+        "expected": "full",
+        "observed": "full"
+      },
+      "64_large_comments_and_65536_character_literal": {
+        "expected": "full",
+        "observed": "full"
+      },
+      "embedded_nul_direct_parser_input": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
+      "repeated_malformed_tokens_64_lines": {
+        "expected": "unparseable",
+        "observed": "unparseable"
+      },
       "ast_node_limit_injected_at_10_nodes": {
         "expected": "unparseable_resource_limit",
         "observed": "unparseable_resource_limit"
@@ -58,7 +111,13 @@
     "result": "passed"
   },
   "state_contract_tests": {
-    "generic_parse_result_states": ["full", "partial", "unparseable", "unsupported", "failed"],
+    "generic_parse_result_states": [
+      "full",
+      "partial",
+      "unparseable",
+      "unsupported",
+      "failed"
+    ],
     "rtl_injected_analyzer_exception": "failed",
     "matlab_recovery_and_unsupported_controls": "passed",
     "result": "passed"
@@ -77,10 +136,1801 @@
     "git_diff_check": "passed"
   },
   "real_repository_validation": {
-    "parser_stress_repositories_attempted": 0,
-    "parser_stress_repositories_completed": 0,
-    "repeat_runs": 0,
-    "status": "pending"
+    "repositories_attempted": 20,
+    "repositories_completed": 20,
+    "repositories_failed": 0,
+    "repeat_runs_per_repository": 2,
+    "semantic_mismatches": 0,
+    "additional_reverification": {
+      "repositories": 10,
+      "passes_per_repository": 2,
+      "semantic_mismatches": 0,
+      "result": "All six normalized semantic component digests matched the original two-run records."
+    },
+    "files_scanned_total": 21533,
+    "source_bytes_read_total": 200491970,
+    "finding_count_total": 70,
+    "finding_count_interpretation": "Scanner signals only. Findings are not adjudicated and this is not an accuracy result.",
+    "extension_reverification_rule_findings": {
+      "FUSE-GHA-002": 9,
+      "FUSE001": 27,
+      "FUSE-SW001": 2,
+      "FUSE002": 1
+    },
+    "extension_reverification_severity_counts": {
+      "info": 9,
+      "medium": 29,
+      "high": 1
+    },
+    "extension_reverification_analyzer_status_counts": {
+      "completed": 61,
+      "skipped": 105,
+      "partial": 4
+    },
+    "parser_analyzer_input_state_totals": {
+      "fully_parsed_files": 6361,
+      "partially_parsed_files": 780,
+      "unparseable_files": 40,
+      "unsupported_files": 80,
+      "failed_files": 0,
+      "not_processed_files": 0
+    },
+    "parser_state_accounting_note": "Counts are sums across parser-capable analyzer inputs; the same source file can be counted more than once when multiple analyzers process it.",
+    "diagnostic_reason_totals": {
+      "unsupported-syntax": 90,
+      "syntax-error": 20
+    },
+    "initial_pair_performance": {
+      "run_1": {
+        "median_seconds": 15.404,
+        "p90_seconds": 79.928,
+        "p95_seconds": 93.107,
+        "max_seconds": 112.075
+      },
+      "run_2": {
+        "median_seconds": 3.207,
+        "p90_seconds": 13.801,
+        "p95_seconds": 15.695,
+        "max_seconds": 19.964
+      },
+      "interpretation": "Run-to-run timing changed substantially on larger checkouts. These are not controlled throughput or cross-platform benchmarks."
+    },
+    "partial_analyzer_cases": [
+      {
+        "repository": "bytecodealliance/wasmtime",
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "summary": {
+              "category": "one_or_more_selected_files_skipped"
+            }
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "summary": {
+              "category": "prefiltered_with_other_inputs_skipped_or_limited",
+              "evaluated_inputs": 95,
+              "prefilter_excluded_inputs": 2473
+            }
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "summary": {
+              "category": "prefiltered_with_other_inputs_skipped_or_limited",
+              "evaluated_inputs": 108,
+              "prefilter_excluded_inputs": 2460
+            }
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "summary": {
+              "category": "prefiltered_with_other_inputs_skipped_or_limited",
+              "evaluated_inputs": 125,
+              "prefilter_excluded_inputs": 2443
+            }
+          }
+        ]
+      }
+    ],
+    "repositories": [
+      {
+        "repository": "FastLED/FastLED",
+        "commit_sha": "73ccf91c85dd4d7e6a2156f53a5e6cb1a480f284",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 4595,
+        "files_selected": 4595,
+        "files_scanned": 4595,
+        "source_bytes_read": 46506612,
+        "finding_count": 14,
+        "finding_rule_counts": {
+          "FUSE-GHA-002": 4,
+          "FUSE001": 10
+        },
+        "finding_severity_counts": {
+          "info": 4,
+          "medium": 10
+        },
+        "sarif_result_count": 14,
+        "run_1_seconds": 112.075,
+        "run_2_seconds": 13.616,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 9,
+          "skipped": 8
+        },
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 80,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 45,
+              "fully_parsed_files": 45,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 117
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 3,
+              "fully_parsed_files": 3,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 115
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 9,
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 115
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 23,
+              "fully_parsed_files": 23,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 116
+            }
+          }
+        ],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "3981707fb7639a0317eee52b9241af4e7e021c5c8eead31ca57cd4bef62d42b8",
+          "coverage": "a7bb7bff87623ae64be7e437f73a628427d8bcc28822fe0539d0ce2d57dbeece",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "4184f68828fb6404b038bf584b30195020aef86f68cd404269786020871cfc37",
+          "inventory": "05e3d6a73c7b42a1cc48b2607da6aa8db57703d897df9b6f58d643d6b2d312de",
+          "sarif_semantics": "2841c36e74d46d051a071b19fa3451d99667336481179064bd6aad3584ad2cf3"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "MathWorks-Teaching-Resources/examples-in-heat-transfer",
+        "commit_sha": "ec1999fb17875e6dfa13a5045cc049b81186d4ae",
+        "group": "matlab-source",
+        "status": "completed",
+        "files_scanned": 9,
+        "source_bytes_read": 40736,
+        "finding_count": 0,
+        "sarif_result_count": 0,
+        "finding_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "run_1_seconds": 0.482,
+        "run_2_seconds": 0.407,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 18,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "findings_sorted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "7fe331c215ca0d9719fd8bfcb85f8ff7fae60dd95ef345951862e6bc93c0092d",
+          "parse_diagnostics_ordered": "f4e4028442d26759c4bd491c51ac72e6d8999ec76795ec0bf023744aeaf5506b",
+          "project_identity": "44b4102f28a92f7a3e46f6a66e860b031149589d08bf6a0d27abf36adb87694e",
+          "inventory": "1be15a5b33168527782419255c7d44d430952415e65cd36c17bc7f70ca339a71",
+          "sarif_semantics": "9d6a7d3f4ee1c767246d6d05b089c4dc4eb03c7424f4e96157eada044e9e3518"
+        },
+        "semantic_digest_sha256": "5ad060c51eb4d6d8b56639bf7dc9681e3cb39f9a60d372fc787490b8452f81b1",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ]
+      },
+      {
+        "repository": "Textualize/rich",
+        "commit_sha": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 410,
+        "files_selected": 410,
+        "files_scanned": 410,
+        "source_bytes_read": 3292956,
+        "finding_count": 3,
+        "finding_rule_counts": {
+          "FUSE-SW001": 2,
+          "FUSE001": 1
+        },
+        "finding_severity_counts": {
+          "medium": 3
+        },
+        "sarif_result_count": 3,
+        "run_1_seconds": 1.43,
+        "run_2_seconds": 1.448,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 6,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 1,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "completed",
+            "findings": 2,
+            "parse_coverage": {
+              "selected_files": 1,
+              "fully_parsed_files": 1,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 114
+            }
+          }
+        ],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "81ae5a8a783880601ac085a95b4ecb780aebcfdc6ec850393229f8b7c356f7d2",
+          "coverage": "31e0e68ae15cf19803be64f4d6c9f1e509c79e3445e694765f3b14e688022364",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "6636ad7c62e73cf364f1daf3b5bd6321342837f2501f3af5cb45a6ac28a5aad0",
+          "inventory": "a396824112128db6df656ff57165b4e2025c4f6a95e7d9549182ab750237923b",
+          "sarif_semantics": "3a078b2cebdf5cd95c6f473557f0101522abd9a70404de94d71beb27b5d96dc9"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "abseil/abseil-cpp",
+        "commit_sha": "c0e4b6431144b985d69bfcc8dd9fe5a3d51d7348",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 918,
+        "files_selected": 918,
+        "files_scanned": 918,
+        "source_bytes_read": 11310900,
+        "finding_count": 0,
+        "finding_rule_counts": {},
+        "finding_severity_counts": {},
+        "sarif_result_count": 0,
+        "run_1_seconds": 18.92,
+        "run_2_seconds": 2.676,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 6,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {},
+        "parse_analyzers": [],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "9aa91b6932396b28cba887f6230dfbde068206b654ff7fff9d244fd41f477882",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "c0d01699db6fe5bd8a86482c64facf41b40daa19e205cba6f467d71696b6cbb1",
+          "inventory": "aab44fb659a0b76d2d6192cf88af311fe9498edc180a21f467c937508865d704",
+          "sarif_semantics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "actions/setup-python",
+        "commit_sha": "5043d30437de73e5e7500b5c41676e0c30aa54f2",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 105,
+        "files_selected": 105,
+        "files_scanned": 105,
+        "source_bytes_read": 944261,
+        "finding_count": 5,
+        "finding_rule_counts": {
+          "FUSE-GHA-002": 5
+        },
+        "finding_severity_counts": {
+          "info": 5
+        },
+        "sarif_result_count": 5,
+        "run_1_seconds": 0.685,
+        "run_2_seconds": 0.637,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 6,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {},
+        "parse_analyzers": [],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "11a11cdc2d74cd20190fde35f6cfbe61f5dee5f25e95ce182234342eb8ac21ac",
+          "coverage": "a6fe3d07fef8a740d54d6fdaa66eeb1bcd13f49764a3940b1736a558bf10a2b5",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "e397b2375e7e3993cb56cfb134d6ed3383a26e07e4fff3147ee25d1de6ffaf80",
+          "inventory": "972aca726e7065242d1ee16973849fe4fbcd27b2051cf7dcc82ef29724132ee3",
+          "sarif_semantics": "922140dceaa540fa6af898a5dacb27df795283baa7572e1002a4ad82a0583f38"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "antlr/antlr4",
+        "commit_sha": "45be27daf036f79eced0e3e215fdfee78b4b38d2",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 1403,
+        "files_selected": 1403,
+        "files_scanned": 1403,
+        "source_bytes_read": 6829034,
+        "finding_count": 15,
+        "finding_rule_counts": {
+          "FUSE001": 15
+        },
+        "finding_severity_counts": {
+          "medium": 15
+        },
+        "sarif_result_count": 15,
+        "run_1_seconds": 39.274,
+        "run_2_seconds": 5.049,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 6,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 4,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 4,
+              "fully_parsed_files": 4,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 116
+            }
+          }
+        ],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "458b1d265ed918663010ff52c204b1c15f8aba81b4ee75d34022ccc871bd483f",
+          "coverage": "c6b49ac79fb6885524a215b7999ac2507605f21ea3eafe282a3cb4bc474bfb92",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "6636ad7c62e73cf364f1daf3b5bd6321342837f2501f3af5cb45a6ac28a5aad0",
+          "inventory": "5df85af8b25e3858256e8bb5eaad801cacbd89b80ac3510e63609173cadfa421",
+          "sarif_semantics": "1c4a288c62a49b0eade22a98782f62e2a65850bb0c8487d8385da3ef73d7dd55"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "apollographql/apollo-client",
+        "commit_sha": "0ff461cb235b98f9940b0e333ad7d6b5c2c71ffb",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 912,
+        "files_selected": 912,
+        "files_scanned": 912,
+        "source_bytes_read": 12652581,
+        "finding_count": 0,
+        "finding_rule_counts": {},
+        "finding_severity_counts": {},
+        "sarif_result_count": 0,
+        "run_1_seconds": 28.728,
+        "run_2_seconds": 3.581,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 6,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {},
+        "parse_analyzers": [],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "9aa91b6932396b28cba887f6230dfbde068206b654ff7fff9d244fd41f477882",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "43651b52d6fc23f3d0f24a733934599709d04f881fdd7e3ef79d52f848e3e969",
+          "inventory": "ce738bc3f3a9c8289c4551666b283d90607bda4098dbb14b1ad5fe053acd6c72",
+          "sarif_semantics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "bytecodealliance/wasmtime",
+        "commit_sha": "0e3ddc621f89769495c1e128bcc8aacfc3c7db79",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 2569,
+        "files_selected": 2569,
+        "files_scanned": 2568,
+        "source_bytes_read": 32500564,
+        "finding_count": 0,
+        "finding_rule_counts": {},
+        "finding_severity_counts": {},
+        "sarif_result_count": 0,
+        "run_1_seconds": 92.109,
+        "run_2_seconds": 15.47,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 2,
+          "partial": 4,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {},
+        "parse_analyzers": [],
+        "diagnostic_count": 0,
+        "partial_analyzers": [
+          {
+            "name": "fuse-native",
+            "summary": {
+              "category": "one_or_more_selected_files_skipped"
+            }
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "summary": {
+              "category": "prefiltered_with_other_inputs_skipped_or_limited",
+              "evaluated_inputs": 95,
+              "prefilter_excluded_inputs": 2473
+            }
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "summary": {
+              "category": "prefiltered_with_other_inputs_skipped_or_limited",
+              "evaluated_inputs": 108,
+              "prefilter_excluded_inputs": 2460
+            }
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "summary": {
+              "category": "prefiltered_with_other_inputs_skipped_or_limited",
+              "evaluated_inputs": 125,
+              "prefilter_excluded_inputs": 2443
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "98cea0e6814c8e3012f148eac7a03bc17016a5c3192c8a1e5bbadb9fbd709fd1",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "6636ad7c62e73cf364f1daf3b5bd6321342837f2501f3af5cb45a6ac28a5aad0",
+          "inventory": "7c22148bd38b7e072f806c3e3484dd1841c2414c082515881791fd918abf4176",
+          "sarif_semantics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "chebfun/chebfun",
+        "commit_sha": "7574c77680d7e82b79626300bf255498271a72df",
+        "group": "matlab-source",
+        "status": "completed",
+        "files_scanned": 3437,
+        "source_bytes_read": 7254165,
+        "finding_count": 0,
+        "sarif_result_count": 0,
+        "finding_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "run_1_seconds": 78.575,
+        "run_2_seconds": 19.964,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 6094,
+          "partially_parsed_files": 774,
+          "unparseable_files": 0,
+          "unsupported_files": 2,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 3050,
+              "partially_parsed_files": 384,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 3435,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 368,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 20
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 3044,
+              "partially_parsed_files": 390,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 3435,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 375,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 20
+              }
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "findings_sorted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "ffb6346c42651cad7dd630c48ada7103213689ea8a330e1c137a02f054b3af22",
+          "parse_diagnostics_ordered": "65c18a60bd0c8a4956f9cf1f9d10f32c2a96e084deb769c28e1abc9eb4e73258",
+          "project_identity": "8092f148f199d32a8255291dd52e775fcd7a980b2ea3e3be43d00d6ca60844e4",
+          "inventory": "7d85b0c3892b109d3bfe35a9fd1fc458731a7a2791b6f93f18f242a3f113aa43",
+          "sarif_semantics": "9d6a7d3f4ee1c767246d6d05b089c4dc4eb03c7424f4e96157eada044e9e3518"
+        },
+        "semantic_digest_sha256": "6391636b033f2271d6d9dd078e71152c8600ef4939bcedd3961ff6638830e514",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 3050,
+              "partially_parsed_files": 384,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 3435,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 368,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 20
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 3044,
+              "partially_parsed_files": 390,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 3435,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 375,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 20
+              }
+            }
+          }
+        ]
+      },
+      {
+        "repository": "dask/dask",
+        "commit_sha": "62beea4a7024b1ff384ddd8901c14463de45288d",
+        "group": "parser-stress",
+        "status": "completed",
+        "files_scanned": 396,
+        "source_bytes_read": 6231177,
+        "finding_count": 7,
+        "sarif_result_count": 7,
+        "finding_keys_sha256": "f0791d0fdb3bd80998f75222e5b10109ef323de64329681b51f8cad6bca6cd2a",
+        "run_1_seconds": 8.748,
+        "run_2_seconds": 2.832,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 33,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 4,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 4,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 8,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 8,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 12,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 12,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "f0791d0fdb3bd80998f75222e5b10109ef323de64329681b51f8cad6bca6cd2a",
+          "findings_sorted": "f0791d0fdb3bd80998f75222e5b10109ef323de64329681b51f8cad6bca6cd2a",
+          "coverage": "342ce1813a44a2bf572df6dcd0002905342c8b597ea711d2c176c8fee6141609",
+          "parse_diagnostics_ordered": "d454e59e109e4262264e98f793e35cba9b4c7081a0c5ed8a25f77f73ea2a90de",
+          "project_identity": "200869d3d4d5e78e2b018f419895123289f2ecffca070ed7e8b7ad2d8fa7e59e",
+          "inventory": "f1e0628eb87d1a82f3082e7becd26ba2467579d8704789bcbc14c84b6c0598c6",
+          "sarif_semantics": "fd13b7bf6dfaa610122b5ca28b627b0ecb29ef3d3aae36dab0a369f48dc94579"
+        },
+        "semantic_digest_sha256": "fced7d932e93912dac335a81148c6fb2c73b0bc6196028aa9f0bf51a8ff9478b",
+        "matlab_rule_coverage": []
+      },
+      {
+        "repository": "deviantony/docker-elk",
+        "commit_sha": "ae21fbe976c1392505befc0b47ae128d1a1436fb",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 47,
+        "files_selected": 47,
+        "files_scanned": 47,
+        "source_bytes_read": 68068,
+        "finding_count": 0,
+        "finding_rule_counts": {},
+        "finding_severity_counts": {},
+        "sarif_result_count": 0,
+        "run_1_seconds": 1.522,
+        "run_2_seconds": 0.452,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 6,
+          "skipped": 11
+        },
+        "parse_analyzer_input_totals": {},
+        "parse_analyzers": [],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "9aa91b6932396b28cba887f6230dfbde068206b654ff7fff9d244fd41f477882",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "91d5ad2b147b357b6cfbfa06989c5d4f1cc21f96ae6681a83c4c139e6e08ed62",
+          "inventory": "42ded5937bbaa45363a3c877814895ed0b7781b428363e7da9dec1524a0e6eae",
+          "sarif_semantics": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "huggingface/trl",
+        "commit_sha": "ca7d25d03a5772ab95f77f6cc41fb42588958372",
+        "group": "parser-stress",
+        "status": "completed",
+        "files_scanned": 417,
+        "source_bytes_read": 6950550,
+        "finding_count": 18,
+        "sarif_result_count": 18,
+        "finding_keys_sha256": "8fb1cc0a650b32b20af9c5aa99b1148dc559c51ee65aa48a319c2f023550c9c5",
+        "run_1_seconds": 11.888,
+        "run_2_seconds": 4.067,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 33,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 16,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 16,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 4,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 4,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 13,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 13,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "8fb1cc0a650b32b20af9c5aa99b1148dc559c51ee65aa48a319c2f023550c9c5",
+          "findings_sorted": "35b22253f81ac0c37cb01640a1ff829e384a45a957e3415ef4a8fc8003f7989e",
+          "coverage": "3f005638ca82b2ab60e913c84847c58d9019a8d7a3229d4741bf0a1f38f554e2",
+          "parse_diagnostics_ordered": "cd4cfb4a8cee8cb2a2d311a4dd5c6cab2fafa32bf81c8a61ef568c18033cb2fb",
+          "project_identity": "122ef8c00465b43d6bfd9a6f54f9d17471c55ea3c0356f08ee5510bb6996e187",
+          "inventory": "860c53a293991586a017dd83573e1a1bfad0881443c2d15dfe5c055d5faba240",
+          "sarif_semantics": "6609a56c47abc22c307bc9cbdb99a43f17f94db608c6121f8f506147b507f3ed"
+        },
+        "semantic_digest_sha256": "1234acca9da92a98fd1b5bbfe5db0613e1ddc22822d4644415d577d056dd161c",
+        "matlab_rule_coverage": []
+      },
+      {
+        "repository": "joke2k/faker",
+        "commit_sha": "b0f38add8d3d6a9ab2561f08920674971f073f25",
+        "group": "parser-stress",
+        "status": "completed",
+        "files_scanned": 836,
+        "source_bytes_read": 10271324,
+        "finding_count": 0,
+        "sarif_result_count": 0,
+        "finding_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "run_1_seconds": 19.628,
+        "run_2_seconds": 3.94,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 1,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 1,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 1,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "findings_sorted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "7396f632dd951e7ad10c75c8aeefdcce0f2efb003990856fead14a39c6f4dbcd",
+          "parse_diagnostics_ordered": "3bfc644e3bfbf60696484aacda96e9950f7fad6f2d276cd5b4a538e07248af9b",
+          "project_identity": "29b5cfe6681a02c4cb4f4e111eb33c7675bd77c75e52776e384833a6d529969c",
+          "inventory": "2ff0a80f0565f7a5fd0efb997e289c11fe3ed28088be5b960081114c92a28f8e",
+          "sarif_semantics": "9d6a7d3f4ee1c767246d6d05b089c4dc4eb03c7424f4e96157eada044e9e3518"
+        },
+        "semantic_digest_sha256": "8e7807178706f7e8b0110bcf1c3ca264ba89cc16f9fc788c26000b7ff7ba6e7f",
+        "matlab_rule_coverage": []
+      },
+      {
+        "repository": "libsdl-org/SDL",
+        "commit_sha": "28e0acbbdfbd669fbfe34cf44d945196698b48d0",
+        "group": "parser-stress",
+        "status": "completed",
+        "files_scanned": 1807,
+        "source_bytes_read": 38576731,
+        "finding_count": 5,
+        "sarif_result_count": 5,
+        "finding_keys_sha256": "28a8652d10b1d71775f07ba491f8fff9384f217ae0ff0317f1bb6b97a6f3bbf7",
+        "run_1_seconds": 30.131,
+        "run_2_seconds": 8.429,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 3,
+          "partially_parsed_files": 0,
+          "unparseable_files": 36,
+          "unsupported_files": 58,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 2,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 2,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 1,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 1,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 18,
+              "unsupported_files": 29,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 47,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 27,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 8,
+                "unsupported-syntax": 12
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 18,
+              "unsupported_files": 29,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 47,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 27,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 8,
+                "unsupported-syntax": 12
+              }
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "28a8652d10b1d71775f07ba491f8fff9384f217ae0ff0317f1bb6b97a6f3bbf7",
+          "findings_sorted": "28a8652d10b1d71775f07ba491f8fff9384f217ae0ff0317f1bb6b97a6f3bbf7",
+          "coverage": "45dbaf7b2b4f61e0ff8f72ce9ff98f8ca40eff60bc1311f3e099a54b56c8dc85",
+          "parse_diagnostics_ordered": "f9289a5f2515ab1fd92e5d293dda0d95206eaa6432d6a55ea3fcf929b8e9fd1e",
+          "project_identity": "64f2665d7e7b90219359eabc2b552dd61adf4225c8b56b115d20f9f122fbf428",
+          "inventory": "8970e7f22b066c19ae3dcfb8d7f30227169d3bdc7b24d72dc1ef5c8d67475aae",
+          "sarif_semantics": "30fbcc6c188c0746a8e16932785cf98f27ddd6124d0fd1672086b5a8ba3a8f54"
+        },
+        "semantic_digest_sha256": "7af2bac0b3b4c361e03e320446d7df77efe0fb71f6ae2ea484291b7824c795f6",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 18,
+              "unsupported_files": 29,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 47,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 27,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 8,
+                "unsupported-syntax": 12
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 18,
+              "unsupported_files": 29,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 47,
+              "diagnostics_retained": 20,
+              "diagnostics_omitted": 27,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 8,
+                "unsupported-syntax": 12
+              }
+            }
+          }
+        ]
+      },
+      {
+        "repository": "mathworks-robotics/getting-started-ros",
+        "commit_sha": "fa6a46b5c731d65735b199c8ffb25eb4eff4e298",
+        "group": "matlab-source",
+        "status": "completed",
+        "files_scanned": 26,
+        "source_bytes_read": 25751,
+        "finding_count": 0,
+        "sarif_result_count": 0,
+        "finding_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "run_1_seconds": 0.829,
+        "run_2_seconds": 0.49,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 42,
+          "partially_parsed_files": 2,
+          "unparseable_files": 0,
+          "unsupported_files": 6,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 21,
+              "partially_parsed_files": 1,
+              "unparseable_files": 0,
+              "unsupported_files": 3,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 25,
+              "diagnostics_retained": 4,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 4
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 21,
+              "partially_parsed_files": 1,
+              "unparseable_files": 0,
+              "unsupported_files": 3,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 25,
+              "diagnostics_retained": 4,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 4
+              }
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "findings_sorted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "d66a42b27b944735c06a621ad28937975517c7f93c9913bddb6c5afcf2207b99",
+          "parse_diagnostics_ordered": "e1b9e75bc556f5eac5932fa055af9157f57e7003497dd4c1883cf3bd97873402",
+          "project_identity": "016c9c1fddd3de0e78f2f03961a821eed09d5315ec4e0545dfddfd774a99a157",
+          "inventory": "0b5037ea2ad6daa5d4572741210cd88a60b735bfb155c16c1c1dc679ee90dd7a",
+          "sarif_semantics": "9d6a7d3f4ee1c767246d6d05b089c4dc4eb03c7424f4e96157eada044e9e3518"
+        },
+        "semantic_digest_sha256": "3a95573aaa714d258eb7fd49fdc2a5bc6c4918672cde7fb617e72a17be4444a2",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 21,
+              "partially_parsed_files": 1,
+              "unparseable_files": 0,
+              "unsupported_files": 3,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 25,
+              "diagnostics_retained": 4,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 4
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 21,
+              "partially_parsed_files": 1,
+              "unparseable_files": 0,
+              "unsupported_files": 3,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 25,
+              "diagnostics_retained": 4,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 4
+              }
+            }
+          }
+        ]
+      },
+      {
+        "repository": "mathworks/arithmetic",
+        "commit_sha": "60c9135d42ae22128eb65fc1a38e5efa8c92132d",
+        "group": "matlab-source",
+        "status": "completed",
+        "files_scanned": 16,
+        "source_bytes_read": 29628,
+        "finding_count": 0,
+        "sarif_result_count": 0,
+        "finding_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "run_1_seconds": 0.339,
+        "run_2_seconds": 0.349,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 18,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "findings_sorted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "09010fcbbd1ec41cd4b142cab0aab7e30d02d543d9a8c23c3e3cf75434bed4d7",
+          "parse_diagnostics_ordered": "f4e4028442d26759c4bd491c51ac72e6d8999ec76795ec0bf023744aeaf5506b",
+          "project_identity": "923972aa7ab6d7f9f56ba996a1e7bb9c382b037126df8160014ba6e7207a62a0",
+          "inventory": "1707af4c2eee59cb04c34901d69b17dd9444e1ed627909acbc35d56643a42dff",
+          "sarif_semantics": "9d6a7d3f4ee1c767246d6d05b089c4dc4eb03c7424f4e96157eada044e9e3518"
+        },
+        "semantic_digest_sha256": "6fa3046c5237de75556d4d578ad390c17560b8f9899a9c5f1e7abfb55e0aaa6e",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "completed",
+            "parse_coverage": {
+              "fully_parsed_files": 9,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 9,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            }
+          }
+        ]
+      },
+      {
+        "repository": "mathworks/matlab-model-view-controller",
+        "commit_sha": "55ba0ce6e7d86c18c472db26730947fa22c1a8f7",
+        "group": "matlab-source",
+        "status": "completed",
+        "files_scanned": 137,
+        "source_bytes_read": 47111,
+        "finding_count": 0,
+        "sarif_result_count": 0,
+        "finding_keys_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "run_1_seconds": 1.892,
+        "run_2_seconds": 0.574,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 22,
+          "partially_parsed_files": 4,
+          "unparseable_files": 0,
+          "unsupported_files": 2,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 11,
+              "partially_parsed_files": 2,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 14,
+              "diagnostics_retained": 3,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 3
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 11,
+              "partially_parsed_files": 2,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 14,
+              "diagnostics_retained": 3,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 3
+              }
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "findings_sorted": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "coverage": "0f680ef4b1c914bc624e0858f5a937318a4a6cd0ea1ff177a47b4ef096ad9abd",
+          "parse_diagnostics_ordered": "aad2b73f6b3c2a57b06aff0dae8fbbebadce9405be0efe50e149a809ce3e65a7",
+          "project_identity": "e29fc1f0e673e0a3bd7f11a1c0c867bf310e65cd305e516a06268e540bf12484",
+          "inventory": "699516e3353613066d21a0eb2f2f5fd10e6daccb9ac8db57b18e9cc2c59fea72",
+          "sarif_semantics": "9d6a7d3f4ee1c767246d6d05b089c4dc4eb03c7424f4e96157eada044e9e3518"
+        },
+        "semantic_digest_sha256": "8e0401c4dbecbdf598388c7e8ad92254d83e6261025941f31a5f6bb0c70338f8",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 11,
+              "partially_parsed_files": 2,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 14,
+              "diagnostics_retained": 3,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 3
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 11,
+              "partially_parsed_files": 2,
+              "unparseable_files": 0,
+              "unsupported_files": 1,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 14,
+              "diagnostics_retained": 3,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "unsupported-syntax": 3
+              }
+            }
+          }
+        ]
+      },
+      {
+        "repository": "microsoft/rnx-kit",
+        "commit_sha": "bcaaf3489ee8b0767da8c8c2f140a9ac6e154996",
+        "group": "parser-stress",
+        "status": "completed",
+        "files_scanned": 2305,
+        "source_bytes_read": 5654563,
+        "finding_count": 1,
+        "sarif_result_count": 1,
+        "finding_keys_sha256": "dc88d8eaa74f974747f3686fd41c7354a052282223df9b7b92913167d9bf2f4c",
+        "run_1_seconds": 56.372,
+        "run_2_seconds": 6.23,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 0,
+          "partially_parsed_files": 0,
+          "unparseable_files": 4,
+          "unsupported_files": 12,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 2,
+              "unsupported_files": 6,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 8,
+              "diagnostics_retained": 8,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 2,
+                "unsupported-syntax": 6
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 2,
+              "unsupported_files": 6,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 8,
+              "diagnostics_retained": 8,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 2,
+                "unsupported-syntax": 6
+              }
+            }
+          }
+        ],
+        "stable_component_sha256": {
+          "findings_ordered": "dc88d8eaa74f974747f3686fd41c7354a052282223df9b7b92913167d9bf2f4c",
+          "findings_sorted": "dc88d8eaa74f974747f3686fd41c7354a052282223df9b7b92913167d9bf2f4c",
+          "coverage": "e1d79b7784002bc27fca4b8ac891f04a4157171d5c4139ce7ec45a2cbeea0a7d",
+          "parse_diagnostics_ordered": "f438c70412838d766ccfcfd7441861433dc10e1e7af48701b44b8418462db800",
+          "project_identity": "5ee32cc685413a91a973f402c3ad69ed1a1438ed7a43cb659e05b59e7d74ea30",
+          "inventory": "d1d684028e1638510476bb240b608a43583488b19b6dbb5deaecfa96792c8ed2",
+          "sarif_semantics": "3e23077cac075e6a01e7308d725b07b0e8a5e29b28ad4a5c6d628da3ca29b2bd"
+        },
+        "semantic_digest_sha256": "a39d86156cef76c7bd3735728425bced461ec4a490e5c9c035e8c3cdea4763bd",
+        "matlab_rule_coverage": [
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 2,
+              "unsupported_files": 6,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 8,
+              "diagnostics_retained": 8,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 2,
+                "unsupported-syntax": 6
+              }
+            }
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "partial",
+            "parse_coverage": {
+              "fully_parsed_files": 0,
+              "partially_parsed_files": 0,
+              "unparseable_files": 2,
+              "unsupported_files": 6,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "selected_files": 8,
+              "diagnostics_retained": 8,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {
+                "syntax-error": 2,
+                "unsupported-syntax": 6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "repository": "openai/tiktoken",
+        "commit_sha": "79dc2c0533685b893616c78160b5d9e40876e724",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 23,
+        "files_selected": 23,
+        "files_scanned": 23,
+        "source_bytes_read": 108225,
+        "finding_count": 1,
+        "finding_rule_counts": {
+          "FUSE001": 1
+        },
+        "finding_severity_counts": {
+          "medium": 1
+        },
+        "sarif_result_count": 1,
+        "run_1_seconds": 0.752,
+        "run_2_seconds": 0.364,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 5,
+          "skipped": 12
+        },
+        "parse_analyzer_input_totals": {},
+        "parse_analyzers": [],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "6e1f2866c020edb49ed81b0100929c0d2a7e3e9ba638c12ed1463c42c836f42d",
+          "coverage": "b171b55b5365dc00226a5883d49d6a3acbf2c115677e563fc50ed7fb56f02ef6",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "a4296da19ee937a16a11a0456dbbf1cc7ea64c6620a23dc1a654486dfebfdca6",
+          "inventory": "7a00de311875099fcee80d91adc8ef3079ef181c1ec9f006c6eb6e690f2a97b9",
+          "sarif_semantics": "cec98e23f3140a0ef2d611bc90304afae4e1aecfef157ab67aba2672782d612c"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      },
+      {
+        "repository": "wasm-micro-runtime/wasm-micro-runtime",
+        "commit_sha": "198b8691ab6de23f4875f4c90fdbe344c9d0b786",
+        "group": "polyglot-parser-stress",
+        "status": "completed",
+        "files_discovered": 1166,
+        "files_selected": 1166,
+        "files_scanned": 1166,
+        "source_bytes_read": 11197033,
+        "finding_count": 1,
+        "finding_rule_counts": {
+          "FUSE002": 1
+        },
+        "finding_severity_counts": {
+          "high": 1
+        },
+        "sarif_result_count": 1,
+        "run_1_seconds": 28.584,
+        "run_2_seconds": 4.467,
+        "repeat_semantic_match": true,
+        "mismatched_components": [],
+        "analyzer_status_counts": {
+          "completed": 9,
+          "skipped": 8
+        },
+        "parse_analyzer_input_totals": {
+          "fully_parsed_files": 12,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0
+        },
+        "parse_analyzers": [
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 3,
+              "fully_parsed_files": 3,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 116
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 5,
+              "fully_parsed_files": 5,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 115
+            }
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "completed",
+            "findings": 0,
+            "parse_coverage": {
+              "selected_files": 4,
+              "fully_parsed_files": 4,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics_retained": 0,
+              "diagnostics_omitted": 0,
+              "diagnostic_reasons_retained": {}
+            },
+            "detail_summary": {
+              "category": "other_detail",
+              "detail_length": 115
+            }
+          }
+        ],
+        "diagnostic_count": 0,
+        "partial_analyzers": [],
+        "stable_component_sha256": {
+          "findings_ordered": "ca6eb456389176f3bc75891b8ab2ce7531b24ebd7148867f12140912a9dcc3de",
+          "coverage": "a6f433eba8e4d557da987f8d182cc8ed163980c5d47ad3858c596f8121b2aeff",
+          "parse_diagnostics_ordered": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "project_identity": "a910f358bdfe46d3a351373b6168b3b367d24772d9d899eda39cf06604b6091e",
+          "inventory": "b639e081b03971476ccf012576a48f5866481c1af8fe8428c0a1327f49e04f66",
+          "sarif_semantics": "f2254bf5cda084aaa5697117388935e52959b646f398d4fe6df39cbb86c0d6c1"
+        },
+        "additional_reverification": {
+          "passes": 2,
+          "semantic_match_original": true
+        }
+      }
+    ],
+    "interpretation": "All twenty pinned checkouts completed both source-only runs. No parser input was marked failed or not processed in the parser coverage records. Partial MATLAB and analyzer coverage remains visible; unsupported and unparseable inputs are not clean inputs.",
+    "matlab_sample_note": "Five MATLAB-identified public repositories were analyzed for MAT-001 and MAT-002. They produced no findings in the supported parsed flows. Chebfun had approximately 11 percent partial MAT-rule inputs; MATLAB MVC and ROS were also partially parsed. SDL and RNX Kit .m files were largely Objective-C or unsupported and are not MATLAB negative controls.",
+    "reproducibility": {
+      "manifest": "reports/evaluation-program/0.7-ground-truth/parser-stress-manifest-v1.json",
+      "manifest_sha256": "0e6b4eb6066ba3e92ab75d1e04952fc06499af9d72b2e6c87773698f8e07c76b",
+      "runner": "scripts/evaluation/run_parser_stress.py",
+      "result_merger": "scripts/evaluation/merge_parser_campaign_results.py",
+      "checkout_requirement": "Each source checkout must be a clean directory named after the repository component and at the exact manifest SHA.",
+      "output_policy": "The runner writes hashes, counts, parser states, and safe diagnostic categories; it omits absolute paths and source excerpts.",
+      "git_command_timeout_seconds": 30,
+      "network_isolation_enforced_by_runner": false,
+      "run_snapshots_retained": false,
+      "run_snapshot_limitations": "The raw per-run JSON inputs are not retained, so the saved report's repeatability digests cannot be independently recomputed from the checked-in artifacts."
+    }
   },
-  "campaign_classification": "pending_real_repository_validation"
+  "campaign_classification": "repeatable_for_twenty_pinned_public_repositories; no_parser_failure_observed; partial_and_unsupported_coverage_remains"
 }
