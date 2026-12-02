@@ -21,6 +21,10 @@ RULE_DESCRIPTIONS = {
 SEVERITIES = {"critical", "high", "medium", "low", "info", "unknown"}
 CONFIDENCES = {"critical", "high", "medium", "low", "unknown"}
 HEX_256 = re.compile(r"[0-9a-f]{64}\Z")
+REPOSITORY_ID = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
+COMMIT_SHA = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})\Z", re.IGNORECASE)
+PRIMARY_CATEGORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+ /-]{0,127}\Z")
+SUPPORT_STATE = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,31}\Z")
 
 
 def safe_relative_path(value: Any) -> str:
@@ -65,6 +69,26 @@ def make_packet(
     repository: dict[str, Any],
     bundle_reference: str,
 ) -> dict[str, Any]:
+    repository_id = repository.get("repository")
+    commit_sha = repository.get("commit_sha")
+    primary_category = repository.get("primary_category")
+    coverage_support = repository.get("coverage_support", "unknown")
+    if not isinstance(repository_id, str) or REPOSITORY_ID.fullmatch(repository_id) is None:
+        raise ValueError("Packet metadata contains an invalid repository identity")
+    if not isinstance(commit_sha, str) or COMMIT_SHA.fullmatch(commit_sha) is None:
+        raise ValueError("Packet metadata contains an invalid commit digest")
+    if (
+        not isinstance(primary_category, str)
+        or PRIMARY_CATEGORY.fullmatch(primary_category) is None
+    ):
+        raise ValueError("Packet metadata contains an invalid primary category")
+    if not isinstance(coverage_support, str) or SUPPORT_STATE.fullmatch(coverage_support) is None:
+        raise ValueError("Packet metadata contains an invalid coverage support state")
+    try:
+        safe_bundle_reference = safe_relative_path(bundle_reference)
+    except ValueError as error:
+        raise ValueError("Packet metadata must use a relative source bundle reference") from error
+
     rule_id = finding.get("rule_id")
     severity = finding.get("severity")
     location = finding.get("location")
@@ -89,14 +113,14 @@ def make_packet(
         "rule_description": RULE_DESCRIPTIONS[rule_id],
         "severity": severity.casefold(),
         "confidence": _safe_confidence(finding.get("confidence")),
-        "repository": repository["repository"],
-        "commit_sha": repository["commit_sha"],
-        "primary_category": repository["primary_category"],
-        "coverage_support_state": repository.get("coverage_support", "unknown"),
+        "repository": repository_id,
+        "commit_sha": commit_sha.casefold(),
+        "primary_category": primary_category,
+        "coverage_support_state": coverage_support.casefold(),
         "relative_path": relative_path,
         "line": line,
         "path_role_heuristic": path_role(relative_path),
-        "source_bundle_reference": bundle_reference,
+        "source_bundle_reference": safe_bundle_reference,
         "context_summary": "Static signal only. The matched source excerpt and raw finding text are intentionally omitted.",
         "build_inclusion_evidence": "unknown",
         "validation_evidence": "FUSE 0.6.0 static scan report only; build, runtime, and deployment reachability are unverified.",
@@ -178,7 +202,9 @@ def load_canonical_findings(campaign_dir: Path) -> tuple[list[dict[str, Any]], i
         ).get("subject_name"):
             subject = str(report["provenance"]["subject_name"]).casefold()
             if subject not in {repo_key.casefold(), repo_key.rsplit("/", 1)[-1].casefold()}:
-                pass
+                raise ValueError(
+                    "Report provenance subject conflicts with aggregate repository identity"
+                )
         priority = (
             0 if "attempt-01" in path.parent.name.casefold() else 1,
             path.relative_to(campaign_dir).as_posix(),
