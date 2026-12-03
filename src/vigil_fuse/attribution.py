@@ -13,7 +13,7 @@ from .model import ScanResult
 FUSE_NAME = "FUSE"
 FUSE_FULL_NAME = "Firmware & Unified Security Engine"
 FUSE_REPOSITORY = "https://github.com/VIGIL-IoT/VIGIL-FUSE"
-REPORT_SCHEMA_VERSION = "1.16"
+REPORT_SCHEMA_VERSION = "1.17"
 
 
 def generated_by_metadata() -> dict[str, str]:
@@ -47,6 +47,16 @@ def scan_provenance_json(result: ScanResult, report_artifacts: Mapping[str, byte
             for analyzer in result.analyzers
         ],
     }
+    if result.rule_packs:
+        configuration["rule_packs"] = [
+            {
+                "pack_id": pack.pack_id,
+                "pack_version": pack.pack_version,
+                "sha256": pack.sha256,
+                "source_kind": pack.source_kind,
+            }
+            for pack in result.rule_packs
+        ]
     canonical_configuration = json.dumps(
         configuration, sort_keys=True, separators=(",", ":")
     ).encode("utf-8")

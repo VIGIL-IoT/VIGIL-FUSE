@@ -14,6 +14,7 @@ import tarfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from vigil_fuse import __version__  # noqa: E402
+from vigil_fuse.attribution import REPORT_SCHEMA_VERSION  # noqa: E402
 from vigil_fuse import ghidra_analyzer as ghidra  # noqa: E402
 from vigil_fuse.rules.registry import RULES  # noqa: E402
 
@@ -40,7 +41,7 @@ def freeze() -> dict:
         "manifest_version": 1,
         "fuse_commit": revision,
         "fuse_version": __version__,
-        "report_schema_version": "1.15",
+        "report_schema_version": REPORT_SCHEMA_VERSION,
         "detector_files": hashes,
         "hash_encoding": "Git blob bytes; CRLF worktrees normalized to LF for verification",
         "rule_versions": {

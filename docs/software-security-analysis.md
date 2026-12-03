@@ -1,6 +1,6 @@
 # Software security analysis
 
-Schema 1.16 retains canonical bounded domain scores in `project_identity.domains` and separate categorical labels in `classifications`. It also reports bounded per-analyzer parser coverage where a semantic analyzer exposes file-level parse outcomes. `project_inventory` records bounded filename-derived language and dependency-manifest counts, provenance, completeness, and limitations. It does not resolve dependencies or execute builds. Canonical identity uses at most 16 selected manifests, 256 KiB per file and 1 MiB in aggregate. Incomplete observations stay explicit.
+Schema 1.17 retains canonical bounded domain scores in `project_identity.domains` and separate categorical labels in `classifications`. It reports bounded per-analyzer parser coverage where a semantic analyzer exposes file-level parse outcomes, selected declarative rule-pack provenance, and deterministic configuration facts. `project_inventory` records bounded filename-derived language and dependency-manifest counts, provenance, completeness, and limitations. It does not resolve dependencies or execute builds. Canonical identity uses at most 16 selected manifests, 256 KiB per file and 1 MiB in aggregate. Incomplete observations stay explicit.
 
 Native checks report Python subprocess `shell=True`, imported PyYAML `unsafe_load`, imported `builtins.eval`/`exec`, and explicit Dockerfile `:latest` tags. These AST-aware Python and bounded Dockerfile checks are candidates, without taint or runtime validation.
 
