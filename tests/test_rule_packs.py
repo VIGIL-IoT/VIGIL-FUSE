@@ -5,12 +5,14 @@ import itertools
 import json
 import tomllib
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
 from jsonschema import Draft202012Validator
 
 from vigil_fuse.model import SourceFile
+import vigil_fuse.rule_packs.engine as rule_pack_engine_module
 from vigil_fuse.rule_packs.engine import RulePackEngine
 from vigil_fuse.rule_packs.engine import TruthValue, evaluate_expression
 from vigil_fuse.rule_packs.loader import PackLoadError, load_rule_pack_bytes
@@ -429,12 +431,70 @@ class RulePackEngineTests(unittest.TestCase):
         text = "CONFIG_SECURE_BOOT=y\nCONFIG_SECURE_BOOT_ALLOW_JTAG=y\n"
         engine = RulePackEngine((self.pack,))
         with patch("vigil_fuse.rule_packs.engine.MAX_FACTS_PER_SCAN", 2):
-            engine.evaluate_source(
+            result = engine.evaluate_source(
                 SourceFile("sdkconfig", text, sha256=hashlib.sha256(text.encode()).hexdigest())
             )
 
         self.assertTrue(engine.limited)
         self.assertTrue(any("2-fact limit" in item for item in engine.limitations))
+        self.assertEqual(["example.device/RULE-001"], [item.rule_id for item in result.findings])
+
+    def test_composites_use_facts_observed_before_rule_check_limit(self) -> None:
+        pack = load_rule_pack_bytes(VALID_PACK.replace(b"all_of = [", b"any_of = [", 1))
+        engine = RulePackEngine((pack,))
+        text = "CONFIG_SECURE_BOOT=y\n"
+        with patch("vigil_fuse.rule_packs.engine.MAX_RULE_FILE_CHECKS_PER_SCAN", 1):
+            result = engine.evaluate_source(
+                SourceFile("sdkconfig", text, sha256=hashlib.sha256(text.encode()).hexdigest())
+            )
+
+        self.assertTrue(engine.limited)
+        self.assertEqual(["example.device/RULE-001"], [item.rule_id for item in result.findings])
+
+    def test_skipped_path_selection_stops_at_its_check_budget(self) -> None:
+        engine = RulePackEngine((self.pack,))
+        path_matches = rule_pack_engine_module._path_matches
+        with (
+            patch.object(rule_pack_engine_module, "MAX_RULE_PATH_SELECTION_CHECKS_PER_SCAN", 1),
+            patch.object(rule_pack_engine_module, "_path_matches", wraps=path_matches) as matcher,
+        ):
+            selected = engine.has_selected_fact_rule_for_path("src/main.c")
+
+        self.assertIsNone(selected)
+        self.assertEqual(1, matcher.call_count)
+        self.assertTrue(engine.limited)
+        self.assertTrue(any("rule/path selection limit" in item for item in engine.limitations))
+
+    def test_skipped_path_selection_obeys_the_scan_deadline(self) -> None:
+        engine = RulePackEngine((self.pack,), deadline=1.0)
+        with patch("vigil_fuse.rule_packs.engine.time.monotonic", return_value=1.0):
+            selected = engine.has_selected_fact_rule_for_path("sdkconfig")
+
+        self.assertIsNone(selected)
+        self.assertTrue(engine.limited)
+        self.assertTrue(any("deadline" in item for item in engine.limitations))
+
+    def test_skipped_path_selection_skips_all_disabled_rules_after_deadline(self) -> None:
+        disabled = tuple(f"{self.pack.pack_id}/{rule.rule_id}" for rule in self.pack.facts)
+        traversals = 0
+
+        class CountingFacts(tuple):
+            def __iter__(self):
+                nonlocal traversals
+                traversals += 1
+                return super().__iter__()
+
+        tracked_pack = replace(self.pack, facts=CountingFacts(self.pack.facts))
+        engine = RulePackEngine((tracked_pack,), deadline=1.0, disabled_rule_ids=disabled)
+        initial_traversals = traversals
+        with (
+            patch("vigil_fuse.rule_packs.engine.time.monotonic", return_value=1.0),
+        ):
+            selected = [engine.has_selected_fact_rule_for_path("sdkconfig") for _ in range(10)]
+
+        self.assertEqual([False] * 10, selected)
+        self.assertEqual(initial_traversals, traversals)
+        self.assertFalse(engine.limited)
 
 
 def _all_expected(left: TruthValue, right: TruthValue) -> TruthValue:

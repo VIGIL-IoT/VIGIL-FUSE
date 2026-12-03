@@ -580,6 +580,12 @@ def scan(
 
     base = requested
 
+    def rule_pack_selects_path(path: str) -> bool:
+        if rule_pack_engine is None:
+            return False
+        selection = rule_pack_engine.has_selected_fact_rule_for_path(path)
+        return selection is not False
+
     def rule_pack_selects_candidate(path: Path) -> bool:
         if rule_pack_engine is None:
             return False
@@ -590,9 +596,7 @@ def scan(
             and bool(generated_config_sources)
             and is_kconfig_input_path(display_path)
         )
-        return not replaces_project_esp_config and rule_pack_engine.has_selected_fact_rule_for_path(
-            display_path
-        )
+        return not replaces_project_esp_config and rule_pack_selects_path(display_path)
 
     manifest = hashlib.sha256()
     sbom_too_large = sbom_input and requested.stat().st_size > MAX_SBOM_DETECTION_BYTES
@@ -1006,7 +1010,7 @@ def scan(
                     rule_pack_context_incomplete = bool(
                         rule_pack_engine
                         and any(
-                            rule_pack_engine.has_selected_fact_rule_for_path(pending.path)
+                            rule_pack_selects_path(pending.path)
                             for pending in generated_config_sources[index:]
                         )
                     )
@@ -1055,7 +1059,7 @@ def scan(
                     rule_pack_context_incomplete = bool(
                         rule_pack_engine
                         and any(
-                            rule_pack_engine.has_selected_fact_rule_for_path(pending.path)
+                            rule_pack_selects_path(pending.path)
                             for pending in generated_config_sources[index + 1 :]
                         )
                     )
@@ -1067,10 +1071,7 @@ def scan(
         elif build_dir is not None:
             rule_pack_context_incomplete = bool(
                 rule_pack_engine
-                and any(
-                    rule_pack_engine.has_selected_fact_rule_for_path(source.path)
-                    for source in generated_config_sources
-                )
+                and any(rule_pack_selects_path(source.path) for source in generated_config_sources)
             )
             platform_rule_ids = {"FUSE006", "FUSE007"} if profile == "esp-idf" else set()
             for rule_id in platform_rule_ids:
@@ -1282,7 +1283,10 @@ def scan(
         if rule_pack_engine.limitations:
             rule_pack_detail += " " + " ".join(rule_pack_engine.limitations)
         if rule_pack_context_incomplete:
-            rule_pack_detail += " Selected build-context inputs matching selected pack rules were not fully evaluated."
+            rule_pack_detail += (
+                " Build-context inputs may match selected pack rules, but path selection or "
+                "evaluation was incomplete."
+            )
         elif not rule_pack_engine.limitations and rule_pack_status == "partial":
             rule_pack_detail += " Discovery or selected source-file processing was incomplete."
         elif rule_pack_status == "skipped":

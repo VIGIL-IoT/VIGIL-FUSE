@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import json
 import shutil
+from dataclasses import replace
 from contextlib import redirect_stderr, redirect_stdout
 from importlib.resources import files
 from pathlib import Path
@@ -131,6 +132,36 @@ def test_rules_commands_list_validate_and_test_bundled_pack() -> None:
     assert summary["malformed_cases"] > 0
 
 
+def test_composite_without_a_positive_fixture_is_reported_untested(tmp_path: Path) -> None:
+    pack = load_bundled_rule_pack("esp-idf-core")
+    fact_type = pack.facts[0].fact_type
+    unexercised_composite = replace(
+        pack.composites[0],
+        rule_id="TEST-NEVER-FIRES",
+        expression={
+            "all_of": [
+                {"fact_type": fact_type, "state": "true"},
+                {"fact_type": fact_type, "state": "false"},
+            ]
+        },
+    )
+    pack_with_unexercised_rule = replace(
+        pack,
+        composites=(*pack.composites, unexercised_composite),
+    )
+    fixture_dir = tmp_path / "fixtures"
+    shutil.copytree(
+        Path(__file__).parents[1] / "src/vigil_fuse/rule_packs/fixtures/esp-idf-core",
+        fixture_dir,
+    )
+
+    summary = run_rule_pack_fixtures(pack_with_unexercised_rule, fixture_dir=fixture_dir)
+
+    assert summary.tested_rules == len(pack.rule_ids)
+    assert summary.untested_rules == ("TEST-NEVER-FIRES",)
+    assert summary.coverage == 100 * len(pack.rule_ids) / len(pack_with_unexercised_rule.rule_ids)
+
+
 def test_rule_pack_unknown_field_cannot_forge_cli_error_lines(tmp_path: Path) -> None:
     pack_path = tmp_path / "malformed.toml"
     pack_bytes = (
@@ -179,10 +210,10 @@ def test_fixture_manifest_unknown_field_cannot_forge_cli_error_lines(tmp_path: P
         "expected_status",
     ),
     [
-        (False, False, False, "completed"),
+        (False, False, False, "partial"),
         (True, False, False, "partial"),
         (True, True, False, "partial"),
-        (False, False, True, "completed"),
+        (False, False, True, "partial"),
     ],
 )
 def test_build_context_timeout_reports_rule_pack_coverage_accurately(
@@ -247,12 +278,41 @@ def test_build_context_timeout_reports_rule_pack_coverage_accurately(
     assert pack_analyzer.status == expected_status
     if skip_unselected_source:
         assert result.files_skipped_by_reason["scan_time_limit"] == 1
-    if select_generated_config:
-        assert "build-context inputs matching selected pack rules" in pack_analyzer.detail
-    else:
-        assert "build-context inputs matching selected pack rules" not in pack_analyzer.detail
+    assert "Build-context inputs may match selected pack rules" in pack_analyzer.detail
     if limit_rule_file_checks:
         assert "rule/file evaluation limit" in pack_analyzer.detail
+
+
+def test_skipped_path_selection_budget_marks_pack_coverage_partial(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "sdkconfig").write_text("x" * 256, encoding="utf-8")
+    pack_path = tmp_path / "limited-path-pack.toml"
+    pack_bytes = files("vigil_fuse.rule_packs").joinpath("packs", "esp_idf_core.toml").read_bytes()
+    pack_lines = pack_bytes.splitlines(keepends=True)
+    for index, line in enumerate(pack_lines):
+        if line.startswith(b"paths = "):
+            pack_lines[index] = b'paths = ["unmatched.config"]\n'
+    pack_path.write_bytes(b"".join(pack_lines))
+    monkeypatch.setattr(rule_pack_engine_module, "MAX_RULE_PATH_SELECTION_CHECKS_PER_SCAN", 1)
+    path_matches = rule_pack_engine_module._path_matches
+    calls = 0
+
+    def count_path_matches(path: str, patterns: tuple[str, ...]) -> bool:
+        nonlocal calls
+        calls += 1
+        return path_matches(path, patterns)
+
+    monkeypatch.setattr(rule_pack_engine_module, "_path_matches", count_path_matches)
+
+    result = scan(project, profile="esp-idf", max_file_bytes=1, rule_packs=(pack_path,))
+
+    pack_analyzer = next(item for item in result.analyzers if item.name == "fuse-rule-packs")
+    assert pack_analyzer.status == "partial"
+    assert "rule/path selection limit" in pack_analyzer.detail
+    assert calls == 1
 
 
 def test_scan_cli_accepts_repeatable_rule_pack_argument(tmp_path: Path) -> None:

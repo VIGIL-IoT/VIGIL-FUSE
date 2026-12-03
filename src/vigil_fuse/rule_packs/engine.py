@@ -17,6 +17,7 @@ MAX_SOURCE_BYTES_PER_FILE = 2 * 1024 * 1024
 MAX_CONFIG_LINE_LENGTH = 4096
 MAX_CONFIG_LINES_PER_FILE = 100_000
 MAX_RULE_FILE_CHECKS_PER_SCAN = 1_000_000
+MAX_RULE_PATH_SELECTION_CHECKS_PER_SCAN = 100_000
 MAX_FACTS_PER_SCAN = 10_000
 MAX_COMPOSITE_EVALUATIONS_PER_SCAN = 20_000
 MAX_FINDINGS_PER_SCAN = 1_000
@@ -417,24 +418,39 @@ class RulePackEngine:
         self.packs = tuple(sorted(packs, key=lambda pack: pack.pack_id))
         self.deadline = deadline
         self.disabled_rule_ids = frozenset(disabled_rule_ids)
+        self._enabled_fact_rules = tuple(
+            rule
+            for pack in self.packs
+            for rule in pack.facts
+            if f"{pack.pack_id}/{rule.rule_id}" not in self.disabled_rule_ids
+        )
         self.fact_count = 0
         self.composite_evaluation_count = 0
         self.finding_count = 0
         self.rule_file_checks = 0
+        self.rule_path_selection_checks = 0
         self.limitations: list[str] = []
 
     @property
     def limited(self) -> bool:
         return bool(self.limitations)
 
-    def has_selected_fact_rule_for_path(self, source_path: str) -> bool:
-        """Return whether any enabled fact rule selects this source path."""
-        return any(
-            f"{pack.pack_id}/{rule.rule_id}" not in self.disabled_rule_ids
-            and _path_matches(source_path, rule.paths)
-            for pack in self.packs
-            for rule in pack.facts
-        )
+    def has_selected_fact_rule_for_path(self, source_path: str) -> bool | None:
+        """Return selection, or None when bounded path-selection work is incomplete."""
+        for rule in self._enabled_fact_rules:
+            if self.deadline is not None and time.monotonic() >= self.deadline:
+                self._limit("The scan deadline was reached during rule-pack path selection.")
+                return None
+            if self.rule_path_selection_checks >= MAX_RULE_PATH_SELECTION_CHECKS_PER_SCAN:
+                self._limit(
+                    "The scan reached the "
+                    f"{MAX_RULE_PATH_SELECTION_CHECKS_PER_SCAN}-rule/path selection limit."
+                )
+                return None
+            self.rule_path_selection_checks += 1
+            if _path_matches(source_path, rule.paths):
+                return True
+        return False
 
     def evaluate_source(self, source: SourceFile) -> RulePackEvaluation:
         if self.deadline is not None and time.monotonic() >= self.deadline:
@@ -517,10 +533,6 @@ class RulePackEngine:
 
             if self.fact_count >= MAX_FACTS_PER_SCAN:
                 self._limit(f"The scan reached the {MAX_FACTS_PER_SCAN}-fact limit.")
-            if self.fact_count >= MAX_FACTS_PER_SCAN or checks_limited:
-                if checks_limited:
-                    break
-                continue
             fact_states = {fact.fact_type: TruthValue(fact.state) for fact in pack_facts}
             for composite_rule in pack.composites:
                 if f"{pack.pack_id}/{composite_rule.rule_id}" in self.disabled_rule_ids:
@@ -556,7 +568,7 @@ class RulePackEngine:
                     )
                 )
                 self.finding_count += 1
-            if checks_limited:
+            if checks_limited or self.fact_count >= MAX_FACTS_PER_SCAN:
                 break
         ordered_facts = tuple(
             sorted(

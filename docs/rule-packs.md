@@ -22,7 +22,7 @@ vigil-fuse scan ./firmware --rule-pack ./team-pack.toml
 
 `--rule-pack` is repeatable, and at most eight unique pack IDs can be selected per scan. Only explicitly selected packs run. A scan without `--rule-pack` does not run bundled or external packs. Use `--disable-rule <pack-id>/<rule-id>` to disable one selected pack rule.
 
-The JSON output from `rules test` contains rule counts, tested and untested IDs, pass and failure counts for positive, negative, contextual, and malformed cases, fixture coverage, and per-case results. It exits nonzero on any failed case or rule without fixture assertions. Running a fixture suite does not promote an external pack's maturity claim.
+The JSON output from `rules test` contains rule counts, tested and untested IDs, pass and failure counts for positive, negative, contextual, and malformed cases, fixture coverage, and per-case results. Facts count as tested when a fixture asserts their state or applicability. A composite counts as tested only when a positive fixture expects that finding. The command exits nonzero on any failed case or rule without fixture assertions. Running a fixture suite does not promote an external pack's maturity claim.
 
 ## Pack model
 
@@ -64,7 +64,7 @@ FUSE has no online registry, signing key, or signature verification in schema 1.
 
 The supported public Python byte and file loaders always mark caller-supplied content `external-local`. Only the fixed package catalog path marks a pack `fuse-bundled`; a matching pack ID or publisher claim is not enough to borrow bundled provenance or fixtures. This authenticity boundary covers the supported loaders. In-process Python code that imports internal helpers or manually constructs a `RulePack` is trusted caller code and can supply its own metadata.
 
-The `fuse-rule-packs` analyzer records evaluation and finding counts plus a hash of the selected pack identities and contents. It is `partial` when pack evaluation hits its budget or selected source discovery is incomplete. A pack budget contributes `rule-pack-budget` to report coverage without marking the separate `fuse-native` analyzer partial.
+The `fuse-rule-packs` analyzer records evaluation and finding counts plus a hash of the selected pack identities and contents. It is `partial` when pack evaluation or skipped-input path selection reaches its bounded work budget or deadline, or selected source discovery is incomplete. Path-selection checks have a scan-wide limit of 100,000; an incomplete path decision is treated as possibly selected so skipped evidence is not reported as fully covered. A pack budget contributes `rule-pack-budget` to report coverage without marking the separate `fuse-native` analyzer partial.
 
 ## Resource limits
 

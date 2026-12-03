@@ -172,7 +172,7 @@ def run_rule_pack_fixtures(
         actual_findings = sorted(finding.rule_id for finding in first.findings)
         if actual_findings != expected_findings:
             failures.append(f"findings: expected {expected_findings}, got {actual_findings}")
-        tested_ids.update(rule_id.rsplit("/", maxsplit=1)[1] for rule_id in composite_ids)
+        tested_ids.update(rule_id.rsplit("/", maxsplit=1)[1] for rule_id in expected_findings)
 
         first_output = _canonical_evaluation(first)
         second_output = _canonical_evaluation(second)
