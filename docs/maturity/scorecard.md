@@ -262,7 +262,7 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **Selected category:** Real-world detector accuracy, 2.0 / 10, FOUNDATIONAL.
 
-The strongest evidence is currently authored signal control and repeatable discovery. The gap is independent truth: zero historical pairs are scored, and none of the 1,317 pending field-review occurrences has a recorded adjudication in the continuation report. The synthetic 10/10 signal-control result is not an accuracy estimate. This is the most consequential current blocker to claims about FUSE's field reliability. Commercial readiness also scores 2.0, but accuracy is selected first because independent truth labels are required to assess the scanner's core security claims.
+The strongest evidence is currently authored signal control and repeatable discovery. All 20 supported authored signal controls matched their expected outcomes, but this is not an accuracy estimate. The gap is independent truth: zero historical pairs are scored, and none of the 1,317 pending field-review occurrences has a recorded adjudication in the continuation report. This is the most consequential current blocker to claims about FUSE's field reliability. Commercial readiness also scores 2.0, but accuracy is selected first because independent truth labels are required to assess the scanner's core security claims.
 
 **Next bounded milestone:** prepare an outcome-redacted, dual-review packet workflow for an eligible frozen sample, preserve reviewer forms independently, and produce a disagreement queue for a third adjudicator. The existing public risk-stratified sample cannot be called blind or representative. Do not raise the accuracy score until independent labels and eligible denominators exist.
 
