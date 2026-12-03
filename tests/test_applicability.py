@@ -291,7 +291,6 @@ class ApplicabilityTests(unittest.TestCase):
                 "omitted_source_count": 0,
                 "source_membership_complete": complete,
                 "sources": [{"path": "src/main.c", "entry_count": 1}],
-                "omitted_source_count": 0,
             }
         }
         report["findings"].append(
