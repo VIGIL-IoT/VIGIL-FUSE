@@ -1,0 +1,236 @@
+import csv
+import json
+
+import pytest
+
+from scripts.compare_independent_reviews import compare_reviews
+
+
+FIELDS = [
+    "case_id",
+    "rule_id",
+    "decision",
+    "reason",
+    "evidence_url_and_lines",
+    "confidence",
+    "applicability",
+    "reviewer_id",
+]
+EXPECTED_KEYS = [("case-a", "FUSE001"), ("case-b", "FUSE001"), ("case-b", "FUSE004")]
+
+
+def _write_cases(path):
+    path.write_text(
+        json.dumps(
+            {
+                "cases": [
+                    {"case_id": "case-a", "scope": ["FUSE001"]},
+                    {"case_id": "case-b", "scope": ["FUSE001", "FUSE004"]},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def _write_form(path, reviewer_id, changes=None):
+    changes = changes or {}
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer.writeheader()
+        for case_id, rule_id in EXPECTED_KEYS:
+            row = {
+                "case_id": case_id,
+                "rule_id": rule_id,
+                "decision": "supported",
+                "reason": "Condition is present in the pinned source.",
+                "evidence_url_and_lines": "https://example.invalid/source.c#L3-L5",
+                "confidence": "high",
+                "applicability": "unknown",
+                "reviewer_id": reviewer_id,
+            }
+            row.update(changes.get((case_id, rule_id), {}))
+            writer.writerow(row)
+
+
+def test_complete_forms_create_only_disagreement_queue_and_preserve_inputs(tmp_path):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_a, "reviewer-a")
+    _write_form(
+        reviewer_b,
+        "reviewer-b",
+        {
+            ("case-b", "FUSE004"): {
+                "decision": "uncertain",
+                "applicability": "candidate",
+                "reason": "The selected build is not available.",
+            }
+        },
+    )
+    original_a = reviewer_a.read_bytes()
+    original_b = reviewer_b.read_bytes()
+
+    output = tmp_path / "comparison-001"
+    summary = compare_reviews(cases, reviewer_a, reviewer_b, output)
+
+    assert summary["expected_pairs"] == 3
+    assert summary["decision_agreements"] == 2
+    assert summary["decision_disagreements"] == 1
+    assert summary["applicability_disagreements"] == 1
+    assert summary["adjudication_queue_count"] == 1
+    assert summary["accuracy_metrics_generated"] is False
+    assert reviewer_a.read_bytes() == original_a
+    assert reviewer_b.read_bytes() == original_b
+
+    queue = json.loads((output / "disagreements.json").read_text(encoding="utf-8"))
+    assert len(queue["disagreements"]) == 1
+    queued = queue["disagreements"][0]
+    assert (queued["case_id"], queued["rule_id"]) == ("case-b", "FUSE004")
+    assert queued["reviewer_a"]["decision"] == "supported"
+    assert queued["reviewer_b"]["decision"] == "uncertain"
+    assert queued["reviewer_b"]["reason"] == "The selected build is not available."
+
+    with (output / "adjudication.csv").open(newline="", encoding="utf-8") as stream:
+        adjudication = list(csv.DictReader(stream))
+    assert len(adjudication) == 1
+    assert adjudication[0]["case_id"] == "case-b"
+    assert adjudication[0]["adjudicated_decision"] == ""
+    assert adjudication[0]["adjudication_reason"] == ""
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda rows: rows[:-1],
+        lambda rows: [*rows, rows[0]],
+        lambda rows: [{**rows[0], "decision": "maybe"}, *rows[1:]],
+        lambda rows: [{**rows[0], "confidence": "certain"}, *rows[1:]],
+        lambda rows: [{**rows[0], "decision": ""}, *rows[1:]],
+        lambda rows: [{**rows[0], "reason": ""}, *rows[1:]],
+    ],
+    ids=[
+        "missing-pair",
+        "duplicate-pair",
+        "invalid-decision",
+        "invalid-confidence",
+        "blank-decision",
+        "blank-reason",
+    ],
+)
+def test_invalid_or_incomplete_form_is_rejected(tmp_path, mutate):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_a, "reviewer-a")
+    _write_form(reviewer_b, "reviewer-b")
+
+    with reviewer_b.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    rows = mutate(rows)
+    with reviewer_b.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    with pytest.raises(ValueError):
+        compare_reviews(cases, reviewer_a, reviewer_b, tmp_path / "comparison")
+
+
+def test_same_reviewer_cannot_submit_both_forms(tmp_path):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_a, "same-person")
+    _write_form(reviewer_b, "same-person")
+
+    with pytest.raises(ValueError, match="distinct reviewer IDs"):
+        compare_reviews(cases, reviewer_a, reviewer_b, tmp_path / "comparison")
+
+
+def test_existing_output_directory_is_never_overwritten(tmp_path):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    output = tmp_path / "comparison"
+    output.mkdir()
+    sentinel = output / "existing.txt"
+    sentinel.write_text("preserve", encoding="utf-8")
+    _write_cases(cases)
+    _write_form(reviewer_a, "reviewer-a")
+    _write_form(reviewer_b, "reviewer-b")
+
+    with pytest.raises(FileExistsError):
+        compare_reviews(cases, reviewer_a, reviewer_b, output)
+
+    assert sentinel.read_text(encoding="utf-8") == "preserve"
+
+
+def test_case_id_cannot_inject_a_spreadsheet_formula(tmp_path):
+    cases = tmp_path / "cases.json"
+    cases.write_text(
+        json.dumps({"cases": [{"case_id": "=1+1", "scope": ["FUSE001"]}]}),
+        encoding="utf-8",
+    )
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_form(reviewer_a, "reviewer-a")
+    _write_form(reviewer_b, "reviewer-b")
+
+    with pytest.raises(ValueError, match="safe, nonempty case_id"):
+        compare_reviews(cases, reviewer_a, reviewer_b, tmp_path / "comparison")
+
+
+def test_matching_complete_forms_create_empty_adjudication_queue(tmp_path):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_a, "reviewer-a")
+    _write_form(reviewer_b, "reviewer-b")
+
+    output = tmp_path / "comparison"
+    summary = compare_reviews(cases, reviewer_a, reviewer_b, output)
+
+    assert summary["adjudication_queue_count"] == 0
+    queue = json.loads((output / "disagreements.json").read_text(encoding="utf-8"))
+    assert queue["disagreements"] == []
+
+
+def test_oversized_form_is_rejected_before_output_is_created(tmp_path, monkeypatch):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_a, "reviewer-a")
+    _write_form(reviewer_b, "reviewer-b")
+    monkeypatch.setitem(compare_reviews.__globals__, "MAX_INPUT_BYTES", cases.stat().st_size + 1)
+    output = tmp_path / "comparison"
+
+    with pytest.raises(ValueError, match="Reviewer A form exceeds the .* input limit"):
+        compare_reviews(cases, reviewer_a, reviewer_b, output)
+
+    assert not output.exists()
+
+
+def test_deeply_nested_cases_json_is_reported_as_invalid_input(tmp_path):
+    cases = tmp_path / "cases.json"
+    cases.write_text(
+        '{"cases":' + "[" * 100_000 + "null" + "]" * 100_000 + "}",
+        encoding="utf-8",
+    )
+    output = tmp_path / "comparison"
+
+    with pytest.raises(ValueError, match="Cannot parse cases JSON"):
+        compare_reviews(
+            cases,
+            tmp_path / "reviewer-a.csv",
+            tmp_path / "reviewer-b.csv",
+            output,
+        )
+
+    assert not output.exists()
