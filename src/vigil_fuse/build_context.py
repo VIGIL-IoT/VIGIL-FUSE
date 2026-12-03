@@ -36,6 +36,62 @@ MAX_COMPILATION_DATABASE_ARGUMENTS = 4_096
 MAX_COMPILATION_DATABASE_ARGUMENT_LENGTH = 8_192
 
 
+def _lexical_absolute_path(path: str | Path) -> str:
+    """Make a path absolute without resolving case or short-name aliases on Windows."""
+    supplied = os.fspath(path)
+    if os.name != "nt":
+        return os.path.abspath(supplied)
+
+    drive, tail = os.path.splitdrive(supplied)
+    if not drive:
+        supplied = os.path.join(os.getcwd(), supplied)
+    elif not tail.startswith(("\\", "/")):
+        current_directory = os.getcwd()
+        current_drive, _ = os.path.splitdrive(current_directory)
+        if drive.casefold() == current_drive.casefold():
+            supplied = os.path.join(current_directory, tail)
+        else:
+            return os.path.abspath(supplied)
+    return os.path.normpath(supplied)
+
+
+def _is_possible_windows_short_name_alias(alias: str, long_name: str) -> bool:
+    alias_path = PureWindowsPath(alias)
+    long_path = PureWindowsPath(long_name)
+    prefix, separator, suffix_number = alias_path.stem.partition("~")
+    normalized_prefix = "".join(character for character in prefix if character.isalnum())
+    normalized_long_stem = "".join(character for character in long_path.stem if character.isalnum())
+    if (
+        not separator
+        or not suffix_number.isdecimal()
+        or not 1 <= len(normalized_prefix) <= 6
+        or not normalized_long_stem
+        or not normalized_long_stem.casefold().startswith(normalized_prefix.casefold())
+    ):
+        return False
+    alias_suffix = alias_path.suffix.lstrip(".")
+    long_suffix = long_path.suffix.lstrip(".")
+    return not alias_suffix or long_suffix.casefold().startswith(alias_suffix.casefold())
+
+
+def _has_possible_windows_short_name_root_alias(
+    root_parts: tuple[str, ...], source_parts: tuple[str, ...]
+) -> bool:
+    if len(source_parts) < len(root_parts):
+        return False
+    found_alias = False
+    for root_part, source_part in zip(root_parts, source_parts):
+        if root_part.casefold() == source_part.casefold():
+            continue
+        if _is_possible_windows_short_name_alias(root_part, source_part) or (
+            _is_possible_windows_short_name_alias(source_part, root_part)
+        ):
+            found_alias = True
+            continue
+        return False
+    return found_alias
+
+
 def _select_project_file(root: Path, supplied: str | Path, option: str) -> tuple[Path, str]:
     assert_no_path_aliases(root)
     root_path = root.resolve(strict=True)
@@ -553,8 +609,8 @@ def _metadata_source_path(
         else os.path.join(str(database_path.parent), directory_value)
     )
     source = source_name if os.path.isabs(source_name) else os.path.join(directory, source_name)
-    root_absolute = os.path.abspath(str(root_path))
-    source_absolute = os.path.abspath(source)
+    root_absolute = _lexical_absolute_path(root_path)
+    source_absolute = _lexical_absolute_path(source)
     normalized_root = os.path.normpath(root_absolute)
     normalized_source = os.path.normpath(source_absolute)
     root_parts = Path(normalized_root).parts
@@ -569,11 +625,15 @@ def _metadata_source_path(
         and len(source_parts) >= len(root_parts)
         and casefold_source_parts[: len(casefold_root_parts)] == casefold_root_parts
     )
+    short_name_root_alias = (
+        os.name == "nt"
+        and not shares_root_prefix
+        and _has_possible_windows_short_name_root_alias(root_parts, source_parts)
+    )
     in_target = shares_root_prefix
     if not in_target:
-        return None, False, case_only_root_alias
-    relative = os.path.relpath(source_absolute, root_absolute)
-    relative_path = Path(relative).as_posix()
+        return None, False, case_only_root_alias or short_name_root_alias
+    relative_path = Path(*source_parts[len(root_parts) :]).as_posix()
     if (
         relative_path in {"", "."}
         or relative_path.startswith("../")
@@ -653,7 +713,8 @@ def inspect_compilation_database(
             limitations=("Compilation database root must be an array.",),
         )
     assert_no_path_aliases(root)
-    root_path = root.resolve(strict=True)
+    root_path = Path(_lexical_absolute_path(root))
+    lexical_database_path = root_path / Path(display)
     if len(document) > MAX_COMPILATION_DATABASE_ENTRIES:
         document = document[:MAX_COMPILATION_DATABASE_ENTRIES]
         entry_truncated = True
@@ -666,7 +727,7 @@ def inspect_compilation_database(
     in_target = 0
     external = 0
     malformed = 0
-    case_ambiguous_entries = 0
+    path_ambiguous_entries = 0
     for entry in document:
         if not isinstance(entry, dict):
             malformed += 1
@@ -688,7 +749,7 @@ def inspect_compilation_database(
         families[family] = families.get(family, 0) + 1
         try:
             relative_source, is_in_target, case_ambiguous = _metadata_source_path(
-                root_path, path, directory_value, source_name
+                root_path, lexical_database_path, directory_value, source_name
             )
         except (OSError, ValueError, UnicodeError):
             malformed += 1
@@ -701,10 +762,10 @@ def inspect_compilation_database(
         raw_source = (
             source_name if os.path.isabs(source_name) else os.path.join(raw_directory, source_name)
         )
-        key = os.path.normpath(os.path.abspath(raw_source))
+        key = _lexical_absolute_path(raw_source)
         units.add(key)
         if case_ambiguous:
-            case_ambiguous_entries += 1
+            path_ambiguous_entries += 1
             continue
         if is_in_target:
             in_target += 1
@@ -735,16 +796,16 @@ def inspect_compilation_database(
         limitations.append(
             f"Source membership exceeded the {MAX_COMPILATION_DATABASE_SOURCES}-source output limit; the list is truncated."
         )
-    if case_ambiguous_entries:
+    if path_ambiguous_entries:
         limitations.append(
-            f"{case_ambiguous_entries} compilation database source path(s) match the project root only after case folding; filesystem case behavior is unknown."
+            f"{path_ambiguous_entries} compilation database source path(s) match the project root only after case folding or Windows short-name interpretation; filesystem path identity is unknown."
         )
     sources = tuple(ordered_sources[:MAX_COMPILATION_DATABASE_SOURCES])
     source_membership_complete = not (
         malformed
         or entry_truncated
         or omitted_source_count
-        or case_ambiguous_entries
+        or path_ambiguous_entries
         or not document
     )
     digest = hashlib.sha256(data).hexdigest()

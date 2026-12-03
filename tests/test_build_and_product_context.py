@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
 import os
@@ -294,6 +295,42 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertEqual((), inventory.sources)
         self.assertTrue(any("case" in item.casefold() for item in inventory.limitations))
 
+    @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
+    def test_short_path_project_root_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            root.mkdir()
+            buffer = ctypes.create_unicode_buffer(32768)
+            short_path_length = ctypes.windll.kernel32.GetShortPathNameW(
+                str(root), buffer, len(buffer)
+            )
+            if not short_path_length:
+                self.skipTest("Windows did not provide a short path for the temporary project")
+            short_root = buffer.value
+            if os.path.samefile(short_root, root) and os.path.normcase(
+                short_root
+            ) == os.path.normcase(str(root)):
+                self.skipTest("The temporary project has no distinct Windows short-path alias")
+            self.assertTrue(os.path.samefile(short_root, root))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": short_root,
+                            "file": "src/main.c",
+                            "arguments": ["clang", "-c", "src/main.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
+
     def test_compile_database_complexity_limit_runs_before_json_materialization(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -388,7 +425,7 @@ class CompilationDatabaseTests(unittest.TestCase):
             (root / "compile_commands.json").write_text(
                 json.dumps(
                     [
-                        {"directory": str(root), "file": name, "arguments": ["clang"]}
+                        {"directory": ".", "file": name, "arguments": ["clang"]}
                         for name in ("a.c", "b.c")
                     ]
                 ),
