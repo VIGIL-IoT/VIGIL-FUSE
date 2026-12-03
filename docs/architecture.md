@@ -124,7 +124,7 @@ CLI
 
 The canonical source also contains optional layers adapted from the standalone integration repository:
 
-- The Clang LibTooling producer returns bounded call, argument, macro, and translation-unit observations. A strict Python validator owns acceptance and coverage. These observations do not create findings.
+- The Clang LibTooling producer returns bounded call, argument, macro, and translation-unit observations. A strict Python validator owns acceptance and coverage. Exact direct calls named `gets` produce a CWE-242 candidate; other sensitive API observations do not create findings.
 - Passive repository inspection records bounded repository traits, component relationships, target metadata, and analysis plans. Routing does not autonomously execute tools or expand scan scope.
 - Device Tree, CMSIS-SVD, physical reachability, cFE bus and policy, resilience indicators, digital-twin descriptions, and Renode mock export preserve partial evidence and unknown device state.
 - Applicability analysis composes an existing FUSE report and recorded product evidence. It does not rerun a scan or infer deployment, shipment, runtime reachability, or physical exposure.

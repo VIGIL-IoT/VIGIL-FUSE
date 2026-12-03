@@ -14,7 +14,7 @@ from typing import Any
 
 from .analyzer_runtime import _run
 from .execution_contract import _object, decode_message
-from .model import AnalyzerStatus
+from .model import AnalyzerStatus, Finding
 
 MAX_BYTES = 1024 * 1024
 MEMORY_APIS = frozenset(
@@ -48,6 +48,8 @@ SECURITY_APIS = frozenset(
         "esp_console_init",
     }
 )
+CWE_242_REFERENCE = "https://cwe.mitre.org/data/definitions/242.html"
+UNBOUNDED_INPUT_RULE_ID = "FUSE-CXX-001"
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,13 @@ class SemanticResult:
     evidence: dict[str, Any] | None = None
     coverage: tuple[dict[str, str], ...] = ()
     sensitive_calls: tuple[dict[str, Any], ...] = ()
+    findings: tuple[Finding, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize the validated evidence and normalized candidate findings."""
+        result = asdict(self)
+        result["findings"] = [finding.to_dict() for finding in self.findings]
+        return result
 
 
 def sensitive_calls(document: dict[str, Any]) -> tuple[dict[str, Any], ...]:
@@ -78,6 +87,67 @@ def sensitive_calls(document: dict[str, Any]) -> tuple[dict[str, Any], ...]:
             }
         )
     return tuple(calls)
+
+
+def findings_from_validated_calls(calls: tuple[dict[str, Any], ...]) -> tuple[Finding, ...]:
+    """Emit the narrow CWE-242 candidate from contract-validated Clang calls."""
+    findings: dict[str, Finding] = {}
+    for call in calls:
+        if call.get("kind") != "call" or call.get("name") != "gets":
+            continue
+        file = _text(call.get("file"), 1024)
+        line = call.get("line")
+        column = call.get("column")
+        _number(line, 100_000_000)
+        _number(column, 100_000_000)
+        fingerprint = hashlib.sha256(
+            f"{UNBOUNDED_INPUT_RULE_ID}\0{file}\0{line}\0{column}".encode("utf-8")
+        ).hexdigest()
+        findings[fingerprint] = Finding(
+            id=f"{UNBOUNDED_INPUT_RULE_ID}:{fingerprint[:12]}",
+            fingerprint=fingerprint,
+            rule_id=UNBOUNDED_INPUT_RULE_ID,
+            rule_version="1.0.0",
+            analyzer="clang-semantic",
+            title="Unbounded gets() input call",
+            severity="medium",
+            confidence="medium",
+            category="memory-safety",
+            file=file,
+            start_line=line,
+            end_line=line,
+            evidence=f"Clang AST observed a direct call named gets at column {column}.",
+            explanation=(
+                "CWE-242 identifies gets() as inherently unsafe because it copies input "
+                "without a destination-size bound. This candidate is based on the direct "
+                "callee name only; FUSE does not verify declaration ownership or runtime "
+                "reachability. Review the declaration and call context before confirmation."
+            ),
+            potential_impact=(
+                "If this is the standard gets() function and it executes on attacker-controlled "
+                "input, oversized input can overflow the destination buffer and corrupt or stop "
+                "the process."
+            ),
+            remediation=(
+                "Replace gets() with a bounded input API that receives the destination capacity, "
+                "handle truncation explicitly, and review the caller's input and execution paths."
+            ),
+            references=(CWE_242_REFERENCE,),
+            applicability="candidate",
+            validation_method="static",
+            validation_status="not-validated",
+            cwe=("CWE-242",),
+        )
+    return tuple(
+        sorted(
+            findings.values(),
+            key=lambda finding: (
+                finding.file.casefold(),
+                finding.start_line or 0,
+                finding.evidence,
+            ),
+        )
+    )
 
 
 def _destination(name: str, arguments: list[dict[str, Any]]) -> str | None:
@@ -318,16 +388,18 @@ def analyze(
             for unit in evidence["translation_units"]
         )
         coverage += tuple({"file": name, "state": "PRESENT"} for name in sorted(present - selected))
+        calls = sensitive_calls(evidence)
         return SemanticResult(
             AnalyzerStatus(
                 status.name,
                 evidence["status"],
                 status.version,
-                "Compiler observations only; no security verdict",
+                "Validated Clang observations; gets() candidates only, no reachability proof",
             ),
             evidence,
             coverage,
-            sensitive_calls(evidence),
+            calls,
+            findings_from_validated_calls(calls),
         )
     except subprocess.TimeoutExpired:
         return SemanticResult(AnalyzerStatus(status.name, "timeout", status.version))
@@ -367,7 +439,7 @@ def main() -> int:
         executable=args.executable,
         present_sources=tuple(args.present_source),
     )
-    print(json.dumps(asdict(result), sort_keys=True))
+    print(json.dumps(result.to_dict(), sort_keys=True))
     return 0 if result.evidence is not None else 1
 
 
