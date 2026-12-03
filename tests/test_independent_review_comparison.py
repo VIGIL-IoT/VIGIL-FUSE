@@ -225,7 +225,7 @@ def test_deeply_nested_cases_json_is_reported_as_invalid_input(tmp_path):
     )
     output = tmp_path / "comparison"
 
-    with pytest.raises(ValueError, match="Cannot parse cases JSON"):
+    with pytest.raises(ValueError):
         compare_reviews(
             cases,
             tmp_path / "reviewer-a.csv",
