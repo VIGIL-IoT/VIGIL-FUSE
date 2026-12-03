@@ -58,9 +58,10 @@ def _read_bounded(path: Path, role: str) -> bytes:
     return raw
 
 
-def _expected_pairs(cases_path: Path) -> set[tuple[str, str]]:
+def _expected_pairs(cases_path: Path) -> tuple[set[tuple[str, str]], str]:
     try:
-        payload = json.loads(_read_bounded(cases_path, "cases JSON").decode("utf-8-sig"))
+        raw = _read_bounded(cases_path, "cases JSON")
+        payload = json.loads(raw.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
         raise ValueError(f"Cannot parse cases JSON: {cases_path}") from error
     cases = payload.get("cases") if isinstance(payload, dict) else None
@@ -91,7 +92,7 @@ def _expected_pairs(cases_path: Path) -> set[tuple[str, str]]:
         if len(normalized_scope) != len(set(normalized_scope)):
             raise ValueError(f"Case {case_id} contains duplicate rule IDs")
         expected.update((case_id, rule_id) for rule_id in normalized_scope)
-    return expected
+    return expected, hashlib.sha256(raw).hexdigest()
 
 
 def _normalized(value: str) -> str:
@@ -164,7 +165,7 @@ def compare_reviews(
     output_dir: Path,
 ) -> dict[str, Any]:
     """Validate two complete forms and write hashes, disagreements, and a blank adjudication form."""
-    expected = _expected_pairs(cases_path)
+    expected, case_manifest_hash = _expected_pairs(cases_path)
     reviewer_a, reviewer_a_id, reviewer_a_hash = _read_form(reviewer_a_path, expected, "Reviewer A")
     reviewer_b, reviewer_b_id, reviewer_b_hash = _read_form(reviewer_b_path, expected, "Reviewer B")
     if reviewer_a_id == reviewer_b_id:
@@ -228,12 +229,14 @@ def compare_reviews(
         "adjudication_queue_count": len(disagreements),
         "reviewer_a_form_sha256": reviewer_a_hash,
         "reviewer_b_form_sha256": reviewer_b_hash,
+        "case_manifest_sha256": case_manifest_hash,
         "accuracy_metrics_generated": False,
     }
     queue = {
         "schema_version": "fuse_independent_review_disagreements_v1",
         "reviewer_a_form_sha256": reviewer_a_hash,
         "reviewer_b_form_sha256": reviewer_b_hash,
+        "case_manifest_sha256": case_manifest_hash,
         "disagreements": disagreements,
     }
     summary_text = json.dumps(summary, indent=2, sort_keys=True) + "\n"

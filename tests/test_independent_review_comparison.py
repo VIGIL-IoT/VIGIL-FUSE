@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 
 import pytest
@@ -20,17 +21,13 @@ EXPECTED_KEYS = [("case-a", "FUSE001"), ("case-b", "FUSE001"), ("case-b", "FUSE0
 
 
 def _write_cases(path):
-    path.write_text(
-        json.dumps(
-            {
-                "cases": [
-                    {"case_id": "case-a", "scope": ["FUSE001"]},
-                    {"case_id": "case-b", "scope": ["FUSE001", "FUSE004"]},
-                ]
-            }
-        ),
-        encoding="utf-8",
-    )
+    payload = {
+        "cases": [
+            {"case_id": "case-a", "scope": ["FUSE001"]},
+            {"case_id": "case-b", "scope": ["FUSE001", "FUSE004"]},
+        ]
+    }
+    path.write_text(" \n" + json.dumps(payload, indent=2) + "\t\n", encoding="utf-8")
 
 
 def _write_form(path, reviewer_id, changes=None):
@@ -82,10 +79,13 @@ def test_complete_forms_create_only_disagreement_queue_and_preserve_inputs(tmp_p
     assert summary["applicability_disagreements"] == 1
     assert summary["adjudication_queue_count"] == 1
     assert summary["accuracy_metrics_generated"] is False
+    case_manifest_hash = hashlib.sha256(cases.read_bytes()).hexdigest()
+    assert summary["case_manifest_sha256"] == case_manifest_hash
     assert reviewer_a.read_bytes() == original_a
     assert reviewer_b.read_bytes() == original_b
 
     queue = json.loads((output / "disagreements.json").read_text(encoding="utf-8"))
+    assert queue["case_manifest_sha256"] == case_manifest_hash
     assert len(queue["disagreements"]) == 1
     queued = queue["disagreements"][0]
     assert (queued["case_id"], queued["rule_id"]) == ("case-b", "FUSE004")
