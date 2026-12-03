@@ -4,17 +4,20 @@ import hashlib
 import json
 import os
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 from . import __version__
 from .path_safety import assert_no_path_aliases, is_path_alias, safe_write_text
 from .report_compatibility import require_canonical_report
-from .text_safety import safe_report_text
+from .text_safety import contains_unsafe_report_control, safe_report_text
 
 MAX_APPLICABILITY_INPUT_BYTES = 50 * 1024 * 1024
 MAX_APPLICABILITY_FINDINGS = 100_000
+MAX_COMPILATION_DATABASE_ENTRIES = 100_000
 _SHA256 = re.compile(r"^[a-f0-9]{64}$")
+_NATIVE_SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".c++", ".m", ".mm"}
+_NATIVE_HEADER_SUFFIXES = {".h", ".hh", ".hpp", ".hxx"}
 _VEX_JUSTIFICATIONS = {
     "code_not_present",
     "code_not_reachable",
@@ -174,6 +177,227 @@ def _target_identity(project: dict[str, Any]) -> dict[str, str]:
     return identity
 
 
+def _relative_source_path(value: object) -> str | None:
+    if (
+        not isinstance(value, str)
+        or not value
+        or len(value) > 32_768
+        or contains_unsafe_report_control(value)
+    ):
+        return None
+    windows_path = PureWindowsPath(value)
+    posix_path = PurePosixPath(value)
+    if (
+        posix_path.is_absolute()
+        or windows_path.is_absolute()
+        or windows_path.drive
+        or ".." in posix_path.parts
+        or ".." in windows_path.parts
+    ):
+        return None
+    result = posix_path.as_posix()
+    if result in {"", "."} or result.startswith("/"):
+        return None
+    return result
+
+
+def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
+    build_context = report.get("build_context")
+    build_context = build_context if isinstance(build_context, dict) else {}
+    database = build_context.get("compilation_database")
+    database = database if isinstance(database, dict) else {}
+    status = database.get("status")
+    context_id_value = database.get("context_id")
+    context_id = (
+        context_id_value.casefold()
+        if isinstance(context_id_value, str) and _SHA256.fullmatch(context_id_value.casefold())
+        else None
+    )
+    digest_value = database.get("sha256")
+    digest = (
+        digest_value.casefold()
+        if isinstance(digest_value, str) and _SHA256.fullmatch(digest_value.casefold())
+        else None
+    )
+    database_path = _relative_source_path(database.get("path"))
+    selection_source = database.get("selection_source")
+    path_case_sensitive = database.get("path_case_sensitive")
+    valid_case_sensitivity = path_case_sensitive is None or isinstance(path_case_sensitive, bool)
+    source_membership_complete = database.get("source_membership_complete") is True
+    source_rows = database.get("sources")
+    source_index: dict[str, int] = {}
+    casefold_source_paths: set[str] = set()
+    source_entry_total = 0
+    source_index_valid = isinstance(source_rows, list) and len(source_rows) <= 10_000
+    if source_index_valid:
+        assert isinstance(source_rows, list)
+        for row in source_rows:
+            if not isinstance(row, dict):
+                source_index_valid = False
+                break
+            path = _relative_source_path(row.get("path"))
+            entry_count = row.get("entry_count")
+            if (
+                path is None
+                or not isinstance(entry_count, int)
+                or isinstance(entry_count, bool)
+                or entry_count < 1
+                or entry_count > 100_000
+            ):
+                source_index_valid = False
+                break
+            key = path.casefold() if path_case_sensitive is False else path
+            if key in source_index:
+                source_index_valid = False
+                break
+            source_index[key] = entry_count
+            casefold_source_paths.add(path.casefold())
+            source_entry_total += entry_count
+
+    in_target_source_count = database.get("in_target_source_count")
+    in_target_count_valid = (
+        isinstance(in_target_source_count, int)
+        and not isinstance(in_target_source_count, bool)
+        and 0 <= in_target_source_count <= MAX_COMPILATION_DATABASE_ENTRIES
+    )
+    malformed_entries = database.get("malformed_entries")
+    omitted_source_count = database.get("omitted_source_count")
+    membership_counters_clear = all(
+        isinstance(value, int) and not isinstance(value, bool) and value == 0
+        for value in (malformed_entries, omitted_source_count)
+    )
+    if source_index_valid and not in_target_count_valid:
+        source_index_valid = False
+    if source_index_valid and source_membership_complete and not membership_counters_clear:
+        source_index_valid = False
+    if (
+        source_index_valid
+        and source_membership_complete
+        and source_entry_total != in_target_source_count
+    ):
+        source_index_valid = False
+    expected_context_id = (
+        hashlib.sha256(
+            f"compile-database\0{database_path}\0{digest}\0{path_case_sensitive}".encode("utf-8")
+        ).hexdigest()
+        if database_path is not None and digest is not None and valid_case_sensitivity
+        else None
+    )
+
+    valid_context = (
+        status in {"indexed", "partial"}
+        and context_id is not None
+        and digest is not None
+        and database_path is not None
+        and selection_source in {"explicit", "conventional-default"}
+        and valid_case_sensitivity
+        and context_id == expected_context_id
+    )
+    platformio = build_context.get("platformio")
+    platformio = platformio if isinstance(platformio, dict) else {}
+    configuration_selection = (
+        "ambiguous" if platformio.get("selection_source") == "ambiguous" else "unresolved"
+    )
+    findings = report.get("findings")
+    if not isinstance(findings, list):
+        return []
+
+    assessments: list[dict[str, Any]] = []
+    for finding in findings:
+        if not isinstance(finding, dict) or finding.get("category") == "dependency-vulnerability":
+            continue
+        location = finding.get("location")
+        location = location if isinstance(location, dict) else {}
+        raw_source = location.get("file")
+        source_path = _relative_source_path(raw_source)
+        native_suffix = PurePosixPath(
+            str(raw_source) if isinstance(raw_source, str) else ""
+        ).suffix.casefold()
+        if native_suffix not in _NATIVE_SOURCE_SUFFIXES | _NATIVE_HEADER_SUFFIXES:
+            continue
+        fingerprint = finding.get("fingerprint")
+        if not isinstance(fingerprint, str) or not _SHA256.fullmatch(fingerprint):
+            continue
+
+        observed_entries = 0
+        if source_path is not None and source_index_valid and valid_case_sensitivity:
+            key = source_path.casefold() if path_case_sensitive is False else source_path
+            observed_entries = source_index.get(key, 0)
+        case_only_alias = (
+            path_case_sensitive is None
+            and source_path is not None
+            and source_path not in source_index
+            and source_path.casefold() in casefold_source_paths
+        )
+        if (
+            valid_context
+            and status == "indexed"
+            and source_membership_complete
+            and source_index_valid
+            and observed_entries
+        ):
+            state = "CONFIRMED_INCLUDED"
+            limitations = [
+                "The compilation database records a compile recipe for this source; it does not identify a selected target configuration or prove that the command ran, the object was linked, or code was released, deployed, or executed."
+            ]
+        elif (
+            valid_context
+            and status == "indexed"
+            and source_membership_complete
+            and source_index_valid
+            and isinstance(database.get("in_target_source_count"), int)
+            and not isinstance(database.get("in_target_source_count"), bool)
+            and database.get("in_target_source_count", 0) > 0
+            and source_path is not None
+            and native_suffix in _NATIVE_SOURCE_SUFFIXES
+            and not case_only_alias
+        ):
+            state = "NOT_OBSERVED_IN_COMPILE_DATABASE"
+            limitations = [
+                "This source is absent from the complete selected compilation database only; the database may aggregate configurations, and this does not exclude other databases, targets, generated sources, or runtime behavior."
+            ]
+        else:
+            state = "UNKNOWN"
+            if native_suffix in _NATIVE_HEADER_SUFFIXES:
+                limitations = [
+                    "A translation-unit database does not establish whether this header is included by a compiled source."
+                ]
+            elif not valid_context:
+                limitations = ["No valid selected compilation database context is available."]
+            elif not source_index_valid:
+                limitations = ["Compilation database source membership is malformed or ambiguous."]
+            elif case_only_alias:
+                limitations = [
+                    "A case-only source path match exists, but filesystem case behavior is unknown."
+                ]
+            elif status != "indexed" or not source_membership_complete:
+                limitations = ["Compilation database source membership is incomplete."]
+            else:
+                limitations = ["The finding path is not a safe target-relative source path."]
+
+        evidence = None
+        if valid_context:
+            evidence = {
+                "source": "compile_commands.json",
+                "path": database_path,
+                "sha256": digest,
+                "entry_count": observed_entries,
+            }
+        assessments.append(
+            {
+                "finding_fingerprint": fingerprint,
+                "source_path": source_path,
+                "context_id": context_id if valid_context else None,
+                "configuration_selection": configuration_selection,
+                "state": state,
+                "evidence": evidence,
+                "limitations": limitations,
+            }
+        )
+    assessments.sort(key=lambda item: item["finding_fingerprint"])
+    return assessments
+
+
 def _component_resolution(
     component: dict[str, str], project: dict[str, Any]
 ) -> tuple[str, str | None, str | None]:
@@ -238,6 +462,13 @@ def analyze_report(path: Path) -> dict[str, Any]:
     vex_import = vex_import if isinstance(vex_import, dict) else {}
     analyzer_version = _analyzer_version(report, "osv-scanner")
     source_coverage = report.get("coverage")
+    build_context_report = report.get("build_context")
+    build_context_report = build_context_report if isinstance(build_context_report, dict) else {}
+    compilation_database_report = build_context_report.get("compilation_database")
+    compilation_database_report = (
+        compilation_database_report if isinstance(compilation_database_report, dict) else {}
+    )
+    source_build_assessments = _source_build_assessments(report)
 
     claims: list[dict[str, Any]] = []
     assessments: list[dict[str, Any]] = []
@@ -453,7 +684,7 @@ def analyze_report(path: Path) -> dict[str, Any]:
     for item in assessments:
         counts[item["assessment"]] += 1
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "tool": {"name": "FUSE", "version": __version__},
         "source_report": {
             "schema_version": report["schema_version"],
@@ -469,13 +700,22 @@ def analyze_report(path: Path) -> dict[str, Any]:
             ),
             "dependency_analyzer_status": _analyzer_status(report, "osv-scanner"),
             "findings_assessed": len(assessments),
+            "build_inclusion_context_status": (
+                compilation_database_report.get("status")
+                if compilation_database_report.get("status")
+                in {"not-detected", "indexed", "partial", "invalid"}
+                else "not-reported"
+            ),
+            "source_findings_assessed": len(source_build_assessments),
         },
         "claims": claims,
         "assessments": assessments,
+        "source_build_assessments": source_build_assessments,
         "limitations": [
             "FUSE does not infer AFFECTED or NOT_AFFECTED from inventory, lock, build, configuration, binary, or hardware metadata alone.",
             "AFFECTED and NOT_AFFECTED are emitted only when an exact imported VEX review explicitly records that state.",
             "Imported VEX signatures, reviewers, and authorities are not authenticated.",
+            "Source build inclusion describes translation-unit membership in one selected compilation database and does not establish successful compilation, linking, deployment, or execution.",
         ],
     }
 

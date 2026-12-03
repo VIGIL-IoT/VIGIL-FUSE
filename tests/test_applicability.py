@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -258,13 +259,228 @@ class ApplicabilityTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "applicability-1.0.schema.json"
+            / "applicability-1.1.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temporary:
             result = analyze_report(self.write_report(Path(temporary)))
 
         Draft202012Validator(schema).validate(result)
+
+    def _report_with_source_finding(
+        self,
+        root: Path,
+        *,
+        source: str = "src/main.c",
+        status: str = "indexed",
+        complete: bool = True,
+    ) -> Path:
+        report = _source_report()
+        report["build_context"] = {
+            "compilation_database": {
+                "status": status,
+                "path": "compile_commands.json",
+                "sha256": "d" * 64,
+                "context_id": hashlib.sha256(
+                    f"compile-database\0compile_commands.json\0{'d' * 64}\0True".encode("utf-8")
+                ).hexdigest(),
+                "selection_source": "explicit",
+                "path_case_sensitive": True,
+                "malformed_entries": 0,
+                "in_target_source_count": 1,
+                "omitted_source_count": 0,
+                "source_membership_complete": complete,
+                "sources": [{"path": "src/main.c", "entry_count": 1}],
+                "omitted_source_count": 0,
+            }
+        }
+        report["findings"].append(
+            {
+                "id": "FUSE:C-TEST:src/main.c",
+                "fingerprint": "f" * 64,
+                "rule_id": "FUSE-C-TEST",
+                "analyzer": "native-rule",
+                "category": "source-security",
+                "location": {"file": source, "start_line": 3, "end_line": 3},
+            }
+        )
+        return self.write_report(root, report)
+
+    def test_source_build_membership_is_separate_from_dependency_applicability(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = analyze_report(self._report_with_source_finding(Path(temporary)))
+
+        self.assertEqual("1.1", result["schema_version"])
+        self.assertEqual("UNKNOWN", result["assessments"][0]["states"]["BUILD_INCLUDED"]["value"])
+        source = result["source_build_assessments"][0]
+        self.assertEqual("src/main.c", source["source_path"])
+        self.assertEqual("CONFIRMED_INCLUDED", source["state"])
+        self.assertEqual(
+            hashlib.sha256(
+                f"compile-database\0compile_commands.json\0{'d' * 64}\0True".encode("utf-8")
+            ).hexdigest(),
+            source["context_id"],
+        )
+        self.assertEqual(1, source["evidence"]["entry_count"])
+        self.assertEqual("unresolved", source["configuration_selection"])
+
+    def test_partial_database_does_not_confirm_even_an_observed_source(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = analyze_report(
+                self._report_with_source_finding(
+                    Path(temporary), source="src/main.c", status="partial", complete=False
+                )
+            )
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertEqual(1, source["evidence"]["entry_count"])
+        self.assertIn("incomplete", source["limitations"][0].casefold())
+
+    def test_invalid_in_target_source_count_does_not_confirm_membership(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(Path(temporary))
+            for count_kind in ("missing", None, True):
+                with self.subTest(count_kind=count_kind):
+                    report = json.loads(path.read_text(encoding="utf-8"))
+                    database = report["build_context"]["compilation_database"]
+                    if count_kind == "missing":
+                        database.pop("in_target_source_count")
+                    else:
+                        database["in_target_source_count"] = count_kind
+                    path.write_text(json.dumps(report), encoding="utf-8")
+                    source = analyze_report(path)["source_build_assessments"][0]
+                    self.assertEqual("UNKNOWN", source["state"])
+
+    def test_incomplete_database_counters_cannot_claim_complete_membership(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(Path(temporary))
+            for field, value in (("omitted_source_count", 1), ("malformed_entries", 1)):
+                with self.subTest(field=field):
+                    report = json.loads(path.read_text(encoding="utf-8"))
+                    database = report["build_context"]["compilation_database"]
+                    database[field] = value
+                    path.write_text(json.dumps(report), encoding="utf-8")
+                    source = analyze_report(path)["source_build_assessments"][0]
+                    self.assertEqual("UNKNOWN", source["state"])
+
+    def test_compile_database_membership_does_not_claim_a_selected_platformio_environment(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(Path(temporary))
+            report = json.loads(path.read_text(encoding="utf-8"))
+            report["build_context"]["platformio"] = {
+                "status": "partial",
+                "selection_source": "ambiguous",
+                "selected_environments": [],
+            }
+            path.write_text(json.dumps(report), encoding="utf-8")
+            result = analyze_report(path)
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("CONFIRMED_INCLUDED", source["state"])
+        self.assertEqual("ambiguous", source["configuration_selection"])
+        self.assertTrue(any("configuration" in item.casefold() for item in source["limitations"]))
+
+    def test_whitespace_distinct_source_paths_do_not_collide(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary), source="src/a b.c", status="indexed", complete=True
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            database = report["build_context"]["compilation_database"]
+            database["sources"] = [{"path": "src/a  b.c", "entry_count": 1}]
+            path.write_text(json.dumps(report), encoding="utf-8")
+            result = analyze_report(path)
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("NOT_OBSERVED_IN_COMPILE_DATABASE", source["state"])
+        self.assertEqual("src/a b.c", source["source_path"])
+
+    def test_posix_backslash_filename_does_not_collide_with_separator(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary), source="src/sub/file.c", status="indexed", complete=True
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            database = report["build_context"]["compilation_database"]
+            database["sources"] = [{"path": "src/sub\\file.c", "entry_count": 1}]
+            path.write_text(json.dumps(report), encoding="utf-8")
+            result = analyze_report(path)
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("NOT_OBSERVED_IN_COMPILE_DATABASE", source["state"])
+
+    def test_windows_parent_component_is_ambiguous_and_not_echoed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = analyze_report(
+                self._report_with_source_finding(
+                    Path(temporary), source="..\\outside.c", status="indexed", complete=True
+                )
+            )
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertIsNone(source["source_path"])
+        self.assertNotIn("outside.c", json.dumps(result))
+
+    def test_unknown_case_semantics_confirm_exact_paths_and_abstain_on_case_only_alias(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary), source="src/main.c", status="indexed", complete=True
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            database = report["build_context"]["compilation_database"]
+            database["path_case_sensitive"] = None
+            database["context_id"] = hashlib.sha256(
+                f"compile-database\0compile_commands.json\0{'d' * 64}\0None".encode("utf-8")
+            ).hexdigest()
+            path.write_text(json.dumps(report), encoding="utf-8")
+
+            exact = analyze_report(path)["source_build_assessments"][0]
+            report["build_context"]["compilation_database"]["sources"] = [
+                {"path": "src/Main.c", "entry_count": 1}
+            ]
+            path.write_text(json.dumps(report), encoding="utf-8")
+            case_only = analyze_report(path)["source_build_assessments"][0]
+
+        self.assertEqual("CONFIRMED_INCLUDED", exact["state"])
+        self.assertEqual("UNKNOWN", case_only["state"])
+
+    def test_source_absence_requires_complete_database_and_header_membership_is_unknown(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            absent = analyze_report(self._report_with_source_finding(root, source="src/unused.c"))
+            partial = analyze_report(
+                self._report_with_source_finding(
+                    root, source="src/unused.c", status="partial", complete=False
+                )
+            )
+            header = analyze_report(self._report_with_source_finding(root, source="include/api.h"))
+
+        self.assertEqual(
+            "NOT_OBSERVED_IN_COMPILE_DATABASE", absent["source_build_assessments"][0]["state"]
+        )
+        self.assertEqual("UNKNOWN", partial["source_build_assessments"][0]["state"])
+        self.assertEqual("UNKNOWN", header["source_build_assessments"][0]["state"])
+
+    def test_unsafe_source_location_is_not_echoed_into_applicability_output(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = analyze_report(
+                self._report_with_source_finding(
+                    Path(temporary), source="C:" + "\\Users" + "\\private" + "\\secret.c"
+                )
+            )
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertIsNone(source["source_path"])
+        self.assertNotIn("private", json.dumps(result))
 
 
 if __name__ == "__main__":
