@@ -718,6 +718,8 @@ def _metadata_source_path(
         or PureWindowsPath(relative_path).is_absolute()
     ):
         raise ValueError("Compilation database source path could not be normalized")
+    if len(relative_path) > MAX_COMPILATION_DATABASE_PATH_LENGTH:
+        raise ValueError("Compilation database relative source path exceeds the path length limit")
     return relative_path, True, short_name_path_alias
 
 

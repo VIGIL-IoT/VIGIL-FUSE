@@ -297,6 +297,36 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertEqual((), inventory.sources)
         self.assertTrue(any("case" in item.casefold() for item in inventory.limitations))
 
+    def test_joined_compilation_source_path_is_bounded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory_value = str(root / ("d" * 16_500))
+            source_name = "s" * 16_500 + ".c"
+            self.assertLess(
+                len(directory_value), build_context_module.MAX_COMPILATION_DATABASE_PATH_LENGTH
+            )
+            self.assertLess(
+                len(source_name), build_context_module.MAX_COMPILATION_DATABASE_PATH_LENGTH
+            )
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": directory_value,
+                            "file": source_name,
+                            "arguments": ["clang", "-c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual(1, inventory.malformed_entries)
+        self.assertEqual((), inventory.sources)
+
     def test_extended_windows_path_namespaces_are_normalized_or_marked_ambiguous(self) -> None:
         drive_path, drive_ambiguous = build_context_module._normalize_windows_path_namespace(
             "\\\\?\\C:\\repo\\src\\vuln.c"
