@@ -50,8 +50,10 @@ selected files.
 The normalized `FUSE-CXX-001` candidate appears with other findings, and the native
 analyzer status and Clang parse counts appear under `coverage.analyzers` in JSON and
 `runs[0].properties.analyzers` in SARIF. If the analyzer cannot run, the report records
-its unavailable, incompatible, timeout, or failed state instead of treating the sources as clean. The option is
-not enabled by ordinary scans or by CLIUI scans.
+its unavailable, incompatible, timeout, or failed state instead of treating the sources
+as clean. Since the stage was explicitly requested, skipped, unavailable, incompatible,
+partial, timed-out, and failed outcomes return exit code 2. The option is not enabled by
+ordinary scans or by CLIUI scans.
 
 On Windows, the LLVM build image produces a Linux executable, so run the scan inside
 that image. The CLI --analyzer-sandbox docker option does not currently support this

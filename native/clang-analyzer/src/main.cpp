@@ -196,17 +196,18 @@ int main(int argc, char **argv) {
       auto *object = entry.getAsObject();
       if (!object) throw std::runtime_error("Invalid compilation entry");
       auto directory = object->getString("directory"), file = object->getString("file");
-      auto *arguments = object->getArray("arguments");
-      if (!directory || !file || !arguments || arguments->empty() || arguments->size() > 128)
-        throw std::runtime_error("Explicit bounded arguments array required");
-      auto compiler = (*arguments)[0].getAsString();
-      if (!compiler || compiler->empty() || compiler->size() > 1024)
-        throw std::runtime_error("Invalid compiler identifier");
+      if (!directory || !file) throw std::runtime_error("Invalid compilation entry path");
       auto working = fs::canonical(evidence.root / directory->str());
       relativeInsideRoot(working, evidence.root);
       auto source = fs::canonical(working / file->str());
       auto name = relativeInsideRoot(source, evidence.root);
       if (!selectedPaths.empty() && selectedPaths.find(name) == selectedPaths.end()) continue;
+      auto *arguments = object->getArray("arguments");
+      if (!arguments || arguments->empty() || arguments->size() > 128)
+        throw std::runtime_error("Explicit bounded arguments array required");
+      auto compiler = (*arguments)[0].getAsString();
+      if (!compiler || compiler->empty() || compiler->size() > 1024)
+        throw std::runtime_error("Invalid compiler identifier");
       readBounded(source);
       std::vector<std::string> flags;
       for (size_t index = 1; index < arguments->size(); ++index) {

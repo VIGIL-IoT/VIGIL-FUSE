@@ -244,7 +244,7 @@ class ClangSemanticCliTests(unittest.TestCase):
             for item in report["coverage"]["analyzers"]
             if item["name"] == "Clang semantic analyzer"
         )
-        self.assertEqual(0, exit_code)
+        self.assertEqual(2, exit_code)
         self.assertEqual("partial", analyzer["status"])
         self.assertEqual(1, analyzer["parse_coverage"]["failed_files"])
 
@@ -262,10 +262,33 @@ class ClangSemanticCliTests(unittest.TestCase):
             for item in report["coverage"]["analyzers"]
             if item["name"] == "Clang semantic analyzer"
         )
-        self.assertEqual(0, exit_code)
+        self.assertEqual(2, exit_code)
         self.assertEqual("partial", analyzer["status"])
         self.assertEqual(1, analyzer["parse_coverage"]["fully_parsed_files"])
         self.assertEqual(0, analyzer["parse_coverage"]["partially_parsed_files"])
+
+    def test_unavailable_requested_clang_stage_returns_incomplete_exit(self) -> None:
+        unavailable = SemanticResult(
+            status=AnalyzerStatus(
+                "Clang semantic analyzer",
+                "unavailable",
+                detail="not installed",
+            )
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "project"
+            database = self._project(root)
+            with patch("vigil_fuse.clang_analyzer.analyze", return_value=unavailable):
+                exit_code, output = self._scan(root, database, "json")
+
+        report = json.loads(output)
+        analyzer = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "Clang semantic analyzer"
+        )
+        self.assertEqual(2, exit_code, self._scan_stderr)
+        self.assertEqual("unavailable", analyzer["status"])
 
     def test_flag_requires_an_explicit_compilation_database(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

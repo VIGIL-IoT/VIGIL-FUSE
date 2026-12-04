@@ -73,11 +73,9 @@ class SemanticContractTests(unittest.TestCase):
                         {
                             "directory": ".",
                             "file": source.relative_to(root).as_posix(),
-                            "arguments": [
-                                "clang",
-                                "-c",
-                                source.relative_to(root).as_posix(),
-                            ],
+                            "arguments": []
+                            if source == excluded
+                            else ["clang", "-c", source.relative_to(root).as_posix()],
                         }
                         for source in (selected, excluded, outside_include)
                     ]
@@ -114,9 +112,9 @@ class SemanticContractTests(unittest.TestCase):
                     exclude=("src/excluded.c",),
                 )
 
-        command = run.call_args.args[0]
         self.assertEqual("completed", result.status.status)
         self.assertEqual(({"file": "src/selected.c", "state": "BUILD_INCLUDED"},), result.coverage)
+        command = run.call_args.args[0]
         self.assertEqual(
             ["native", str(root), str(database), "--select", "src/selected.c"], command
         )
@@ -557,6 +555,41 @@ class NativeSemanticTests(unittest.TestCase):
         self.assertTrue(all(item["file"].startswith("boundary/") for item in result.coverage))
         self.assertNotIn("boundary/memory.c", {item["file"] for item in result.coverage})
         self.assertFalse(any(item["name"] == "gets" for item in result.sensitive_calls))
+
+    def test_native_filter_ignores_malformed_arguments_for_excluded_row(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            selected = root / "src" / "selected.c"
+            excluded = root / "src" / "excluded.c"
+            selected.parent.mkdir(parents=True)
+            selected.write_text("void selected(void) {}\n", encoding="utf-8")
+            excluded.write_text("void excluded(void) { gets(0); }\n", encoding="utf-8")
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": "src/selected.c",
+                            "arguments": ["clang", "-c", "src/selected.c"],
+                        },
+                        {"directory": ".", "file": "src/excluded.c", "arguments": []},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            result = analyze(
+                root,
+                database,
+                executable=NATIVE,
+                include=("src/**",),
+                exclude=("src/excluded.c",),
+            )
+
+        self.assertEqual("completed", result.status.status, result)
+        self.assertEqual(({"file": "src/selected.c", "state": "BUILD_INCLUDED"},), result.coverage)
+        self.assertFalse(result.findings)
 
     def test_hostile_flags_parse_errors_and_budget(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

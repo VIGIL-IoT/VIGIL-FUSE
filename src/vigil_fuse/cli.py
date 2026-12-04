@@ -3120,6 +3120,7 @@ def main(
         raise
 
     required_analyzers = {
+        "Clang semantic analyzer": args.clang_semantic,
         "syft": sbom and not sbom_input,
         "osv-scanner": vulnerabilities,
         "binwalk": firmware,

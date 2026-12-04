@@ -334,6 +334,14 @@ def analyze(
                 raise ValueError("Invalid compilation entry")
             directory = root / _text(entry.get("directory"), 1024)
             source_name = _text(entry.get("file"), 1024)
+            source = (directory / source_name).resolve(strict=True)
+            if not source.is_relative_to(root):
+                raise ValueError("Source outside input bounds")
+            relative_source = source.relative_to(root).as_posix()
+            if include and not any(fnmatch.fnmatchcase(relative_source, item) for item in include):
+                continue
+            if any(fnmatch.fnmatchcase(relative_source, item) for item in exclude):
+                continue
             arguments = entry.get("arguments")
             if (
                 not isinstance(arguments, list)
@@ -344,14 +352,6 @@ def analyze(
                 )
             ):
                 raise ValueError("Invalid bounded arguments array")
-            source = (directory / source_name).resolve(strict=True)
-            if not source.is_relative_to(root):
-                raise ValueError("Source outside input bounds")
-            relative_source = source.relative_to(root).as_posix()
-            if include and not any(fnmatch.fnmatchcase(relative_source, item) for item in include):
-                continue
-            if any(fnmatch.fnmatchcase(relative_source, item) for item in exclude):
-                continue
             if source.stat().st_size > MAX_BYTES:
                 raise ValueError("Source outside input bounds")
             if source.suffix.lower() not in {".c", ".cc", ".cpp", ".cxx"}:
