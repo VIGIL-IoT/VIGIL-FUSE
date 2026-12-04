@@ -1,0 +1,2 @@
+host = input("Host: ", "s");
+system(host);

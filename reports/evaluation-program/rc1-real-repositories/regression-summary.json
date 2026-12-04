@@ -1,0 +1,159 @@
+{
+  "schema_version": "rc1_release_fix_regression_summary_v1",
+  "created_on": "2026-11-30",
+  "release_candidate_baseline": {
+    "tag": "v0.6.0-rc1",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "pypi_version": "0.6.0rc1",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0"
+  },
+  "candidate_source_commit": "2979f58eba17ae1bb45f57f132353e4804648915",
+  "candidate_campaign_commit_at_build": "ad0315ac1eafb8cc1579877ef1ec6395846a96a0",
+  "defect": {
+    "classification": "MEDIUM",
+    "title": "Python AST rule failure on malformed selected inputs",
+    "root_cause": "Four Python AST rules raised generic ValueError when ast.parse rejected malformed or deeply invalid selected source. The worker recorded a rule failure, and that rule stopped analyzing later files, reducing coverage for the rest of the scan. RC1 correctly reported the rule as failed/partial rather than returning a clean state.",
+    "affected_rules": [
+      "FUSE-SW001",
+      "FUSE-SW003",
+      "FUSE-SW004",
+      "FUSE-SW005"
+    ],
+    "release_relevance": "Ordinary repositories containing malformed examples can lose later findings from an affected rule. This is a correctness and coverage issue, not a crash or report-integrity failure."
+  },
+  "fix": {
+    "summary": "Introduce typed RuleInputError handling, report a bounded per-rule input-error count as partial coverage, and continue evaluating subsequent files.",
+    "files_changed": [
+      "src/vigil_fuse/rule_execution.py",
+      "src/vigil_fuse/rule_worker.py",
+      "src/vigil_fuse/rules/base.py",
+      "src/vigil_fuse/rules/software_dynamic_eval.py",
+      "src/vigil_fuse/rules/software_process.py",
+      "src/vigil_fuse/rules/software_sql.py",
+      "src/vigil_fuse/rules/software_yaml.py",
+      "src/vigil_fuse/scanner.py",
+      "tests/test_rule_execution.py",
+      "tests/test_scanner_reporting.py"
+    ],
+    "regression_design": "Positive, negative, and contextual controls cover all four AST rule families; an execution test verifies the worker continues after one input error."
+  },
+  "bandit_pinned_retest": {
+    "repository": "PyCQA/bandit",
+    "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+    "rc1_baseline": {
+      "status": "COMPLETED_PARTIAL",
+      "files_selected": 213,
+      "files_scanned": 212,
+      "files_skipped": 1,
+      "findings": 33,
+      "failed_rules": {
+        "FUSE-SW001": 2,
+        "FUSE-SW003": 0
+      },
+      "report_schema_valid": true
+    },
+    "candidate_source": {
+      "status": "COMPLETED_PARTIAL",
+      "files_selected": 213,
+      "files_scanned": 212,
+      "files_skipped": 1,
+      "findings": 58,
+      "failed_rules": {},
+      "partial_rules": {
+        "FUSE-SW001": 26,
+        "FUSE-SW003": 1
+      },
+      "report_schema_valid": true
+    },
+    "difference": {
+      "baseline_finding_identities_preserved": 33,
+      "new_findings": 25,
+      "removed_findings": 0,
+      "new_findings_context": "All 25 additions are in Bandit examples: 24 shell-invocation patterns and one unsafe YAML loading pattern."
+    },
+    "interpretation": "The new findings are expected signal recoveries from intentionally vulnerable examples. The candidate remains partial due to one binary/NUL input skip. RC1 baseline is immutable and unchanged."
+  },
+  "candidate_wheel_retest": {
+    "local_unpublished_wheel_sha256": "8e661a93bb1b55f13607e1b9365c633abfe281179c6ddaf6f8fd7f0db724704a",
+    "local_unpublished_sdist_sha256": "04d2023defc6eaf83f5093e3a5e70c8cd774a78f293f0d34c2333f1e7415aa7f",
+    "version_reported": "0.6.0rc1",
+    "pip_check": "PASS",
+    "cli_version": "FUSE 0.6.0rc1",
+    "bandit_scan": "PASS_WITH_PARTIAL_INPUT_COVERAGE",
+    "source_to_wheel_behavior_parity": {
+      "findings_equal": true,
+      "summary_equal": true,
+      "coverage_equal": true,
+      "project_identity_equal": true,
+      "schema_errors": 0
+    },
+    "published_or_uploaded": false
+  },
+  "related_repository_retests": [
+    {
+      "repository": "fastapi/fastapi",
+      "commit_sha": "05e6df7e906c3decba377c37548019973f40bf15",
+      "baseline_findings": 28,
+      "candidate_findings": 28,
+      "findings_equal": true,
+      "summary_equal": true,
+      "coverage_equal": true,
+      "project_identity_equal": true,
+      "target_equal": true
+    },
+    {
+      "repository": "yaml/pyyaml",
+      "commit_sha": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "baseline_findings": 2,
+      "candidate_findings": 2,
+      "findings_equal": true,
+      "summary_equal": true,
+      "coverage_equal": true,
+      "project_identity_equal": true,
+      "target_equal": true
+    }
+  ],
+  "self_scan": {
+    "target": "current campaign branch tree, same checkout for both builds",
+    "rc1_public_pypi": {
+      "files_discovered": 846,
+      "files_selected": 846,
+      "files_scanned": 846,
+      "files_skipped": 0,
+      "findings": 13,
+      "severity_counts": {
+        "medium": 12,
+        "low": 1
+      },
+      "schema_errors": 0
+    },
+    "candidate_source": {
+      "files_discovered": 846,
+      "files_selected": 846,
+      "files_scanned": 846,
+      "files_skipped": 0,
+      "findings": 13,
+      "severity_counts": {
+        "medium": 12,
+        "low": 1
+      },
+      "schema_errors": 0
+    },
+    "findings_and_fingerprints_equal": true,
+    "analyzer_coverage_equal": true,
+    "known_rc_era_reference": {
+      "files": 835,
+      "findings": 13
+    },
+    "comparison_note": "The current campaign tree has 11 additional discovered files relative to the historical reference. Both current scans emit the same 13 findings and identities; the historical per-finding identity list was not used for equality."
+  },
+  "focused_tests": {
+    "command": "PYTHONPATH=src python -m pytest tests/test_rule_execution.py tests/test_scanner_reporting.py -q",
+    "result": "58 passed, 12 subtests passed, 1 existing anyio deprecation warning"
+  },
+  "full_validation": "See final-validation.json.",
+  "release_decision": "RC2_RECOMMENDED",
+  "decision_reason": "The correction recovers additional rule findings while preserving existing identities and improving partial coverage reporting. RC1 did not crash, produce invalid reports, or incorrectly label the affected analyzer as clean. A second prerelease pass is prudent before stable 0.6.0 review.",
+  "stable_0_6_0_created": false,
+  "rc2_created": false
+}

@@ -16,6 +16,8 @@ PERSONAL_PATH_PATTERNS = (
 # tool-output fixtures. Current tests assemble those values at runtime so new absolute
 # paths remain detectable in tracked files and newly created Git objects.
 LEGACY_SYNTHETIC_PATH_FIXTURE_BLOBS = {
+    # Synthetic path-validation test source from the initial human-review sample commit.
+    "a9f03173fbef33159c3de83b801c1483bd43ab7f",
     "52290cfa1745c78511aef327644fd47e0d51c51e",
     "9675a0b3451700f61e32cf53543cc114f3f1f314",
     "1e64466b0b5b9009cfa2cceacd93528893a625b6",
@@ -34,6 +36,7 @@ LEGACY_SYNTHETIC_PATH_FIXTURE_BLOBS = {
     "d25eea0de6f6c1035d3dab2c43b432f855156b4b",
     "d85eedc5af89d091514cee72fcbb2cdc0e505b23",
     "ec04abae251af7bee3760da6b2c6997a9c609362",
+    "0d09b4019e120429035f6631ba6c928fe0249bb3",
 }
 CHUNK_SIZE = 1024 * 1024
 OVERLAP_SIZE = 256

@@ -5,7 +5,8 @@ from collections.abc import Iterable
 from pathlib import PurePosixPath
 
 from ..model import Finding, SourceFile
-from .base import RuleDefinition
+from ..python_parser import parse_python_ast
+from .base import RuleDefinition, RuleInputError, RuleScanOutput
 
 
 _SOURCE_ATTRIBUTES = frozenset({"args", "form", "values", "query_params", "GET", "POST"})
@@ -166,16 +167,16 @@ def _analyze_block(
     return names
 
 
-def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
+def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding] | RuleScanOutput:
     if PurePosixPath(source.path).suffix.casefold() != ".py":
-        return
-    try:
-        tree = ast.parse(source.text)
-    except (SyntaxError, ValueError, RecursionError):
-        raise ValueError("Python source could not be parsed") from None
+        return ()
+    parsed = parse_python_ast(source.text, source.path)
+    if parsed.status != "full" or not isinstance(parsed.value, ast.Module):
+        raise RuleInputError("Python source could not be parsed", parse_result=parsed) from None
+    tree = parsed.value
     findings: dict[int, Finding] = {}
     _analyze_block(tree.body, set(), findings, source, rule)
-    yield from (findings[line] for line in sorted(findings))
+    return RuleScanOutput(tuple(findings[line] for line in sorted(findings)), parsed)
 
 
 def _may_contain_dynamic_query(source: SourceFile) -> bool:
@@ -205,6 +206,8 @@ RULE = RuleDefinition(
         "Use parameterized query APIs and review the complete source-to-sink path and framework context."
     ),
     scanner=_scan,
+    parser_name="python-ast",
+    parse_prefilter=lambda source: PurePosixPath(source.path).suffix.casefold() == ".py",
     version="1.0.0",
     references=("https://cwe.mitre.org/data/definitions/89.html",),
     prefilter=_may_contain_dynamic_query,

@@ -3,7 +3,8 @@
 Python owns intelligence, findings, applicability, coverage, policies, RepoDNA, component
 graphs, target models, analysis routing and serialization. The existing scanner remains
 canonical. The new `execution_contract` and explicit `python -m vigil_fuse.execution`
-handoff do not change scanner behavior or add runtime dependencies.
+handoff do not change scanner behavior or add runtime dependencies. The MATLAB parser is
+a separate core capability and is declared in the main package dependencies.
 
 Go schedules disposable Kubernetes Jobs. It handles operational state and isolation;
 it does not classify security evidence. Rust is reserved for demonstrated performance

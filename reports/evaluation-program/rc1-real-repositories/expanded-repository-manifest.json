@@ -1,0 +1,167 @@
+{
+  "schema_version": "real_repository_campaign_v1",
+  "campaign": "FUSE 0.6 PR30 candidate parser-stress expansion",
+  "status": "IN_PROGRESS",
+  "frozen_on_utc": "2026-11-29",
+  "evaluation_category": "PUBLIC_PARSER_STRESS_REPOSITORY",
+  "claim_boundary": "Purposive parser and lint test corpus; no field accuracy or vulnerability prevalence claims.",
+  "release_candidate": {
+    "package": "vigil-fuse",
+    "pypi_version": "0.6.0rc1",
+    "pypi_index": "https://pypi.org/simple",
+    "tag": "v0.6.0-rc1",
+    "tag_object": "d719726cdf6f8426159c7a50d2e0c333fe50c2bb",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "wheel_filename": "vigil_fuse-0.6.0rc1-py3-none-any.whl",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+    "sdist_filename": "vigil_fuse-0.6.0rc1.tar.gz",
+    "sdist_sha256": "3b8d23cf277003a790391bc93870b17c47fe75e8c846e235ea790afffe1f36a0",
+    "report_schema_version": "1.15",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "report_schema_source": "Schema bundled in the public PyPI wheel; current main has different schema bytes and is not used to validate RC1 results.",
+    "schema_validator": "jsonschema 4.26.0",
+    "version_verified": true,
+    "pip_check": "passed",
+    "wheel_hash_verified_against_pypi": true,
+    "sdist_hash_verified_against_pypi": true
+  },
+  "selection_protocol": {
+    "target_repository_count": 5,
+    "freeze_commit_sha_before_scan": true,
+    "review_license_and_access_constraints": true,
+    "clone_size_limit_kb": 200000,
+    "commit_sha_source": "GitHub public REST commit endpoint for each repository default branch, observed 2026-11-29 UTC",
+    "do_not_build_or_execute_targets": true,
+    "do_not_contact_repository_owners": true
+  },
+  "execution_safety": {
+    "mode": "PASSIVE_STATIC_SOURCE_AND_CONFIGURATION_ANALYSIS",
+    "target_builds_executed": false,
+    "target_scripts_executed": false,
+    "target_runtime_executed": false,
+    "target_fuzzers_executed": false,
+    "remote_services_probed": false,
+    "network_during_scan": false,
+    "repository_owner_contacted": false,
+    "raw_reports_location": "Outside this repository; report artifacts exclude source snippets and secret-like values."
+  },
+  "scan_profile": {
+    "profile": "generic",
+    "reasoning": false,
+    "sbom": false,
+    "vulnerabilities": false,
+    "firmware": false,
+    "ghidra": false,
+    "git_history": false,
+    "semgrep": false,
+    "codeql": false,
+    "iac": false,
+    "trivy_secrets": false,
+    "network_policy": "offline; no-network enforced",
+    "max_scan_seconds": 300,
+    "outer_process_timeout_seconds": 360,
+    "output_format": "JSON, SARIF, and text report bundle"
+  },
+  "repositories": [
+    {
+      "id": "black",
+      "repository": "psf/black",
+      "commit_sha": "573c81eb4628d376165c6c4f6e2893801c150d0f",
+      "primary_category": "Python formatter and parser regression corpus",
+      "secondary_categories": [
+        "invalid Python fixture files",
+        "syntax error cases",
+        "code transformation tests"
+      ],
+      "clone_size_kb": 8819,
+      "license": "MIT",
+      "profile": "generic",
+      "parser_stress_evidence_paths": [
+        "tests/data/cases/type_comment_syntax_error.py",
+        "tests/data/miscellaneous/pattern_matching_invalid.py",
+        "tests/data/miscellaneous/invalid_header.py"
+      ],
+      "selection_note": "The pinned tree contains explicitly invalid or syntax-error Python fixtures."
+    },
+    {
+      "id": "astroid",
+      "repository": "pylint-dev/astroid",
+      "commit_sha": "03b5bdc8c3687e7ed8c530aacd5f05b697675d4f",
+      "primary_category": "Python AST and inference library",
+      "secondary_categories": [
+        "invalid encoding fixture",
+        "recursion stress fixture",
+        "parser and inference tests"
+      ],
+      "clone_size_kb": 17846,
+      "license": "LGPL-2.1",
+      "profile": "generic",
+      "parser_stress_evidence_paths": [
+        "tests/testdata/python3/data/invalid_encoding.py",
+        "tests/testdata/python3/recursion_error.py"
+      ],
+      "selection_note": "The pinned tree includes named invalid-encoding and recursion-error Python inputs."
+    },
+    {
+      "id": "pylint",
+      "repository": "pylint-dev/pylint",
+      "commit_sha": "0cf049ca0afe03826f9124643bf9cb9cbdb2b341",
+      "primary_category": "Python static analysis regression corpus",
+      "secondary_categories": [
+        "lint fixtures",
+        "encoding fixtures",
+        "indentation fixtures",
+        "positive and negative examples"
+      ],
+      "clone_size_kb": 42389,
+      "license": "GPL-2.0",
+      "profile": "generic",
+      "parser_stress_evidence_paths": [
+        "doc/data/messages/b/bad-file-encoding/bad.py",
+        "doc/data/messages/b/bad-indentation/bad.py",
+        "doc/data/messages/b/bad-indentation/good.py"
+      ],
+      "selection_note": "The pinned tree contains paired bad/good rule fixtures, including encoding and indentation cases."
+    },
+    {
+      "id": "mypy",
+      "repository": "python/mypy",
+      "commit_sha": "8824606acc08f021d481b1a66daa9034246bdd1d",
+      "primary_category": "Python parser and type-checker test corpus",
+      "secondary_categories": [
+        "parser implementation",
+        "parse unit tests",
+        "generated test-data corpus"
+      ],
+      "clone_size_kb": 89813,
+      "license": "MIT (LICENSE file; GitHub license endpoint reports NOASSERTION)",
+      "profile": "generic",
+      "parser_stress_evidence_paths": [
+        "mypy/test/testparse.py",
+        "mypy/test/test_nativeparse.py",
+        "mypy/test/meta/test_parse_data.py"
+      ],
+      "selection_note": "The pinned tree contains parser implementation and dedicated parse regression tests; test source snippets may be embedded in test data."
+    },
+    {
+      "id": "parso",
+      "repository": "davidhalter/parso",
+      "commit_sha": "ba2e257fb082c7c611b162a70abb85933ef41b4b",
+      "primary_category": "Python parser and error recovery test corpus",
+      "secondary_categories": [
+        "parser implementation",
+        "Python parse error tests",
+        "error recovery tests"
+      ],
+      "clone_size_kb": 1466,
+      "license": "MIT (some files dual licensed MIT/PSF)",
+      "profile": "generic",
+      "parser_stress_evidence_paths": [
+        "test/test_error_recovery.py",
+        "test/test_file_python_errors.py",
+        "test/test_python_errors.py"
+      ],
+      "selection_note": "The pinned tree contains dedicated error recovery and Python parse-error tests."
+    }
+  ]
+}

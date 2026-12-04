@@ -1,0 +1,453 @@
+{
+  "corpus": {
+    "ambiguous_m_inventory_count": 23053,
+    "confirmed_matlab_file_count": "not established per file",
+    "objective_c_m_file_count": "not separately identified",
+    "octave_directory_diagnostic_observations": [
+      {
+        "diagnostic_observations": 17,
+        "repository": "petercorke/robotics-toolbox-matlab"
+      }
+    ],
+    "repositories": 16,
+    "selected_input_gaps": [
+      {
+        "repository": "MATPOWER/matpower",
+        "selected_inputs": 1773,
+        "tracked_m_file_candidates": 1780
+      },
+      {
+        "repository": "SINTEF-AppliedCompSci/MRST",
+        "selected_inputs": 4894,
+        "tracked_m_file_candidates": 4895
+      }
+    ],
+    "tracked_m_file_candidates": 23053
+  },
+  "interpretation": [
+    "Counters are per rule; do not sum FUSE-MAT-001 and FUSE-MAT-002 rows as unique files.",
+    "The scanner inventory labels .m files as MATLAB / Objective-C ambiguous. Candidate counts are not confirmed MATLAB counts.",
+    "FAILED counts are zero in both rule aggregates.",
+    "A parser state is coverage evidence and is not a vulnerability verdict.",
+    "No source paths, source snippets, or target code are included."
+  ],
+  "rules": {
+    "FUSE-MAT-001": {
+      "aggregate": {
+        "failed": 0,
+        "fully_parsed": 20185,
+        "not_processed": 0,
+        "partially_parsed": 1221,
+        "selected_inputs": 23045,
+        "unparseable": 242,
+        "unsupported": 1397
+      },
+      "repositories": [
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 414,
+          "not_processed": 0,
+          "partially_parsed": 14,
+          "repository": "petercorke/robotics-toolbox-matlab",
+          "selected_inputs": 467,
+          "tracked_m_file_candidates": 467,
+          "unparseable": 2,
+          "unsupported": 37
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 273,
+          "not_processed": 0,
+          "partially_parsed": 12,
+          "repository": "meco-group/lc_toolbox",
+          "selected_inputs": 286,
+          "tracked_m_file_candidates": 286,
+          "unparseable": 1,
+          "unsupported": 0
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 74,
+          "not_processed": 0,
+          "partially_parsed": 0,
+          "repository": "iosr-surrey/matlabtoolbox",
+          "selected_inputs": 74,
+          "tracked_m_file_candidates": 74,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 204,
+          "not_processed": 0,
+          "partially_parsed": 1,
+          "repository": "dipum/dipum-toolbox",
+          "selected_inputs": 208,
+          "tracked_m_file_candidates": 208,
+          "unparseable": 0,
+          "unsupported": 3
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 3053,
+          "not_processed": 0,
+          "partially_parsed": 381,
+          "repository": "chebfun/chebfun",
+          "selected_inputs": 3435,
+          "tracked_m_file_candidates": 3435,
+          "unparseable": 0,
+          "unsupported": 1
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 1646,
+          "not_processed": 0,
+          "partially_parsed": 52,
+          "repository": "yalmip/YALMIP",
+          "selected_inputs": 1701,
+          "tracked_m_file_candidates": 1701,
+          "unparseable": 0,
+          "unsupported": 3
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 903,
+          "not_processed": 0,
+          "partially_parsed": 57,
+          "repository": "MATPOWER/matpower",
+          "selected_inputs": 1773,
+          "tracked_m_file_candidates": 1780,
+          "unparseable": 236,
+          "unsupported": 577
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 178,
+          "not_processed": 0,
+          "partially_parsed": 7,
+          "repository": "CERN/TIGRE",
+          "selected_inputs": 190,
+          "tracked_m_file_candidates": 190,
+          "unparseable": 0,
+          "unsupported": 5
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 612,
+          "not_processed": 0,
+          "partially_parsed": 34,
+          "repository": "sccn/eeglab",
+          "selected_inputs": 660,
+          "tracked_m_file_candidates": 660,
+          "unparseable": 0,
+          "unsupported": 14
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4914,
+          "not_processed": 0,
+          "partially_parsed": 344,
+          "repository": "fieldtrip/fieldtrip",
+          "selected_inputs": 5335,
+          "tracked_m_file_candidates": 5335,
+          "unparseable": 3,
+          "unsupported": 74
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 174,
+          "not_processed": 0,
+          "partially_parsed": 0,
+          "repository": "PRML/PRMLT",
+          "selected_inputs": 180,
+          "tracked_m_file_candidates": 180,
+          "unparseable": 0,
+          "unsupported": 6
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 173,
+          "not_processed": 0,
+          "partially_parsed": 1,
+          "repository": "MatthewPeterKelly/OptimTraj",
+          "selected_inputs": 178,
+          "tracked_m_file_candidates": 178,
+          "unparseable": 0,
+          "unsupported": 4
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 2911,
+          "not_processed": 0,
+          "partially_parsed": 209,
+          "repository": "mtex-toolbox/mtex",
+          "selected_inputs": 3438,
+          "tracked_m_file_candidates": 3438,
+          "unparseable": 0,
+          "unsupported": 318
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4438,
+          "not_processed": 0,
+          "partially_parsed": 101,
+          "repository": "SINTEF-AppliedCompSci/MRST",
+          "selected_inputs": 4894,
+          "tracked_m_file_candidates": 4895,
+          "unparseable": 0,
+          "unsupported": 355
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 159,
+          "not_processed": 0,
+          "partially_parsed": 2,
+          "repository": "LyricYang/MIMO_OFDM",
+          "selected_inputs": 161,
+          "tracked_m_file_candidates": 161,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 59,
+          "not_processed": 0,
+          "partially_parsed": 6,
+          "repository": "matlab2tikz/matlab2tikz",
+          "selected_inputs": 65,
+          "tracked_m_file_candidates": 65,
+          "unparseable": 0,
+          "unsupported": 0
+        }
+      ]
+    },
+    "FUSE-MAT-002": {
+      "aggregate": {
+        "failed": 0,
+        "fully_parsed": 20053,
+        "not_processed": 0,
+        "partially_parsed": 1353,
+        "selected_inputs": 23045,
+        "unparseable": 242,
+        "unsupported": 1397
+      },
+      "repositories": [
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 408,
+          "not_processed": 0,
+          "partially_parsed": 20,
+          "repository": "petercorke/robotics-toolbox-matlab",
+          "selected_inputs": 467,
+          "tracked_m_file_candidates": 467,
+          "unparseable": 2,
+          "unsupported": 37
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 274,
+          "not_processed": 0,
+          "partially_parsed": 11,
+          "repository": "meco-group/lc_toolbox",
+          "selected_inputs": 286,
+          "tracked_m_file_candidates": 286,
+          "unparseable": 1,
+          "unsupported": 0
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 74,
+          "not_processed": 0,
+          "partially_parsed": 0,
+          "repository": "iosr-surrey/matlabtoolbox",
+          "selected_inputs": 74,
+          "tracked_m_file_candidates": 74,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 204,
+          "not_processed": 0,
+          "partially_parsed": 1,
+          "repository": "dipum/dipum-toolbox",
+          "selected_inputs": 208,
+          "tracked_m_file_candidates": 208,
+          "unparseable": 0,
+          "unsupported": 3
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 3046,
+          "not_processed": 0,
+          "partially_parsed": 388,
+          "repository": "chebfun/chebfun",
+          "selected_inputs": 3435,
+          "tracked_m_file_candidates": 3435,
+          "unparseable": 0,
+          "unsupported": 1
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 1634,
+          "not_processed": 0,
+          "partially_parsed": 64,
+          "repository": "yalmip/YALMIP",
+          "selected_inputs": 1701,
+          "tracked_m_file_candidates": 1701,
+          "unparseable": 0,
+          "unsupported": 3
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 915,
+          "not_processed": 0,
+          "partially_parsed": 45,
+          "repository": "MATPOWER/matpower",
+          "selected_inputs": 1773,
+          "tracked_m_file_candidates": 1780,
+          "unparseable": 236,
+          "unsupported": 577
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 177,
+          "not_processed": 0,
+          "partially_parsed": 8,
+          "repository": "CERN/TIGRE",
+          "selected_inputs": 190,
+          "tracked_m_file_candidates": 190,
+          "unparseable": 0,
+          "unsupported": 5
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 513,
+          "not_processed": 0,
+          "partially_parsed": 133,
+          "repository": "sccn/eeglab",
+          "selected_inputs": 660,
+          "tracked_m_file_candidates": 660,
+          "unparseable": 0,
+          "unsupported": 14
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4864,
+          "not_processed": 0,
+          "partially_parsed": 394,
+          "repository": "fieldtrip/fieldtrip",
+          "selected_inputs": 5335,
+          "tracked_m_file_candidates": 5335,
+          "unparseable": 3,
+          "unsupported": 74
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 174,
+          "not_processed": 0,
+          "partially_parsed": 0,
+          "repository": "PRML/PRMLT",
+          "selected_inputs": 180,
+          "tracked_m_file_candidates": 180,
+          "unparseable": 0,
+          "unsupported": 6
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 173,
+          "not_processed": 0,
+          "partially_parsed": 1,
+          "repository": "MatthewPeterKelly/OptimTraj",
+          "selected_inputs": 178,
+          "tracked_m_file_candidates": 178,
+          "unparseable": 0,
+          "unsupported": 4
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 2928,
+          "not_processed": 0,
+          "partially_parsed": 192,
+          "repository": "mtex-toolbox/mtex",
+          "selected_inputs": 3438,
+          "tracked_m_file_candidates": 3438,
+          "unparseable": 0,
+          "unsupported": 318
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4449,
+          "not_processed": 0,
+          "partially_parsed": 90,
+          "repository": "SINTEF-AppliedCompSci/MRST",
+          "selected_inputs": 4894,
+          "tracked_m_file_candidates": 4895,
+          "unparseable": 0,
+          "unsupported": 355
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 159,
+          "not_processed": 0,
+          "partially_parsed": 2,
+          "repository": "LyricYang/MIMO_OFDM",
+          "selected_inputs": 161,
+          "tracked_m_file_candidates": 161,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        {
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 61,
+          "not_processed": 0,
+          "partially_parsed": 4,
+          "repository": "matlab2tikz/matlab2tikz",
+          "selected_inputs": 65,
+          "tracked_m_file_candidates": 65,
+          "unparseable": 0,
+          "unsupported": 0
+        }
+      ]
+    }
+  },
+  "scanner_build": {
+    "commit": "0acdba3da68f21038c0c0ecd3e2373ab70f08f36",
+    "repository": "VIGIL-IoT/VIGIL-FUSE",
+    "version_label": "0.6.0 development build; not the published wheel"
+  },
+  "schema_version": "1.0",
+  "validation_date": "2026-12-02"
+}

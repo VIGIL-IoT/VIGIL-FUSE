@@ -11,6 +11,14 @@ from typing import TypedDict
 from .build_context import _read_bounded, _select_project_file
 from .bus_exposure import is_external_nonvolatile_memory
 from .model import Finding, HardwareBOMInventory, NetlistInventory
+from .parse_resilience import (
+    ParseCoverage,
+    ParseCoverageAccumulator,
+    ParseDiagnostic,
+    ParseReason,
+    ParseResult,
+    ParseState,
+)
 from .text_safety import safe_report_text
 from .xml_safety import (
     MAX_XML_DEPTH,
@@ -22,6 +30,7 @@ from .xml_safety import (
 MAX_KICAD_NETLIST_BYTES = 10 * 1024 * 1024
 MAX_KICAD_XML_ELEMENTS = MAX_XML_ELEMENTS
 MAX_KICAD_XML_DEPTH = MAX_XML_DEPTH
+_KICAD_XML_PARSER = "expat-kicad-xml"
 _DEBUG_NET = re.compile(
     r"(?:jtag|swdio|swclk|swdclk|\bswd\b|\btms\b|\btdi\b|\btdo\b|\btck\b|debug|uart)",
     re.IGNORECASE,
@@ -63,6 +72,33 @@ class NetlistTopology:
     components: tuple[str, ...] = ()
     nets: tuple[NetlistNet, ...] = ()
     limitations: tuple[str, ...] = ()
+
+
+def _netlist_parse_coverage(
+    path: str,
+    status: ParseState,
+    reason: ParseReason | None = None,
+) -> ParseCoverage:
+    accumulator = ParseCoverageAccumulator(_KICAD_XML_PARSER)
+    if status == "full":
+        accumulator.record(ParseResult.full(_KICAD_XML_PARSER, object()))
+    else:
+        assert reason is not None
+        diagnostic = ParseDiagnostic(
+            path=path,
+            parser=_KICAD_XML_PARSER,
+            status=status,
+            reason=reason,
+        )
+        if status == "partial":
+            accumulator.record(ParseResult.partial(_KICAD_XML_PARSER, object(), (diagnostic,)))
+        elif status == "unsupported":
+            accumulator.record(ParseResult.unsupported(_KICAD_XML_PARSER, (diagnostic,)))
+        elif status == "failed":
+            accumulator.record(ParseResult.failed(_KICAD_XML_PARSER, diagnostic))
+        else:
+            accumulator.record(ParseResult.unparseable(_KICAD_XML_PARSER, (diagnostic,)))
+    return accumulator.build(selected_files=1)
 
 
 def _preflight_xml(data: bytes) -> None:
@@ -165,10 +201,20 @@ def inspect_kicad_netlist(
     try:
         _preflight_xml(data)
     except _UnsafeNetlistXml as error:
+        message = str(error).casefold()
+        if "limit" in message or "exceeds" in message:
+            parse_state: ParseState = "unparseable"
+            reason: ParseReason = "resource-limit"
+        else:
+            parse_state = "unsupported"
+            reason = "unsupported-syntax"
         return NetlistInventory(
             status="invalid",
             **base,
             limitations=(str(error),),
+            parse_coverage=(
+                _netlist_parse_coverage(display, parse_state, reason) if strict_format else None
+            ),
         ), ()
     except expat.ExpatError:
         return NetlistInventory(
@@ -177,15 +223,29 @@ def inspect_kicad_netlist(
             limitations=(
                 "Selected file is not well-formed KiCad XML and was not analyzed as a KiCad netlist.",
             ),
+            parse_coverage=(
+                _netlist_parse_coverage(display, "unparseable", "syntax-error")
+                if strict_format
+                else None
+            ),
         ), ()
     try:
         document = ET.fromstring(data)
-    except (ET.ParseError, RecursionError):
+    except (ET.ParseError, RecursionError) as error:
         return NetlistInventory(
             status="invalid" if strict_format else "not-detected",
             **base,
             limitations=(
                 "Selected file is not well-formed KiCad XML and was not analyzed as a KiCad netlist.",
+            ),
+            parse_coverage=(
+                _netlist_parse_coverage(
+                    display,
+                    "unparseable",
+                    "resource-limit" if isinstance(error, RecursionError) else "syntax-error",
+                )
+                if strict_format
+                else None
             ),
         ), ()
     if document.tag != "export":
@@ -193,6 +253,11 @@ def inspect_kicad_netlist(
             status="invalid" if strict_format else "not-detected",
             **base,
             limitations=("Selected XML root is not the KiCad netlist export element.",),
+            parse_coverage=(
+                _netlist_parse_coverage(display, "unsupported", "unsupported-syntax")
+                if strict_format
+                else None
+            ),
         ), ()
 
     components_section = document.find("components")
@@ -202,6 +267,7 @@ def inspect_kicad_netlist(
             status="partial",
             **base,
             limitations=("KiCad netlist is missing a components or nets section.",),
+            parse_coverage=_netlist_parse_coverage(display, "partial", "unsupported-syntax"),
         ), ()
 
     components: dict[str, str] = {}
@@ -367,5 +433,6 @@ def inspect_kicad_netlist(
         limitations=(
             "Netlist connectivity is design evidence only; verify PCB routing, physical access, and device configuration before drawing an exposure conclusion.",
         ),
+        parse_coverage=_netlist_parse_coverage(display, "full"),
     )
     return inventory, tuple(findings)
