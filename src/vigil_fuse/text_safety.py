@@ -32,6 +32,15 @@ def safe_report_text(value: object, *, limit: int) -> str | None:
     return normalized[:limit] or None
 
 
+def contains_unsafe_report_control(value: str) -> bool:
+    """Return whether text contains a control that can spoof or disrupt report display."""
+    return any(
+        unicodedata.category(character) == "Cc"
+        or unicodedata.bidirectional(character) in _BIDI_CONTROLS
+        for character in value
+    )
+
+
 def safe_terminal_text(value: object) -> str:
     """Make untrusted text safe to display without executing terminal controls."""
     if not isinstance(value, str):
