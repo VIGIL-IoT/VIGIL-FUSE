@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 from . import __version__
+from .build_context import _is_possible_windows_short_name_alias
 from .path_safety import assert_no_path_aliases, is_path_alias, safe_write_text
 from .report_compatibility import require_canonical_report
 from .text_safety import contains_unsafe_report_control, safe_report_text
@@ -15,6 +16,7 @@ from .text_safety import contains_unsafe_report_control, safe_report_text
 MAX_APPLICABILITY_INPUT_BYTES = 50 * 1024 * 1024
 MAX_APPLICABILITY_FINDINGS = 100_000
 MAX_COMPILATION_DATABASE_ENTRIES = 100_000
+MAX_SHORT_NAME_ALIAS_COMPARISONS = 10_000
 _SHA256 = re.compile(r"^[a-f0-9]{64}$")
 _NATIVE_SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".c++", ".m", ".mm"}
 _NATIVE_HEADER_SUFFIXES = {".h", ".hh", ".hpp", ".hxx"}
@@ -191,6 +193,9 @@ def _relative_source_path(value: object) -> str | None:
         posix_path.is_absolute()
         or windows_path.is_absolute()
         or windows_path.drive
+        # Without path-flavor metadata, a leading backslash is ambiguous between
+        # a POSIX filename and a drive-less rooted Windows path.
+        or (windows_path.root and not windows_path.drive)
         or ".." in posix_path.parts
         or ".." in windows_path.parts
     ):
@@ -199,6 +204,29 @@ def _relative_source_path(value: object) -> str | None:
     if result in {"", "."} or result.startswith("/"):
         return None
     return result
+
+
+def _possible_short_name_path_alias(left: str, right: str) -> bool:
+    left_parts = PurePosixPath(left).parts
+    right_parts = PurePosixPath(right).parts
+    if len(left_parts) != len(right_parts):
+        return False
+    found_alias = False
+    for left_part, right_part in zip(left_parts, right_parts, strict=True):
+        if left_part.casefold() == right_part.casefold():
+            continue
+        if (
+            "\\" not in left_part
+            and "\\" not in right_part
+            and (
+                _is_possible_windows_short_name_alias(left_part, right_part)
+                or _is_possible_windows_short_name_alias(right_part, left_part)
+            )
+        ):
+            found_alias = True
+            continue
+        return False
+    return found_alias
 
 
 def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
@@ -226,6 +254,7 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
     source_membership_complete = database.get("source_membership_complete") is True
     source_rows = database.get("sources")
     source_index: dict[str, int] = {}
+    source_paths: list[str] = []
     casefold_source_paths: set[str] = set()
     source_entry_total = 0
     source_index_valid = isinstance(source_rows, list) and len(source_rows) <= 10_000
@@ -251,6 +280,7 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
                 source_index_valid = False
                 break
             source_index[key] = entry_count
+            source_paths.append(path)
             casefold_source_paths.add(path.casefold())
             source_entry_total += entry_count
 
@@ -303,6 +333,7 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
         return []
 
     assessments: list[dict[str, Any]] = []
+    short_name_alias_comparisons = 0
     for finding in findings:
         if not isinstance(finding, dict) or finding.get("category") == "dependency-vulnerability":
             continue
@@ -329,6 +360,27 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
             and source_path not in source_index
             and source_path.casefold() in casefold_source_paths
         )
+        short_name_alias = False
+        short_name_alias_check_complete = True
+        if (
+            source_path is not None
+            and source_path not in source_index
+            and source_index_valid
+            and valid_context
+            and status == "indexed"
+            and source_membership_complete
+            and native_suffix in _NATIVE_SOURCE_SUFFIXES
+            and not observed_entries
+            and not case_only_alias
+        ):
+            for indexed_path in source_paths:
+                if short_name_alias_comparisons >= MAX_SHORT_NAME_ALIAS_COMPARISONS:
+                    short_name_alias_check_complete = False
+                    break
+                short_name_alias_comparisons += 1
+                if _possible_short_name_path_alias(source_path, indexed_path):
+                    short_name_alias = True
+                    break
         if (
             valid_context
             and status == "indexed"
@@ -351,6 +403,8 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
             and source_path is not None
             and native_suffix in _NATIVE_SOURCE_SUFFIXES
             and not case_only_alias
+            and not short_name_alias
+            and short_name_alias_check_complete
         ):
             state = "NOT_OBSERVED_IN_COMPILE_DATABASE"
             limitations = [
@@ -369,6 +423,14 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
             elif case_only_alias:
                 limitations = [
                     "A case-only source path match exists, but filesystem case behavior is unknown."
+                ]
+            elif not short_name_alias_check_complete:
+                limitations = [
+                    "The bounded Windows short-name alias comparison budget was exhausted; source membership is unknown."
+                ]
+            elif short_name_alias:
+                limitations = [
+                    "A Windows short-name alias may identify this finding path; source membership is unknown."
                 ]
             elif status != "indexed" or not source_membership_complete:
                 limitations = ["Compilation database source membership is incomplete."]

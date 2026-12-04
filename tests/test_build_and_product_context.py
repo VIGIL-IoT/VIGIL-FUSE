@@ -331,6 +331,82 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertEqual((), inventory.sources)
         self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
 
+    @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
+    def test_short_path_subdirectory_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            source_directory = root / "LongSourceDirectoryName"
+            source_directory.mkdir(parents=True)
+            source = source_directory / "main.c"
+            source.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            buffer = ctypes.create_unicode_buffer(32768)
+            short_path_length = ctypes.windll.kernel32.GetShortPathNameW(
+                str(source_directory), buffer, len(buffer)
+            )
+            if not short_path_length:
+                self.skipTest("Windows did not provide a short path for the source directory")
+            short_name = Path(buffer.value).name
+            if os.path.normcase(short_name) == os.path.normcase(source_directory.name):
+                self.skipTest("The source directory has no distinct Windows short-path alias")
+            short_source = root / short_name / source.name
+            self.assertTrue(os.path.samefile(short_source, source))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(short_source),
+                            "arguments": ["clang", "-c", str(short_source)],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
+
+    @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
+    def test_short_path_source_filename_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            source_directory = root / "source"
+            source_directory.mkdir(parents=True)
+            source = source_directory / "LongSourceFilename.c"
+            source.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            buffer = ctypes.create_unicode_buffer(32768)
+            short_path_length = ctypes.windll.kernel32.GetShortPathNameW(
+                str(source), buffer, len(buffer)
+            )
+            if not short_path_length:
+                self.skipTest("Windows did not provide a short path for the source file")
+            short_name = Path(buffer.value).name
+            if os.path.normcase(short_name) == os.path.normcase(source.name):
+                self.skipTest("The source file has no distinct Windows short-path alias")
+            short_source = source_directory / short_name
+            self.assertTrue(os.path.samefile(short_source, source))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(short_source),
+                            "arguments": ["clang", "-c", str(short_source)],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
+
     def test_compile_database_complexity_limit_runs_before_json_materialization(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -368,6 +444,68 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertFalse(inventory.source_membership_complete)
         self.assertTrue(any("nest" in item.casefold() for item in inventory.limitations))
         loads.assert_not_called()
+
+    def test_utf16_and_utf32_compilation_databases_are_rejected_before_json_materialization(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            nested = "[" * 140 + "0" + "]" * 140
+            payload = json.dumps(
+                [
+                    {
+                        "file": "src/main.c",
+                        "arguments": ["clang"],
+                        "directory": f"{root}Ģ",
+                        "nested": nested,
+                    }
+                ],
+                ensure_ascii=False,
+            )
+            database = root / "compile_commands.json"
+            for encoding in ("utf-16", "utf-32"):
+                for limit_name, limit_value in (
+                    ("MAX_COMPILATION_DATABASE_JSON_NESTING", 3),
+                    ("MAX_COMPILATION_DATABASE_JSON_STRUCTURAL_TOKENS", 7),
+                ):
+                    with self.subTest(encoding=encoding, limit_name=limit_name):
+                        database.write_bytes(payload.encode(encoding))
+                        with (
+                            patch(
+                                f"vigil_fuse.build_context.{limit_name}",
+                                limit_value,
+                            ),
+                            patch("vigil_fuse.build_context.json.loads", wraps=json.loads) as loads,
+                        ):
+                            inventory = inspect_compilation_database(root)
+
+                        self.assertEqual("invalid", inventory.status)
+                        self.assertFalse(inventory.source_membership_complete)
+                        self.assertTrue(any("UTF-8" in item for item in inventory.limitations))
+                        loads.assert_not_called()
+
+    def test_utf8_compilation_database_preflight_handles_non_ascii_text(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "projectĢ"
+            root.mkdir()
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": "src/main.c",
+                            "arguments": ["clang"],
+                        }
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("indexed", inventory.status)
+        self.assertTrue(inventory.source_membership_complete)
+        self.assertEqual(("src/main.c",), tuple(source.path for source in inventory.sources))
 
     @unittest.skipUnless(os.name == "nt", "POSIX-rooted paths are foreign only on Windows")
     def test_posix_absolute_compile_database_paths_are_not_reinterpreted_on_windows(self) -> None:
@@ -418,6 +556,34 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertEqual(1, inventory.malformed_entries)
         self.assertFalse(inventory.source_membership_complete)
         self.assertEqual((), inventory.sources)
+
+    @unittest.skipUnless(os.name == "nt", "drive-less rooted paths are Windows-only")
+    def test_drive_less_rooted_directory_and_file_are_malformed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "compile_commands.json"
+            cases = (
+                {"directory": f"\\{root.name}", "file": "src/main.c"},
+                {"directory": str(root), "file": f"\\{root.name}\\src\\main.c"},
+            )
+            for case in cases:
+                with self.subTest(case=case):
+                    database.write_text(
+                        json.dumps(
+                            [
+                                {
+                                    **case,
+                                    "arguments": ["clang", "-c", "src/main.c"],
+                                }
+                            ]
+                        ),
+                        encoding="utf-8",
+                    )
+                    inventory = inspect_compilation_database(root)
+                    self.assertEqual("partial", inventory.status)
+                    self.assertEqual(1, inventory.malformed_entries)
+                    self.assertFalse(inventory.source_membership_complete)
+                    self.assertEqual((), inventory.sources)
 
     def test_compilation_database_source_list_limit_marks_membership_incomplete(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

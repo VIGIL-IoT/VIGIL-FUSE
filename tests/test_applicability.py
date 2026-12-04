@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,6 +12,7 @@ from unittest.mock import patch
 
 from jsonschema import Draft202012Validator
 
+import vigil_fuse.applicability as applicability_module
 from vigil_fuse.applicability import analyze_report
 from vigil_fuse.cli import main
 
@@ -423,6 +425,97 @@ class ApplicabilityTests(unittest.TestCase):
         self.assertEqual("UNKNOWN", source["state"])
         self.assertIsNone(source["source_path"])
         self.assertNotIn("outside.c", json.dumps(result))
+
+    def test_drive_less_rooted_finding_path_is_unknown_and_not_echoed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = analyze_report(
+                self._report_with_source_finding(
+                    Path(temporary), source="\\project\\private\\secret.c"
+                )
+            )
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertIsNone(source["source_path"])
+        self.assertNotIn("secret.c", json.dumps(result))
+
+    @unittest.skipIf(os.name == "nt", "A leading backslash is a valid POSIX filename form")
+    def test_leading_backslash_posix_filename_is_conservatively_ambiguous(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = analyze_report(
+                self._report_with_source_finding(
+                    Path(temporary), source="\\private.c", status="indexed", complete=True
+                )
+            )
+
+        source = result["source_build_assessments"][0]
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertIsNone(source["source_path"])
+        self.assertNotIn("private.c", json.dumps(result))
+
+    def test_short_name_source_alias_is_unknown_not_absent(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary), source="src/LongSourceFilename.c"
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            report["build_context"]["compilation_database"]["sources"] = [
+                {"path": "src/LONGSO~1.C", "entry_count": 1}
+            ]
+            path.write_text(json.dumps(report), encoding="utf-8")
+            source = analyze_report(path)["source_build_assessments"][0]
+
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertEqual("src/LongSourceFilename.c", source["source_path"])
+
+    def test_short_name_directory_alias_does_not_match_a_different_filename(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary),
+                source="src/LongSourceDirectoryName/unused.c",
+                status="indexed",
+                complete=True,
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            database = report["build_context"]["compilation_database"]
+            database["in_target_source_count"] = 1
+            database["sources"] = [{"path": "src/LONGSO~1/used.c", "entry_count": 1}]
+            path.write_text(json.dumps(report), encoding="utf-8")
+            source = analyze_report(path)["source_build_assessments"][0]
+
+        self.assertEqual("NOT_OBSERVED_IN_COMPILE_DATABASE", source["state"])
+
+    def test_short_name_alias_comparison_budget_makes_unresolved_absence_unknown(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary), source="src/missing-one.c", status="indexed", complete=True
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            database = report["build_context"]["compilation_database"]
+            database["in_target_source_count"] = 3
+            database["sources"] = [
+                {"path": f"src/present-{index}.c", "entry_count": 1} for index in range(3)
+            ]
+            second = dict(report["findings"][-1])
+            second["fingerprint"] = "e" * 64
+            second["location"] = {"file": "src/missing-two.c", "start_line": 4}
+            report["findings"].append(second)
+            path.write_text(json.dumps(report), encoding="utf-8")
+
+            with (
+                patch.object(applicability_module, "MAX_SHORT_NAME_ALIAS_COMPARISONS", 2),
+                patch.object(
+                    applicability_module,
+                    "_possible_short_name_path_alias",
+                    wraps=applicability_module._possible_short_name_path_alias,
+                ) as compare_alias,
+            ):
+                sources = analyze_report(path)["source_build_assessments"]
+
+        self.assertEqual(2, compare_alias.call_count)
+        self.assertEqual(2, len(sources))
+        self.assertTrue(all(source["state"] == "UNKNOWN" for source in sources))
+        self.assertTrue(all("budget" in source["limitations"][0].casefold() for source in sources))
 
     def test_unknown_case_semantics_confirm_exact_paths_and_abstain_on_case_only_alias(
         self,

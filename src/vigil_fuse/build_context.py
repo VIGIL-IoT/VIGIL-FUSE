@@ -92,6 +92,15 @@ def _has_possible_windows_short_name_root_alias(
     return found_alias
 
 
+def _has_possible_windows_short_name_relative_alias(
+    root_parts: tuple[str, ...], source_parts: tuple[str, ...]
+) -> bool:
+    return any(
+        _is_possible_windows_short_name_alias(part, part)
+        for part in source_parts[len(root_parts) :]
+    )
+
+
 def _select_project_file(root: Path, supplied: str | Path, option: str) -> tuple[Path, str]:
     assert_no_path_aliases(root)
     root_path = root.resolve(strict=True)
@@ -532,35 +541,35 @@ class _CompilationDatabaseStructureLimitError(ValueError):
     pass
 
 
-def _preflight_compilation_database_json(data: bytes) -> None:
+def _preflight_compilation_database_json(data: str) -> None:
     """Bound JSON structure and nesting before decoding an attacker-controlled object graph."""
     in_string = False
     escaped = False
     depth = 0
     structural_tokens = 0
-    for byte in data:
+    for character in data:
         if in_string:
             if escaped:
                 escaped = False
-            elif byte == 92:
+            elif character == "\\":
                 escaped = True
-            elif byte == 34:
+            elif character == '"':
                 in_string = False
             continue
-        if byte == 34:
+        if character == '"':
             in_string = True
             continue
-        if byte in (91, 123):
+        if character in "[{":
             depth += 1
             if depth > MAX_COMPILATION_DATABASE_JSON_NESTING:
                 raise _CompilationDatabaseStructureLimitError(
                     "Compilation database JSON nesting exceeds the depth limit."
                 )
-        elif byte in (93, 125):
+        elif character in "]}":
             depth -= 1
             if depth < 0:
                 return
-        if byte in (91, 123, 93, 125, 44, 58):
+        if character in "[]{},:":
             structural_tokens += 1
             if structural_tokens > MAX_COMPILATION_DATABASE_JSON_STRUCTURAL_TOKENS:
                 raise _CompilationDatabaseStructureLimitError(
@@ -579,7 +588,7 @@ def _metadata_source_path(
     directory_value: str,
     source_name: str,
 ) -> tuple[str | None, bool, bool]:
-    """Return a lexical project-relative path, in-target state, and case ambiguity."""
+    """Return a lexical project-relative path, in-target state, and path ambiguity."""
     if any(
         len(value) > MAX_COMPILATION_DATABASE_PATH_LENGTH or contains_unsafe_report_control(value)
         for value in (directory_value, source_name)
@@ -593,6 +602,8 @@ def _metadata_source_path(
             raise ValueError("Compilation database contains a foreign Windows path")
     else:
         windows_paths = tuple(PureWindowsPath(value) for value in (directory_value, source_name))
+        if any(path.root and not path.drive for path in windows_paths):
+            raise ValueError("Compilation database contains a drive-less rooted Windows path")
         if any(path.drive and not path.is_absolute() for path in windows_paths):
             raise ValueError("Compilation database contains an ambiguous drive-relative path")
         if any(
@@ -625,14 +636,19 @@ def _metadata_source_path(
         and len(source_parts) >= len(root_parts)
         and casefold_source_parts[: len(casefold_root_parts)] == casefold_root_parts
     )
-    short_name_root_alias = (
-        os.name == "nt"
-        and not shares_root_prefix
-        and _has_possible_windows_short_name_root_alias(root_parts, source_parts)
+    short_name_path_alias = os.name == "nt" and (
+        (
+            not shares_root_prefix
+            and _has_possible_windows_short_name_root_alias(root_parts, source_parts)
+        )
+        or (
+            shares_root_prefix
+            and _has_possible_windows_short_name_relative_alias(root_parts, source_parts)
+        )
     )
     in_target = shares_root_prefix
     if not in_target:
-        return None, False, case_only_root_alias or short_name_root_alias
+        return None, False, case_only_root_alias or short_name_path_alias
     relative_path = Path(*source_parts[len(root_parts) :]).as_posix()
     if (
         relative_path in {"", "."}
@@ -640,7 +656,7 @@ def _metadata_source_path(
         or PureWindowsPath(relative_path).is_absolute()
     ):
         raise ValueError("Compilation database source path could not be normalized")
-    return relative_path, True, False
+    return relative_path, True, short_name_path_alias
 
 
 def inspect_compilation_database(
@@ -669,8 +685,9 @@ def inspect_compilation_database(
             MAX_COMPILATION_DATABASE_BYTES,
             "Compilation database",
         )
-        _preflight_compilation_database_json(data)
-        document = json.loads(data, object_pairs_hook=_reject_duplicate_json_keys)
+        text = data.decode("utf-8-sig")
+        _preflight_compilation_database_json(text)
+        document = json.loads(text, object_pairs_hook=_reject_duplicate_json_keys)
     except _CompilationDatabaseStructureLimitError as error:
         digest = hashlib.sha256(data).hexdigest() if "data" in locals() else None
         return CompilationDatabaseInventory(
@@ -748,7 +765,7 @@ def inspect_compilation_database(
         family = _compiler_family(command)
         families[family] = families.get(family, 0) + 1
         try:
-            relative_source, is_in_target, case_ambiguous = _metadata_source_path(
+            relative_source, is_in_target, path_ambiguous = _metadata_source_path(
                 root_path, lexical_database_path, directory_value, source_name
             )
         except (OSError, ValueError, UnicodeError):
@@ -764,7 +781,7 @@ def inspect_compilation_database(
         )
         key = _lexical_absolute_path(raw_source)
         units.add(key)
-        if case_ambiguous:
+        if path_ambiguous:
             path_ambiguous_entries += 1
             continue
         if is_in_target:
@@ -798,7 +815,7 @@ def inspect_compilation_database(
         )
     if path_ambiguous_entries:
         limitations.append(
-            f"{path_ambiguous_entries} compilation database source path(s) match the project root only after case folding or Windows short-name interpretation; filesystem path identity is unknown."
+            f"{path_ambiguous_entries} compilation database source path(s) have ambiguous case or Windows short-name identity; filesystem path identity is unknown and the unique translation-unit count may include aliases separately."
         )
     sources = tuple(ordered_sources[:MAX_COMPILATION_DATABASE_SOURCES])
     source_membership_complete = not (
