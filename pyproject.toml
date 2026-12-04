@@ -35,6 +35,7 @@ classifiers = [
 [project.optional-dependencies]
 cliui = ["prompt-toolkit>=3.0.53,<4"]
 esp-idf = ["PyYAML>=6.0.4,<7"]
+matlab = ["tree-sitter>=0.25,<0.28", "tree-sitter-matlab>=1.3.4,<1.4"]
 research = ["jsonschema>=4.26.0,<5", "matplotlib>=3.10,<4", "psutil>=7.2.2,<8"]
 test = ["jsonschema>=4.26.0,<5", "psutil>=7.2.2,<8", "pytest>=9.0.3,<10", "PyYAML>=6.0.4,<7"]
 dev = [
@@ -71,11 +72,12 @@ version = { attr = "vigil_fuse.__version__" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-vigil_fuse = ["hardware_advisories.json", "schemas/*.json", "resources/ghidra/*.java", "policies/*.rego", "setup/*.json", "resources/powershell/*.ps1", "resources/powershell/*.psm1", "resources/*.cff", "resources/*.py", "support-matrix.json"]
+vigil_fuse = ["hardware_advisories.json", "schemas/*.json", "resources/ghidra/*.java", "policies/*.rego", "setup/*.json", "resources/powershell/*.ps1", "resources/powershell/*.psm1", "resources/*.cff", "resources/*.py", "support-matrix.json", "rule_packs/packs/*.toml", "rule_packs/fixtures/esp-idf-core/manifest.toml", "rule_packs/fixtures/esp-idf-core/*/*"]
 
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+extend-exclude = ["tests/fixtures/parser-torture/python/**/*.py"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
@@ -85,6 +87,7 @@ python_version = "3.11"
 files = [
   "src/vigil_fuse",
   "scripts/benchmark_scan.py",
+  "scripts/benchmark_rule_pack_engine.py",
   "scripts/generate_language_composition.py",
   "scripts/benchmark_repository_cohort.py",
   "scripts/prepare_repository_benchmark_cohort.py",
@@ -104,6 +107,7 @@ files = [
   "scripts/evaluate_security_coverage.py",
   "scripts/benchmark_reasoning_protocol.py",
   "scripts/verify_release_artifacts.py",
+  "scripts/evaluation/run_matlab_precision_sample.py",
 ]
 mypy_path = "src"
 explicit_package_bases = true

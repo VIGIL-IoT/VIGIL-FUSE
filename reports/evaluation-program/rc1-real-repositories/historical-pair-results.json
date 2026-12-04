@@ -1,0 +1,167 @@
+{
+  "schema_version": "rc1_historical_pair_results_v1",
+  "release_candidate": {
+    "pypi_version": "0.6.0rc1",
+    "tag": "v0.6.0-rc1",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0"
+  },
+  "method": "Passive static scans of exact vulnerable and fixed commits. No build, script, runtime, exploit, or service interaction.",
+  "pairs": [
+    {
+      "pair_id": "jenkins-docker-commons-CVE-2022-20617",
+      "cve": "CVE-2022-20617",
+      "repository": "jenkinsci/docker-commons-plugin",
+      "ground_truth_confidence": "high",
+      "affected_versions": "1.17 and earlier",
+      "fixed_version": "1.18",
+      "ground_truth_sources": [
+        "https://www.jenkins.io/security/advisory/2022-01-12/",
+        "https://github.com/iris-sast/cwe-bench-java"
+      ],
+      "vulnerable_revision": "7078a70448719715ae2c91b6a7fd718de76cf5a2",
+      "fixed_revision": "c069b79c31c5aa80a01b0c462f0dc6b41751f059",
+      "scope_status": "UNSUPPORTED_SCOPE",
+      "scope_reason": "FUSE has no Java semantic command-injection rule; the two identical FUSE001 findings are in YAML test resources and are unrelated to CVE-2022-20617.",
+      "comparison": {
+        "finding_identities_equal": true,
+        "relevant_rule_signal": "none",
+        "accuracy_metrics": "not calculated; unsupported language/scope"
+      },
+      "scans": [
+        {
+          "role": "vulnerable",
+          "commit_sha": "7078a70448719715ae2c91b6a7fd718de76cf5a2",
+          "fuse_version": "0.6.0rc1",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "files_scanned": 59,
+          "files_selected": 59,
+          "files_skipped": 0,
+          "finding_count": 2,
+          "finding_counts_by_rule": {
+            "FUSE001": 2
+          },
+          "finding_identity_sha256": "ff3d9a4ddcd2a2db97c056485efcc8d8d31899d9edccf3f226a339478061dc35",
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true
+          }
+        },
+        {
+          "role": "fixed",
+          "commit_sha": "c069b79c31c5aa80a01b0c462f0dc6b41751f059",
+          "fuse_version": "0.6.0rc1",
+          "exit_code": 0,
+          "status": "COMPLETED",
+          "files_scanned": 61,
+          "files_selected": 61,
+          "files_skipped": 0,
+          "finding_count": 2,
+          "finding_counts_by_rule": {
+            "FUSE001": 2
+          },
+          "finding_identity_sha256": "ff3d9a4ddcd2a2db97c056485efcc8d8d31899d9edccf3f226a339478061dc35",
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true
+          }
+        }
+      ],
+      "target_execution": "none"
+    },
+    {
+      "pair_id": "pyyaml-CVE-2020-14343-upstream-fix",
+      "cve": "CVE-2020-14343",
+      "repository": "yaml/pyyaml",
+      "ground_truth_confidence": "high",
+      "affected_versions": "before 5.4",
+      "fixed_version": "5.4",
+      "ground_truth_sources": [
+        "https://github.com/advisories/GHSA-8q59-q68h-6hv4",
+        "https://github.com/yaml/pyyaml/commit/a001f2782501ad2d24986959f0239a354675f9dc"
+      ],
+      "vulnerable_revision": "fe150624146ee631bb0f95e45731e8b01281fed6",
+      "vulnerable_revision_role": "parent of the cited upstream fix commit",
+      "fixed_revision": "a001f2782501ad2d24986959f0239a354675f9dc",
+      "upstream_change_files": [
+        "lib/yaml/constructor.py",
+        "lib3/yaml/constructor.py",
+        "tests/lib/test_recursive.py",
+        "tests/lib3/test_recursive.py"
+      ],
+      "scope_status": "OUT_OF_CURRENT_SCOPE",
+      "scope_reason": "The advisory concerns version-specific FullLoader construction semantics inside PyYAML. FUSE-SW003 reports unsafe deserialization call sites such as unsafe_load or explicit unsafe loaders; it does not analyze the library implementation or version-dependent FullLoader semantics.",
+      "comparison": {
+        "finding_identities_equal": true,
+        "relevant_rule_signal": "none; FUSE-SW003 findings were zero in both revisions",
+        "accuracy_metrics": "not calculated; no applicable in-scope signal"
+      },
+      "scans": [
+        {
+          "role": "vulnerable",
+          "commit_sha": "fe150624146ee631bb0f95e45731e8b01281fed6",
+          "fuse_version": "0.6.0rc1",
+          "exit_code": 2,
+          "status": "COMPLETED_PARTIAL",
+          "files_scanned": 90,
+          "files_selected": 90,
+          "files_skipped": 0,
+          "finding_count": 2,
+          "finding_counts_by_rule": {
+            "FUSE001": 2
+          },
+          "finding_identity_sha256": "77736ea7b43f49427815ceb763ee8733893a9684a2829355ebf2e29045e9b4e5",
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true
+          }
+        },
+        {
+          "role": "fixed",
+          "commit_sha": "a001f2782501ad2d24986959f0239a354675f9dc",
+          "fuse_version": "0.6.0rc1",
+          "exit_code": 2,
+          "status": "COMPLETED_PARTIAL",
+          "files_scanned": 90,
+          "files_selected": 90,
+          "files_skipped": 0,
+          "finding_count": 2,
+          "finding_counts_by_rule": {
+            "FUSE001": 2
+          },
+          "finding_identity_sha256": "77736ea7b43f49427815ceb763ee8733893a9684a2829355ebf2e29045e9b4e5",
+          "report_validity": {
+            "json_parses": true,
+            "json_schema_valid": true,
+            "sarif_parses": true,
+            "sarif_structure_valid": true,
+            "text_valid": true,
+            "provenance_parses": true
+          }
+        }
+      ],
+      "target_execution": "none"
+    }
+  ],
+  "accuracy_metrics": {
+    "computed": false,
+    "reason": "Both pairs lacked a matching, supported FUSE signal for the vulnerable change; neither was counted as TP, FP, TN, or FN."
+  },
+  "limitations": [
+    "One pair is Java and unsupported by FUSE semantic command-injection analysis.",
+    "The PyYAML pair exercises a version-specific library implementation change outside FUSE-SW003 call-site scope."
+  ]
+}

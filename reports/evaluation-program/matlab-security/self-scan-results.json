@@ -1,0 +1,54 @@
+{
+  "analysis_performed": true,
+  "analyzer_statuses": {
+    "firmware-candidate-inventory": "completed",
+    "fuse-native": "completed",
+    "github-actions-static": "completed",
+    "native-rule:FUSE-MAT-001": "skipped",
+    "native-rule:FUSE-MAT-002": "skipped",
+    "native-rule:FUSE-SW001": "completed",
+    "native-rule:FUSE-SW002": "skipped",
+    "native-rule:FUSE-SW003": "completed",
+    "native-rule:FUSE-SW004": "completed",
+    "native-rule:FUSE-SW005": "completed",
+    "native-rule:FUSE001": "completed",
+    "native-rule:FUSE002": "completed",
+    "native-rule:FUSE003": "completed",
+    "native-rule:FUSE004": "completed",
+    "native-rule:FUSE005": "completed",
+    "native-rule:FUSE006": "skipped",
+    "native-rule:FUSE007": "skipped",
+    "rtl-security-analysis": "partial"
+  },
+  "coverage_notes": [
+    "RTL security analysis is partial: 16 of 16 selected RTL inputs were structurally scanned; Verible was unavailable or sandboxed, so compilation-sensitive conclusions remain incomplete.",
+    "MATLAB analyzers were skipped because intentional MATLAB security fixtures were excluded from the self-scan.",
+    "Finding counts are not vulnerability adjudications."
+  ],
+  "discovery_complete": true,
+  "exit_code": 0,
+  "files_scanned": 873,
+  "finding_count": 13,
+  "findings_by_rule": {
+    "FUSE-RTL-001": 1,
+    "FUSE-RTL-002": 1,
+    "FUSE-RTL-003": 3,
+    "FUSE-RTL-004": 1,
+    "FUSE-SW001": 1,
+    "FUSE001": 6
+  },
+  "findings_by_severity": {
+    "low": 1,
+    "medium": 12
+  },
+  "high_or_critical_count": 0,
+  "profile": {
+    "intentional_matlab_fixture_exclusion": "enabled; fixture paths omitted",
+    "network": "disabled",
+    "sbom_vulnerabilities_firmware_git_history": "disabled"
+  },
+  "report_json_valid": true,
+  "scanner_source_commit": "a708d37e5d2ab90d65dde6f07ef33c9f47895878",
+  "schema_version": "1.0",
+  "validation_date": "2026-12-02"
+}

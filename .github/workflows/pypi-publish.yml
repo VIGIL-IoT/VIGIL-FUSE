@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Published release tag to build and publish, for example v0.5.0 or v0.6.0-rc1
+        description: Published release tag to build and publish, for example v0.6.0 or v0.6.0-rc3
         required: true
         type: string
 

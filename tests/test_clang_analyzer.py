@@ -11,8 +11,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import vigil_fuse.clang_analyzer as clang_semantics
 from vigil_fuse.analyzer_runtime import AnalyzerOutputLimitError
 from vigil_fuse.clang_analyzer import analyze, inspect_clang, validate_evidence
+from vigil_fuse.model import AnalyzerStatus
 
 CORPUS = Path(__file__).parent / "fixtures" / "semantic_c"
 NATIVE = shutil.which(os.environ.get("FUSE_CLANG_TEST_EXECUTABLE", "fuse-clang-analyzer"))
@@ -78,6 +80,118 @@ class SemanticContractTests(unittest.TestCase):
                 mutate(value)
                 with self.assertRaises((ValueError, OSError)):
                     validate_evidence(value, CORPUS.resolve(), {"boundary/macro.c"})
+
+
+class SemanticFindingTests(unittest.TestCase):
+    def test_gets_call_emits_cwe_242_candidate(self) -> None:
+        call = {
+            "kind": "call",
+            "name": "gets",
+            "file": "boundary/memory.c",
+            "line": 3,
+            "column": 10,
+            "function": "read_input",
+        }
+        detector = getattr(clang_semantics, "findings_from_validated_calls", None)
+        self.assertTrue(callable(detector))
+
+        findings = detector((call,))
+
+        self.assertEqual(len(findings), 1)
+        finding = findings[0]
+        self.assertEqual(finding.rule_id, "FUSE-CXX-001")
+        self.assertEqual(finding.cwe, ("CWE-242",))
+        self.assertEqual((finding.file, finding.start_line), ("boundary/memory.c", 3))
+        self.assertEqual(finding.confidence, "medium")
+        self.assertEqual(finding.applicability, "candidate")
+        self.assertEqual(finding.validation_status, "not-validated")
+
+    def test_gets_detector_requires_exact_direct_call_name(self) -> None:
+        call = {
+            "kind": "call",
+            "name": "gets",
+            "file": "boundary/memory.c",
+            "line": 3,
+            "column": 10,
+            "function": "read_input",
+        }
+        detector = getattr(clang_semantics, "findings_from_validated_calls", None)
+        self.assertTrue(callable(detector))
+
+        self.assertEqual(
+            detector(
+                (
+                    {**call, "name": "firmware::gets"},
+                    {**call, "kind": "function"},
+                    {**call, "name": "strcpy"},
+                )
+            ),
+            (),
+        )
+
+    def test_analysis_result_includes_candidate_and_serializes_report_location(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "input.c"
+            source.write_text("void read_input(char *out) { gets(out); }\n", encoding="utf-8")
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": "input.c",
+                            "arguments": ["clang", "-c", "input.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            evidence = document()
+            evidence["translation_units"] = [{"file": "input.c", "parsed": True}]
+            evidence["observations"][0].update(
+                name="gets",
+                file="input.c",
+                line=1,
+                column=27,
+                spelling_file="input.c",
+                spelling_line=1,
+                function="read_input",
+                arguments=[{"expression": "out", "literal": False, "integer_constant": False}],
+            )
+            status = AnalyzerStatus(
+                "Clang semantic analyzer",
+                "completed",
+                "18.1.3",
+                "compile_commands support: available",
+            )
+            native_result = subprocess.CompletedProcess(
+                args=["fuse-clang-analyzer"],
+                returncode=0,
+                stdout=json.dumps(evidence),
+                stderr="",
+            )
+
+            with (
+                patch("vigil_fuse.clang_analyzer.inspect_clang", return_value=("native", status)),
+                patch("vigil_fuse.clang_analyzer._run", return_value=native_result),
+            ):
+                result = analyze(root, database, executable="native")
+
+        findings = getattr(result, "findings", ())
+        self.assertEqual(len(findings), 1)
+        serializer = getattr(result, "to_dict", None)
+        self.assertTrue(callable(serializer))
+        report = serializer()
+        self.assertEqual(
+            report["findings"][0]["location"],
+            {
+                "file": "input.c",
+                "start_line": 1,
+                "end_line": 1,
+            },
+        )
+        self.assertEqual(report["findings"][0]["cwe"], ["CWE-242"])
 
     def test_absence_and_failed_probe_are_not_ready(self) -> None:
         with patch("vigil_fuse.clang_analyzer.shutil.which", return_value=None):

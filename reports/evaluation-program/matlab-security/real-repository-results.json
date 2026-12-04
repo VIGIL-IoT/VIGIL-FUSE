@@ -1,0 +1,1130 @@
+{
+  "repositories": [
+    {
+      "analyzer_status_counts": {
+        "completed": 4,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "06fddf5228cbfa1132fa63b8e336b43c5ed04899",
+      "discovery_complete": true,
+      "domain": "robotics",
+      "files_scanned": 499,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 467,
+      "fuse_language_inventory": {
+        "C": 4,
+        "C++": 9,
+        "C/C++": 3,
+        "Java": 4,
+        "MATLAB / Objective-C (ambiguous)": 467,
+        "Python": 1
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "LGPL-2.1",
+      "matlab_file_count": 467,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 33,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 414,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 17,
+          "partially_parsed": 14,
+          "selected_inputs": 467,
+          "unparseable": 2,
+          "unsupported": 37
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 39,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 408,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 11,
+          "partially_parsed": 20,
+          "selected_inputs": 467,
+          "unparseable": 2,
+          "unsupported": 37
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "low",
+        "primary_type": "software",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "petercorke/robotics-toolbox-matlab",
+      "runtime_seconds": 4.979,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 2491800,
+      "source_url": "https://github.com/petercorke/robotics-toolbox-matlab"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 4,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "0d260bd1e60072c9d5022e1f31742ea7e1479aae",
+      "discovery_complete": true,
+      "domain": "control systems",
+      "files_scanned": 290,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 286,
+      "fuse_language_inventory": {
+        "C++": 2,
+        "C/C++": 1,
+        "MATLAB / Objective-C (ambiguous)": 286
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "LGPL-3.0",
+      "matlab_file_count": 286,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 13,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 273,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 12,
+          "selected_inputs": 286,
+          "unparseable": 1,
+          "unsupported": 0
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 12,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 274,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 11,
+          "selected_inputs": 286,
+          "unparseable": 1,
+          "unsupported": 0
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "low",
+        "primary_type": "software",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "meco-group/lc_toolbox",
+      "runtime_seconds": 4.146,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 1411217,
+      "source_url": "https://github.com/meco-group/lc_toolbox"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 6,
+        "skipped": 10
+      },
+      "commit_sha": "4bff1bb2da7c95de0ce2713e7c710a0afa70c705",
+      "discovery_complete": true,
+      "domain": "signal processing and audio",
+      "files_scanned": 77,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 74,
+      "fuse_language_inventory": {
+        "C": 3,
+        "MATLAB / Objective-C (ambiguous)": 74
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "MIT",
+      "matlab_file_count": 74,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "completed",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 0,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 74,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 0,
+          "selected_inputs": 74,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "completed",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 0,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 74,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 0,
+          "selected_inputs": 74,
+          "unparseable": 0,
+          "unsupported": 0
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "iosr-surrey/matlabtoolbox",
+      "runtime_seconds": 1.729,
+      "scan_exit_code": 0,
+      "scan_outcome": "complete",
+      "source_bytes_read": 506553,
+      "source_url": "https://github.com/IoSR-Surrey/MatlabToolbox"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 3,
+        "partial": 3,
+        "skipped": 10
+      },
+      "commit_sha": "9ce653c4c0c4b7c56e46194c24bf152db4ab6832",
+      "discovery_complete": true,
+      "domain": "image processing",
+      "files_scanned": 209,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 208,
+      "fuse_language_inventory": {
+        "C": 1,
+        "MATLAB / Objective-C (ambiguous)": 208
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "BSD-3-Clause",
+      "matlab_file_count": 208,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 4,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 204,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 1,
+          "selected_inputs": 208,
+          "unparseable": 0,
+          "unsupported": 3
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 4,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 204,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 1,
+          "selected_inputs": 208,
+          "unparseable": 0,
+          "unsupported": 3
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "dipum/dipum-toolbox",
+      "runtime_seconds": 2.045,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 553340,
+      "source_url": "https://github.com/dipum/dipum-toolbox"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 5,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "7574c77680d7e82b79626300bf255498271a72df",
+      "discovery_complete": true,
+      "domain": "numerical methods and scientific computing",
+      "files_scanned": 3437,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 3435,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 3435
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "NOASSERTION",
+      "matlab_file_count": 3435,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 362,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 3053,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 381,
+          "selected_inputs": 3435,
+          "unparseable": 0,
+          "unsupported": 1
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 369,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 3046,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 388,
+          "selected_inputs": 3435,
+          "unparseable": 0,
+          "unsupported": 1
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "chebfun/chebfun",
+      "runtime_seconds": 20.196,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 7045670,
+      "source_url": "https://github.com/chebfun/chebfun"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 5,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "62184fc2272d0c5ad99c8a722a2ec5d2d0ccc8e1",
+      "discovery_complete": true,
+      "domain": "optimization",
+      "files_scanned": 1706,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 1701,
+      "fuse_language_inventory": {
+        "C": 2,
+        "MATLAB / Objective-C (ambiguous)": 1701
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "NOASSERTION",
+      "matlab_file_count": 1701,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 35,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 1646,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 52,
+          "selected_inputs": 1701,
+          "unparseable": 0,
+          "unsupported": 3
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 47,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 1634,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 64,
+          "selected_inputs": 1701,
+          "unparseable": 0,
+          "unsupported": 3
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "yalmip/YALMIP",
+      "runtime_seconds": 11.846,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 3559394,
+      "source_url": "https://github.com/yalmip/YALMIP"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 2,
+        "partial": 7,
+        "skipped": 8
+      },
+      "commit_sha": "b6c85b0323d20fb801cab3377c803a285d730847",
+      "discovery_complete": true,
+      "domain": "power systems simulation",
+      "files_scanned": 1802,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 1780,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 1780,
+        "Python": 5
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "NOASSERTION",
+      "matlab_file_count": 1780,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 850,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 903,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 57,
+          "selected_inputs": 1773,
+          "unparseable": 236,
+          "unsupported": 577
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 838,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 915,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 45,
+          "selected_inputs": 1773,
+          "unparseable": 236,
+          "unsupported": 577
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "low",
+        "primary_type": "software",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "MATPOWER/matpower",
+      "runtime_seconds": 39.007,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 24115205,
+      "source_url": "https://github.com/MATPOWER/matpower"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 6,
+        "partial": 3,
+        "skipped": 8
+      },
+      "commit_sha": "775211298cf6a5ad2adb9fa711352236718ea7e6",
+      "discovery_complete": true,
+      "domain": "tomographic imaging and mixed MATLAB/C++",
+      "files_scanned": 394,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 190,
+      "fuse_language_inventory": {
+        "C++": 39,
+        "JavaScript": 1,
+        "MATLAB / Objective-C (ambiguous)": 190,
+        "PowerShell": 1,
+        "Python": 141
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "BSD-3-Clause",
+      "matlab_file_count": 190,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 12,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 178,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 7,
+          "selected_inputs": 190,
+          "unparseable": 0,
+          "unsupported": 5
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 13,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 177,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 8,
+          "selected_inputs": 190,
+          "unparseable": 0,
+          "unsupported": 5
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "medium",
+        "primary_type": "software",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "CERN/TIGRE",
+      "runtime_seconds": 7.373,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 2211882,
+      "source_url": "https://github.com/CERN/TIGRE"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 5,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "5e0be87059098662dc9b50fb378f9002b0ef173a",
+      "discovery_complete": true,
+      "domain": "neurophysiology",
+      "files_scanned": 675,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 660,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 660
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "NOASSERTION",
+      "matlab_file_count": 660,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 28,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 612,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 34,
+          "selected_inputs": 660,
+          "unparseable": 0,
+          "unsupported": 14
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 127,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 513,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 133,
+          "selected_inputs": 660,
+          "unparseable": 0,
+          "unsupported": 14
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "sccn/eeglab",
+      "runtime_seconds": 10.294,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 6575890,
+      "source_url": "https://github.com/sccn/eeglab"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 6,
+        "partial": 3,
+        "skipped": 8
+      },
+      "commit_sha": "7aa6af622f3f95db0802c14ab07bc52b03b50dad",
+      "discovery_complete": true,
+      "domain": "MEG/EEG research",
+      "files_scanned": 5851,
+      "finding_count_by_rule": {
+        "FUSE001": 4
+      },
+      "finding_count_total": 4,
+      "fuse_ambiguous_m_extension_count": 5335,
+      "fuse_language_inventory": {
+        "C": 207,
+        "C++": 66,
+        "C/C++": 123,
+        "Java": 39,
+        "MATLAB / Objective-C (ambiguous)": 5335,
+        "Python": 6
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "GPL-3.0",
+      "matlab_file_count": 5335,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 401,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4914,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 344,
+          "selected_inputs": 5335,
+          "unparseable": 3,
+          "unsupported": 74
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 451,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4864,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 394,
+          "selected_inputs": 5335,
+          "unparseable": 3,
+          "unsupported": 74
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "medium",
+        "primary_type": "software",
+        "subtype": "web-frontend"
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "fieldtrip/fieldtrip",
+      "runtime_seconds": 62.554,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 32736954,
+      "source_url": "https://github.com/fieldtrip/fieldtrip"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 2,
+        "partial": 3,
+        "skipped": 11
+      },
+      "commit_sha": "baac49f643db6b39e75307d3b21307b32b29a7a9",
+      "discovery_complete": true,
+      "domain": "machine learning",
+      "files_scanned": 180,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 180,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 180
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "MIT",
+      "matlab_file_count": 180,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 6,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 174,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 0,
+          "selected_inputs": 180,
+          "unparseable": 0,
+          "unsupported": 6
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 6,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 174,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 0,
+          "selected_inputs": 180,
+          "unparseable": 0,
+          "unsupported": 6
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "PRML/PRMLT",
+      "runtime_seconds": 1.839,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 140976,
+      "source_url": "https://github.com/PRML/PRMLT"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 2,
+        "partial": 3,
+        "skipped": 11
+      },
+      "commit_sha": "27bcf50697a0a8ec95fbe729b418d0fd72b66f3b",
+      "discovery_complete": true,
+      "domain": "trajectory optimization and simulation",
+      "files_scanned": 178,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 178,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 178
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "MIT",
+      "matlab_file_count": 178,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 5,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 173,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 1,
+          "selected_inputs": 178,
+          "unparseable": 0,
+          "unsupported": 4
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 5,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 173,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 1,
+          "selected_inputs": 178,
+          "unparseable": 0,
+          "unsupported": 4
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "MatthewPeterKelly/OptimTraj",
+      "runtime_seconds": 2.631,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 511425,
+      "source_url": "https://github.com/MatthewPeterKelly/OptimTraj"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 5,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "08457dad8dbfd27d47072e7587e395e62951950a",
+      "discovery_complete": true,
+      "domain": "materials science",
+      "files_scanned": 3514,
+      "finding_count_by_rule": {
+        "FUSE001": 1,
+        "FUSE004": 2
+      },
+      "finding_count_total": 3,
+      "fuse_ambiguous_m_extension_count": 3438,
+      "fuse_language_inventory": {
+        "C": 25,
+        "C++": 9,
+        "C/C++": 3,
+        "Java": 1,
+        "JavaScript": 1,
+        "MATLAB / Objective-C (ambiguous)": 3438,
+        "Python": 6
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "GPL-2.0",
+      "matlab_file_count": 3438,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 507,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 2911,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 209,
+          "selected_inputs": 3438,
+          "unparseable": 0,
+          "unsupported": 318
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 490,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 2928,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 192,
+          "selected_inputs": 3438,
+          "unparseable": 0,
+          "unsupported": 318
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "mtex-toolbox/mtex",
+      "runtime_seconds": 22.99,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 9702473,
+      "source_url": "https://github.com/mtex-toolbox/mtex"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 2,
+        "partial": 6,
+        "skipped": 9
+      },
+      "commit_sha": "fa4ff98c78a217d527ae0ec08ecd90c56f66809b",
+      "discovery_complete": true,
+      "domain": "reservoir simulation",
+      "files_scanned": 5024,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 4895,
+      "fuse_language_inventory": {
+        "C": 26,
+        "C++": 55,
+        "C/C++": 28,
+        "MATLAB / Objective-C (ambiguous)": 4895,
+        "Python": 8
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "GPL-3.0",
+      "matlab_file_count": 4895,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 436,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4438,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 101,
+          "selected_inputs": 4894,
+          "unparseable": 0,
+          "unsupported": 355
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 425,
+          "diagnostics_reported": 20,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 4449,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 90,
+          "selected_inputs": 4894,
+          "unparseable": 0,
+          "unsupported": 355
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "low",
+        "primary_type": "software",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "SINTEF-AppliedCompSci/MRST",
+      "runtime_seconds": 63.803,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 25355033,
+      "source_url": "https://github.com/SINTEF-AppliedCompSci/MRST"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 1,
+        "partial": 3,
+        "skipped": 12
+      },
+      "commit_sha": "df25e1837bc4019f2bbcd946bc49b0942827a847",
+      "discovery_complete": true,
+      "domain": "digital communications",
+      "files_scanned": 161,
+      "finding_count_by_rule": {},
+      "finding_count_total": 0,
+      "fuse_ambiguous_m_extension_count": 161,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 161
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "NOASSERTION",
+      "matlab_file_count": 161,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 2,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 159,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 2,
+          "selected_inputs": 161,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 2,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 159,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 2,
+          "selected_inputs": 161,
+          "unparseable": 0,
+          "unsupported": 0
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "unknown",
+        "primary_type": "unknown",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "LyricYang/MIMO_OFDM",
+      "runtime_seconds": 4.974,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 203782,
+      "source_url": "https://github.com/LyricYang/MIMO_OFDM"
+    },
+    {
+      "analyzer_status_counts": {
+        "completed": 4,
+        "partial": 3,
+        "skipped": 9
+      },
+      "commit_sha": "806c97d99f87f8a1e99a7c54e853c25c82aac301",
+      "discovery_complete": true,
+      "domain": "plotting and scientific visualization",
+      "files_scanned": 70,
+      "finding_count_by_rule": {
+        "FUSE001": 1
+      },
+      "finding_count_total": 1,
+      "fuse_ambiguous_m_extension_count": 65,
+      "fuse_language_inventory": {
+        "MATLAB / Objective-C (ambiguous)": 65
+      },
+      "fuse_version": "0.6.0",
+      "license_spdx": "BSD-2-Clause",
+      "matlab_file_count": 65,
+      "matlab_finding_count": 0,
+      "matlab_rule_results": {
+        "FUSE-MAT-001": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 6,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 59,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 6,
+          "selected_inputs": 65,
+          "unparseable": 0,
+          "unsupported": 0
+        },
+        "FUSE-MAT-002": {
+          "analyzer_status": "partial",
+          "diagnostics_omitted": 0,
+          "diagnostics_reported": 4,
+          "failed": 0,
+          "finding_count": 0,
+          "fully_parsed": 61,
+          "not_processed": 0,
+          "octave_path_diagnostics_observed": 0,
+          "partially_parsed": 4,
+          "selected_inputs": 65,
+          "unparseable": 0,
+          "unsupported": 0
+        }
+      },
+      "project_identity": {
+        "complete": true,
+        "confidence": "low",
+        "primary_type": "software",
+        "subtype": null
+      },
+      "report_json_valid": true,
+      "report_schema_version": "1.16",
+      "repository": "matlab2tikz/matlab2tikz",
+      "runtime_seconds": 3.726,
+      "scan_exit_code": 2,
+      "scan_outcome": "incomplete",
+      "source_bytes_read": 597514,
+      "source_url": "https://github.com/matlab2tikz/matlab2tikz"
+    }
+  ],
+  "scan_profile": {
+    "finding_review_status": "unadjudicated; no vulnerability claims",
+    "fuse_version": "0.6.0 development build from PR #47 head",
+    "git_history": "disabled",
+    "network": "disabled",
+    "reports_include_source_paths": false,
+    "sbom_vulnerability_firmware_ghidra": "disabled",
+    "target_code_execution": "none",
+    "third_party_code_execution": "none"
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "all_finding_counts_by_rule": {
+      "FUSE001": 6,
+      "FUSE004": 2
+    },
+    "claims": "Convenience sample and unadjudicated field signals; not a labeled accuracy or prevalence estimate.",
+    "files_scanned_total": 24067,
+    "finding_count_total": 8,
+    "incomplete_coverage_repositories": [
+      "petercorke/robotics-toolbox-matlab",
+      "meco-group/lc_toolbox",
+      "dipum/dipum-toolbox",
+      "chebfun/chebfun",
+      "yalmip/YALMIP",
+      "MATPOWER/matpower",
+      "CERN/TIGRE",
+      "sccn/eeglab",
+      "fieldtrip/fieldtrip",
+      "PRML/PRMLT",
+      "MatthewPeterKelly/OptimTraj",
+      "mtex-toolbox/mtex",
+      "SINTEF-AppliedCompSci/MRST",
+      "LyricYang/MIMO_OFDM",
+      "matlab2tikz/matlab2tikz"
+    ],
+    "matlab_files_in_git_trees": 23053,
+    "matlab_findings_by_rule": {
+      "FUSE-MAT-001": 0,
+      "FUSE-MAT-002": 0
+    },
+    "repositories_completed": 16,
+    "repositories_selected": 16,
+    "runtime_seconds": {
+      "median": 6.176,
+      "slowest": 63.803,
+      "slowest_repository": "SINTEF-AppliedCompSci/MRST"
+    },
+    "source_bytes_read_total": 117719108
+  }
+}

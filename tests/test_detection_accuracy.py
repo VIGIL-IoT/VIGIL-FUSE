@@ -7,6 +7,7 @@ import unittest
 
 from jsonschema import Draft202012Validator
 
+from vigil_fuse.attribution import REPORT_SCHEMA_VERSION
 from scripts.evaluate_detection_accuracy import evaluate, wilson, write_results
 from scripts.freeze_evaluation import freeze, verify
 
@@ -130,6 +131,7 @@ class AccuracyTests(unittest.TestCase):
 
     def test_freeze_is_repeatable_and_detects_changes(self):
         first = freeze()
+        self.assertEqual(REPORT_SCHEMA_VERSION, first["report_schema_version"])
         self.assertEqual(first, freeze())
         verify(first)
         first["detector_files"]["src/vigil_fuse/terminal.py"] = "0" * 64

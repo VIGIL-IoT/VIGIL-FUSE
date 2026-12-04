@@ -1,0 +1,114 @@
+schema_version = "1.0"
+pack_id = "vigil.esp-idf"
+pack_version = "0.1.0"
+name = "FUSE ESP-IDF security configuration"
+description = "Facts and same-file composites for a small set of ESP-IDF security settings."
+domain = "ESP-IDF"
+license = "LicenseRef-VIGIL-FUSE-Restricted-Use-1.2"
+maintainer = "Team VIGIL"
+publisher_category_claim = "fuse-official"
+references = [
+  "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig-reference.html",
+  "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html",
+  "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html",
+  "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html",
+]
+
+[[facts]]
+rule_id = "FACT-SECURE-BOOT"
+rule_version = "1.0.0"
+fact_type = "vigil.esp-idf.secure_boot.config_enabled"
+key = "CONFIG_SECURE_BOOT"
+paths = ["sdkconfig", "sdkconfig.defaults", "sdkconfig.defaults.*", "**/sdkconfig", "**/sdkconfig.defaults", "**/sdkconfig.defaults.*"]
+maturity = "VALIDATED_SYNTHETIC"
+description = "The selected Kconfig-style file explicitly enables the Secure Boot option."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/secure-boot-v2.html"]
+
+[[facts]]
+rule_id = "FACT-FLASH-ENCRYPTION"
+rule_version = "1.0.0"
+fact_type = "vigil.esp-idf.flash_encryption.config_enabled"
+key = "CONFIG_SECURE_FLASH_ENC_ENABLED"
+paths = ["sdkconfig", "sdkconfig.defaults", "sdkconfig.defaults.*", "**/sdkconfig", "**/sdkconfig.defaults", "**/sdkconfig.defaults.*"]
+maturity = "VALIDATED_SYNTHETIC"
+description = "The selected Kconfig-style file explicitly enables flash encryption on boot."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html"]
+
+[[facts]]
+rule_id = "FACT-FLASH-ENCRYPTION-DEVELOPMENT-MODE"
+rule_version = "1.0.0"
+fact_type = "vigil.esp-idf.flash_encryption.development_mode"
+key = "CONFIG_SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT"
+paths = ["sdkconfig", "sdkconfig.defaults", "sdkconfig.defaults.*", "**/sdkconfig", "**/sdkconfig.defaults", "**/sdkconfig.defaults.*"]
+maturity = "VALIDATED_SYNTHETIC"
+description = "The selected Kconfig-style file explicitly selects flash-encryption development mode."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html"]
+
+[[facts]]
+rule_id = "FACT-JTAG-ALLOWED"
+rule_version = "1.0.0"
+fact_type = "vigil.esp-idf.debug.jtag_allowed"
+key = "CONFIG_SECURE_BOOT_ALLOW_JTAG"
+paths = ["sdkconfig", "sdkconfig.defaults", "sdkconfig.defaults.*", "**/sdkconfig", "**/sdkconfig.defaults", "**/sdkconfig.defaults.*"]
+maturity = "VALIDATED_SYNTHETIC"
+description = "The selected Kconfig-style file explicitly allows JTAG in a secure-boot or flash-encryption configuration."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig-reference.html"]
+
+[[facts]]
+rule_id = "FACT-TLS-SKIP-VERIFY-DEFAULT"
+rule_version = "1.0.0"
+fact_type = "vigil.esp-idf.tls.skip_server_certificate_verify_default"
+key = "CONFIG_ESP_TLS_SKIP_SERVER_CERT_VERIFY"
+paths = ["sdkconfig", "sdkconfig.defaults", "sdkconfig.defaults.*", "**/sdkconfig", "**/sdkconfig.defaults", "**/sdkconfig.defaults.*"]
+maturity = "VALIDATED_SYNTHETIC"
+description = "The selected Kconfig-style file enables the ESP-TLS default that may skip server certificate verification when a client supplies no other verification method."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html"]
+
+[[facts]]
+rule_id = "FACT-TLS-INSECURE-OPTIONS"
+rule_version = "1.0.0"
+fact_type = "vigil.esp-idf.tls.insecure_options_enabled"
+key = "CONFIG_ESP_TLS_INSECURE"
+paths = ["sdkconfig", "sdkconfig.defaults", "sdkconfig.defaults.*", "**/sdkconfig", "**/sdkconfig.defaults", "**/sdkconfig.defaults.*"]
+maturity = "VALIDATED_SYNTHETIC"
+description = "The selected Kconfig-style file enables ESP-TLS potentially insecure options."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig-reference.html"]
+
+[[composites]]
+rule_id = "ESP-JTAG-WITH-SECURITY"
+rule_version = "1.0.0"
+title = "ESP-IDF configuration allows JTAG with a security feature enabled"
+description = "The same Kconfig-style file explicitly allows JTAG and enables Secure Boot or flash encryption. Espressif documents that this debug option negates all flash-encryption protections and some Secure Boot protections. This describes selected configuration intent only; it does not prove that the setting is active in the deployed image or that JTAG is physically accessible."
+severity = "medium"
+confidence = "high"
+category = "embedded-security-configuration"
+potential_impact = "If this configuration is selected for a deployed device, leaving JTAG enabled can weaken the configured flash-encryption or Secure Boot protections."
+remediation = "Unset CONFIG_SECURE_BOOT_ALLOW_JTAG for production configurations, then verify the selected build configuration and device eFuse state through the approved provisioning process."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig-reference.html", "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/security-features-enablement-workflows.html"]
+maturity = "VALIDATED_SYNTHETIC"
+scope = "same_file"
+expression = { all_of = [
+  { fact_type = "vigil.esp-idf.debug.jtag_allowed", state = "true" },
+  { any_of = [
+    { fact_type = "vigil.esp-idf.secure_boot.config_enabled", state = "true" },
+    { fact_type = "vigil.esp-idf.flash_encryption.config_enabled", state = "true" },
+  ] },
+] }
+
+[[composites]]
+rule_id = "ESP-FLASH-ENCRYPTION-DEVELOPMENT-MODE"
+rule_version = "1.0.0"
+title = "ESP-IDF configures flash encryption in development mode"
+description = "The same Kconfig-style file explicitly enables flash encryption and its development mode. Espressif describes development mode as insecure because ROM download mode can perform flash-encryption operations. This is configuration evidence only; it does not establish that a device has encrypted flash or that release-mode eFuses are burned."
+severity = "medium"
+confidence = "high"
+category = "embedded-security-configuration"
+potential_impact = "If this configuration is used for production provisioning, development mode can leave flash-encryption operations available through ROM download mode."
+remediation = "Select flash-encryption release mode for production provisioning and follow the target-specific Espressif enablement workflow. Verify the resulting device eFuse state independently."
+references = ["https://docs.espressif.com/projects/esp-idf/en/stable/esp32/security/flash-encryption.html"]
+maturity = "VALIDATED_SYNTHETIC"
+scope = "same_file"
+expression = { all_of = [
+  { fact_type = "vigil.esp-idf.flash_encryption.config_enabled", state = "true" },
+  { fact_type = "vigil.esp-idf.flash_encryption.development_mode", state = "true" },
+] }

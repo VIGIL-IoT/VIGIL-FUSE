@@ -7,7 +7,15 @@ from dataclasses import dataclass
 from pathlib import PurePosixPath
 
 from ..model import Finding, SourceFile
-from .base import RuleDefinition, code_without_string_literals, is_test_path, iter_code_lines
+from ..parse_resilience import ParseResult
+from ..python_parser import parse_python_ast
+from .base import (
+    RuleDefinition,
+    RuleScanOutput,
+    code_without_string_literals,
+    is_test_path,
+    iter_code_lines,
+)
 
 _BYPASS_PATTERNS = (
     re.compile(r"(?i)\bverify\s*=\s*false\b"),
@@ -120,14 +128,7 @@ def _qualified_name(node: ast.expr) -> str:
     return ""
 
 
-def _python_tls_bypass_lines(source: SourceFile) -> set[int] | None:
-    if PurePosixPath(source.path.replace("\\", "/")).suffix.casefold() != ".py":
-        return None
-    try:
-        tree = ast.parse(source.text, filename=source.path)
-    except (SyntaxError, TypeError, ValueError, RecursionError):
-        return None
-
+def _python_tls_bypass_lines(tree: ast.Module) -> set[int]:
     lines: set[int] = set()
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
@@ -163,11 +164,17 @@ def _has_tls_context(source: SourceFile, line: str) -> bool:
     return bool(_TLS_CONTEXT.search(code))
 
 
-def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
+def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding] | RuleScanOutput:
     if is_test_path(source.path):
-        return
-    python_bypass_lines = _python_tls_bypass_lines(source)
+        return ()
+    parse_result: ParseResult[ast.Module] | None = None
+    python_bypass_lines: set[int] | None = None
+    if PurePosixPath(source.path.replace("\\", "/")).suffix.casefold() == ".py":
+        parse_result = parse_python_ast(source.text, source.path)
+        if parse_result.status == "full" and isinstance(parse_result.value, ast.Module):
+            python_bypass_lines = _python_tls_bypass_lines(parse_result.value)
     inactive_cpp_lines = _inactive_cpp_lines(source)
+    findings: list[Finding] = []
     for line_number, line in iter_code_lines(source.text, source.path):
         if line_number in inactive_cpp_lines:
             continue
@@ -182,8 +189,11 @@ def _scan(source: SourceFile, rule: RuleDefinition) -> Iterable[Finding]:
             ):
                 continue
             if match:
-                yield rule.finding(source, line_number, match.group(0))
+                findings.append(rule.finding(source, line_number, match.group(0)))
                 break
+    if parse_result is not None:
+        return RuleScanOutput(tuple(findings), parse_result)
+    return tuple(findings)
 
 
 RULE = RuleDefinition(
@@ -205,6 +215,11 @@ RULE = RuleDefinition(
         "anchor, and use a test-only override that cannot enter production builds."
     ),
     scanner=_scan,
+    parser_name="python-ast",
+    parse_prefilter=lambda source: (
+        PurePosixPath(source.path.replace("\\", "/")).suffix.casefold() == ".py"
+        and not is_test_path(source.path)
+    ),
     version="1.4.0",
     references=("https://cwe.mitre.org/data/definitions/295.html",),
     prefilter=_may_contain_tls_bypass,

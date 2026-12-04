@@ -14,6 +14,7 @@ from types import TracebackType
 from typing import Any, IO
 
 from .model import Finding, SourceFile
+from .parse_resilience import ParseResult
 
 DEFAULT_RULE_TIMEOUT_SECONDS = 2.0
 MIN_RULE_TIMEOUT_SECONDS = 0.1
@@ -38,6 +39,8 @@ def validate_rule_timeout(value: float) -> float:
 class RuleExecutionResult:
     findings: list[Finding] = field(default_factory=list)
     completed_rule_ids: set[str] = field(default_factory=set)
+    input_errors: dict[str, int] = field(default_factory=dict)
+    parse_results: dict[str, ParseResult[None]] = field(default_factory=dict)
     timed_out: dict[str, str] = field(default_factory=dict)
     failed: dict[str, str] = field(default_factory=dict)
     unfinished_rule_ids: set[str] = field(default_factory=set)
@@ -311,6 +314,11 @@ class IsolatedRuleExecutor:
                         if not isinstance(rows, list):
                             raise ValueError("invalid findings list")
                         parsed_findings = [_finding_from_dict(row) for row in rows]
+                        if "parse_result" in event:
+                            parse_result = ParseResult.from_report_dict(event.get("parse_result"))
+                            if parse_result is None:
+                                raise ValueError("invalid parse result")
+                            result.parse_results[current_rule] = parse_result
                         result.findings.extend(parsed_findings)
                     except (KeyError, TypeError, ValueError):
                         if current_rule is not None:
@@ -322,7 +330,7 @@ class IsolatedRuleExecutor:
                     result.completed_rule_ids.add(current_rule)
                     current_rule = None
                     continue
-                if event_type == "rule-error":
+                if event_type in {"rule-error", "rule-input-error"}:
                     rule_id = event.get("rule_id")
                     if current_rule is None or rule_id != current_rule:
                         unresolved = [item for item in pending if item not in handled]
@@ -335,10 +343,29 @@ class IsolatedRuleExecutor:
                         self._stop(force=True)
                         worker_failed = True
                         break
+                    if event_type == "rule-input-error":
+                        result.input_errors[current_rule] = (
+                            result.input_errors.get(current_rule, 0) + 1
+                        )
+                        if "parse_result" in event:
+                            parse_result = ParseResult.from_report_dict(event.get("parse_result"))
+                            if parse_result is None:
+                                result.failed[current_rule] = (
+                                    "rule worker returned an invalid parse result"
+                                )
+                            else:
+                                result.parse_results[current_rule] = parse_result
+                        handled.add(current_rule)
+                        current_rule = None
+                        continue
                     error_name = event.get("error")
                     result.failed[current_rule] = (
                         f"rule raised {error_name if isinstance(error_name, str) else 'an error'}"
                     )
+                    if "parse_result" in event:
+                        parse_result = ParseResult.from_report_dict(event.get("parse_result"))
+                        if parse_result is not None:
+                            result.parse_results[current_rule] = parse_result
                     handled.add(current_rule)
                     current_rule = None
                     continue

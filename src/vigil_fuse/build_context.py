@@ -7,16 +7,18 @@ import json
 import os
 import shlex
 from pathlib import Path
-from typing import Any
+from pathlib import PurePosixPath, PureWindowsPath
+from typing import Any, Literal
 
 from .model import (
     CompilationDatabaseInventory,
+    CompilationDatabaseSource,
     PlatformIOConfigArtifact,
     PlatformIOEnvironment,
     PlatformIOInventory,
 )
 from .path_safety import assert_no_path_aliases, resolve_inside_directory
-from .text_safety import safe_report_text
+from .text_safety import contains_unsafe_report_control, safe_report_text
 
 MAX_PLATFORMIO_BYTES = 2 * 1024 * 1024
 MAX_PLATFORMIO_CONFIG_FILES = 512
@@ -25,6 +27,118 @@ MAX_PLATFORMIO_INHERITANCE_DEPTH = 32
 MAX_PLATFORMIO_TOTAL_BYTES = 10 * 1024 * 1024
 MAX_COMPILATION_DATABASE_BYTES = 20 * 1024 * 1024
 MAX_COMPILATION_DATABASE_ENTRIES = 100_000
+MAX_COMPILATION_DATABASE_JSON_STRUCTURAL_TOKENS = 2_000_000
+MAX_COMPILATION_DATABASE_JSON_NESTING = 128
+MAX_COMPILATION_DATABASE_SOURCES = 10_000
+MAX_COMPILATION_DATABASE_PATH_LENGTH = 32_768
+MAX_COMPILATION_DATABASE_COMMAND_LENGTH = 64 * 1024
+MAX_COMPILATION_DATABASE_ARGUMENTS = 4_096
+MAX_COMPILATION_DATABASE_ARGUMENT_LENGTH = 8_192
+
+
+def _lexical_absolute_path(path: str | Path) -> str:
+    """Make a path absolute without resolving case or short-name aliases on Windows."""
+    supplied = os.fspath(path)
+    if os.name != "nt":
+        return os.path.abspath(supplied)
+
+    drive, tail = os.path.splitdrive(supplied)
+    if not drive:
+        supplied = os.path.join(os.getcwd(), supplied)
+    elif not tail.startswith(("\\", "/")):
+        current_directory = os.getcwd()
+        current_drive, _ = os.path.splitdrive(current_directory)
+        if drive.casefold() == current_drive.casefold():
+            supplied = os.path.join(current_directory, tail)
+        else:
+            return os.path.abspath(supplied)
+    return os.path.normpath(supplied)
+
+
+def _has_possible_windows_short_name_alias_shape(value: str) -> bool:
+    normalized_value = value.rstrip(". ")
+    if "~" not in normalized_value:
+        return False
+    last_dot = normalized_value.rfind(".")
+    stem = normalized_value[:last_dot] if last_dot > 0 else normalized_value
+    prefix, separator, suffix_number = stem.partition("~")
+    normalized_prefix = "".join(character for character in prefix if character.isalnum())
+    return bool(separator) and suffix_number.isdecimal() and 1 <= len(normalized_prefix) <= 6
+
+
+def _is_possible_windows_short_name_alias(alias: str, long_name: str) -> bool:
+    if not _has_possible_windows_short_name_alias_shape(alias):
+        return False
+    if alias != alias.rstrip(". "):
+        return True
+    alias_path = PureWindowsPath(alias)
+    long_path = PureWindowsPath(long_name)
+    prefix, separator, suffix_number = alias_path.stem.partition("~")
+    normalized_prefix = "".join(character for character in prefix if character.isalnum())
+    normalized_long_stem = "".join(character for character in long_path.stem if character.isalnum())
+    if (
+        not separator
+        or not suffix_number.isdecimal()
+        or not 1 <= len(normalized_prefix) <= 6
+        or not normalized_long_stem
+        or not normalized_long_stem.casefold().startswith(normalized_prefix.casefold())
+    ):
+        return False
+    alias_suffix = alias_path.suffix.lstrip(".")
+    long_suffix = long_path.suffix.lstrip(".")
+    return not alias_suffix or long_suffix.casefold().startswith(alias_suffix.casefold())
+
+
+def _has_possible_windows_short_name_root_alias(
+    root_parts: tuple[str, ...], source_parts: tuple[str, ...]
+) -> bool:
+    if len(source_parts) < len(root_parts):
+        return False
+    found_alias = False
+    for root_part, source_part in zip(root_parts, source_parts):
+        if root_part.casefold() == source_part.casefold():
+            continue
+        if _is_possible_windows_short_name_alias(root_part, source_part) or (
+            _is_possible_windows_short_name_alias(source_part, root_part)
+        ):
+            found_alias = True
+            continue
+        return False
+    return found_alias
+
+
+def _has_possible_windows_short_name_relative_alias(
+    root_parts: tuple[str, ...], source_parts: tuple[str, ...]
+) -> bool:
+    return any(
+        _is_possible_windows_short_name_alias(part, part)
+        for part in source_parts[len(root_parts) :]
+        if _has_possible_windows_short_name_alias_shape(part)
+    )
+
+
+def _normalize_windows_path_namespace(value: str) -> tuple[str, bool]:
+    """Normalize common extended paths; flag other device namespaces as ambiguous."""
+    extended_unc_prefix = "\\\\?\\UNC\\"
+    extended_prefix = "\\\\?\\"
+    if value.casefold().startswith(extended_unc_prefix.casefold()):
+        return "\\\\" + value[len(extended_unc_prefix) :], False
+    if value.startswith(extended_prefix):
+        remainder = value[len(extended_prefix) :]
+        remainder_path = PureWindowsPath(remainder)
+        if remainder_path.drive and remainder_path.is_absolute():
+            return remainder, False
+        return value, True
+    if value.startswith("\\\\.\\") or value.startswith("\\??\\"):
+        return value, True
+    return value, False
+
+
+def _has_windows_trailing_dot_or_space_component(value: str | Path) -> bool:
+    path = PureWindowsPath(value)
+    return any(
+        part not in {path.anchor, ".", ".."} and part.endswith((".", " ")) for part in path.parts
+    )
 
 
 def _select_project_file(root: Path, supplied: str | Path, option: str) -> tuple[Path, str]:
@@ -344,13 +458,23 @@ def inspect_platformio(
         merged_sections.get("platformio", {}).get("default_envs", "")
     )
     available_names = {item.name for item in environments}
+    selection_source: Literal[
+        "not-requested",
+        "explicit",
+        "declared-default",
+        "single-declared-environment",
+        "ambiguous",
+        "none",
+    ]
     if selected_environments:
         unknown = set(selected_environments) - available_names
         if unknown:
             raise ValueError("Unknown PlatformIO environment(s): " + ", ".join(sorted(unknown)))
         selected = tuple(name for name in selected_environments if name in available_names)
+        selection_source = "explicit"
     elif default_environments:
         selected = tuple(name for name in default_environments if name in available_names)
+        selection_source = "declared-default"
         missing_defaults = set(default_environments) - available_names
         if missing_defaults:
             limitations.append(
@@ -358,8 +482,18 @@ def inspect_platformio(
                 + ", ".join(sorted(missing_defaults))
                 + "."
             )
+    elif len(environments) == 1:
+        selected = (environments[0].name,)
+        selection_source = "single-declared-environment"
+    elif len(environments) > 1:
+        selected = ()
+        selection_source = "ambiguous"
+        limitations.append(
+            "Multiple PlatformIO environments are declared without a default or explicit selection; no environment was selected."
+        )
     else:
-        selected = tuple(item.name for item in environments)
+        selected = ()
+        selection_source = "none"
 
     if not environments:
         limitations.append("No [env:name] sections were found; no environment matrix was inferred.")
@@ -374,6 +508,7 @@ def inspect_platformio(
         selected_environments=tuple(
             safe_report_text(name, limit=240) or "unnamed" for name in selected
         ),
+        selection_source=selection_source,
         environments=tuple(environments),
         configurations=config_artifacts,
         limitations=tuple(dict.fromkeys(limitations)),
@@ -399,27 +534,193 @@ def _compiler_family(command: list[str]) -> str:
 
 def _entry_command(entry: dict[str, Any]) -> list[str]:
     arguments = entry.get("arguments")
-    if (
-        isinstance(arguments, list)
-        and arguments
-        and all(isinstance(item, str) for item in arguments)
-    ):
-        return arguments
+    if "arguments" in entry:
+        if (
+            isinstance(arguments, list)
+            and 0 < len(arguments) <= MAX_COMPILATION_DATABASE_ARGUMENTS
+            and all(
+                isinstance(item, str)
+                and len(item) <= MAX_COMPILATION_DATABASE_ARGUMENT_LENGTH
+                and "\x00" not in item
+                for item in arguments
+            )
+            and arguments[0]
+        ):
+            return arguments
+        return []
     command = entry.get("command")
-    if isinstance(command, str) and command:
+    if (
+        isinstance(command, str)
+        and command
+        and len(command) <= MAX_COMPILATION_DATABASE_COMMAND_LENGTH
+        and "\x00" not in command
+    ):
         try:
-            return shlex.split(command, posix=os.name != "nt")
+            parsed = shlex.split(command, posix=os.name != "nt")
         except ValueError:
             return []
+        if (
+            parsed
+            and len(parsed) <= MAX_COMPILATION_DATABASE_ARGUMENTS
+            and all(len(item) <= MAX_COMPILATION_DATABASE_ARGUMENT_LENGTH for item in parsed)
+        ):
+            return parsed
     return []
 
 
-def _is_within(path: Path, root: Path) -> bool:
-    try:
-        path.relative_to(root)
-        return True
-    except ValueError:
-        return False
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Compilation database contains a duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+class _CompilationDatabaseStructureLimitError(ValueError):
+    pass
+
+
+def _preflight_compilation_database_json(data: str) -> None:
+    """Bound JSON structure and nesting before decoding an attacker-controlled object graph."""
+    in_string = False
+    escaped = False
+    depth = 0
+    structural_tokens = 0
+    for character in data:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+            continue
+        if character == '"':
+            in_string = True
+            continue
+        if character in "[{":
+            depth += 1
+            if depth > MAX_COMPILATION_DATABASE_JSON_NESTING:
+                raise _CompilationDatabaseStructureLimitError(
+                    "Compilation database JSON nesting exceeds the depth limit."
+                )
+        elif character in "]}":
+            depth -= 1
+            if depth < 0:
+                return
+        if character in "[]{},:":
+            structural_tokens += 1
+            if structural_tokens > MAX_COMPILATION_DATABASE_JSON_STRUCTURAL_TOKENS:
+                raise _CompilationDatabaseStructureLimitError(
+                    "Compilation database JSON exceeds the structural token limit."
+                )
+
+
+def _compilation_context_id(path: str, digest: str, path_case_sensitive: bool | None) -> str:
+    identity = f"compile-database\0{path}\0{digest}\0{path_case_sensitive}"
+    return hashlib.sha256(identity.encode("utf-8")).hexdigest()
+
+
+def _metadata_source_path(
+    root_path: Path,
+    database_path: Path,
+    directory_value: str,
+    source_name: str,
+) -> tuple[str | None, bool, bool]:
+    """Return a lexical project-relative path, in-target state, and path ambiguity."""
+    if any(
+        len(value) > MAX_COMPILATION_DATABASE_PATH_LENGTH or contains_unsafe_report_control(value)
+        for value in (directory_value, source_name)
+    ):
+        raise ValueError("Compilation database path field is invalid or too long")
+    if os.name == "nt":
+        normalized_root, root_namespace_ambiguous = _normalize_windows_path_namespace(
+            str(root_path)
+        )
+        directory_value, directory_namespace_ambiguous = _normalize_windows_path_namespace(
+            directory_value
+        )
+        source_name, source_namespace_ambiguous = _normalize_windows_path_namespace(source_name)
+        if root_namespace_ambiguous or directory_namespace_ambiguous or source_namespace_ambiguous:
+            return None, False, True
+        root_path = Path(normalized_root)
+    if os.name != "nt":
+        if any(
+            PureWindowsPath(value).drive or PureWindowsPath(value).is_absolute()
+            for value in (directory_value, source_name)
+        ):
+            raise ValueError("Compilation database contains a foreign Windows path")
+    else:
+        windows_paths = tuple(PureWindowsPath(value) for value in (directory_value, source_name))
+        if any(path.root and not path.drive for path in windows_paths):
+            raise ValueError("Compilation database contains a drive-less rooted Windows path")
+        if any(path.drive and not path.is_absolute() for path in windows_paths):
+            raise ValueError("Compilation database contains an ambiguous drive-relative path")
+        if any(
+            PurePosixPath(value).is_absolute() and not windows_path.drive
+            for value, windows_path in zip(
+                (directory_value, source_name), windows_paths, strict=True
+            )
+        ):
+            raise ValueError("Compilation database contains a foreign POSIX absolute path")
+
+    directory = (
+        directory_value
+        if os.path.isabs(directory_value)
+        else os.path.join(str(database_path.parent), directory_value)
+    )
+    source = source_name if os.path.isabs(source_name) else os.path.join(directory, source_name)
+    if os.name == "nt" and (
+        _has_windows_trailing_dot_or_space_component(root_path)
+        or _has_windows_trailing_dot_or_space_component(source)
+    ):
+        return None, False, True
+    if os.name == "nt":
+        root_windows_path = PureWindowsPath(root_path)
+        source_windows_path = PureWindowsPath(source)
+        # A different drive spelling may be a SUBST or mapped-network alias.
+        if root_windows_path.drive.casefold() != source_windows_path.drive.casefold():
+            return None, False, True
+    root_absolute = _lexical_absolute_path(root_path)
+    source_absolute = _lexical_absolute_path(source)
+    normalized_root = os.path.normpath(root_absolute)
+    normalized_source = os.path.normpath(source_absolute)
+    root_parts = Path(normalized_root).parts
+    source_parts = Path(normalized_source).parts
+    shares_root_prefix = (
+        len(source_parts) >= len(root_parts) and source_parts[: len(root_parts)] == root_parts
+    )
+    casefold_root_parts = tuple(part.casefold() for part in root_parts)
+    casefold_source_parts = tuple(part.casefold() for part in source_parts)
+    case_only_root_alias = (
+        not shares_root_prefix
+        and len(source_parts) >= len(root_parts)
+        and casefold_source_parts[: len(casefold_root_parts)] == casefold_root_parts
+    )
+    short_name_path_alias = os.name == "nt" and (
+        (
+            not shares_root_prefix
+            and _has_possible_windows_short_name_root_alias(root_parts, source_parts)
+        )
+        or (
+            shares_root_prefix
+            and _has_possible_windows_short_name_relative_alias(root_parts, source_parts)
+        )
+    )
+    in_target = shares_root_prefix
+    if not in_target:
+        return None, False, case_only_root_alias or short_name_path_alias
+    relative_path = Path(*source_parts[len(root_parts) :]).as_posix()
+    if (
+        relative_path in {"", "."}
+        or relative_path.startswith("../")
+        or PureWindowsPath(relative_path).is_absolute()
+    ):
+        raise ValueError("Compilation database source path could not be normalized")
+    if len(relative_path) > MAX_COMPILATION_DATABASE_PATH_LENGTH:
+        raise ValueError("Compilation database relative source path exceeds the path length limit")
+    return relative_path, True, short_name_path_alias
 
 
 def inspect_compilation_database(
@@ -431,39 +732,70 @@ def inspect_compilation_database(
     if not root.is_dir():
         return CompilationDatabaseInventory()
     supplied = database_path if database_path is not None else Path("compile_commands.json")
-    candidate = Path(supplied).expanduser()
+    candidate = Path(supplied)
     if not candidate.is_absolute():
         candidate = root / candidate
     if database_path is None and not candidate.exists() and not candidate.is_symlink():
         return CompilationDatabaseInventory()
 
     path, display = _select_project_file(root, supplied, "--compile-commands")
+    selection_source: Literal["explicit", "conventional-default"] = (
+        "explicit" if database_path is not None else "conventional-default"
+    )
+    path_case_sensitive = None
     try:
         data = _read_bounded(
             path,
             MAX_COMPILATION_DATABASE_BYTES,
             "Compilation database",
         )
-        document = json.loads(data)
-    except (ValueError, json.JSONDecodeError, UnicodeDecodeError, RecursionError):
+        text = data.decode("utf-8-sig")
+        _preflight_compilation_database_json(text)
+        document = json.loads(text, object_pairs_hook=_reject_duplicate_json_keys)
+    except _CompilationDatabaseStructureLimitError as error:
+        digest = hashlib.sha256(data).hexdigest() if "data" in locals() else None
         return CompilationDatabaseInventory(
             status="invalid",
             path=display,
-            sha256=hashlib.sha256(data).hexdigest() if "data" in locals() else None,
+            context_id=(
+                _compilation_context_id(display, digest, path_case_sensitive) if digest else None
+            ),
+            selection_source=selection_source,
+            path_case_sensitive=path_case_sensitive,
+            sha256=digest,
+            byte_size=len(data) if "data" in locals() else 0,
+            limitations=(str(error),),
+        )
+    except (ValueError, json.JSONDecodeError, UnicodeDecodeError, RecursionError):
+        digest = hashlib.sha256(data).hexdigest() if "data" in locals() else None
+        return CompilationDatabaseInventory(
+            status="invalid",
+            path=display,
+            context_id=(
+                _compilation_context_id(display, digest, path_case_sensitive) if digest else None
+            ),
+            selection_source=selection_source,
+            path_case_sensitive=path_case_sensitive,
+            sha256=digest,
             byte_size=len(data) if "data" in locals() else 0,
             limitations=("Compilation database is not valid bounded UTF-8 JSON.",),
         )
 
     if not isinstance(document, list):
+        digest = hashlib.sha256(data).hexdigest()
         return CompilationDatabaseInventory(
             status="invalid",
             path=display,
-            sha256=hashlib.sha256(data).hexdigest(),
+            context_id=_compilation_context_id(display, digest, path_case_sensitive),
+            selection_source=selection_source,
+            path_case_sensitive=path_case_sensitive,
+            sha256=digest,
             byte_size=len(data),
             limitations=("Compilation database root must be an array.",),
         )
     assert_no_path_aliases(root)
-    root_path = root.resolve(strict=True)
+    root_path = Path(_lexical_absolute_path(root))
+    lexical_database_path = root_path / Path(display)
     if len(document) > MAX_COMPILATION_DATABASE_ENTRIES:
         document = document[:MAX_COMPILATION_DATABASE_ENTRIES]
         entry_truncated = True
@@ -472,9 +804,11 @@ def inspect_compilation_database(
 
     families: dict[str, int] = {}
     units: set[str] = set()
+    source_entries: dict[str, CompilationDatabaseSource] = {}
     in_target = 0
     external = 0
     malformed = 0
+    path_ambiguous_entries = 0
     for entry in document:
         if not isinstance(entry, dict):
             malformed += 1
@@ -494,21 +828,35 @@ def inspect_compilation_database(
             continue
         family = _compiler_family(command)
         families[family] = families.get(family, 0) + 1
-        directory = Path(directory_value).expanduser()
-        if not directory.is_absolute():
-            directory = path.parent / directory
-        source = Path(source_name).expanduser()
-        if not source.is_absolute():
-            source = directory / source
         try:
-            resolved_source = source.resolve(strict=False)
-        except OSError:
+            relative_source, is_in_target, path_ambiguous = _metadata_source_path(
+                root_path, lexical_database_path, directory_value, source_name
+            )
+        except (OSError, ValueError, UnicodeError):
             malformed += 1
             continue
-        key = os.path.normcase(str(resolved_source))
+        raw_directory = (
+            directory_value
+            if os.path.isabs(directory_value)
+            else os.path.join(str(path.parent), directory_value)
+        )
+        raw_source = (
+            source_name if os.path.isabs(source_name) else os.path.join(raw_directory, source_name)
+        )
+        key = _lexical_absolute_path(raw_source)
         units.add(key)
-        if _is_within(resolved_source, root_path):
+        if path_ambiguous:
+            path_ambiguous_entries += 1
+            continue
+        if is_in_target:
             in_target += 1
+            if relative_source is not None:
+                source_key = relative_source
+                existing = source_entries.get(source_key)
+                source_entries[source_key] = CompilationDatabaseSource(
+                    path=relative_source,
+                    entry_count=existing.entry_count + 1 if existing else 1,
+                )
         else:
             external += 1
 
@@ -521,10 +869,34 @@ def inspect_compilation_database(
         )
     if not document:
         limitations.append("Compilation database contains no entries.")
+    ordered_sources = sorted(
+        source_entries.values(), key=lambda item: (item.path.casefold(), item.path)
+    )
+    omitted_source_count = max(0, len(ordered_sources) - MAX_COMPILATION_DATABASE_SOURCES)
+    if omitted_source_count:
+        limitations.append(
+            f"Source membership exceeded the {MAX_COMPILATION_DATABASE_SOURCES}-source output limit; the list is truncated."
+        )
+    if path_ambiguous_entries:
+        limitations.append(
+            f"{path_ambiguous_entries} compilation database source path(s) have ambiguous filesystem identity, including case, Windows short-name, trailing-dot/space, drive/UNC, or unsupported device-namespace spellings; membership is unknown and the unique translation-unit count may include aliases separately."
+        )
+    sources = tuple(ordered_sources[:MAX_COMPILATION_DATABASE_SOURCES])
+    source_membership_complete = not (
+        malformed
+        or entry_truncated
+        or omitted_source_count
+        or path_ambiguous_entries
+        or not document
+    )
+    digest = hashlib.sha256(data).hexdigest()
     return CompilationDatabaseInventory(
         status="partial" if limitations else "indexed",
         path=display,
-        sha256=hashlib.sha256(data).hexdigest(),
+        context_id=_compilation_context_id(display, digest, path_case_sensitive),
+        selection_source=selection_source,
+        path_case_sensitive=path_case_sensitive,
+        sha256=digest,
         byte_size=len(data),
         entry_count=len(document),
         unique_translation_units=len(units),
@@ -532,5 +904,8 @@ def inspect_compilation_database(
         external_source_count=external,
         compiler_families=dict(sorted(families.items())),
         malformed_entries=malformed,
+        sources=sources,
+        omitted_source_count=omitted_source_count,
+        source_membership_complete=source_membership_complete,
         limitations=tuple(limitations),
     )

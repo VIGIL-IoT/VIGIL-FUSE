@@ -40,6 +40,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
             "started_at": result.started_at,
             "completed_at": result.completed_at,
             "input_manifest_sha256": result.input_manifest_sha256,
+            "rule_packs": [item.to_dict() for item in result.rule_packs],
         },
         "summary": {
             "files_discovered": result.files_discovered,
@@ -84,6 +85,11 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                     "detail": item.detail,
                     "findings": item.findings,
                     "configuration_sha256": item.configuration_sha256,
+                    **(
+                        {"parse_coverage": item.parse_coverage.to_report_dict()}
+                        if item.parse_coverage is not None
+                        else {}
+                    ),
                 }
                 for item in result.analyzers
             ],
@@ -91,6 +97,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
         "project_identity": result.project_identity.to_report_dict(),
         "project_inventory": result.project_identity.inventory,
         "software_security": software_summary(result),
+        "facts": [fact.to_dict() for fact in result.facts],
         "hardware_inventory": {
             "scope": result.hardware_inventory.scope,
             "complete": result.hardware_inventory.complete,
@@ -170,6 +177,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                 "byte_size": result.platformio_inventory.byte_size,
                 "default_environments": list(result.platformio_inventory.default_environments),
                 "selected_environments": list(result.platformio_inventory.selected_environments),
+                "selection_source": result.platformio_inventory.selection_source,
                 "environments": [
                     {
                         "name": item.name,
@@ -194,6 +202,9 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
             "compilation_database": {
                 "status": result.compilation_database.status,
                 "path": result.compilation_database.path,
+                "context_id": result.compilation_database.context_id,
+                "selection_source": result.compilation_database.selection_source,
+                "path_case_sensitive": result.compilation_database.path_case_sensitive,
                 "sha256": result.compilation_database.sha256,
                 "byte_size": result.compilation_database.byte_size,
                 "entry_count": result.compilation_database.entry_count,
@@ -202,6 +213,12 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                 "external_source_count": result.compilation_database.external_source_count,
                 "compiler_families": result.compilation_database.compiler_families,
                 "malformed_entries": result.compilation_database.malformed_entries,
+                "sources": [
+                    {"path": item.path, "entry_count": item.entry_count}
+                    for item in result.compilation_database.sources
+                ],
+                "omitted_source_count": result.compilation_database.omitted_source_count,
+                "source_membership_complete": result.compilation_database.source_membership_complete,
                 "limitations": list(result.compilation_database.limitations),
             },
         },
@@ -590,10 +607,28 @@ def _to_text(result: ScanResult) -> str:
         )
     if result.analyzers:
         lines.append("Analyzers:")
-        lines.extend(
-            f"  {item.name}: {item.status}" + (f" ({item.detail})" if item.detail else "")
-            for item in result.analyzers
-        )
+        for analyzer_status in result.analyzers:
+            lines.append(
+                f"  {analyzer_status.name}: {analyzer_status.status}"
+                + (f" ({analyzer_status.detail})" if analyzer_status.detail else "")
+            )
+            if analyzer_status.parse_coverage is not None:
+                coverage = analyzer_status.parse_coverage
+                lines.append(
+                    f"    {coverage.parser}: full={coverage.fully_parsed_files}, "
+                    f"partial={coverage.partially_parsed_files}, "
+                    f"unparseable={coverage.unparseable_files}, "
+                    f"unsupported={coverage.unsupported_files}, "
+                    f"failed={coverage.failed_files}, "
+                    f"not_processed={coverage.not_processed_files}"
+                )
+                lines.extend(
+                    f"    Parse diagnostic: {diagnostic.path}: {diagnostic.reason}"
+                    + (f" at line {diagnostic.line}" if diagnostic.line is not None else "")
+                    for diagnostic in coverage.diagnostics
+                )
+                if coverage.diagnostics_omitted:
+                    lines.append(f"    {coverage.diagnostics_omitted} parse diagnostic(s) omitted")
     if result.artifacts:
         lines.append("Artifacts:")
         lines.extend(f"  {artifact.path} [{artifact.media_type}]" for artifact in result.artifacts)

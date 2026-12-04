@@ -1,0 +1,99 @@
+{
+  "schema_version": "vigil_fuse_rc1_candidate_postfix_differential_v1",
+  "comparison_type": "immutable RC1 versus PR30 candidate 755c01a12f985b6b7cb6d3a19248647bc9581d09 on original frozen 50 repositories",
+  "status": "COMPLETE",
+  "claim_boundary": "Purposive static repository signals only. The cohort is not independently adjudicated and supports no field accuracy or vulnerability prevalence claim.",
+  "builds": {
+    "RC1": {
+      "version": "0.6.0rc1",
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+      "distribution": "public PyPI immutable wheel"
+    },
+    "PR30_CANDIDATE": {
+      "version": "0.6.0rc1",
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+      "distribution": "unpublished local wheel built from exact PR head"
+    }
+  },
+  "cohort": {
+    "manifest": "campaign-manifest.json",
+    "target_repositories": 50,
+    "compared_repositories": 50,
+    "all_pinned_target_shas_match": true,
+    "RC1_status_counts": {
+      "COMPLETED": 44,
+      "COMPLETED_PARTIAL": 6
+    },
+    "candidate_status_counts": {
+      "COMPLETED": 45,
+      "COMPLETED_PARTIAL": 5
+    },
+    "report_validity_failures": 0
+  },
+  "totals": {
+    "baseline_findings": 507,
+    "candidate_findings": 574,
+    "retained": 507,
+    "added": 67,
+    "removed": 0,
+    "changed": 0,
+    "added_by_rule": {
+      "FUSE-GHA-003": 1,
+      "FUSE-SW001": 24,
+      "FUSE-SW003": 1,
+      "FUSE001": 41
+    },
+    "affected_repositories": [
+      {
+        "repository_id": "riot",
+        "added": 3,
+        "removed": 0,
+        "changed": 0,
+        "added_by_rule": {
+          "FUSE001": 3
+        }
+      },
+      {
+        "repository_id": "bandit",
+        "added": 25,
+        "removed": 0,
+        "changed": 0,
+        "added_by_rule": {
+          "FUSE-SW001": 24,
+          "FUSE-SW003": 1
+        }
+      },
+      {
+        "repository_id": "esphome",
+        "added": 39,
+        "removed": 0,
+        "changed": 0,
+        "added_by_rule": {
+          "FUSE-GHA-003": 1,
+          "FUSE001": 38
+        }
+      }
+    ]
+  },
+  "candidate_vs_prepostfix": {
+    "older_candidate_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+    "older_candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+    "newer_candidate_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "newer_candidate_wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+    "added": 6,
+    "removed": 0,
+    "changed": 0,
+    "added_by_rule": {
+      "FUSE001": 5,
+      "FUSE-GHA-003": 1
+    },
+    "coverage_delta": "ESPHome moved from partial to complete; its four fixture-context FUSE001 additions and one RIOT FUSE001 addition followed broader scanned-file coverage. The FUSE-GHA-003 addition is the named-step checkout detector fix.",
+    "classification": "EXPECTED_COVERAGE_CHANGE_AND_EXPECTED_RECOVERY"
+  },
+  "interpretation": "All RC1 finding identities and common finding fields were retained. No unexplained removal, changed finding, or report validity failure was observed. The cohort remains unadjudicated."
+}

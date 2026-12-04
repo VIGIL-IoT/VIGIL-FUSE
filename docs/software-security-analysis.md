@@ -1,8 +1,10 @@
 # Software security analysis
 
-Schema 1.15 retains canonical bounded domain scores in `project_identity.domains` and separate categorical labels in `classifications`. `project_inventory` records bounded filename-derived language and dependency-manifest counts, provenance, completeness, and limitations. It does not resolve dependencies or execute builds. Canonical identity uses at most 16 selected manifests, 256 KiB per file and 1 MiB in aggregate. Incomplete observations stay explicit.
+Schema 1.18 retains canonical bounded domain scores in `project_identity.domains` and separate categorical labels in `classifications`. It reports bounded per-analyzer parser coverage where a semantic analyzer exposes file-level parse outcomes, selected declarative rule-pack provenance, deterministic configuration facts, and bounded translation-unit membership from a passive compilation database. `project_inventory` records bounded filename-derived language and dependency-manifest counts, provenance, completeness, and limitations. It does not resolve dependencies or execute builds. Canonical identity uses at most 16 selected manifests, 256 KiB per file and 1 MiB in aggregate. Incomplete observations stay explicit.
 
 Native checks report Python subprocess `shell=True`, imported PyYAML `unsafe_load`, imported `builtins.eval`/`exec`, and explicit Dockerfile `:latest` tags. These AST-aware Python and bounded Dockerfile checks are candidates, without taint or runtime validation.
+
+Python syntax failures are reported as partial parser coverage for affected AST rules, while independent checks continue where their existing scope applies. See [parser resilience](parser-resilience.md) for per-language parser boundaries and report semantics.
 
 ## Semgrep (experimental)
 
@@ -33,6 +35,14 @@ FUSE assigns possible correlation groups when software-source observations from 
 Software summaries expose per-lane statuses and leave unrequested analyzers skipped. Shared secret and workflow observations remain separate from software-specific finding counts. Semgrep and CodeQL record the SHA-256 of the selected local rule or query file, checked before and after execution; referenced files and a CodeQL database are not fully identified by that digest. These observations do not establish a complete configuration or immutable inputs.
 
 `--trivy-secrets --analyzer-sandbox docker --sandbox-image trivy=IMAGE@sha256:DIGEST` opts into a Trivy filesystem secret scan. It requires the locally available digest-pinned image, scans a read-only target with Docker networking disabled, and explicitly disables Trivy's working-directory config, ignore, and secret-config files so target-controlled rules cannot suppress or change findings. The output is parsed with size and path bounds; match text and source snippets are discarded before report persistence. Coverage is partial because Trivy's JSON secret report contains findings only and cannot prove which files were scanned. The lane is incompatible with FUSE path filters. See Trivy's [secret scanning](https://trivy.dev/docs/latest/guide/scanner/secret/), [filesystem CLI](https://trivy.dev/docs/latest/references/configuration/cli/trivy_filesystem/), and [configuration-file security guidance](https://trivy.dev/docs/latest/guide/configuration/).
+
+## MATLAB security analysis
+
+FUSE includes two experimental, syntax-aware MATLAB rules. `FUSE-MAT-001` reports supported intraprocedural flows from `input` or `getenv` through local aliases, simple `+` concatenation, and selected wrappers to `system`, `unix`, or `dos`. `FUSE-MAT-002` reports the corresponding supported flows to the evaluated expression argument of `eval` or `evalin`. A constant command or literal expression is not treated as an externally influenced flow. A narrow literal choice list passed to `validatestring` can stop the tracked command flow when every option matches the documented safe-token pattern.
+
+The rules do not infer attacker control, interprocedural reachability, runtime execution, or exploitability. Branches and loops, command-form sinks, dynamic dispatch, unsupported syntax, and parser failures reduce parser coverage instead of being reported as clean. `.m` files with Objective-C markers or weak MATLAB evidence remain unsupported or ambiguous. GNU Octave-specific constructs are outside this MATLAB grammar boundary. See [MATLAB security analysis](matlab-security-analysis.md) and [parser resilience](parser-resilience.md) for package, parsing, and coverage details.
+
+MATLAB Code Analyzer diagnostics from `checkcode` or `codeIssues` are not converted into security findings. A native adapter remains deferred; MATLAB is not launched and no MATLAB license or Engine is required.
 
 ## Hybrid routing, coverage, and limits
 
