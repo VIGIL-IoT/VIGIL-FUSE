@@ -36,7 +36,7 @@ def test_historical_schemas_and_current_report(tmp_path):
     )
     result = scan(tmp_path)
     report = json.loads(to_json(result, include_evidence_graph=True))
-    schema = json.loads((schemas / "fuse-report-1.17.schema.json").read_text())
+    schema = json.loads((schemas / "fuse-report-1.18.schema.json").read_text())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
     validator.validate(report)
@@ -44,19 +44,46 @@ def test_historical_schemas_and_current_report(tmp_path):
     assert report["project_inventory"]["languages"] == {"Python": 2}
     assert report["evidence_graph"]
     provenance = json.loads(scan_provenance_json(result, {}))
-    assert provenance["report_schema_version"] == "1.17"
+    assert provenance["report_schema_version"] == "1.18"
     assert provenance["scan"]["parse_coverage"]
     assert "parse_coverage" not in provenance["scan"]["configuration"]
-    report_path = tmp_path / "canonical-1.17.json"
+    report_path = tmp_path / "canonical-1.18.json"
     report_path.write_text(json.dumps(report), encoding="utf-8")
-    assert load_gui_report(report_path)["schema_version"] == "1.17"
-    assert read_applicability_report(report_path)[0]["schema_version"] == "1.17"
+    assert load_gui_report(report_path)["schema_version"] == "1.18"
+    assert read_applicability_report(report_path)[0]["schema_version"] == "1.18"
     assert len(sort_findings(report["findings"])) == len(report["findings"])
+
+    legacy_1_17 = copy.deepcopy(report)
+    legacy_1_17["schema_version"] = "1.17"
+    legacy_1_17["build_context"]["platformio"].pop("selection_source")
+    for key in (
+        "context_id",
+        "selection_source",
+        "path_case_sensitive",
+        "sources",
+        "omitted_source_count",
+        "source_membership_complete",
+    ):
+        legacy_1_17["build_context"]["compilation_database"].pop(key)
+    schema_1_17 = json.loads((schemas / "fuse-report-1.17.schema.json").read_text())
+    Draft202012Validator(schema_1_17).validate(legacy_1_17)
+    _validate_report(legacy_1_17)
+    assert load_report(json.dumps(legacy_1_17).encode())["schema_version"] == "1.17"
 
     legacy_1_16 = copy.deepcopy(report)
     legacy_1_16["schema_version"] = "1.16"
     legacy_1_16.pop("facts")
     legacy_1_16["scan"].pop("rule_packs")
+    legacy_1_16["build_context"]["platformio"].pop("selection_source")
+    for key in (
+        "context_id",
+        "selection_source",
+        "path_case_sensitive",
+        "sources",
+        "omitted_source_count",
+        "source_membership_complete",
+    ):
+        legacy_1_16["build_context"]["compilation_database"].pop(key)
     schema_1_16 = json.loads((schemas / "fuse-report-1.16.schema.json").read_text())
     Draft202012Validator(schema_1_16).validate(legacy_1_16)
     _validate_report(legacy_1_16)
@@ -66,6 +93,16 @@ def test_historical_schemas_and_current_report(tmp_path):
     legacy["schema_version"] = "1.15"
     legacy.pop("facts")
     legacy["scan"].pop("rule_packs")
+    legacy["build_context"]["platformio"].pop("selection_source")
+    for key in (
+        "context_id",
+        "selection_source",
+        "path_case_sensitive",
+        "sources",
+        "omitted_source_count",
+        "source_membership_complete",
+    ):
+        legacy["build_context"]["compilation_database"].pop(key)
     for analyzer in legacy["coverage"]["analyzers"]:
         analyzer.pop("parse_coverage", None)
     schema_1_15 = json.loads((schemas / "fuse-report-1.15.schema.json").read_text())

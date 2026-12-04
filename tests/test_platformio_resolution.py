@@ -16,7 +16,9 @@ def test_common_sections_and_ordered_parents_override_global_defaults(tmp_path: 
     )
     result = inspect_platformio(tmp_path)
     environments = {item.name: item for item in result.environments}
-    assert result.status == "parsed"
+    assert result.status == "partial"
+    assert result.selected_environments == ()
+    assert result.selection_source == "ambiguous"
     assert environments["release"].board == "second"
     assert environments["debug"].board == "own"
     assert environments["debug"].platform == "espressif32"
@@ -32,6 +34,19 @@ def test_multiline_defaults_select_each_environment(tmp_path: Path) -> None:
     result = inspect_platformio(tmp_path)
     assert result.status == "parsed"
     assert result.selected_environments == ("one", "two")
+    assert result.selection_source == "declared-default"
+
+
+def test_multiple_environments_without_defaults_are_not_selected(tmp_path: Path) -> None:
+    (tmp_path / "platformio.ini").write_text(
+        "[env:release]\nboard = esp32dev\n[env:debug]\nboard = esp32dev\n",
+        encoding="utf-8",
+    )
+    result = inspect_platformio(tmp_path)
+    assert result.status == "partial"
+    assert tuple(item.name for item in result.environments) == ("debug", "release")
+    assert result.selected_environments == ()
+    assert result.selection_source == "ambiguous"
 
 
 def test_unresolved_metadata_is_partial_and_does_not_read_environment(tmp_path: Path) -> None:
@@ -65,6 +80,8 @@ def test_large_board_matrix_remains_bounded(tmp_path: Path) -> None:
         "[platformio]\nextra_configs = variants/*.ini\n", encoding="utf-8"
     )
     result = inspect_platformio(tmp_path)
-    assert result.status == "parsed"
+    assert result.status == "partial"
     assert len(result.environments) == 200
     assert len(result.configurations) == 201
+    assert result.selected_environments == ()
+    assert result.selection_source == "ambiguous"

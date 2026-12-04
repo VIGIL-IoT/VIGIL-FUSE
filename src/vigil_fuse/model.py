@@ -154,6 +154,14 @@ class PlatformIOInventory:
     byte_size: int = 0
     default_environments: tuple[str, ...] = ()
     selected_environments: tuple[str, ...] = ()
+    selection_source: Literal[
+        "not-requested",
+        "explicit",
+        "declared-default",
+        "single-declared-environment",
+        "ambiguous",
+        "none",
+    ] = "not-requested"
     environments: tuple[PlatformIOEnvironment, ...] = ()
     configurations: tuple[PlatformIOConfigArtifact, ...] = ()
     limitations: tuple[str, ...] = ()
@@ -193,11 +201,22 @@ class NetlistInventory:
 
 
 @dataclass(frozen=True)
+class CompilationDatabaseSource:
+    """One target-relative translation unit observed in a compilation database."""
+
+    path: str
+    entry_count: int
+
+
+@dataclass(frozen=True)
 class CompilationDatabaseInventory:
     """Metadata-only index of a compile_commands.json file. Commands are never run."""
 
     status: Literal["not-detected", "indexed", "partial", "invalid"] = "not-detected"
     path: str | None = None
+    context_id: str | None = None
+    selection_source: Literal["not-requested", "explicit", "conventional-default"] = "not-requested"
+    path_case_sensitive: bool | None = None
     sha256: str | None = None
     byte_size: int = 0
     entry_count: int = 0
@@ -206,6 +225,9 @@ class CompilationDatabaseInventory:
     external_source_count: int = 0
     compiler_families: dict[str, int] = field(default_factory=dict)
     malformed_entries: int = 0
+    sources: tuple[CompilationDatabaseSource, ...] = ()
+    omitted_source_count: int = 0
+    source_membership_complete: bool = False
     limitations: tuple[str, ...] = ()
 
 
