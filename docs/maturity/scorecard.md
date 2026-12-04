@@ -1,7 +1,7 @@
 # VIGIL-FUSE maturity scorecard
 
-- **Assessment date:** 2026-12-03
-- **Canonical baseline:** [`main` at `12ae1bc3e2e7d8244e259ff409291c3795ceed8a`](https://github.com/VIGIL-IoT/VIGIL-FUSE/commit/12ae1bc3e2e7d8244e259ff409291c3795ceed8a)
+- **Assessment date:** 2026-12-04
+- **Canonical baseline:** [`main` at `eac3c0763886efa2b7eeba87b3292989adcd8602`](https://github.com/VIGIL-IoT/VIGIL-FUSE/commit/eac3c0763886efa2b7eeba87b3292989adcd8602)
 - **Published release:** [`v0.6.0`](https://github.com/VIGIL-IoT/VIGIL-FUSE/releases/tag/v0.6.0), published 2026-12-01
 
 This is an internal, evidence-based assessment of the repository at the stated commit. It is not a security certification, product rating, or measured accuracy score. Scores are not averaged. No category is rated 10/10.
@@ -20,12 +20,11 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 ## Baseline state
 
-- `main` is `12ae1bc3e2e7d8244e259ff409291c3795ceed8a`; PR #55, the declarative rule-pack platform, is merged.
-- PR [#56, passive build applicability evidence](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/56), is open and unmerged. Its hosted checks passed on 2026-12-03. It is excluded from all baseline scores below and remains subject to review.
+- `main` is `eac3c0763886efa2b7eeba87b3292989adcd8602`; PRs #55, #56, #58, and #59 are merged. PR [#57](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/57) is the scorecard proposal and remained open when this baseline was recorded; the scorecard does not include its own changes in the baseline.
 - The latest stable release is `v0.6.0`. This scorecard does not change or republish that release.
-- The latest `main` workflow runs reviewed here succeeded, including FUSE CI, CodeQL, dependency audit, external-analyzer smoke, generated ESP-IDF build-context checks, and Ghidra adapter integration.
+- At this baseline, FUSE CI, CodeQL, and Ghidra integration passed. The FUSE language-composition workflow failed because the tracked SVG and JSON were stale; PR #57 refreshes those generated files. This asset mismatch is not evidence of a source-code test failure.
 - `main` protection requires five status contexts. The GitHub API reports no required pull-request review rule and administrator enforcement is disabled.
-- Five open CodeQL alerts were returned by the GitHub API, all with `high` security severity. There are no open Dependabot security alerts. Five dependency update PRs are open.
+- Five open CodeQL alerts were returned by the GitHub API, all with `high` security severity. There are no open Dependabot security alerts. Five dependency update PRs, #31 through #35, are open.
 - The GitHub contributors API listed one public contributor account at assessment time. This does not measure users, installations, or private contributions.
 
 ## Summary
@@ -52,7 +51,7 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **CURRENT_SCORE:** 7.0 / 10
 
-**CURRENT_EVIDENCE:** Versioned report schemas are retained through 1.17. The 0.6 readiness audit records compatibility checks for schemas 1.13 through 1.15 across baseline, GUI, applicability, and finding-query readers. Main CI covers Linux, Windows, and macOS. PR #56's hosted test and quality gates passed, but that candidate-branch evidence is not a main-branch test result. See [0.6 readiness](../releases/0.6-readiness.md) and [PR #56](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/56).
+**CURRENT_EVIDENCE:** Versioned report schemas are retained through 1.18, with applicability schema 1.1. The 0.6 readiness audit records compatibility checks for schemas 1.13 through 1.15 across baseline, GUI, applicability, and finding-query readers. Main CI covers Linux, Windows, and macOS. PR #56's build-applicability changes passed hosted tests and are now merged. See [0.6 readiness](../releases/0.6-readiness.md) and [PR #56](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/56).
 
 **KNOWN_GAPS:** Compatibility evidence does not cover every historical schema in every consumer. A complete public API stability and deprecation policy, broader property-based testing, and measured performance budgets are not established by the cited evidence.
 
@@ -66,7 +65,7 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **CURRENT_SCORE:** 6.5 / 10
 
-**CURRENT_EVIDENCE:** Canonical `main` workflow runs at the baseline SHA succeeded for FUSE CI, CodeQL, dependency audit, language composition, external analyzer smoke, generated ESP-IDF build context, and Ghidra integration. Stable release `v0.6.0` is published and preserved. Main has five required status contexts.
+**CURRENT_EVIDENCE:** At the baseline SHA, FUSE CI, CodeQL, and Ghidra integration succeeded; language composition failed because generated assets were stale and are refreshed by this scorecard PR. Stable release `v0.6.0` remains published and unchanged. Main has five required status contexts.
 
 **KNOWN_GAPS:** Required pull-request review is not configured and administrator enforcement is disabled. The release materials do not establish a complete reproducible-build, signed provenance, SBOM, and post-publication verification chain. Main workflow success is not evidence of release reproducibility or field fitness.
 
@@ -94,7 +93,7 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **CURRENT_SCORE:** 6.0 / 10
 
-**CURRENT_EVIDENCE:** The RC1 continuation preserves pinned repository identities, source hashes, run order, complete and partial coverage, bundle validation, and same-SHA comparisons for 119 unique public repository and commit pairs. It reports 1,317 pending review occurrences and zero human adjudications. Reports explicitly distinguish scanner signals from vulnerability labels. See the [continuation dashboard](../../reports/evaluation-program/rc1-real-repositories/continuation-dashboard.md) and [final 10-hour report](../../reports/evaluation-program/rc1-real-repositories/final-10-hour-report.md).
+**CURRENT_EVIDENCE:** The RC1 continuation preserves pinned repository identities, source hashes, run order, complete and partial coverage, bundle validation, and same-SHA comparisons for 119 unique public repository and commit pairs. PR #58 adds bounded independent-review comparison and a disagreement-only adjudication queue. The continuation report still records 1,317 pending review occurrences and zero human adjudications. Reports distinguish scanner signals from vulnerability labels. See [PR #58](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/58), the [continuation dashboard](../../reports/evaluation-program/rc1-real-repositories/continuation-dashboard.md), and the [final 10-hour report](../../reports/evaluation-program/rc1-real-repositories/final-10-hour-report.md).
 
 **KNOWN_GAPS:** No external team has reproduced the study. Much of the cohort is purposive, not a representative sample of industry. Timing and host effects remain bounded to recorded environments. Pending human review is not reproducibility or truth evidence.
 
@@ -108,7 +107,7 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **CURRENT_SCORE:** 6.0 / 10
 
-**CURRENT_EVIDENCE:** FUSE has ESP-IDF and Zephyr profiles, configuration analysis, hardware inventory, firmware evidence, and generated ESP-IDF build-context checks on `main`. The separate [embedded applicability guidance](../embedded-applicability.md) distinguishes source presence, build inclusion, runtime, and physical exposure. PR #56 adds further passive build evidence but is still pending review.
+**CURRENT_EVIDENCE:** FUSE has ESP-IDF and Zephyr profiles, configuration analysis, hardware inventory, firmware evidence, generated ESP-IDF build-context checks, and the merged passive build-applicability evidence from PR #56. The separate [embedded applicability guidance](../embedded-applicability.md) distinguishes source presence, build inclusion, runtime, and physical exposure.
 
 **KNOWN_GAPS:** A selected build configuration does not establish runtime behavior or deployment. ESP-IDF, Zephyr, U-Boot, and embedded Linux coverage is uneven. No physical board, firmware deployment, or independent embedded-product validation is recorded.
 
@@ -150,9 +149,9 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **CURRENT_SCORE:** 3.5 / 10
 
-**CURRENT_EVIDENCE:** Optional Clang LibTooling emits AST observations for selected calls. A controlled fixture run recorded 79 AST observations and 30 selected API call sites across 12 translation units. The implementation explicitly does not produce security findings, general dataflow, object-size inference, or runtime reachability. See [C/C++ semantic evidence](../cpp-semantic-analysis.md) and the [Clang benchmark artifacts](../experiments/clang-semantic-benchmark-combined.json).
+**CURRENT_EVIDENCE:** Optional Clang LibTooling emits AST observations for selected calls. A controlled fixture run recorded 79 AST observations and 30 selected API call sites across 12 translation units. PR #59 adds one CWE-242 candidate for an exact direct call named `gets`; its unit-level evidence does not establish standard-library declaration identity, attacker-controlled input, execution, or reachability. The end-to-end native analyzer path and historical validation remain pending. See [C/C++ semantic evidence](../cpp-semantic-analysis.md), [PR #59](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/59), and the [Clang benchmark artifacts](../experiments/clang-semantic-benchmark-combined.json).
 
-**KNOWN_GAPS:** The current path is experimental observation, not source-to-sink security analysis. There is no FUSE-native C/C++ buffer-copy, allocation-size, truncation, or bounds detector with historical validation. The checked-in corpus uses stand-in API declarations, not installed embedded SDKs.
+**KNOWN_GAPS:** The current path has one narrow direct-name candidate, not source-to-sink security analysis. There is no general buffer-copy, allocation-size, truncation, or bounds analysis, and the `gets` candidate lacks end-to-end and historical validation. The checked-in corpus uses stand-in API declarations, not installed embedded SDKs.
 
 **TARGET_9_5_CRITERIA:** Implement a small set of AST-backed detectors with explicit threat models, CWE mappings, positive, negative, contextual and malformed fixtures, then validate against frozen real vulnerable/fixed pairs and independent source review.
 
@@ -178,7 +177,7 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 **CURRENT_SCORE:** 2.0 / 10
 
-**CURRENT_EVIDENCE:** On 29 authored controlled cases, 20 supported signal outcomes scored TP=10, FP=0, TN=10, FN=0; nine cases were partial and unscored. These are synthetic signal controls, not vulnerability accuracy. The retained historical dataset has two pairs and zero scored pairs. A 119-repository public cohort contains scanner output, but the continuation report records 1,317 pending review occurrences and zero adjudications. The dashboard states that field precision and recall are unknown. See the [evaluation dashboard](../evaluation-program-dashboard.md), [ground-truth program](../../reports/evaluation-program/0.7-ground-truth/README.md), and [continuation report](../../reports/evaluation-program/rc1-real-repositories/final-10-hour-report.md).
+**CURRENT_EVIDENCE:** On 29 authored controlled cases, 20 supported signal outcomes scored TP=10, FP=0, TN=10, FN=0; nine cases were partial and unscored. These are synthetic signal controls, not vulnerability accuracy. The retained historical dataset has two pairs and zero scored pairs. PR #58 adds review-comparison and disagreement-queue tooling, but the 119-repository public cohort still has 1,317 pending review occurrences and zero adjudications. The dashboard states that field precision and recall are unknown. See [PR #58](https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/58), the [evaluation dashboard](../evaluation-program-dashboard.md), the [ground-truth program](../../reports/evaluation-program/0.7-ground-truth/README.md), and the [continuation report](../../reports/evaluation-program/rc1-real-repositories/final-10-hour-report.md).
 
 **KNOWN_GAPS:** No public field finding has an adjudicated label in the cited cohort. The emitted-candidate sample is risk-stratified and non-probabilistic. The existing sample includes rule, severity, and confidence fields, so it cannot by itself be described as blind. There is no eligible independently labeled no-finding population for recall.
 
@@ -264,13 +263,13 @@ Scores are coarse judgments against the campaign's 9.5 criteria. A changed score
 
 The strongest evidence is currently authored signal control and repeatable discovery. All 20 supported authored signal controls matched their expected outcomes, but this is not an accuracy estimate. The gap is independent truth: zero historical pairs are scored, and none of the 1,317 pending field-review occurrences has a recorded adjudication in the continuation report. This is the most consequential current blocker to claims about FUSE's field reliability. Commercial readiness also scores 2.0, but accuracy is selected first because independent truth labels are required to assess the scanner's core security claims.
 
-**Next bounded milestone:** prepare an outcome-redacted, dual-review packet workflow for an eligible frozen sample, preserve reviewer forms independently, and produce a disagreement queue for a third adjudicator. The existing public risk-stratified sample cannot be called blind or representative. Do not raise the accuracy score until independent labels and eligible denominators exist.
+**Next bounded milestone:** use the merged comparison and disagreement-queue tooling on an eligible frozen sample with outcome-redacted dual reviews, preserve reviewer forms independently, and obtain adjudication for disagreements. The existing public risk-stratified sample cannot be called blind or representative. Do not raise the accuracy score until independent labels and eligible denominators exist.
 
 ## Version readiness
 
 | Version line | Readiness |
 | --- | --- |
-| 0.7 platform foundation | In progress. PR #55 is merged; PR #56 remains open and unmerged. |
+| 0.7 platform foundation | In progress. PRs #55, #56, #58, and #59 are merged at the stated baseline. The 0.7 release has not been created. |
 | 0.8 detector depth | Not ready. C/C++ semantic findings and real-world accuracy evidence are insufficient. |
 | 0.9 field reliability | Not ready. Independent adjudication, locked field evaluation, and external reproduction are absent. |
 | 1.0 stable industry contract | Not ready. Stable compatibility, security response, support, provenance, and external adoption are not established. |

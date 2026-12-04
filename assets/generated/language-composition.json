@@ -1,264 +1,264 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "b8f47728329e15dfc7e045416c4414b7d4108a311e1d353849aa088a7b32fe91",
+  "input_sha256": "5521e42987b78427cbb3a86f29cf846a0a6f2c68a9299ca84472d786f1a306ad",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
   ],
-  "total_classified_bytes": 31720205,
-  "total_classified_files": 1660,
+  "total_classified_bytes": 31969724,
+  "total_classified_files": 1668,
   "language_count": 36,
   "languages": [
     {
       "name": "JSON",
-      "bytes": 24077949,
-      "files": 686,
-      "percentage": 75.90729315904484,
+      "bytes": 24167882,
+      "files": 688,
+      "percentage": 75.59615466182942,
       "color": "#292929"
     },
     {
       "name": "Python",
-      "bytes": 3216776,
-      "files": 324,
-      "percentage": 10.141094611462947,
+      "bytes": 3329765,
+      "files": 326,
+      "percentage": 10.41536986681524,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "bytes": 1318688,
-      "files": 180,
-      "percentage": 4.157249298987821,
+      "bytes": 1365285,
+      "files": 184,
+      "percentage": 4.270556104894744,
       "color": "#083fa1"
     },
     {
       "name": "HTML",
       "bytes": 1070870,
       "files": 9,
-      "percentage": 3.375987008911197,
+      "percentage": 3.34963792618291,
       "color": "#e34c26"
     },
     {
       "name": "Text",
       "bytes": 874201,
       "files": 167,
-      "percentage": 2.7559752529972616,
+      "percentage": 2.7344652709544817,
       "color": "hsl(180, 72%, 64%)"
     },
     {
       "name": "SVG",
       "bytes": 520773,
       "files": 69,
-      "percentage": 1.6417706001584795,
+      "percentage": 1.628956821773,
       "color": "#ff9900"
     },
     {
       "name": "CSV",
       "bytes": 173843,
       "files": 23,
-      "percentage": 0.548051313035335,
+      "percentage": 0.5437738530367043,
       "color": "#237346"
     },
     {
       "name": "JavaScript",
       "bytes": 116537,
       "files": 5,
-      "percentage": 0.3673904377351912,
+      "percentage": 0.36452300933220444,
       "color": "#f1e05a"
     },
     {
       "name": "CSS",
       "bytes": 86794,
       "files": 3,
-      "percentage": 0.27362370451262846,
+      "percentage": 0.2714881116896724,
       "color": "#663399"
     },
     {
       "name": "YAML",
       "bytes": 66554,
       "files": 29,
-      "percentage": 0.20981579406564366,
+      "percentage": 0.20817821261140695,
       "color": "#cb171e"
     },
     {
       "name": "PowerShell",
       "bytes": 43269,
       "files": 3,
-      "percentage": 0.13640832396890248,
+      "percentage": 0.1353436770364361,
       "color": "#012456"
     },
     {
       "name": "Java",
       "bytes": 29786,
       "files": 2,
-      "percentage": 0.09390229350661511,
+      "percentage": 0.09316939989847894,
       "color": "#b07219"
     },
     {
       "name": "TOML",
       "bytes": 20430,
       "files": 7,
-      "percentage": 0.06440689774861165,
+      "percentage": 0.06390421137198432,
       "color": "#9c4221"
     },
     {
       "name": "Go Checksums",
       "bytes": 16405,
       "files": 1,
-      "percentage": 0.05171782464835899,
+      "percentage": 0.051314174623465623,
       "color": "#00ADD8"
     },
     {
       "name": "Go",
       "bytes": 14259,
       "files": 3,
-      "percentage": 0.04495242070472117,
+      "percentage": 0.04460157366388274,
       "color": "#00ADD8"
     },
     {
       "name": "Julia",
       "bytes": 11606,
       "files": 7,
-      "percentage": 0.03658866643516333,
+      "percentage": 0.036303097267902595,
       "color": "#a270ba"
     },
     {
       "name": "C++",
       "bytes": 11212,
       "files": 2,
-      "percentage": 0.035346555925474,
+      "percentage": 0.03507068124829604,
       "color": "#f34b7d"
     },
     {
       "name": "R",
       "bytes": 10426,
       "files": 5,
-      "percentage": 0.03286864003558615,
+      "percentage": 0.0326121051279642,
       "color": "#198CE7"
     },
     {
       "name": "MATLAB",
       "bytes": 9224,
       "files": 77,
-      "percentage": 0.029079257211610077,
+      "percentage": 0.02885229788033203,
       "color": "#e16737"
     },
     {
       "name": "TeX",
       "bytes": 8502,
       "files": 2,
-      "percentage": 0.026803105465428106,
+      "percentage": 0.026593911164200228,
       "color": "#3D6117"
     },
     {
       "name": "C",
       "bytes": 4944,
       "files": 20,
-      "percentage": 0.015586280101279295,
+      "percentage": 0.015464631474453767,
       "color": "#555555"
     },
     {
       "name": "Rego",
       "bytes": 3852,
       "files": 1,
-      "percentage": 0.012143679399297704,
+      "percentage": 0.012048899765290435,
       "color": "#7d9199"
     },
     {
       "name": "Go Module",
       "bytes": 3167,
       "files": 1,
-      "percentage": 0.009984172548695698,
+      "percentage": 0.009906247548461788,
       "color": "#00ADD8"
     },
     {
       "name": "SystemVerilog",
       "bytes": 2831,
       "files": 13,
-      "percentage": 0.008924910794239823,
+      "percentage": 0.008855253176411532,
       "color": "#DAE1C2"
     },
     {
       "name": "Ruby",
       "bytes": 1479,
       "files": 1,
-      "percentage": 0.00466264325845309,
+      "percentage": 0.004626252012685502,
       "color": "#701516"
     },
     {
       "name": "CMake",
       "bytes": 1326,
       "files": 1,
-      "percentage": 0.004180300852406219,
+      "percentage": 0.00414767421826976,
       "color": "#DA3434"
     },
     {
       "name": "Shell",
       "bytes": 1249,
       "files": 1,
-      "percentage": 0.003937553367010081,
+      "percentage": 0.003906821341341577,
       "color": "#89e051"
     },
     {
       "name": "XML",
       "bytes": 992,
       "files": 2,
-      "percentage": 0.003127344227441153,
+      "percentage": 0.003102935765100756,
       "color": "#0060ac"
     },
     {
       "name": "Dockerfile",
       "bytes": 776,
       "files": 3,
-      "percentage": 0.0024463902424338053,
+      "percentage": 0.0024272965259255915,
       "color": "#384d54"
     },
     {
       "name": "INI",
       "bytes": 428,
       "files": 4,
-      "percentage": 0.001349297711033078,
+      "percentage": 0.0013387666405878262,
       "color": "#d1dbe0"
     },
     {
       "name": "Git Attributes",
       "bytes": 321,
       "files": 1,
-      "percentage": 0.0010119732832748086,
+      "percentage": 0.0010040749804408695,
       "color": "#F44D27"
     },
     {
       "name": "Verilog",
       "bytes": 251,
       "files": 3,
-      "percentage": 0.0007912937510965014,
+      "percentage": 0.0007851178195970663,
       "color": "#DAE1C2"
     },
     {
       "name": "Objective-C",
       "bytes": 212,
       "files": 2,
-      "percentage": 0.0006683437260257303,
+      "percentage": 0.0006631274014126616,
       "color": "#438eff"
     },
     {
       "name": "Ignore List",
       "bytes": 187,
       "files": 1,
-      "percentage": 0.0005895296073906205,
+      "percentage": 0.0005849284153970175,
       "color": "#000000"
     },
     {
       "name": "Tcl",
       "bytes": 55,
       "files": 1,
-      "percentage": 0.00017339106099724134,
+      "percentage": 0.0001720377692344169,
       "color": "#e4cc98"
     },
     {
       "name": "KiCad Layout",
       "bytes": 31,
       "files": 1,
-      "percentage": 9.772950710753603e-05,
+      "percentage": 9.696674265939862e-05,
       "color": "#2f4aab"
     }
   ],
@@ -754,7 +754,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 11267,
+      "bytes": 11517,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1051,7 +1051,7 @@
     },
     {
       "path": "docs/architecture.md",
-      "bytes": 24910,
+      "bytes": 24985,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1123,7 +1123,7 @@
     },
     {
       "path": "docs/cpp-semantic-analysis.md",
-      "bytes": 10453,
+      "bytes": 11211,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1249,7 +1249,7 @@
     },
     {
       "path": "docs/embedded-applicability.md",
-      "bytes": 5671,
+      "bytes": 8788,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1600,7 +1600,7 @@
     },
     {
       "path": "docs/finding-schema.md",
-      "bytes": 26821,
+      "bytes": 26972,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1681,7 +1681,7 @@
     },
     {
       "path": "docs/installation.md",
-      "bytes": 3964,
+      "bytes": 4001,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1743,6 +1743,15 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/maturity/scorecard.md",
+      "bytes": 23328,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/methodology.md",
       "bytes": 5249,
       "language": "Markdown",
@@ -1762,7 +1771,7 @@
     },
     {
       "path": "docs/parser-resilience.md",
-      "bytes": 6925,
+      "bytes": 7371,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1915,7 +1924,7 @@
     },
     {
       "path": "docs/research/independent-evaluation-protocol.md",
-      "bytes": 5764,
+      "bytes": 7290,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1960,7 +1969,7 @@
     },
     {
       "path": "docs/roadmap.md",
-      "bytes": 20450,
+      "bytes": 20580,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2032,7 +2041,7 @@
     },
     {
       "path": "docs/software-security-analysis.md",
-      "bytes": 11884,
+      "bytes": 11957,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2051,6 +2060,33 @@
     {
       "path": "docs/standalone-fuse-migration.md",
       "bytes": 19394,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-build-applicability-foundation-plan.md",
+      "bytes": 4813,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-03-maturity-scorecard.md",
+      "bytes": 3775,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-03-build-applicability-foundation-design.md",
+      "bytes": 8118,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -10770,6 +10806,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "scripts/compare_independent_reviews.py",
+      "bytes": 12368,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "scripts/compare_repository_scan_snapshots.py",
       "bytes": 13158,
       "language": "Python",
@@ -11158,7 +11203,7 @@
     },
     {
       "path": "site/data/support-matrix.json",
-      "bytes": 27153,
+      "bytes": 27235,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -11419,7 +11464,7 @@
     },
     {
       "path": "src/vigil_fuse/applicability.py",
-      "bytes": 20287,
+      "bytes": 33989,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11446,7 +11491,7 @@
     },
     {
       "path": "src/vigil_fuse/baseline.py",
-      "bytes": 29406,
+      "bytes": 29422,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11464,7 +11509,7 @@
     },
     {
       "path": "src/vigil_fuse/build_context.py",
-      "bytes": 20897,
+      "bytes": 36874,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11491,7 +11536,7 @@
     },
     {
       "path": "src/vigil_fuse/clang_analyzer.py",
-      "bytes": 13725,
+      "bytes": 16849,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11500,7 +11545,7 @@
     },
     {
       "path": "src/vigil_fuse/cli.py",
-      "bytes": 125249,
+      "bytes": 125788,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11887,7 +11932,7 @@
     },
     {
       "path": "src/vigil_fuse/model.py",
-      "bytes": 21698,
+      "bytes": 22394,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12013,7 +12058,7 @@
     },
     {
       "path": "src/vigil_fuse/reasoning/context.py",
-      "bytes": 20011,
+      "bytes": 20027,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12103,7 +12148,7 @@
     },
     {
       "path": "src/vigil_fuse/report_compatibility.py",
-      "bytes": 1155,
+      "bytes": 1171,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12121,7 +12166,7 @@
     },
     {
       "path": "src/vigil_fuse/reporting.py",
-      "bytes": 36240,
+      "bytes": 36943,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12552,6 +12597,15 @@
       "mime_type": "application/json"
     },
     {
+      "path": "src/vigil_fuse/schemas/applicability-1.1.schema.json",
+      "bytes": 8588,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
       "path": "src/vigil_fuse/schemas/clang-evidence.schema.json",
       "bytes": 3753,
       "language": "JSON",
@@ -12653,6 +12707,15 @@
     {
       "path": "src/vigil_fuse/schemas/fuse-report-1.17.schema.json",
       "bytes": 79159,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "src/vigil_fuse/schemas/fuse-report-1.18.schema.json",
+      "bytes": 81181,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -12994,7 +13057,7 @@
     },
     {
       "path": "src/vigil_fuse/support-matrix.json",
-      "bytes": 27153,
+      "bytes": 27235,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -13048,7 +13111,7 @@
     },
     {
       "path": "src/vigil_fuse/text_safety.py",
-      "bytes": 1524,
+      "bytes": 1840,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -14992,7 +15055,7 @@
     },
     {
       "path": "tests/test_applicability.py",
-      "bytes": 10774,
+      "bytes": 29813,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15055,7 +15118,7 @@
     },
     {
       "path": "tests/test_build_and_product_context.py",
-      "bytes": 17684,
+      "bytes": 45916,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15073,7 +15136,7 @@
     },
     {
       "path": "tests/test_clang_analyzer.py",
-      "bytes": 14175,
+      "bytes": 18382,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15441,6 +15504,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_independent_review_comparison.py",
+      "bytes": 11555,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_input_types.py",
       "bytes": 1769,
       "language": "Python",
@@ -15577,7 +15649,7 @@
     },
     {
       "path": "tests/test_platformio_resolution.py",
-      "bytes": 2781,
+      "bytes": 3538,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15667,7 +15739,7 @@
     },
     {
       "path": "tests/test_report_compatibility.py",
-      "bytes": 5179,
+      "bytes": 6522,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15685,7 +15757,7 @@
     },
     {
       "path": "tests/test_report_schema.py",
-      "bytes": 7882,
+      "bytes": 8265,
       "language": "Python",
       "classification": "language",
       "generated": false,
