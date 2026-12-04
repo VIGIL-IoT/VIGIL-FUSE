@@ -1,0 +1,584 @@
+{
+  "schema_version": "1.18",
+  "tool": {
+    "name": "FUSE",
+    "version": "0.6.0"
+  },
+  "generated_by": {
+    "name": "FUSE",
+    "full_name": "Firmware & Unified Security Engine",
+    "project": "VIGIL",
+    "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+    "version": "0.6.0"
+  },
+  "target": "target",
+  "scan": {
+    "target_kind": "directory",
+    "profile": "generic",
+    "network_policy": "not-requested",
+    "target_label": "target",
+    "started_at": "2026-12-04T10:12:35Z",
+    "completed_at": "2026-12-04T10:12:37Z",
+    "input_manifest_sha256": "b4d2884ec72ccd15ebdad68a92c77be775aa92f620596135d4ef247814749cf7",
+    "rule_packs": []
+  },
+  "summary": {
+    "files_discovered": 18,
+    "files_selected": 18,
+    "files_filtered": 0,
+    "files_scanned": 18,
+    "source_bytes_read": 7038,
+    "files_skipped": 0,
+    "analysis_performed": true,
+    "finding_count": 1,
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0,
+      "unknown": 0
+    }
+  },
+  "coverage": {
+    "files_skipped_by_reason": {},
+    "encoding_fallback": {
+      "encoding": "iso-8859-1",
+      "count": 0,
+      "files": [],
+      "omitted_count": 0
+    },
+    "discovery_complete": true,
+    "limits_reached": [],
+    "input_inventory": {
+      "scope": "Regular non-symbolic files encountered under traversed target paths that are not selected by the active source profile. Configured and generated directories and explicit excludes are omitted; include patterns affect selected source files only. Separate inventory stages may still classify a file type.",
+      "complete": true,
+      "unsupported_file_count": 0,
+      "unsupported_file_types": {}
+    },
+    "support": {
+      "capability_id": "source.generic",
+      "label": "basic",
+      "status": "completed",
+      "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+      "limitations": [
+        "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+        "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+        "No build resolution",
+        "No runtime or device validation"
+      ]
+    },
+    "rules_available": [
+      "FUSE001",
+      "FUSE002",
+      "FUSE003",
+      "FUSE004",
+      "FUSE005",
+      "FUSE006",
+      "FUSE007",
+      "FUSE-SW001",
+      "FUSE-SW002",
+      "FUSE-SW003",
+      "FUSE-SW004",
+      "FUSE-SW005",
+      "FUSE-MAT-001",
+      "FUSE-MAT-002"
+    ],
+    "rules_enabled": [
+      "FUSE001",
+      "FUSE002",
+      "FUSE003",
+      "FUSE004",
+      "FUSE005",
+      "FUSE006",
+      "FUSE007",
+      "FUSE-SW001",
+      "FUSE-SW002",
+      "FUSE-SW003",
+      "FUSE-SW004",
+      "FUSE-SW005",
+      "FUSE-MAT-001",
+      "FUSE-MAT-002"
+    ],
+    "analyzers": [
+      {
+        "name": "fuse-native",
+        "status": "completed",
+        "version": "0.6.0",
+        "detail": "Native rules completed.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE001",
+        "status": "skipped",
+        "version": "1.9.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE002",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE003",
+        "status": "completed",
+        "version": "1.4.0",
+        "detail": "Evaluated 3 selected input(s). The conservative prefilter excluded 15 inputs without the rule's required markers.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE004",
+        "status": "completed",
+        "version": "1.2.0",
+        "detail": "Evaluated 1 selected input(s). The conservative prefilter excluded 17 inputs without the rule's required markers.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE005",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE006",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE007",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW003",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW004",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW005",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "firmware-candidate-inventory",
+        "status": "completed",
+        "version": null,
+        "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "Clang semantic analyzer",
+        "status": "completed",
+        "version": "18.1.3",
+        "detail": "Validated Clang observations; gets() candidates only, no reachability proof",
+        "findings": 1,
+        "configuration_sha256": null,
+        "parse_coverage": {
+          "parser": "Clang AST",
+          "selected_files": 12,
+          "fully_parsed_files": 12,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0,
+          "diagnostics": [],
+          "diagnostics_omitted": 0
+        }
+      }
+    ]
+  },
+  "project_identity": {
+    "schema_version": "1.0",
+    "primary_type": "unknown",
+    "subtype": null,
+    "confidence": "unknown",
+    "evidence_score": 0.423,
+    "domains": {
+      "software": 0.423,
+      "firmware": 0.0,
+      "embedded": 0.0,
+      "hardware": 0.0,
+      "rtl": 0.0
+    },
+    "supporting_signals": [
+      "Source files: 14"
+    ],
+    "complete": true,
+    "limitations": [
+      "No sufficiently independent project markers were observed."
+    ],
+    "analysis_recommendations": {
+      "recommended": [],
+      "optional": [],
+      "advisory_only": true
+    },
+    "classifications": []
+  },
+  "project_inventory": {
+    "source": "bounded-project-identity-paths",
+    "complete": true,
+    "limitations": [
+      "No sufficiently independent project markers were observed."
+    ],
+    "files_observed": 18,
+    "languages": {
+      "C": 13,
+      "C++": 1
+    },
+    "dependency_manifests": {}
+  },
+  "software_security": {
+    "lanes": {
+      "native_python": "skipped",
+      "container_config": "skipped",
+      "native_secrets_all_domains": "skipped",
+      "github_actions": "skipped",
+      "dependency_inventory": "skipped",
+      "advisory_matching": "skipped",
+      "git_history_secrets": "skipped",
+      "trivy_secrets": "skipped",
+      "semgrep": "skipped",
+      "codeql": "skipped",
+      "iac": "skipped",
+      "container_image": "skipped"
+    },
+    "finding_count": 0,
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "unknown": 0
+    },
+    "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+    "dependency_inventory": {
+      "status": "not-requested",
+      "component_count": 0,
+      "components": [],
+      "advisory_match_count": 0,
+      "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+      "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+      "reachability": "unknown"
+    },
+    "reachability": "unknown"
+  },
+  "facts": [],
+  "hardware_inventory": {
+    "scope": "directory",
+    "complete": true,
+    "present": false,
+    "file_count": 0,
+    "category_counts": {},
+    "artifacts": [],
+    "rtl_analysis": {
+      "status": "not-detected",
+      "backend": "FUSE structural parser",
+      "version": "builtin-1",
+      "file_count": 0,
+      "module_count": 0,
+      "package_count": 0,
+      "testbench_count": 0,
+      "top_module_candidates": [],
+      "declared_top_modules": [],
+      "files": [],
+      "related_files": [],
+      "evidence": [],
+      "omitted_files": 0,
+      "omitted_units": 0,
+      "omitted_evidence": 0,
+      "limitations": []
+    }
+  },
+  "firmware_candidates": {
+    "status": "complete",
+    "scope": "bounded filename and size inventory across source and common output directories",
+    "candidate_count": 0,
+    "extension_counts": {},
+    "candidates": [],
+    "omitted_count": 0,
+    "limitations": []
+  },
+  "github_actions": {
+    "status": "not-detected",
+    "workflow_count": 0,
+    "files": [],
+    "non_sha_action_reference_count": 0,
+    "floating_branch_reference_count": 0,
+    "finding_count": 0,
+    "limitations": []
+  },
+  "hardware_netlist": {
+    "status": "not-detected",
+    "path": null,
+    "sha256": null,
+    "byte_size": 0,
+    "component_count": 0,
+    "net_count": 0,
+    "debug_net_candidates": [],
+    "limitations": []
+  },
+  "build_context": {
+    "platformio": {
+      "status": "not-detected",
+      "path": null,
+      "sha256": null,
+      "byte_size": 0,
+      "default_environments": [],
+      "selected_environments": [],
+      "selection_source": "not-requested",
+      "environments": [],
+      "configurations": [],
+      "limitations": []
+    },
+    "compilation_database": {
+      "status": "indexed",
+      "path": "compile_commands.json",
+      "context_id": "8c11a134df2dc8f581bb536ddb4a793e2fc1b2e552c20b2de9a115c19610dc77",
+      "selection_source": "explicit",
+      "path_case_sensitive": null,
+      "sha256": "dd1c5089888acdf39ca320600498a40b899e5201c572b3f01e21ccfb5dd240da",
+      "byte_size": 2159,
+      "entry_count": 12,
+      "unique_translation_units": 12,
+      "in_target_source_count": 12,
+      "external_source_count": 0,
+      "compiler_families": {
+        "clang": 10,
+        "unknown": 2
+      },
+      "malformed_entries": 0,
+      "sources": [
+        {
+          "path": "boundary/cpp_names.cpp",
+          "entry_count": 1
+        },
+        {
+          "path": "boundary/indirect.c",
+          "entry_count": 1
+        },
+        {
+          "path": "boundary/macro.c",
+          "entry_count": 1
+        },
+        {
+          "path": "boundary/memory.c",
+          "entry_count": 1
+        },
+        {
+          "path": "boundary/not_calls.c",
+          "entry_count": 1
+        },
+        {
+          "path": "boundary/security_calls.c",
+          "entry_count": 1
+        },
+        {
+          "path": "secure/bounded_copy.c",
+          "entry_count": 1
+        },
+        {
+          "path": "secure/tls_verified.c",
+          "entry_count": 1
+        },
+        {
+          "path": "secure/validated_ota.c",
+          "entry_count": 1
+        },
+        {
+          "path": "unsafe/plain_http.c",
+          "entry_count": 1
+        },
+        {
+          "path": "unsafe/strcpy_literal.c",
+          "entry_count": 1
+        },
+        {
+          "path": "unsafe/unvalidated_ota.c",
+          "entry_count": 1
+        }
+      ],
+      "omitted_source_count": 0,
+      "source_membership_complete": true,
+      "limitations": []
+    }
+  },
+  "hardware_bom": {
+    "status": "not-requested",
+    "source_path": null,
+    "sha256": null,
+    "byte_size": 0,
+    "format": null,
+    "component_count": 0,
+    "quantity_total": 0,
+    "components": [],
+    "limitations": []
+  },
+  "product_context": {
+    "product_purl": null,
+    "vex_import": {
+      "status": "not-requested",
+      "source_path": null,
+      "sha256": null,
+      "byte_size": 0,
+      "product_purl": null,
+      "record_count": 0,
+      "matched_findings": 0,
+      "unmatched_records": 0,
+      "limitations": []
+    }
+  },
+  "provenance": {
+    "status": "not-requested",
+    "source_path": null,
+    "sha256": null,
+    "byte_size": 0,
+    "predicate_type": null,
+    "builder_id": null,
+    "build_type": null,
+    "subject_name": null,
+    "subject_sha256": null,
+    "signature_verified": false,
+    "limitations": []
+  },
+  "project_context": {
+    "framework": null,
+    "status": "not-detected",
+    "project_detected": false,
+    "build_dir": null,
+    "target": null,
+    "board": null,
+    "framework_version": null,
+    "adapter_capability_id": null,
+    "adapter_support_label": "planned",
+    "evidence": [],
+    "configuration_files": [],
+    "settings": [],
+    "configuration_origin": {
+      "status": "not-inspected",
+      "selected_sdkconfig": null,
+      "selected_sdkconfig_source": "none",
+      "defaults_source": "not-applicable",
+      "defaults_order_resolved": false,
+      "default_files": [],
+      "limitations": []
+    },
+    "component_lock": {
+      "status": "not-detected",
+      "path": null,
+      "sha256": null,
+      "byte_size": 0,
+      "lock_version": null,
+      "target": null,
+      "selected_target_match": null,
+      "manifest_hash": null,
+      "manifest_freshness": "unverified",
+      "direct_dependencies": [],
+      "components": [],
+      "limitations": []
+    },
+    "limitations": []
+  },
+  "findings": [
+    {
+      "id": "FUSE-CXX-001:c61dde5179b8",
+      "fingerprint": "c61dde5179b8f937b617c6fbb61f1f5ff2c6c6d3bbd04adf16d926a33e6bd56a",
+      "rule_id": "FUSE-CXX-001",
+      "rule_version": "1.0.0",
+      "analyzer": "clang-semantic",
+      "title": "Unbounded gets() input call",
+      "severity": "medium",
+      "confidence": "medium",
+      "category": "memory-safety",
+      "location": {
+        "file": "boundary/memory.c",
+        "start_line": 11,
+        "end_line": 11
+      },
+      "evidence": "Clang AST observed a direct call named gets at column 165.",
+      "explanation": "CWE-242 identifies gets() as inherently unsafe because it copies input without a destination-size bound. This candidate is based on the direct callee name only; FUSE does not verify declaration ownership or runtime reachability. Review the declaration and call context before confirmation.",
+      "potential_impact": "If this is the standard gets() function and it executes on attacker-controlled input, oversized input can overflow the destination buffer and corrupt or stop the process.",
+      "remediation": "Replace gets() with a bounded input API that receives the destination capacity, handle truncation explicitly, and review the caller's input and execution paths.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/242.html"
+      ],
+      "applicability": "candidate",
+      "validation_method": "static",
+      "validation_status": "not-validated",
+      "severity_basis": "rule",
+      "severity_score": null,
+      "severity_vector": null,
+      "severity_version": null,
+      "component": null,
+      "cwe": [
+        "CWE-242"
+      ],
+      "vex_review": null
+    }
+  ],
+  "artifacts": []
+}

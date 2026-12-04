@@ -22,28 +22,61 @@ trusted executable on PATH or pass its exact location:
 `SemanticResult`: existing `AnalyzerStatus`, validated raw evidence, explicit coverage
 records, normalized sensitive calls and candidate findings. The separate module CLI
 prints that result and exits nonzero without evidence. Ordinary scans and CLIUI behavior
-remain unchanged. LLVM is not a Python dependency.
+remain unchanged unless `--clang-semantic` is explicitly selected. LLVM is not a Python
+dependency.
 Absence returns `unavailable`; invalid probes return `incompatible`. Doctor performs
 a successful bounded JSON version probe before displaying version or database support.
 
-On Windows, the LLVM build image produces a Linux executable, so run the adapter inside
-that image. This PowerShell example mounts FUSE source, the selected project and the
-executable read-only; it disables networking and limits the container. Replace the
-target path with a project that has `compile_commands.json` at its root:
+## Standard scan reports
+
+Use `scan --clang-semantic` to include the native analyzer in FUSE's standard JSON and
+SARIF reports. The flag requires an explicit `--compile-commands` path inside the
+selected project directory. FUSE passes the database as data to the native analyzer;
+commands recorded in it are never executed.
+
+```powershell
+.\.venv\Scripts\python.exe -m vigil_fuse scan C:\work\firmware `
+  --compile-commands compile_commands.json `
+  --clang-semantic `
+  --format json `
+  --output-dir C:\work\reports\firmware
+```
+
+The scan's `--include` and `--exclude` relative path globs also select Clang translation
+units. Excluded files are not parsed and cannot produce native candidates. If no
+compilation database entries match, the native stage is reported as skipped with zero
+selected files.
+
+The normalized `FUSE-CXX-001` candidate appears with other findings, and the native
+analyzer status and Clang parse counts appear under `coverage.analyzers` in JSON and
+`runs[0].properties.analyzers` in SARIF. If the analyzer cannot run, the report records
+its unavailable, incompatible, timeout, or failed state instead of treating the sources
+as clean. Since the stage was explicitly requested, skipped, unavailable, incompatible,
+partial, timed-out, and failed outcomes return exit code 2. The option is not enabled by
+ordinary scans or by CLIUI scans.
+
+On Windows, the LLVM build image produces a Linux executable, so run the scan inside
+that image. The CLI --analyzer-sandbox docker option does not currently support this
+native stage and fails closed. This PowerShell example mounts FUSE source, the selected
+project and the executable read-only. It disables networking, runs as a non-root user,
+limits the container, and writes reports to a separate host directory. The target
+project must include a root-level compilation database:
 
 ```powershell
 $repoPath = (Resolve-Path .).Path
 $targetPath = (Resolve-Path C:\work\firmware).Path
 $binaryPath = (Resolve-Path native\clang-analyzer\build\fuse-clang-analyzer).Path
+$outputPath = Join-Path $env:TEMP 'vigil-fuse-native-reports'
+New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
 $dockerLimits = @('--rm', '--network', 'none', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=64m', '--memory', '4g', '--cpus', '2', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--mount', "type=bind,source=$repoPath\src,target=/fuse-src,readonly", '--mount', "type=bind,source=$targetPath,target=/target,readonly", '--mount', "type=bind,source=$binaryPath,target=/usr/local/bin/fuse-clang-analyzer,readonly", '--env', 'PYTHONPATH=/fuse-src', '--env', 'PYTHONDONTWRITEBYTECODE=1', 'fuse-clang-build:llvm18')
-docker run @dockerLimits python3 -m vigil_fuse doctor
-docker run @dockerLimits python3 -m vigil_fuse.clang_analyzer /target /target/compile_commands.json
+docker run --pull=never --user 65532:65532 --mount "type=bind,source=$outputPath,target=/output" @dockerLimits python3 -m vigil_fuse scan /target --compile-commands compile_commands.json --clang-semantic --format json --output-dir /output
 ```
 
-The same invocation was smoke-tested against the checked-in corpus and returned
-`completed`, 30 selected API observations, and 12 `BUILD_INCLUDED` translation units.
-Windows `doctor` stays `unavailable` because that Linux executable cannot run directly
-on the Windows host.
+This restricted invocation was run against the checked-in semantic C corpus. It returned
+stage status completed, fully parsed all 12 selected translation units, and emitted one
+FUSE-CXX-001 candidate in JSON and SARIF. This synthetic result does not establish
+vulnerability accuracy or real-repository coverage. The Linux analyzer cannot run
+directly on the Windows host.
 
 ## Compilation context and trust boundary
 
@@ -152,6 +185,12 @@ branches, unresolved pointers, macro expansion, C++ namespace identity, all init
 security API names, alternate compile definitions, hostile flags, malformed code and
 observation limits. Native tests skip explicitly when the optional executable is absent.
 
+The native integration test also creates a temporary C++ translation unit containing
+`::gets(out)`, `vendor::gets(out)`, a comment with `gets(out)`, and a string containing
+`gets(out)`. Clang reports only the two calls; FUSE normalizes only the global `gets`
+call and emits one candidate. This verifies the name-based negative controls, not
+declaration identity, input flow, or reachability.
+
 Run the benchmark in two fresh Linux processes:
 
 ```sh
@@ -174,3 +213,5 @@ This measures call recognition on a small synthetic corpus; it provides no vulne
 precision, recall, general codebase accuracy or throughput claim. Full source hashes,
 compiler hash, coverage and environment are in [text](experiments/clang-semantic-benchmark-text.json)
 and [combined](experiments/clang-semantic-benchmark-combined.json) result files.
+
+The standard CLI integration run, reproducibility hashes, and limitations are recorded in [the 2026-12-04 evidence report](experiments/clang-semantic-cli-integration-2026-12-04.md), with the [JSON report](experiments/artifacts/native-clang-cli-2026-12-04/findings.json), [SARIF report](experiments/artifacts/native-clang-cli-2026-12-04/findings.sarif), and [machine-readable manifest](experiments/clang-semantic-cli-integration-2026-12-04.json).

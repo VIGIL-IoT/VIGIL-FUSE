@@ -57,6 +57,131 @@ class SemanticContractTests(unittest.TestCase):
         jsonschema.validate(document(), json.loads(schema.read_text()))
         validate_evidence(document(), CORPUS.resolve(), {"boundary/macro.c"})
 
+    def test_path_filters_select_exact_units_passed_to_native_analyzer(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            selected = root / "src" / "selected.c"
+            excluded = root / "src" / "excluded.c"
+            outside_include = root / "vendor" / "vendor.c"
+            for source in (selected, excluded, outside_include):
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_text("void f(void) {}\n", encoding="utf-8")
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": source.relative_to(root).as_posix(),
+                            "arguments": []
+                            if source == excluded
+                            else ["clang", "-c", source.relative_to(root).as_posix()],
+                        }
+                        for source in (selected, excluded, outside_include)
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            evidence = document()
+            evidence["translation_units"] = [{"file": "src/selected.c", "parsed": True}]
+            evidence["observations"][0].update(
+                file="src/selected.c", spelling_file="src/selected.c"
+            )
+            native_result = subprocess.CompletedProcess(
+                args=["fuse-clang-analyzer"],
+                returncode=0,
+                stdout=json.dumps(evidence),
+                stderr="",
+            )
+            probe = AnalyzerStatus(
+                "Clang semantic analyzer",
+                "completed",
+                "18.1.3",
+                "compile_commands support: available",
+            )
+
+            with (
+                patch("vigil_fuse.clang_analyzer.inspect_clang", return_value=("native", probe)),
+                patch("vigil_fuse.clang_analyzer._run", return_value=native_result) as run,
+            ):
+                result = analyze(
+                    root,
+                    database,
+                    executable="native",
+                    include=("src/**",),
+                    exclude=("src/excluded.c",),
+                )
+            self.assertEqual("completed", result.status.status)
+            self.assertEqual(
+                ({"file": "src/selected.c", "state": "BUILD_INCLUDED"},), result.coverage
+            )
+            command = run.call_args.args[0]
+            self.assertEqual("native", command[0])
+            self.assertTrue(Path(command[1]).samefile(root))
+            self.assertTrue(Path(command[2]).samefile(database))
+            self.assertEqual(["--select", "src/selected.c"], command[3:])
+
+    def test_empty_path_filter_selection_skips_native_probe(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "main.c"
+            source.write_text("void f(void) { gets(0); }\n", encoding="utf-8")
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": "main.c",
+                            "arguments": ["clang", "-c", "main.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            with (
+                patch("vigil_fuse.clang_analyzer.inspect_clang") as inspect,
+                patch("vigil_fuse.clang_analyzer._run") as run,
+            ):
+                result = analyze(root, database, include=("src/**",))
+
+        self.assertEqual("skipped", result.status.status)
+        self.assertIn("No compilation database translation units matched", result.status.detail)
+        self.assertFalse(result.findings)
+        inspect.assert_not_called()
+        run.assert_not_called()
+
+    def test_invalid_later_translation_unit_does_not_claim_partial_filter_coverage(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            valid = root / "src" / "selected.c"
+            unsupported = root / "src" / "unsupported.m"
+            valid.parent.mkdir(parents=True)
+            valid.write_text("void f(void) {}\n", encoding="utf-8")
+            unsupported.write_text("void g(void) {}\n", encoding="utf-8")
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": source.relative_to(root).as_posix(),
+                            "arguments": ["clang", "-c", source.name],
+                        }
+                        for source in (valid, unsupported)
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            with patch("vigil_fuse.clang_analyzer.inspect_clang") as inspect:
+                result = analyze(root, database, include=("src/**",))
+
+        self.assertEqual("failed", result.status.status)
+        self.assertFalse(result.coverage)
+        inspect.assert_not_called()
+
     def test_reject_untrusted_fields_types_paths_and_limits(self) -> None:
         mutations = [
             lambda d: d.update(severity="high"),
@@ -313,6 +438,49 @@ class SemanticFindingTests(unittest.TestCase):
 
 @unittest.skipUnless(NATIVE, "Optional native LLVM analyzer not installed")
 class NativeSemanticTests(unittest.TestCase):
+    def test_gets_negative_controls_use_native_ast_calls(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "input.cpp"
+            source.write_text(
+                'extern "C" char *gets(char *);\n'
+                "namespace vendor { char *gets(char *); }\n"
+                "void examine(char *out) {\n"
+                "  // gets(out);\n"
+                '  const char *text = "gets(out)";\n'
+                "  (void)text;\n"
+                "  ::gets(out);\n"
+                "  vendor::gets(out);\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": "input.cpp",
+                            "arguments": ["ignored", "-c", "-std=c++17", "input.cpp"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            result = analyze(root, database, executable=NATIVE)
+
+        self.assertEqual(result.status.status, "completed", result)
+        calls = [item for item in result.evidence["observations"] if item["kind"] == "call"]
+        self.assertEqual(
+            [(item["name"], item["line"]) for item in calls], [("gets", 7), ("vendor::gets", 8)]
+        )
+        self.assertEqual(
+            [(item["name"], item["line"]) for item in result.sensitive_calls], [("gets", 7)]
+        )
+        self.assertEqual(len(result.findings), 1)
+        self.assertEqual((result.findings[0].file, result.findings[0].start_line), ("input.cpp", 7))
+
     def test_real_ast_corpus(self) -> None:
         result = analyze(CORPUS, CORPUS / "compile_commands.json", executable=NATIVE)
         self.assertEqual(result.status.status, "completed", result)
@@ -375,6 +543,56 @@ class NativeSemanticTests(unittest.TestCase):
                 {"file": "compile_context/toggle.c", "state": "BUILD_INCLUDED"}, result.coverage
             )
 
+    def test_include_and_exclude_filter_native_translation_units(self) -> None:
+        result = analyze(
+            CORPUS,
+            CORPUS / "compile_commands.json",
+            executable=NATIVE,
+            include=("boundary/*",),
+            exclude=("boundary/memory.c",),
+        )
+
+        self.assertEqual(result.status.status, "completed", result)
+        self.assertTrue(result.coverage)
+        self.assertTrue(all(item["file"].startswith("boundary/") for item in result.coverage))
+        self.assertNotIn("boundary/memory.c", {item["file"] for item in result.coverage})
+        self.assertFalse(any(item["name"] == "gets" for item in result.sensitive_calls))
+
+    def test_native_filter_ignores_malformed_arguments_for_excluded_row(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            selected = root / "src" / "selected.c"
+            excluded = root / "src" / "excluded.c"
+            selected.parent.mkdir(parents=True)
+            selected.write_text("void selected(void) {}\n", encoding="utf-8")
+            excluded.write_text("void excluded(void) { gets(0); }\n", encoding="utf-8")
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": "src/selected.c",
+                            "arguments": ["clang", "-c", "src/selected.c"],
+                        },
+                        {"directory": ".", "file": "src/excluded.c", "arguments": []},
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            result = analyze(
+                root,
+                database,
+                executable=NATIVE,
+                include=("src/**",),
+                exclude=("src/excluded.c",),
+            )
+
+        self.assertEqual("completed", result.status.status, result)
+        self.assertEqual(({"file": "src/selected.c", "state": "BUILD_INCLUDED"},), result.coverage)
+        self.assertFalse(result.findings)
+
     def test_hostile_flags_parse_errors_and_budget(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -422,7 +640,8 @@ class NativeDoctorTests(unittest.TestCase):
             capture_output=True,
             text=True,
             env=environment,
-            timeout=10,
+            # Import startup was measured above 13 seconds in the restricted container.
+            timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Clang semantic analyzer: available", result.stdout)

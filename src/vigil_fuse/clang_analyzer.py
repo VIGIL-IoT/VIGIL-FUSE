@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import json
 import re
@@ -310,10 +311,14 @@ def analyze(
     *,
     executable: str | None = None,
     present_sources: tuple[Path, ...] = (),
+    include: tuple[str, ...] = (),
+    exclude: tuple[str, ...] = (),
 ) -> SemanticResult:
-    path, status = inspect_clang(executable)
-    if path is None:
-        return SemanticResult(status)
+    selected: set[str] = set()
+    present: set[str] = set()
+    status: AnalyzerStatus | None = None
+    selection_finalized = False
+    analysis_started = False
     try:
         root = root.resolve(strict=True)
         database = compilation_database.resolve(strict=True)
@@ -324,12 +329,19 @@ def analyze(
         if not isinstance(entries, list) or not 1 <= len(entries) <= 32:
             raise ValueError("Expected 1..32 compilation entries")
         inputs = {database}
-        selected = set()
         for entry in entries:
             if not isinstance(entry, dict):
                 raise ValueError("Invalid compilation entry")
             directory = root / _text(entry.get("directory"), 1024)
             source_name = _text(entry.get("file"), 1024)
+            source = (directory / source_name).resolve(strict=True)
+            if not source.is_relative_to(root):
+                raise ValueError("Source outside input bounds")
+            relative_source = source.relative_to(root).as_posix()
+            if include and not any(fnmatch.fnmatchcase(relative_source, item) for item in include):
+                continue
+            if any(fnmatch.fnmatchcase(relative_source, item) for item in exclude):
+                continue
             arguments = entry.get("arguments")
             if (
                 not isinstance(arguments, list)
@@ -340,12 +352,11 @@ def analyze(
                 )
             ):
                 raise ValueError("Invalid bounded arguments array")
-            source = (directory / source_name).resolve(strict=True)
-            if not source.is_relative_to(root) or source.stat().st_size > MAX_BYTES:
+            if source.stat().st_size > MAX_BYTES:
                 raise ValueError("Source outside input bounds")
             if source.suffix.lower() not in {".c", ".cc", ".cpp", ".cxx"}:
                 raise ValueError("Expected a C or C++ translation unit")
-            selected.add(source.relative_to(root).as_posix())
+            selected.add(relative_source)
             inputs.add(source)
         if len(present_sources) > 32:
             raise ValueError("Too many presence-only sources")
@@ -353,9 +364,34 @@ def analyze(
             _path(file.resolve(strict=True).relative_to(root).as_posix(), root)
             for file in present_sources
         }
+        selection_finalized = True
+        if not selected:
+            return SemanticResult(
+                AnalyzerStatus(
+                    "Clang semantic analyzer",
+                    "skipped",
+                    detail="No compilation database translation units matched path filters",
+                ),
+                coverage=tuple({"file": name, "state": "PRESENT"} for name in sorted(present)),
+            )
+        path, status = inspect_clang(executable)
+        if path is None:
+            return SemanticResult(
+                status,
+                coverage=tuple(
+                    {"file": name, "state": "NOT_PROCESSED"} for name in sorted(selected)
+                )
+                + tuple({"file": name, "state": "PRESENT"} for name in sorted(present)),
+            )
         digests = {file: _digest(file) for file in inputs}
+        analysis_started = True
         result = _run(
-            [path, str(root), str(database)],
+            [
+                path,
+                str(root),
+                str(database),
+                *(argument for name in sorted(selected) for argument in ("--select", name)),
+            ],
             timeout=65,
             cwd=root,
             output_limit_bytes=MAX_BYTES,
@@ -376,7 +412,9 @@ def analyze(
             return SemanticResult(
                 AnalyzerStatus(
                     status.name, "failed", status.version, "Native parser rejected input or failed"
-                )
+                ),
+                coverage=tuple({"file": name, "state": "UNKNOWN"} for name in sorted(selected))
+                + tuple({"file": name, "state": "PRESENT"} for name in sorted(present)),
             )
         evidence = validate_evidence(decode_message(result.stdout.encode()), root, selected)
         if evidence["clang_version"] != status.version:
@@ -402,15 +440,31 @@ def analyze(
             findings_from_validated_calls(calls),
         )
     except subprocess.TimeoutExpired:
-        return SemanticResult(AnalyzerStatus(status.name, "timeout", status.version))
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        state = "UNKNOWN" if analysis_started else "NOT_PROCESSED"
         return SemanticResult(
             AnalyzerStatus(
-                status.name,
+                status.name if status else "Clang semantic analyzer",
+                "timeout",
+                status.version if status else None,
+            ),
+            coverage=tuple({"file": name, "state": state} for name in sorted(selected))
+            + tuple({"file": name, "state": "PRESENT"} for name in sorted(present)),
+        )
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        state = "UNKNOWN" if analysis_started else "NOT_PROCESSED"
+        return SemanticResult(
+            AnalyzerStatus(
+                status.name if status else "Clang semantic analyzer",
                 "failed",
-                status.version,
+                status.version if status else None,
                 "Invalid, oversized or changed semantic input/output",
+            ),
+            coverage=(
+                tuple({"file": name, "state": state} for name in sorted(selected))
+                if selection_finalized
+                else ()
             )
+            + tuple({"file": name, "state": "PRESENT"} for name in sorted(present)),
         )
 
 
