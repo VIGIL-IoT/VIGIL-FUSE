@@ -60,22 +60,35 @@ class ClangSemanticCliTests(unittest.TestCase):
             findings=findings,
         )
 
-    def _scan(self, root: Path, database: Path, output_format: str) -> tuple[int, str]:
+    def _scan(
+        self,
+        root: Path,
+        database: Path,
+        output_format: str,
+        *,
+        include: tuple[str, ...] = (),
+        exclude: tuple[str, ...] = (),
+    ) -> tuple[int, str]:
         stdout = StringIO()
         stderr = StringIO()
+        arguments = [
+            "scan",
+            str(root),
+            "--compile-commands",
+            str(database.relative_to(root)),
+            "--clang-semantic",
+        ]
+        for pattern in include:
+            arguments.extend(("--include", pattern))
+        for pattern in exclude:
+            arguments.extend(("--exclude", pattern))
+        arguments.extend(("--format", output_format))
         with redirect_stdout(stdout), redirect_stderr(stderr):
             exit_code = main(
-                [
-                    "scan",
-                    str(root),
-                    "--compile-commands",
-                    str(database.relative_to(root)),
-                    "--clang-semantic",
-                    "--format",
-                    output_format,
-                ],
+                arguments,
                 _show_banner=False,
             )
+        self._scan_stderr = stderr.getvalue()
         return exit_code, stdout.getvalue()
 
     def test_semantic_analysis_is_opt_in(self) -> None:
@@ -125,7 +138,7 @@ class ClangSemanticCliTests(unittest.TestCase):
             Draft202012Validator(schema).validate(report)
 
         self.assertEqual(0, exit_code)
-        analyze.assert_called_once_with(root, database)
+        analyze.assert_called_once_with(root, database, include=(), exclude=())
         candidate = next(item for item in report["findings"] if item["rule_id"] == "FUSE-CXX-001")
         self.assertEqual("main.c", candidate["location"]["file"])
         analyzer = next(
@@ -136,6 +149,59 @@ class ClangSemanticCliTests(unittest.TestCase):
         self.assertEqual("completed", analyzer["status"])
         self.assertEqual(1, analyzer["parse_coverage"]["selected_files"])
         self.assertEqual(1, analyzer["parse_coverage"]["fully_parsed_files"])
+
+    def test_cli_path_filters_are_passed_to_the_native_stage(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "project"
+            database = self._project(root)
+            with patch(
+                "vigil_fuse.clang_analyzer.analyze",
+                return_value=self._semantic_result(),
+            ) as analyze:
+                self._scan(
+                    root,
+                    database,
+                    "json",
+                    include=("src/**", "main.c"),
+                    exclude=("vendor/**",),
+                )
+
+        analyze.assert_called_once_with(
+            root,
+            database,
+            include=("src/**", "main.c"),
+            exclude=("vendor/**",),
+        )
+
+    def test_empty_cli_path_filter_reports_skipped_zero_coverage(self) -> None:
+        skipped = SemanticResult(
+            status=AnalyzerStatus(
+                "Clang semantic analyzer",
+                "skipped",
+                detail="No compilation database translation units matched path filters",
+            )
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "project"
+            database = self._project(root)
+            with patch("vigil_fuse.clang_analyzer.analyze", return_value=skipped):
+                exit_code, output = self._scan(
+                    root,
+                    database,
+                    "json",
+                    include=("vendor/**",),
+                )
+
+        report = json.loads(output)
+        analyzer = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "Clang semantic analyzer"
+        )
+        self.assertEqual(2, exit_code, self._scan_stderr)
+        self.assertEqual("skipped", analyzer["status"])
+        self.assertEqual(0, analyzer["parse_coverage"]["selected_files"])
+        self.assertEqual(0, analyzer["parse_coverage"]["not_processed_files"])
 
     def test_sarif_report_contains_the_same_native_candidate_and_coverage(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

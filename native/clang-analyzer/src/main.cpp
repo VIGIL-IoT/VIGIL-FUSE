@@ -13,6 +13,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <set>
 #include <thread>
 
 namespace fs = std::filesystem;
@@ -151,13 +152,37 @@ int main(int argc, char **argv) {
       {"clang_version", CLANG_VERSION_STRING}, {"compile_commands", true}})).str();
     return 0;
   }
-  if (argc != 3) { std::cerr << "Usage: fuse-clang-analyzer ROOT COMPILE_COMMANDS\n"; return 2; }
+  if (argc < 3) {
+    std::cerr << "Usage: fuse-clang-analyzer ROOT COMPILE_COMMANDS [--select RELATIVE_SOURCE ...]\n";
+    return 2;
+  }
+  std::set<std::string> selectedPaths;
+  for (int index = 3; index < argc; ++index) {
+    if (std::string(argv[index]) != "--select" || index + 1 >= argc) {
+      std::cerr << "Invalid analyzer option\n";
+      return 2;
+    }
+    selectedPaths.emplace(argv[++index]);
+  }
+  if (selectedPaths.size() > MaxFiles) {
+    std::cerr << "Too many selected translation units\n";
+    return 2;
+  }
   std::thread([] { std::this_thread::sleep_for(std::chrono::seconds(60)); std::_Exit(124); }).detach();
   try {
     Evidence evidence;
     if (std::getenv("CCC_OVERRIDE_OPTIONS"))
       throw std::runtime_error("Compiler environment overrides are unsupported");
     evidence.root = fs::canonical(argv[1]);
+    for (const auto &selected : selectedPaths) {
+      fs::path relative(selected);
+      if (selected.empty() || selected.size() > 1024 || relative.is_absolute() ||
+          relative.generic_string() != selected ||
+          std::any_of(relative.begin(), relative.end(),
+                      [](const fs::path &part) { return part == ".."; }) ||
+          relativeInsideRoot(evidence.root / relative, evidence.root) != selected)
+        throw std::runtime_error("Invalid selected translation unit");
+    }
     auto databasePath = fs::canonical(argv[2]);
     relativeInsideRoot(databasePath, evidence.root);
     auto parsed = llvm::json::parse(readBounded(databasePath));
@@ -181,6 +206,7 @@ int main(int argc, char **argv) {
       relativeInsideRoot(working, evidence.root);
       auto source = fs::canonical(working / file->str());
       auto name = relativeInsideRoot(source, evidence.root);
+      if (!selectedPaths.empty() && selectedPaths.find(name) == selectedPaths.end()) continue;
       readBounded(source);
       std::vector<std::string> flags;
       for (size_t index = 1; index < arguments->size(); ++index) {
@@ -220,6 +246,8 @@ int main(int argc, char **argv) {
       }
       evidence.units.emplace_back(llvm::json::Object{{"file", name}, {"parsed", parsed}});
     }
+    if (evidence.units.empty())
+      throw std::runtime_error("No compilation database units matched selection");
     llvm::json::Array limitations;
     limitations.emplace_back("Build inclusion only; no runtime reachability or vulnerability verdict");
     if (evidence.partial) limitations.emplace_back("Parsing, diagnostic or observation limits made evidence partial");

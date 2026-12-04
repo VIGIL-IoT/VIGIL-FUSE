@@ -42,6 +42,11 @@ commands recorded in it are never executed.
   --output-dir C:\work\reports\firmware
 ```
 
+The scan's `--include` and `--exclude` relative path globs also select Clang translation
+units. Excluded files are not parsed and cannot produce native candidates. If no
+compilation database entries match, the native stage is reported as skipped with zero
+selected files.
+
 The normalized `FUSE-CXX-001` candidate appears with other findings, and the native
 analyzer status and Clang parse counts appear under `coverage.analyzers` in JSON and
 `runs[0].properties.analyzers` in SARIF. If the analyzer cannot run, the report records

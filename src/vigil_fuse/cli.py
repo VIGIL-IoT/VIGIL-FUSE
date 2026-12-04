@@ -695,6 +695,8 @@ def _clang_parse_coverage(semantic: SemanticResult, fallback_selected: int) -> P
             state = unit.get("state")
             if state == "BUILD_INCLUDED":
                 fully_parsed += 1
+            elif state == "NOT_PROCESSED":
+                not_processed += 1
             else:
                 failed += 1
                 if len(diagnostics) < 8:
@@ -735,15 +737,25 @@ def _clang_parse_coverage(semantic: SemanticResult, fallback_selected: int) -> P
 
 
 def _attach_clang_semantics(
-    result: ScanResult, root: Path, compilation_database: Path
+    result: ScanResult,
+    root: Path,
+    compilation_database: Path,
+    *,
+    include: tuple[str, ...],
+    exclude: tuple[str, ...],
 ) -> tuple[ScanResult, AnalyzerStatus]:
     from .clang_analyzer import analyze
 
     database_path = compilation_database
     if not database_path.is_absolute():
         database_path = root / database_path
-    semantic = analyze(root, database_path)
-    coverage = _clang_parse_coverage(semantic, result.compilation_database.unique_translation_units)
+    semantic = analyze(root, database_path, include=include, exclude=exclude)
+    fallback_selected = (
+        0
+        if semantic.status.status == "skipped"
+        else result.compilation_database.unique_translation_units
+    )
+    coverage = _clang_parse_coverage(semantic, fallback_selected)
     analyzer_status = semantic.status
     if analyzer_status.status == "completed" and (
         coverage.failed_files or coverage.not_processed_files
@@ -2812,7 +2824,11 @@ def main(
                 analyzer="Clang semantic analyzer",
             )
             result, clang_status = _attach_clang_semantics(
-                result, analyzer_target, args.compile_commands
+                result,
+                analyzer_target,
+                args.compile_commands,
+                include=include,
+                exclude=exclude,
             )
             stage_status = {
                 "completed": StageStatus.COMPLETE,
