@@ -1,0 +1,132 @@
+{
+  "evidence_kind": "synthetic rule-engine validation",
+  "interpretation": [
+    "Facts record parsed Kconfig observations, not device vulnerabilities.",
+    "Only TRUE composite expressions emit findings; UNKNOWN remains distinct from FALSE.",
+    "Composite provenance records same-file scope, required facts, observed fact IDs, unknown facts, and evaluation reason.",
+    "No physical device, firmware build, or vulnerable program was executed."
+  ],
+  "pack": {
+    "id": "vigil.esp-idf",
+    "sha256": "20e0fb60a0f9977819bec2c62c582f145fb46112353a625c411bdd60abf20ef2",
+    "version": "0.1.0"
+  },
+  "schema_version": "1.0",
+  "scope": "same_file",
+  "synthetic_config_evaluation": {
+    "facts": [
+      {
+        "applicability": "unknown",
+        "fact_type": "vigil.esp-idf.secure_boot.config_enabled",
+        "line": 1,
+        "state": "true"
+      },
+      {
+        "applicability": "unknown",
+        "fact_type": "vigil.esp-idf.debug.jtag_allowed",
+        "line": 2,
+        "state": "true"
+      },
+      {
+        "applicability": "unknown",
+        "fact_type": "vigil.esp-idf.flash_encryption.config_enabled",
+        "line": 3,
+        "state": "true"
+      },
+      {
+        "applicability": "unknown",
+        "fact_type": "vigil.esp-idf.flash_encryption.development_mode",
+        "line": 4,
+        "state": "false"
+      },
+      {
+        "applicability": "unknown",
+        "fact_type": "vigil.esp-idf.tls.skip_server_certificate_verify_default",
+        "line": 5,
+        "state": "false"
+      },
+      {
+        "applicability": "unknown",
+        "fact_type": "vigil.esp-idf.tls.insecure_options_enabled",
+        "line": 6,
+        "state": "false"
+      }
+    ],
+    "findings": [
+      {
+        "evidence": "The expression resolved TRUE within this one configuration file using 3 explicitly observed fact(s). Raw configuration values are omitted.",
+        "rule_id": "vigil.esp-idf/ESP-JTAG-WITH-SECURITY",
+        "rule_provenance": {
+          "claimed_maintainer": "Team VIGIL",
+          "claimed_maturity": "VALIDATED_SYNTHETIC",
+          "detector": "composite-expression",
+          "evaluation_reason": "Resolved TRUE under three-valued logic within the same file; unobserved operands, if any, remained UNKNOWN.",
+          "maturity": "VALIDATED_SYNTHETIC",
+          "maturity_basis": "bundled-synthetic-fixtures",
+          "observed_fact_ids": [
+            "b39e60be7e70208c17a7f8612c49decd21114591bc212597bd741f0bc7318062",
+            "de9559712773a2bbe1d3841fefbef0ffbe2d834620796876797b061fa7335533",
+            "ef33814092d290aa405466154b81081283914221cc50f2cdbd17c3e6d71df882"
+          ],
+          "pack_id": "vigil.esp-idf",
+          "pack_sha256": "20e0fb60a0f9977819bec2c62c582f145fb46112353a625c411bdd60abf20ef2",
+          "pack_version": "0.1.0",
+          "publisher_category_claim": "fuse-official",
+          "publisher_category_status": "bundled",
+          "required_facts": [
+            "vigil.esp-idf.debug.jtag_allowed",
+            "vigil.esp-idf.flash_encryption.config_enabled",
+            "vigil.esp-idf.secure_boot.config_enabled"
+          ],
+          "rule_id": "ESP-JTAG-WITH-SECURITY",
+          "rule_version": "1.0.0",
+          "scope": "same_file",
+          "source_kind": "fuse-bundled",
+          "unknown_fact_types": []
+        },
+        "title": "ESP-IDF configuration allows JTAG with a security feature enabled"
+      }
+    ],
+    "input_kind": "fixed sdkconfig text",
+    "limitations": [],
+    "source_file": "sdkconfig"
+  },
+  "three_valued_logic_cases": [
+    {
+      "case": "all_of_true_unknown",
+      "state": "unknown"
+    },
+    {
+      "case": "all_of_true_false",
+      "state": "false"
+    },
+    {
+      "case": "any_of_false_unknown",
+      "state": "unknown"
+    },
+    {
+      "case": "any_of_true_unknown",
+      "state": "true"
+    },
+    {
+      "case": "none_of_false_false",
+      "state": "true"
+    },
+    {
+      "case": "none_of_false_unknown",
+      "state": "unknown"
+    },
+    {
+      "case": "not_unknown",
+      "state": "unknown"
+    },
+    {
+      "case": "count_at_least_two_true",
+      "state": "true"
+    },
+    {
+      "case": "count_at_least_two_unknown",
+      "state": "unknown"
+    }
+  ]
+}

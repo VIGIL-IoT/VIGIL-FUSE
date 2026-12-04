@@ -1,0 +1,315 @@
+{
+  "schema_version": "fuse_matlab_precision_matrix_v1",
+  "scanner_base_commit": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "rules": [
+    "FUSE-MAT-001",
+    "FUSE-MAT-002"
+  ],
+  "interpretation": "These rows classify bounded analyzer behavior against controlled fixtures and documented unsupported semantics. They are not field precision, recall, or vulnerability prevalence metrics.",
+  "cases": [
+    {
+      "case_id": "mat001-input-to-command-sink",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A supported input flow reaching system, unix, or dos produces a finding with full coverage when no unsupported construct intervenes.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-dynamic-unix.m",
+        "tests/fixtures/matlab-security/mat001-dynamic-dos.m"
+      ]
+    },
+    {
+      "case_id": "mat001-getenv-to-command-sink",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A modeled getenv value reaching a supported command sink produces a finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-getenv-command.m"
+      ]
+    },
+    {
+      "case_id": "mat002-input-to-dynamic-evaluation",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A supported input flow reaching eval or evalin produces a finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat002-dynamic-eval.m",
+        "tests/fixtures/matlab-security/mat002-dynamic-evaluation.m"
+      ]
+    },
+    {
+      "case_id": "mat002-getenv-to-dynamic-evaluation",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A modeled getenv value reaching a supported evaluation sink produces a finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat002-getenv-eval.m"
+      ]
+    },
+    {
+      "case_id": "local-assignment-and-alias",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A modeled source remains tracked through local assignments and aliases.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-dynamic-command.m"
+      ]
+    },
+    {
+      "case_id": "string-concatenation",
+      "classification": "SUPPORTED",
+      "expected_behavior": "Tracked values remain tracked through supported string concatenation.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-concatenated-command.m",
+        "tests/fixtures/matlab-security/mat002-concatenated-eval.m"
+      ]
+    },
+    {
+      "case_id": "sprintf-formatting",
+      "classification": "SUPPORTED",
+      "expected_behavior": "Tracked arguments remain tracked through the modeled sprintf wrapper.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-dynamic-command.m"
+      ]
+    },
+    {
+      "case_id": "char-and-string-conversions",
+      "classification": "SUPPORTED",
+      "expected_behavior": "Tracked values remain tracked through the tested char and string conversions.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-converted-command.m",
+        "tests/fixtures/matlab-security/mat002-dynamic-evaluation.m"
+      ]
+    },
+    {
+      "case_id": "function-parameter-to-sink",
+      "classification": "PARTIAL",
+      "expected_behavior": "No finding is emitted solely from a function parameter; a supported sink reached by that parameter marks coverage partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-parameter-context.m",
+        "tests/fixtures/matlab-security/mat002-parameter-context.m"
+      ]
+    },
+    {
+      "case_id": "anonymous-function-parameter-to-sink",
+      "classification": "PARTIAL",
+      "expected_behavior": "An anonymous-function parameter has unknown caller context and causes partial coverage at a supported sink, without a finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-anonymous-parameter-context.m",
+        "tests/fixtures/matlab-security/mat002-anonymous-parameter-context.m"
+      ]
+    },
+    {
+      "case_id": "anonymous-function-captured-local-source",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A locally modeled source captured by an analyzed anonymous-function body remains tracked; invocation and runtime reachability are not established.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-anonymous-capture.m"
+      ]
+    },
+    {
+      "case_id": "nested-function-parameter-to-sink",
+      "classification": "PARTIAL",
+      "expected_behavior": "Nested function parameters are treated as caller-unknown; no finding is emitted and coverage is partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-nested-parameter-context.m",
+        "tests/fixtures/matlab-security/mat002-nested-parameter-context.m"
+      ]
+    },
+    {
+      "case_id": "nested-function-local-source-to-sink",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A modeled source created and consumed inside one nested function body reaches its supported sink; the nested body is analyzed independently.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-nested-local-source.m",
+        "tests/fixtures/matlab-security/mat002-nested-local-source.m"
+      ]
+    },
+    {
+      "case_id": "nested-function-captured-taint",
+      "classification": "PARTIAL",
+      "expected_behavior": "A tainted outer local captured by a nested function is not joined across scopes; coverage is partial and no finding is emitted.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-nested-captured-source.m",
+        "tests/fixtures/matlab-security/mat002-nested-captured-source.m"
+      ]
+    },
+    {
+      "case_id": "unresolved-value-to-sink",
+      "classification": "PARTIAL",
+      "expected_behavior": "An unresolved identifier reaching a supported sink is not assumed clean or attacker-controlled; coverage is partial and no finding is emitted.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-unresolved-value-context.m",
+        "tests/fixtures/matlab-security/mat002-unresolved-value-context.m"
+      ]
+    },
+    {
+      "case_id": "member-method-with-built-in-sink-name",
+      "classification": "PARTIAL",
+      "expected_behavior": "A member method named system, eval, or another modeled sink is not treated as the MATLAB built-in; tracked or contextual arguments mark coverage partial without a finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-member-method-context.m",
+        "tests/fixtures/matlab-security/mat002-member-method-context.m"
+      ]
+    },
+    {
+      "case_id": "interprocedural-return-propagation",
+      "classification": "UNSUPPORTED",
+      "expected_behavior": "Flow through a user-defined function return and into a caller is not modeled; no completeness or security claim is made for that path.",
+      "evidence": [
+        "docs/matlab-security-analysis.md"
+      ]
+    },
+    {
+      "case_id": "branch-and-loop-flow-joins",
+      "classification": "UNSUPPORTED",
+      "expected_behavior": "Control-flow joins and loops are outside the intraprocedural straight-line model; affected analysis is partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-control-flow.m",
+        "docs/matlab-security-analysis.md"
+      ]
+    },
+    {
+      "case_id": "nested-scope-captured-flow",
+      "classification": "PARTIAL",
+      "expected_behavior": "Nested scopes are analyzed separately; inter-scope calls and captured-value flow are not joined, and unresolved values at sinks remain partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-nested-parameter-context.m",
+        "docs/matlab-security-analysis.md"
+      ]
+    },
+    {
+      "case_id": "constant-sink-argument",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A constant command or expression is not reported as externally controlled by these rules.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-constant-command.m",
+        "tests/fixtures/matlab-security/mat002-constant-evaluation.m"
+      ]
+    },
+    {
+      "case_id": "fixed-constant-variable-to-sink",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A local variable assigned a fixed literal remains untainted at a supported sink.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-fixed-constant-variable.m",
+        "tests/fixtures/matlab-security/mat002-fixed-constant-variable.m"
+      ]
+    },
+    {
+      "case_id": "unrelated-input-in-scope",
+      "classification": "SUPPORTED",
+      "expected_behavior": "An input source unrelated to the constant expression at eval does not taint that expression.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat002-unrelated-input.m"
+      ]
+    },
+    {
+      "case_id": "validatestring-token-allowlist",
+      "classification": "PARTIAL",
+      "expected_behavior": "The constrained token pattern excludes shell control syntax for literal choice sets; it does not assess command effects or establish operational safety.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-validated-command.m",
+        "tests/fixtures/matlab-security/mat001-validated-untrusted-commands.m",
+        "docs/matlab-security-analysis.md"
+      ]
+    },
+    {
+      "case_id": "malformed-input-recovery",
+      "classification": "PARTIAL",
+      "expected_behavior": "Recoverable statements may retain findings, but malformed or unparseable source is not labeled fully analyzed.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-malformed-tail.m",
+        "tests/fixtures/matlab-security/mat001-unparseable.m"
+      ]
+    },
+    {
+      "case_id": "zero-argument-anonymous-return",
+      "classification": "SUPPORTED",
+      "expected_behavior": "A modeled source returned directly or through a captured local by a zero-argument anonymous handle is tracked through direct local invocation or feval with the known handle.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-anonymous-input-return.m",
+        "tests/fixtures/matlab-security/mat001-anonymous-captured-return.m",
+        "tests/fixtures/matlab-security/mat002-anonymous-input-return.m",
+        "tests/fixtures/matlab-security/mat002-anonymous-captured-return.m"
+      ]
+    },
+    {
+      "case_id": "static-named-function-handles",
+      "classification": "SUPPORTED",
+      "expected_behavior": "Statically named handles to modeled input, getenv, and sink functions retain their known local identity when invoked; shadowed names are partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-named-input-handle.m",
+        "tests/fixtures/matlab-security/mat001-named-getenv-handle.m",
+        "tests/fixtures/matlab-security/mat001-named-system-handle.m",
+        "tests/fixtures/matlab-security/mat002-named-input-handle.m",
+        "tests/fixtures/matlab-security/mat002-named-eval-handle.m"
+      ]
+    },
+    {
+      "case_id": "parameterized-anonymous-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "A parameterized anonymous function return is not specialized with the actual call arguments; contextual flow reaching a sink remains partial and emits no finding.",
+      "evidence": [
+        "tests/test_matlab_security.py"
+      ]
+    },
+    {
+      "case_id": "dynamic-anonymous-dispatch",
+      "classification": "PARTIAL",
+      "expected_behavior": "String-based or unresolved feval and str2func targets inside an anonymous handle remain partial and emit no finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-anonymous-dynamic-input.m",
+        "tests/fixtures/matlab-security/mat002-anonymous-dynamic-input.m"
+      ]
+    },
+    {
+      "case_id": "unknown-callback-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "An unknown helper receiving a known function handle does not transfer that handle identity to its return; resulting invocation remains partial and emits no finding.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-unknown-callback-return.m"
+      ]
+    },
+    {
+      "case_id": "caller-supplied-callable-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "A function parameter invoked as a callback has unknown return semantics. A supported sink reached by that return emits no finding and marks coverage partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-caller-callback-return.m",
+        "tests/fixtures/matlab-security/mat002-caller-callback-return.m"
+      ]
+    },
+    {
+      "case_id": "interprocedural-helper-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "Return flow from a project-defined helper is not summarized across function boundaries. A supported sink reached by the result emits no finding and marks coverage partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-interprocedural-return.m",
+        "tests/fixtures/matlab-security/mat002-interprocedural-return.m"
+      ]
+    },
+    {
+      "case_id": "unknown-external-function-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "An unmodeled external function return is contextual. A supported sink reached by the result emits no finding and marks coverage partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-unknown-external-return.m",
+        "tests/fixtures/matlab-security/mat002-unknown-external-return.m"
+      ]
+    },
+    {
+      "case_id": "shadowed-sink-call-return",
+      "classification": "PARTIAL",
+      "expected_behavior": "A project-defined function shadowing a modeled sink can return an unknown value. If that value reaches another supported sink, no finding is emitted and coverage is partial.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-shadowed-call-return.m",
+        "tests/fixtures/matlab-security/mat002-shadowed-call-return.m"
+      ]
+    },
+    {
+      "case_id": "contextual-callback-invocation",
+      "classification": "PARTIAL",
+      "expected_behavior": "A caller-supplied or otherwise contextual callback called with tainted input has unresolved side effects. No finding is emitted and coverage is partial even when the callback return is unused.",
+      "evidence": [
+        "tests/fixtures/matlab-security/mat001-shadowed-sink-parameter.m",
+        "tests/fixtures/matlab-security/mat002-shadowed-sink-parameter.m",
+        "tests/fixtures/matlab-security/mat001-contextual-callback.m"
+      ]
+    }
+  ]
+}

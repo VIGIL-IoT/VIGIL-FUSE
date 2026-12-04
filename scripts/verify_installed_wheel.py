@@ -56,9 +56,22 @@ def main() -> int:
         environment.pop("PYTHONPATH", None)
         environment["PYTHONNOUSERSITE"] = "1"
         run([str(python), "-m", "pip", "install", str(wheels[0])], cwd=outside, env=environment)
+        run([str(python), "-m", "pip", "check"], cwd=outside, env=environment)
         run([str(cli), "--version"], cwd=outside, env=environment)
         run([str(cli), "--help"], cwd=outside, env=environment)
         run([str(cli), "scan", "--help"], cwd=outside, env=environment)
+        rules_validation = run(
+            [str(cli), "rules", "validate", "builtin:esp-idf-core", "--format", "json"],
+            cwd=outside,
+            env=environment,
+        )
+        assert json.loads(rules_validation.stdout)["valid_rules"] == 8
+        rules_fixture = run(
+            [str(cli), "rules", "test", "builtin:esp-idf-core", "--format", "json"],
+            cwd=outside,
+            env=environment,
+        )
+        assert json.loads(rules_fixture.stdout)["coverage"] == 100.0
         doctor = run([str(cli), "doctor", "--format", "json"], cwd=outside, env=environment)
         report = json.loads(doctor.stdout)
         assert report["fuse"]["status"] == "AVAILABLE"
@@ -84,6 +97,11 @@ def main() -> int:
                 "assert files('vigil_fuse').joinpath('policies/production_iot.rego').is_file(); "
                 "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.12.schema.json').is_file(); "
                 "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.15.schema.json').is_file(); "
+                "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.16.schema.json').is_file(); "
+                "assert files('vigil_fuse').joinpath('schemas/fuse-report-1.18.schema.json').is_file(); "
+                "assert files('vigil_fuse').joinpath('schemas/rule-pack-1.0.schema.json').is_file(); "
+                "assert files('vigil_fuse').joinpath('rule_packs/packs/esp_idf_core.toml').is_file(); "
+                "assert files('vigil_fuse').joinpath('rule_packs/fixtures/esp-idf-core/manifest.toml').is_file(); "
                 "assert files('vigil_fuse').joinpath('hardware_advisories.json').is_file(); "
                 "assert files('vigil_fuse').joinpath('resources/citation.cff').is_file(); "
                 "print('package metadata and resources OK')",
@@ -105,7 +123,7 @@ def main() -> int:
         )
         scan = json.loads(output.read_text(encoding="utf-8"))
         assert scan["tool"]["name"] == "FUSE"
-        assert scan["schema_version"] == "1.15"
+        assert scan["schema_version"] == "1.18"
         assert scan["project_identity"]["schema_version"] == "1.0"
         assert scan["generated_by"]["repository"] == "https://github.com/VIGIL-IoT/VIGIL-FUSE"
         installed_module = Path(
@@ -117,10 +135,11 @@ def main() -> int:
         ).resolve()
         assert installed_module.is_relative_to(environment_path.resolve())
         run(
-            [str(python), "-m", "pip", "install", f"{wheels[0]}[test]"],
+            [str(python), "-m", "pip", "install", f"{wheels[0]}[test,matlab]"],
             cwd=outside,
             env=environment,
         )
+        run([str(python), "-m", "pip", "check"], cwd=outside, env=environment)
         test_environment = dict(environment)
         for name in tuple(test_environment):
             if name.startswith("GIT_CONFIG_"):

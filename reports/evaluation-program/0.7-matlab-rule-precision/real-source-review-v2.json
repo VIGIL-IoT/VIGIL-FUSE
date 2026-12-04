@@ -1,0 +1,76 @@
+{
+  "schema_version": "fuse_matlab_precision_source_review_v1",
+  "source_manifest": "reports/evaluation-program/0.7-matlab-rule-precision/source-corpus-v1.json",
+  "rescan_artifact": "reports/evaluation-program/0.7-matlab-rule-precision/real-source-rescan-v4.json",
+  "scanner_base_commit": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
+  "corpus_summary": {
+    "pinned_repositories": 5,
+    "passes_per_repository": 2,
+    "semantic_mismatches": 0,
+    "unreadable_or_oversized_matlab_files": 0,
+    "target_source_executed": false,
+    "network_accessed_by_runner": false,
+    "precision_or_recall_claimed": false
+  },
+  "rule_candidate_summary": {
+    "FUSE-MAT-001": {
+      "sink_candidate_files": 20,
+      "candidate_files_with_lexical_source_tokens": 0,
+      "chebfun_parse_states_per_pass": {
+        "full": 19,
+        "partial": 1
+      },
+      "findings_per_pass": 0,
+      "note": "The 21 lexical system( matches in Chebfun were manually reviewed as comments about equation systems, not MATLAB system calls."
+    },
+    "FUSE-MAT-002": {
+      "sink_candidate_files": 69,
+      "candidate_files_with_lexical_source_tokens": 3,
+      "chebfun_parse_states_per_pass": {
+        "full": 4,
+        "partial": 65
+      },
+      "findings_per_pass": 0,
+      "note": "Lexical token counts include comments, literals, methods, and non-source uses; they are candidate counts, not confirmed call counts."
+    }
+  },
+  "repositories_without_lexical_matlab_rule_candidates": [
+    "mathworks/arithmetic",
+    "MathWorks-Teaching-Resources/examples-in-heat-transfer",
+    "mathworks-robotics/getting-started-ros",
+    "mathworks/matlab-model-view-controller"
+  ],
+  "manual_candidate_reviews": [
+    {
+      "repository": "chebfun/chebfun",
+      "path": "@chebguiController/setupPanelInput.m",
+      "line": 315,
+      "candidate_reason": "The GUI text returned by get reaches eval(strk); lexical source matching also sees input(1) at line 379.",
+      "source_review": "input(1) is indexing the local numeric variable named input, not calling MATLAB input. The flow into eval originates from a GUI get call and unresolved handler context, which is not one of the modeled input or getenv sources.",
+      "scanner_outcome": "PARTIAL, no finding",
+      "disposition": "CONTEXT_NOT_ADJUDICATED",
+      "note": "No claim is made about caller control, GUI deployment, or exploitability."
+    },
+    {
+      "repository": "chebfun/chebfun",
+      "path": "chebguiWindow.m",
+      "line": 1213,
+      "candidate_reason": "evalin reads a workspace variable selected through a list dialog; an input( token also occurs in a comment at line 723.",
+      "source_review": "The selected value is a workspace variable name derived from evalin('base', 'whos') and a dialog selection. The lexical input match is documentation text, not a supported input source call. The analyzer does not resolve caller or workspace context here.",
+      "scanner_outcome": "PARTIAL, no finding",
+      "disposition": "CONTEXT_NOT_ADJUDICATED",
+      "note": "The available evidence does not establish attacker control or a vulnerable variable-name path."
+    },
+    {
+      "repository": "chebfun/chebfun",
+      "path": "minimax.m",
+      "line": 2022,
+      "candidate_reason": "eval constructs a function handle from the function parameter op; lexical input matches in this file are API comments and documentation.",
+      "source_review": "The sink argument is derived from the function parameter op after str2num and symvar processing. This is caller-context-dependent and not a modeled input or getenv source.",
+      "scanner_outcome": "PARTIAL, no finding",
+      "disposition": "CONTEXT_NOT_ADJUDICATED",
+      "note": "The source pair is not a labeled vulnerable/fixed example, so this does not establish a false negative or a safe call."
+    }
+  ],
+  "interpretation": "The updated five-repository two-pass rescan remains unlabelled and produced no findings. The same three MAT-002 source-token candidates remain unadjudicated. Their manual reviews are reused from real-source-review-v1.json because the manifest hash and all pinned repository revisions are unchanged. Zero findings do not establish precision, recall, safety, or absence of vulnerabilities."
+}

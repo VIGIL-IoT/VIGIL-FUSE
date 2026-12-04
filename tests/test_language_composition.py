@@ -276,7 +276,7 @@ def test_linguist_fixture_classifications(tmp_path: Path) -> None:
 @pytest.mark.skipif(
     not os.environ.get("FUSE_LINGUIST_IMAGE"), reason="requires pinned Linguist image"
 )
-def test_tracked_graph_is_stable_and_detects_same_size_source_drift(tmp_path: Path) -> None:
+def test_tracked_graph_is_stable_and_detects_source_and_asset_drift(tmp_path: Path) -> None:
     from scripts.generate_language_composition import read_linguist_inventory
 
     repo = tmp_path / "repo"
@@ -296,4 +296,11 @@ def test_tracked_graph_is_stable_and_detects_same_size_source_drift(tmp_path: Pa
     write_outputs(first, repo / "assets" / "generated")
     assert inventory() == first
     source.write_text("value = 2\n", encoding="utf-8")
-    assert inventory()["input_sha256"] != first["input_sha256"]
+    changed_source = inventory()
+    assert changed_source["input_sha256"] != first["input_sha256"]
+
+    banner = repo / "banner.png"
+    banner.write_bytes(b"\x89PNG\r\n\x1a\n")
+    changed_asset = inventory()
+    assert changed_asset["input_sha256"] != changed_source["input_sha256"]
+    assert "banner.png" in {item["path"] for item in changed_asset["non_language_assets"]}

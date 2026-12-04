@@ -1,0 +1,96 @@
+{
+  "schema_version": "vigil_fuse_historical_supported_pairs_manifest_v1",
+  "status": "PREPARED",
+  "created_on_utc": "2026-11-29",
+  "claim_boundary": "Maintainer or reporter GitHub security advisories establish the historical affected/fixed labels. FUSE outputs are static signals only, not exploitability validation or new vulnerability claims.",
+  "safety": {
+    "target_code_executed": false,
+    "target_builds_executed": false,
+    "network_during_scan": false,
+    "remote_services_probed": false,
+    "maintainers_contacted": false,
+    "raw_workflow_content_committed": false
+  },
+  "pairs": [
+    {
+      "pair_id": "openlit-pull-request-target-checkout",
+      "repository": "openlit/openlit",
+      "repository_size_kb": 362892,
+      "license": "Apache-2.0",
+      "advisory_id": "CVE-2026-27941",
+      "advisory_url": "https://github.com/openlit/openlit/security/advisories/GHSA-9jgv-x8cq-296q",
+      "ground_truth_source": "GitHub repository security advisory",
+      "affected_revision": {
+        "role": "vulnerable",
+        "commit_sha": "f0fc8fa9f2a14eff70750aa81005076fe96e861b",
+        "workflow_files": [
+          ".github/workflows/pylint.yml"
+        ],
+        "file_blob_sha": "e165aafefdfddd825dfe3ab2aba50177269b7cb9",
+        "file_content_sha256": "b5439d9401377a8dbcd72c50bcb449aa5c886568b250ab15c2e7d6a905d6d52b"
+      },
+      "fixed_revision": {
+        "role": "fixed",
+        "commit_sha": "4a62039a1659d6cbb8913172693f587b5fc2546c",
+        "workflow_files": [
+          ".github/workflows/pylint.yml"
+        ],
+        "file_blob_sha": "97d99e0122e475a03893655f68fc503cce57fee4",
+        "file_content_sha256": "7ece5ac9a6bb0942fc1918969d3b5b2c40fb1e41980d5da7a8ef559d4ba2590a"
+      },
+      "selection_rationale": "The advisory names this workflow and describes pull_request_target combined with checkout of the pull request head and execution of that code. This directly matches the documented FUSE-GHA-003 pattern. Only the workflow file is scanned because the full repository exceeds the frozen cohort size limit."
+    },
+    {
+      "pair_id": "typst-packages-pull-request-target-checkout",
+      "repository": "typst/packages",
+      "repository_size_kb": 2119859,
+      "license": "Apache-2.0",
+      "advisory_id": "GHSA-j5gp-pf74-5pj6",
+      "advisory_url": "https://github.com/typst/packages/security/advisories/GHSA-j5gp-pf74-5pj6",
+      "ground_truth_source": "GitHub repository security advisory",
+      "affected_revision": {
+        "role": "vulnerable",
+        "commit_sha": "6fc12cafee561bce6c8dcfc7f439c5d00481a98b",
+        "workflow_files": [
+          ".github/workflows/test_pr.yml"
+        ],
+        "file_blob_sha": "e3ca6674c448483faab6f794b7787da6e9b1286a",
+        "file_content_sha256": "542922708e49f3db829d3f537dbbfb9e53d9c486fab8d48b48901f9b1d4dca0d"
+      },
+      "fixed_revision": {
+        "role": "fixed",
+        "commit_sha": "7dcd854203942f500ffdc9a0bf84c5367104cb27",
+        "workflow_files": [
+          {
+            "path": ".github/workflows/test.yml",
+            "blob_sha": "f7c040e051e14fbe34d058317de6e1077927741f",
+            "size_bytes": 1960,
+            "content_sha256": "0eca3e901824d7745d53b0d36a59fa5ef150291fae9eb39fca7eeff87b4d5f14"
+          },
+          {
+            "path": ".github/workflows/lint.yml",
+            "blob_sha": "e15d0172cc2a5555f7e463babd92416125ca49a0",
+            "size_bytes": 1408,
+            "content_sha256": "3b50c7a43b0f72a13ba7263034f63bb4c0b67b6ec5537c37b57c7010c796e420"
+          }
+        ]
+      },
+      "selection_rationale": "The advisory identifies the test_pr.yml workflow, use of pull_request_target, checkout of the pull request head, and execution of untrusted code. The fixed revision removes test_pr.yml and adds normal test/lint workflows. Only these workflow files are scanned because the full repository greatly exceeds the frozen cohort size limit."
+    }
+  ],
+  "scan_protocol": {
+    "builds": [
+      "RC1",
+      "PR30_CANDIDATE"
+    ],
+    "expected_rule_hypothesis": "FUSE-GHA-003 may be present in affected workflow files and absent in fixed workflow files; this is a test hypothesis, not a guaranteed finding.",
+    "comparison_fields": [
+      "rule IDs",
+      "finding IDs",
+      "coverage",
+      "analyzer state",
+      "report validity"
+    ],
+    "evidence_values_copied": false
+  }
+}

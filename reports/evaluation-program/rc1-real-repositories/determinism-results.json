@@ -1,0 +1,91 @@
+{
+  "schema_version": "rc1_determinism_results_v1",
+  "status": "PASS",
+  "release_candidate": {
+    "pypi_version": "0.6.0rc1",
+    "tag": "v0.6.0-rc1",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0"
+  },
+  "method": "Two identical scans per pinned checkout with the public PyPI wheel and identical passive generic configuration; generated timestamps were excluded.",
+  "repositories_tested": 3,
+  "scan_runs": 6,
+  "repositories": [
+    {
+      "repository_id": "requests",
+      "repository": "psf/requests",
+      "commit_sha": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "attempts": [
+        1,
+        2
+      ],
+      "finding_count": 0,
+      "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "input_manifest_sha256": "bf62ada9d1631374688de2055c3241bf5ada14858670b1c07a5ede8e6006aa98",
+      "comparisons": {
+        "report_top_level_keys_equal": true,
+        "findings_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_results_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "littlefs",
+      "repository": "littlefs-project/littlefs",
+      "commit_sha": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+      "attempts": [
+        1,
+        2
+      ],
+      "finding_count": 0,
+      "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "input_manifest_sha256": "e15a6eaaf299c6a2c56b6b3fd1dbbe9dda100404c9774b6b51bffbbb3aed209e",
+      "comparisons": {
+        "report_top_level_keys_equal": true,
+        "findings_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_results_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "fastapi",
+      "repository": "fastapi/fastapi",
+      "commit_sha": "05e6df7e906c3decba377c37548019973f40bf15",
+      "attempts": [
+        1,
+        2
+      ],
+      "finding_count": 28,
+      "finding_identity_sha256": "d19a2d6412456347ce7f668a05ebedafa0425c11f454464983308aecfc159b6c",
+      "input_manifest_sha256": "6f5da0617dae78e6c8af2c609111f5b883c15bac1f1aee2a131320e9340d1fce",
+      "comparisons": {
+        "report_top_level_keys_equal": true,
+        "findings_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_results_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Three repositories were tested on one Windows 11 and Python 3.14.7 environment.",
+    "This establishes repeatability for the compared report fields, not cross-platform determinism."
+  ]
+}

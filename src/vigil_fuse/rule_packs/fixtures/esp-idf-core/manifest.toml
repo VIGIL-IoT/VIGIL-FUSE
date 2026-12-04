@@ -1,0 +1,37 @@
+schema_version = "1.0"
+
+[[cases]]
+name = "secure-boot-jtag-combination"
+kind = "positive"
+input = "positive-jtag/sdkconfig"
+expected_facts = { "vigil.esp-idf.secure_boot.config_enabled" = "true", "vigil.esp-idf.debug.jtag_allowed" = "true" }
+expected_findings = ["vigil.esp-idf/ESP-JTAG-WITH-SECURITY"]
+
+[[cases]]
+name = "flash-encryption-development-mode"
+kind = "positive"
+input = "positive-flash-development/sdkconfig"
+expected_facts = { "vigil.esp-idf.flash_encryption.config_enabled" = "true", "vigil.esp-idf.flash_encryption.development_mode" = "true" }
+expected_findings = ["vigil.esp-idf/ESP-FLASH-ENCRYPTION-DEVELOPMENT-MODE"]
+
+[[cases]]
+name = "explicitly-disabled-options"
+kind = "negative"
+input = "negative/sdkconfig"
+expected_facts = { "vigil.esp-idf.secure_boot.config_enabled" = "true", "vigil.esp-idf.debug.jtag_allowed" = "false", "vigil.esp-idf.flash_encryption.config_enabled" = "true", "vigil.esp-idf.flash_encryption.development_mode" = "false", "vigil.esp-idf.tls.skip_server_certificate_verify_default" = "false", "vigil.esp-idf.tls.insecure_options_enabled" = "false" }
+expected_findings = []
+
+[[cases]]
+name = "defaults-are-candidates"
+kind = "contextual"
+input = "contextual/sdkconfig.defaults"
+expected_facts = { "vigil.esp-idf.secure_boot.config_enabled" = "true", "vigil.esp-idf.debug.jtag_allowed" = "true" }
+expected_applicability = { "vigil.esp-idf.secure_boot.config_enabled" = "candidate", "vigil.esp-idf.debug.jtag_allowed" = "candidate" }
+expected_findings = ["vigil.esp-idf/ESP-JTAG-WITH-SECURITY"]
+
+[[cases]]
+name = "duplicate-setting-remains-unknown"
+kind = "malformed"
+input = "malformed/sdkconfig"
+expected_facts = { "vigil.esp-idf.secure_boot.config_enabled" = "unknown", "vigil.esp-idf.debug.jtag_allowed" = "true" }
+expected_findings = []

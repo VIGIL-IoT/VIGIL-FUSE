@@ -4,7 +4,7 @@
     "detected": "FUSE recognizes the input or artifact type, but this alone means no security analyzer completed.",
     "basic": "Documented native checks ran over selected file types without resolving the effective product build.",
     "supported": "The named input, tool versions, operating systems, and positive, negative, and boundary cases have regression coverage.",
-    "partial": "Some useful stages completed while an applicable stage was skipped, unavailable, or failed.",
+    "partial": "Some useful stages completed while selected inputs or applicable stages were skipped, malformed, unsupported, or otherwise incomplete.",
     "experimental": "An opt-in adapter is available, but its scope or output contract is not stable enough for a broad support claim.",
     "planned": "No analysis capability is available yet.",
     "unsupported": "FUSE did not select a security analyzer for this input type."
@@ -15,10 +15,10 @@
       "input": "Explicit compile_commands.json with passive arguments arrays",
       "profile": "generic",
       "label": "experimental",
-      "scope": "Opt-in LibTooling AST observations, strict Python validation and selected-build inclusion evidence.",
+      "scope": "Opt-in LibTooling AST observations, strict Python validation, selected-build inclusion evidence, and an exact direct gets() CWE-242 candidate.",
       "limitations": [
         "Optional native LLVM/Clang build required",
-        "No automatic findings, data flow, symbolic execution or runtime reachability",
+        "Only exact direct gets() calls create a candidate; no general data flow, symbolic execution or runtime reachability",
         "Narrow compiler argument allowlist; main-file observations only",
         "Host execution is not an OS sandbox; isolate untrusted inputs"
       ]
@@ -28,10 +28,26 @@
       "input": "Common source and configuration files",
       "profile": "generic",
       "label": "basic",
-      "scope": "Native source/configuration rules including bounded Python AST and Dockerfile checks.",
+      "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
       "limitations": [
+        "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+        "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
         "No build resolution",
         "No runtime or device validation"
+      ]
+    },
+    {
+      "id": "source.matlab",
+      "input": "MATLAB .m source files",
+      "profile": "generic",
+      "label": "experimental",
+      "scope": "Tree-sitter parsing with conservative .m classification and bounded intraprocedural input-to-command and input-to-evaluation flows.",
+      "limitations": [
+        "Objective-C and ambiguous .m files are reported as unsupported by the MATLAB rules",
+        "Only selected input/getenv sources, system/unix/dos sinks, and eval/evalin sinks are modeled",
+        "Only straight-line assignments, simple aliases, string construction, and a shell-safe validatestring allowlist are covered",
+        "Function parameters, interprocedural flow, runtime reachability, command-form sinks, dynamic dispatch, filesystem paths, and network flows are not analyzed",
+        "GNU Octave-specific constructs are unsupported; no MATLAB runtime or Code Analyzer is invoked"
       ]
     },
     {
@@ -513,8 +529,10 @@
       "input": "Software projects",
       "profile": null,
       "label": "basic",
-      "scope": "Python subprocess shell, imported builtins eval/exec, unsafe YAML, and Dockerfile mutable-tag checks; existing native credential and TLS checks.",
+      "scope": "Python subprocess shell, imported builtins eval/exec, unsafe YAML, and Dockerfile mutable-tag checks; selected Python AST rules emit bounded parse coverage, with existing native credential and TLS checks.",
       "limitations": [
+        "Strict Python AST rules do not analyze a malformed file's AST; other selected files continue",
+        "C/C++ semantic observations, RTL, workflow YAML, and Dockerfile checks retain separate bounded analyzer contracts",
         "No taint tracking",
         "No runtime verification"
       ]

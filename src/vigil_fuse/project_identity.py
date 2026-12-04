@@ -5,11 +5,10 @@ from __future__ import annotations
 import json
 import os
 import stat
-import time
 import tomllib
 from collections import Counter
 from dataclasses import dataclass, field, replace
-from math import exp, isfinite
+from math import exp
 from pathlib import Path
 from typing import Literal
 
@@ -22,7 +21,6 @@ PROJECT_DOMAINS = ("software", "firmware", "embedded", "hardware", "rtl")
 MAX_IDENTITY_PATHS = 20_000
 MAX_IDENTITY_DIRECTORIES = 4_000
 MAX_IDENTITY_DEPTH = 12
-MAX_IDENTITY_SECONDS = 2.0
 MAX_MANIFEST_FILES = 16
 MAX_MANIFEST_BYTES = 256 * 1024
 MAX_TOTAL_MANIFEST_BYTES = 1024 * 1024
@@ -53,6 +51,7 @@ _SOURCE_SUFFIXES = {
     ".h",
     ".hpp",
     ".java",
+    ".m",
     ".js",
     ".jsx",
     ".kt",
@@ -92,6 +91,7 @@ _INVENTORY_LANGUAGES = {
     ".hpp": "C++",
     ".go": "Go",
     ".java": "Java",
+    ".m": "MATLAB / Objective-C (ambiguous)",
     ".rs": "Rust",
     ".r": "R",
     ".jl": "Julia",
@@ -271,7 +271,6 @@ def inspect_project_identity(
     max_paths: int = MAX_IDENTITY_PATHS,
     max_directories: int = MAX_IDENTITY_DIRECTORIES,
     max_depth: int = MAX_IDENTITY_DEPTH,
-    budget_seconds: float = MAX_IDENTITY_SECONDS,
 ) -> ProjectIdentity:
     """Classify from bounded names, directory structure, and small root manifests.
 
@@ -288,14 +287,6 @@ def inspect_project_identity(
         raise ValueError("max_directories must be a positive integer")
     if not isinstance(max_depth, int) or isinstance(max_depth, bool) or max_depth < 0:
         raise ValueError("max_depth must be a non-negative integer")
-    if (
-        isinstance(budget_seconds, bool)
-        or not isinstance(budget_seconds, (int, float))
-        or not isfinite(budget_seconds)
-        or budget_seconds <= 0
-    ):
-        raise ValueError("budget_seconds must be a finite positive number")
-
     root = Path(target).expanduser()
     if is_path_alias(root):
         raise ValueError("Symbolic-link or reparse-point targets are not followed")
@@ -312,7 +303,6 @@ def inspect_project_identity(
     if single_file_target:
         paths = [root.name]
     else:
-        deadline = time.monotonic() + min(budget_seconds, MAX_IDENTITY_SECONDS)
         paths_seen = 0
         directories_seen = 0
 
@@ -322,10 +312,6 @@ def inspect_project_identity(
         for directory, names, filenames in os.walk(
             root, topdown=True, followlinks=False, onerror=onerror
         ):
-            if time.monotonic() >= deadline:
-                limitations.append("Project identity time limit reached.")
-                complete = False
-                break
             current = Path(directory)
             try:
                 assert_no_path_aliases(current)
@@ -359,14 +345,10 @@ def inspect_project_identity(
                     complete = False
                     continue
                 kept_names.append(name)
-            names[:] = sorted(kept_names, key=str.casefold)
-            for filename in sorted(filenames, key=str.casefold):
+            names[:] = sorted(kept_names, key=lambda name: (name.casefold(), name))
+            for filename in sorted(filenames, key=lambda name: (name.casefold(), name)):
                 if paths_seen >= min(max_paths, MAX_IDENTITY_PATHS):
                     limitations.append("Project identity path limit reached.")
-                    complete = False
-                    break
-                if time.monotonic() >= deadline:
-                    limitations.append("Project identity time limit reached.")
                     complete = False
                     break
                 paths_seen += 1

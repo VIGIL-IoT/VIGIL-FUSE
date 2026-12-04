@@ -1,0 +1,47 @@
+{
+  "clusters": [
+    {
+      "cluster": "credential-shaped configuration literals",
+      "count": 3,
+      "note": "Includes one set of credential-named configuration fields and two password-named device/protocol constants; values withheld.",
+      "provisional_label": "NEEDS_HUMAN_REVIEW",
+      "repository": "fieldtrip/fieldtrip",
+      "rule": "FUSE001"
+    },
+    {
+      "cluster": "derived tracking identifier",
+      "count": 1,
+      "note": "Token-like derived value appears related to tracking state.",
+      "provisional_label": "LIKELY_CONTEXTUAL_SIGNAL",
+      "repository": "fieldtrip/fieldtrip",
+      "rule": "FUSE001"
+    },
+    {
+      "cluster": "regular-expression token terminology",
+      "count": 1,
+      "note": "Token-like literal is used in regular-expression processing.",
+      "provisional_label": "LIKELY_FALSE_POSITIVE",
+      "repository": "mtex-toolbox/mtex",
+      "rule": "FUSE001"
+    },
+    {
+      "cluster": "fixed remote retrieval endpoints",
+      "count": 2,
+      "note": "Remote retrieval calls need endpoint and transport context; not treated as vulnerabilities.",
+      "provisional_label": "NEEDS_HUMAN_REVIEW",
+      "repository": "mtex-toolbox/mtex",
+      "rule": "FUSE004"
+    },
+    {
+      "cluster": "test fixture token-shaped literal",
+      "count": 1,
+      "note": "Signal appears in a test-path context.",
+      "provisional_label": "LIKELY_CONTEXTUAL_SIGNAL",
+      "repository": "matlab2tikz/matlab2tikz",
+      "rule": "FUSE001"
+    }
+  ],
+  "schema_version": "1.0",
+  "total_signals": 8,
+  "tuning_decision": "No rule changes or suppressions were made from this convenience sample."
+}

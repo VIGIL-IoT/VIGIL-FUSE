@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "failures": [],
+      "kind": "positive",
+      "name": "secure-boot-jtag-combination",
+      "passed": true
+    },
+    {
+      "failures": [],
+      "kind": "positive",
+      "name": "flash-encryption-development-mode",
+      "passed": true
+    },
+    {
+      "failures": [],
+      "kind": "negative",
+      "name": "explicitly-disabled-options",
+      "passed": true
+    },
+    {
+      "failures": [],
+      "kind": "contextual",
+      "name": "defaults-are-candidates",
+      "passed": true
+    },
+    {
+      "failures": [],
+      "kind": "malformed",
+      "name": "duplicate-setting-remains-unknown",
+      "passed": true
+    }
+  ],
+  "contextual_cases": 1,
+  "contextual_failures": 0,
+  "contextual_passes": 1,
+  "coverage": 100.0,
+  "invalid_rules": 0,
+  "malformed_cases": 1,
+  "malformed_failures": 0,
+  "malformed_passes": 1,
+  "negative_failures": 0,
+  "negative_passes": 1,
+  "pack_id": "vigil.esp-idf",
+  "positive_failures": 0,
+  "positive_passes": 2,
+  "rules_loaded": 8,
+  "tested_rules": 8,
+  "untested_rules": [],
+  "valid_rules": 8
+}

@@ -1,0 +1,82 @@
+{
+  "compared_fields": [
+    "discovery_complete",
+    "analyzer_statuses",
+    "parse_counts",
+    "findings_in_order",
+    "project_identity",
+    "language_inventory",
+    "files_observed"
+  ],
+  "profile": "same pinned SHA, FUSE development build, no network, target code not executed",
+  "repositories": [
+    {
+      "all_semantic_fields_match": true,
+      "baseline_runtime_seconds": 4.979,
+      "baseline_semantic_sha256": "1f3984e9faa72223cfd2085d646c549f71c8065013010e9b3d8cd8933fd382dd",
+      "finding_count": 0,
+      "repeat_index": 1,
+      "repeat_runtime_seconds": 5.085,
+      "repeat_semantic_sha256": "1f3984e9faa72223cfd2085d646c549f71c8065013010e9b3d8cd8933fd382dd",
+      "report_json_valid": true,
+      "repository": "petercorke/robotics-toolbox-matlab",
+      "semantic_fields_match": {
+        "analyzer_statuses": true,
+        "discovery_complete": true,
+        "files_observed": true,
+        "findings_in_order": true,
+        "language_inventory": true,
+        "parse_counts": true,
+        "project_identity": true
+      }
+    },
+    {
+      "all_semantic_fields_match": true,
+      "baseline_runtime_seconds": 62.554,
+      "baseline_semantic_sha256": "b2140f0355729fcd53fce4aca104e71f55bcbf1b5c1620a8d1586333e3c04f2b",
+      "finding_count": 4,
+      "repeat_index": 1,
+      "repeat_runtime_seconds": 51.153,
+      "repeat_semantic_sha256": "b2140f0355729fcd53fce4aca104e71f55bcbf1b5c1620a8d1586333e3c04f2b",
+      "report_json_valid": true,
+      "repository": "fieldtrip/fieldtrip",
+      "semantic_fields_match": {
+        "analyzer_statuses": true,
+        "discovery_complete": true,
+        "files_observed": true,
+        "findings_in_order": true,
+        "language_inventory": true,
+        "parse_counts": true,
+        "project_identity": true
+      }
+    },
+    {
+      "all_semantic_fields_match": true,
+      "baseline_runtime_seconds": 63.803,
+      "baseline_semantic_sha256": "ebfd777bb56a95733c844295eee920ee80bf1dd0977263165c911ed3f4dddab9",
+      "finding_count": 0,
+      "repeat_index": 1,
+      "repeat_runtime_seconds": 47.078,
+      "repeat_semantic_sha256": "ebfd777bb56a95733c844295eee920ee80bf1dd0977263165c911ed3f4dddab9",
+      "report_json_valid": true,
+      "repository": "SINTEF-AppliedCompSci/MRST",
+      "semantic_fields_match": {
+        "analyzer_statuses": true,
+        "discovery_complete": true,
+        "files_observed": true,
+        "findings_in_order": true,
+        "language_inventory": true,
+        "parse_counts": true,
+        "project_identity": true
+      }
+    }
+  ],
+  "repositories_repeated": 3,
+  "schema_version": "1.0",
+  "semantic_mismatches": 0,
+  "volatile_metadata_ignored": [
+    "generated_at",
+    "wall-clock timestamps",
+    "runtime"
+  ]
+}

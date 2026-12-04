@@ -436,6 +436,54 @@
       "split": "regression",
       "pinned_commit": null,
       "rationale": "Request data is passed separately to a placeholder-based parameterized query."
+    },
+    {
+      "id": "FUSE-MAT-001-dynamic-command-input",
+      "fixture": "FUSE-MAT-001-vulnerable.fixture",
+      "source_path": "src/host.m",
+      "expected_rules": [
+        "FUSE-MAT-001"
+      ],
+      "expected_disposition": "finding",
+      "category": "synthetic-vulnerable",
+      "split": "development",
+      "pinned_commit": null,
+      "rationale": "The MATLAB input value flows directly into a supported operating-system command sink."
+    },
+    {
+      "id": "FUSE-MAT-001-constant-command",
+      "fixture": "FUSE-MAT-001-secure.fixture",
+      "source_path": "src/host.m",
+      "expected_rules": [],
+      "expected_disposition": "no-finding",
+      "category": "synthetic-secure",
+      "split": "development",
+      "pinned_commit": null,
+      "rationale": "The operating-system command is a constant literal with no modeled external input."
+    },
+    {
+      "id": "FUSE-MAT-002-dynamic-evaluation-input",
+      "fixture": "FUSE-MAT-002-vulnerable.fixture",
+      "source_path": "src/expression.m",
+      "expected_rules": [
+        "FUSE-MAT-002"
+      ],
+      "expected_disposition": "finding",
+      "category": "synthetic-vulnerable",
+      "split": "development",
+      "pinned_commit": null,
+      "rationale": "The MATLAB input value flows into the expression argument of eval."
+    },
+    {
+      "id": "FUSE-MAT-002-constant-evaluation",
+      "fixture": "FUSE-MAT-002-secure.fixture",
+      "source_path": "src/expression.m",
+      "expected_rules": [],
+      "expected_disposition": "no-finding",
+      "category": "synthetic-secure",
+      "split": "development",
+      "pinned_commit": null,
+      "rationale": "The evaluated MATLAB expression is a constant literal, not an externally supplied value."
     }
   ]
 }

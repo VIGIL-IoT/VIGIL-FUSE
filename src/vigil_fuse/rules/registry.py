@@ -11,6 +11,7 @@ from .software_container import RULE as SOFTWARE_CONTAINER
 from .software_yaml import RULE as SOFTWARE_YAML
 from .software_dynamic_eval import RULE as SOFTWARE_DYNAMIC_EVAL
 from .software_sql import RULE as SOFTWARE_SQL
+from .matlab_security import RULES as MATLAB_SECURITY_RULES
 
 RULES: tuple[RuleDefinition, ...] = (
     CREDENTIALS,
@@ -25,4 +26,5 @@ RULES: tuple[RuleDefinition, ...] = (
     SOFTWARE_YAML,
     SOFTWARE_DYNAMIC_EVAL,
     SOFTWARE_SQL,
+    *MATLAB_SECURITY_RULES,
 )

@@ -78,8 +78,11 @@ class CompareRepositoryScanSnapshotsTests(unittest.TestCase):
                 "candidate_findings": 2,
                 "retained": 1,
                 "added": 1,
+                "added_ids": ["FUSE007:src/c.c:9"],
                 "removed": 1,
+                "removed_ids": ["FUSE002:src/b.c:5"],
                 "changed": 1,
+                "changed_ids": ["FUSE001:src/a.c:2"],
                 "changed_fields": {"evidence": 1, "rule_version": 1},
             },
             {
@@ -89,8 +92,11 @@ class CompareRepositoryScanSnapshotsTests(unittest.TestCase):
                     "candidate_findings",
                     "retained",
                     "added",
+                    "added_ids",
                     "removed",
+                    "removed_ids",
                     "changed",
+                    "changed_ids",
                     "changed_fields",
                 )
             },
