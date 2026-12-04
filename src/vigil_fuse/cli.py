@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Callable, Literal, TextIO, TypedDict
+from typing import TYPE_CHECKING, Callable, Literal, TextIO, TypedDict
 
 from . import __version__
 from . import user_state
@@ -62,6 +62,7 @@ from .frontier_cli import (
 from .hardware_bom import hardware_bom_document
 from .sparta_mapping import sparta_mapping_document
 from .model import AnalysisArtifact, AnalyzerStatus, ScanResult
+from .parse_resilience import ParseCoverage, ParseDiagnostic
 from .scan_events import CompositeScanEventSink, ScanEventSink, ScanEventTracker, StageStatus
 from .path_safety import (
     assert_no_path_aliases,
@@ -117,6 +118,9 @@ from .limits import (
 from .terminal import show_banner, show_first_run_welcome
 from .target_labels import report_target_label
 from .zephyr_hardening import resolve_hardening_report_path
+
+if TYPE_CHECKING:
+    from .clang_analyzer import SemanticResult
 
 _SEVERITY_ORDER = {"unknown": -1, "info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
 _PlanStageStatus = Literal[
@@ -384,6 +388,14 @@ def _parser() -> argparse.ArgumentParser:
         help="index a compile_commands.json inside the target; commands are never executed",
     )
     scan_parser.add_argument(
+        "--clang-semantic",
+        action="store_true",
+        help=(
+            "run the optional native Clang analyzer on the explicitly selected compilation database; "
+            "incompatible with --analyzer-sandbox docker; commands from the database are never executed"
+        ),
+    )
+    scan_parser.add_argument(
         "--hardware-bom",
         type=Path,
         help="import an explicit hardware BOM CSV or TSV and emit a CycloneDX HBOM",
@@ -562,8 +574,8 @@ def _parser() -> argparse.ArgumentParser:
         choices=("host", "docker"),
         default="host",
         help=(
-            "run analyzers on the unsandboxed host with the current user's permissions, "
-            "or inside Docker; no automatic fallback"
+            "run supported optional analyzers on the unsandboxed host with the current user's permissions "
+            "or inside Docker; no automatic fallback; native Clang requires its documented container path"
         ),
     )
     scan_parser.add_argument(
@@ -666,6 +678,92 @@ def _write_reports(result: ScanResult, output_dir: Path) -> None:
         "CITATION.cff": citation_cff_text().encode("utf-8"),
     }.items():
         safe_write_bytes(output_dir / name, content)
+
+
+def _clang_parse_coverage(semantic: SemanticResult, fallback_selected: int) -> ParseCoverage:
+    translation_units = [item for item in semantic.coverage if item.get("state") != "PRESENT"]
+    selected = len(translation_units) if translation_units else max(0, fallback_selected)
+    fully_parsed = 0
+    partially_parsed = 0
+    failed = 0
+    not_processed = 0
+    diagnostics: list[ParseDiagnostic] = []
+
+    if translation_units:
+        for unit in translation_units:
+            path = str(unit.get("file", "<unknown>"))
+            state = unit.get("state")
+            if state == "BUILD_INCLUDED":
+                fully_parsed += 1
+            else:
+                failed += 1
+                if len(diagnostics) < 8:
+                    diagnostics.append(
+                        ParseDiagnostic(
+                            path=path,
+                            parser="Clang AST",
+                            status="failed",
+                            reason="parser-error",
+                        )
+                    )
+        not_processed += max(0, selected - len(translation_units))
+    elif semantic.status.status == "failed" or semantic.status.status == "timeout":
+        failed = selected
+        if selected:
+            diagnostics.append(
+                ParseDiagnostic(
+                    path="<compilation database>",
+                    parser="Clang AST",
+                    status="failed",
+                    reason="analyzer-error",
+                )
+            )
+    else:
+        not_processed = selected
+
+    return ParseCoverage(
+        parser="Clang AST",
+        selected_files=selected,
+        fully_parsed_files=fully_parsed,
+        partially_parsed_files=partially_parsed,
+        unparseable_files=0,
+        unsupported_files=0,
+        failed_files=failed,
+        not_processed_files=not_processed,
+        diagnostics=tuple(diagnostics),
+    )
+
+
+def _attach_clang_semantics(
+    result: ScanResult, root: Path, compilation_database: Path
+) -> tuple[ScanResult, AnalyzerStatus]:
+    from .clang_analyzer import analyze
+
+    database_path = compilation_database
+    if not database_path.is_absolute():
+        database_path = root / database_path
+    semantic = analyze(root, database_path)
+    coverage = _clang_parse_coverage(semantic, result.compilation_database.unique_translation_units)
+    analyzer_status = semantic.status
+    if analyzer_status.status == "completed" and (
+        coverage.failed_files or coverage.not_processed_files
+    ):
+        analyzer_status = replace(
+            analyzer_status,
+            status="partial",
+            detail="Clang returned incomplete translation-unit coverage",
+        )
+    status = replace(
+        analyzer_status,
+        findings=len(semantic.findings),
+        parse_coverage=coverage,
+    )
+    integrated = replace(
+        result,
+        analyzers=(*result.analyzers, status),
+        findings=(*result.findings, *semantic.findings),
+    )
+    return integrated, status
 
 
 def _write_policy_results(document: dict[str, object], path: Path) -> None:
@@ -981,6 +1079,7 @@ def _scan_plan(
     platformio_config: Path | None,
     platformio_environments: tuple[str, ...],
     compile_commands: Path | None,
+    clang_semantic: bool,
     hardware_bom: Path | None,
     hardware_netlist: Path | None,
     vex: Path | None,
@@ -1508,6 +1607,21 @@ def _scan_plan(
         if discovery_preview is not None
         else []
     )
+    if clang_semantic:
+        compilation_ready = compilation_database.status in {"indexed", "partial"}
+        stages.append(
+            {
+                "name": "clang-semantic",
+                "requested": True,
+                "status": "planned" if compilation_ready else "unavailable",
+                "reason": (
+                    "explicit compilation database selected; commands remain data and are not executed"
+                    if compilation_ready
+                    else "the selected compilation database could not be indexed"
+                ),
+            }
+        )
+
     plan: _ScanPlan = {
         "target": shareable_target,
         "target_kind": kind,
@@ -2333,6 +2447,13 @@ def main(
     try:
         config_path = args.config.expanduser() if args.config else None
         config = load_config(config_path) if config_path else ScanConfig()
+        if args.clang_semantic and args.compile_commands is None:
+            raise ValueError("--clang-semantic requires an explicit --compile-commands path")
+        if args.clang_semantic and args.analyzer_sandbox == "docker":
+            raise ValueError(
+                "--analyzer-sandbox docker does not support --clang-semantic; "
+                "run FUSE inside the restricted container documented for native Clang analysis"
+            )
         if args.policy is not None:
             if args.plan:
                 raise ValueError("--policy cannot be combined with --plan")
@@ -2414,6 +2535,7 @@ def main(
             args.platformio_config is not None
             or args.platformio_env
             or args.compile_commands is not None
+            or args.clang_semantic
             or args.hardware_bom is not None
             or args.hardware_netlist is not None
         ) and not analyzer_target.is_dir():
@@ -2530,6 +2652,7 @@ def main(
                 platformio_config=args.platformio_config,
                 platformio_environments=tuple(args.platformio_env),
                 compile_commands=args.compile_commands,
+                clang_semantic=args.clang_semantic,
                 hardware_bom=args.hardware_bom,
                 hardware_netlist=args.hardware_netlist,
                 vex=args.vex,
@@ -2611,6 +2734,10 @@ def main(
                 ("hardware-netlist", "KiCad netlist review", "kicad-netlist-static")
             )
         planned_stages.append(("native-rules", "Native security rules", "fuse-native"))
+        if args.clang_semantic:
+            planned_stages.append(
+                ("clang-semantic", "Native Clang semantic analysis", "Clang semantic analyzer")
+            )
         if optional_analysis and output_dir is not None:
             planned_stages.append(("output-directory", "Prepare analyzer output", None))
         if args.analyzer_sandbox == "docker" and optional_analysis:
@@ -2678,6 +2805,33 @@ def main(
             hardware_netlist=args.hardware_netlist,
             event_tracker=event_tracker,
         )
+        if args.clang_semantic:
+            event_tracker.start_stage(
+                "clang-semantic",
+                "Native Clang semantic analysis",
+                analyzer="Clang semantic analyzer",
+            )
+            result, clang_status = _attach_clang_semantics(
+                result, analyzer_target, args.compile_commands
+            )
+            stage_status = {
+                "completed": StageStatus.COMPLETE,
+                "partial": StageStatus.PARTIAL,
+                "unavailable": StageStatus.UNAVAILABLE,
+                "incompatible": StageStatus.INCOMPATIBLE,
+                "timeout": StageStatus.TIMEOUT,
+                "unsupported": StageStatus.UNSUPPORTED,
+                "skipped": StageStatus.SKIPPED,
+                "failed": StageStatus.FAILED,
+            }.get(clang_status.status, StageStatus.FAILED)
+            event_tracker.finish_stage(
+                "clang-semantic",
+                stage_status,
+                message=clang_status.status,
+                reason=clang_status.detail,
+                analyzer=clang_status.name,
+                coverage_status=clang_status.status,
+            )
         network_policy = (
             "no-network"
             if args.no_network
