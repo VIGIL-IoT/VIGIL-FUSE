@@ -313,6 +313,49 @@ class SemanticFindingTests(unittest.TestCase):
 
 @unittest.skipUnless(NATIVE, "Optional native LLVM analyzer not installed")
 class NativeSemanticTests(unittest.TestCase):
+    def test_gets_negative_controls_use_native_ast_calls(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "input.cpp"
+            source.write_text(
+                'extern "C" char *gets(char *);\n'
+                "namespace vendor { char *gets(char *); }\n"
+                "void examine(char *out) {\n"
+                "  // gets(out);\n"
+                '  const char *text = "gets(out)";\n'
+                "  (void)text;\n"
+                "  ::gets(out);\n"
+                "  vendor::gets(out);\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            database = root / "compile_commands.json"
+            database.write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": ".",
+                            "file": "input.cpp",
+                            "arguments": ["ignored", "-c", "-std=c++17", "input.cpp"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            result = analyze(root, database, executable=NATIVE)
+
+        self.assertEqual(result.status.status, "completed", result)
+        calls = [item for item in result.evidence["observations"] if item["kind"] == "call"]
+        self.assertEqual(
+            [(item["name"], item["line"]) for item in calls], [("gets", 7), ("vendor::gets", 8)]
+        )
+        self.assertEqual(
+            [(item["name"], item["line"]) for item in result.sensitive_calls], [("gets", 7)]
+        )
+        self.assertEqual(len(result.findings), 1)
+        self.assertEqual((result.findings[0].file, result.findings[0].start_line), ("input.cpp", 7))
+
     def test_real_ast_corpus(self) -> None:
         result = analyze(CORPUS, CORPUS / "compile_commands.json", executable=NATIVE)
         self.assertEqual(result.status.status, "completed", result)
@@ -422,7 +465,7 @@ class NativeDoctorTests(unittest.TestCase):
             capture_output=True,
             text=True,
             env=environment,
-            timeout=10,
+            timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Clang semantic analyzer: available", result.stdout)

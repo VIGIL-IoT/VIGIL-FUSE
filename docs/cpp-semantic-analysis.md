@@ -178,6 +178,12 @@ branches, unresolved pointers, macro expansion, C++ namespace identity, all init
 security API names, alternate compile definitions, hostile flags, malformed code and
 observation limits. Native tests skip explicitly when the optional executable is absent.
 
+The native integration test also creates a temporary C++ translation unit containing
+`::gets(out)`, `vendor::gets(out)`, a comment with `gets(out)`, and a string containing
+`gets(out)`. Clang reports only the two calls; FUSE normalizes only the global `gets`
+call and emits one candidate. This verifies the name-based negative controls, not
+declaration identity, input flow, or reachability.
+
 Run the benchmark in two fresh Linux processes:
 
 ```sh
