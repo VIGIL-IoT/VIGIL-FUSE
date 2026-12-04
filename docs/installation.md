@@ -53,7 +53,7 @@ Setup does not download models, weights, GPU components, or toolchains. A missin
 
 ## Optional Clang adapter
 
-The Clang LibTooling analyzer is a separate native executable. LLVM is not a Python package dependency. Build it using the [native instructions](../native/clang-analyzer/README.md), then follow the [semantic evidence guide](cpp-semantic-analysis.md). Its observations do not create security findings automatically. Host execution is not an OS sandbox; use an isolated environment for untrusted source.
+The Clang LibTooling analyzer is a separate native executable. LLVM is not a Python package dependency. Build it using the [native instructions](../native/clang-analyzer/README.md), then follow the [semantic evidence guide](cpp-semantic-analysis.md). It creates a candidate only for exact direct calls named `gets`; other observations remain evidence. Host execution is not an OS sandbox; use an isolated environment for untrusted source.
 
 ## Package verification
 
