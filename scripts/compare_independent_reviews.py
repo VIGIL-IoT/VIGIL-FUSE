@@ -58,11 +58,29 @@ def _read_bounded(path: Path, role: str) -> bytes:
     return raw
 
 
+class _DuplicateJSONKeyError(ValueError):
+    pass
+
+
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise _DuplicateJSONKeyError("Cases JSON contains a duplicate object key")
+        result[key] = value
+    return result
+
+
 def _expected_pairs(cases_path: Path) -> tuple[set[tuple[str, str]], str]:
     try:
         raw = _read_bounded(cases_path, "cases JSON")
-        payload = json.loads(raw.decode("utf-8-sig"))
-    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError) as error:
+        payload = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_reject_duplicate_json_keys)
+    except (
+        UnicodeDecodeError,
+        json.JSONDecodeError,
+        RecursionError,
+        _DuplicateJSONKeyError,
+    ) as error:
         raise ValueError(f"Cannot parse cases JSON: {cases_path}") from error
     cases = payload.get("cases") if isinstance(payload, dict) else None
     if not isinstance(cases, list) or not cases:

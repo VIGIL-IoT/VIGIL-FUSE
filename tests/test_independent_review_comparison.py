@@ -234,3 +234,28 @@ def test_deeply_nested_cases_json_is_reported_as_invalid_input(tmp_path):
         )
 
     assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "cases_text",
+    [
+        '{"cases":[{"case_id":"case-a","scope":["FUSE001"]}],'
+        '"cases":[{"case_id":"case-b","scope":["FUSE002"]}]}',
+        '{"cases":[{"case_id":"case-a","scope":["FUSE001"],"scope":["FUSE002"]}]}',
+    ],
+    ids=["duplicate-root-cases", "duplicate-nested-scope"],
+)
+def test_duplicate_case_manifest_keys_are_rejected_before_output(tmp_path, cases_text):
+    cases = tmp_path / "cases.json"
+    cases.write_text(cases_text, encoding="utf-8")
+    output = tmp_path / "comparison"
+
+    with pytest.raises(ValueError, match="Cannot parse cases JSON"):
+        compare_reviews(
+            cases,
+            tmp_path / "reviewer-a.csv",
+            tmp_path / "reviewer-b.csv",
+            output,
+        )
+
+    assert not output.exists()
