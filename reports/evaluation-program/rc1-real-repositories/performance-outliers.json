@@ -1,0 +1,682 @@
+{
+  "schema_version": "vigil_fuse_performance_outlier_analysis_v1",
+  "candidate": {
+    "build_id": "PR30_CANDIDATE",
+    "source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+    "wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0"
+  },
+  "method": "Repeat the same pinned public source checkouts with FUSE generic profile, no network, no optional analyzers, no builds or target code execution, and max_scan_seconds=300. Use FUSE stage elapsed events plus direct wall timing around each isolated rule-worker request; report only path-role, extension, size bucket, rule count and aggregate timings. No source paths or finding evidence is stored.",
+  "repositories": {
+    "esphome": {
+      "repository": "esphome/esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "candidate_recorded_attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "runtime_seconds": 302.47,
+          "files_selected": 14027,
+          "files_scanned": 13976,
+          "files_skipped": 51,
+          "finding_count": 69,
+          "limits_reached": [
+            "scan-time"
+          ],
+          "stage_timings": [
+            {
+              "stage": "project-identity",
+              "status": "complete",
+              "elapsed_seconds": 2.31
+            },
+            {
+              "stage": "project-context",
+              "status": "complete",
+              "elapsed_seconds": 0.07
+            },
+            {
+              "stage": "discovery",
+              "status": "complete",
+              "elapsed_seconds": 4.42
+            },
+            {
+              "stage": "firmware-candidates",
+              "status": "complete",
+              "elapsed_seconds": 4.15
+            },
+            {
+              "stage": "github-actions",
+              "status": "complete",
+              "elapsed_seconds": 0.89
+            },
+            {
+              "stage": "native-rules",
+              "status": "partial",
+              "elapsed_seconds": 290.57
+            },
+            {
+              "stage": "reports",
+              "status": "complete",
+              "elapsed_seconds": 0.05
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "status": "COMPLETED",
+          "runtime_seconds": 43.94,
+          "files_selected": 14027,
+          "files_scanned": 14027,
+          "files_skipped": 0,
+          "finding_count": 73,
+          "limits_reached": [],
+          "stage_timings": [
+            {
+              "stage": "project-identity",
+              "status": "complete",
+              "elapsed_seconds": 2.1
+            },
+            {
+              "stage": "project-context",
+              "status": "complete",
+              "elapsed_seconds": 0.12
+            },
+            {
+              "stage": "discovery",
+              "status": "complete",
+              "elapsed_seconds": 6.29
+            },
+            {
+              "stage": "firmware-candidates",
+              "status": "complete",
+              "elapsed_seconds": 4.17
+            },
+            {
+              "stage": "github-actions",
+              "status": "complete",
+              "elapsed_seconds": 0.09
+            },
+            {
+              "stage": "native-rules",
+              "status": "complete",
+              "elapsed_seconds": 31.12
+            },
+            {
+              "stage": "reports",
+              "status": "complete",
+              "elapsed_seconds": 0.05
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "status": "COMPLETED",
+          "runtime_seconds": 300.38,
+          "files_selected": 14027,
+          "files_scanned": 14027,
+          "files_skipped": 0,
+          "finding_count": 73,
+          "limits_reached": [],
+          "stage_timings": [
+            {
+              "stage": "project-identity",
+              "status": "complete",
+              "elapsed_seconds": 2.24
+            },
+            {
+              "stage": "project-context",
+              "status": "complete",
+              "elapsed_seconds": 0.05
+            },
+            {
+              "stage": "discovery",
+              "status": "complete",
+              "elapsed_seconds": 6.51
+            },
+            {
+              "stage": "firmware-candidates",
+              "status": "complete",
+              "elapsed_seconds": 5.0
+            },
+            {
+              "stage": "github-actions",
+              "status": "complete",
+              "elapsed_seconds": 0.88
+            },
+            {
+              "stage": "native-rules",
+              "status": "complete",
+              "elapsed_seconds": 285.64
+            },
+            {
+              "stage": "reports",
+              "status": "complete",
+              "elapsed_seconds": 0.05
+            }
+          ]
+        }
+      ],
+      "instrumented_repeat": {
+        "runtime_seconds": 36.927,
+        "exit_code": 0,
+        "report": {
+          "status": "available",
+          "finding_count": 73,
+          "files_discovered": 14027,
+          "files_selected": 14027,
+          "files_scanned": 14027,
+          "files_skipped": 0,
+          "limits_reached": []
+        },
+        "stage_timings": [
+          {
+            "stage": "project-identity",
+            "status": "complete",
+            "elapsed_seconds": 2.08
+          },
+          {
+            "stage": "project-context",
+            "status": "complete",
+            "elapsed_seconds": 0.01
+          },
+          {
+            "stage": "discovery",
+            "status": "complete",
+            "elapsed_seconds": 4.8
+          },
+          {
+            "stage": "firmware-candidates",
+            "status": "complete",
+            "elapsed_seconds": 3.41
+          },
+          {
+            "stage": "github-actions",
+            "status": "complete",
+            "elapsed_seconds": 0.09
+          },
+          {
+            "stage": "native-rules",
+            "status": "complete",
+            "elapsed_seconds": 26.43
+          },
+          {
+            "stage": "reports",
+            "status": "complete",
+            "elapsed_seconds": 0.04
+          }
+        ],
+        "rule_worker_invocations": 14027,
+        "rule_worker_wall_seconds_sum": 7.694,
+        "rule_worker_invocations_p95_seconds": 0.001,
+        "rule_worker_invocations_max_seconds": 0.4268,
+        "rule_worker_error_invocations": 0,
+        "rule_worker_deadline_invocations": 0,
+        "top_cost_groups_by_worker_wall": [
+          {
+            "extension": ".py",
+            "path_role": "other",
+            "size_bucket": "10k-100k",
+            "rule_count": 2,
+            "files": 34,
+            "sum_seconds": 0.894,
+            "median_seconds": 0.0212,
+            "p95_seconds": 0.063,
+            "max_seconds": 0.0833
+          },
+          {
+            "extension": ".py",
+            "path_role": "test-example-doc-benchmark",
+            "size_bucket": "10k-100k",
+            "rule_count": 2,
+            "files": 29,
+            "sum_seconds": 0.55,
+            "median_seconds": 0.0161,
+            "p95_seconds": 0.0382,
+            "max_seconds": 0.0545
+          },
+          {
+            "extension": ".py",
+            "path_role": "test-example-doc-benchmark",
+            "size_bucket": "gt-100k",
+            "rule_count": 3,
+            "files": 5,
+            "sum_seconds": 0.501,
+            "median_seconds": 0.0705,
+            "p95_seconds": 0.185,
+            "max_seconds": 0.185
+          },
+          {
+            "extension": ".py",
+            "path_role": "other",
+            "size_bucket": "gt-100k",
+            "rule_count": 4,
+            "files": 2,
+            "sum_seconds": 0.496,
+            "median_seconds": 0.2478,
+            "p95_seconds": 0.3091,
+            "max_seconds": 0.3091
+          },
+          {
+            "extension": ".py",
+            "path_role": "other",
+            "size_bucket": "1k-10k",
+            "rule_count": 1,
+            "files": 99,
+            "sum_seconds": 0.475,
+            "median_seconds": 0.0017,
+            "p95_seconds": 0.007,
+            "max_seconds": 0.2487
+          },
+          {
+            "extension": ".py",
+            "path_role": "other",
+            "size_bucket": "10k-100k",
+            "rule_count": 1,
+            "files": 39,
+            "sum_seconds": 0.432,
+            "median_seconds": 0.0086,
+            "p95_seconds": 0.0335,
+            "max_seconds": 0.0396
+          },
+          {
+            "extension": ".py",
+            "path_role": "test-example-doc-benchmark",
+            "size_bucket": "gt-100k",
+            "rule_count": 6,
+            "files": 1,
+            "sum_seconds": 0.427,
+            "median_seconds": 0.4268,
+            "p95_seconds": 0.4268,
+            "max_seconds": 0.4268
+          },
+          {
+            "extension": ".py",
+            "path_role": "test-example-doc-benchmark",
+            "size_bucket": "10k-100k",
+            "rule_count": 1,
+            "files": 53,
+            "sum_seconds": 0.362,
+            "median_seconds": 0.0049,
+            "p95_seconds": 0.0192,
+            "max_seconds": 0.0478
+          }
+        ]
+      },
+      "direct_shutdown_measurement": {
+        "runtime_seconds": 39.281,
+        "worker_stop_events": [
+          {
+            "force": false,
+            "had_process": true,
+            "worker_alive_at_stop": true,
+            "terminate_seconds": 0.0,
+            "stdin_close_seconds": 2e-05,
+            "wait_timeout_seconds": 1.0,
+            "wait_timed_out": false,
+            "wait_seconds": 0.02988,
+            "stdout_close_seconds": 0.00029,
+            "worker_returncode": 0,
+            "reader_alive_after_close": false,
+            "total_seconds": 0.0309
+          },
+          {
+            "force": false,
+            "had_process": false
+          }
+        ],
+        "stage_timings": [
+          {
+            "stage": "project-identity",
+            "status": "complete",
+            "elapsed_seconds": 2.12
+          },
+          {
+            "stage": "project-context",
+            "status": "complete",
+            "elapsed_seconds": 0.03
+          },
+          {
+            "stage": "discovery",
+            "status": "complete",
+            "elapsed_seconds": 5.08
+          },
+          {
+            "stage": "firmware-candidates",
+            "status": "complete",
+            "elapsed_seconds": 4.35
+          },
+          {
+            "stage": "github-actions",
+            "status": "complete",
+            "elapsed_seconds": 0.09
+          },
+          {
+            "stage": "native-rules",
+            "status": "complete",
+            "elapsed_seconds": 27.51
+          },
+          {
+            "stage": "reports",
+            "status": "complete",
+            "elapsed_seconds": 0.07
+          }
+        ],
+        "report": {
+          "status": "available",
+          "findings": 73,
+          "files_selected": 14027,
+          "files_scanned": 14027,
+          "files_skipped": 0,
+          "limits_reached": []
+        }
+      }
+    },
+    "riot": {
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "candidate_recorded_attempts": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "runtime_seconds": 302.18,
+          "files_selected": 10682,
+          "files_scanned": 10479,
+          "files_skipped": 203,
+          "finding_count": 18,
+          "limits_reached": [
+            "scan-time"
+          ],
+          "stage_timings": [
+            {
+              "stage": "project-identity",
+              "status": "complete",
+              "elapsed_seconds": 2.07
+            },
+            {
+              "stage": "project-context",
+              "status": "complete",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "stage": "discovery",
+              "status": "complete",
+              "elapsed_seconds": 6.77
+            },
+            {
+              "stage": "firmware-candidates",
+              "status": "complete",
+              "elapsed_seconds": 6.3
+            },
+            {
+              "stage": "github-actions",
+              "status": "complete",
+              "elapsed_seconds": 0.53
+            },
+            {
+              "stage": "native-rules",
+              "status": "partial",
+              "elapsed_seconds": 286.44
+            },
+            {
+              "stage": "reports",
+              "status": "complete",
+              "elapsed_seconds": 0.06
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "status": "COMPLETED_PARTIAL",
+          "runtime_seconds": 50.3,
+          "files_selected": 10682,
+          "files_scanned": 10681,
+          "files_skipped": 1,
+          "finding_count": 19,
+          "limits_reached": [],
+          "stage_timings": [
+            {
+              "stage": "project-identity",
+              "status": "complete",
+              "elapsed_seconds": 2.12
+            },
+            {
+              "stage": "project-context",
+              "status": "complete",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "stage": "discovery",
+              "status": "complete",
+              "elapsed_seconds": 5.15
+            },
+            {
+              "stage": "firmware-candidates",
+              "status": "complete",
+              "elapsed_seconds": 4.69
+            },
+            {
+              "stage": "github-actions",
+              "status": "complete",
+              "elapsed_seconds": 0.02
+            },
+            {
+              "stage": "native-rules",
+              "status": "partial",
+              "elapsed_seconds": 38.23
+            },
+            {
+              "stage": "reports",
+              "status": "complete",
+              "elapsed_seconds": 0.08
+            }
+          ]
+        },
+        {
+          "attempt": 3,
+          "status": "COMPLETED_PARTIAL",
+          "runtime_seconds": 257.27,
+          "files_selected": 10682,
+          "files_scanned": 10681,
+          "files_skipped": 1,
+          "finding_count": 19,
+          "limits_reached": [],
+          "stage_timings": [
+            {
+              "stage": "project-identity",
+              "status": "complete",
+              "elapsed_seconds": 2.25
+            },
+            {
+              "stage": "project-context",
+              "status": "complete",
+              "elapsed_seconds": 0.0
+            },
+            {
+              "stage": "discovery",
+              "status": "complete",
+              "elapsed_seconds": 5.29
+            },
+            {
+              "stage": "firmware-candidates",
+              "status": "complete",
+              "elapsed_seconds": 4.74
+            },
+            {
+              "stage": "github-actions",
+              "status": "complete",
+              "elapsed_seconds": 0.49
+            },
+            {
+              "stage": "native-rules",
+              "status": "partial",
+              "elapsed_seconds": 244.44
+            },
+            {
+              "stage": "reports",
+              "status": "complete",
+              "elapsed_seconds": 0.05
+            }
+          ]
+        }
+      ],
+      "instrumented_repeat": {
+        "runtime_seconds": 50.05,
+        "exit_code": 2,
+        "report": {
+          "status": "available",
+          "finding_count": 19,
+          "files_discovered": 10682,
+          "files_selected": 10682,
+          "files_scanned": 10681,
+          "files_skipped": 1,
+          "limits_reached": []
+        },
+        "stage_timings": [
+          {
+            "stage": "project-identity",
+            "status": "complete",
+            "elapsed_seconds": 2.1
+          },
+          {
+            "stage": "project-context",
+            "status": "complete",
+            "elapsed_seconds": 0.0
+          },
+          {
+            "stage": "discovery",
+            "status": "complete",
+            "elapsed_seconds": 5.52
+          },
+          {
+            "stage": "firmware-candidates",
+            "status": "complete",
+            "elapsed_seconds": 4.94
+          },
+          {
+            "stage": "github-actions",
+            "status": "complete",
+            "elapsed_seconds": 0.02
+          },
+          {
+            "stage": "native-rules",
+            "status": "partial",
+            "elapsed_seconds": 37.4
+          },
+          {
+            "stage": "reports",
+            "status": "complete",
+            "elapsed_seconds": 0.03
+          }
+        ],
+        "rule_worker_invocations": 10681,
+        "rule_worker_wall_seconds_sum": 22.203,
+        "rule_worker_invocations_p95_seconds": 0.0083,
+        "rule_worker_invocations_max_seconds": 0.6228,
+        "rule_worker_error_invocations": 0,
+        "rule_worker_deadline_invocations": 0,
+        "top_cost_groups_by_worker_wall": [
+          {
+            "extension": ".h",
+            "path_role": "generated-vendor-build",
+            "size_bucket": "10k-100k",
+            "rule_count": 1,
+            "files": 750,
+            "sum_seconds": 7.788,
+            "median_seconds": 0.0083,
+            "p95_seconds": 0.0247,
+            "max_seconds": 0.0526
+          },
+          {
+            "extension": ".h",
+            "path_role": "generated-vendor-build",
+            "size_bucket": "gt-100k",
+            "rule_count": 2,
+            "files": 28,
+            "sum_seconds": 7.625,
+            "median_seconds": 0.3001,
+            "p95_seconds": 0.5823,
+            "max_seconds": 0.6228
+          },
+          {
+            "extension": ".h",
+            "path_role": "generated-vendor-build",
+            "size_bucket": "gt-100k",
+            "rule_count": 1,
+            "files": 81,
+            "sum_seconds": 3.352,
+            "median_seconds": 0.0371,
+            "p95_seconds": 0.0682,
+            "max_seconds": 0.1269
+          },
+          {
+            "extension": ".h",
+            "path_role": "generated-vendor-build",
+            "size_bucket": "1k-10k",
+            "rule_count": 1,
+            "files": 712,
+            "sum_seconds": 1.191,
+            "median_seconds": 0.0015,
+            "p95_seconds": 0.0038,
+            "max_seconds": 0.0073
+          },
+          {
+            "extension": ".yml",
+            "path_role": "other",
+            "size_bucket": "le-1k",
+            "rule_count": 1,
+            "files": 4,
+            "sum_seconds": 0.359,
+            "median_seconds": 0.0009,
+            "p95_seconds": 0.3565,
+            "max_seconds": 0.3565
+          },
+          {
+            "extension": ".h",
+            "path_role": "generated-vendor-build",
+            "size_bucket": "10k-100k",
+            "rule_count": 2,
+            "files": 20,
+            "sum_seconds": 0.324,
+            "median_seconds": 0.011,
+            "p95_seconds": 0.0506,
+            "max_seconds": 0.0665
+          },
+          {
+            "extension": ".c",
+            "path_role": "other",
+            "size_bucket": "10k-100k",
+            "rule_count": 1,
+            "files": 47,
+            "sum_seconds": 0.269,
+            "median_seconds": 0.0049,
+            "p95_seconds": 0.0124,
+            "max_seconds": 0.0191
+          },
+          {
+            "extension": ".h",
+            "path_role": "other",
+            "size_bucket": "10k-100k",
+            "rule_count": 1,
+            "files": 45,
+            "sum_seconds": 0.171,
+            "median_seconds": 0.0029,
+            "p95_seconds": 0.0093,
+            "max_seconds": 0.0155
+          }
+        ]
+      }
+    }
+  },
+  "findings": {
+    "stage_cost_observation": "In observed scans, discovery was approximately 4.8-6.5 seconds and report writing approximately 0.03-0.08 seconds. The large run-to-run swing was inside native-rules: ESPHome ranged 26-31 seconds in fast runs versus 285.64 seconds in one slow run; RIOT ranged 37-38 seconds versus 244.44 seconds in one slow run.",
+    "worker_measurement": "Fast instrumented runs completed with no worker exceptions, per-rule timeouts, or scan-deadline events. The measured sum of per-file isolated worker request wall times was 7.694 seconds across 14,027 ESPHome files and 22.203 seconds across 10,681 RIOT files. The remainder of native-rules includes source reads, hashes, prefilters and loop overhead.",
+    "large_file_pattern": "In the measured RIOT repeat, the largest aggregate worker-time groups were large generated/vendor C headers, including 28 headers in the >100KB bucket at two rules each; this is a bounded read/analysis cost, with no target execution.",
+    "identity_inventory": "Both outlier repositories also reached the explicit two-second project-identity limit. Their classification remains unknown/incomplete; exact inventory counts vary and are recorded in determinism-expanded.json.",
+    "worker_shutdown": "A direct per-operation measurement of the current worker shutdown path took 0.031 seconds and the worker exited normally. An exploratory cProfile cumulative shutdown figure did not reconcile with this direct timing and was excluded from attribution.",
+    "classification": "OBSERVATION; no generalized low-risk product optimization is established. The slow-run cause remains unverified. Existing scan-time/coverage limits remain unchanged, and partial scans are not treated as clean."
+  },
+  "limitations": [
+    "Measurements are from one Windows 11 / Python 3.14.7 host.",
+    "No process-tree CPU/disk telemetry was collected during the earlier slow runs, so host contention versus input-specific cost cannot be distinguished.",
+    "A cProfile cumulative timing anomaly was excluded after direct shutdown instrumentation showed normal exit."
+  ]
+}

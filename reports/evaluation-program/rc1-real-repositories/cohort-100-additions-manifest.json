@@ -1,0 +1,547 @@
+{
+  "schema_version": "vigil_fuse_cohort_100_additions_manifest_v1",
+  "campaign": "FUSE 0.6 RC1 and PR30 candidate passive scan of 25 additions completing the 100-repository cohort",
+  "status": "FROZEN_FOR_SCAN",
+  "frozen_at_utc": "2026-11-30T01:32:04Z",
+  "cohort_totals": {
+    "new_repositories": 25,
+    "unique_repositories_after_completion": 100
+  },
+  "claim_boundary": "Purposive static repository signals only. The cohort is not independently adjudicated and supports no field accuracy or vulnerability prevalence claim.",
+  "selection_protocol": {
+    "repository_visibility": "public",
+    "unique_repositories": 100,
+    "frozen_default_branch_commit_before_scan": true,
+    "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint",
+    "metadata_observed_at_utc": "2026-11-30T01:32:04Z",
+    "clone_size_limit_kb": 200000,
+    "licenses": "OSI or otherwise recognized open-source license reported by GitHub; every new repository has a SPDX identifier",
+    "do_not_build_or_execute_targets": true,
+    "do_not_run_target_scripts_or_fuzzers": true,
+    "do_not_probe_remote_services": true,
+    "do_not_contact_owners": true,
+    "target_repository_count": 25
+  },
+  "builds": {
+    "RC1": {
+      "version": "0.6.0rc1",
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+    },
+    "PR30_CANDIDATE": {
+      "version": "0.6.0rc1",
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+      "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+    }
+  },
+  "execution_safety": {
+    "mode": "PASSIVE_STATIC_SOURCE_AND_CONFIGURATION_ANALYSIS",
+    "target_builds_executed": false,
+    "target_scripts_executed": false,
+    "target_runtime_executed": false,
+    "target_fuzzers_executed": false,
+    "remote_services_probed": false,
+    "network_during_scan": false,
+    "repository_owner_contacted": false,
+    "raw_reports_location": "External campaign directory; tracked summaries exclude source snippets and evidence values."
+  },
+  "scan_profile": {
+    "profile": "generic",
+    "reasoning": false,
+    "sbom": false,
+    "vulnerabilities": false,
+    "firmware": false,
+    "ghidra": false,
+    "git_history": false,
+    "semgrep": false,
+    "codeql": false,
+    "iac": false,
+    "trivy_secrets": false,
+    "network_policy": "offline; no-network enforced",
+    "max_scan_seconds": 300,
+    "outer_process_timeout_seconds": 360,
+    "output_format": "JSON, SARIF, and text report bundle"
+  },
+  "repositories": [
+    {
+      "id": "regex",
+      "repository": "rust-lang/regex",
+      "repository_url": "https://github.com/rust-lang/regex",
+      "commit_sha": "fde4946d4a3cb367338a21493ec91ec7106a12b4",
+      "default_branch": "master",
+      "clone_size_kb": 8943,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Rust",
+      "secondary_categories": [
+        "parser",
+        "Rust"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public regular-expression engine repository selected for Rust passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "cobra",
+      "repository": "spf13/cobra",
+      "repository_url": "https://github.com/spf13/cobra",
+      "commit_sha": "adbc8813901bba65827259daa8e22ff94ec1f30e",
+      "default_branch": "main",
+      "clone_size_kb": 2107,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "CLI",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public command-line framework repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "gin",
+      "repository": "gin-gonic/gin",
+      "repository_url": "https://github.com/gin-gonic/gin",
+      "commit_sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+      "default_branch": "master",
+      "clone_size_kb": 10697,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "HTTP",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public HTTP web framework repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "fiber",
+      "repository": "gofiber/fiber",
+      "repository_url": "https://github.com/gofiber/fiber",
+      "commit_sha": "0d4d872a29e844159a59b0b9f4cd7afab6ec624a",
+      "default_branch": "main",
+      "clone_size_kb": 55208,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "HTTP",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public HTTP web framework repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "fsnotify",
+      "repository": "fsnotify/fsnotify",
+      "repository_url": "https://github.com/fsnotify/fsnotify",
+      "commit_sha": "20b1e15ef3c70caeb37ea2bd184f48ef8382669e",
+      "default_branch": "main",
+      "clone_size_kb": 958,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "filesystem",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public filesystem notification library repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "client-golang",
+      "repository": "prometheus/client_golang",
+      "repository_url": "https://github.com/prometheus/client_golang",
+      "commit_sha": "fa68a132eaca7d23e73f271c7d40feef145c9d70",
+      "default_branch": "main",
+      "clone_size_kb": 5910,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "metrics",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public monitoring client library repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "undici",
+      "repository": "nodejs/undici",
+      "repository_url": "https://github.com/nodejs/undici",
+      "commit_sha": "2bcc4b81828a45b257e870ae00fa851eda9579fd",
+      "default_branch": "main",
+      "clone_size_kb": 19310,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "JavaScript",
+      "secondary_categories": [
+        "networking",
+        "JavaScript"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public HTTP client repository selected for JavaScript passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "prettier",
+      "repository": "prettier/prettier",
+      "repository_url": "https://github.com/prettier/prettier",
+      "commit_sha": "ecd7fc5529548a6f9df4f82dce9c023d8b696fd0",
+      "default_branch": "main",
+      "clone_size_kb": 184805,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "JavaScript",
+      "secondary_categories": [
+        "parser",
+        "JavaScript"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public code formatter repository selected for JavaScript passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "tailwindcss",
+      "repository": "tailwindlabs/tailwindcss",
+      "repository_url": "https://github.com/tailwindlabs/tailwindcss",
+      "commit_sha": "f95406ebb8d9c53d377e0ebb5467c318704c93cf",
+      "default_branch": "main",
+      "clone_size_kb": 114750,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "TypeScript",
+      "secondary_categories": [
+        "CSS",
+        "TypeScript"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public CSS framework and processor repository selected for TypeScript passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "tornado",
+      "repository": "tornadoweb/tornado",
+      "repository_url": "https://github.com/tornadoweb/tornado",
+      "commit_sha": "dbaa6c5bc90b48f1f317517530241560f1767bf8",
+      "default_branch": "master",
+      "clone_size_kb": 12744,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "async",
+        "Python"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public asynchronous web framework and networking library repository selected for Python passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "sqlfluff",
+      "repository": "sqlfluff/sqlfluff",
+      "repository_url": "https://github.com/sqlfluff/sqlfluff",
+      "commit_sha": "7b027031736b3be4965ef8f32aa797dc9cc93129",
+      "default_branch": "main",
+      "clone_size_kb": 57623,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "parser",
+        "Python"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public SQL parser and linter repository selected for Python passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "arduinocore-api",
+      "repository": "arduino/ArduinoCore-API",
+      "repository_url": "https://github.com/arduino/ArduinoCore-API",
+      "commit_sha": "0f4e57ea193a00163ae59f0f0ff478feae7eb5db",
+      "default_branch": "master",
+      "clone_size_kb": 627,
+      "license": "LGPL-2.1",
+      "profile": "generic",
+      "primary_category": "C++",
+      "secondary_categories": [
+        "embedded",
+        "C++"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public embedded C++ API repository selected for C++ passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "platform-ststm32",
+      "repository": "platformio/platform-ststm32",
+      "repository_url": "https://github.com/platformio/platform-ststm32",
+      "commit_sha": "c419cfe0d69d7a7bbd43ccdfbc94beaf92d0270f",
+      "default_branch": "develop",
+      "clone_size_kb": 11235,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "embedded",
+        "Python"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public embedded development platform metadata repository selected for Python passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "zmk",
+      "repository": "zmkfirmware/zmk",
+      "repository_url": "https://github.com/zmkfirmware/zmk",
+      "commit_sha": "08a86e6690e06399334f8f52eca558ff12a09fbd",
+      "default_branch": "main",
+      "clone_size_kb": 30792,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "firmware",
+        "C"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public keyboard firmware repository selected for C passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "mynewt-core",
+      "repository": "apache/mynewt-core",
+      "repository_url": "https://github.com/apache/mynewt-core",
+      "commit_sha": "d13ae7f14d60391cf535574ce35bc05374104aea",
+      "default_branch": "master",
+      "clone_size_kb": 188351,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "C",
+      "secondary_categories": [
+        "embedded",
+        "C"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public embedded operating system repository selected for C passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "bat",
+      "repository": "sharkdp/bat",
+      "repository_url": "https://github.com/sharkdp/bat",
+      "commit_sha": "c47644f027f726615eb239e249178e13bc21c3d2",
+      "default_branch": "master",
+      "clone_size_kb": 35305,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Rust",
+      "secondary_categories": [
+        "CLI",
+        "Rust"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public command-line file viewer repository selected for Rust passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "cargo",
+      "repository": "rust-lang/cargo",
+      "repository_url": "https://github.com/rust-lang/cargo",
+      "commit_sha": "dbaabd2d3c045323c87087dcb31f05bdef67aaad",
+      "default_branch": "master",
+      "clone_size_kb": 77286,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Rust",
+      "secondary_categories": [
+        "package manager",
+        "Rust"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public package manager repository selected for Rust passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "workerd",
+      "repository": "cloudflare/workerd",
+      "repository_url": "https://github.com/cloudflare/workerd",
+      "commit_sha": "8035f89db59cc678e73b83fb547b8294e4cc204d",
+      "default_branch": "main",
+      "clone_size_kb": 95054,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "C++",
+      "secondary_categories": [
+        "runtime",
+        "C++"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public JavaScript and WebAssembly runtime repository selected for C++ passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "go-cmp",
+      "repository": "google/go-cmp",
+      "repository_url": "https://github.com/google/go-cmp",
+      "commit_sha": "d48f6b5daa4acf1fa41cd641c703d4986c5870f8",
+      "default_branch": "master",
+      "clone_size_kb": 597,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "testing",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public value comparison library repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "pluggy",
+      "repository": "pytest-dev/pluggy",
+      "repository_url": "https://github.com/pytest-dev/pluggy",
+      "commit_sha": "baa68a21ffe26127eefd4a30b45c42c3707c4a53",
+      "default_branch": "main",
+      "clone_size_kb": 1400,
+      "license": "MIT",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "plugins",
+        "Python"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public plugin system repository selected for Python passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "click",
+      "repository": "pallets/click",
+      "repository_url": "https://github.com/pallets/click",
+      "commit_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+      "default_branch": "main",
+      "clone_size_kb": 5573,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "Python",
+      "secondary_categories": [
+        "CLI",
+        "Python"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public command-line toolkit repository selected for Python passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "hcl",
+      "repository": "hashicorp/hcl",
+      "repository_url": "https://github.com/hashicorp/hcl",
+      "commit_sha": "94e232b58b12531a80299e3aa7566f345e17c21b",
+      "default_branch": "main",
+      "clone_size_kb": 2609,
+      "license": "MPL-2.0",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "parser",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public configuration language and parser repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "wabt",
+      "repository": "WebAssembly/wabt",
+      "repository_url": "https://github.com/WebAssembly/wabt",
+      "commit_sha": "b861f1099288f3daeadd831f9434a8cab9bea298",
+      "default_branch": "main",
+      "clone_size_kb": 27476,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "C++",
+      "secondary_categories": [
+        "WebAssembly",
+        "C++"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public WebAssembly toolkit repository selected for C++ passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "gopacket",
+      "repository": "google/gopacket",
+      "repository_url": "https://github.com/google/gopacket",
+      "commit_sha": "b7d9dbd15ae4c4621a62119b0c682dc23061a8bc",
+      "default_branch": "master",
+      "clone_size_kb": 3835,
+      "license": "BSD-3-Clause",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "networking",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public packet processing library repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    },
+    {
+      "id": "nats-go",
+      "repository": "nats-io/nats.go",
+      "repository_url": "https://github.com/nats-io/nats.go",
+      "commit_sha": "0360c97105ccff5142adc2abf86136e5ef5cdc15",
+      "default_branch": "main",
+      "clone_size_kb": 5922,
+      "license": "Apache-2.0",
+      "profile": "generic",
+      "primary_category": "Go",
+      "secondary_categories": [
+        "networking",
+        "Go"
+      ],
+      "selection_cohort": "new_25",
+      "selection_note": "Public messaging protocol client repository selected for Go passive source and configuration coverage.",
+      "metadata_source": "GitHub public REST repository metadata and default-branch commit endpoint; observed 2026-11-30T01:32:04Z"
+    }
+  ],
+  "release_candidate": {
+    "package": "vigil-fuse",
+    "pypi_version": "0.6.0rc1",
+    "pypi_index": "https://pypi.org/simple",
+    "tag": "v0.6.0-rc1",
+    "tag_object": "d719726cdf6f8426159c7a50d2e0c333fe50c2bb",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "wheel_filename": "vigil_fuse-0.6.0rc1-py3-none-any.whl",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+    "sdist_filename": "vigil_fuse-0.6.0rc1.tar.gz",
+    "sdist_sha256": "3b8d23cf277003a790391bc93870b17c47fe75e8c846e235ea790afffe1f36a0",
+    "report_schema_version": "1.15",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "report_schema_source": "Schema bundled in the public PyPI wheel; current main has different schema bytes and is not used to validate RC1 results.",
+    "schema_validator": "jsonschema 4.26.0",
+    "version_verified": true,
+    "pip_check": "passed",
+    "wheel_hash_verified_against_pypi": true,
+    "sdist_hash_verified_against_pypi": true
+  },
+  "candidate_release": {
+    "version": "0.6.0rc1",
+    "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+    "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+  }
+}

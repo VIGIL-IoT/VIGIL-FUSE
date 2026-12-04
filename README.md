@@ -1,7 +1,7 @@
 # FUSE
 
 <p align="center">
-  <img src="docs/figures/fuse-cli-artwork.svg" alt="FUSE CLI artwork" />
+  <img src="https://raw.githubusercontent.com/VIGIL-IoT/VIGIL-FUSE/main/docs/figures/vigil-fuse-cybersecurity-scanner-banner.png" alt="VIGIL-FUSE cybersecurity scanner banner" />
 </p>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/VIGIL-IoT/VIGIL-FUSE/ci.yml?branch=main&label=CI)](https://github.com/VIGIL-IoT/VIGIL-FUSE/actions/workflows/ci.yml)
@@ -17,17 +17,17 @@ FUSE is a local analysis tool for embedded and IoT repositories. It collects bou
 
 **Canonical repository:** [VIGIL-IoT/VIGIL-FUSE](https://github.com/VIGIL-IoT/VIGIL-FUSE)
 
-**Source version:** `0.6.0rc1` (release candidate)
+**Source version:** `0.6.0`
 
-**Latest stable PyPI package:** `0.5.0`.
+**Stable release:** `0.6.0`.
 
-The 0.6.0rc1 candidate is under release validation and is not a stable release. See the [readiness audit](docs/releases/0.6-readiness.md) and [draft release notes](docs/releases/0.6.0.md).
+See the [0.6.0 release notes](docs/releases/0.6.0.md) and [release audit](docs/releases/0.6-readiness.md) for scope, evidence, and limitations.
 
 The standalone [ShivuXD/FUSE](https://github.com/ShivuXD/FUSE) repository was used for competition and integration work. The canonical repository now carries its adapted production and research features. See the [final migration report](docs/standalone-fuse-final-migration.md) and [machine-readable parity ledger](migration/full-parity-ledger.json) for branch accounting, exclusions, and verification evidence.
 
 ## Install and run
 
-FUSE requires Python 3.11 or newer. The core Python package has no runtime dependencies. Install from this checkout to use the current source:
+FUSE requires Python 3.11 or newer. The base package has no runtime dependencies. Install the `matlab` extra for bounded MATLAB source analysis; MATLAB itself is not required. Install from this checkout to use the current source:
 
 ```powershell
 python -m pip install .
@@ -37,19 +37,25 @@ vigil-fuse scan path/to/embedded-project --plan
 vigil-fuse scan path/to/embedded-project --output-dir .fuse-results
 ```
 
+To enable MATLAB parsing from this checkout, run `python -m pip install ".[matlab]"`.
+
+The published PyPI `0.6.0` package does not include this development feature; it remains unchanged.
+
 For development, install the optional CLI prompt and development tools:
 
 ```powershell
-python -m pip install -e ".[dev,cliui]"
+python -m pip install -e ".[dev,cliui,matlab]"
 ```
 
-The `0.6.0rc1` source candidate contains the audited 0.6 changes. The published stable package remains `0.5.0`. See [installation](docs/installation.md), [usage](docs/usage.md), and [release validation](docs/releasing.md).
+The published 0.6.0 release remains unchanged. See [installation](docs/installation.md), [usage](docs/usage.md), [MATLAB security analysis](docs/matlab-security-analysis.md), and [release validation](docs/releasing.md).
 
 ## CLI
 
 `vigil-fuse` with no arguments opens the interactive session without scanning. `/help` lists commands. `/target [directory]` shows or changes the current target, `/profile [name]` selects a profile, `/scan` runs a scan, `/plan` previews it, `/findings` sorts, filters, and pages the latest in-memory result, and `/finding <index|id|fingerprint>` opens one finding. Filters can be combined, for example `/findings severity high confidence medium file src/`; `/findings clear` resets them. `/baseline` opens baseline commands. `/doctor`, `/version`, `/clear`, and `/exit` are also available. The findings view does not rescan, search evidence text, or start optional reasoning. The optional `cliui` extra adds command completion and line editing.
 
 Non-interactive commands include `scan`, `doctor`, `setup`, `baseline`, `inspect`, `reason`, `reasoning-context`, `applicability analyze`, and the focused `digital-twin`, `flight-bus`, `seu`, and `physical-reachability` commands. Use `vigil-fuse --help` and `vigil-fuse scan --help` for the exact options.
+
+Declarative rule packs are opt-in through `rules list`, `rules validate`, `rules test`, and `scan --rule-pack`. See the [rule-pack guide](docs/rule-packs.md) for the schema, fixtures, FACT model, composite logic, provenance, and limits.
 
 Reports include JSON, text, and SARIF, with coverage, analyzer statuses, inventories, and artifact hashes. Each report identifies FUSE and the VIGIL project. Report bundles also include `FUSE_SCAN_PROVENANCE.json` with report-file hashes and `CITATION.cff` with the runtime version. The bounded project identity summary in scan reports and `scan --plan` is advisory; its evidence scores are not probabilities and do not enable analyzers. By default, report files go to a sibling `.fuse-results/<target-name>/` directory so a scan does not write into the target. `--output-dir` selects another location. Interactive scans can also offer a PDF report. XeLaTeX uses Times New Roman; a pdfLaTeX-only fallback uses a Times-compatible font. The JSON report preserves separate severity, confidence, applicability, validation, and coverage fields. See the [finding format](docs/finding-schema.md) and [usage guide](docs/usage.md).
 
@@ -59,7 +65,7 @@ The optional [desktop GUI](docs/desktop-gui.md) provides local plans, findings, 
 
 - **Deterministic source checks:** conservative rules for credential-like literals, private-key markers, TLS verification bypasses, plaintext HTTP and MQTT endpoints, ESP-IDF image validation settings, Python subprocess shell execution, unsafe YAML loading, explicit dynamic evaluation, and mutable Dockerfile image tags.
 - **Build context:** bounded ESP-IDF, Zephyr, and PlatformIO metadata, hardenconfig report intake, dependency lock inventory, and passive `compile_commands.json` indexing. FUSE does not run project build commands or compiler commands.
-- **C/C++ semantics:** an experimental optional Clang LibTooling adapter returns bounded AST observations. Python validates the evidence. Observations do not create findings by themselves. See [compiler-semantic evidence](docs/cpp-semantic-analysis.md).
+- **C/C++ semantics:** an experimental optional Clang LibTooling adapter returns bounded AST observations. Python validates the evidence, and the separate semantic CLI can include a conservative CWE-242 candidate for validated direct calls named `gets`; other observations remain evidence only and ordinary scans stay unchanged. This does not prove declaration identity, attacker-controlled input, runtime reachability, or exploitability. See [compiler-semantic evidence](docs/cpp-semantic-analysis.md).
 - **Firmware and supply chain:** candidate inventory, optional Binwalk signature identification without extraction, optional Ghidra static metadata, Syft SBOM generation, OSV advisory matching, Gitleaks history scanning, VEX review context, and provenance subject digest comparison.
 - **Hardware and RTL:** hardware-file inventory, explicit BOM import with CycloneDX HBOM output, selected KiCad XML netlist candidates, and bounded Verilog/SystemVerilog structural checks. A net connection does not establish physical access. RTL presence does not prove synthesis, implementation, or activity.
 - **Embedded and cyber-physical evidence:** Device Tree and CMSIS-SVD parsing, explicit pin reachability candidates, partial cFE bus observations, resilience indicators, digital-twin descriptions, and constrained synthetic Renode exports. These experimental layers preserve unknowns and do not validate devices.

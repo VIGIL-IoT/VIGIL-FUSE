@@ -1,6 +1,6 @@
 # FUSE architecture
 
-FUSE is a [VIGIL](https://github.com/VIGIL-IoT) Project in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT). The initial implementation is a small Python package with a CLI boundary and no runtime dependencies.
+FUSE is a [VIGIL](https://github.com/VIGIL-IoT) Project in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT). It is a Python package with a CLI boundary. The core install includes Tree-sitter and the MATLAB grammar for bounded, source-only MATLAB security analysis; optional system analyzers remain separate.
 
 ## Current system architecture
 
@@ -80,7 +80,7 @@ CLI
  ├─ product-context adapter correlates exact CycloneDX VEX identities and SLSA subject digests
  ├─ common Finding model carries severity, confidence, evidence, component identity, and review context
  ├─ bounded identity engine scores independent project markers without executing project files
- ├─ reporters emit text, schema 1.15 JSON, SARIF, inventories, coverage, and artifact hashes
+ ├─ reporters emit text, schema 1.18 JSON, SARIF, inventories, coverage, and artifact hashes
  ├─ bundle writer records report hashes and emits canonical FUSE attribution and CITATION.cff
  └─ baseline review consumes canonical JSON reports to compare changes and apply reasoned suppressions
 ```
@@ -124,7 +124,7 @@ CLI
 
 The canonical source also contains optional layers adapted from the standalone integration repository:
 
-- The Clang LibTooling producer returns bounded call, argument, macro, and translation-unit observations. A strict Python validator owns acceptance and coverage. These observations do not create findings.
+- The Clang LibTooling producer returns bounded call, argument, macro, and translation-unit observations. A strict Python validator owns acceptance and coverage. Exact direct calls named `gets` produce a CWE-242 candidate; other sensitive API observations do not create findings.
 - Passive repository inspection records bounded repository traits, component relationships, target metadata, and analysis plans. Routing does not autonomously execute tools or expand scan scope.
 - Device Tree, CMSIS-SVD, physical reachability, cFE bus and policy, resilience indicators, digital-twin descriptions, and Renode mock export preserve partial evidence and unknown device state.
 - Applicability analysis composes an existing FUSE report and recorded product evidence. It does not rerun a scan or infer deployment, shipment, runtime reachability, or physical exposure.

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "method": {
+    "mode": "passive source analysis only",
+    "target_code_executed": false,
+    "vulnerable_projects_checked_out_or_built": false,
+    "description": "Compared exact affected and fixed source files identified by vendor advisories and fix commits. FUSE scanned each single C file with the ESP-IDF profile and optional network, SBOM, vulnerability, firmware, Ghidra, and Git-history stages disabled. No pair had an applicable FUSE memory-safety detector, so no accuracy label was assigned."
+  },
+  "cases": [
+    {
+      "cve": "CVE-2026-113783",
+      "advisory": "https://github.com/espressif/esp-idf/security/advisories/GHSA-ch63-jxm5-vmvf",
+      "repository": "https://github.com/espressif/esp-lwip",
+      "affected_revision": "a4e2409d0dd4e9153f3d971da6606ab4b146a05f",
+      "fixed_revision": "6233a15612ea601ee866145f3ca0c46b7c36858f",
+      "affected_commit": "https://github.com/espressif/esp-lwip/commit/a4e2409d0dd4e9153f3d971da6606ab4b146a05f",
+      "fixed_commit": "https://github.com/espressif/esp-lwip/commit/6233a15612ea601ee866145f3ca0c46b7c36858f",
+      "source_file": "src/core/dns.c",
+      "affected_source_sha256": "9bd5eb675274eb9e0025cc6af76afe16eb3328de22fab3bb202a9f3bb13ab0d7",
+      "fixed_source_sha256": "093db183c58a0e420277d209f9e070131d5728dec1687ca99394b5d847a7ad55",
+      "security_relevant_difference": "The affected cached DNS lookup copies multiple cached addresses without bounding writes to the caller's output capacity. The fix adds an explicit address count, bounds the cached-copy loop, and retains single-address wrappers.",
+      "relevant_fuse_rule": null,
+      "expected_affected_result": "A detector with C memory-safety coverage should report the out-of-bounds copy under the advisory preconditions. Current FUSE has no applicable detector.",
+      "expected_fixed_result": "Current FUSE has no applicable detector and cannot attest this revision clean.",
+      "observed": {
+        "affected": {"revision": "a4e2409d0dd4e9153f3d971da6606ab4b146a05f", "exit_code": 0, "files_scanned": 1, "finding_count": 0},
+        "fixed": {"revision": "6233a15612ea601ee866145f3ca0c46b7c36858f", "exit_code": 0, "files_scanned": 1, "finding_count": 0}
+      },
+      "label": "ABSTAIN",
+      "evidence_quality": "Vendor advisory, exact source revisions, source hashes, and patch semantics were reviewed. Detector applicability is unsupported, so the pair cannot establish TP, TN, FP, or FN."
+    },
+    {
+      "cve": "CVE-2026-113781",
+      "advisory": "https://github.com/espressif/esp-idf/security/advisories/GHSA-rjvf-fxv5-x87j",
+      "repository": "https://github.com/espressif/esp-idf",
+      "affected_revision": "677c69bffb991b1fbd9d26ce31380ab8cd086e09",
+      "fixed_revision": "c146056e55815cad542aff640a21e3f94879dd6a",
+      "affected_commit": "https://github.com/espressif/esp-idf/commit/677c69bffb991b1fbd9d26ce31380ab8cd086e09",
+      "fixed_commit": "https://github.com/espressif/esp-idf/commit/c146056e55815cad542aff640a21e3f94879dd6a",
+      "source_file": "components/bt/esp_ble_mesh/core/bluedroid_host/adapter.c",
+      "affected_source_sha256": "2b71e211cf1c102f33654d544a3c88df05ff7aa7257bce4026dc199f2d8db9f2",
+      "fixed_source_sha256": "6cc17870e5be7d4940a0141a34f19d9b7866ee0207b9bec94cfa4ecc9f13b2c5",
+      "security_relevant_difference": "The affected handler stores a signed callback length in uint16_t, so a negative ATT error value becomes a large positive copy length. The fix changes the length to ssize_t, preserving the negative error result.",
+      "relevant_fuse_rule": null,
+      "expected_affected_result": "A detector with C integer-conversion and memory-safety coverage should identify the unsafe signed-to-unsigned length path. Current FUSE has no applicable detector.",
+      "expected_fixed_result": "Current FUSE has no applicable detector and cannot attest this revision clean.",
+      "observed": {
+        "affected": {"revision": "677c69bffb991b1fbd9d26ce31380ab8cd086e09", "exit_code": 0, "files_scanned": 1, "finding_count": 0},
+        "fixed": {"revision": "c146056e55815cad542aff640a21e3f94879dd6a", "exit_code": 0, "files_scanned": 1, "finding_count": 0}
+      },
+      "label": "ABSTAIN",
+      "evidence_quality": "Vendor advisory, exact source revisions, source hashes, and patch semantics were reviewed. Detector applicability is unsupported, so the pair cannot establish TP, TN, FP, or FN."
+    },
+    {
+      "cve": "CVE-2025-68474",
+      "advisory": "https://github.com/espressif/esp-idf/security/advisories/GHSA-43gh-7r4f-qp57",
+      "repository": "https://github.com/espressif/esp-idf",
+      "affected_revision": "2f63581f51806aa21a8f818cc3ab6b5c0f69e0ff",
+      "fixed_revision": "b9ba1e29b65536ab4b670ac099585d09adce0376",
+      "affected_commit": "https://github.com/espressif/esp-idf/commit/2f63581f51806aa21a8f818cc3ab6b5c0f69e0ff",
+      "fixed_commit": "https://github.com/espressif/esp-idf/commit/b9ba1e29b65536ab4b670ac099585d09adce0376",
+      "source_file": "components/bt/host/bluedroid/stack/avrc/avrc_opt.c",
+      "affected_source_sha256": "cf174f4fafd10d2f1b42e156688c09a2ed5d8b908a06516039339f534c6a19cc",
+      "fixed_source_sha256": "cb4506ecce76f5587fb759031f087fb717cb72a380fa9f1c5dc0fb0e5dff34ee",
+      "security_relevant_difference": "The affected vendor-message buffer check uses AVRC_MIN_CMD_LEN, smaller than the fixed fields written before the vendor payload. The fix defines AVRC_MIN_VENDOR_CMD_LEN from the actual header components and uses a runtime allocation bound.",
+      "relevant_fuse_rule": null,
+      "expected_affected_result": "A detector with C allocation-size and memory-safety coverage should flag the undersized bound. Current FUSE has no applicable detector.",
+      "expected_fixed_result": "Current FUSE has no applicable detector and cannot attest this revision clean.",
+      "observed": {
+        "affected": {"revision": "2f63581f51806aa21a8f818cc3ab6b5c0f69e0ff", "exit_code": 0, "files_scanned": 1, "finding_count": 0},
+        "fixed": {"revision": "b9ba1e29b65536ab4b670ac099585d09adce0376", "exit_code": 0, "files_scanned": 1, "finding_count": 0}
+      },
+      "label": "ABSTAIN",
+      "evidence_quality": "Vendor advisory, exact source revisions, source hashes, and patch semantics were reviewed. Detector applicability is unsupported, so the pair cannot establish TP, TN, FP, or FN."
+    }
+  ],
+  "summary": {
+    "cases_researched": 3,
+    "accepted_pairs": 0,
+    "abstentions": 3,
+    "TP": null,
+    "TN": null,
+    "FP": null,
+    "FN": null,
+    "metrics_status": "not_computed_no_accepted_pairs"
+  }
+}

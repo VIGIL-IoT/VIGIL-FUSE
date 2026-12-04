@@ -1,6 +1,6 @@
 # Dependency model
 
-FUSE uses the Python standard library for its core scanner, CLI, reports, and setup coordination. `pyproject.toml` is the Python packaging source of truth. Its core `dependencies` list is empty, so `pip install vigil-fuse` does not install system software.
+FUSE uses the Python standard library for the base scanner, CLI, reports, and setup coordination. `pyproject.toml` is the packaging source of truth. The base pip installation has no runtime dependencies. The optional `matlab` extra installs Tree-sitter and its MATLAB grammar for source-only MATLAB analysis; it does not install system software or MATLAB.
 
 The setup manifest is `src/vigil_fuse/setup/tools.json`, schema version 1. It is packaged in the wheel and stores platform assets, HTTPS publisher URLs, pinned SHA-256 digests, version commands, categories, and manual installation sources. The downloader checks the declared publisher, HTTPS redirect host, size limit, checksum, and extracted executable version before placing a tool in the managed directory.
 
@@ -9,7 +9,7 @@ RECOMMENDED system binaries are detected by `setup`; pinned Syft, OSV-Scanner, a
 | Category | Tool or package | Why FUSE uses it | Platforms and installation | Version check and fallback |
 | --- | --- | --- | --- | --- |
 | CORE | Python 3.11+ and FUSE | CLI, local scanning, reports, setup, doctor | Windows, Linux, macOS; Python package | Doctor checks Python and package version. No external analyzer is required for core scans. |
-| CORE | Python runtime packages | None | Installed by pip from package metadata; currently no runtime dependencies | Core scanner remains usable without optional extras. |
+| RECOMMENDED | `matlab` package extra | Bounded MATLAB grammar parsing | From this repository checkout, install with `python -m pip install ".[matlab]"`; grammar wheels vary by architecture and may build from source | Required for MATLAB semantic rules in this development branch. Published `0.6.0` does not include the extra. Without it, MATLAB rules report unsupported and other analysis continues. No MATLAB runtime or Engine is installed. |
 | RECOMMENDED | Syft | Local CycloneDX inventory | Pinned official releases for Linux and macOS x86_64/arm64 and Windows x86_64; user-local download after consent | `syft --version`, verified baseline 1.55.0; missing Syft skips SBOM generation. |
 | RECOMMENDED | OSV-Scanner | Match SBOM components against OSV advisories | Pinned official releases for Linux and macOS x86_64/arm64 and Windows x86_64; user-local download after consent | `osv-scanner --version`, verified baseline 2.7.0; missing scanner skips advisory matching. |
 | RECOMMENDED | Gitleaks | Optional Git history secret scanning | Pinned official releases for Linux and macOS x86_64/arm64 and Windows x86_64; user-local download after consent | `gitleaks --version`, verified baseline 8.30.0; missing tool skips history analysis. |

@@ -161,8 +161,10 @@ def _pull_request_head_checkout_lines(lines: list[str]) -> tuple[int, ...]:
             if not following.strip():
                 continue
             indent = len(following) - len(following.lstrip(" "))
+            if indent < action_indent:
+                break
             content = following[indent:]
-            if indent <= action_indent:
+            if indent == action_indent and content.startswith("-"):
                 break
             pair = _yaml_key_value(content)
             if pair is None:

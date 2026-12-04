@@ -1,0 +1,120 @@
+{
+  "benchmark_kind": "synthetic-rule-pack-microbenchmark",
+  "environment": {
+    "operating_system": "Windows",
+    "python": "3.14.7"
+  },
+  "input": {
+    "bytes": 260,
+    "facts_observed": 4,
+    "findings_emitted": 1,
+    "kind": "fixed synthetic sdkconfig text",
+    "lines": 8
+  },
+  "measurements": {
+    "configuration_parse_and_fact_collection": {
+      "median": 9.517,
+      "minimum": 9.371,
+      "samples": [
+        9.549,
+        9.6135,
+        9.517,
+        9.387,
+        9.4665,
+        9.95,
+        9.371
+      ],
+      "unit": "microseconds per operation"
+    },
+    "direct_composite_expression_evaluation": {
+      "median": 5.3855,
+      "minimum": 5.333,
+      "samples": [
+        5.3855,
+        5.3765,
+        5.405,
+        5.333,
+        6.685,
+        5.421,
+        5.3355
+      ],
+      "unit": "microseconds per operation"
+    },
+    "fact_only_engine_evaluation": {
+      "median": 73.887,
+      "minimum": 69.4405,
+      "samples": [
+        76.5915,
+        73.887,
+        70.754,
+        69.4405,
+        73.86,
+        77.7565,
+        74.658
+      ],
+      "unit": "microseconds per operation"
+    },
+    "full_fact_and_composite_engine_evaluation": {
+      "median": 123.429,
+      "minimum": 119.824,
+      "samples": [
+        123.429,
+        119.8405,
+        121.902,
+        129.19,
+        137.7525,
+        123.742,
+        119.824
+      ],
+      "unit": "microseconds per operation"
+    },
+    "json_schema_validation": {
+      "median": 2232.8015,
+      "minimum": 2106.484,
+      "samples": [
+        2232.8015,
+        2323.3455,
+        2165.72,
+        2203.838,
+        2503.6975,
+        2303.39,
+        2106.484
+      ],
+      "unit": "microseconds per operation"
+    },
+    "pack_load_and_semantic_validation": {
+      "median": 1866.911,
+      "minimum": 1715.1655,
+      "samples": [
+        1866.911,
+        1901.492,
+        1715.1655,
+        1767.909,
+        1802.0095,
+        2011.4255,
+        1912.5125
+      ],
+      "unit": "microseconds per operation"
+    }
+  },
+  "method": {
+    "clock": "time.perf_counter_ns",
+    "iterations_per_sample": 200,
+    "limitations": [
+      "Synthetic microbenchmark only; not a repository-scale throughput result.",
+      "The full engine stage combines file selector checks, config parsing, facts, and composites.",
+      "Direct expression timing isolates one validated composite expression.",
+      "No accuracy, memory ceiling, or field-performance claim is made."
+    ],
+    "repetitions": 7,
+    "warmup_operations": 5
+  },
+  "pack": {
+    "composite_rules": 2,
+    "fact_rules": 6,
+    "pack_id": "vigil.esp-idf",
+    "pack_version": "0.1.0",
+    "sha256": "20e0fb60a0f9977819bec2c62c582f145fb46112353a625c411bdd60abf20ef2"
+  },
+  "schema_version": "1.0"
+}

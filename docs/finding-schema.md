@@ -1,8 +1,10 @@
-FUSE JSON reports use `schema_version: "1.15"`, defined in the packaged [JSON Schema](../src/vigil_fuse/schemas/fuse-report-1.15.schema.json). Reports retain bounded identity scores and a separate classification, a bounded path inventory with explicit completeness, optional deterministic evidence graphs, attribution, provenance, coverage, findings, and analyzer statuses. Inventory counts describe observed filenames and do not prove package installation or runtime behavior. Historical schemas 1.13 and 1.14 remain available for existing canonical reports.
+FUSE JSON reports use `schema_version: "1.18"`, defined in the packaged [JSON Schema](../src/vigil_fuse/schemas/fuse-report-1.18.schema.json). Reports retain bounded identity scores and a separate classification, a bounded path inventory with explicit completeness, optional deterministic evidence graphs, attribution, provenance, coverage, findings, and analyzer statuses. Reports also carry selected rule-pack identity under `scan.rule_packs`, deterministic facts at the top level, and rule provenance on findings produced by a pack. Build metadata records explicit PlatformIO selection provenance and bounded target-relative translation-unit membership from one compilation database. Fact observations describe configuration evidence and do not prove a device's fused state or runtime behavior. Historical schemas 1.13 through 1.17 remain available for existing canonical reports.
 
 Historical schema 1.13 reports use the packaged [JSON Schema](../src/vigil_fuse/schemas/fuse-report-1.13.schema.json). They contain tool and VIGIL attribution, a privacy-preserving target label, profile and timestamps, a deterministic scanned-input manifest digest, project identity evidence, summary, coverage, hardware and build-context inventories, optional product-context evidence, unsupported file-type counts, findings, and generated artifacts. Counts distinguish discovered, selected, filtered, scanned, skipped, and unsupported files so an unsupported or filtered target is not presented as a clean scan. Schema 1.13 added bounded project identity and attribution while retaining the prior 1.12 schema for existing reports.
 
-Historical schema 1.14 evidence-graph reports use the packaged [schema 1.14](../src/vigil_fuse/schemas/fuse-report-1.14.schema.json). Baseline and reasoning readers accept this canonical lineage and reject the independently developed software-branch 1.14 shape, whose identity fields have incompatible types. The readers check the lineage and their own required inputs; this is not full JSON Schema validation. Current reports use schema 1.15, whether or not an evidence graph is included.
+Schema 1.16 analyzer objects may include `parse_coverage` with selected, full, partial, unparseable, unsupported, failed, and not-processed file counts. Diagnostics are sorted, bounded, relative-path records. The coverage result is separate from findings; a parser diagnostic never becomes a security finding.
+
+Historical schema 1.14 evidence-graph reports use the packaged [schema 1.14](../src/vigil_fuse/schemas/fuse-report-1.14.schema.json). Baseline and reasoning readers accept this canonical lineage and reject the independently developed software-branch 1.14 shape, whose identity fields have incompatible types. The readers check the lineage and their own required inputs; this is not full JSON Schema validation. Current reports use schema 1.18, whether or not an evidence graph is included.
 
 The top-level `target` value is a shareable label. By default, it is the target basename. Pass `--target-label organization/repository` or set `scan.target_label` in TOML to give reports and baselines a stable identity when different repositories have the same folder name. Labels cannot be absolute paths or contain traversal segments. Local target paths are not included in reports.
 
@@ -83,7 +85,7 @@ Severity, its source, confidence, applicability, and validation are separate dim
 
 ```json
 {
-  "schema_version": "1.15",
+  "schema_version": "1.16",
   "tool": {"name": "FUSE", "version": "0.2.0"},
   "generated_by": {
     "name": "FUSE",

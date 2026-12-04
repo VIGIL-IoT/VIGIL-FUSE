@@ -26,16 +26,27 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            (root / "broken.py").write_text(
+                "import subprocess\nsubprocess.run('cmd', shell=True)\nthis is ((\n",
+                encoding="utf-8",
+            )
             report = json.loads(to_json(scan(root)))
 
         Draft202012Validator(schema).validate(report)
+        process_rule = next(
+            item
+            for item in report["coverage"]["analyzers"]
+            if item["name"] == "native-rule:FUSE-SW001"
+        )
+        self.assertEqual("partial", process_rule["status"])
+        self.assertEqual(1, process_rule["parse_coverage"]["unparseable_files"])
 
     def test_report_schema_rejects_unrecognized_fields(self) -> None:
         schema_path = (
@@ -43,11 +54,11 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         report = {
-            "schema_version": "1.15",
+            "schema_version": "1.18",
             "tool": {"name": "FUSE", "version": "test"},
             "target": ".",
             "unexpected": True,
@@ -69,6 +80,8 @@ class ReportSchemaTests(unittest.TestCase):
             (target / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
             previous_report = json.loads(to_json(scan(target)))
         previous_report["schema_version"] = "1.12"
+        previous_report.pop("facts")
+        previous_report["scan"].pop("rule_packs")
         previous_report.pop("project_inventory")
         previous_report.pop("software_security")
         for analyzer in previous_report["coverage"]["analyzers"]:
@@ -76,6 +89,16 @@ class ReportSchemaTests(unittest.TestCase):
         previous_report.pop("generated_by")
         previous_report.pop("project_identity")
         previous_report["scan"].pop("target_label")
+        previous_report["build_context"]["platformio"].pop("selection_source")
+        for key in (
+            "context_id",
+            "selection_source",
+            "path_case_sensitive",
+            "sources",
+            "omitted_source_count",
+            "source_membership_complete",
+        ):
+            previous_report["build_context"]["compilation_database"].pop(key)
         Draft202012Validator(previous_schema).validate(previous_report)
 
     def test_reviewed_advisory_report_validates_with_component_and_vex_context(self) -> None:
@@ -84,7 +107,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         finding = Finding(
@@ -149,7 +172,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.15.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temporary:

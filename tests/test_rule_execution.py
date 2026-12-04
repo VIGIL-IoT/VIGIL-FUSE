@@ -142,6 +142,25 @@ class RuleExecutionProtocolTests(unittest.TestCase):
         self.assertEqual({"FUSE001": "rule worker returned an invalid finding"}, result.failed)
         self.assertEqual({"FUSE004"}, result.completed_rule_ids)
 
+    def test_input_error_marks_only_that_rule_incomplete_and_continues(self) -> None:
+        executor, _, _ = self._executor(
+            [
+                {"event": "rule-start", "rule_id": "FUSE-SW001"},
+                {"event": "rule-input-error", "rule_id": "FUSE-SW001"},
+                {"event": "rule-start", "rule_id": "FUSE004"},
+                {"event": "rule-result", "rule_id": "FUSE004", "findings": []},
+                {"event": "done"},
+            ]
+        )
+
+        result = executor.execute(
+            self._source(), ("FUSE-SW001", "FUSE004"), scan_deadline=time.monotonic() + 5
+        )
+
+        self.assertEqual({"FUSE-SW001": 1}, result.input_errors)
+        self.assertEqual({"FUSE004"}, result.completed_rule_ids)
+        self.assertEqual({}, result.failed)
+
     def test_timeout_disables_timed_out_rule_and_restarts_worker_for_next_rule(self) -> None:
         executor, _, stop_calls = self._executor(
             [

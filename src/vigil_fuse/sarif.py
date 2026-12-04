@@ -76,6 +76,11 @@ def to_sarif(result: ScanResult) -> str:
                     "validationStatus": finding.validation_status,
                     "category": finding.category,
                     "version": finding.rule_version,
+                    **(
+                        {"ruleProvenance": finding.rule_provenance.to_dict()}
+                        if finding.rule_provenance is not None
+                        else {}
+                    ),
                 },
                 **({"helpUri": finding.references[0]} if finding.references else {}),
             },
@@ -145,6 +150,8 @@ def to_sarif(result: ScanResult) -> str:
     for entry, finding in zip(results, result.findings):
         properties = entry["properties"]
         assert isinstance(properties, dict)
+        if finding.rule_provenance is not None:
+            properties["ruleProvenance"] = finding.rule_provenance.to_dict()
         if finding.correlation_group:
             properties["correlationGroup"] = finding.correlation_group
         if finding.engine_rule_id:
@@ -199,6 +206,11 @@ def to_sarif(result: ScanResult) -> str:
                 "status": analyzer.status,
                 "version": analyzer.version,
                 "configurationSha256": analyzer.configuration_sha256,
+                **(
+                    {"parseCoverage": analyzer.parse_coverage.to_report_dict()}
+                    if analyzer.parse_coverage is not None
+                    else {}
+                ),
             }
             for analyzer in result.analyzers
         ],
@@ -209,6 +221,9 @@ def to_sarif(result: ScanResult) -> str:
             "maxBytes": MAX_SARIF_BYTES,
         },
     }
+    if result.rule_packs:
+        run_properties["rulePacks"] = [pack.to_dict() for pack in result.rule_packs]
+        run_properties["factsAvailable"] = len(result.facts)
     run_document: dict[str, object] = {
         "tool": {
             "driver": {
