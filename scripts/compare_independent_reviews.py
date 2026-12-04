@@ -126,13 +126,12 @@ def _read_form(
     except UnicodeDecodeError as error:
         raise ValueError(f"Cannot read {role} form as UTF-8: {path}") from error
 
-    reader = csv.DictReader(io.StringIO(text, newline=""))
-    if tuple(reader.fieldnames or ()) != REVIEW_FIELDS:
-        raise ValueError(f"{role} form has an unexpected header")
-
     rows: dict[tuple[str, str], dict[str, str]] = {}
     reviewer_ids: set[str] = set()
     try:
+        reader = csv.DictReader(io.StringIO(text, newline=""))
+        if tuple(reader.fieldnames or ()) != REVIEW_FIELDS:
+            raise ValueError(f"{role} form has an unexpected header")
         for row_number, raw_row in enumerate(reader, start=2):
             if None in raw_row or any(raw_row.get(field) is None for field in REVIEW_FIELDS):
                 raise ValueError(f"{role} form row {row_number} has the wrong number of columns")

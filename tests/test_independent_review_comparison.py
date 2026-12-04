@@ -217,6 +217,25 @@ def test_oversized_form_is_rejected_before_output_is_created(tmp_path, monkeypat
     assert not output.exists()
 
 
+def test_oversized_csv_header_is_controlled_input_error_before_output(tmp_path):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_a, "reviewer-a")
+    output = tmp_path / "comparison"
+
+    previous_field_limit = csv.field_size_limit()
+    try:
+        csv.field_size_limit(131_072)
+        reviewer_b.write_text("x" * 131_073 + "\n", encoding="utf-8")
+        with pytest.raises(ValueError, match="Cannot parse Reviewer B form CSV"):
+            compare_reviews(cases, reviewer_a, reviewer_b, output)
+        assert not output.exists()
+    finally:
+        csv.field_size_limit(previous_field_limit)
+
+
 def test_deeply_nested_cases_json_is_reported_as_invalid_input(tmp_path):
     cases = tmp_path / "cases.json"
     cases.write_text(
