@@ -1,13 +1,18 @@
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
+import ntpath
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
+from unittest.mock import patch
 
+import vigil_fuse.build_context as build_context_module
 from vigil_fuse.build_context import inspect_compilation_database, inspect_platformio
 from vigil_fuse.cli import main
 from vigil_fuse.hardware_bom import hardware_bom_document, inspect_hardware_bom
@@ -93,6 +98,19 @@ class PlatformIOInventoryTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "Unknown PlatformIO"):
                 inspect_platformio(root, selected_environments=("missing",))
+
+    def test_platformio_without_default_keeps_multiple_environments_ambiguous(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "platformio.ini").write_text(
+                "[env:release]\nboard = esp32dev\n[env:debug]\nboard = esp32dev\n",
+                encoding="utf-8",
+            )
+            inventory = inspect_platformio(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertEqual((), inventory.selected_environments)
+        self.assertEqual("ambiguous", inventory.selection_source)
 
     def test_platformio_metadata_removes_terminal_controls(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -184,8 +202,620 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertEqual(1, inventory["external_source_count"])
         self.assertEqual(1, inventory["malformed_entries"])
         self.assertEqual(1, inventory["compiler_families"]["gcc-compatible"])
+        self.assertEqual("conventional-default", inventory["selection_source"])
+        self.assertEqual(64, len(inventory["context_id"]))
+        self.assertEqual([{"path": "src/main.c", "entry_count": 1}], inventory["sources"])
+        self.assertFalse(inventory["source_membership_complete"])
         self.assertFalse(marker.exists())
         self.assertNotIn(str(root / "build"), json.dumps(report))
+        self.assertNotIn(str(outside_source), json.dumps(report))
+
+    def test_compilation_database_paths_are_lexical_and_duplicate_keys_are_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "project"
+            root.mkdir()
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": "~/literal.c",
+                            "arguments": ["clang", "-c", "~/literal.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root, database_path="compile_commands.json")
+            self.assertEqual("explicit", inventory.selection_source)
+            self.assertEqual(("~/literal.c",), tuple(item.path for item in inventory.sources))
+
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": "src/a  b.c",
+                            "arguments": ["clang", "-c", "src/a  b.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            spaced = inspect_compilation_database(root)
+            self.assertEqual(("src/a  b.c",), tuple(item.path for item in spaced.sources))
+
+            (root / "compile_commands.json").write_text(
+                '[{"directory":".","file":"a.c","file":"b.c","arguments":["clang"]}]',
+                encoding="utf-8",
+            )
+            invalid = inspect_compilation_database(root)
+
+        self.assertEqual("invalid", invalid.status)
+        self.assertEqual((), invalid.sources)
+
+    def test_compilation_database_preserves_unknown_filesystem_case_semantics(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [{"directory": str(root), "file": "src/Main.c", "arguments": ["clang"]}]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertIsNone(inventory.path_case_sensitive)
+        self.assertEqual(
+            hashlib.sha256(
+                f"compile-database\0compile_commands.json\0{inventory.sha256}\0None".encode("utf-8")
+            ).hexdigest(),
+            inventory.context_id,
+        )
+
+    def test_case_only_project_root_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "Project"
+            root.mkdir()
+            case_alias = str(root).swapcase()
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": case_alias,
+                            "file": "src/main.c",
+                            "arguments": ["clang", "-c", "src/main.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("case" in item.casefold() for item in inventory.limitations))
+
+    def test_joined_compilation_source_path_is_bounded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory_value = str(root / ("d" * 16_500))
+            source_name = "s" * 16_500 + ".c"
+            self.assertLess(
+                len(directory_value), build_context_module.MAX_COMPILATION_DATABASE_PATH_LENGTH
+            )
+            self.assertLess(
+                len(source_name), build_context_module.MAX_COMPILATION_DATABASE_PATH_LENGTH
+            )
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": directory_value,
+                            "file": source_name,
+                            "arguments": ["clang", "-c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual(1, inventory.malformed_entries)
+        self.assertEqual((), inventory.sources)
+
+    def test_extended_windows_path_namespaces_are_normalized_or_marked_ambiguous(self) -> None:
+        drive_path, drive_ambiguous = build_context_module._normalize_windows_path_namespace(
+            "\\\\?\\C:\\repo\\src\\vuln.c"
+        )
+        unc_path, unc_ambiguous = build_context_module._normalize_windows_path_namespace(
+            "\\\\?\\UNC\\server\\share\\repo\\src\\vuln.c"
+        )
+        volume_path, volume_ambiguous = build_context_module._normalize_windows_path_namespace(
+            "\\\\?\\Volume{12345678-1234-1234-1234-123456789abc}\\repo\\src\\vuln.c"
+        )
+
+        self.assertEqual("C:\\repo\\src\\vuln.c", drive_path)
+        self.assertFalse(drive_ambiguous)
+        self.assertEqual("\\\\server\\share\\repo\\src\\vuln.c", unc_path)
+        self.assertFalse(unc_ambiguous)
+        self.assertTrue(volume_ambiguous)
+        self.assertIn("\\\\?\\Volume", volume_path)
+
+    def test_windows_trailing_dot_or_space_components_are_ambiguous(self) -> None:
+        for suffix in (".", " "):
+            with self.subTest(suffix=suffix):
+                with (
+                    patch.object(build_context_module.os, "name", "nt"),
+                    patch.object(build_context_module.os, "path", ntpath),
+                    patch.object(
+                        build_context_module,
+                        "Path",
+                        build_context_module.PureWindowsPath,
+                    ),
+                ):
+                    result = build_context_module._metadata_source_path(
+                        build_context_module.PureWindowsPath(r"C:\repo"),
+                        build_context_module.PureWindowsPath(r"C:\repo\compile_commands.json"),
+                        r"C:\repo",
+                        r"C:\repo\src\vuln.c" + suffix,
+                    )
+
+                self.assertEqual((None, False, True), result)
+
+    def test_windows_drive_and_unc_source_spellings_are_ambiguous(self) -> None:
+        cases = (
+            (
+                r"C:\repo",
+                r"C:\repo",
+                r"\\server\share\repo\src\vuln.c",
+            ),
+            (
+                r"\\server\share\repo",
+                r"\\server\share\repo",
+                r"D:\repo\src\vuln.c",
+            ),
+            (
+                r"C:\repo",
+                r"C:\repo",
+                r"D:\repo\src\vuln.c",
+            ),
+        )
+        for root_value, directory_value, source_value in cases:
+            with self.subTest(root=root_value, source=source_value):
+                with (
+                    patch.object(build_context_module.os, "name", "nt"),
+                    patch.object(build_context_module.os, "path", ntpath),
+                    patch.object(
+                        build_context_module,
+                        "Path",
+                        build_context_module.PureWindowsPath,
+                    ),
+                ):
+                    root = build_context_module.PureWindowsPath(root_value)
+                    result = build_context_module._metadata_source_path(
+                        root,
+                        root / "compile_commands.json",
+                        directory_value,
+                        source_value,
+                    )
+
+                self.assertEqual((None, False, True), result)
+
+    def test_short_name_relative_check_skips_components_without_alias_shape(self) -> None:
+        root_parts = ("root",)
+        source_parts = ("root",) + (("nested~x", "nested~x.", "nested~x ") * 667)
+        with patch.object(
+            build_context_module,
+            "_is_possible_windows_short_name_alias",
+            wraps=build_context_module._is_possible_windows_short_name_alias,
+        ) as check_alias:
+            found_alias = build_context_module._has_possible_windows_short_name_relative_alias(
+                root_parts, source_parts
+            )
+
+        self.assertFalse(found_alias)
+        check_alias.assert_not_called()
+
+    @unittest.skipUnless(os.name == "nt", "Windows namespace paths are Windows-only")
+    def test_extended_drive_path_is_indexed_inside_project_root(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            root.mkdir()
+            extended_source = "\\\\?\\" + str(root / "src" / "vuln.c")
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(root / "src" / "other.c"),
+                            "arguments": ["clang", "-c"],
+                        },
+                        {
+                            "directory": str(root),
+                            "file": extended_source,
+                            "arguments": ["clang", "-c"],
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("indexed", inventory.status)
+        self.assertTrue(inventory.source_membership_complete)
+        self.assertEqual(2, inventory.in_target_source_count)
+        self.assertIn("src/vuln.c", {item.path for item in inventory.sources})
+
+    @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
+    def test_short_path_project_root_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            root.mkdir()
+            buffer = ctypes.create_unicode_buffer(32768)
+            short_path_length = ctypes.windll.kernel32.GetShortPathNameW(
+                str(root), buffer, len(buffer)
+            )
+            if not short_path_length:
+                self.skipTest("Windows did not provide a short path for the temporary project")
+            short_root = buffer.value
+            if os.path.samefile(short_root, root) and os.path.normcase(
+                short_root
+            ) == os.path.normcase(str(root)):
+                self.skipTest("The temporary project has no distinct Windows short-path alias")
+            self.assertTrue(os.path.samefile(short_root, root))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": short_root,
+                            "file": "src/main.c",
+                            "arguments": ["clang", "-c", "src/main.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
+
+    @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
+    def test_short_path_subdirectory_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            source_directory = root / "LongSourceDirectoryName"
+            source_directory.mkdir(parents=True)
+            source = source_directory / "main.c"
+            source.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            buffer = ctypes.create_unicode_buffer(32768)
+            short_path_length = ctypes.windll.kernel32.GetShortPathNameW(
+                str(source_directory), buffer, len(buffer)
+            )
+            if not short_path_length:
+                self.skipTest("Windows did not provide a short path for the source directory")
+            short_name = Path(buffer.value).name
+            if os.path.normcase(short_name) == os.path.normcase(source_directory.name):
+                self.skipTest("The source directory has no distinct Windows short-path alias")
+            short_source = root / short_name / source.name
+            self.assertTrue(os.path.samefile(short_source, source))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(short_source),
+                            "arguments": ["clang", "-c", str(short_source)],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
+
+    @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
+    def test_short_path_source_filename_alias_keeps_source_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            source_directory = root / "source"
+            source_directory.mkdir(parents=True)
+            source = source_directory / "LongSourceFilename.c"
+            source.write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            buffer = ctypes.create_unicode_buffer(32768)
+            short_path_length = ctypes.windll.kernel32.GetShortPathNameW(
+                str(source), buffer, len(buffer)
+            )
+            if not short_path_length:
+                self.skipTest("Windows did not provide a short path for the source file")
+            short_name = Path(buffer.value).name
+            if os.path.normcase(short_name) == os.path.normcase(source.name):
+                self.skipTest("The source file has no distinct Windows short-path alias")
+            short_source = source_directory / short_name
+            self.assertTrue(os.path.samefile(short_source, source))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(short_source),
+                            "arguments": ["clang", "-c", str(short_source)],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+        self.assertTrue(any("short" in item.casefold() for item in inventory.limitations))
+
+    def test_compile_database_complexity_limit_runs_before_json_materialization(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "compile_commands.json").write_text("[[]]", encoding="utf-8")
+            with (
+                patch(
+                    "vigil_fuse.build_context.MAX_COMPILATION_DATABASE_JSON_STRUCTURAL_TOKENS",
+                    2,
+                    create=True,
+                ),
+                patch("vigil_fuse.build_context.json.loads", wraps=json.loads) as loads,
+            ):
+                inventory = inspect_compilation_database(root)
+
+        self.assertEqual("invalid", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertTrue(any("structural" in item.casefold() for item in inventory.limitations))
+        loads.assert_not_called()
+
+    def test_compile_database_nesting_limit_runs_before_json_materialization(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "compile_commands.json").write_text("[[0]]", encoding="utf-8")
+            with (
+                patch(
+                    "vigil_fuse.build_context.MAX_COMPILATION_DATABASE_JSON_NESTING",
+                    1,
+                    create=True,
+                ),
+                patch("vigil_fuse.build_context.json.loads", wraps=json.loads) as loads,
+            ):
+                inventory = inspect_compilation_database(root)
+
+        self.assertEqual("invalid", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertTrue(any("nest" in item.casefold() for item in inventory.limitations))
+        loads.assert_not_called()
+
+    def test_utf16_and_utf32_compilation_databases_are_rejected_before_json_materialization(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            nested = "[" * 140 + "0" + "]" * 140
+            payload = json.dumps(
+                [
+                    {
+                        "file": "src/main.c",
+                        "arguments": ["clang"],
+                        "directory": f"{root}Ģ",
+                        "nested": nested,
+                    }
+                ],
+                ensure_ascii=False,
+            )
+            database = root / "compile_commands.json"
+            for encoding in ("utf-16", "utf-32"):
+                for limit_name, limit_value in (
+                    ("MAX_COMPILATION_DATABASE_JSON_NESTING", 3),
+                    ("MAX_COMPILATION_DATABASE_JSON_STRUCTURAL_TOKENS", 7),
+                ):
+                    with self.subTest(encoding=encoding, limit_name=limit_name):
+                        database.write_bytes(payload.encode(encoding))
+                        with (
+                            patch(
+                                f"vigil_fuse.build_context.{limit_name}",
+                                limit_value,
+                            ),
+                            patch("vigil_fuse.build_context.json.loads", wraps=json.loads) as loads,
+                        ):
+                            inventory = inspect_compilation_database(root)
+
+                        self.assertEqual("invalid", inventory.status)
+                        self.assertFalse(inventory.source_membership_complete)
+                        self.assertTrue(any("UTF-8" in item for item in inventory.limitations))
+                        loads.assert_not_called()
+
+    def test_utf8_compilation_database_preflight_handles_non_ascii_text(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "projectĢ"
+            root.mkdir()
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": "src/main.c",
+                            "arguments": ["clang"],
+                        }
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("indexed", inventory.status)
+        self.assertTrue(inventory.source_membership_complete)
+        self.assertEqual(("src/main.c",), tuple(source.path for source in inventory.sources))
+
+    @unittest.skipUnless(os.name == "nt", "POSIX-rooted paths are foreign only on Windows")
+    def test_posix_absolute_compile_database_paths_are_not_reinterpreted_on_windows(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "project"
+            root.mkdir()
+            windows_root = root.resolve().as_posix()
+            drive, rooted_suffix = windows_root.split(":", 1)
+            self.assertTrue(drive)
+            self.assertTrue(rooted_suffix.startswith("/"))
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": rooted_suffix,
+                            "file": "src/main.c",
+                            "arguments": ["clang", "-c", "src/main.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+
+    @unittest.skipUnless(os.name == "nt", "drive-relative paths are Windows-only")
+    def test_drive_relative_compile_database_directory_is_malformed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": f"{root.drive}relative-build",
+                            "file": "src/main.c",
+                            "arguments": ["clang", "-c", "src/main.c"],
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertEqual(1, inventory.malformed_entries)
+        self.assertFalse(inventory.source_membership_complete)
+        self.assertEqual((), inventory.sources)
+
+    @unittest.skipUnless(os.name == "nt", "drive-less rooted paths are Windows-only")
+    def test_drive_less_rooted_directory_and_file_are_malformed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "compile_commands.json"
+            cases = (
+                {"directory": f"\\{root.name}", "file": "src/main.c"},
+                {"directory": str(root), "file": f"\\{root.name}\\src\\main.c"},
+            )
+            for case in cases:
+                with self.subTest(case=case):
+                    database.write_text(
+                        json.dumps(
+                            [
+                                {
+                                    **case,
+                                    "arguments": ["clang", "-c", "src/main.c"],
+                                }
+                            ]
+                        ),
+                        encoding="utf-8",
+                    )
+                    inventory = inspect_compilation_database(root)
+                    self.assertEqual("partial", inventory.status)
+                    self.assertEqual(1, inventory.malformed_entries)
+                    self.assertFalse(inventory.source_membership_complete)
+                    self.assertEqual((), inventory.sources)
+
+    def test_compilation_database_source_list_limit_marks_membership_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {"directory": ".", "file": name, "arguments": ["clang"]}
+                        for name in ("a.c", "b.c")
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            with patch("vigil_fuse.build_context.MAX_COMPILATION_DATABASE_SOURCES", 1):
+                inventory = inspect_compilation_database(root)
+
+        self.assertEqual(2, inventory.unique_translation_units)
+        self.assertEqual(1, len(inventory.sources))
+        self.assertEqual(1, inventory.omitted_source_count)
+        self.assertFalse(inventory.source_membership_complete)
+
+    def test_oversized_compile_command_is_partial_without_tokenizing_unbounded_text(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": "main.c",
+                            "command": "clang " + ("x" * 128),
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            with patch("vigil_fuse.build_context.MAX_COMPILATION_DATABASE_COMMAND_LENGTH", 64):
+                inventory = inspect_compilation_database(root)
+
+        self.assertEqual("partial", inventory.status)
+        self.assertEqual(1, inventory.malformed_entries)
+        self.assertEqual((), inventory.sources)
+
+    def test_compile_argument_count_and_item_length_are_bounded(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            database = root / "compile_commands.json"
+            for arguments, patch_target, limit in (
+                (
+                    ["clang", "-c"],
+                    "vigil_fuse.build_context.MAX_COMPILATION_DATABASE_ARGUMENTS",
+                    1,
+                ),
+                (
+                    ["clang", "-c"],
+                    "vigil_fuse.build_context.MAX_COMPILATION_DATABASE_ARGUMENT_LENGTH",
+                    4,
+                ),
+            ):
+                with self.subTest(patch_target=patch_target):
+                    database.write_text(
+                        json.dumps(
+                            [
+                                {
+                                    "directory": str(root),
+                                    "file": "src/main.c",
+                                    "arguments": arguments,
+                                }
+                            ]
+                        ),
+                        encoding="utf-8",
+                    )
+                    with patch(patch_target, limit):
+                        inventory = inspect_compilation_database(root)
+                    self.assertEqual("partial", inventory.status)
+                    self.assertEqual(1, inventory.malformed_entries)
+                    self.assertEqual((), inventory.sources)
 
     def test_explicit_compilation_database_cannot_escape_target(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -262,7 +892,7 @@ class HardwareBOMTests(unittest.TestCase):
             digest = hashlib.sha256(hbom_path.read_bytes()).hexdigest()
 
         self.assertEqual(0, exit_code)
-        self.assertEqual("1.17", report["schema_version"])
+        self.assertEqual("1.18", report["schema_version"])
         self.assertEqual(digest, report["artifacts"][0]["sha256"])
         self.assertEqual("hardware-bom.cdx.json", report["artifacts"][0]["path"])
 

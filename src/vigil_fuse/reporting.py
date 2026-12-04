@@ -177,6 +177,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                 "byte_size": result.platformio_inventory.byte_size,
                 "default_environments": list(result.platformio_inventory.default_environments),
                 "selected_environments": list(result.platformio_inventory.selected_environments),
+                "selection_source": result.platformio_inventory.selection_source,
                 "environments": [
                     {
                         "name": item.name,
@@ -201,6 +202,9 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
             "compilation_database": {
                 "status": result.compilation_database.status,
                 "path": result.compilation_database.path,
+                "context_id": result.compilation_database.context_id,
+                "selection_source": result.compilation_database.selection_source,
+                "path_case_sensitive": result.compilation_database.path_case_sensitive,
                 "sha256": result.compilation_database.sha256,
                 "byte_size": result.compilation_database.byte_size,
                 "entry_count": result.compilation_database.entry_count,
@@ -209,6 +213,12 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                 "external_source_count": result.compilation_database.external_source_count,
                 "compiler_families": result.compilation_database.compiler_families,
                 "malformed_entries": result.compilation_database.malformed_entries,
+                "sources": [
+                    {"path": item.path, "entry_count": item.entry_count}
+                    for item in result.compilation_database.sources
+                ],
+                "omitted_source_count": result.compilation_database.omitted_source_count,
+                "source_membership_complete": result.compilation_database.source_membership_complete,
                 "limitations": list(result.compilation_database.limitations),
             },
         },

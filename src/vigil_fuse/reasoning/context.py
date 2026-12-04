@@ -51,6 +51,7 @@ def load_report(raw: bytes) -> dict[str, Any]:
         "1.15",
         "1.16",
         "1.17",
+        "1.18",
     ):
         raise ValueError("Unsupported canonical FUSE report schema")
     require_canonical_report(report)

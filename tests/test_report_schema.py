@@ -26,7 +26,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.17.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
@@ -54,11 +54,11 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.17.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         report = {
-            "schema_version": "1.17",
+            "schema_version": "1.18",
             "tool": {"name": "FUSE", "version": "test"},
             "target": ".",
             "unexpected": True,
@@ -89,6 +89,16 @@ class ReportSchemaTests(unittest.TestCase):
         previous_report.pop("generated_by")
         previous_report.pop("project_identity")
         previous_report["scan"].pop("target_label")
+        previous_report["build_context"]["platformio"].pop("selection_source")
+        for key in (
+            "context_id",
+            "selection_source",
+            "path_case_sensitive",
+            "sources",
+            "omitted_source_count",
+            "source_membership_complete",
+        ):
+            previous_report["build_context"]["compilation_database"].pop(key)
         Draft202012Validator(previous_schema).validate(previous_report)
 
     def test_reviewed_advisory_report_validates_with_component_and_vex_context(self) -> None:
@@ -97,7 +107,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.17.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         finding = Finding(
@@ -162,7 +172,7 @@ class ReportSchemaTests(unittest.TestCase):
             / "src"
             / "vigil_fuse"
             / "schemas"
-            / "fuse-report-1.17.schema.json"
+            / "fuse-report-1.18.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as temporary:

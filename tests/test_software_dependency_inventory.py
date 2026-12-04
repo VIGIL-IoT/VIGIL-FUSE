@@ -169,7 +169,7 @@ def test_dependency_presence_advisories_and_unknown_reachability_are_reported(
         software_components=(SoftwareComponent("demo", "1.2.0", "npm", "pkg:npm/demo@1.2.0"),),
     )
     report = json.loads(to_json(result))
-    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.17.schema.json"
+    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.18.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(report)
