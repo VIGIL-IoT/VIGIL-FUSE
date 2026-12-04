@@ -200,3 +200,5 @@ This measures call recognition on a small synthetic corpus; it provides no vulne
 precision, recall, general codebase accuracy or throughput claim. Full source hashes,
 compiler hash, coverage and environment are in [text](experiments/clang-semantic-benchmark-text.json)
 and [combined](experiments/clang-semantic-benchmark-combined.json) result files.
+
+The standard CLI integration run, reproducibility hashes, and limitations are recorded in [the 2026-12-04 evidence report](experiments/clang-semantic-cli-integration-2026-12-04.md), with the [JSON report](experiments/artifacts/native-clang-cli-2026-12-04/findings.json), [SARIF report](experiments/artifacts/native-clang-cli-2026-12-04/findings.sarif), and [machine-readable manifest](experiments/clang-semantic-cli-integration-2026-12-04.json).

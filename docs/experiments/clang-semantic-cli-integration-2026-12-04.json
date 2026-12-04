@@ -1,0 +1,245 @@
+{
+  "record_type": "vigil-fuse-native-clang-cli-integration",
+  "recorded_at_utc": "2026-12-04 10:19:11 UTC",
+  "fuse": {
+    "commit": "b36f9c4fe236f08af33a1b2ad8cdcc9030fd0d73",
+    "branch": "codex/native-semantic-report"
+  },
+  "host": {
+    "os": "Windows",
+    "container_runtime": "28.5.1 / 28.5.1",
+    "container_runtime_os": "Docker Desktop"
+  },
+  "build": {
+    "image_tag": "fuse-clang-build:llvm18",
+    "image_id": "sha256:b706ff0928d5f7b10b5502065dd665a2a7c77bc918fbcc0558394ec6a02d8141",
+    "compiler": "GNU 13.3.0",
+    "python": "3.12.3",
+    "llvm": "18.1.3",
+    "cmake_generator": "Ninja",
+    "ctest": {
+      "passed": 3,
+      "failed": 0
+    },
+    "analyzer_binary_sha256": "9123a8bb71e999cf6c416f5c7c4bb4144a9f001f9f4419595cf4c5c25c077dae",
+    "analyzer_source_manifest": [
+      {
+        "path": "native/clang-analyzer/CMakeLists.txt",
+        "sha256": "36556e5878c3e0fffe00ba1a1118c78257bafe1d85e9b9988936bc3b61c185df"
+      },
+      {
+        "path": "native/clang-analyzer/src/main.cpp",
+        "sha256": "866fcebb4016300399273d3f54ae6ee6ce5a20a0a9ada78885f798269f13fec8"
+      },
+      {
+        "path": "native/clang-analyzer/tests/Dockerfile",
+        "sha256": "c09a6a347ea0ca01f325e6b1d85e4e960a4d10382b02012d0ff8f028724f3cb7"
+      }
+    ],
+    "analyzer_source_manifest_sha256": "ed12855d3c661232ebb5c8c3084eb48c9acec870e028629a9e992086d59c3bf8"
+  },
+  "input": {
+    "fixture_root": "tests/fixtures/semantic_c",
+    "compile_database": "tests/fixtures/semantic_c/compile_commands.json",
+    "compile_database_sha256": "dd1c5089888acdf39ca320600498a40b899e5201c572b3f01e21ccfb5dd240da",
+    "translation_units_selected": 12,
+    "selected_sources": [
+      "boundary/cpp_names.cpp",
+      "boundary/indirect.c",
+      "boundary/macro.c",
+      "boundary/memory.c",
+      "boundary/not_calls.c",
+      "boundary/security_calls.c",
+      "secure/bounded_copy.c",
+      "secure/tls_verified.c",
+      "secure/validated_ota.c",
+      "unsafe/plain_http.c",
+      "unsafe/strcpy_literal.c",
+      "unsafe/unvalidated_ota.c"
+    ],
+    "selected_source_records": [
+      {
+        "path": "boundary/cpp_names.cpp",
+        "sha256": "3088e8b0b773996eb5b8137833984be7e23cb8591f9181e19881f4437af8f9cc"
+      },
+      {
+        "path": "boundary/indirect.c",
+        "sha256": "6bd72dd51c3ba48cdb7604f7d1e252646ea07a262f509a72379daed1ce2d85c1"
+      },
+      {
+        "path": "boundary/macro.c",
+        "sha256": "7169a473a93a6f4b2027a9cc59e8e94e6f1e99e55f4b0c3389f4fa4cb98727b0"
+      },
+      {
+        "path": "boundary/memory.c",
+        "sha256": "24856bd602a950c182fde2e2cf7dfa24c6c33794240de5f1e76a3489bddc48f6"
+      },
+      {
+        "path": "boundary/not_calls.c",
+        "sha256": "407e4cbde0de78a18e6f9d7384740981e83eeea7c2c361b9d613cd80b16a6781"
+      },
+      {
+        "path": "boundary/security_calls.c",
+        "sha256": "3f214c62ed52d5bab880acb442854ebdf000a9d84e7cc767296098495556627d"
+      },
+      {
+        "path": "secure/bounded_copy.c",
+        "sha256": "78869b68a0d9b8094b83ee9c7a4a5997f8e318c8b520c0726caf0cd3923feb6c"
+      },
+      {
+        "path": "secure/tls_verified.c",
+        "sha256": "b05c857e5f3751409b2eb415743cdebf850e0a957781935a257a50f7543f3ea4"
+      },
+      {
+        "path": "secure/validated_ota.c",
+        "sha256": "f5bfdcbe12246efd90a4d59653c9f5d2627f8abfbf3d31edbe71855970aa55ca"
+      },
+      {
+        "path": "unsafe/plain_http.c",
+        "sha256": "c19807202fecd960065fa9a41ffe4b166769dca10b3b575e5a436995ce59b662"
+      },
+      {
+        "path": "unsafe/strcpy_literal.c",
+        "sha256": "c95a847762039b33e6e891311b87f9f321c54d57e5f16eff87b4a4bfc213f3f4"
+      },
+      {
+        "path": "unsafe/unvalidated_ota.c",
+        "sha256": "5fbba720758604a15bd811107ba6379e96fbac59ec7cb5b700eff5aab4cb4c08"
+      }
+    ],
+    "selected_source_manifest_sha256": "0773575a80672d43c14453e3f5fda0bcfe94d353b924cf0394a4f04319c6217e",
+    "all_fixture_source_records": [
+      {
+        "path": "boundary/cpp_names.cpp",
+        "sha256": "3088e8b0b773996eb5b8137833984be7e23cb8591f9181e19881f4437af8f9cc"
+      },
+      {
+        "path": "boundary/indirect.c",
+        "sha256": "6bd72dd51c3ba48cdb7604f7d1e252646ea07a262f509a72379daed1ce2d85c1"
+      },
+      {
+        "path": "boundary/macro.c",
+        "sha256": "7169a473a93a6f4b2027a9cc59e8e94e6f1e99e55f4b0c3389f4fa4cb98727b0"
+      },
+      {
+        "path": "boundary/memory.c",
+        "sha256": "24856bd602a950c182fde2e2cf7dfa24c6c33794240de5f1e76a3489bddc48f6"
+      },
+      {
+        "path": "boundary/not_calls.c",
+        "sha256": "407e4cbde0de78a18e6f9d7384740981e83eeea7c2c361b9d613cd80b16a6781"
+      },
+      {
+        "path": "boundary/security_calls.c",
+        "sha256": "3f214c62ed52d5bab880acb442854ebdf000a9d84e7cc767296098495556627d"
+      },
+      {
+        "path": "compile_context/absent.c",
+        "sha256": "c408fe87cd056a17b31ce5286f22897d3ac6c214bcf06671d5e95b4787f767b3"
+      },
+      {
+        "path": "compile_context/toggle.c",
+        "sha256": "76879663ff9cf345954630b7bd007435bf4f022ed2a88407d9e88f0591de7002"
+      },
+      {
+        "path": "secure/bounded_copy.c",
+        "sha256": "78869b68a0d9b8094b83ee9c7a4a5997f8e318c8b520c0726caf0cd3923feb6c"
+      },
+      {
+        "path": "secure/tls_verified.c",
+        "sha256": "b05c857e5f3751409b2eb415743cdebf850e0a957781935a257a50f7543f3ea4"
+      },
+      {
+        "path": "secure/validated_ota.c",
+        "sha256": "f5bfdcbe12246efd90a4d59653c9f5d2627f8abfbf3d31edbe71855970aa55ca"
+      },
+      {
+        "path": "unsafe/plain_http.c",
+        "sha256": "c19807202fecd960065fa9a41ffe4b166769dca10b3b575e5a436995ce59b662"
+      },
+      {
+        "path": "unsafe/strcpy_literal.c",
+        "sha256": "c95a847762039b33e6e891311b87f9f321c54d57e5f16eff87b4a4bfc213f3f4"
+      },
+      {
+        "path": "unsafe/unvalidated_ota.c",
+        "sha256": "5fbba720758604a15bd811107ba6379e96fbac59ec7cb5b700eff5aab4cb4c08"
+      }
+    ],
+    "all_fixture_source_manifest_sha256": "c78991c8eeab9fdc34e83dc68a802e2de789fccc66ef23db2f9f25946ee1f7e0",
+    "manifest_hash_method": "SHA-256 of UTF-8 canonical JSON for sorted records with relative path and per-file SHA-256"
+  },
+  "runtime_isolation": {
+    "network": "none",
+    "container_root_filesystem": "read-only",
+    "fuse_source_mount": "read-only",
+    "project_mount": "read-only",
+    "analyzer_binary_mount": "read-only",
+    "report_mount": "separate writable host output directory",
+    "user": "65532:65532",
+    "memory_limit": "4g",
+    "cpu_limit": 2,
+    "capabilities": "all dropped",
+    "no_new_privileges": true,
+    "tmpfs": "/tmp, rw, noexec, nosuid, 64 MiB",
+    "compilation_database_commands_executed": false,
+    "target_applications_executed": false
+  },
+  "result": {
+    "overall_scan_status": "completed with incomplete coverage",
+    "overall_scan_incomplete_reason": "No GitHub Actions workflows were detected; the github-actions stage was skipped.",
+    "native_stage_status": "completed",
+    "llvm_reported": "18.1.3",
+    "selected_files": 12,
+    "fully_parsed_files": 12,
+    "partially_parsed_files": 0,
+    "unparseable_files": 0,
+    "unsupported_files": 0,
+    "failed_files": 0,
+    "not_processed_files": 0,
+    "json_schema": {
+      "version": "1.18",
+      "schema_file": "src/vigil_fuse/schemas/fuse-report-1.18.schema.json",
+      "validation": "passed"
+    },
+    "sarif": {
+      "version": "2.1.0",
+      "result_count": 1,
+      "schema_validation": "not run"
+    },
+    "candidate": {
+      "rule_id": "FUSE-CXX-001",
+      "finding_id": "FUSE-CXX-001:c61dde5179b8",
+      "cwe": [
+        "CWE-242"
+      ],
+      "severity": "medium",
+      "confidence": "medium",
+      "validation_status": "not-validated",
+      "location": {
+        "file": "boundary/memory.c",
+        "start_line": 11,
+        "end_line": 11
+      },
+      "candidate_semantics": "validated direct callee name only"
+    },
+    "artifacts": {
+      "json": {
+        "path": "docs/experiments/artifacts/native-clang-cli-2026-12-04/findings.json",
+        "sha256": "87e2482ccffbe350d4be306202489d4347eef92d995a728ba1c0772366c33a06",
+        "bytes": 17149
+      },
+      "sarif": {
+        "path": "docs/experiments/artifacts/native-clang-cli-2026-12-04/findings.sarif",
+        "sha256": "749b39492de76b9250ba297813d6d217525ceab5f0686410db42bda8936db5a5",
+        "bytes": 10174
+      }
+    }
+  },
+  "limitations": [
+    "The input is a controlled synthetic corpus, not a real-repository accuracy study.",
+    "The candidate does not prove declaration identity, attacker control, runtime reachability, or exploitability.",
+    "The result is not a TP/FP/TN/FN sample and supports no precision, recall, or accuracy metric.",
+    "Host-mode execution is not an OS sandbox; this recorded run used the restricted Docker container described above."
+  ]
+}
