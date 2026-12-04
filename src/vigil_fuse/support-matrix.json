@@ -15,10 +15,10 @@
       "input": "Explicit compile_commands.json with passive arguments arrays",
       "profile": "generic",
       "label": "experimental",
-      "scope": "Opt-in LibTooling AST observations, strict Python validation and selected-build inclusion evidence.",
+      "scope": "Opt-in LibTooling AST observations, strict Python validation, selected-build inclusion evidence, and an exact direct gets() CWE-242 candidate.",
       "limitations": [
         "Optional native LLVM/Clang build required",
-        "No automatic findings, data flow, symbolic execution or runtime reachability",
+        "Only exact direct gets() calls create a candidate; no general data flow, symbolic execution or runtime reachability",
         "Narrow compiler argument allowlist; main-file observations only",
         "Host execution is not an OS sandbox; isolate untrusted inputs"
       ]
