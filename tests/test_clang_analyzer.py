@@ -111,13 +111,15 @@ class SemanticContractTests(unittest.TestCase):
                     include=("src/**",),
                     exclude=("src/excluded.c",),
                 )
-
-        self.assertEqual("completed", result.status.status)
-        self.assertEqual(({"file": "src/selected.c", "state": "BUILD_INCLUDED"},), result.coverage)
-        command = run.call_args.args[0]
-        self.assertEqual(
-            ["native", str(root), str(database), "--select", "src/selected.c"], command
-        )
+            self.assertEqual("completed", result.status.status)
+            self.assertEqual(
+                ({"file": "src/selected.c", "state": "BUILD_INCLUDED"},), result.coverage
+            )
+            command = run.call_args.args[0]
+            self.assertEqual("native", command[0])
+            self.assertTrue(Path(command[1]).samefile(root))
+            self.assertTrue(Path(command[2]).samefile(database))
+            self.assertEqual(["--select", "src/selected.c"], command[3:])
 
     def test_empty_path_filter_selection_skips_native_probe(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
