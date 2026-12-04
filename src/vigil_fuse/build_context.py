@@ -55,7 +55,22 @@ def _lexical_absolute_path(path: str | Path) -> str:
     return os.path.normpath(supplied)
 
 
+def _has_possible_windows_short_name_alias_shape(value: str) -> bool:
+    normalized_value = value.rstrip(". ")
+    if "~" not in normalized_value:
+        return False
+    last_dot = normalized_value.rfind(".")
+    stem = normalized_value[:last_dot] if last_dot > 0 else normalized_value
+    prefix, separator, suffix_number = stem.partition("~")
+    normalized_prefix = "".join(character for character in prefix if character.isalnum())
+    return bool(separator) and suffix_number.isdecimal() and 1 <= len(normalized_prefix) <= 6
+
+
 def _is_possible_windows_short_name_alias(alias: str, long_name: str) -> bool:
+    if not _has_possible_windows_short_name_alias_shape(alias):
+        return False
+    if alias != alias.rstrip(". "):
+        return True
     alias_path = PureWindowsPath(alias)
     long_path = PureWindowsPath(long_name)
     prefix, separator, suffix_number = alias_path.stem.partition("~")
@@ -98,6 +113,31 @@ def _has_possible_windows_short_name_relative_alias(
     return any(
         _is_possible_windows_short_name_alias(part, part)
         for part in source_parts[len(root_parts) :]
+        if _has_possible_windows_short_name_alias_shape(part)
+    )
+
+
+def _normalize_windows_path_namespace(value: str) -> tuple[str, bool]:
+    """Normalize common extended paths; flag other device namespaces as ambiguous."""
+    extended_unc_prefix = "\\\\?\\UNC\\"
+    extended_prefix = "\\\\?\\"
+    if value.casefold().startswith(extended_unc_prefix.casefold()):
+        return "\\\\" + value[len(extended_unc_prefix) :], False
+    if value.startswith(extended_prefix):
+        remainder = value[len(extended_prefix) :]
+        remainder_path = PureWindowsPath(remainder)
+        if remainder_path.drive and remainder_path.is_absolute():
+            return remainder, False
+        return value, True
+    if value.startswith("\\\\.\\") or value.startswith("\\??\\"):
+        return value, True
+    return value, False
+
+
+def _has_windows_trailing_dot_or_space_component(value: str | Path) -> bool:
+    path = PureWindowsPath(value)
+    return any(
+        part not in {path.anchor, ".", ".."} and part.endswith((".", " ")) for part in path.parts
     )
 
 
@@ -594,6 +634,17 @@ def _metadata_source_path(
         for value in (directory_value, source_name)
     ):
         raise ValueError("Compilation database path field is invalid or too long")
+    if os.name == "nt":
+        normalized_root, root_namespace_ambiguous = _normalize_windows_path_namespace(
+            str(root_path)
+        )
+        directory_value, directory_namespace_ambiguous = _normalize_windows_path_namespace(
+            directory_value
+        )
+        source_name, source_namespace_ambiguous = _normalize_windows_path_namespace(source_name)
+        if root_namespace_ambiguous or directory_namespace_ambiguous or source_namespace_ambiguous:
+            return None, False, True
+        root_path = Path(normalized_root)
     if os.name != "nt":
         if any(
             PureWindowsPath(value).drive or PureWindowsPath(value).is_absolute()
@@ -620,6 +671,17 @@ def _metadata_source_path(
         else os.path.join(str(database_path.parent), directory_value)
     )
     source = source_name if os.path.isabs(source_name) else os.path.join(directory, source_name)
+    if os.name == "nt" and (
+        _has_windows_trailing_dot_or_space_component(root_path)
+        or _has_windows_trailing_dot_or_space_component(source)
+    ):
+        return None, False, True
+    if os.name == "nt":
+        root_windows_path = PureWindowsPath(root_path)
+        source_windows_path = PureWindowsPath(source)
+        # A different drive spelling may be a SUBST or mapped-network alias.
+        if root_windows_path.drive.casefold() != source_windows_path.drive.casefold():
+            return None, False, True
     root_absolute = _lexical_absolute_path(root_path)
     source_absolute = _lexical_absolute_path(source)
     normalized_root = os.path.normpath(root_absolute)
@@ -815,7 +877,7 @@ def inspect_compilation_database(
         )
     if path_ambiguous_entries:
         limitations.append(
-            f"{path_ambiguous_entries} compilation database source path(s) have ambiguous case or Windows short-name identity; filesystem path identity is unknown and the unique translation-unit count may include aliases separately."
+            f"{path_ambiguous_entries} compilation database source path(s) have ambiguous filesystem identity, including case, Windows short-name, trailing-dot/space, drive/UNC, or unsupported device-namespace spellings; membership is unknown and the unique translation-unit count may include aliases separately."
         )
     sources = tuple(ordered_sources[:MAX_COMPILATION_DATABASE_SOURCES])
     source_membership_complete = not (

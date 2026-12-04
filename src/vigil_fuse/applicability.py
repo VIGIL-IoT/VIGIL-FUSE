@@ -17,6 +17,7 @@ MAX_APPLICABILITY_INPUT_BYTES = 50 * 1024 * 1024
 MAX_APPLICABILITY_FINDINGS = 100_000
 MAX_COMPILATION_DATABASE_ENTRIES = 100_000
 MAX_SHORT_NAME_ALIAS_COMPARISONS = 10_000
+MAX_SHORT_NAME_ALIAS_PATH_CHARACTERS = 32 * 1024 * 1024
 _SHA256 = re.compile(r"^[a-f0-9]{64}$")
 _NATIVE_SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".c++", ".m", ".mm"}
 _NATIVE_HEADER_SUFFIXES = {".h", ".hh", ".hpp", ".hxx"}
@@ -198,6 +199,7 @@ def _relative_source_path(value: object) -> str | None:
         or (windows_path.root and not windows_path.drive)
         or ".." in posix_path.parts
         or ".." in windows_path.parts
+        or any(part.endswith((".", " ")) for part in posix_path.parts)
     ):
         return None
     result = posix_path.as_posix()
@@ -334,6 +336,7 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
 
     assessments: list[dict[str, Any]] = []
     short_name_alias_comparisons = 0
+    short_name_alias_path_characters = 0
     for finding in findings:
         if not isinstance(finding, dict) or finding.get("category") == "dependency-vulnerability":
             continue
@@ -374,10 +377,16 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
             and not case_only_alias
         ):
             for indexed_path in source_paths:
-                if short_name_alias_comparisons >= MAX_SHORT_NAME_ALIAS_COMPARISONS:
+                comparison_path_characters = len(source_path) + len(indexed_path)
+                if (
+                    short_name_alias_comparisons >= MAX_SHORT_NAME_ALIAS_COMPARISONS
+                    or short_name_alias_path_characters + comparison_path_characters
+                    > MAX_SHORT_NAME_ALIAS_PATH_CHARACTERS
+                ):
                     short_name_alias_check_complete = False
                     break
                 short_name_alias_comparisons += 1
+                short_name_alias_path_characters += comparison_path_characters
                 if _possible_short_name_path_alias(source_path, indexed_path):
                     short_name_alias = True
                     break
@@ -426,7 +435,7 @@ def _source_build_assessments(report: dict[str, Any]) -> list[dict[str, Any]]:
                 ]
             elif not short_name_alias_check_complete:
                 limitations = [
-                    "The bounded Windows short-name alias comparison budget was exhausted; source membership is unknown."
+                    "The bounded source-path alias comparison budget was exhausted; source membership is unknown."
                 ]
             elif short_name_alias:
                 limitations = [

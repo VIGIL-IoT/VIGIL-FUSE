@@ -3,6 +3,7 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import ntpath
 import os
 import tempfile
 import unittest
@@ -11,6 +12,7 @@ from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
+import vigil_fuse.build_context as build_context_module
 from vigil_fuse.build_context import inspect_compilation_database, inspect_platformio
 from vigil_fuse.cli import main
 from vigil_fuse.hardware_bom import hardware_bom_document, inspect_hardware_bom
@@ -294,6 +296,129 @@ class CompilationDatabaseTests(unittest.TestCase):
         self.assertFalse(inventory.source_membership_complete)
         self.assertEqual((), inventory.sources)
         self.assertTrue(any("case" in item.casefold() for item in inventory.limitations))
+
+    def test_extended_windows_path_namespaces_are_normalized_or_marked_ambiguous(self) -> None:
+        drive_path, drive_ambiguous = build_context_module._normalize_windows_path_namespace(
+            "\\\\?\\C:\\repo\\src\\vuln.c"
+        )
+        unc_path, unc_ambiguous = build_context_module._normalize_windows_path_namespace(
+            "\\\\?\\UNC\\server\\share\\repo\\src\\vuln.c"
+        )
+        volume_path, volume_ambiguous = build_context_module._normalize_windows_path_namespace(
+            "\\\\?\\Volume{12345678-1234-1234-1234-123456789abc}\\repo\\src\\vuln.c"
+        )
+
+        self.assertEqual("C:\\repo\\src\\vuln.c", drive_path)
+        self.assertFalse(drive_ambiguous)
+        self.assertEqual("\\\\server\\share\\repo\\src\\vuln.c", unc_path)
+        self.assertFalse(unc_ambiguous)
+        self.assertTrue(volume_ambiguous)
+        self.assertIn("\\\\?\\Volume", volume_path)
+
+    def test_windows_trailing_dot_or_space_components_are_ambiguous(self) -> None:
+        for suffix in (".", " "):
+            with self.subTest(suffix=suffix):
+                with (
+                    patch.object(build_context_module.os, "name", "nt"),
+                    patch.object(build_context_module.os, "path", ntpath),
+                    patch.object(
+                        build_context_module,
+                        "Path",
+                        build_context_module.PureWindowsPath,
+                    ),
+                ):
+                    result = build_context_module._metadata_source_path(
+                        build_context_module.PureWindowsPath(r"C:\repo"),
+                        build_context_module.PureWindowsPath(r"C:\repo\compile_commands.json"),
+                        r"C:\repo",
+                        r"C:\repo\src\vuln.c" + suffix,
+                    )
+
+                self.assertEqual((None, False, True), result)
+
+    def test_windows_drive_and_unc_source_spellings_are_ambiguous(self) -> None:
+        cases = (
+            (
+                r"C:\repo",
+                r"C:\repo",
+                r"\\server\share\repo\src\vuln.c",
+            ),
+            (
+                r"\\server\share\repo",
+                r"\\server\share\repo",
+                r"D:\repo\src\vuln.c",
+            ),
+            (
+                r"C:\repo",
+                r"C:\repo",
+                r"D:\repo\src\vuln.c",
+            ),
+        )
+        for root_value, directory_value, source_value in cases:
+            with self.subTest(root=root_value, source=source_value):
+                with (
+                    patch.object(build_context_module.os, "name", "nt"),
+                    patch.object(build_context_module.os, "path", ntpath),
+                    patch.object(
+                        build_context_module,
+                        "Path",
+                        build_context_module.PureWindowsPath,
+                    ),
+                ):
+                    root = build_context_module.PureWindowsPath(root_value)
+                    result = build_context_module._metadata_source_path(
+                        root,
+                        root / "compile_commands.json",
+                        directory_value,
+                        source_value,
+                    )
+
+                self.assertEqual((None, False, True), result)
+
+    def test_short_name_relative_check_skips_components_without_alias_shape(self) -> None:
+        root_parts = ("root",)
+        source_parts = ("root",) + (("nested~x", "nested~x.", "nested~x ") * 667)
+        with patch.object(
+            build_context_module,
+            "_is_possible_windows_short_name_alias",
+            wraps=build_context_module._is_possible_windows_short_name_alias,
+        ) as check_alias:
+            found_alias = build_context_module._has_possible_windows_short_name_relative_alias(
+                root_parts, source_parts
+            )
+
+        self.assertFalse(found_alias)
+        check_alias.assert_not_called()
+
+    @unittest.skipUnless(os.name == "nt", "Windows namespace paths are Windows-only")
+    def test_extended_drive_path_is_indexed_inside_project_root(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve() / "Project"
+            root.mkdir()
+            extended_source = "\\\\?\\" + str(root / "src" / "vuln.c")
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(root / "src" / "other.c"),
+                            "arguments": ["clang", "-c"],
+                        },
+                        {
+                            "directory": str(root),
+                            "file": extended_source,
+                            "arguments": ["clang", "-c"],
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+
+        self.assertEqual("indexed", inventory.status)
+        self.assertTrue(inventory.source_membership_complete)
+        self.assertEqual(2, inventory.in_target_source_count)
+        self.assertIn("src/vuln.c", {item.path for item in inventory.sources})
 
     @unittest.skipUnless(os.name == "nt", "Windows short paths are Windows-only")
     def test_short_path_project_root_alias_keeps_source_membership_incomplete(self) -> None:

@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+from dataclasses import asdict
 from pathlib import Path
 import tempfile
 import unittest
@@ -14,6 +15,7 @@ from jsonschema import Draft202012Validator
 
 import vigil_fuse.applicability as applicability_module
 from vigil_fuse.applicability import analyze_report
+from vigil_fuse.build_context import inspect_compilation_database
 from vigil_fuse.cli import main
 
 
@@ -338,6 +340,42 @@ class ApplicabilityTests(unittest.TestCase):
         self.assertEqual(1, source["evidence"]["entry_count"])
         self.assertIn("incomplete", source["limitations"][0].casefold())
 
+    @unittest.skipUnless(os.name == "nt", "Windows path namespaces are Windows-only")
+    def test_ambiguous_windows_path_namespace_yields_unknown_applicability(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "project"
+            root.mkdir()
+            (root / "compile_commands.json").write_text(
+                json.dumps(
+                    [
+                        {
+                            "directory": str(root),
+                            "file": str(root / "src" / "other.c"),
+                            "arguments": ["clang", "-c"],
+                        },
+                        {
+                            "directory": str(root),
+                            "file": r"\\?\Volume{12345678-1234-1234-1234-123456789abc}\repo\src\vuln.c",
+                            "arguments": ["clang", "-c"],
+                        },
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            inventory = inspect_compilation_database(root)
+            self.assertEqual("partial", inventory.status)
+            self.assertFalse(inventory.source_membership_complete)
+
+            report_path = self._report_with_source_finding(
+                Path(temporary), source="src/vuln.c", status="partial", complete=False
+            )
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            report["build_context"]["compilation_database"] = asdict(inventory)
+            report_path.write_text(json.dumps(report), encoding="utf-8")
+            source = analyze_report(report_path)["source_build_assessments"][0]
+
+        self.assertEqual("UNKNOWN", source["state"])
+
     def test_invalid_in_target_source_count_does_not_confirm_membership(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             path = self._report_with_source_finding(Path(temporary))
@@ -516,6 +554,53 @@ class ApplicabilityTests(unittest.TestCase):
         self.assertEqual(2, len(sources))
         self.assertTrue(all(source["state"] == "UNKNOWN" for source in sources))
         self.assertTrue(all("budget" in source["limitations"][0].casefold() for source in sources))
+
+    def test_short_name_alias_path_work_budget_makes_absence_unknown(self) -> None:
+        nested = "segment/" * 16
+        source_path = f"src/{nested}missing.c"
+        indexed_path = f"src/{nested}present.c"
+        with tempfile.TemporaryDirectory() as temporary:
+            path = self._report_with_source_finding(
+                Path(temporary), source=source_path, status="indexed", complete=True
+            )
+            report = json.loads(path.read_text(encoding="utf-8"))
+            report["build_context"]["compilation_database"]["sources"] = [
+                {"path": indexed_path, "entry_count": 1}
+            ]
+            path.write_text(json.dumps(report), encoding="utf-8")
+
+            with (
+                patch.object(applicability_module, "MAX_SHORT_NAME_ALIAS_PATH_CHARACTERS", 128),
+                patch.object(
+                    applicability_module,
+                    "_possible_short_name_path_alias",
+                    wraps=applicability_module._possible_short_name_path_alias,
+                ) as compare_alias,
+            ):
+                source = analyze_report(path)["source_build_assessments"][0]
+
+        self.assertEqual("UNKNOWN", source["state"])
+        self.assertEqual(0, compare_alias.call_count)
+        self.assertIn("budget", source["limitations"][0].casefold())
+
+    def test_trailing_dot_or_space_source_rows_make_membership_unknown(self) -> None:
+        for indexed_path in ("src/main.c.", "src/main.c "):
+            with (
+                self.subTest(indexed_path=indexed_path),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
+                path = self._report_with_source_finding(
+                    Path(temporary), source="src/main.c", status="indexed", complete=True
+                )
+                report = json.loads(path.read_text(encoding="utf-8"))
+                report["build_context"]["compilation_database"]["sources"] = [
+                    {"path": indexed_path, "entry_count": 1}
+                ]
+                path.write_text(json.dumps(report), encoding="utf-8")
+                source = analyze_report(path)["source_build_assessments"][0]
+
+            self.assertEqual("UNKNOWN", source["state"])
+            self.assertIn("ambiguous", source["limitations"][0].casefold())
 
     def test_unknown_case_semantics_confirm_exact_paths_and_abstain_on_case_only_alias(
         self,
