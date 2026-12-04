@@ -20,6 +20,12 @@ from .analyzer_runtime import (
     run_bounded_host_tool,
 )
 from .model import AnalyzerStatus, Finding, HardwareArtifact, RTLAnalysis, Severity, SourceFile
+from .parse_resilience import (
+    ParseCoverageAccumulator,
+    ParseDiagnostic,
+    ParseReason,
+    ParseResult,
+)
 from .path_safety import assert_no_path_aliases, resolve_inside_directory, safe_write_text
 
 RTL_SUFFIXES = frozenset({".v", ".vh", ".sv", ".svh"})
@@ -1448,6 +1454,10 @@ def analyze_rtl(
         else "FUSE structural parser (Verible unavailable or sandboxed)"
     )
     parser_version = version or "builtin-1"
+    parse_coverage_parser = (
+        "verible-verilog-syntax+fuse-rtl-structural" if use_verible else "fuse-rtl-structural"
+    )
+    parse_coverage_accumulator = ParseCoverageAccumulator(parse_coverage_parser)
     limitations = [
         "No formal verification.",
         "No gate-level proof.",
@@ -1591,6 +1601,42 @@ def analyze_rtl(
         file_record["units"] = file_units[:_RTL_MAX_ITEMS]
         files.append(file_record)
         parsed_files += 1
+        if (
+            file_record["parse_status"] == "verible"
+            and syntax_errors == 0
+            and not macros
+            and len(tokens) < _RTL_MAX_TOKENS
+            and not file_omitted_units
+        ):
+            parse_coverage_accumulator.record(ParseResult.full(parse_coverage_parser, file_units))
+        else:
+            if syntax_errors:
+                reason: ParseReason = "syntax-error"
+                error_count = syntax_errors
+            elif parser_error:
+                reason = "parser-error"
+                error_count = 1
+            elif len(tokens) >= _RTL_MAX_TOKENS or file_omitted_units:
+                reason = "resource-limit"
+                error_count = 1
+            else:
+                reason = "unsupported-syntax"
+                error_count = 1
+            parse_coverage_accumulator.record(
+                ParseResult.partial(
+                    parse_coverage_parser,
+                    file_units,
+                    (
+                        ParseDiagnostic(
+                            path=file_path,
+                            parser=parse_coverage_parser,
+                            status="partial",
+                            reason=reason,
+                            error_count=error_count,
+                        ),
+                    ),
+                )
+            )
 
     inferred_tops = sorted(
         str(unit["name"])
@@ -1640,5 +1686,6 @@ def analyze_rtl(
         version=parser_version,
         detail=f"Analyzed {parsed_files} of {len(source_by_path)} selected RTL file(s) with {backend}; static candidates require build and design review.",
         findings=len(findings),
+        parse_coverage=parse_coverage_accumulator.build(selected_files=len(present_paths)),
     )
     return analysis, tuple(findings), analyzer

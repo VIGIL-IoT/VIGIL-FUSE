@@ -1,0 +1,72 @@
+{
+  "finding_count": 8,
+  "label_counts": {
+    "LIKELY_CONTEXTUAL_SIGNAL": 2,
+    "LIKELY_FALSE_POSITIVE": 1,
+    "NEEDS_HUMAN_REVIEW": 5
+  },
+  "safety_notes": [
+    "No signal is asserted to be a vulnerability.",
+    "No maintainers were contacted and no disclosure was made.",
+    "No source excerpts, line numbers, fingerprints, literal values, or local paths are included.",
+    "All labels are provisional and based on bounded local context only."
+  ],
+  "schema_version": "1.0",
+  "signals": [
+    {
+      "context_type": "credential-named configuration fields",
+      "count": 1,
+      "provisional_label": "NEEDS_HUMAN_REVIEW",
+      "rationale": "Credential-shaped defaults are present in application configuration context. Values are withheld; live-secret, placeholder, and default status are unverified.",
+      "repository": "fieldtrip/fieldtrip",
+      "rule": "FUSE001",
+      "signal": "fieldtrip-1"
+    },
+    {
+      "context_type": "protocol or device command constants",
+      "count": 2,
+      "provisional_label": "NEEDS_HUMAN_REVIEW",
+      "rationale": "Password-named constants occur in device-interface definitions. Values are withheld; their protocol role and confidentiality are not established.",
+      "repository": "fieldtrip/fieldtrip",
+      "rule": "FUSE001",
+      "signal": "fieldtrip-2"
+    },
+    {
+      "context_type": "derived tracking identifier",
+      "count": 1,
+      "provisional_label": "LIKELY_CONTEXTUAL_SIGNAL",
+      "rationale": "Surrounding code derives a token-like value from tracking-related state. It appears contextual rather than a hard-coded credential; this remains provisional.",
+      "repository": "fieldtrip/fieldtrip",
+      "rule": "FUSE001",
+      "signal": "fieldtrip-3"
+    },
+    {
+      "context_type": "regular-expression token",
+      "count": 1,
+      "provisional_label": "LIKELY_FALSE_POSITIVE",
+      "rationale": "The token-like literal is passed as a regular-expression pattern, consistent with parser or text-processing terminology rather than authentication material.",
+      "repository": "mtex-toolbox/mtex",
+      "rule": "FUSE001",
+      "signal": "mtex-1"
+    },
+    {
+      "context_type": "fixed remote retrieval endpoints",
+      "count": 2,
+      "provisional_label": "NEEDS_HUMAN_REVIEW",
+      "rationale": "The signals are in remote metadata retrieval calls. Host and transport details are withheld; endpoint ownership and acceptable transport posture are unverified.",
+      "repository": "mtex-toolbox/mtex",
+      "rule": "FUSE004",
+      "signal": "mtex-2"
+    },
+    {
+      "context_type": "test fixture token-shaped literal",
+      "count": 1,
+      "provisional_label": "LIKELY_CONTEXTUAL_SIGNAL",
+      "rationale": "The source is classified under a test path and appears to exercise token-shaped text. No credential or disclosure claim is made.",
+      "repository": "matlab2tikz/matlab2tikz",
+      "rule": "FUSE001",
+      "signal": "matlab2tikz-1"
+    }
+  ],
+  "status": "provisional, source values and paths intentionally omitted"
+}

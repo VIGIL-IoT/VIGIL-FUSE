@@ -1,0 +1,692 @@
+{
+  "schema_version": "vigil_fuse_cohort_100_partial_coverage_v1",
+  "manifest": "cohort-100-manifest.json",
+  "candidate_build": {
+    "version": "0.6.0rc1",
+    "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+    "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+    "sdist_sha256": "6b2ef2f4039f56cd37932e1d3dbb24a5ded78b935f9a9e2a095829c6d733e505",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "distribution": "unpublished exact-source candidate wheel"
+  },
+  "rc1_build": {
+    "version": "0.6.0rc1",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341",
+    "distribution": "immutable published PyPI RC1"
+  },
+  "candidate_primary_partial_count": 10,
+  "rc1_primary_partial_count": 10,
+  "records": [
+    {
+      "repository_id": "bandit",
+      "repository": "PyCQA/bandit",
+      "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 212,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 58,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 212,
+      "rc1_files_skipped": 1,
+      "rc1_finding_count": 33,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "failed"
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "repository_id": "bat",
+      "repository": "sharkdp/bat",
+      "commit_sha": "c47644f027f726615eb239e249178e13bc21c3d2",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 214,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 3,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 214,
+      "rc1_files_skipped": 1,
+      "rc1_finding_count": 3,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "partial"
+        },
+        {
+          "name": "rtl-security-analysis",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "partial"
+        },
+        {
+          "name": "rtl-security-analysis",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "commons-lang",
+      "repository": "apache/commons-lang",
+      "commit_sha": "150202040e2eec357c7153f9e027fbde4a0d3daa",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 687,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 5,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 687,
+      "rc1_files_skipped": 1,
+      "rc1_finding_count": 5,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "esphome",
+      "repository": "esphome/esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [
+        "scan-time"
+      ],
+      "candidate_files_scanned": 12940,
+      "candidate_files_skipped": 1087,
+      "candidate_finding_count": 38,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [
+        "scan-time"
+      ],
+      "rc1_files_scanned": 12346,
+      "rc1_files_skipped": 1681,
+      "rc1_finding_count": 35,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE002",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE002",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "libexpat",
+      "repository": "libexpat/libexpat",
+      "commit_sha": "3050ac82db88a48c373525ad18d15770146ccd61",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 154,
+      "candidate_files_skipped": 8,
+      "candidate_finding_count": 0,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 154,
+      "rc1_files_skipped": 8,
+      "rc1_finding_count": 0,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "mynewt-core",
+      "repository": "apache/mynewt-core",
+      "commit_sha": "d13ae7f14d60391cf535574ce35bc05374104aea",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 4422,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 4,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 4422,
+      "rc1_files_skipped": 1,
+      "rc1_finding_count": 4,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "riot",
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 10681,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 19,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [
+        "scan-time"
+      ],
+      "rc1_files_scanned": 8802,
+      "rc1_files_skipped": 1880,
+      "rc1_finding_count": 16,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "rust-analyzer",
+      "repository": "rust-analyzer/rust-analyzer",
+      "commit_sha": "ba291236b586462d48adc87b4744e1499f68212b",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 1641,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 1,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 1641,
+      "rc1_files_skipped": 1,
+      "rc1_finding_count": 1,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "tailwindcss",
+      "repository": "tailwindlabs/tailwindcss",
+      "commit_sha": "f95406ebb8d9c53d377e0ebb5467c318704c93cf",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 448,
+      "candidate_files_skipped": 1,
+      "candidate_finding_count": 0,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 448,
+      "rc1_files_skipped": 1,
+      "rc1_finding_count": 0,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "repository_id": "threadx",
+      "repository": "eclipse-threadx/threadx",
+      "commit_sha": "b2868c3d2849aab95d04cedcf8885d3f81798c86",
+      "candidate_status": "COMPLETED_PARTIAL",
+      "candidate_limits_reached": [],
+      "candidate_files_scanned": 3866,
+      "candidate_files_skipped": 2,
+      "candidate_finding_count": 0,
+      "rc1_status": "COMPLETED_PARTIAL",
+      "rc1_limits_reached": [],
+      "rc1_files_scanned": 3866,
+      "rc1_files_skipped": 2,
+      "rc1_finding_count": 0,
+      "candidate_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ],
+      "rc1_partial_analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "partial"
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "partial"
+        }
+      ]
+    }
+  ],
+  "claim_boundary": "Purposive passive static scans of pinned public source. The cohort is unadjudicated and supports no field precision, recall, vulnerability prevalence, or general accuracy claim."
+}

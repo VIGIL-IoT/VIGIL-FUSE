@@ -1,0 +1,61 @@
+{
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.7"
+  },
+  "experiment": "opt-in ESP-IDF rule-pack deterministic output check",
+  "input": {
+    "file_count": 2,
+    "kind": "fixed synthetic Kconfig files",
+    "pack_id": "vigil.esp-idf",
+    "pack_sha256": "20e0fb60a0f9977819bec2c62c582f145fb46112353a625c411bdd60abf20ef2"
+  },
+  "limitations": [
+    "Controlled synthetic configuration only.",
+    "This is a determinism check, not detector accuracy or repository-scale performance evidence."
+  ],
+  "output_sha256": {
+    "normalized_json": "28ce2bbb06c05dc9eecd5017ea6935f88bea371da16e95a8333fea9c0fd9ed1f",
+    "sarif": "81dbeabb864ea5f33c2f71a5d330cadffafe90ce808809df72b2abcd27b6c97f"
+  },
+  "procedure": {
+    "compared": [
+      "all remaining JSON report fields",
+      "complete SARIF output"
+    ],
+    "file_creation_orders": [
+      [
+        "sdkconfig",
+        "sdkconfig.defaults"
+      ],
+      [
+        "sdkconfig.defaults",
+        "sdkconfig"
+      ]
+    ],
+    "identical_scans": 4,
+    "normalized_fields": [
+      "scan.started_at",
+      "scan.completed_at"
+    ],
+    "pack_load_order_test": "tests/test_rule_pack_cli.py::test_pack_load_order_does_not_change_facts_findings_or_provenance"
+  },
+  "result": {
+    "facts": 4,
+    "files_scanned": 2,
+    "finding_ids": [
+      "vigil.esp-idf/ESP-JTAG-WITH-SECURITY",
+      "vigil.esp-idf/ESP-FLASH-ENCRYPTION-DEVELOPMENT-MODE"
+    ],
+    "findings": 2,
+    "fingerprints": [
+      "d8b979136f7dffe7385828ae6f0f3c5ffafc4886b63622a51939e7d9b9a68457",
+      "afcf1d33b962ed279c6ff1050142e49df66a74cb57d21d40821efe5aadd941f7"
+    ],
+    "json_outputs_identical": true,
+    "pairwise_comparisons": 3,
+    "sarif_outputs_identical": true,
+    "semantic_mismatches": 0
+  },
+  "schema_version": "1.0"
+}

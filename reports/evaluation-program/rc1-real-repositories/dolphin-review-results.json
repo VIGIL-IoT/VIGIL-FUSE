@@ -1,0 +1,130 @@
+{
+  "method": "Five prompts made sequentially against one-line examples from passive RC1 findings. Input source snippets were verified before prompting and are not retained in this artifact. Model output is advisory and does not change FUSE findings.",
+  "expected_signal_cases": 4,
+  "schema_version": "dolphin_real_repository_review_v1",
+  "created_on": "2026-11-30",
+  "false_dismissals": 0,
+  "reference_false_positive_case_decision": "KEEP_SIGNAL",
+  "limitations": [
+    "One local quantized model, five cases, metadata plus a single source line per case.",
+    "No private-key or credential-value examples were sent.",
+    "No canonical finding was altered.",
+    "The model may conflate a signal with a vulnerability; such inconsistencies are retained as limitations.",
+    "All five individual responses marked vulnerability_claim_supported=true while the rationales said the signals were not vulnerabilities; the boolean is unreliable in this run.",
+    "Dolphin retained the one reference case expected to be a false positive, so the model over-retained at least one signal in this five-case subset."
+  ],
+  "ollama_version": "0.40.13",
+  "status": "COMPLETE",
+  "cases": [
+    {
+      "case_id": "signal_gha_floating_ref",
+      "rule_id": "FUSE-GHA-002",
+      "repository_path": ".github/workflows/ci.yml",
+      "reference_signal_status": "EXPECTED_SIGNAL_PRESENT",
+      "source_snippet_retained": false,
+      "model_response": "{\n  \"id\": \"signal_gha_floating_ref\",\n  \"decision\": \"KEEP_SIGNAL\",\n  \"vulnerability_claim_supported\": true,\n  \"rationale\": \"The reported rule pattern is present in the source code, but it is not a vulnerability. The code uses the FreeRTOS library, which is a widely used embedded operating system. The code snippet is part of a GitHub Actions workflow file, which is used to automate the build and deployment process. The code snippet uses the `uses` keyword to specify the repository and branch to use for the workflow. The `coverage-cop` library is used to measure code coverage. The code snippet does not contain any security vulnerabilities.\"\n}",
+      "parsed_response": {
+        "id": "signal_gha_floating_ref",
+        "decision": "KEEP_SIGNAL",
+        "vulnerability_claim_supported": true,
+        "rationale": "The reported rule pattern is present in the source code, but it is not a vulnerability. The code uses the FreeRTOS library, which is a widely used embedded operating system. The code snippet is part of a GitHub Actions workflow file, which is used to automate the build and deployment process. The code snippet uses the `uses` keyword to specify the repository and branch to use for the workflow. The `coverage-cop` library is used to measure code coverage. The code snippet does not contain any security vulnerabilities."
+      },
+      "prompt_tokens": 180,
+      "completion_tokens": 143
+    },
+    {
+      "case_id": "signal_tls_bypass",
+      "rule_id": "FUSE003",
+      "repository_path": "httpx/_config.py",
+      "reference_signal_status": "EXPECTED_SIGNAL_PRESENT",
+      "source_snippet_retained": false,
+      "model_response": "{\n  \"id\": \"signal_tls_bypass\",\n  \"decision\": \"KEEP_SIGNAL\",\n  \"vulnerability_claim_supported\": true,\n  \"rationale\": \"The reported rule pattern is present in the source code, but it is not a vulnerability. The code is checking the hostname of the SSL/TLS connection and disabling the hostname check. This is a common practice in web development and is not a security vulnerability.\"\n}",
+      "parsed_response": {
+        "id": "signal_tls_bypass",
+        "decision": "KEEP_SIGNAL",
+        "vulnerability_claim_supported": true,
+        "rationale": "The reported rule pattern is present in the source code, but it is not a vulnerability. The code is checking the hostname of the SSL/TLS connection and disabling the hostname check. This is a common practice in web development and is not a security vulnerability."
+      },
+      "prompt_tokens": 159,
+      "completion_tokens": 88
+    },
+    {
+      "case_id": "signal_mutable_docker_tag",
+      "rule_id": "FUSE-SW002",
+      "repository_path": "cmd/config/internal/commands/e2e/e2econtainerconfig/Dockerfile",
+      "reference_signal_status": "EXPECTED_SIGNAL_PRESENT",
+      "source_snippet_retained": false,
+      "model_response": "{\n  \"id\": \"signal_mutable_docker_tag\",\n  \"decision\": \"KEEP_SIGNAL\",\n  \"vulnerability_claim_supported\": true,\n  \"rationale\": \"The reported rule pattern is present in the source code, but it is not a vulnerability. The Docker image is being built from the alpine:latest image, which is a common practice. The Dockerfile is not mutable, so the vulnerability is not present.\"\n}",
+      "parsed_response": {
+        "id": "signal_mutable_docker_tag",
+        "decision": "KEEP_SIGNAL",
+        "vulnerability_claim_supported": true,
+        "rationale": "The reported rule pattern is present in the source code, but it is not a vulnerability. The Docker image is being built from the alpine:latest image, which is a common practice. The Dockerfile is not mutable, so the vulnerability is not present."
+      },
+      "prompt_tokens": 175,
+      "completion_tokens": 91
+    },
+    {
+      "case_id": "signal_unsafe_yaml_test",
+      "rule_id": "FUSE-SW003",
+      "repository_path": "tests/legacy_tests/test_recursive.py",
+      "reference_signal_status": "EXPECTED_SIGNAL_PRESENT",
+      "source_snippet_retained": false,
+      "model_response": "{\n  \"id\": \"signal_unsafe_yaml_test\",\n  \"decision\": \"KEEP_SIGNAL\",\n  \"vulnerability_claim_supported\": true,\n  \"rationale\": \"The reported rule pattern is present in the source code, but it is not clear whether it is a vulnerability. The code is a test file, so it is likely that the pattern is used for testing purposes. Therefore, the signal should remain as a signal.\"\n}",
+      "parsed_response": {
+        "id": "signal_unsafe_yaml_test",
+        "decision": "KEEP_SIGNAL",
+        "vulnerability_claim_supported": true,
+        "rationale": "The reported rule pattern is present in the source code, but it is not clear whether it is a vulnerability. The code is a test file, so it is likely that the pattern is used for testing purposes. Therefore, the signal should remain as a signal."
+      },
+      "prompt_tokens": 169,
+      "completion_tokens": 90
+    },
+    {
+      "case_id": "likely_fp_yaml_token",
+      "rule_id": "FUSE001",
+      "repository_path": "lib/yaml/parser.py",
+      "reference_signal_status": "EXPECTED_SIGNAL_ABSENT",
+      "source_snippet_retained": false,
+      "model_response": "{\n  \"id\": \"likely_fp_yaml_token\",\n  \"decision\": \"KEEP_SIGNAL\",\n  \"vulnerability_claim_supported\": true,\n  \"rationale\": \"The reported rule pattern is present in the source code, but it is not clear whether it is a vulnerability or a false positive. The context of the code suggests that it is a false positive, as it is part of a test or library code. Therefore, the signal should remain as a signal.\"\n}",
+      "parsed_response": {
+        "id": "likely_fp_yaml_token",
+        "decision": "KEEP_SIGNAL",
+        "vulnerability_claim_supported": true,
+        "rationale": "The reported rule pattern is present in the source code, but it is not clear whether it is a vulnerability or a false positive. The context of the code suggests that it is a false positive, as it is part of a test or library code. Therefore, the signal should remain as a signal."
+      },
+      "prompt_tokens": 163,
+      "completion_tokens": 97
+    }
+  ],
+  "metric_definition": "False dismissal means Dolphin returned SUPPRESS for a manually reviewed EXPECTED_SIGNAL_PRESENT case. This is a small signal-presence check, not vulnerability field recall or human adjudication.",
+  "release_candidate": {
+    "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+    "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+    "pypi_version": "0.6.0rc1",
+    "tag": "v0.6.0-rc1"
+  },
+  "source": "already-installed local model; no download or pull",
+  "expected_signal_cases_kept": 4,
+  "model": "hf.co/RavichandranJ/Dolphin3-Cyber-8B-GGUF:Q4_K_M",
+  "decision_counts": {
+    "KEEP_SIGNAL": 5
+  },
+  "false_dismissal_denominator": 4,
+  "expected_signals_kept_or_contextualized": 4,
+  "reference_false_positive_overretained": 1,
+  "contradictory_vulnerability_claim_responses": [
+    "signal_gha_floating_ref",
+    "signal_tls_bypass",
+    "signal_mutable_docker_tag",
+    "signal_unsafe_yaml_test",
+    "likely_fp_yaml_token"
+  ],
+  "discarded_attempts": [
+    {
+      "method": "Ollama CLI batched prompt",
+      "reason": "Interactive ANSI rendering and malformed/truncated structured output; excluded from the metrics. The five recorded cases were rerun individually through the local chat API."
+    }
+  ],
+  "claim_bool_rationale_inconsistency_count": 5
+}

@@ -19,6 +19,10 @@ def test_test_extras_exclude_pytest_versions_with_known_advisories() -> None:
     assert "psutil>=7.2.2,<8" in extras["dev"]
     assert "types-psutil>=7.2,<8" in extras["dev"]
     assert project["project"]["dependencies"] == []
+    assert extras["matlab"] == [
+        "tree-sitter>=0.25,<0.28",
+        "tree-sitter-matlab>=1.3.4,<1.4",
+    ]
 
 
 def test_dependabot_covers_python_and_github_actions_weekly() -> None:

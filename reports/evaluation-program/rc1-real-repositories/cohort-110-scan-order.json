@@ -1,0 +1,72 @@
+{
+  "candidate_first_ids": [
+    "etcd",
+    "babel",
+    "opentelemetry-collector",
+    "elixir",
+    "echo"
+  ],
+  "cohort": "final_10_extension",
+  "frozen_at_utc": "2026-11-30T04:14:27Z",
+  "protocol": "Five repositories scanned RC1 then candidate; five different repositories scanned candidate then RC1. Within each group both builds use the same pinned repositories and manifest order. No builds, scripts, fuzzers, services, or network scans are run against targets.",
+  "rc1_first_ids": [
+    "laravel-framework",
+    "eslint",
+    "nginx",
+    "vcpkg",
+    "phoenix"
+  ],
+  "repository_order": [
+    {
+      "first_build": "RC1",
+      "id": "laravel-framework",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "first_build": "RC1",
+      "id": "eslint",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "first_build": "RC1",
+      "id": "nginx",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "first_build": "RC1",
+      "id": "vcpkg",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "first_build": "RC1",
+      "id": "phoenix",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "first_build": "PR30_CANDIDATE",
+      "id": "etcd",
+      "second_build": "RC1"
+    },
+    {
+      "first_build": "PR30_CANDIDATE",
+      "id": "babel",
+      "second_build": "RC1"
+    },
+    {
+      "first_build": "PR30_CANDIDATE",
+      "id": "opentelemetry-collector",
+      "second_build": "RC1"
+    },
+    {
+      "first_build": "PR30_CANDIDATE",
+      "id": "elixir",
+      "second_build": "RC1"
+    },
+    {
+      "first_build": "PR30_CANDIDATE",
+      "id": "echo",
+      "second_build": "RC1"
+    }
+  ],
+  "schema_version": 1
+}

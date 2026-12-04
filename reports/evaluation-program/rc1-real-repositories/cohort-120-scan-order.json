@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "cohort": "final_10_extension_111_120",
+  "frozen_at_utc": "2026-11-30T05:08:52Z",
+  "protocol": "Five repositories scanned RC1 then candidate; five different repositories scanned candidate then RC1. All targets are public, permissively licensed, unarchived, and at exact default-branch commits. Scans are passive and offline; no target code is built or executed.",
+  "rc1_first_ids": [
+    "swift-format",
+    "go-git",
+    "tailscale",
+    "python-poetry",
+    "gimli"
+  ],
+  "candidate_first_ids": [
+    "tauri",
+    "grpc-go",
+    "golang-tools",
+    "scikit-learn",
+    "flatbuffers"
+  ],
+  "repository_order": [
+    {
+      "id": "swift-format",
+      "first_build": "RC1",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "id": "go-git",
+      "first_build": "RC1",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "id": "tailscale",
+      "first_build": "RC1",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "id": "python-poetry",
+      "first_build": "RC1",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "id": "gimli",
+      "first_build": "RC1",
+      "second_build": "PR30_CANDIDATE"
+    },
+    {
+      "id": "tauri",
+      "first_build": "PR30_CANDIDATE",
+      "second_build": "RC1"
+    },
+    {
+      "id": "grpc-go",
+      "first_build": "PR30_CANDIDATE",
+      "second_build": "RC1"
+    },
+    {
+      "id": "golang-tools",
+      "first_build": "PR30_CANDIDATE",
+      "second_build": "RC1"
+    },
+    {
+      "id": "scikit-learn",
+      "first_build": "PR30_CANDIDATE",
+      "second_build": "RC1"
+    },
+    {
+      "id": "flatbuffers",
+      "first_build": "PR30_CANDIDATE",
+      "second_build": "RC1"
+    }
+  ]
+}

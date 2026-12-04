@@ -282,6 +282,9 @@ def _validate_report(report: dict[str, Any]) -> None:
         "1.13",
         "1.14",
         "1.15",
+        "1.16",
+        "1.17",
+        "1.18",
     }:
         raise ValueError("Unsupported FUSE report schema version")
     require_canonical_report(report)

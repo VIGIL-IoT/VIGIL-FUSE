@@ -89,6 +89,7 @@ class ArchitectureContractTests(unittest.TestCase):
     def test_foundation_modules_remain_independent_of_application_layers(self) -> None:
         foundations = {
             "vigil_fuse.model",
+            "vigil_fuse.parse_resilience",
             "vigil_fuse.project_identity",
             "vigil_fuse.input_types",
             "vigil_fuse.limits",
@@ -102,7 +103,10 @@ class ArchitectureContractTests(unittest.TestCase):
         for module in sorted(foundations):
             with self.subTest(module=module):
                 allowed_foundation_imports = {
-                    "vigil_fuse.model": {"vigil_fuse.project_identity"},
+                    "vigil_fuse.model": {
+                        "vigil_fuse.project_identity",
+                        "vigil_fuse.parse_resilience",
+                    },
                     "vigil_fuse.project_identity": {"vigil_fuse.path_safety"},
                 }.get(module, set())
                 self.assertEqual(allowed_foundation_imports, graph[module])
@@ -122,16 +126,39 @@ class ArchitectureContractTests(unittest.TestCase):
         }
 
         self.assertEqual(expected_rule_modules, registered_rule_modules)
+        parser_backed_rules = {
+            "vigil_fuse.rules.software_dynamic_eval",
+            "vigil_fuse.rules.software_process",
+            "vigil_fuse.rules.software_sql",
+            "vigil_fuse.rules.software_yaml",
+            "vigil_fuse.rules.tls",
+            "vigil_fuse.rules.matlab_security",
+        }
         for module in sorted(expected_rule_modules):
             with self.subTest(module=module):
+                allowed_dependencies = {"vigil_fuse.model", "vigil_fuse.rules.base"}
+                if module in parser_backed_rules:
+                    allowed_dependencies.add("vigil_fuse.python_parser")
+                if module == "vigil_fuse.rules.tls":
+                    allowed_dependencies.add("vigil_fuse.parse_resilience")
+                if module == "vigil_fuse.rules.matlab_security":
+                    allowed_dependencies.update(
+                        {"vigil_fuse.matlab_parser", "vigil_fuse.parse_resilience"}
+                    )
                 self.assertLessEqual(
                     graph[module],
-                    {"vigil_fuse.model", "vigil_fuse.rules.base"},
+                    allowed_dependencies,
                 )
 
         rule_ids = [rule.id for rule in RULES]
         self.assertEqual(len(rule_ids), len(set(rule_ids)))
-        expected_ids = {importlib.import_module(module).RULE.id for module in expected_rule_modules}
+        expected_ids: set[str] = set()
+        for module in expected_rule_modules:
+            definition = importlib.import_module(module)
+            module_rules = getattr(definition, "RULES", None)
+            if module_rules is None:
+                module_rules = (definition.RULE,)
+            expected_ids.update(rule.id for rule in module_rules)
         self.assertEqual(expected_ids, set(rule_ids))
 
     def test_reporters_do_not_depend_on_scan_or_analyzer_orchestration(self) -> None:

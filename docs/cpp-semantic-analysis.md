@@ -1,8 +1,9 @@
 # Compiler-semantic C/C++ evidence
 
 The opt-in `native/clang-analyzer` stage uses real Clang LibTooling AST traversal.
-Python owns findings, policy and coverage; Go owns scheduling; Java owns the
+Python owns finding generation, policy and coverage; Go owns scheduling; Java owns the
 Ghidra bridge. C supplies controlled validation targets. Rust remains deferred.
+The initial detector reports only direct calls named `gets` as a CWE-242 candidate.
 This stage does not implement symbolic execution, taint tracking, complete data flow,
 object-size inference, SDK validation or runtime reachability.
 
@@ -19,9 +20,9 @@ trusted executable on PATH or pass its exact location:
 
 `analyze(root, compilation_database, executable=..., present_sources=(...))` returns
 `SemanticResult`: existing `AnalyzerStatus`, validated raw evidence, explicit coverage
-records and normalized sensitive calls. No findings or severities are automatically
-created. The separate module CLI prints that result and exits nonzero without evidence.
-Ordinary scans and CLIUI behavior remain unchanged. LLVM is not a Python dependency.
+records, normalized sensitive calls and candidate findings. The separate module CLI
+prints that result and exits nonzero without evidence. Ordinary scans and CLIUI behavior
+remain unchanged. LLVM is not a Python dependency.
 Absence returns `unavailable`; invalid probes return `incompatible`. Doctor performs
 a successful bounded JSON version probe before displaying version or database support.
 
@@ -115,6 +116,17 @@ Memory evidence: `strcpy`, `strcat`, `sprintf`, `vsprintf`, `gets`, `scanf`, `fs
 policy; this stage does not label a format unsafe. Bounded copies are also observations.
 Normalized records add argument count, destination expression and memcpy/memmove size
 expression, plus per-argument literal/integer-constant flags.
+
+### Initial candidate finding
+
+`FUSE-CXX-001` reports exact direct calls named `gets` as a medium-severity,
+medium-confidence candidate mapped to [CWE-242](https://cwe.mitre.org/data/definitions/242.html).
+The call has no bound on input copied to its destination. The observation confirms a
+direct callee name in a selected translation unit, but does not prove that the declaration
+is the standard library function, that the call executes, or that an attacker controls the
+input. Review those conditions before treating the candidate as a vulnerability. Other
+memory API observations do not create findings until contextual detectors can establish
+the relevant destination, bound, and data flow.
 
 Embedded/network evidence: `esp_tls_conn_new`, `esp_tls_conn_http_new`,
 `esp_http_client_init`, `esp_mqtt_client_init`, `esp_https_ota`, `esp_ota_begin`,

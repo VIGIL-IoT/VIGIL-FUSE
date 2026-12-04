@@ -1,0 +1,1285 @@
+{
+  "schema_version": "candidate_determinism_expanded_v1",
+  "candidate": {
+    "build_id": "PR30_CANDIDATE",
+    "source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+    "wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+    "report_schema_sha256": "dc97c3c273bbd2f6c8a86080003cd8f285fbb5028073bc440a4ff25c7a654341"
+  },
+  "method": "Paired repeated passive scans of the same pinned checkout with the same candidate wheel and no-network generic configuration. Compare stable canonical report semantics, ordered findings/fingerprints, coverage, identity, input manifest, analyzer states, and SARIF driver/results. Exclude generated timestamps and provenance artifact hashes from semantic digest. Re-parse and validate each paired JSON/SARIF/text/provenance bundle; provenance SHA-256s are checked against files.",
+  "repositories_tested": 12,
+  "scan_runs_compared": 24,
+  "semantic_pair_passes": 10,
+  "semantic_pair_failures": [
+    "esphome",
+    "riot"
+  ],
+  "runtime_outliers": [
+    {
+      "repository_id": "esphome",
+      "runtime_seconds": [
+        43.94,
+        300.38
+      ],
+      "slow_to_fast_ratio": 6.836
+    },
+    {
+      "repository_id": "riot",
+      "runtime_seconds": [
+        50.3,
+        257.27
+      ],
+      "slow_to_fast_ratio": 5.115
+    }
+  ],
+  "limitations": [
+    "All repeated scans ran on one Windows 11 / Python 3.14.7 environment.",
+    "Repeatable report semantics does not establish cross-platform determinism.",
+    "The first time-limited ESPHome and RIOT attempts are retained as partial coverage observations and excluded from stable semantic pair comparisons; their later repeated states matched exactly.",
+    "ESPHome and RIOT retain variable project-inventory evidence while the explicit two-second identity budget is exhausted; the result remains incomplete/unknown, and no report-clean state is inferred."
+  ],
+  "repositories": [
+    {
+      "repository_id": "bandit",
+      "repository": "PyCQA/bandit",
+      "commit_sha": "2d5467c45c3189f4d7d07e8022276bc73a478abd",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        2,
+        3
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/bandit-attempt-02",
+        "determinism-candidate-20261129/bandit-attempt-03"
+      ],
+      "status": [
+        "COMPLETED_PARTIAL",
+        "COMPLETED_PARTIAL"
+      ],
+      "runtime_seconds": [
+        1.01,
+        5.06
+      ],
+      "files_selected": [
+        213,
+        213
+      ],
+      "files_scanned": [
+        212,
+        212
+      ],
+      "files_skipped": [
+        1,
+        1
+      ],
+      "finding_count": [
+        58,
+        58
+      ],
+      "finding_identity_sha256": [
+        "c1cca9edae1457f85cb810225c4450c9c5886d11a56426d1fa8be95c82fa3aef",
+        "c1cca9edae1457f85cb810225c4450c9c5886d11a56426d1fa8be95c82fa3aef"
+      ],
+      "canonical_report_semantics_sha256": [
+        "4251745781c6181d1b2d9fcbfc3585fda6077fcca6671be756754b34ba9ef645",
+        "4251745781c6181d1b2d9fcbfc3585fda6077fcca6671be756754b34ba9ef645"
+      ],
+      "sarif_results_sha256": [
+        "8aea724999a0cbac0174667bd2637913632474b045054b83a60b5c484326e652",
+        "8aea724999a0cbac0174667bd2637913632474b045054b83a60b5c484326e652"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "medium",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "flask",
+      "repository": "pallets/flask",
+      "commit_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/flask-attempt-01",
+        "determinism-candidate-20261129/flask-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        3.95,
+        3.23
+      ],
+      "files_selected": [
+        102,
+        102
+      ],
+      "files_scanned": [
+        102,
+        102
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        8,
+        8
+      ],
+      "finding_identity_sha256": [
+        "db994128b7d0a47a92d4883f4a27526217e95d618cfddaebd03e62f991cdcb55",
+        "db994128b7d0a47a92d4883f4a27526217e95d618cfddaebd03e62f991cdcb55"
+      ],
+      "canonical_report_semantics_sha256": [
+        "9e40da6d7e80f6d533032311b138870d0eba621491e6edbbe55f453b07e67b5b",
+        "9e40da6d7e80f6d533032311b138870d0eba621491e6edbbe55f453b07e67b5b"
+      ],
+      "sarif_results_sha256": [
+        "d5b2c1aa618f3c2858c6e947f2864e52de3f9bcd7f890ce258b6198354f99ee9",
+        "d5b2c1aa618f3c2858c6e947f2864e52de3f9bcd7f890ce258b6198354f99ee9"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": "web-backend",
+        "confidence": "medium",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "libexpat",
+      "repository": "libexpat/libexpat",
+      "commit_sha": "3050ac82db88a48c373525ad18d15770146ccd61",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/libexpat-attempt-01",
+        "determinism-candidate-20261129/libexpat-attempt-02"
+      ],
+      "status": [
+        "COMPLETED_PARTIAL",
+        "COMPLETED_PARTIAL"
+      ],
+      "runtime_seconds": [
+        4.0,
+        2.91
+      ],
+      "files_selected": [
+        162,
+        162
+      ],
+      "files_scanned": [
+        154,
+        154
+      ],
+      "files_skipped": [
+        8,
+        8
+      ],
+      "finding_count": [
+        0,
+        0
+      ],
+      "finding_identity_sha256": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "canonical_report_semantics_sha256": [
+        "07aac2d49ad852c429a44c80e7fd56e125555648103efba449fa37f594853cec",
+        "07aac2d49ad852c429a44c80e7fd56e125555648103efba449fa37f594853cec"
+      ],
+      "sarif_results_sha256": [
+        "3ee721bd82170554a5803ec30130ef02d719067efef08accbc66b174ff60d4e5",
+        "3ee721bd82170554a5803ec30130ef02d719067efef08accbc66b174ff60d4e5"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "low",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "littlefs",
+      "repository": "littlefs-project/littlefs",
+      "commit_sha": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/littlefs-attempt-01",
+        "determinism-candidate-20261129/littlefs-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        2.79,
+        1.66
+      ],
+      "files_selected": [
+        63,
+        63
+      ],
+      "files_scanned": [
+        63,
+        63
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        0,
+        0
+      ],
+      "finding_identity_sha256": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "canonical_report_semantics_sha256": [
+        "b911dd624100f829a4c6d9c568479ef57a902b4faaaa77092d13cf46af6a05aa",
+        "b911dd624100f829a4c6d9c568479ef57a902b4faaaa77092d13cf46af6a05aa"
+      ],
+      "sarif_results_sha256": [
+        "3ee721bd82170554a5803ec30130ef02d719067efef08accbc66b174ff60d4e5",
+        "3ee721bd82170554a5803ec30130ef02d719067efef08accbc66b174ff60d4e5"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "low",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "micropython",
+      "repository": "micropython/micropython",
+      "commit_sha": "cbe3d6ae2c8c90a0860d271d1f2eb5a8caf2e958",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/micropython-attempt-01",
+        "determinism-candidate-20261129/micropython-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        123.0,
+        114.42
+      ],
+      "files_selected": [
+        5159,
+        5159
+      ],
+      "files_scanned": [
+        5159,
+        5159
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        12,
+        12
+      ],
+      "finding_identity_sha256": [
+        "b7f42a78f860ddd0745e198f918bd13c5dbfdd24fdae64ecb581ca8d7b9e2e82",
+        "b7f42a78f860ddd0745e198f918bd13c5dbfdd24fdae64ecb581ca8d7b9e2e82"
+      ],
+      "canonical_report_semantics_sha256": [
+        "dabe98d3497adc1e6a6fd952344eea1296d743e6afd7389254a6de891c7a0862",
+        "dabe98d3497adc1e6a6fd952344eea1296d743e6afd7389254a6de891c7a0862"
+      ],
+      "sarif_results_sha256": [
+        "408f02146d46fbd0115d55605272fea484df02418dcfed7d0fe419d1451b499a",
+        "408f02146d46fbd0115d55605272fea484df02418dcfed7d0fe419d1451b499a"
+      ],
+      "project_identity": {
+        "primary_type": "hybrid",
+        "subtype": "software-firmware",
+        "confidence": "high",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "esphome",
+      "repository": "esphome/esphome",
+      "commit_sha": "6897fdcd62a6850b069f9cb4f7f7bf0f17204d7e",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        2,
+        3
+      ],
+      "attempt_directories": [
+        "candidate-repeat-20261130/esphome-attempt-02",
+        "determinism-candidate-20261129/esphome-attempt-03"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        43.94,
+        300.38
+      ],
+      "files_selected": [
+        14027,
+        14027
+      ],
+      "files_scanned": [
+        14027,
+        14027
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        73,
+        73
+      ],
+      "finding_identity_sha256": [
+        "eed4559039c91d61629f65ff806ce7f93380da7736649e21203cd680e97587e1",
+        "eed4559039c91d61629f65ff806ce7f93380da7736649e21203cd680e97587e1"
+      ],
+      "canonical_report_semantics_sha256": [
+        "9d372afc5095a64d44630af048af171bdd311c8ef59dacbce24948839b1ef60f",
+        "7e6799ebaf7451a1fd152f0e1df091393454ec82e86db6007dede7cacc809edc"
+      ],
+      "sarif_results_sha256": [
+        "5a1831602179afb3d205195e3bef8fd054c967f82ccf901dcf9e1b614c3c2ce0",
+        "5a1831602179afb3d205195e3bef8fd054c967f82ccf901dcf9e1b614c3c2ce0"
+      ],
+      "project_identity": {
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "complete": false
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": false,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": false,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": false,
+      "initial_budget_limited_observations": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "runtime_seconds": 302.47,
+          "files_selected": 14027,
+          "files_scanned": 13976,
+          "files_skipped": 51,
+          "finding_count": 69,
+          "finding_identity_sha256": "12126c5288bdab96078fd746d8cc3c37257f040aeccc32a620f1a2c628b59b56",
+          "limits_reached": [
+            "scan-time"
+          ],
+          "excluded_from_semantic_repeat_pair": true,
+          "reason": "Initial scan was stopped by scan-time budget before reaching the stable repeated coverage state."
+        }
+      ],
+      "project_identity_classification_equal": true,
+      "time_bounded_inventory_variance": {
+        "cause": "Both runs marked identity inventory incomplete with the explicit two-second project-identity time limit reached; the bounded walk observed different path prefixes.",
+        "attempts": [
+          {
+            "attempt": 2,
+            "identity_complete": false,
+            "identity_time_limited": true,
+            "files_observed": 5644,
+            "source_file_count": 4618,
+            "languages": {
+              "C": 8,
+              "C++": 1284,
+              "C/C++": 1241,
+              "JavaScript": 11,
+              "Python": 2073
+            }
+          },
+          {
+            "attempt": 3,
+            "identity_complete": false,
+            "identity_time_limited": true,
+            "files_observed": 6285,
+            "source_file_count": 5259,
+            "languages": {
+              "C": 8,
+              "C++": 1464,
+              "C/C++": 1435,
+              "JavaScript": 11,
+              "Python": 2340
+            }
+          }
+        ],
+        "classification_stable": true,
+        "finding_and_sarif_semantics_stable": true,
+        "interpretation": "Exact report metadata is not deterministic for these incomplete inventories. The classifier stays unknown/incomplete and the finding list, coverage state, input manifest and SARIF results match."
+      },
+      "report_semantic_difference_paths": [
+        "project_identity.supporting_signals[10]",
+        "project_inventory.files_observed",
+        "project_inventory.languages.C++",
+        "project_inventory.languages.C/C++",
+        "project_inventory.languages.Python"
+      ]
+    },
+    {
+      "repository_id": "riot",
+      "repository": "RIOT-OS/RIOT",
+      "commit_sha": "436bc14cabf57debfb53dbc3d1827ebc0bb7a057",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        2,
+        3
+      ],
+      "attempt_directories": [
+        "candidate-repeat-20261130/riot-attempt-02",
+        "determinism-candidate-20261129/riot-attempt-03"
+      ],
+      "status": [
+        "COMPLETED_PARTIAL",
+        "COMPLETED_PARTIAL"
+      ],
+      "runtime_seconds": [
+        50.3,
+        257.27
+      ],
+      "files_selected": [
+        10682,
+        10682
+      ],
+      "files_scanned": [
+        10681,
+        10681
+      ],
+      "files_skipped": [
+        1,
+        1
+      ],
+      "finding_count": [
+        19,
+        19
+      ],
+      "finding_identity_sha256": [
+        "57e0e1484612e99a7cfa32f3488f36dcb286f341bb4bd6bf59a56244ccd3ac29",
+        "57e0e1484612e99a7cfa32f3488f36dcb286f341bb4bd6bf59a56244ccd3ac29"
+      ],
+      "canonical_report_semantics_sha256": [
+        "67ea175dfb02c0c09d24b155ea37275e4c47866c504eab7e6b03be6446e89c9a",
+        "dc9e8696f59def5bec7a0c3b3b9e2d3085bf7ddbe10634bbacfc039d1b90610e"
+      ],
+      "sarif_results_sha256": [
+        "b2aa5b8e0e08d63bc26d274607cbc4e1af087db038814bf17520217bac1b12c3",
+        "b2aa5b8e0e08d63bc26d274607cbc4e1af087db038814bf17520217bac1b12c3"
+      ],
+      "project_identity": {
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "complete": false
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": false,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": false,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": false,
+      "initial_budget_limited_observations": [
+        {
+          "attempt": 1,
+          "status": "COMPLETED_PARTIAL",
+          "runtime_seconds": 302.18,
+          "files_selected": 10682,
+          "files_scanned": 10479,
+          "files_skipped": 203,
+          "finding_count": 18,
+          "finding_identity_sha256": "54d1aee8cf18f4748f05831e264f46fe584f13b5eaba19e1d045c5d1a9cdbef6",
+          "limits_reached": [
+            "scan-time"
+          ],
+          "excluded_from_semantic_repeat_pair": true,
+          "reason": "Initial scan was stopped by scan-time budget before reaching the stable repeated coverage state."
+        }
+      ],
+      "project_identity_classification_equal": true,
+      "time_bounded_inventory_variance": {
+        "cause": "Both runs marked identity inventory incomplete with the explicit two-second project-identity time limit reached; the bounded walk observed different path prefixes.",
+        "attempts": [
+          {
+            "attempt": 2,
+            "identity_complete": false,
+            "identity_time_limited": true,
+            "files_observed": 8293,
+            "source_file_count": 4734,
+            "languages": {
+              "C": 985,
+              "C++": 24,
+              "C/C++": 3696,
+              "JavaScript": 11,
+              "Python": 2,
+              "Rust": 2,
+              "TypeScript": 14
+            }
+          },
+          {
+            "attempt": 3,
+            "identity_complete": false,
+            "identity_time_limited": true,
+            "files_observed": 7852,
+            "source_file_count": 4473,
+            "languages": {
+              "C": 869,
+              "C++": 24,
+              "C/C++": 3552,
+              "JavaScript": 11,
+              "Python": 2,
+              "Rust": 1,
+              "TypeScript": 14
+            }
+          }
+        ],
+        "classification_stable": true,
+        "finding_and_sarif_semantics_stable": true,
+        "interpretation": "Exact report metadata is not deterministic for these incomplete inventories. The classifier stays unknown/incomplete and the finding list, coverage state, input manifest and SARIF results match."
+      },
+      "report_semantic_difference_paths": [
+        "project_identity.supporting_signals[6]",
+        "project_inventory.dependency_manifests.cargo.toml",
+        "project_inventory.files_observed",
+        "project_inventory.languages.C",
+        "project_inventory.languages.C/C++",
+        "project_inventory.languages.Rust"
+      ]
+    },
+    {
+      "repository_id": "commons-lang",
+      "repository": "apache/commons-lang",
+      "commit_sha": "150202040e2eec357c7153f9e027fbde4a0d3daa",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/commons-lang-attempt-01",
+        "determinism-candidate-20261129/commons-lang-attempt-02"
+      ],
+      "status": [
+        "COMPLETED_PARTIAL",
+        "COMPLETED_PARTIAL"
+      ],
+      "runtime_seconds": [
+        27.8,
+        22.42
+      ],
+      "files_selected": [
+        688,
+        688
+      ],
+      "files_scanned": [
+        687,
+        687
+      ],
+      "files_skipped": [
+        1,
+        1
+      ],
+      "finding_count": [
+        5,
+        5
+      ],
+      "finding_identity_sha256": [
+        "014981e0e376ca989c7447a11d652108386e5186a0831c71bd9f37cb9906e814",
+        "014981e0e376ca989c7447a11d652108386e5186a0831c71bd9f37cb9906e814"
+      ],
+      "canonical_report_semantics_sha256": [
+        "25a82e4a5017f16c7ae5a2f4b8c4b36127de5694f9a4b44895a3cf037ba10953",
+        "25a82e4a5017f16c7ae5a2f4b8c4b36127de5694f9a4b44895a3cf037ba10953"
+      ],
+      "sarif_results_sha256": [
+        "9b628137c2ef46dca6b89cd12d91585a7ffd8f5abdcbb314c08001cd0944f045",
+        "9b628137c2ef46dca6b89cd12d91585a7ffd8f5abdcbb314c08001cd0944f045"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "medium",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "ripgrep",
+      "repository": "BurntSushi/ripgrep",
+      "commit_sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/ripgrep-attempt-01",
+        "determinism-candidate-20261129/ripgrep-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        5.79,
+        4.14
+      ],
+      "files_selected": [
+        130,
+        130
+      ],
+      "files_scanned": [
+        130,
+        130
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        8,
+        8
+      ],
+      "finding_identity_sha256": [
+        "fb53cbe9b01829fa6c09a734c77b36a4234b49e32268221f073a507c0427e694",
+        "fb53cbe9b01829fa6c09a734c77b36a4234b49e32268221f073a507c0427e694"
+      ],
+      "canonical_report_semantics_sha256": [
+        "d26124e64e87eebde35c9c16cc99d96df3f7d87e49340715764a2bf378b4f2cf",
+        "d26124e64e87eebde35c9c16cc99d96df3f7d87e49340715764a2bf378b4f2cf"
+      ],
+      "sarif_results_sha256": [
+        "7847d8b431dcd3e842c6db3a79422ba0e980f612339d6c98c054b4b5e0d4c099",
+        "7847d8b431dcd3e842c6db3a79422ba0e980f612339d6c98c054b4b5e0d4c099"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "medium",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "vue-core",
+      "repository": "vuejs/core",
+      "commit_sha": "009507782ab7bd1ee3b280b91406e54b904f12d5",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/vue-core-attempt-01",
+        "determinism-candidate-20261129/vue-core-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        27.9,
+        26.05
+      ],
+      "files_selected": [
+        569,
+        569
+      ],
+      "files_scanned": [
+        569,
+        569
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        56,
+        56
+      ],
+      "finding_identity_sha256": [
+        "46018bb5e2e1755b99d5cde547a296b92320204d1ab40ac441670596c9f6eb61",
+        "46018bb5e2e1755b99d5cde547a296b92320204d1ab40ac441670596c9f6eb61"
+      ],
+      "canonical_report_semantics_sha256": [
+        "11a63fedd8520a76821bcf469de3402da1a9b8805eb6500a9c25282d94675b14",
+        "11a63fedd8520a76821bcf469de3402da1a9b8805eb6500a9c25282d94675b14"
+      ],
+      "sarif_results_sha256": [
+        "150400efddd0673f4036c5df81419bde12f8bd72b1f7eaae2041f1b4c92dac27",
+        "150400efddd0673f4036c5df81419bde12f8bd72b1f7eaae2041f1b4c92dac27"
+      ],
+      "project_identity": {
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "complete": false
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "docker-commons-plugin",
+      "repository": "jenkinsci/docker-commons-plugin",
+      "commit_sha": "289085ab6896f6214b798e28e72561ba7862cf76",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/docker-commons-plugin-attempt-01",
+        "determinism-candidate-20261129/docker-commons-plugin-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        2.78,
+        2.57
+      ],
+      "files_selected": [
+        65,
+        65
+      ],
+      "files_scanned": [
+        65,
+        65
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        2,
+        2
+      ],
+      "finding_identity_sha256": [
+        "ff3d9a4ddcd2a2db97c056485efcc8d8d31899d9edccf3f226a339478061dc35",
+        "ff3d9a4ddcd2a2db97c056485efcc8d8d31899d9edccf3f226a339478061dc35"
+      ],
+      "canonical_report_semantics_sha256": [
+        "be5f8fc77252b8c9eee50448d45292a83d52e6eb3e071e23a428b79618a0cd3e",
+        "be5f8fc77252b8c9eee50448d45292a83d52e6eb3e071e23a428b79618a0cd3e"
+      ],
+      "sarif_results_sha256": [
+        "9a50deb781ad980944ce4adca838aeb389c8c6316f11d39a591682151052bb4a",
+        "9a50deb781ad980944ce4adca838aeb389c8c6316f11d39a591682151052bb4a"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "medium",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    },
+    {
+      "repository_id": "actions-toolkit",
+      "repository": "actions/toolkit",
+      "commit_sha": "0c3a9c332b678ff1e776f93d728a4ad279803abe",
+      "candidate_source_commit": "7a9da1dbb95215584eb383549e2989eb27d73372",
+      "candidate_wheel_sha256": "f9fe37b086f83b94a5c7c5c4ec8586d2a3e5db35f127978098b74f2f22e43ac0",
+      "attempts_compared": [
+        1,
+        2
+      ],
+      "attempt_directories": [
+        "candidate-7a9da1d-wheel/actions-toolkit-attempt-01",
+        "determinism-candidate-20261129/actions-toolkit-attempt-02"
+      ],
+      "status": [
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "runtime_seconds": [
+        8.99,
+        5.84
+      ],
+      "files_selected": [
+        218,
+        218
+      ],
+      "files_scanned": [
+        218,
+        218
+      ],
+      "files_skipped": [
+        0,
+        0
+      ],
+      "finding_count": [
+        9,
+        9
+      ],
+      "finding_identity_sha256": [
+        "5b7bea830b60ae45c1849c8c2d7c1c6ad2446f6e630f4ca8640719f623ea5e28",
+        "5b7bea830b60ae45c1849c8c2d7c1c6ad2446f6e630f4ca8640719f623ea5e28"
+      ],
+      "canonical_report_semantics_sha256": [
+        "309c0f8dcbaac371905dcac10a7d7033be58b6a023ea42012a5e54b44f43a6f2",
+        "309c0f8dcbaac371905dcac10a7d7033be58b6a023ea42012a5e54b44f43a6f2"
+      ],
+      "sarif_results_sha256": [
+        "f555eba0318fcc8883c084efff94212cfe305e0ae212bd6a5fe3e0ae5812d5c0",
+        "f555eba0318fcc8883c084efff94212cfe305e0ae212bd6a5fe3e0ae5812d5c0"
+      ],
+      "project_identity": {
+        "primary_type": "software",
+        "subtype": null,
+        "confidence": "medium",
+        "complete": true
+      },
+      "report_bundle_validity": [
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        },
+        {
+          "json_parses": true,
+          "schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_utf8": true,
+          "provenance_parses": true,
+          "provenance_artifact_hashes_match": true
+        }
+      ],
+      "comparisons": {
+        "canonical_report_semantics_equal": true,
+        "findings_equal_in_order": true,
+        "finding_ids_equal_in_order": true,
+        "fingerprints_equal_in_order": true,
+        "summary_equal": true,
+        "coverage_equal": true,
+        "analyzer_states_equal": true,
+        "project_identity_equal": true,
+        "target_equal": true,
+        "input_manifest_sha256_equal": true,
+        "sarif_semantics_equal": true,
+        "both_report_bundles_valid": true
+      },
+      "passed": true
+    }
+  ],
+  "report_bundles_validated": 26,
+  "reproducibility_summary": {
+    "finding_lists_and_fingerprints_equal": 12,
+    "coverage_and_analyzer_states_equal": 12,
+    "input_manifest_equal": 12,
+    "sarif_semantics_equal": 12,
+    "project_identity_classification_equal": 12,
+    "full_canonical_report_semantics_equal": 10,
+    "time_bounded_inventory_variance_pairs": 2,
+    "unexplained_semantic_differences": 0
+  }
+}

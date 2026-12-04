@@ -1,0 +1,70 @@
+{
+  "schema_version": "vigil_fuse_self_scan_postfix_comparison_v1",
+  "created_at_utc": "2026-11-30T01:19:06Z",
+  "status": "COMPLETE",
+  "comparison_scope": "Exact clean source archives for immutable RC1 and PR30 candidate 755c01a",
+  "claim_boundary": "A self-scan comparison only; no accuracy claim.",
+  "builds": {
+    "RC1": {
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "report_schema_version": "1.15",
+      "provenance_schema_version": "1.0",
+      "sarif_version": "2.1.0",
+      "files_discovered": 787,
+      "files_selected": 787,
+      "files_scanned": 787,
+      "files_skipped": 0,
+      "finding_count": 13,
+      "severity_counts": {
+        "low": 1,
+        "medium": 12
+      },
+      "rule_counts": {
+        "FUSE-RTL-001": 1,
+        "FUSE-RTL-002": 1,
+        "FUSE-RTL-003": 3,
+        "FUSE-RTL-004": 1,
+        "FUSE-SW001": 1,
+        "FUSE001": 6
+      },
+      "finding_id_set_sha256": "0c82ebc285f6f03602dc3fbf3ba89f07ee85d91bf2870217f92913bdc532dd71",
+      "report_bundle_valid": true
+    },
+    "PR30_CANDIDATE": {
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "report_schema_version": "1.15",
+      "provenance_schema_version": "1.0",
+      "sarif_version": "2.1.0",
+      "files_discovered": 804,
+      "files_selected": 804,
+      "files_scanned": 804,
+      "files_skipped": 0,
+      "finding_count": 13,
+      "severity_counts": {
+        "low": 1,
+        "medium": 12
+      },
+      "rule_counts": {
+        "FUSE-RTL-001": 1,
+        "FUSE-RTL-002": 1,
+        "FUSE-RTL-003": 3,
+        "FUSE-RTL-004": 1,
+        "FUSE-SW001": 1,
+        "FUSE001": 6
+      },
+      "finding_id_set_sha256": "0c82ebc285f6f03602dc3fbf3ba89f07ee85d91bf2870217f92913bdc532dd71",
+      "report_bundle_valid": true
+    }
+  },
+  "same_finding_id_set": true,
+  "added": 0,
+  "removed": 0,
+  "changed": 0,
+  "known_scope_note": "RC1 selected 787 files and candidate selected 804. A prior 835-file count from a different checkout scope was not reproduced by these clean source archives.",
+  "limitations": [
+    "The two source trees have different tracked file counts.",
+    "Findings remain unadjudicated."
+  ]
+}

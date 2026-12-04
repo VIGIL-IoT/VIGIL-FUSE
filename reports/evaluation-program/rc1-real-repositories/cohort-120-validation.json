@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "validated_at_utc": "2026-11-30T05:26:43Z",
+  "campaign": "VIGIL-FUSE 0.6 RC1 versus PR30 candidate, extension cohort 111-120",
+  "scope": "Passive source and repository analysis only. No target builds, scripts, fuzzers, runtimes, services, or network scans were used.",
+  "build_identities": {
+    "RC1": {
+      "source_commit": "af3c9bfb6c300da93621cfecce6d66cf73d92374",
+      "wheel_sha256": "7ddb54322142e2cc4cf4574128bd9ef2b26bdd2345daa7f0ff3db30f57d95df0",
+      "artifact_kind": "published PyPI wheel"
+    },
+    "PR30_CANDIDATE": {
+      "source_commit": "755c01a12f985b6b7cb6d3a19248647bc9581d09",
+      "wheel_sha256": "7e8355203ea969edd566797334df0be44e7d6eff2c6ed1a033fe17d3a64466bb",
+      "artifact_kind": "local wheel"
+    }
+  },
+  "cohort_manifest": "cohort-120-manifest.json",
+  "scan_order_artifact": "cohort-120-scan-order.json",
+  "selection_validation_artifact": "cohort-120-selection-validation.json",
+  "result_ledgers": {
+    "rc1_first_rc1": {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-rc1.json",
+      "sha256": "8a84f45c24f0e81e4f9d32e419d2b05e137c69f154568fcd985c5d9d469e0145"
+    },
+    "rc1_first_candidate": {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-rc1-first-results-candidate.json",
+      "sha256": "17fa26efa00f52f7352e2d457d1b3e67b317135ea955555034c7967496bb9f17"
+    },
+    "candidate_first_candidate": {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-candidate.json",
+      "sha256": "1f41e0a830018b88051008e75fb3847ef13f4770b3d50d1491cf48c9f14e4fe2"
+    },
+    "candidate_first_rc1": {
+      "path": "reports/evaluation-program/rc1-real-repositories/cohort-120-order-candidate-first-results-rc1.json",
+      "sha256": "e6ede3f4bed63d4f1ba9cdb0bc18d7c138c0c2dd9e8ea4eb4dd1477dc36d3506"
+    }
+  },
+  "report_validation": {
+    "scan_count": 20,
+    "valid_bundles": 20,
+    "invalid_bundles": 0,
+    "required_bundle_checks": [
+      "json_parses",
+      "json_schema_valid",
+      "sarif_parses",
+      "sarif_structure_valid",
+      "text_valid",
+      "provenance_parses"
+    ],
+    "all_checks_passed": true
+  },
+  "build_summaries": {
+    "RC1": {
+      "valid_report_bundles": 10,
+      "findings": 301,
+      "files_discovered": 11206,
+      "files_selected": 11206,
+      "files_scanned": 11206,
+      "files_skipped": 0,
+      "runtime_seconds": 192.14,
+      "status_counts": {
+        "COMPLETED": 10
+      }
+    },
+    "PR30_CANDIDATE": {
+      "valid_report_bundles": 10,
+      "findings": 301,
+      "files_discovered": 11206,
+      "files_selected": 11206,
+      "files_scanned": 11206,
+      "files_skipped": 0,
+      "runtime_seconds": 250.42,
+      "status_counts": {
+        "COMPLETED": 10
+      }
+    }
+  },
+  "scan_order": {
+    "rc1_first_ids": [
+      "swift-format",
+      "go-git",
+      "tailscale",
+      "python-poetry",
+      "gimli"
+    ],
+    "candidate_first_ids": [
+      "tauri",
+      "grpc-go",
+      "golang-tools",
+      "scikit-learn",
+      "flatbuffers"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "swift-format",
+      "repository": "swiftlang/swift-format",
+      "commit_sha": "1f28cf77703da61d9d6b75318212f80c44e746a5",
+      "scan_order": "RC1_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 8.53,
+        "finding_count": 0,
+        "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "files_discovered": 281,
+        "files_selected": 281,
+        "files_scanned": 281,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-rc1/swift-format-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 1.24,
+        "finding_count": 0,
+        "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "files_discovered": 281,
+        "files_selected": 281,
+        "files_scanned": 281,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-candidate/swift-format-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "go-git",
+      "repository": "go-git/go-git",
+      "commit_sha": "9c11b03dd3a3747626c453c8db9b6ef535e4476f",
+      "scan_order": "RC1_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 27.98,
+        "finding_count": 14,
+        "finding_identity_sha256": "6f84efbd36c7a7a143736964ccc9c1d3d35762a79ec5d417ca9eaa55e9184793",
+        "files_discovered": 769,
+        "files_selected": 769,
+        "files_scanned": 769,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-rc1/go-git-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 2.67,
+        "finding_count": 14,
+        "finding_identity_sha256": "6f84efbd36c7a7a143736964ccc9c1d3d35762a79ec5d417ca9eaa55e9184793",
+        "files_discovered": 769,
+        "files_selected": 769,
+        "files_scanned": 769,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-candidate/go-git-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "tailscale",
+      "repository": "tailscale/tailscale",
+      "commit_sha": "16ffe73ef40f0dae02d7085f8eb1d5171d299e85",
+      "scan_order": "RC1_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 99.32,
+        "finding_count": 110,
+        "finding_identity_sha256": "c80ef31558363d2487279614947cd7d151a0156f10f9d7a43d7a39b355d0e805",
+        "files_discovered": 2906,
+        "files_selected": 2906,
+        "files_scanned": 2906,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-rc1/tailscale-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 12.76,
+        "finding_count": 110,
+        "finding_identity_sha256": "c80ef31558363d2487279614947cd7d151a0156f10f9d7a43d7a39b355d0e805",
+        "files_discovered": 2906,
+        "files_selected": 2906,
+        "files_scanned": 2906,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-candidate/tailscale-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "python-poetry",
+      "repository": "python-poetry/poetry",
+      "commit_sha": "3cc663a738522c90dc2b50fcadc74e39ada4b73a",
+      "scan_order": "RC1_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 18.77,
+        "finding_count": 1,
+        "finding_identity_sha256": "8125c6450fd03a46e931bb52d2d77de2f39934286510020948d7edaf8a749be4",
+        "files_discovered": 686,
+        "files_selected": 686,
+        "files_scanned": 686,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-rc1/python-poetry-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 3.5,
+        "finding_count": 1,
+        "finding_identity_sha256": "8125c6450fd03a46e931bb52d2d77de2f39934286510020948d7edaf8a749be4",
+        "files_discovered": 686,
+        "files_selected": 686,
+        "files_scanned": 686,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-candidate/python-poetry-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "gimli",
+      "repository": "gimli-rs/gimli",
+      "commit_sha": "0d67cb1fd2fa15cbbbb0bb285e00bae5bcc11029",
+      "scan_order": "RC1_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 3.74,
+        "finding_count": 2,
+        "finding_identity_sha256": "1d72765e98aff24bfa1a3188c5737122f25ff1f2dd57ddb0a18d204cd61aa3b3",
+        "files_discovered": 75,
+        "files_selected": 75,
+        "files_scanned": 75,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-rc1/gimli-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 0.57,
+        "finding_count": 2,
+        "finding_identity_sha256": "1d72765e98aff24bfa1a3188c5737122f25ff1f2dd57ddb0a18d204cd61aa3b3",
+        "files_discovered": 75,
+        "files_selected": 75,
+        "files_scanned": 75,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-rc1-first-candidate/gimli-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "tauri",
+      "repository": "tauri-apps/tauri",
+      "commit_sha": "5608130cd67bc0fc6d890045f4fba76f700ed8cf",
+      "scan_order": "CANDIDATE_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 4.42,
+        "finding_count": 11,
+        "finding_identity_sha256": "a18dd324d677e1a8d20dc57f4f5fd2dff82499821f84f4b2cf5a2be44a39742b",
+        "files_discovered": 716,
+        "files_selected": 716,
+        "files_scanned": 716,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-rc1/tauri-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 27.45,
+        "finding_count": 11,
+        "finding_identity_sha256": "a18dd324d677e1a8d20dc57f4f5fd2dff82499821f84f4b2cf5a2be44a39742b",
+        "files_discovered": 716,
+        "files_selected": 716,
+        "files_scanned": 716,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-candidate/tauri-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "grpc-go",
+      "repository": "grpc/grpc-go",
+      "commit_sha": "b78156ea35afe68ada1ef1600e8cd813ac23a45d",
+      "scan_order": "CANDIDATE_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 7.58,
+        "finding_count": 49,
+        "finding_identity_sha256": "947672c055b3c66d877cd542779ec10099ad1fe4a6e34d99ec49550df7977fd5",
+        "files_discovered": 1265,
+        "files_selected": 1265,
+        "files_scanned": 1265,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-rc1/grpc-go-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 44.7,
+        "finding_count": 49,
+        "finding_identity_sha256": "947672c055b3c66d877cd542779ec10099ad1fe4a6e34d99ec49550df7977fd5",
+        "files_discovered": 1265,
+        "files_selected": 1265,
+        "files_scanned": 1265,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-candidate/grpc-go-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "golang-tools",
+      "repository": "golang/tools",
+      "commit_sha": "9aeae957707f671b86bce89f2145022583fc6202",
+      "scan_order": "CANDIDATE_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 9.75,
+        "finding_count": 107,
+        "finding_identity_sha256": "a42be0159d976593aa668feee04eb0e77bacefde9ec412e181977836b4b2c1b8",
+        "files_discovered": 2001,
+        "files_selected": 2001,
+        "files_scanned": 2001,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-rc1/golang-tools-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 75.9,
+        "finding_count": 107,
+        "finding_identity_sha256": "a42be0159d976593aa668feee04eb0e77bacefde9ec412e181977836b4b2c1b8",
+        "files_discovered": 2001,
+        "files_selected": 2001,
+        "files_scanned": 2001,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-candidate/golang-tools-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "scikit-learn",
+      "repository": "scikit-learn/scikit-learn",
+      "commit_sha": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "scan_order": "CANDIDATE_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 5.37,
+        "finding_count": 4,
+        "finding_identity_sha256": "934413aa6a45c5aa508102f3504976a78984be0b91701865b04df02dc4a070ef",
+        "files_discovered": 1149,
+        "files_selected": 1149,
+        "files_scanned": 1149,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-rc1/scikit-learn-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 36.38,
+        "finding_count": 4,
+        "finding_identity_sha256": "934413aa6a45c5aa508102f3504976a78984be0b91701865b04df02dc4a070ef",
+        "files_discovered": 1149,
+        "files_selected": 1149,
+        "files_scanned": 1149,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-candidate/scikit-learn-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    },
+    {
+      "id": "flatbuffers",
+      "repository": "google/flatbuffers",
+      "commit_sha": "5eb190f00005b8dd1aa4f7ab2db9f01a39e3c76d",
+      "scan_order": "CANDIDATE_FIRST",
+      "rc1": {
+        "status": "COMPLETED",
+        "runtime_seconds": 6.68,
+        "finding_count": 3,
+        "finding_identity_sha256": "0c36caf15797e77cc89d23cb565c6eefb82bc0b8df23597b9da896c738a9932d",
+        "files_discovered": 1358,
+        "files_selected": 1358,
+        "files_scanned": 1358,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-rc1/flatbuffers-attempt-01"
+      },
+      "candidate": {
+        "status": "COMPLETED",
+        "runtime_seconds": 45.25,
+        "finding_count": 3,
+        "finding_identity_sha256": "0c36caf15797e77cc89d23cb565c6eefb82bc0b8df23597b9da896c738a9932d",
+        "files_discovered": 1358,
+        "files_selected": 1358,
+        "files_scanned": 1358,
+        "files_skipped": 0,
+        "limits_reached": [],
+        "report_validity": {
+          "json_parses": true,
+          "json_schema_valid": true,
+          "sarif_parses": true,
+          "sarif_structure_valid": true,
+          "text_valid": true,
+          "provenance_parses": true,
+          "schema_error_count": 0,
+          "schema_error_paths": []
+        },
+        "output_directory": "reports/cohort-120-order-candidate-first-candidate/flatbuffers-attempt-01"
+      },
+      "finding_delta": {
+        "added_ids": [],
+        "removed_ids": [],
+        "changed_ids": [],
+        "exact_full_object_match": true
+      },
+      "classification": "NO_DIFFERENCE"
+    }
+  ],
+  "aggregate_delta": {
+    "added_findings": 0,
+    "removed_findings": 0,
+    "changed_common_objects": 0,
+    "exact_full_finding_object_pairs": 10,
+    "identical_coverage_pairs": 10,
+    "candidate_and_rc1_findings": 301
+  },
+  "limitations": [
+    "Public cohort findings remain unadjudicated.",
+    "One host only was used, so runtime numbers are observational and not portable.",
+    "No field precision or recall claim is supported."
+  ]
+}

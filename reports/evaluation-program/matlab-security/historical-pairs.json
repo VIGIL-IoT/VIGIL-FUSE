@@ -1,0 +1,30 @@
+{
+  "accepted_pair_count": 0,
+  "accepted_pairs": [],
+  "conclusion": "No high-quality historical MATLAB vulnerability/fix pair was identified in this focused search. This is a search result, not evidence that no such pairs exist. No ground truth was manufactured.",
+  "references": [
+    {
+      "assessment": "Confirms system executes an operating-system command. This defines sink semantics but is not a vulnerable/fixed repository pair.",
+      "type": "official MATLAB API documentation",
+      "url": "https://www.mathworks.com/help/matlab/ref/system.html"
+    },
+    {
+      "assessment": "Describes unsafe command-processor calls and shows a C/C++ example. It is not MATLAB ground truth and provides no public repository revision pair.",
+      "type": "official MathWorks Bug Finder documentation",
+      "url": "https://uk.mathworks.com/help/bugfinder/ref/unsafecalltoasystemfunction.html"
+    },
+    {
+      "assessment": "Reports MATLAB .NET ACL interoperability failures and discusses an icacls system call. The issue is not a substantiated security disclosure and lacks an accepted vulnerable/fixed source pair for these FUSE rules, so it was excluded.",
+      "type": "public issue discussion",
+      "url": "https://github.com/matlab/matlab-mcp-server/issues/73"
+    }
+  ],
+  "research_date": "2026-12-02",
+  "schema_version": "1.0",
+  "scope": "Passive search for credible public MATLAB vulnerable/fixed source revision pairs mapped to implemented FUSE rules. No repositories or code were executed.",
+  "searches": [
+    "MATLAB .m command injection security fix commit",
+    "MATLAB toolbox CVE command injection GitHub fix",
+    "public MATLAB system or dynamic-eval vulnerability and fixed revision"
+  ]
+}

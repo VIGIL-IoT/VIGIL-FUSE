@@ -647,6 +647,8 @@ def render_coverage_matrix(registry_value: object) -> str:
             "",
             "Optional analyzer absence, partial analysis, unsupported input, and no finding remain distinct states.",
             "",
+            "Parser coverage is reported separately from vulnerability findings. Current shared per-file outcomes cover selected Python AST rules, ESP-IDF YAML lock analysis, RTL analysis, and explicit KiCad XML netlists. C/C++ Clang observations retain their own analyzer status; Dockerfile and GitHub Actions checks are bounded line recognizers, not full parsers. See [parser resilience](parser-resilience.md) for the supported and strict-only boundaries.",
+            "",
         ]
     )
     return "\n".join(lines)

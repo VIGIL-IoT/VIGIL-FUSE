@@ -1,5 +1,23 @@
 {
-  "abstained_case_ids": [],
+  "abstained_case_ids": [
+    "matlab_command_shadowed_callable_abstains",
+    "matlab_command_control_flow_abstains",
+    "matlab_command_anonymous_dynamic_return_abstains",
+    "matlab_eval_anonymous_dynamic_return_abstains",
+    "matlab_eval_shadowed_callable_abstains",
+    "matlab_command_unknown_callback_return_abstains",
+    "matlab_command_caller_callback_return_abstains",
+    "matlab_eval_caller_callback_return_abstains",
+    "matlab_command_interprocedural_return_abstains",
+    "matlab_eval_interprocedural_return_abstains",
+    "matlab_command_unknown_external_return_abstains",
+    "matlab_eval_unknown_external_return_abstains",
+    "matlab_command_shadowed_sink_return_abstains",
+    "matlab_eval_shadowed_sink_return_abstains",
+    "matlab_command_shadowed_sink_parameter_abstains",
+    "matlab_eval_shadowed_sink_parameter_abstains",
+    "matlab_command_contextual_callback_abstains"
+  ],
   "cases": [
     {
       "case_id": "credential_signal_positive",
@@ -751,6 +769,1195 @@
       "observed_rule_ids": [],
       "observed_signal": "no_finding",
       "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_input_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_getenv_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_constant_negative",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_fixed_variable_negative",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB fixed-variable fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_allowlist_negative",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_shadowed_callable_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_evalin_input_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_constant_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_fixed_variable_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB fixed-variable fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_string_negative",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_unix_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_dos_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_long_alias_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_malformed_partial",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_control_flow_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_direct_input_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_parameter_context_partial",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB parameter-flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_member_method_context_partial",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB member-method fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_unresolved_context_partial",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unresolved-value fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_parameter_context",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_member_method_context_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB member-method fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_unresolved_context_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "no_finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unresolved-value fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_malformed_partial",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB flow fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_anonymous_input_return_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB anonymous-return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_anonymous_capture_return_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB captured-return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_anonymous_input_return_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB anonymous-return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_anonymous_capture_return_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB captured-return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_anonymous_dynamic_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unsupported-dispatch fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_anonymous_dynamic_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unsupported-dispatch fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_named_input_handle_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-source-handle fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_named_getenv_handle_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-source-handle fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_named_input_handle_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-source-handle fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_command_named_system_handle_positive",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-001": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-sink-handle fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-001"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_named_eval_handle_positive",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "expected_signal": "finding",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {
+        "FUSE-MAT-002": 1
+      },
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB named-sink-handle fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [
+        "FUSE-MAT-002"
+      ],
+      "observed_signal": "finding",
+      "outcome": "pass"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_callable_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-callable fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_unknown_callback_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unknown-callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_caller_callback_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB caller-supplied callback return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_caller_callback_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB caller-supplied callback return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_interprocedural_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB interprocedural return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_interprocedural_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB interprocedural return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_unknown_external_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unknown external return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_unknown_external_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB unknown external return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_shadowed_sink_return_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-sink return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_sink_return_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB shadowed-sink return fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_shadowed_sink_parameter_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_eval_shadowed_sink_parameter_abstains",
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-002": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
+    },
+    {
+      "case_id": "matlab_command_contextual_callback_abstains",
+      "coverage_id": "matlab_command_injection",
+      "coverage_status": "PARTIAL",
+      "detector_rule_versions": {
+        "FUSE-MAT-001": "1.0.0"
+      },
+      "expected_applicability": "unknown",
+      "expected_rule_ids": [],
+      "expected_signal": "unknown",
+      "expected_vulnerability_interpretation": "UNKNOWN",
+      "findings_by_rule": {},
+      "ground_truth_confidence": "high",
+      "ground_truth_provenance": "controlled synthetic MATLAB callback fixture",
+      "limitations": [
+        "Controlled source fixture evaluated against native deterministic rules only.",
+        "A finding is a static signal and does not establish exploitability or deployment."
+      ],
+      "maturity_level": 1,
+      "observed_rule_ids": [],
+      "observed_signal": "no_finding",
+      "outcome": "abstained"
     }
   ],
   "classes": [
@@ -1023,6 +2230,24 @@
       "maturity_level": 0,
       "passed": 0,
       "status": "REQUIRES_RUNTIME_EVIDENCE"
+    },
+    {
+      "abstained": 10,
+      "case_count": 27,
+      "coverage_id": "matlab_command_injection",
+      "failed": 0,
+      "maturity_level": 1,
+      "passed": 17,
+      "status": "PARTIAL"
+    },
+    {
+      "abstained": 7,
+      "case_count": 20,
+      "coverage_id": "matlab_dynamic_code_evaluation",
+      "failed": 0,
+      "maturity_level": 1,
+      "passed": 13,
+      "status": "PARTIAL"
     }
   ],
   "comparison": {
@@ -1037,7 +2262,7 @@
     "nvidia_style_synthetic_host_test_literal"
   ],
   "dataset_id": "fuse-controlled-coverage-v1",
-  "dataset_sha256": "ebea455b9e8c3465fec51bba68fc1f4e4dd48cf171a37f4b5abb9f953de06e8d",
+  "dataset_sha256": "5d56afdf85136abefd533f08023fc75eda5ec76ccb9224985afc1ca063718023",
   "evaluation_scope": "native deterministic rules over bounded controlled source fixtures only",
   "false_negative_case_ids": [],
   "false_positive_case_ids": [],
@@ -1052,11 +2277,60 @@
     "python_dynamic_eval_negative",
     "sql_injection_python_dynamic_query_positive",
     "sql_injection_python_parameterized_negative",
-    "sql_injection_c_known_gap"
+    "sql_injection_c_known_gap",
+    "matlab_command_input_positive",
+    "matlab_command_getenv_positive",
+    "matlab_command_constant_negative",
+    "matlab_command_fixed_variable_negative",
+    "matlab_command_allowlist_negative",
+    "matlab_command_shadowed_callable_abstains",
+    "matlab_evalin_input_positive",
+    "matlab_eval_constant_negative",
+    "matlab_eval_fixed_variable_negative",
+    "matlab_eval_string_negative",
+    "matlab_command_unix_positive",
+    "matlab_command_dos_positive",
+    "matlab_command_long_alias_positive",
+    "matlab_command_malformed_partial",
+    "matlab_command_control_flow_abstains",
+    "matlab_eval_direct_input_positive",
+    "matlab_command_parameter_context_partial",
+    "matlab_command_member_method_context_partial",
+    "matlab_command_unresolved_context_partial",
+    "matlab_eval_parameter_context",
+    "matlab_eval_member_method_context_partial",
+    "matlab_eval_unresolved_context_partial",
+    "matlab_eval_malformed_partial",
+    "matlab_command_anonymous_input_return_positive",
+    "matlab_command_anonymous_capture_return_positive",
+    "matlab_eval_anonymous_input_return_positive",
+    "matlab_eval_anonymous_capture_return_positive",
+    "matlab_command_anonymous_dynamic_return_abstains",
+    "matlab_eval_anonymous_dynamic_return_abstains",
+    "matlab_command_named_input_handle_positive",
+    "matlab_command_named_getenv_handle_positive",
+    "matlab_eval_named_input_handle_positive",
+    "matlab_command_named_system_handle_positive",
+    "matlab_eval_named_eval_handle_positive",
+    "matlab_eval_shadowed_callable_abstains",
+    "matlab_command_unknown_callback_return_abstains",
+    "matlab_command_caller_callback_return_abstains",
+    "matlab_eval_caller_callback_return_abstains",
+    "matlab_command_interprocedural_return_abstains",
+    "matlab_eval_interprocedural_return_abstains",
+    "matlab_command_unknown_external_return_abstains",
+    "matlab_eval_unknown_external_return_abstains",
+    "matlab_command_shadowed_sink_return_abstains",
+    "matlab_eval_shadowed_sink_return_abstains",
+    "matlab_command_shadowed_sink_parameter_abstains",
+    "matlab_eval_shadowed_sink_parameter_abstains",
+    "matlab_command_contextual_callback_abstains"
   ],
   "registry_schema": "security_coverage_registry_v1",
-  "registry_sha256": "bd39c52900a77d69cd916e2021016a7712f5bca12e925696338b79800236154a",
+  "registry_sha256": "d6ec4d471a3b1debd545a199c14ce9bd5f69f7f5e97c2dbb224bd7e60eb91bcf",
   "rule_versions": {
+    "FUSE-MAT-001": "1.0.0",
+    "FUSE-MAT-002": "1.0.0",
     "FUSE-SW001": "1.0.0",
     "FUSE-SW002": "1.0.0",
     "FUSE-SW003": "1.1.0",
@@ -1072,19 +2346,19 @@
   },
   "schema_version": "security_coverage_report_v1",
   "summary": {
-    "abstentions": 0,
-    "case_count": 29,
+    "abstentions": 17,
+    "case_count": 76,
     "failed": 0,
     "false_negatives": 0,
     "false_positives": 0,
     "not_analyzed_cases": 0,
-    "partial_cases": 9,
-    "passed": 28,
+    "partial_cases": 56,
+    "passed": 58,
     "unsupported_cases": 1
   },
   "tool": {
     "name": "FUSE security coverage evaluator",
-    "version": "0.6.0rc1"
+    "version": "0.6.0"
   },
   "unsupported_case_ids": [
     "sql_injection_c_known_gap"

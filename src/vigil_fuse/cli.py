@@ -320,6 +320,27 @@ def _parser() -> argparse.ArgumentParser:
     applicability_analyze.add_argument(
         "--output", type=Path, help="write applicability JSON to this path instead of stdout"
     )
+    rules_parser = commands.add_parser(
+        "rules", help="list, validate, and test declarative rule packs"
+    )
+    rules_commands = rules_parser.add_subparsers(dest="rules_action", required=True)
+    rules_list = rules_commands.add_parser("list", help="list bundled declarative rule packs")
+    rules_list.add_argument(
+        "--format", choices=("text", "json"), default="text", help="output format"
+    )
+    rules_validate = rules_commands.add_parser("validate", help="validate a rule pack")
+    rules_validate.add_argument("pack", help="TOML pack path or builtin:<catalog-id>")
+    rules_validate.add_argument(
+        "--format", choices=("text", "json"), default="text", help="output format"
+    )
+    rules_test = rules_commands.add_parser("test", help="run a pack's bounded fixture suite")
+    rules_test.add_argument("pack", help="TOML pack path or builtin:<catalog-id>")
+    rules_test.add_argument(
+        "--fixtures", type=Path, help="fixture directory containing manifest.toml"
+    )
+    rules_test.add_argument(
+        "--format", choices=("text", "json"), default="text", help="output format"
+    )
     scan_parser = commands.add_parser(
         "scan", help="analyze a project, SBOM, or supported firmware input"
     )
@@ -334,6 +355,12 @@ def _parser() -> argparse.ArgumentParser:
     scan_parser.add_argument(
         "--target-label",
         help="shareable report and baseline identity, such as organization/repository; local paths stay private",
+    )
+    scan_parser.add_argument(
+        "--rule-pack",
+        action="append",
+        default=[],
+        help="load a TOML rule pack or builtin:<catalog-id> (repeatable)",
     )
     scan_parser.add_argument(
         "--build-dir",
@@ -1012,7 +1039,6 @@ def _scan_plan(
         target,
         max_paths=max_discovered_paths,
         max_directories=max_discovered_directories,
-        budget_seconds=min(float(max_scan_seconds), 2.0),
     )
     selected_build_dir = None
     if build_dir is not None:
@@ -1507,14 +1533,21 @@ def _scan_plan(
                 "path": platformio_inventory.path,
                 "default_environments": list(platformio_inventory.default_environments),
                 "selected_environments": list(platformio_inventory.selected_environments),
+                "selection_source": platformio_inventory.selection_source,
                 "environment_count": len(platformio_inventory.environments),
             },
             "compilation_database": {
                 "status": compilation_database.status,
                 "path": compilation_database.path,
+                "context_id": compilation_database.context_id,
+                "selection_source": compilation_database.selection_source,
+                "path_case_sensitive": compilation_database.path_case_sensitive,
                 "entry_count": compilation_database.entry_count,
                 "unique_translation_units": compilation_database.unique_translation_units,
                 "compiler_families": compilation_database.compiler_families,
+                "source_membership_complete": compilation_database.source_membership_complete,
+                "source_count": len(compilation_database.sources),
+                "omitted_source_count": compilation_database.omitted_source_count,
             },
         },
         "discovery_preview": discovery_preview,
@@ -2288,6 +2321,14 @@ def main(
         except (OSError, ValueError) as error:
             _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
             return 2
+    if args.command == "rules":
+        try:
+            from .rule_packs.commands import run_rules_command
+
+            return run_rules_command(args)
+        except (OSError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
     event_tracker: ScanEventTracker | None = None
     try:
         config_path = args.config.expanduser() if args.config else None
@@ -2618,6 +2659,7 @@ def main(
             include=include,
             exclude=exclude,
             disabled_rules=disabled_rules,
+            rule_packs=tuple(args.rule_pack),
             max_file_bytes=max_file_bytes,
             max_firmware_bytes=max_firmware_bytes,
             max_discovered_paths=max_discovered_paths,

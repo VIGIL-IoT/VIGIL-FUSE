@@ -1,6 +1,6 @@
 # Installation and setup
 
-FUSE requires Python 3.11 or newer. The core Python package has no runtime dependencies. Optional analysis tools remain separate executables and are only used when requested.
+FUSE requires Python 3.11 or newer. The base package has no runtime dependencies. Install the optional `matlab` extra for Tree-sitter and its MATLAB grammar. MATLAB itself and optional external analysis tools remain separate and are not launched unless configured for a scan.
 
 ## Install the current source
 
@@ -12,31 +12,27 @@ vigil-fuse --version
 vigil-fuse doctor
 ~~~
 
+To enable source-only MATLAB parsing from this checkout, run `python -m pip install ".[matlab]"`.
+
+The published PyPI `0.6.0` package does not include this development feature; it remains unchanged.
+
 For development, include the test, documentation, and interactive terminal tools:
 
 ~~~powershell
-python -m pip install -e ".[dev,cliui]"
+python -m pip install -e ".[dev,cliui,matlab]"
 ~~~
 
-The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing. It is not required for core scanning. The research extra is for optional Python analysis scripts and does not enable R or Julia.
+The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing. The research extra is for optional Python analysis scripts and does not enable R or Julia.
 
 ## Published package status
 
-The latest stable package is version 0.5.0:
+The stable package is version 0.6.0:
 
 ~~~powershell
-python -m pip install vigil-fuse==0.5.0
+python -m pip install vigil-fuse==0.6.0
 ~~~
 
 To install the latest release instead, use `python -m pip install vigil-fuse`.
-
-The source checkout is preparing the `0.6.0rc1` release candidate. If that prerelease is available on PyPI and you explicitly want to evaluate it, install it with:
-
-~~~powershell
-python -m pip install --pre vigil-fuse==0.6.0rc1
-~~~
-
-The prerelease does not replace the stable 0.5.0 package.
 
 ## Interactive terminal
 
@@ -57,7 +53,7 @@ Setup does not download models, weights, GPU components, or toolchains. A missin
 
 ## Optional Clang adapter
 
-The Clang LibTooling analyzer is a separate native executable. LLVM is not a Python package dependency. Build it using the [native instructions](../native/clang-analyzer/README.md), then follow the [semantic evidence guide](cpp-semantic-analysis.md). Its observations do not create security findings automatically. Host execution is not an OS sandbox; use an isolated environment for untrusted source.
+The Clang LibTooling analyzer is a separate native executable. LLVM is not a Python package dependency. Build it using the [native instructions](../native/clang-analyzer/README.md), then follow the [semantic evidence guide](cpp-semantic-analysis.md). It creates a candidate only for exact direct calls named `gets`; other observations remain evidence. Host execution is not an OS sandbox; use an isolated environment for untrusted source.
 
 ## Package verification
 
