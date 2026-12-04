@@ -45,7 +45,7 @@ def test_only_the_protected_publish_job_receives_oidc_permission() -> None:
     steps = publish["steps"]
     actions = [step["uses"] for step in steps if "uses" in step]
     assert actions == [
-        "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c",
+        "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
         "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086",
     ]
     assert all("actions/checkout" not in action for action in actions)
