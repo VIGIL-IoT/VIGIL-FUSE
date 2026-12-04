@@ -5,6 +5,7 @@ import json
 import pytest
 
 from scripts.compare_independent_reviews import compare_reviews
+from scripts import compare_independent_reviews
 
 
 FIELDS = [
@@ -234,6 +235,56 @@ def test_oversized_csv_header_is_controlled_input_error_before_output(tmp_path):
         assert not output.exists()
     finally:
         csv.field_size_limit(previous_field_limit)
+
+
+@pytest.mark.parametrize(
+    "form_text",
+    [
+        ",".join([*FIELDS, "extra"]) + "\n",
+        ",".join(FIELDS) + "\n" + ",".join([*(["value"] * len(FIELDS)), "extra"]) + "\n",
+    ],
+    ids=["wide-header", "wide-row"],
+)
+def test_wide_csv_record_is_rejected_before_dictreader_materializes_fields(
+    tmp_path, monkeypatch, form_text
+):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    _write_form(reviewer_b, "reviewer-b")
+    reviewer_a.write_text(form_text, encoding="utf-8")
+    output = tmp_path / "comparison"
+
+    def fail_if_dictreader_is_reached(*args, **kwargs):
+        pytest.fail("DictReader materialized fields before the column-count rejection")
+
+    monkeypatch.setattr(
+        compare_independent_reviews.csv, "DictReader", fail_if_dictreader_is_reached
+    )
+
+    with pytest.raises(ValueError, match="Reviewer A form record exceeds the 8-column limit"):
+        compare_reviews(cases, reviewer_a, reviewer_b, output)
+
+    assert not output.exists()
+
+
+def test_csv_column_preflight_accepts_quoted_commas_quotes_and_newlines(tmp_path):
+    cases = tmp_path / "cases.json"
+    reviewer_a = tmp_path / "reviewer-a.csv"
+    reviewer_b = tmp_path / "reviewer-b.csv"
+    _write_cases(cases)
+    changes = {
+        ("case-a", "FUSE001"): {
+            "reason": 'A quoted, comma field with "escaped quotes" and\na second line.'
+        }
+    }
+    _write_form(reviewer_a, "reviewer-a", changes)
+    _write_form(reviewer_b, "reviewer-b")
+
+    summary = compare_reviews(cases, reviewer_a, reviewer_b, tmp_path / "comparison")
+
+    assert summary["expected_pairs"] == len(EXPECTED_KEYS)
 
 
 def test_deeply_nested_cases_json_is_reported_as_invalid_input(tmp_path):

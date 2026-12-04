@@ -117,6 +117,41 @@ def _normalized(value: str) -> str:
     return " ".join(value.casefold().split())
 
 
+def _reject_wide_csv_records(text: str, role: str) -> None:
+    """Reject records with too many fields before csv materializes their columns."""
+    max_columns = len(REVIEW_FIELDS)
+    field_count = 1
+    at_field_start = True
+    in_quotes = False
+    index = 0
+
+    while index < len(text):
+        char = text[index]
+        if in_quotes:
+            if char == '"':
+                if index + 1 < len(text) and text[index + 1] == '"':
+                    index += 2
+                    continue
+                in_quotes = False
+            index += 1
+            continue
+
+        if char == ",":
+            field_count += 1
+            if field_count > max_columns:
+                raise ValueError(f"{role} form record exceeds the {max_columns}-column limit")
+            at_field_start = True
+        elif char in "\r\n":
+            field_count = 1
+            at_field_start = True
+        elif char == '"' and at_field_start:
+            in_quotes = True
+            at_field_start = False
+        else:
+            at_field_start = False
+        index += 1
+
+
 def _read_form(
     path: Path, expected: set[tuple[str, str]], role: str
 ) -> tuple[dict[tuple[str, str], dict[str, str]], str, str]:
@@ -125,6 +160,8 @@ def _read_form(
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as error:
         raise ValueError(f"Cannot read {role} form as UTF-8: {path}") from error
+
+    _reject_wide_csv_records(text, role)
 
     rows: dict[tuple[str, str], dict[str, str]] = {}
     reviewer_ids: set[str] = set()
