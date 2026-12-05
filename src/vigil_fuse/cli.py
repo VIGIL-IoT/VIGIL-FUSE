@@ -43,6 +43,8 @@ from .dependency_analyzers import read_sbom_components
 from .baseline import create_baseline, diff_baseline, suppress_finding, unsuppress_finding
 from .build_context import inspect_compilation_database, inspect_platformio
 from .config import ScanConfig, load_config
+from .crypto_cli import register_commands as register_crypto_commands
+from .crypto_cli import run_command as run_crypto_command
 from .component_graph import build_component_graph
 from .analysis_router import plan_analysis
 from .repo_dna import inspect_repository
@@ -202,6 +204,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"FUSE {__version__}")
     commands = parser.add_subparsers(dest="command")
     register_frontier_commands(commands)
+    register_crypto_commands(commands)
     commands.add_parser("welcome", help="show the FUSE first-run welcome again")
     inspect_parser = commands.add_parser("inspect", help="inspect repository characteristics")
     inspect_parser.add_argument("target", type=Path)
@@ -2344,6 +2347,12 @@ def main(
         return 0
     if args.command in {"digital-twin", "flight-bus", "seu", "physical-reachability"}:
         return run_frontier_command(args)
+    if args.command == "crypto":
+        try:
+            return run_crypto_command(args)
+        except (OSError, RuntimeError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
     if args.command == "inspect":
         try:
             dna = inspect_repository(args.target)
