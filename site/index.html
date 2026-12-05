@@ -1,457 +1,355 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d1111">
-    <meta name="description" content="FUSE is a VIGIL Project for CLI-first embedded security inspection. Scan source, configuration and firmware artifacts with evidence-led findings.">
-    <meta name="author" content="Shantanu">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="FUSE - Firmware &amp; Unified Security Engine">
-    <meta property="og:description" content="Inspect embedded projects with evidence-led security findings from a CLI-first VIGIL Project.">
-    <title>FUSE - Firmware &amp; Unified Security Engine</title>
-    <link rel="icon" href="assets/fuse-mark.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-      (() => {
-        try {
-          document.documentElement.dataset.theme = localStorage.getItem("vigil-fuse-theme") === "light" ? "light" : "dark";
-        } catch {
-          document.documentElement.dataset.theme = "dark";
-        }
-      })();
-    </script>
-    <link rel="stylesheet" href="styles.css?v=20261112-pypi-install">
-    <script src="script.js" defer></script>
+    <meta name="theme-color" content="#111413">
+    <meta name="description" content="FUSE is a local security inspection engine for embedded software and firmware. Review evidence, scan coverage, and limits in context.">
+    <link rel="icon" type="image/svg+xml" href="./assets/fuse-mark.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <title>FUSE | Evidence, kept in context</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="brand-cluster">
-        <a class="brand-lockup" href="#top" aria-label="FUSE, Firmware and Unified Security Engine, a VIGIL Project">
-          <img class="brand-mark" src="assets/fuse-mark.svg" alt="">
-          <span class="brand-copy">
-            <span class="brand-name">FUSE</span>
-            <span class="brand-subtitle">Firmware &amp; Unified Security Engine</span>
-          </span>
+      <div class="header-inner page-wrap">
+        <a class="brand" href="#top" aria-label="FUSE home">
+          <img src="./assets/fuse-mark.svg" alt="" width="34" height="34">
+          <span class="brand-word">FUSE</span>
+          <span class="brand-byline">A VIGIL project</span>
         </a>
-        <p class="project-tag">A <a class="vigil-link" href="https://github.com/VIGIL-IoT">VIGIL</a> Project</p>
-      </div>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#workflow">Workflow</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#rules">Rules</a>
-        <a href="#results">Results</a>
-        <a href="#coverage">Coverage</a>
-        <a href="#research">Project scope</a>
-      </nav>
-      <div class="header-controls">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light mode" aria-pressed="true" title="Toggle light mode">
-        <svg class="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path class="icon-moon" d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path>
-          <circle class="icon-sun" cx="12" cy="12" r="4"></circle>
-          <path class="icon-sun" d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07-7.07-1.42 1.42M6.35 17.65l-1.42 1.42m14.14 0-1.42-1.42M6.35 6.35 4.93 4.93"></path>
-        </svg>
-        <span class="theme-toggle-label">Light mode</span>
-      </button>
-      <a class="header-action" href="#install">Get FUSE <span aria-hidden="true">↗</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#method">Method</a>
+          <a href="#finding">Finding</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#workflow">Workflow</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+            <span class="theme-toggle-label">Light</span>
+          </button>
+          <a class="header-cta" href="#install">Get FUSE <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero page-wrap" id="top" aria-labelledby="hero-title">
+      <section class="hero page-wrap" id="top" aria-labelledby="hero-title" data-story-step="0">
         <div class="hero-copy">
-          <h1 id="hero-title">Inspect before<br><span class="hero-final-line"><span class="hero-selection-track"><span class="hero-select-word">firmware</span><span class="hero-type-caret" aria-hidden="true"></span></span> ships.</span></h1>
-          <p class="hero-intro">FUSE is a CLI-first security inspection engine for embedded projects. It reports source and configuration signals with evidence, separate severity and confidence, and a next step.</p>
+          <p class="eyebrow"><span class="signal-mark" aria-hidden="true"></span> Local security analysis <span class="eyebrow-rule"></span> FUSE 0.6.0</p>
+          <h1 id="hero-title">Evidence,<br><span>kept in</span><br><em>context.</em></h1>
+          <p class="hero-intro">FUSE inspects embedded software and firmware inputs on your machine. It reports what matched, what was analyzed, and where the evidence still leaves a question open.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#install">Run a first scan <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#rules">See the current rules</a>
+            <a class="button button-primary" href="#install">Run a first scan <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#finding">Read a finding <span aria-hidden="true">↘</span></a>
           </div>
-          <p class="hero-note">
-            <span class="hero-note-item">Python 3.11+</span>
-            <span class="hero-note-item"><span class="hero-note-separator" aria-hidden="true">·</span> no runtime dependencies</span>
-            <span class="hero-note-item"><span class="hero-note-separator" aria-hidden="true">·</span> local reports</span>
-          </p>
+          <p class="hero-meta"><span>Python 3.11+</span><span>Report schema 1.18</span><span>No core runtime dependencies</span></p>
         </div>
-        <div class="hero-stage reveal" role="group" aria-label="Interactive FUSE finding example">
-          <article class="finding-demo" data-ui="finding-record" aria-labelledby="demo-title" aria-live="polite" aria-atomic="true">
-            <div class="demo-topline">
-              <span class="demo-product">FUSE finding</span>
-              <span class="demo-fixture">Vulnerable test fixture</span>
+
+        <div class="hero-visual" data-hero-scene>
+          <div class="scene-fallback" data-scene-fallback aria-hidden="true">
+            <svg viewBox="0 0 740 620" role="presentation" focusable="false">
+              <defs>
+                <pattern id="field-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M26 0H0V26" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1" />
+                </pattern>
+              </defs>
+              <path class="fallback-grid" d="M76 65h588v472H76z" />
+              <path class="fallback-layer" d="m182 135 340-42 120 66-340 43z" />
+              <path class="fallback-layer" d="m164 226 340-42 120 66-340 43z" />
+              <path class="fallback-layer" d="m146 317 340-42 120 66-340 43z" />
+              <path class="fallback-layer" d="m128 408 340-42 120 66-340 43z" />
+              <path class="fallback-link" d="m235 155 104 82 96-75 99 83-97 75-104-83-97 75 104 82 98-75 98 82" />
+              <circle class="fallback-node" cx="235" cy="155" r="7" />
+              <circle class="fallback-node" cx="339" cy="237" r="7" />
+              <circle class="fallback-node" cx="435" cy="162" r="7" />
+              <circle class="fallback-node fallback-node-hot" cx="534" cy="245" r="8" />
+              <circle class="fallback-node" cx="437" cy="320" r="7" />
+              <circle class="fallback-node" cx="333" cy="237" r="4" />
+              <circle class="fallback-node" cx="236" cy="312" r="7" />
+              <circle class="fallback-node" cx="340" cy="394" r="7" />
+              <circle class="fallback-node fallback-node-hot" cx="536" cy="476" r="8" />
+              <text x="184" y="116">SOURCE</text>
+              <text x="166" y="207">BUILD</text>
+              <text x="148" y="298">FIRMWARE</text>
+              <text x="130" y="389">HARDWARE CONTEXT</text>
+              <text class="fallback-note" x="90" y="510">CONCEPTUAL INPUT LAYERS · SELECTED PER SCAN</text>
+            </svg>
+          </div>
+          <canvas class="hero-canvas" data-scene-canvas aria-hidden="true"></canvas>
+          <div class="scene-caption"><span>Analysis model</span><span>Selected inputs vary by project</span></div>
+        </div>
+        <div class="hero-index" aria-hidden="true"><span>01</span><span class="hero-index-line"></span><span>Inspect</span></div>
+      </section>
+
+      <section class="section section-paper" id="method" aria-labelledby="method-title" data-story-step="1">
+        <div class="page-wrap section-inner">
+          <div class="section-heading split-heading">
+            <p class="section-index">01 / Inputs</p>
+            <div>
+              <h2 id="method-title">One engine.<br><em>Selected evidence.</em></h2>
+              <p class="section-lede">A project scan does not assume that every artifact exists or that every optional tool ran. FUSE records the selected scope and the limits that shaped it.</p>
             </div>
-            <p class="demo-rule" id="demo-rule"><code>FUSE003</code> <span>transport security</span></p>
-            <h2 class="demo-title" id="demo-title">TLS peer verification appears disabled</h2>
-            <code class="demo-location" id="demo-location">tests/fixtures/rules/FUSE003-vulnerable.fixture:1</code>
-            <pre class="evidence-line"><code id="demo-evidence">verify=False</code></pre>
-            <div class="finding-scores" aria-label="Finding rating">
-              <div class="score-item"><span>Severity</span><strong id="demo-severity">High</strong><small>Potential impact</small></div>
-              <div class="score-item"><span>Confidence</span><strong id="demo-confidence">High</strong><small>Evidence strength</small></div>
-            </div>
-            <p class="demo-explanation" id="demo-explanation">An explicit TLS verification bypass appears in the source. FUSE cannot establish whether this code path runs.</p>
-            <p class="demo-remediation"><strong>Next step</strong><span id="demo-remediation">Enable certificate-chain and hostname verification; keep any test override out of release builds.</span></p>
-            <p class="demo-path-note">Example from the rule's vulnerable fixture, not a scan of a connected device.</p>
-            <div class="demo-switches" role="group" aria-label="Choose a tested rule example">
-              <button type="button" class="demo-switch is-selected" aria-pressed="true" data-example="tls">TLS bypass</button>
-              <button type="button" class="demo-switch" aria-pressed="false" data-example="secret">Credential literal</button>
-              <button type="button" class="demo-switch" aria-pressed="false" data-example="boot">ESP-IDF setting</button>
-            </div>
-          </article>
-          <p class="stage-caption">One signal, with its evidence and limits attached.</p>
+          </div>
+
+          <div class="input-ledger" aria-label="Evidence inputs FUSE can inspect">
+            <article class="input-row">
+              <span class="input-code">A / SOURCE</span>
+              <h3>Project files</h3>
+              <p>Selected source and configuration files feed bounded native checks. Unsupported files and skipped inputs remain part of the coverage picture.</p>
+            </article>
+            <article class="input-row">
+              <span class="input-code">B / BUILD</span>
+              <h3>Build context</h3>
+              <p>When a build directory or database is selected, FUSE can read bounded metadata. A path or manifest alone does not prove what shipped.</p>
+            </article>
+            <article class="input-row">
+              <span class="input-code">C / FIRMWARE</span>
+              <h3>Images and binaries</h3>
+              <p>Optional Binwalk signature identification and Ghidra static analysis are explicit. FUSE does not execute or extract the firmware.</p>
+            </article>
+            <article class="input-row">
+              <span class="input-code">D / DEPENDENCIES</span>
+              <h3>SBOM and packages</h3>
+              <p>FUSE can inventory supplied CycloneDX or SPDX data and match package versions to advisories when the requested tools and policy permit.</p>
+            </article>
+            <article class="input-row">
+              <span class="input-code">E / HARDWARE</span>
+              <h3>Explicit design evidence</h3>
+              <p>Hardware files can be inventoried by name. Selected BOMs and KiCad netlists add narrow, experimental observations, not a board security assessment.</p>
+            </article>
+          </div>
+          <p class="section-footnote"><span class="signal-mark" aria-hidden="true"></span> These are optional evidence sources, not a promise that every scan contains every layer.</p>
         </div>
       </section>
 
-      <section class="showcase page-wrap" id="findings" aria-labelledby="findings-title">
-        <div class="section-heading reveal">
-          <h2 id="findings-title">Every finding carries its source context.</h2>
-          <p>FUSE keeps the observed line beside the claim. Severity describes possible impact; confidence describes how strongly the rule's evidence supports the finding.</p>
-        </div>
-        <div class="showcase-bar reveal">
-          <p>FUSE report fragments</p>
-          <div class="carousel-controls">
-            <span class="carousel-hint">Use arrows or swipe</span>
-            <button type="button" class="carousel-button" data-scroll="back" aria-label="Scroll report fragments left">←</button>
-            <button type="button" class="carousel-button" data-scroll="next" aria-label="Scroll report fragments right">→</button>
+      <section class="section section-dark" id="analysis" aria-labelledby="analysis-title" data-story-step="2">
+        <div class="page-wrap section-inner">
+          <div class="section-heading split-heading">
+            <p class="section-index">02 / Analysis</p>
+            <div>
+              <h2 id="analysis-title">A bounded path<br>through the <em>evidence.</em></h2>
+              <p class="section-lede">The scan plan previews selected inputs, stages, limits, and tool availability. The native path stays deterministic. Optional analysis stays opt-in.</p>
+            </div>
           </div>
-        </div>
-        <div class="showcase-track" id="showcase-track" tabindex="0" aria-label="Scrollable FUSE report fragments">
-          <article class="showcase-slide slide-finding reveal">
-            <h3>Location stays specific.</h3>
-            <div class="fragment finding-fragment" data-ui="finding-location">
-              <div class="fragment-heading"><code>FUSE003</code><span>High severity</span></div>
-              <p class="fragment-title">TLS peer verification appears disabled</p>
-              <code class="fragment-path">tests/fixtures/rules/FUSE003-vulnerable.fixture:1</code>
-              <code class="fragment-evidence">verify=False</code>
-              <p class="fragment-note">The source contains a bypass indicator. Execution is not established.</p>
-            </div>
-          </article>
-          <article class="showcase-slide slide-redaction reveal">
-            <h3>Secret-like values are redacted.</h3>
-            <div class="fragment redaction-fragment" data-ui="redacted-evidence">
-              <p class="fragment-label">FUSE001 · vulnerable fixture</p>
-              <pre><code>mqtt_password: <span>"[REDACTED]"</span></code></pre>
-              <div class="redaction-foot"><span>Category</span><strong>Secrets</strong></div>
-              <p class="fragment-note">FUSE cannot determine whether the original value is valid or used.</p>
-            </div>
-          </article>
-          <article class="showcase-slide slide-confidence reveal">
-            <h3>Impact and evidence stay separate.</h3>
-            <div class="fragment confidence-fragment" data-ui="severity-confidence">
-              <div class="axis-row"><code>FUSE001</code><strong>Credential-like literal</strong></div>
-              <div class="axis-value">
-                <div><span>Severity</span><b>Medium</b><small>Potential impact</small></div>
-                <div><span>Confidence</span><b>High</b><small>Evidence strength</small></div>
-              </div>
-              <p class="fragment-note">A strong match does not increase the potential impact rating.</p>
-            </div>
-          </article>
-          <article class="showcase-slide slide-coverage reveal">
-            <h3>Coverage shows what was inspected.</h3>
-            <div class="fragment coverage-fragment" data-ui="coverage-fields">
-              <p class="fragment-label">Recorded for each report</p>
-              <dl>
-                <div><dt><code>rules_available</code></dt><dd>Rule IDs</dd></div>
-                <div><dt><code>rules_enabled</code></dt><dd>Rule IDs</dd></div>
-                <div><dt><code>files_skipped_by_reason</code></dt><dd>Skip reasons</dd></div>
-              </dl>
-              <p class="fragment-note">An empty finding list alone is not proof of full coverage.</p>
-            </div>
-          </article>
-          <article class="showcase-slide slide-output reveal">
-            <h3>Reports land in one folder.</h3>
-            <div class="fragment output-fragment" data-ui="report-files">
-              <p class="fragment-label">.fuse-results/</p>
-              <ul>
-                <li><code>findings.json</code><small>versioned report</small></li>
-                <li><code>findings.txt</code><small>human readable</small></li>
-                <li><code>findings.sarif</code><small>code-scanning format</small></li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        <p class="showcase-note reveal">These examples use FUSE's own vulnerable rule fixtures and report schema. They are not results from a customer or device scan.</p>
-      </section>
 
-      <section class="scan-results page-wrap" id="results" aria-labelledby="results-title">
-        <div class="section-heading reveal">
-          <div>
-            <h2 id="results-title">A first read across embedded projects.</h2>
-          </div>
-          <p id="scan-intro">This pinned source snapshot spans embedded and IoT repositories. Signals are static review leads, not confirmed vulnerabilities.</p>
-        </div>
-        <div class="regression-poc-callout reveal">
-          <p><strong>Pinned repository results / 31 Oct 2026</strong><span>Fourteen repositories across 15 scopes, with separate four-repository validation cohorts.</span></p>
-        </div>
-        <div class="scan-metrics" id="scan-metrics" aria-label="Scan coverage summary"></div>
-        <p class="scan-severity-summary"><strong>Severity labels</strong><span id="scan-severity-counts"></span><small>Severity describes potential impact. Confidence describes evidence strength and is recorded separately.</small></p>
-        <nav class="scan-report-actions" aria-label="Additional scan evidence">
-          <a href="regression/">Review rule regression</a>
-          <a href="fresh-validation/">Review transfer cohort</a>
-          <a href="https://vigil-iot.github.io/VIGIL-FUSE/" target="_blank" rel="noreferrer">Open the 14 November evaluation report ↗</a>
-        </nav>
-        <article class="independent-transfer reveal" aria-labelledby="independent-transfer-title">
-          <div class="independent-transfer-copy">
-            <h3 id="independent-transfer-title">A new four-repository check.</h3>
-            <p>FUSE scanned 3,425 files across littlefs, LVGL, FreeRTOS-Plus-TCP, and ESP-Matter. Sixteen informational GitHub Actions branch-reference signals appeared in LVGL and FreeRTOS-Plus-TCP. LVGL is partial because three selected files exceeded the scan size limit. No native rule signal appeared in these scopes.</p>
-            <a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/reports/repository-scans/independent-2026-11-02/README.md" target="_blank" rel="noreferrer">Read scope, triage, and limits ↗</a>
-          </div>
-          <figure class="independent-transfer-chart">
-            <figcaption>Informational FUSE-GHA-002 matches</figcaption>
-            <picture>
-              <source media="(max-width: 760px)" srcset="assets/independent-transfer-signals-mobile.svg">
-              <img src="assets/independent-transfer-signals.svg" alt="Sixteen informational GitHub Actions branch-reference matches: nine in FreeRTOS-Plus-TCP, seven in LVGL, and none in littlefs or ESP-Matter. These are static review signals, not confirmed vulnerabilities.">
-            </picture>
-          </figure>
-        </article>
-        <article class="independent-transfer release-transfer reveal" aria-labelledby="release-transfer-title">
-          <div class="independent-transfer-copy">
-            <h3 id="release-transfer-title">FUSE 0.3.0 release replay.</h3>
-            <p>FUSE 0.3.0 scanned 4,347 files across ArduPilot, RT-Thread, OpenBMC, and Meshtastic, producing three static signals: two credential-like defaults and one TLS verification bypass. One RT-Thread file exceeded the scan size limit, and Meshtastic's PlatformIO context is partial. Manual review kept all three as review leads, not confirmed vulnerabilities.</p>
-            <a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/reports/repository-scans/release-0.3.0-transfer-2026-11-12/README.md" target="_blank" rel="noreferrer">Read report, source revisions, and limits ↗</a>
-          </div>
-          <figure class="independent-transfer-chart release-transfer-chart">
-            <figcaption>Raw static signals by project</figcaption>
-            <img src="assets/fuse-0.3.0-transfer-signals.svg" alt="Raw FUSE 0.3.0 static signal counts across four pinned embedded project scans. See the linked report for file coverage and interpretation.">
-          </figure>
-        </article>
-        <div class="scan-chart-grid">
-          <figure class="scan-chart-panel scan-chart-wide">
-            <figcaption><span>Repository coverage</span><strong>Raw signals by snapshot</strong></figcaption>
-            <div class="scan-chart" id="repository-chart" aria-label="Raw signals by repository"></div>
-          </figure>
-          <figure class="scan-chart-panel">
-            <figcaption><span>Rule coverage</span><strong>Signals by rule</strong></figcaption>
-            <div class="scan-chart" id="rule-chart" aria-label="Raw signals by rule"></div>
-          </figure>
-        </div>
-        <div class="scan-detail-heading">
-          <div><h3>Explore the scan records.</h3></div>
-          <p>Counts stay grouped by repository. Open a row for scope, rule groups, example locations and report files.</p>
-        </div>
-        <div class="scan-repository-list" id="repository-list" aria-live="polite">
-          <p class="scan-loading">Loading the published scan summary...</p>
-        </div>
-        <p class="scan-caveat">Hardware inventory reports filename matches and categories only. It does not parse schematic or PCB contents or assess hardware security. Scopes differ by project, and IoTGoat includes OpenWrt source also scanned in the OpenWrt snapshot. See the <a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/reports/repository-scans/triage.md" target="_blank" rel="noreferrer">triage notes</a> for reviewed context and known detection limits.</p>
-      </section>
-
-      <section class="support-section page-wrap" id="coverage" aria-labelledby="coverage-title">
-        <div class="section-heading support-heading reveal">
-          <div>
-            <h2 id="coverage-title">What FUSE covers today.</h2>
-          </div>
-          <p>Support labels describe each capability's scope. A scan report records which stages actually ran, what was skipped, and where coverage remains limited.</p>
-        </div>
-        <dl class="support-legend reveal" id="support-legend" aria-label="Meaning of support labels">
-          <div><dt>Basic</dt><dd>Documented checks on selected inputs.</dd></div>
-          <div><dt>Experimental</dt><dd>Opt-in analysis with limited or evolving scope.</dd></div>
-          <div><dt>Detected</dt><dd>FUSE recognizes the artifact but does not assess its security.</dd></div>
-          <div><dt>Planned</dt><dd>No analyzer is available yet.</dd></div>
-        </dl>
-        <div class="support-list" id="support-list" aria-live="polite">
-          <p class="scan-loading">Loading the FUSE capability matrix...</p>
-        </div>
-        <p class="support-note reveal">A support label is not a security rating or compliance result. Read the scan's coverage and limitations before interpreting an empty finding list.</p>
-      </section>
-
-      <section class="workflow page-wrap" id="workflow" aria-labelledby="workflow-title">
-        <div class="section-heading workflow-heading reveal">
-          <h2 id="workflow-title">From project tree to reviewable output.</h2>
-          <p>Install FUSE from PyPI, preview the selected inputs, then write evidence and coverage to a local report folder.</p>
-        </div>
-        <div class="workflow-layout">
-          <ol class="workflow-steps">
-            <li class="workflow-step"><h3>Install once</h3><p>Use pipx for an isolated CLI, or install into a Python 3.11+ virtual environment.</p></li>
-            <li class="workflow-step"><h3>Preview the scope</h3><p>Run <code>--plan</code> to see selected files, stages, limits, and available tools before analysis.</p></li>
-            <li class="workflow-step"><h3>Review each signal</h3><p>Check its file, evidence, explanation, potential impact, confidence, and remediation.</p></li>
-            <li class="workflow-step"><h3>Keep the reports</h3><p>Review JSON, text, SARIF, and coverage together. A partial scan is clearly marked.</p></li>
+          <ol class="process-line">
+            <li><span class="process-number">01</span><h3>Identify</h3><p>Bounded project markers produce an advisory identity. An incomplete inspection can remain unknown.</p></li>
+            <li><span class="process-number">02</span><h3>Discover</h3><p>FUSE selects inputs by profile, applies size and count limits, and records hashes and skip reasons.</p></li>
+            <li><span class="process-number">03</span><h3>Analyze</h3><p>Native rules run in a worker. Requested external analyzers report their own status and scope.</p></li>
+            <li><span class="process-number">04</span><h3>Report</h3><p>Findings, inventories, provenance, and scan coverage are written together for review.</p></li>
           </ol>
-          <div class="command-stack reveal" id="install">
-            <div class="command-panel" data-ui="terminal-command">
-              <div class="command-heading"><span>Published PyPI package</span><span>Python 3.11+</span></div>
-              <p class="command-label">Recommended install with pipx</p>
-              <div class="copy-command-row">
-                <pre><code>pipx install vigil-fuse==0.4.0</code></pre>
-                <button type="button" class="copy-button" aria-label="Copy the pipx install command">Copy</button>
+          <div class="status-rail" aria-label="Examples of scan stage outcomes">
+            <span><b>skipped</b> not requested</span>
+            <span><b>unavailable</b> tool missing</span>
+            <span><b>partial</b> limited coverage</span>
+            <span><b>timeout</b> recorded outcome</span>
+            <span><b>unsupported</b> outside scope</span>
+          </div>
+          <p class="section-footnote">An optional tool can also fail. A stage outcome and a finding judgment answer different questions.</p>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="finding" aria-labelledby="finding-title" data-story-step="3">
+        <div class="page-wrap section-inner">
+          <div class="section-heading split-heading">
+            <p class="section-index">03 / Finding</p>
+            <div>
+              <h2 id="finding-title">Keep each judgment<br><em>in its own field.</em></h2>
+              <p class="section-lede">A strong match does not raise impact. A serious impact does not prove that the code ships. The report preserves those distinctions.</p>
+            </div>
+          </div>
+
+          <div class="finding-layout">
+            <figure class="anatomy-figure">
+              <img src="./assets/figures/fuse-finding-model.svg" alt="Conceptual Anatomy model of a FUSE finding. Separate controls represent severity, confidence, applicability, and validation around a redacted evidence card.">
+              <figcaption>Conceptual teaching model based on the report schema. It is not a scan result or a physical FUSE device.</figcaption>
+              <a class="underlined-link" href="./diagrams/fuse-finding-model.html">Open the interactive finding model <span aria-hidden="true">↗</span></a>
+            </figure>
+
+            <div class="finding-example">
+              <div class="example-heading">
+                <div><p class="micro-label">Controlled repository fixture</p><h3>Read one finding</h3></div>
+                <span class="fixture-stamp">TEACHING EXAMPLE</span>
               </div>
-              <p class="install-links"><a href="https://pypi.org/project/vigil-fuse/" target="_blank" rel="noreferrer">PyPI package page ↗</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md" target="_blank" rel="noreferrer">Full installation and usage guide ↗</a></p>
-              <p class="command-label command-label-scan">Preview from the project directory</p>
-              <div class="copy-command-row">
-                <pre><code>vigil-fuse scan . --plan</code></pre>
-                <button type="button" class="copy-button" aria-label="Copy the scan preview command">Copy</button>
+              <div class="example-switches" role="group" aria-label="Choose a tested fixture example">
+                <button type="button" class="example-switch is-selected" data-example="tls" aria-pressed="true">TLS bypass</button>
+                <button type="button" class="example-switch" data-example="secret" aria-pressed="false">Credential</button>
+                <button type="button" class="example-switch" data-example="boot" aria-pressed="false">Boot setting</button>
               </div>
-              <p class="command-label command-label-scan">Run a generic project scan</p>
-              <div class="copy-command-row">
-                <pre><code>vigil-fuse scan . --profile generic --output-dir .fuse-results</code></pre>
-                <button type="button" class="copy-button" aria-label="Copy the generic scan command">Copy</button>
-              </div>
-            </div>
-            <div class="output-panel" data-ui="output-folder">
-              <p class="output-title"><span class="folder-mark" aria-hidden="true"></span><code>.fuse-results/</code></p>
-              <ul>
-                <li><code>findings.json</code><small>schema 1.11</small></li>
-                <li><code>findings.txt</code><small>human readable</small></li>
-                <li><code>findings.sarif</code><small>tool interchange</small></li>
-              </ul>
-              <p class="output-note">Native scans create all three reports and record coverage.</p>
-            </div>
-          </div>
-        </div>
-        <div class="install-reference reveal">
-          <div class="install-reference-heading">
-            <h3>Choose the setup that fits your terminal.</h3>
-            <p>For an isolated command, use pipx. For pip, use a virtual environment. Source installation is for contributors.</p>
-          </div>
-          <div class="install-reference-grid">
-            <div class="install-detail">
-              <details>
-                <summary>Windows PowerShell</summary>
-                <div class="copy-command-row">
-                  <pre><code>py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install vigil-fuse==0.4.0</code></pre>
-                </div>
-              </details>
-              <button type="button" class="copy-button" aria-label="Copy the Windows install commands">Copy</button>
-            </div>
-            <div class="install-detail">
-              <details>
-                <summary>Linux or macOS</summary>
-                <div class="copy-command-row">
-                  <pre><code>python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install vigil-fuse==0.4.0</code></pre>
-                </div>
-              </details>
-              <button type="button" class="copy-button" aria-label="Copy the Linux or macOS install commands">Copy</button>
-            </div>
-            <div class="install-detail">
-              <details>
-                <summary>Install from source for development</summary>
-                <div class="copy-command-row">
-                  <pre><code>git clone https://github.com/VIGIL-IoT/VIGIL-FUSE.git
-cd VIGIL-FUSE
-python -m pip install -e ".[dev]"</code></pre>
-                </div>
-              </details>
-              <button type="button" class="copy-button" aria-label="Copy the source install commands">Copy</button>
-            </div>
-            <div class="install-detail">
-              <details>
-                <summary>Choose an embedded profile</summary>
-                <div class="copy-command-row">
-                  <pre><code>vigil-fuse scan . --profile esp-idf --plan
-vigil-fuse scan . --profile zephyr --plan
-vigil-fuse scan . --profile embedded-linux --plan</code></pre>
-                </div>
-              </details>
-              <button type="button" class="copy-button" aria-label="Copy the embedded profile commands">Copy</button>
+              <article class="finding-record" aria-live="polite" aria-atomic="true" data-finding-record>
+                <p class="finding-rule" id="finding-rule"><code>FUSE003</code><span>transport security</span></p>
+                <h4 id="finding-example-title">TLS peer verification appears disabled</h4>
+                <code class="finding-location" id="finding-location">tests/fixtures/rules/FUSE003-vulnerable.fixture:1</code>
+                <pre class="finding-snippet"><code id="finding-evidence">verify=False</code></pre>
+                <dl class="finding-fields">
+                  <div><dt>Severity</dt><dd id="finding-severity">High</dd><small>Potential impact</small></div>
+                  <div><dt>Confidence</dt><dd id="finding-confidence">High</dd><small>Evidence strength</small></div>
+                  <div><dt>Applicability</dt><dd id="finding-applicability">Unknown</dd><small>Product inclusion</small></div>
+                  <div><dt>Validation</dt><dd id="finding-validation">Not validated</dd><small>Independent confirmation</small></div>
+                </dl>
+                <p class="finding-explanation" id="finding-explanation">An explicit TLS verification bypass appears in the source. FUSE cannot establish whether this code path runs.</p>
+                <p class="finding-next"><b>Next step</b><span id="finding-remediation">Enable certificate-chain and hostname verification; keep any test override out of release builds.</span></p>
+              </article>
+              <noscript><p class="no-script-note">The TLS fixture remains visible above. Switching examples requires JavaScript.</p></noscript>
             </div>
           </div>
-          <p class="install-reference-note">Need optional analyzers, baseline commands, JSON formats, or hardware and firmware input details? Read the <a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md" target="_blank" rel="noreferrer">complete FUSE usage guide ↗</a>. Use <code>vigil-fuse doctor</code> to check the CLI and optional tools.</p>
+
+          <p class="finding-caveat">Static evidence is a review lead. It does not establish exploitability, runtime reachability, a shipped build, or physical exposure.</p>
         </div>
       </section>
 
-      <section class="archify-section page-wrap" id="architecture" aria-labelledby="architecture-title">
-        <div class="section-heading archify-heading reveal">
-          <h2 id="architecture-title">How FUSE scans a project.</h2>
-          <p>The diagram follows FUSE's current CLI path and keeps optional analyzers distinct.</p>
-        </div>
-        <div class="archify-frame" data-ui="archify-workflow">
-          <div class="archify-frame-topline">
-            <span>ZOOM, THEN DRAG TO PAN · 0 TO RESET</span>
-            <span>FUSE SCAN WORKFLOW · ARCHIFY</span>
+      <section class="section section-paper" id="coverage" aria-labelledby="coverage-title" data-story-step="4">
+        <div class="page-wrap section-inner">
+          <div class="section-heading split-heading">
+            <p class="section-index">04 / Coverage</p>
+            <div>
+              <h2 id="coverage-title">A label describes scope.<br><em>A report says what ran.</em></h2>
+              <p class="section-lede">Capability labels are not a security rating. Scan coverage records which rules and analyzers completed, skipped, failed, timed out, or stopped with limits.</p>
+            </div>
           </div>
-          <iframe
-            src="diagrams/fuse-scan.html?present=1&amp;theme=dark"
-            title="FUSE scan workflow diagram in dark presentation mode"
-            loading="lazy"
-            sandbox="allow-scripts"
-            allow="fullscreen"
-            allowfullscreen
-          ></iframe>
-          <div class="archify-frame-actions">
-            <a href="diagrams/fuse-scan.html?present=1&amp;theme=dark" target="_blank" rel="noreferrer">Open full workflow ↗</a>
-            <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noreferrer">About Archify ↗</a>
+
+          <div class="support-legend" aria-label="Meaning of support labels">
+            <article><span class="support-dot dot-basic"></span><h3>Basic</h3><p>Selected native checks run over a documented scope.</p></article>
+            <article><span class="support-dot dot-detected"></span><h3>Detected</h3><p>FUSE recognizes or inventories an input without a full analyzer.</p></article>
+            <article><span class="support-dot dot-experimental"></span><h3>Experimental</h3><p>An opt-in adapter exists, with limited or evolving scope.</p></article>
+            <article><span class="support-dot dot-partial"></span><h3>Partial</h3><p>Some useful analysis ran, but selected inputs or stages remain incomplete.</p></article>
+            <article><span class="support-dot dot-planned"></span><h3>Planned</h3><p>No analysis capability is available yet.</p></article>
           </div>
-        </div>
-        <div class="archify-caption">
-          <p>Generated with <a class="vigil-link" href="https://github.com/tt-a1i/archify" target="_blank" rel="noreferrer">Archify</a>. Current behavior is grounded in the FUSE source. Device testing is outside this workflow.</p>
-        </div>
-      </section>
 
-      <section class="rules page-wrap" id="rules" aria-labelledby="rules-title">
-        <div class="section-heading rules-heading reveal">
-          <h2 id="rules-title">Seven focused rules to start.</h2>
-          <p>Each current rule has high-confidence fixture coverage. A static indicator is described as an indicator, not proof of runtime exposure.</p>
-        </div>
-        <div class="rule-table-wrap">
-          <table class="rule-table">
-            <thead><tr><th scope="col">Rule</th><th scope="col">Signal reported</th><th scope="col">Severity</th><th scope="col">Confidence</th></tr></thead>
-            <tbody>
-              <tr><th scope="row"><code>FUSE001</code><small>Secrets</small></th><td>Credential-like literal assignment or password comparison</td><td data-label="Severity"><span class="rating">Medium</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-              <tr><th scope="row"><code>FUSE002</code><small>Secrets</small></th><td>PEM private-key block marker</td><td data-label="Severity"><span class="rating rating-high">High</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-              <tr><th scope="row"><code>FUSE003</code><small>Transport security</small></th><td>TLS peer verification appears disabled</td><td data-label="Severity"><span class="rating rating-high">High</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-              <tr><th scope="row"><code>FUSE004</code><small>Transport security</small></th><td>Non-loopback HTTP endpoint in endpoint context</td><td data-label="Severity"><span class="rating">Medium</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-              <tr><th scope="row"><code>FUSE005</code><small>Transport security</small></th><td>Non-loopback plaintext MQTT broker URI in broker context</td><td data-label="Severity"><span class="rating">Medium</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-              <tr><th scope="row"><code>FUSE006</code><small>Boot integrity</small></th><td>Kconfig input skips ESP-IDF app-image validation</td><td data-label="Severity"><span class="rating">Medium</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-              <tr><th scope="row"><code>FUSE007</code><small>Boot integrity</small></th><td>Kconfig input skips ESP-IDF validation after deep sleep</td><td data-label="Severity"><span class="rating">Medium</span></td><td data-label="Confidence"><span class="rating rating-plain">High</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="rules-note reveal">Every enabled rule is paired with a vulnerable fixture, a secure fixture and an automated expectation. ESP-IDF findings describe settings found in scanned input; they do not establish that a file is the active release configuration.</p>
-      </section>
+          <div class="matrix-tools">
+            <div><p class="micro-label">Packaged support matrix</p><h3 id="capability-summary">Browse current capabilities</h3></div>
+            <label class="matrix-search">Filter capabilities <input id="matrix-filter" type="search" placeholder="Try firmware or SBOM" autocomplete="off"></label>
+            <a class="underlined-link" href="./data/support-matrix.json">Open the matrix JSON <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="capability-list" id="capability-list" aria-live="polite" aria-busy="true">
+            <p class="matrix-fallback">The complete capability list is available in the packaged JSON matrix above. Each scan records its own analyzer and coverage status.</p>
+          </div>
+          <noscript><p class="no-script-note">JavaScript is off. Use the support matrix JSON link for all 51 current capability entries.</p></noscript>
 
-      <section class="boundaries" aria-labelledby="boundaries-title">
-        <div class="boundary-inner page-wrap">
-          <h2 id="boundaries-title" class="reveal">What FUSE checks and where it stops.</h2>
-          <div class="boundary-columns">
-            <p><strong>Source rules</strong><span>Native rules inspect selected source and configuration text. A match does not establish credential validity, code reachability, or endpoint contact.</span></p>
-            <p><strong>Dependencies</strong><span>Optional Syft inventories components. OSV-Scanner matches component versions against known advisories. Missing tools and incomplete analysis stay visible.</span></p>
-            <p><strong>Baseline review</strong><span>Tracks findings as new, persistent, or resolved. Reasoned suppressions remain counted. Incomplete scans do not resolve findings they could not assess.</span></p>
-            <p><strong>Firmware intake</strong><span>Optional Binwalk identifies firmware signatures. Optional Ghidra statically analyzes selected executable formats and records bounded evidence. FUSE does not extract or execute firmware.</span></p>
+          <div class="boundary-panel">
+            <div class="boundary-copy">
+              <p class="micro-label">Trust boundaries</p>
+              <h3>Targets remain data.<br>Analyzer execution is explicit.</h3>
+              <p>FUSE reads bounded inputs and does not run the target project. Optional external tools run only when selected. Default host mode uses the current user's permissions; selected Docker isolation is a separate mode with tool-specific limits.</p>
+              <a class="underlined-link" href="./diagrams/fuse-ghidra-pipeline.html">See the optional Ghidra path <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="boundary-figure">
+              <img src="./assets/figures/fuse-trust-boundaries.svg" alt="FUSE trust-boundary diagram showing an untrusted project, bounded local analysis, optional analyzer processes, and report outputs.">
+              <figcaption>Existing Diagram Design figure. The default path and selected Docker path have different boundaries.</figcaption>
+              <a class="text-link" href="./assets/diagrams/fuse-trust-boundaries.html">Open editable figure source</a>
+            </figure>
           </div>
         </div>
       </section>
 
-      <section class="research page-wrap" id="research" aria-labelledby="research-title">
-        <div class="research-intro reveal">
-          <h2 id="research-title">A <a class="vigil-link" href="https://github.com/VIGIL-IoT">VIGIL</a> Project.</h2>
-          <p class="initiative-name"><strong><a class="vigil-link" href="https://github.com/VIGIL-IoT">VIGIL-IoT</a></strong> means Vulnerability Intelligence &amp; Guarding for IoT Layers.</p>
-          <p>FUSE is its Firmware &amp; Unified Security Engine: an analysis and inspection module for embedded software and firmware artifacts.</p>
+      <section class="section section-dark" id="workflow" aria-labelledby="workflow-title" data-story-step="5">
+        <div class="page-wrap section-inner">
+          <div class="section-heading split-heading">
+            <p class="section-index">05 / Scan path</p>
+            <div>
+              <h2 id="workflow-title">Follow a<br><em>FUSE scan.</em></h2>
+              <p class="section-lede">This interactive workflow is generated from the current CLI path. Optional branches stay optional. Unknown applicability stays visible in the report.</p>
+            </div>
+          </div>
+
+          <div class="workflow-frame-wrap">
+            <iframe class="workflow-frame" src="./diagrams/fuse-scan.html?present=1&amp;theme=dark" title="Interactive FUSE scan workflow generated with Archify" loading="lazy" sandbox="allow-scripts"></iframe>
+            <div class="workflow-frame-footer"><span>INTERACTIVE ARCHIFY WORKFLOW</span><a class="underlined-link" href="./diagrams/fuse-scan.html">Open in a full page <span aria-hidden="true">↗</span></a></div>
+          </div>
+
+          <ol class="workflow-fallback" aria-label="FUSE scan stages">
+            <li><span>01</span><b>Project identity</b><small>Bounded and advisory</small></li>
+            <li><span>02</span><b>Discovery</b><small>Selected inputs and limits</small></li>
+            <li><span>03</span><b>Native rules</b><small>Isolated worker checks</small></li>
+            <li><span>04</span><b>Optional evidence</b><small>Requested tools only</small></li>
+            <li><span>05</span><b>Coverage and reports</b><small>Outcomes stay attached</small></li>
+          </ol>
+          <div class="workflow-notes">
+            <p><b>Unavailable or timed out</b><span>A requested analyzer can be missing, fail, or reach a limit. Its state is recorded instead of inferred as a clean result.</span></p>
+            <p><b>Unknown</b><span>Finding applicability remains unknown when available build or product evidence cannot establish that the condition ships.</span></p>
+          </div>
+          <p class="attribution">Generated with <a href="https://github.com/tt-a1i/archify">Archify</a> 3.3.4. Source JSON and validation instructions are kept in the repository.</p>
         </div>
-        <div class="validation-panel reveal" aria-labelledby="validation-title">
-          <h3 id="validation-title">Fixture coverage.</h3>
-          <p class="validation-count"><strong>7</strong><span>rules have vulnerable and secure fixture cases with expected outcomes.</span></p>
-          <p class="validation-limit"><strong><span id="repo-snapshot-count">14</span> repositories in the primary scan dataset</strong>Selected source and configuration scopes only. No physical boards or live devices were tested.</p>
-        </div>
-        <aside class="research-tile reveal" aria-label="FUSE analysis scope">
-          <p class="tile-label">Current analysis scope</p>
-          <p class="tile-copy">FUSE inspects selected source, configuration, dependency, and firmware inputs. It does not execute firmware or validate device behavior.</p>
-          <p class="tile-flow"><span>Select</span><b aria-hidden="true">→</b><span>Inspect</span><b aria-hidden="true">→</b><span>Review</span><b aria-hidden="true">→</b><span>Report</span></p>
-        </aside>
       </section>
 
-      <section class="cta page-wrap reveal" aria-label="Get the FUSE source code" data-ui="source-cta">
-        <p>Install the published CLI, then scan an embedded project from your terminal.</p>
-        <a class="button button-red" href="https://pypi.org/project/vigil-fuse/" target="_blank" rel="noreferrer">Get FUSE on PyPI <span aria-hidden="true">↗</span></a>
+      <section class="section section-soft" id="rules" aria-labelledby="rules-title" data-story-step="6">
+        <div class="page-wrap section-inner">
+          <div class="section-heading split-heading">
+            <p class="section-index">06 / Native rules</p>
+            <div>
+              <h2 id="rules-title">Small native rules.<br><em>Explicit limits.</em></h2>
+              <p class="section-lede">The core rule pack is one part of FUSE. The capability matrix also describes optional and experimental adapters.</p>
+            </div>
+          </div>
+          <div class="rule-table-wrap">
+            <table class="rule-table">
+              <thead><tr><th scope="col">Rule</th><th scope="col">Observed signal</th><th scope="col">Severity</th><th scope="col">Confidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FUSE001</th><td>Credential-like literal assignment or password comparison</td><td>Medium</td><td>High</td></tr>
+                <tr><th scope="row">FUSE002</th><td>PEM private-key block marker</td><td>High</td><td>High</td></tr>
+                <tr><th scope="row">FUSE003</th><td>TLS peer verification appears disabled</td><td>High</td><td>High</td></tr>
+                <tr><th scope="row">FUSE004</th><td>Non-loopback HTTP endpoint in endpoint context</td><td>Medium</td><td>High</td></tr>
+                <tr><th scope="row">FUSE005</th><td>Non-loopback plaintext MQTT URI in broker context</td><td>Medium</td><td>High</td></tr>
+                <tr><th scope="row">FUSE006</th><td>ESP-IDF setting skips app-image validation</td><td>Medium</td><td>High</td></tr>
+                <tr><th scope="row">FUSE007</th><td>ESP-IDF setting skips validation after deep sleep</td><td>Medium</td><td>High</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="section-footnote">Fixture outcomes verify the rule behavior. They do not prove that a matched setting is active in a shipped build or exposed on a device.</p>
+        </div>
+      </section>
+
+      <section class="section section-paper" id="install" aria-labelledby="install-title" data-story-step="7">
+        <div class="page-wrap section-inner install-layout">
+          <div>
+            <p class="section-index">07 / Run FUSE</p>
+            <h2 id="install-title">Inspect first.<br><em>Then decide.</em></h2>
+            <p class="section-lede">Install the stable package, preview the scan plan, then choose whether to run analysis.</p>
+            <p class="install-facts"><span>Stable release 0.6.0</span><span>Python 3.11+</span><span>Reports stay local</span></p>
+            <a class="underlined-link" href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md">Read setup and input details <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="terminal-stack" aria-label="FUSE installation and scan commands">
+            <div class="terminal-card">
+              <div class="terminal-top"><span>01 / INSTALL</span><span>pipx</span></div>
+              <div class="command-row"><code>pipx install vigil-fuse==0.6.0</code><button type="button" class="copy-button" data-copy aria-label="Copy install command">Copy</button></div>
+            </div>
+            <div class="terminal-card">
+              <div class="terminal-top"><span>02 / PREVIEW</span><span>no analysis runs</span></div>
+              <div class="command-row"><code>vigil-fuse scan ./project --plan</code><button type="button" class="copy-button" data-copy aria-label="Copy scan preview command">Copy</button></div>
+            </div>
+            <div class="terminal-card">
+              <div class="terminal-top"><span>03 / SCAN</span><span>choose a report folder</span></div>
+              <div class="command-row"><code>vigil-fuse scan ./project --output-dir .fuse-results</code><button type="button" class="copy-button" data-copy aria-label="Copy scan command">Copy</button></div>
+            </div>
+            <ul class="report-list" aria-label="Core report files">
+              <li><code>findings.json</code><span>schema 1.18</span></li>
+              <li><code>findings.txt</code><span>review output</span></li>
+              <li><code>findings.sarif</code><span>tool interchange</span></li>
+              <li><code>FUSE_SCAN_PROVENANCE.json</code><span>report hashes</span></li>
+            </ul>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark archive-section" id="research" aria-labelledby="research-title">
+        <div class="page-wrap archive-inner">
+          <div><p class="section-index">Research archive</p><h2 id="research-title">Dated snapshots.<br><em>Read with scope.</em></h2></div>
+          <div><p>Earlier repository scans and their triage records remain available as historical evidence. Their counts do not describe current support or establish confirmed vulnerabilities.</p><nav class="archive-links" aria-label="Historical scan records"><a href="./regression/">Rule regression cohort <span>2026-10</span></a><a href="./fresh-validation/">Transfer validation cohort <span>2026-11</span></a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/main/reports/repository-scans">Browse checked-in scan reports <span>GitHub ↗</span></a></nav></div>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner page-wrap">
-        <a class="footer-wordmark reveal" href="#top">FUSE</a>
-        <div class="footer-bottom">
-          <div class="footer-identity"><p>Firmware &amp; Unified Security Engine</p><p>A <a class="vigil-link" href="https://github.com/VIGIL-IoT">VIGIL</a> Project</p><p>Vulnerability Intelligence &amp; Guarding for IoT Layers</p></div>
-          <nav class="footer-links" aria-label="Footer navigation">
-            <a href="#workflow">Workflow</a><a href="#architecture">Architecture</a><a href="#rules">Rules</a><a href="#results">Results</a><a href="#coverage">Coverage</a>
-            <a href="https://pypi.org/project/vigil-fuse/" target="_blank" rel="noreferrer">PyPI <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/VIGIL-IoT/VIGIL-FUSE" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          </nav>
-          <a class="back-top" href="#top">Back to top ↑</a>
-        </div>
-        <p class="footer-legal">FUSE is a CLI-first <a class="vigil-link" href="https://github.com/VIGIL-IoT">VIGIL Project</a> created and maintained by Shantanu. Findings describe observed signals and their limits.</p>
+      <div class="page-wrap footer-inner">
+        <a class="brand footer-brand" href="#top"><img src="./assets/fuse-mark.svg" alt="" width="30" height="30"><span class="brand-word">FUSE</span></a>
+        <p>Firmware &amp; Unified Security Engine <span>·</span> A <a href="https://github.com/VIGIL-IoT">VIGIL</a> project</p>
+        <nav aria-label="Project links"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">Repository</a><a href="https://pypi.org/project/vigil-fuse/">PyPI</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/LICENSE">License</a></nav>
       </div>
+      <div class="page-wrap footer-note"><span>Static evidence. Explicit coverage.</span><a href="#top">Back to top ↑</a></div>
     </footer>
+    <script type="module" src="./script.js"></script>
   </body>
 </html>
