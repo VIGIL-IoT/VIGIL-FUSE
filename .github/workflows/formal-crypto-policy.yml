@@ -45,7 +45,7 @@ jobs:
           lake-package-directory: formal/crypto-policy
           use-mathlib-cache: false
           axiom-audit: true
-          axiom-audit-root: VigilFuse.CryptoPolicy
+          axiom-audit-root: Main
       - name: Check printed theorem axiom lists
         working-directory: formal/crypto-policy
         run: |
