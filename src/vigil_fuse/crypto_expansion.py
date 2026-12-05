@@ -816,10 +816,11 @@ def scan_source_tree(
 
 def _is_reparse_point(path: Path) -> bool:
     try:
-        mode = os.lstat(path).st_file_attributes
-    except (AttributeError, OSError):
+        attributes = getattr(os.lstat(path), "st_file_attributes", 0)
+    except OSError:
         return False
-    return bool(mode & getattr(__import__("stat"), "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+    reparse_flag = getattr(__import__("stat"), "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+    return bool(attributes & reparse_flag)
 
 
 def _safe_relative_path(value: object, target: Path) -> str | None:
