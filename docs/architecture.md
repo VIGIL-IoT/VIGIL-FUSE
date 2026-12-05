@@ -52,18 +52,21 @@ sequenceDiagram
 
 The deployment model is a local command-line process. There is no FUSE server or required cloud service. Optional analyzers are separate executables invoked only when selected. Physical devices, firmware flashing, and network probing are outside the analysis path.
 
-The repository retains static site source for historical reference. Deployment is archived and paused, and the site is not the canonical project interface:
+The repository also contains a static product website. It is a presentation layer, not a scan service. Vite bundles the site and its local Three.js scene into static files for Vercel. The README and `docs/` remain the canonical technical references; the site must match their current package, schema, capability, and limitation claims:
 
 ```mermaid
 flowchart LR
-    Repo[Git repository] --> ArchivedSource[Archived site source]
-    ArchivedSource -. deployment paused .-> StaticSite[Historical information and result snapshots]
+    Repo[Git repository] --> SiteSource[Static HTML, CSS, JS, and figures]
+    SiteSource --> Vite[Vite build with local Three.js]
+    Vite --> StaticSite[Static Vercel output]
     PackageConfig[pyproject.toml] --> LocalInstall[User local Python install]
     LocalInstall --> CLI[vigil-fuse CLI]
     Target[User-selected local project] --> CLI
     CLI --> LocalReports[Local .fuse-results outputs]
-    StaticSite -. no scan execution .-> CLI
+    StaticSite -. explains usage, does not run scans .-> CLI
 ```
+
+The website has no FUSE backend, scan upload, or required third-party runtime asset. WebGL is a lazy visual enhancement; the page content and scan workflow remain available as semantic HTML when it cannot load. A local build does not establish that a Vercel deployment has been published.
 
 ```text
 CLI

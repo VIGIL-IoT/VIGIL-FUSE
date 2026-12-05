@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d1111">
   <title>FUSE trust boundaries</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -19,9 +18,9 @@
       --rule-strong: rgba(218, 238, 231, .28);
       --accent: #ff8a83;
       --accent-tint: rgba(217, 43, 33, .12);
-      --font-sans: "DM Sans", "Segoe UI", sans-serif;
-      --font-display: "Manrope", "DM Sans", sans-serif;
-      --font-mono: "DM Mono", "DM Sans", monospace;
+      --font-sans: "Segoe UI", Arial, sans-serif;
+      --font-display: "Segoe UI", Arial, sans-serif;
+      --font-mono: ui-monospace, Consolas, monospace;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -138,9 +137,9 @@
                 --rule-strong: rgba(218, 238, 231, .28);
                 --accent: #ff8a83;
                 --accent-tint: rgba(217, 43, 33, .12);
-                --font-sans: "DM Sans", "Segoe UI", sans-serif;
-                --font-display: "Manrope", "DM Sans", sans-serif;
-                --font-mono: "DM Mono", "DM Sans", monospace;
+                --font-sans: "Segoe UI", Arial, sans-serif;
+                --font-display: "Segoe UI", Arial, sans-serif;
+                --font-mono: ui-monospace, Consolas, monospace;
               }
               @media (prefers-color-scheme: light) {
                 #fuse-trust-boundaries-root {
@@ -347,7 +346,7 @@
         </svg>
       </div>
       <figcaption>
-        FUSE treats project files as data and does not execute scanned code or firmware. Native rules have per-input timeouts, but their worker is not an operating-system sandbox. Optional analyzers run on the host by default with the current user's privileges. Explicit Docker mode uses digest-pinned local images, read-only input and root filesystems, bounded output and resource limits, and no network by default. OSV network access requires an explicit option. See the <a href="../threat-model.md">threat model</a> for runtime details and residual risks.
+        FUSE treats project files as data and does not execute scanned code or firmware. Native rules have per-input timeouts, but their worker is not an operating-system sandbox. Optional analyzers run on the host by default with the current user's privileges. Explicit Docker mode uses digest-pinned local images, read-only input and root filesystems, bounded output and resource limits, and no network by default. OSV network access requires an explicit option. See the <a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/threat-model.md">threat model</a> for runtime details and residual risks.
       </figcaption>
     </figure>
   </main>

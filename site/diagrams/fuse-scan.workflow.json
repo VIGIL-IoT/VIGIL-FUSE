@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "FUSE Scan: Evidence with Explicit Limits",
+    "output": "site/diagrams/fuse-scan.html",
+    "animation": "none",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE.git",
+      "provider": "github",
+      "revision": "4afc396d8e7becb881806641083e2898efe6c24a"
+    }
+  },
+  "lanes": [
+    { "id": "inputs", "label": "Selected Inputs" },
+    { "id": "core", "label": "FUSE Core Path" },
+    { "id": "optional", "label": "Explicit Optional Evidence" },
+    { "id": "outcomes", "label": "Reported Outcomes", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "scope", "label": "Select + scope", "fromCol": 0, "toCol": 1 },
+    { "id": "inspect", "label": "Inspect", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "interpret", "label": "Keep judgments separate", "fromCol": 4, "toCol": 4 },
+    { "id": "record", "label": "Record", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "native_path", "label": "Default native path", "lane": "core", "fromCol": 0, "toCol": 5, "variant": "emphasis" },
+    { "id": "selected_evidence", "label": "Only when selected", "lane": "optional", "fromCol": 3, "toCol": 3, "variant": "dashed" },
+    { "id": "coverage_path", "label": "Coverage stays visible", "lane": "outcomes", "fromCol": 4, "toCol": 4, "variant": "security" }
+  ],
+  "mainPath": ["target", "identity", "discovery", "native", "finding", "report"],
+  "nodes": [
+    {
+      "id": "target",
+      "lane": "inputs",
+      "col": 0,
+      "type": "external",
+      "label": "Selected target",
+      "sublabel": "project, image, or SBOM",
+      "sources": [
+        { "path": "src/vigil_fuse/scanner.py", "line": 352, "end_line": 363, "label": "scan inputs" }
+      ]
+    },
+    {
+      "id": "identity",
+      "lane": "core",
+      "col": 1,
+      "type": "backend",
+      "label": "Project identity",
+      "sublabel": "bounded and advisory",
+      "sources": [
+        { "path": "src/vigil_fuse/project_identity.py", "line": 268, "end_line": 290, "label": "bounded inspection" },
+        { "path": "src/vigil_fuse/cli.py", "line": 1149, "end_line": 1153, "label": "plan classification" }
+      ]
+    },
+    {
+      "id": "discovery",
+      "lane": "core",
+      "col": 2,
+      "type": "backend",
+      "label": "Discovery + inventory",
+      "sublabel": "profile, selection, limits",
+      "sources": [
+        { "path": "src/vigil_fuse/scanner.py", "line": 251, "end_line": 290, "label": "preview selected inputs" },
+        { "path": "src/vigil_fuse/cli.py", "line": 2737, "end_line": 2748, "label": "scan stages" }
+      ]
+    },
+    {
+      "id": "native",
+      "lane": "core",
+      "col": 3,
+      "type": "security",
+      "label": "Native rule worker",
+      "sublabel": "deterministic local checks",
+      "tag": "per-input timeout",
+      "sources": [
+        { "path": "src/vigil_fuse/scanner.py", "line": 828, "end_line": 838, "label": "isolated executor" },
+        { "path": "src/vigil_fuse/rule_execution.py", "line": 183, "end_line": 202, "label": "worker execution" }
+      ]
+    },
+    {
+      "id": "finding",
+      "lane": "core",
+      "col": 4,
+      "type": "security",
+      "label": "Finding record",
+      "sublabel": "severity, confidence, applicability, validation",
+      "tag": "applicability may be UNKNOWN",
+      "sources": [
+        { "path": "src/vigil_fuse/model.py", "line": 538, "end_line": 560, "label": "finding fields" }
+      ]
+    },
+    {
+      "id": "report",
+      "lane": "core",
+      "col": 5,
+      "type": "database",
+      "label": "Report bundle",
+      "sublabel": "JSON, text, SARIF",
+      "tag": "schema 1.18",
+      "sources": [
+        { "path": "src/vigil_fuse/reporting.py", "line": 28, "end_line": 100, "label": "report fields" },
+        { "path": "src/vigil_fuse/cli.py", "line": 3000, "end_line": 3042, "label": "write reports" }
+      ]
+    },
+    {
+      "id": "analyzers",
+      "lane": "optional",
+      "col": 3,
+      "type": "external",
+      "label": "Selected extra evidence",
+      "sublabel": "build, SBOM, binary, hardware, tools",
+      "tag": "requested inputs only",
+      "sources": [
+        { "path": "src/vigil_fuse/cli.py", "line": 1380, "end_line": 1418, "label": "optional stage planning" },
+        { "path": "src/vigil_fuse/cli.py", "line": 1527, "end_line": 1609, "label": "availability and scope" },
+        { "path": "src/vigil_fuse/cli.py", "line": 2781, "end_line": 2787, "label": "optional correlation" }
+      ]
+    },
+    {
+      "id": "coverage",
+      "lane": "outcomes",
+      "col": 4,
+      "type": "security",
+      "label": "Stage coverage",
+      "sublabel": "skipped, partial, unavailable, failed, timeout",
+      "tag": "also unsupported / incompatible",
+      "sources": [
+        { "path": "src/vigil_fuse/scan_events.py", "line": 35, "end_line": 68, "label": "stage states" },
+        { "path": "src/vigil_fuse/reporting.py", "line": 57, "end_line": 99, "label": "coverage fields" }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "target-identity", "from": "target", "to": "identity", "variant": "emphasis" },
+    { "id": "identity-discovery", "from": "identity", "to": "discovery" },
+    { "id": "discovery-native", "from": "discovery", "to": "native", "variant": "emphasis" },
+    { "id": "native-finding", "from": "native", "to": "finding", "variant": "emphasis" },
+    { "id": "finding-report", "from": "finding", "to": "report", "variant": "emphasis", "toSide": "top" },
+    { "id": "discovery-analyzers", "from": "discovery", "to": "analyzers", "label": "if selected", "variant": "dashed", "role": "branch" },
+    { "id": "analyzers-coverage", "from": "analyzers", "to": "coverage", "label": "outcome", "variant": "security", "role": "error" },
+    { "id": "native-coverage", "from": "native", "to": "coverage", "label": "outcome", "variant": "dashed", "role": "branch" },
+    { "id": "coverage-report", "from": "coverage", "to": "report", "label": "recorded", "variant": "dashed", "role": "return", "toSide": "bottom" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Three separate questions",
+      "items": [
+        "Severity describes potential impact; confidence describes the evidence match.",
+        "Applicability asks whether evidence fits the product; validation tracks confirmation."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Scope is a scan input",
+      "items": [
+        "Firmware, build, dependency, and hardware evidence vary by selected input.",
+        "FUSE does not execute target code, run a project build, or flash a device."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Coverage is reported",
+      "items": [
+        "Unrequested optional work is skipped.",
+        "Unavailable, partial, unsupported, failed, and timed out stages remain visible."
+      ]
+    }
+  ]
+}
