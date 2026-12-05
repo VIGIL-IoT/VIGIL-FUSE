@@ -1,0 +1,48 @@
+{
+  "benchmark": "vigil-fuse-crypto-inventory",
+  "benchmark_version": 1,
+  "measured_on": "2026-12-05",
+  "python_version": "3.14.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "target_label": "vigil_fuse",
+  "configuration": {
+    "command": "python scripts/benchmark_crypto_inventory.py src/vigil_fuse --repeat 3 --timeout 120",
+    "repeat": 3,
+    "max_files": 20000,
+    "max_total_bytes": 67108864,
+    "timeout_seconds": 120
+  },
+  "runs": [
+    {
+      "elapsed_seconds": 25.406812,
+      "files_scanned": 187,
+      "bytes_scanned": 2741170,
+      "scope_complete": true,
+      "observations": 880,
+      "findings": 0
+    },
+    {
+      "elapsed_seconds": 8.924002,
+      "files_scanned": 187,
+      "bytes_scanned": 2741170,
+      "scope_complete": true,
+      "observations": 880,
+      "findings": 0
+    },
+    {
+      "elapsed_seconds": 8.776028,
+      "files_scanned": 187,
+      "bytes_scanned": 2741170,
+      "scope_complete": true,
+      "observations": 880,
+      "findings": 0
+    }
+  ],
+  "memory_probe": {
+    "python_peak_allocated_bytes": 1750644,
+    "files_scanned": 187,
+    "bytes_scanned": 2741170,
+    "scope_complete": true
+  },
+  "median_elapsed_seconds": 8.924002
+}
