@@ -1,0 +1,60 @@
+name: Formal crypto policy
+
+on:
+  push:
+    paths:
+      - "formal/crypto-policy/**"
+      - "src/vigil_fuse/crypto_expansion.py"
+      - "tests/test_crypto_formal.py"
+      - ".github/workflows/formal-crypto-policy.yml"
+  pull_request:
+    paths:
+      - "formal/crypto-policy/**"
+      - "src/vigil_fuse/crypto_expansion.py"
+      - "tests/test_crypto_formal.py"
+      - ".github/workflows/formal-crypto-policy.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build Lean crypto policy and check runtime correspondence
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install FUSE test dependencies
+        run: python -m pip install ".[test]"
+      - name: Install pinned Lean, build, and audit axioms
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          build: true
+          lake-package-directory: formal/crypto-policy
+          use-mathlib-cache: false
+          axiom-audit: true
+          axiom-audit-root: VigilFuse.CryptoPolicy
+      - name: Check printed theorem axiom lists
+        working-directory: formal/crypto-policy
+        run: |
+          lake env lean Main.lean | tee "$RUNNER_TEMP/crypto-policy-axioms.txt"
+          if grep -Eiq 'sorryAx|Lean\.ofReduceBool' "$RUNNER_TEMP/crypto-policy-axioms.txt"; then
+            echo "Incomplete or non-kernel proof primitive found in theorem axiom output" >&2
+            exit 1
+          fi
+      - name: Compare Lean catalog with the Python policy
+        env:
+          FUSE_CRYPTO_FORMAL_TESTS: "1"
+        run: python -m pytest -q tests/test_crypto_formal.py
