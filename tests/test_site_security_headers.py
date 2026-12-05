@@ -49,7 +49,10 @@ def test_first_site_change_is_not_skipped_by_vercel_ignore_command() -> None:
 
     assert "VERCEL_GIT_PREVIOUS_SHA" in ignore_command
     assert "git cat-file -e" in ignore_command
-    assert 'git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- site vercel.json package.json package-lock.json vite.config.mjs scripts/build-site.mjs scripts/update-site-csp.mjs docs/figures docs/diagrams' in ignore_command
+    assert (
+        'git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- site vercel.json package.json package-lock.json vite.config.mjs scripts/build-site.mjs scripts/update-site-csp.mjs docs/figures docs/diagrams'
+        in ignore_command
+    )
     assert "then exit 0; else exit 1; fi" in ignore_command
     assert config["buildCommand"] == "npm run build:site"
     assert config["outputDirectory"] == "dist"

@@ -45,19 +45,30 @@ def test_source_keeps_semantic_hero_fallback_and_reduced_motion_path() -> None:
     css = (SITE / "styles.css").read_text(encoding="utf-8")
 
     assert '<main id="main"' in html
-    assert 'data-scene-fallback' in html
-    assert 'data-scene-canvas' in html
+    assert "data-scene-fallback" in html
+    assert "data-scene-canvas" in html
     assert "selected per scan" in html.lower()
-    assert '<noscript>' in html
+    assert "<noscript>" in html
     assert 'import("./hero-scene.js")' in script
-    assert 'prefers-reduced-motion: reduce' in script
-    assert 'prefers-reduced-motion: reduce' in scene
-    assert '@media (prefers-reduced-motion: reduce)' in css
+    assert "prefers-reduced-motion: reduce" in script
+    assert "prefers-reduced-motion: reduce" in scene
+    assert "@media (prefers-reduced-motion: reduce)" in css
 
 
 def test_source_html_does_not_load_remote_runtime_assets() -> None:
     html_paths = [*(SITE.rglob("*.html")), *(ROOT / "docs" / "diagrams").rglob("*.html")]
-    resource_tags = {"script", "link", "img", "iframe", "source", "video", "audio", "track", "object", "embed"}
+    resource_tags = {
+        "script",
+        "link",
+        "img",
+        "iframe",
+        "source",
+        "video",
+        "audio",
+        "track",
+        "object",
+        "embed",
+    }
 
     for page in html_paths:
         for tag, reference in _parsed(page).references:
@@ -65,10 +76,14 @@ def test_source_html_does_not_load_remote_runtime_assets() -> None:
             if tag in resource_tags:
                 if parsed.scheme == "data":
                     continue
-                assert not parsed.scheme and not parsed.netloc, f"remote runtime asset in {page}: {reference}"
+                assert not parsed.scheme and not parsed.netloc, (
+                    f"remote runtime asset in {page}: {reference}"
+                )
 
 
-@pytest.mark.skipif(not DIST.is_dir(), reason="run npm run build:site before output checks")
+@pytest.mark.skipif(
+    not (DIST / "index.html").is_file(), reason="run npm run build:site before output checks"
+)
 def test_build_preserves_static_routes_assets_and_current_support_matrix() -> None:
     routes = [
         "index.html",
@@ -86,20 +101,45 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
 
     preserved = [
         (SITE / "data" / "support-matrix.json", DIST / "data" / "support-matrix.json"),
-        (SITE / "data" / "repository-scan-results.json", DIST / "data" / "repository-scan-results.json"),
+        (
+            SITE / "data" / "repository-scan-results.json",
+            DIST / "data" / "repository-scan-results.json",
+        ),
         (SITE / "diagrams" / "fuse-scan.html", DIST / "diagrams" / "fuse-scan.html"),
         (SITE / "styles.css", DIST / "styles.css"),
-        (ROOT / "docs" / "figures" / "fuse-finding-model.svg", DIST / "assets" / "figures" / "fuse-finding-model.svg"),
-        (ROOT / "docs" / "figures" / "fuse-trust-boundaries.svg", DIST / "assets" / "figures" / "fuse-trust-boundaries.svg"),
-        (ROOT / "docs" / "diagrams" / "fuse-trust-boundaries.html", DIST / "assets" / "diagrams" / "fuse-trust-boundaries.html"),
+        (
+            ROOT / "docs" / "figures" / "fuse-finding-model.svg",
+            DIST / "assets" / "figures" / "fuse-finding-model.svg",
+        ),
+        (
+            ROOT / "docs" / "figures" / "fuse-trust-boundaries.svg",
+            DIST / "assets" / "figures" / "fuse-trust-boundaries.svg",
+        ),
+        (
+            ROOT / "docs" / "diagrams" / "fuse-trust-boundaries.html",
+            DIST / "assets" / "diagrams" / "fuse-trust-boundaries.html",
+        ),
     ]
     for source, output in preserved:
         assert output.read_bytes() == source.read_bytes(), output.relative_to(DIST)
 
 
-@pytest.mark.skipif(not DIST.is_dir(), reason="run npm run build:site before output checks")
+@pytest.mark.skipif(
+    not (DIST / "index.html").is_file(), reason="run npm run build:site before output checks"
+)
 def test_all_built_local_links_and_resources_resolve() -> None:
-    resource_tags = {"script", "link", "img", "iframe", "source", "video", "audio", "track", "object", "embed"}
+    resource_tags = {
+        "script",
+        "link",
+        "img",
+        "iframe",
+        "source",
+        "video",
+        "audio",
+        "track",
+        "object",
+        "embed",
+    }
     for page in DIST.rglob("*.html"):
         parsed_page = _parsed(page)
         for tag, reference in parsed_page.references:
@@ -122,4 +162,6 @@ def test_all_built_local_links_and_resources_resolve() -> None:
 
             if parsed.fragment:
                 target_ids = _parsed(target).ids if target.suffix == ".html" else set()
-                assert unquote(parsed.fragment) in target_ids, f"missing fragment in {page}: {reference}"
+                assert unquote(parsed.fragment) in target_ids, (
+                    f"missing fragment in {page}: {reference}"
+                )
