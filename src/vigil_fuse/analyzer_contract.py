@@ -20,7 +20,13 @@ from .analyzer_sandbox import container_isolation_arguments, validate_image_refe
 from .evidence_graph import text
 from .path_safety import assert_no_path_aliases
 
-__all__ = ("SandboxPolicy", "AnalyzerRequest", "AnalyzerResult", "container_command", "run_analyzer")
+__all__ = (
+    "SandboxPolicy",
+    "AnalyzerRequest",
+    "AnalyzerResult",
+    "container_command",
+    "run_analyzer",
+)
 
 
 @dataclass(frozen=True)
