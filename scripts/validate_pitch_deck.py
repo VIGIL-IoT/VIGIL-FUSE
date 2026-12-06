@@ -49,7 +49,9 @@ class DeckParser(HTMLParser):
                 self.fragment_references.append(reference[1:])
                 continue
             if REMOTE_SCHEME.match(reference) or reference.startswith(("mailto:", "tel:", "data:")):
-                if attribute == "src" or (tag == "link" and "stylesheet" in values.get("rel", "").split()):
+                if attribute == "src" or (
+                    tag == "link" and "stylesheet" in values.get("rel", "").split()
+                ):
                     self.remote_runtime.append(reference)
                 continue
             if attribute == "src" or tag == "link" or tag == "a":
@@ -87,7 +89,9 @@ def validate_pitch_deck(deck_dir: Path = DEFAULT_DECK) -> list[str]:
     if parser.heading_counts["h1"] != 1:
         errors.append(f"Expected one h1, found {parser.heading_counts['h1']}")
     if parser.heading_counts["h2"] != 20:
-        errors.append(f"Expected one h2 for each remaining slide, found {parser.heading_counts['h2']}")
+        errors.append(
+            f"Expected one h2 for each remaining slide, found {parser.heading_counts['h2']}"
+        )
 
     known_ids = set(parser.ids)
     for reference in parser.fragment_references:
@@ -134,7 +138,9 @@ def validate_pitch_deck(deck_dir: Path = DEFAULT_DECK) -> list[str]:
 
 def main() -> int:
     argument_parser = argparse.ArgumentParser(description=__doc__)
-    argument_parser.add_argument("--deck", type=Path, default=DEFAULT_DECK, help="Deck directory to validate")
+    argument_parser.add_argument(
+        "--deck", type=Path, default=DEFAULT_DECK, help="Deck directory to validate"
+    )
     arguments = argument_parser.parse_args()
 
     errors = validate_pitch_deck(arguments.deck)
@@ -143,7 +149,9 @@ def main() -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
-    print("Pitch deck valid: 18 primary slides, 3 appendix slides, local assets, navigation, and print layout.")
+    print(
+        "Pitch deck valid: 18 primary slides, 3 appendix slides, local assets, navigation, and print layout."
+    )
     return 0
 
 
