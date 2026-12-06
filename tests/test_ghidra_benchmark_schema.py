@@ -12,7 +12,7 @@ class GhidraBenchmarkSchemaTests(unittest.TestCase):
         repository = Path(__file__).parents[1]
         workflow = (repository / ".github/workflows/ghidra-adapter.yml").read_text(encoding="utf-8")
         self.assertIn('"src/vigil_fuse/schemas/fuse-report-*.schema.json"', workflow)
-        self.assertIn("fuse-report-1.18.schema.json", workflow)
+        self.assertIn("fuse-report-1.19.schema.json", workflow)
 
     def test_archived_ghidra_benchmark_validates_and_has_no_machine_paths(self) -> None:
         repository = Path(__file__).parents[1]

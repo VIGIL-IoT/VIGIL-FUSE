@@ -319,12 +319,12 @@ class SemanticFindingTests(unittest.TestCase):
         self.assertEqual(report["findings"][0]["cwe"], ["CWE-242"])
 
     def test_absence_and_failed_probe_are_not_ready(self) -> None:
-        with patch("vigil_fuse.clang_analyzer.shutil.which", return_value=None):
+        with patch("vigil_fuse.clang_analyzer.resolve_host_executable", return_value=None):
             self.assertEqual(
                 analyze(CORPUS, CORPUS / "compile_commands.json").status.status, "unavailable"
             )
         with (
-            patch("vigil_fuse.clang_analyzer.shutil.which", return_value="native"),
+            patch("vigil_fuse.clang_analyzer.resolve_host_executable", return_value="native"),
             patch(
                 "vigil_fuse.clang_analyzer._run",
                 return_value=subprocess.CompletedProcess([], 0, "{}"),
@@ -346,7 +346,7 @@ class SemanticFindingTests(unittest.TestCase):
         ):
             with (
                 self.subTest(change=change),
-                patch("vigil_fuse.clang_analyzer.shutil.which", return_value="native"),
+                patch("vigil_fuse.clang_analyzer.resolve_host_executable", return_value="native"),
                 patch(
                     "vigil_fuse.clang_analyzer._run",
                     return_value=subprocess.CompletedProcess([], 0, json.dumps(probe | change)),

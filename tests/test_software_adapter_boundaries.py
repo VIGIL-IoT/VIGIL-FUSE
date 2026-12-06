@@ -1,6 +1,7 @@
 import importlib
 import json
 import subprocess
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
@@ -22,8 +23,13 @@ def test_requested_adapter_failures_never_mean_clean(tmp_path: Path, name: str, 
     database.mkdir()
     source = tmp_path / "source"
     source.mkdir()
-    runner = "run_bounded_host_tool" if name in {"semgrep", "codeql"} else "_run"
+    runner = "run_bounded_host_tool" if name == "codeql" else "_run"
     version = "inspect_tool_version" if name in {"semgrep", "codeql"} else "_tool_version"
+    version_patch = (
+        nullcontext()
+        if name == "semgrep"
+        else patch.object(module, version, return_value="fixture")
+    )
     error = (
         subprocess.TimeoutExpired("tool", 180)
         if failure == "timeout"
@@ -32,7 +38,7 @@ def test_requested_adapter_failures_never_mean_clean(tmp_path: Path, name: str, 
         else None
     )
     with (
-        patch.object(module, version, return_value="fixture"),
+        version_patch,
         patch.object(
             module,
             runner,
@@ -43,7 +49,10 @@ def test_requested_adapter_failures_never_mean_clean(tmp_path: Path, name: str, 
         ),
     ):
         if name in {"semgrep", "codeql"}:
-            with patch.object(module.shutil, "which", return_value="tool"):
+            resolver = (
+                "resolve_analyzer_executable" if name == "semgrep" else "resolve_host_executable"
+            )
+            with patch.object(module, resolver, return_value="tool"):
                 result = (
                     module.run_semgrep(source, config, no_network=False)
                     if name == "semgrep"

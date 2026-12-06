@@ -356,7 +356,7 @@ class ScannerAndReporterTests(unittest.TestCase):
             result = scan(root)
             payload = json.loads(to_json(result))
 
-        self.assertEqual("1.18", payload["schema_version"])
+        self.assertEqual("1.19", payload["schema_version"])
         self.assertEqual(root.name, payload["target"])
         self.assertNotIn(str(root), to_json(result))
         self.assertEqual(1, payload["summary"]["files_discovered"])
@@ -817,7 +817,8 @@ class ScannerAndReporterTests(unittest.TestCase):
             (root / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
             stdout = StringIO()
             with (
-                patch("vigil_fuse.cli.shutil.which", return_value="tool.exe"),
+                patch("vigil_fuse.cli.resolve_host_executable", return_value="tool.exe"),
+                patch("vigil_fuse.cli.resolve_analyzer_executable", return_value="gitleaks.exe"),
                 patch(
                     "vigil_fuse.cli.subprocess.run",
                     return_value=SimpleNamespace(returncode=0, stdout=str(root)),
@@ -1002,7 +1003,7 @@ class ScannerAndReporterTests(unittest.TestCase):
             report = json.loads(report_path.read_text(encoding="utf-8"))
             output_dir_created = (root / "scan-results").exists()
         self.assertEqual(0, exit_code)
-        self.assertEqual("1.18", report["schema_version"])
+        self.assertEqual("1.19", report["schema_version"])
         self.assertFalse(output_dir_created)
 
     def test_firmware_target_is_hashed_without_claiming_native_content_scan(self) -> None:

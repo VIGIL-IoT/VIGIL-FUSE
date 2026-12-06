@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111515">
+  <meta name="description" content="VIGIL-FUSE is local, evidence-oriented security analysis for embedded and IoT engineering projects.">
+  <title>VIGIL-FUSE | Product and Technology Pitch</title>
+  <link rel="icon" href="assets/fuse-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#slide-1">Skip to presentation</a>
+  <header class="deck-bar" aria-label="Presentation controls">
+    <a class="brand" href="#slide-1"><img src="assets/fuse-mark.svg" alt=""><span>VIGIL-FUSE</span></a>
+    <div class="controls">
+      <button class="icon-button" id="previous" type="button" aria-label="Previous slide" title="Previous slide">←</button>
+      <span class="slide-counter" aria-live="polite"><span id="current-slide">1</span><span class="counter-divider">/</span><span id="slide-total">21</span></span>
+      <button class="icon-button" id="next" type="button" aria-label="Next slide" title="Next slide">→</button>
+      <button class="text-button" id="fullscreen" type="button" aria-label="Enter full screen">Full screen</button>
+    </div>
+  </header>
+  <main id="presentation" aria-label="VIGIL-FUSE pitch deck">
+    <section class="slide cover active" id="slide-1" data-kind="primary" aria-labelledby="title-1">
+      <div class="cover-copy">
+        <h1 id="title-1">VIGIL-FUSE<br><em>with evidence.</em></h1>
+        <p class="dek">VIGIL-FUSE reviews embedded and IoT project repositories, then gives engineers traceable findings they can inspect and reproduce.</p>
+        <div class="cover-links"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">github.com/VIGIL-IoT/VIGIL-FUSE <span aria-hidden="true">↗</span></a><span>Local-first · Evidence-oriented · Reviewable</span></div>
+      </div>
+      <div class="cover-visual" aria-label="Project inputs flow through bounded analysis into a reviewable evidence record">
+        <svg class="trace" viewBox="0 0 680 540" role="img" aria-labelledby="trace-title trace-desc">
+          <title id="trace-title">One evidence trace</title><desc id="trace-desc">Repository files enter bounded analysis and produce a reviewable finding record.</desc>
+          <path class="trace-line" d="M68 92H210V196H330V276H464V370H614"/>
+          <path class="trace-line soft" d="M68 212H156V196M68 332H250V276M330 196V276M464 276V370"/>
+          <circle class="trace-node" cx="68" cy="92" r="8"/><circle class="trace-node" cx="68" cy="212" r="8"/><circle class="trace-node" cx="68" cy="332" r="8"/>
+          <circle class="trace-node hot" cx="210" cy="196" r="11"/><circle class="trace-node" cx="330" cy="276" r="11"/><circle class="trace-node hot" cx="464" cy="370" r="11"/>
+          <rect class="trace-card" x="495" y="318" width="142" height="108" rx="4"/><path class="trace-card-line" d="M514 345h90M514 362h72M514 389h90M514 406h49"/>
+          <text x="38" y="63">SOURCE</text><text x="38" y="183">BUILD</text><text x="38" y="303">HARDWARE</text>
+          <text x="181" y="164">DISCOVERY</text><text x="303" y="244">ANALYSIS</text><text x="434" y="338">EVIDENCE</text><text x="498" y="452">REVIEWABLE RECORD</text>
+        </svg>
+        <p class="visual-caption">One repository. Bounded stages. A traceable result.</p>
+      </div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/README.md">Project overview</a><span>Slide 1 of 18</span></div>
+    </section>
+
+    <section class="slide" id="slide-2" data-kind="primary" aria-labelledby="title-2">
+      <div class="slide-heading"><h2 id="title-2">One product can span<br><em>many security domains.</em></h2><p class="dek">A connected device is assembled from code, build systems, dependencies, firmware, hardware descriptions, and delivery workflows.</p></div>
+      <div class="stack-map" aria-label="Layers found in a connected engineering project">
+        <div class="stack-label"><b>Application source</b><small>C · C++ · Python · scripts</small></div>
+        <div class="stack-label"><b>Build and configuration</b><small>SDK config · CI · IaC</small></div>
+        <div class="stack-label"><b>Dependencies and artifacts</b><small>Manifests · SBOM · firmware</small></div>
+        <div class="stack-label"><b>Hardware context</b><small>Schematics · BOM · netlists</small></div>
+        <div class="stack-label"><b>Product and deployment</b><small>Targets · interfaces · release</small></div>
+      </div>
+      <aside class="side-note"><span class="note-mark">↳</span><p>Each layer brings its own formats, assumptions, and specialist tools.</p><small>Observed project scope varies by target and selected analysis stage.</small></aside>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">Architecture and scope</a><span>Slide 2 of 18</span></div>
+    </section>
+
+    <section class="slide split" id="slide-3" data-kind="primary" aria-labelledby="title-3">
+      <div class="slide-heading"><h2 id="title-3">More alerts do not<br><em>create more clarity.</em></h2><p class="dek">Separate scanners often leave engineers to reconcile output formats, repeated signals, scope, and evidence by hand.</p></div>
+      <div class="friction-list">
+        <div><span class="friction-no">A</span><p><b>Different records</b><small>Locations, identifiers, and metadata do not line up.</small></p></div>
+        <div><span class="friction-no">B</span><p><b>Different certainty</b><small>Severity, confidence, reachability, and validation are easy to conflate.</small></p></div>
+        <div><span class="friction-no">C</span><p><b>Different scope</b><small>Missing tools or skipped stages can look like a clean result unless coverage travels with it.</small></p></div>
+        <div><span class="friction-no">D</span><p><b>Different evidence</b><small>Reproducing a result may require rebuilding the context that produced it.</small></p></div>
+      </div>
+      <div class="callout"><span>THE ENGINEERING GAP</span><p>Not simply finding a signal. Knowing what was examined, what supports it, and what still needs review.</p></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/finding-schema.md">Finding schema</a><span>Slide 3 of 18</span></div>
+    </section>
+
+    <section class="slide product" id="slide-4" data-kind="primary" aria-labelledby="title-4">
+      <div class="slide-heading"><h2 id="title-4">FUSE makes repository analysis<br><em>easier to review.</em></h2><p class="dek">A local tool for embedded and IoT projects that gathers bounded evidence across selected software, build, dependency, firmware, hardware, and policy inputs.</p></div>
+      <div class="product-flow" aria-label="FUSE workflow: inspect, record, review">
+        <div class="flow-step"><div class="flow-icon folder-icon"><i></i><i></i><i></i></div><h3>Inspect</h3><p>Discover supported project inputs and report stage coverage.</p></div>
+        <span class="flow-connector" aria-hidden="true">→</span>
+        <div class="flow-step"><div class="flow-icon record-icon"><i></i><i></i><i></i><i></i></div><h3>Record</h3><p>Attach findings to rules, locations, evidence, and provenance.</p></div>
+        <span class="flow-connector" aria-hidden="true">→</span>
+        <div class="flow-step"><div class="flow-icon review-icon"><i></i><i></i></div><h3>Review</h3><p>Export consistent JSON, text, and SARIF for engineering follow-up.</p></div>
+      </div>
+      <p class="scope-strip"><b>Today:</b> a bounded analysis layer for embedded and IoT repositories. <b>Not:</b> proof that a device is exploitable or safe.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md">Usage guide</a><span>Slide 4 of 18</span></div>
+    </section>
+
+    <section class="slide" id="slide-5" data-kind="primary" aria-labelledby="title-5">
+      <div class="slide-heading"><h2 id="title-5">A practical core, with<br><em>scope shown explicitly.</em></h2><p class="dek">FUSE uses native rules and optional local tools. A support label is part of the product, not a footnote.</p></div>
+      <div class="capability-grid">
+        <article class="cap-card"><span class="cap-state current">SUPPORTED</span><h3>Repository signals</h3><p>Native source and configuration rules, GitHub Actions checks, and platform-aware discovery.</p><small>Profiles include generic, ESP-IDF, Zephyr, embedded Linux, and RTL focus.</small></article>
+        <article class="cap-card"><span class="cap-state current">SUPPORTED</span><h3>Build and project context</h3><p>Bounded metadata from selected build files and known generated context. Project commands are not run.</p><small>Selection and missing context stay visible in coverage.</small></article>
+        <article class="cap-card"><span class="cap-state partial">OPTIONAL / PARTIAL</span><h3>Dependencies and firmware</h3><p>Selected inventory and advisory tools can be requested locally. Missing tools and incomplete inputs are explicit.</p><small>No automatic extraction or claim of shipped components.</small></article>
+        <article class="cap-card"><span class="cap-state experimental">EXPERIMENTAL</span><h3>Specialist analysis</h3><p>Selected integrations and evidence adapters extend coverage for specific targets and formats.</p><small>Availability depends on the tool, input, and selected stage.</small></article>
+      </div>
+      <div class="legend"><span><i class="legend-dot green"></i> supported</span><span><i class="legend-dot amber"></i> partial or optional</span><span><i class="legend-dot red"></i> experimental</span><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/src/vigil_fuse/support-matrix.json">Full machine-readable support matrix ↗</a></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">Architecture limits</a><span>Slide 5 of 18</span></div>
+    </section>
+
+    <section class="slide" id="slide-6" data-kind="primary" aria-labelledby="title-6">
+      <div class="slide-heading"><h2 id="title-6">Bounded stages.<br><em>Clear coverage.</em></h2></div>
+      <div class="architecture-flow" aria-label="Current FUSE scan flow">
+        <div class="arch-node input"><small>INPUT</small><b>Local target</b><span>Repository or selected artifact</span></div><div class="arch-arrow">↓</div>
+        <div class="arch-node"><small>DISCOVERY</small><b>Bounded inputs</b><span>Profile · file limits · selected scope</span></div><div class="arch-arrow">↓</div>
+        <div class="arch-branches"><div class="branch"><b>Native rules</b><span>Selected source and config</span></div><div class="branch"><b>Context adapters</b><span>Build · hardware · platform</span></div><div class="branch"><b>Optional tools</b><span>Only when requested</span></div></div><div class="arch-arrow">↓</div>
+        <div class="arch-node"><small>NORMALIZE</small><b>Findings + coverage</b><span>Candidate, partial, unavailable, or failed</span></div><div class="arch-arrow">↓</div>
+        <div class="arch-output"><b>JSON</b><b>Text</b><b>SARIF</b><span>+ provenance manifest</span></div>
+      </div>
+      <p class="footnote">Optional tools run on the local host by default. Explicit Docker mode has its own trust boundaries. FUSE does not execute build commands from the target.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">Architecture details</a><span>Slide 6 of 18</span></div>
+    </section>
+
+    <section class="slide evidence" id="slide-7" data-kind="primary" aria-labelledby="title-7">
+      <div class="slide-heading"><h2 id="title-7">A finding carries<br><em>the context to question it.</em></h2><p class="dek">FUSE keeps properties that answer different questions separate.</p></div>
+      <div class="evidence-card" aria-label="Fields in a FUSE finding">
+        <div class="evidence-top"><span class="record-label">FINDING RECORD</span><span class="record-version">SCHEMA 1.19</span></div>
+        <div class="evidence-code"><span class="code-key">rule_id</span><span>FUSE-CXX-001</span><span class="code-key">location</span><span>boundary/memory.c:11</span><span class="code-key">severity</span><span class="tone-med">medium</span><span class="code-key">confidence</span><span class="tone-med">medium</span><span class="code-key">applicability</span><span class="tone-review">candidate</span><span class="code-key">validation</span><span class="tone-review">not-validated</span><span class="code-key">evidence</span><span>redacted source context</span><span class="code-key">coverage</span><span>stage status + limits</span></div>
+      </div>
+      <div class="evidence-points"><div><b>What matched?</b><small>Rule and version</small></div><div><b>Where?</b><small>Stable target location</small></div><div><b>How certain?</b><small>Confidence, separate from severity</small></div><div><b>What remains?</b><small>Applicability, validation, and coverage</small></div></div>
+      <p class="footnote">Evidence is bounded and redacted. A candidate is a prompt for review, not a confirmed vulnerability.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/finding-schema.md">Schema reference</a><span>Slide 7 of 18</span></div>
+    </section>
+
+    <section class="slide product-demo" id="slide-8" data-kind="primary" aria-labelledby="title-8">
+      <div class="slide-heading"><h2 id="title-8">From local project<br><em>to reviewable files.</em></h2><p class="dek">The stable command-line release works from a developer checkout and emits portable reports.</p></div>
+      <div class="terminal" aria-label="Documented FUSE command line example"><div class="terminal-bar"><span></span><span></span><span></span><b>local shell · documented workflow</b></div><pre><code><i>$</i> python -m pip install vigil-fuse==0.6.0
+<i>$</i> vigil-fuse doctor
+<i>$</i> vigil-fuse scan path/to/embedded-project --output-dir .fuse-results
+
+<span class="term-ok">Scan status: see coverage in report</span>
+<span class="term-muted">Output: .fuse-results/</span></code></pre></div>
+      <div class="report-stack"><h3>Output set</h3><div><b><code>findings.json</code></b><small>Canonical structured results and coverage</small></div><div><b><code>findings.txt</code></b><small>Readable terminal report</small></div><div><b><code>findings.sarif</code></b><small>Code-scanning interchange</small></div><div><b><code>FUSE_SCAN_PROVENANCE.json</code></b><small>Report hashes and scan identity</small></div></div>
+      <div class="product-demo-note"><span class="status-dot"></span><p>This is a documented command example, not a captured screenshot. FUSE also ships an interactive terminal experience and a desktop GUI.</p></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md">Install and report guide</a><span>Slide 8 of 18</span></div>
+    </section>
+
+    <section class="slide proof" id="slide-9" data-kind="primary" aria-labelledby="title-9">
+      <div class="slide-heading"><h2 id="title-9">Evidence exists.<br><em>Accuracy unproven.</em></h2><p class="dek">Separate product checks from claims about detection quality.</p></div>
+      <div class="proof-grid"><article><strong>15</strong><h3>public repositories</h3><p>Pinned evaluation set</p></article><article><strong>15</strong><h3>analysis scopes</h3><p>Recorded across the set</p></article><article><strong>70</strong><h3>candidate signals</h3><p>Every signal unadjudicated</p></article></div>
+      <div class="proof-footer"><div class="ci-stamp"><span class="ci-check">CI</span><p><b>Cross-platform CI is configured</b><small>6 matrix contexts: Linux on Python 3.11–3.14, Windows 3.11, macOS 3.11</small></p></div><div class="unknown-box"><b>Precision / recall: unknown</b><span>No adjudicated labels. The corpus is not an accuracy benchmark.</span></div></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/evaluation-program-dashboard.md">Evaluation program</a><span>Slide 9 of 18</span></div>
+    </section>
+
+    <section class="slide case-study" id="slide-10" data-kind="primary" aria-labelledby="title-10">
+      <div class="slide-heading"><h2 id="title-10">One signal.<br><em>Limits included.</em></h2></div>
+      <div class="case-steps"><div class="case-step"><span>TARGET</span><b>14 C/C++ files</b><small>Controlled local fixture</small></div><div class="case-step"><span>PARSE</span><b>12 of 12 TUs</b><small>Compilation database selected</small></div><div class="case-step"><span>DETECT</span><b>1 direct-call candidate</b><small><code>gets</code> · CWE-242</small></div><div class="case-step"><span>REVIEW</span><b>Not validated</b><small>Reachability and exploitability unknown</small></div></div>
+      <div class="finding-sample"><div class="sample-top"><span>FUSE-CXX-001</span><span>MEDIUM · CANDIDATE</span></div><blockquote><code>boundary/memory.c:11</code><br><span>Direct call to <code>gets</code> reported by the selected Clang semantic stage.</span></blockquote><div class="sample-meta"><span>Severity: medium</span><span>Confidence: medium</span><span>Applicability: candidate</span><span>Validation: not-validated</span></div></div>
+      <p class="case-caveat"><b>Scope caveat:</b> the overall fixture scan was incomplete because the GitHub Actions stage had no workflows to examine. This is an integration fixture, not a field-accuracy result.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/experiments/clang-semantic-cli-integration-2026-12-04.md">Experiment record</a><span>Slide 10 of 18</span></div>
+    </section>
+
+    <section class="slide comparison" id="slide-11" data-kind="primary" aria-labelledby="title-11">
+      <div class="slide-heading"><h2 id="title-11">Specialists go deep.<br><em>FUSE connects the review.</em></h2><p class="dek">A product architecture comparison, not a feature audit of individual vendors.</p></div>
+      <table class="comparison-table">
+        <caption>Conceptual comparison between specialist tools and FUSE</caption>
+        <thead><tr><th scope="col">Review need</th><th scope="col">Single-domain tool</th><th scope="col">FUSE today</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Deep analysis</th><td>Specialized by design</td><td>Uses native rules and selected optional tools</td></tr>
+          <tr><th scope="row">Mixed project inputs</th><td>Usually scoped to its target type</td><td>Bounded embedded / IoT repository context</td></tr>
+          <tr><th scope="row">Finding record</th><td>Tool-specific output</td><td>Normalized fields plus coverage and provenance</td></tr>
+          <tr><th scope="row">Validation</th><td>Depends on tool and workflow</td><td>Review candidate status stays distinct</td></tr>
+        </tbody>
+      </table>
+      <div class="comparison-note"><span>DESIGN INTENT</span><p>Reuse mature analysis where practical. Keep each signal's source and limits visible. FUSE complements specialist tools; it does not replace them.</p></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">Current architecture</a><span>Slide 11 of 18</span></div>
+    </section>
+
+    <section class="slide ecosystem" id="slide-12" data-kind="primary" aria-labelledby="title-12">
+      <div class="slide-heading"><h2 id="title-12">Reuse what works.<br><em>Own the evidence boundary.</em></h2><p class="dek">FUSE keeps core behavior local and lets engineers request specialist stages when their inputs and environment support them.</p></div>
+      <div class="reuse-flow"><div><b>REUSE</b><small>Selected local analyzers</small></div><span>↓</span><div><b>ADAPT</b><small>Bound output and tool status</small></div><span>↓</span><div><b>EXTEND</b><small>Attach to a shared evidence model</small></div><span>↓</span><div><b>BUILD</b><small>Only for a scoped gap</small></div></div>
+      <div class="integration-pills"><span>Syft · component inventory</span><span>OSV-Scanner · advisory lookup</span><span>Gitleaks · history signals</span><span>Binwalk · firmware signatures</span><span>OPA · selected policy evaluation</span><span>Clang · experimental semantic stage</span></div>
+      <p class="footnote">Adapters are optional and stage-specific. A listed integration does not mean every scan runs it; several require explicit user selection and installed tools.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md#optional-analysis-stages">Optional analysis stages</a><span>Slide 12 of 18</span></div>
+    </section>
+
+    <section class="slide vision" id="slide-13" data-kind="primary" aria-labelledby="title-13">
+      <div class="slide-heading"><h2 id="title-13">A broader scanner,<br><em>still honest about scope.</em></h2><p class="dek">The direction is a single entry point that can understand a target, choose relevant analysis, and explain what did or did not run.</p></div>
+      <div class="vision-command"><span class="prompt">$</span><code>fuse scan .</code><span class="vision-tag">VISION</span></div>
+      <div class="domain-roadmap"><div class="domain-current"><small>PRODUCT CENTER TODAY</small><b>Embedded and IoT repositories</b><span>Source · configuration · selected build and hardware context</span></div><div class="domain-future"><small>EXPANSION AREAS TO EVALUATE</small><div><span>Containers</span><span>IaC</span><span>Web / APIs</span><span>Cryptography</span><span>Supply chain</span><span>More firmware targets</span></div></div></div>
+      <p class="vision-warning"><b>Roadmap, not current coverage.</b> New domains require an explicit adapter, evidence contract, tests, and honest support status before they become supported.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/src/vigil_fuse/support-matrix.json">Current support matrix</a><span>Slide 13 of 18</span></div>
+    </section>
+
+    <section class="slide future-architecture" id="slide-14" data-kind="primary" aria-labelledby="title-14">
+      <div class="slide-heading"><h2 id="title-14">Expand by capability,<br><em>not by wrapper count.</em></h2><p class="dek">A future registry can make analysis selection inspectable while the evidence model remains the stable boundary.</p></div>
+      <div class="future-flow" aria-label="Conceptual future architecture, not all implemented">
+        <div class="future-box solid"><small>NOW · IMPLEMENTED</small><b>Target + bounded discovery</b><span>Profiles, selected inputs, known limits</span></div>
+        <div class="future-arrow">↓</div>
+        <div class="future-box outline"><small>V1.0 DIRECTION</small><b>Capability registry</b><span>Declared inputs, tool requirements, support status</span></div>
+        <div class="future-branches"><div>Native analysis</div><div>Optional backends</div><div>Specialist engines</div></div>
+        <div class="future-arrow">↓</div>
+        <div class="future-box solid"><small>CORE DESIGN TODAY</small><b>Finding + coverage + provenance</b><span>One record, explicit uncertainty</span></div>
+        <div class="future-arrow">↓</div><div class="future-box output"><b>Review and export</b><span>Human decision stays in the loop</span></div>
+      </div>
+      <p class="footnote">The registry and automatic cross-domain orchestration are a design direction. Current tools and stages are selected and scoped by existing CLI options.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">Implemented architecture</a><span>Slide 14 of 18</span></div>
+    </section>
+
+    <section class="slide why-now" id="slide-15" data-kind="primary" aria-labelledby="title-15">
+      <div class="slide-heading"><h2 id="title-15">Security work needs<br><em>evidence across a lifecycle.</em></h2></div>
+      <div class="why-grid"><article><span>01 · PRACTICE</span><h3>Secure development is a lifecycle concern.</h3><p>NIST SSDF provides a common set of practices for reducing software vulnerabilities and addressing their causes.</p><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218 ↗</a></article><article><span>02 · INVENTORY</span><h3>Component context needs usable records.</h3><p>CISA's SBOM Minimum Elements document discusses component detail, machine-processable data, and known unknowns.</p><a href="https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf">CISA draft for public comment, 2025 ↗</a></article></div>
+      <div class="why-takeaway"><span>FUSE'S RESPONSE</span><p>Make scan scope, stage status, and evidence reviewable alongside the result.</p></div>
+      <p class="footnote">The CISA document linked here is explicitly a draft for public comment, not a final policy. These sources support context, not a market-size or adoption claim.</p>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">FUSE evidence design</a><span>Slide 15 of 18</span></div>
+    </section>
+
+    <section class="slide timeline" id="slide-16" data-kind="primary" aria-labelledby="title-16">
+      <div class="slide-heading"><h2 id="title-16">A growing product surface,<br><em>release by release.</em></h2><p class="dek">Canonical repository release notes record the progression. Dates below are release dates, not user-growth claims.</p></div>
+      <div class="release-line"><div><span>26 OCT 2026</span><b>0.2</b><small>Native rule and platform refinements</small></div><div><span>12 NOV 2026</span><b>0.3</b><small>Optional Ghidra and analysis workflows</small></div><div><span>15 NOV 2026</span><b>0.4</b><small>Bounded binary and project context</small></div><div><span>28 NOV 2026</span><b>0.5</b><small>Canonical repository integration</small></div><div class="latest"><span>01 DEC 2026</span><b>0.6</b><small>Current stable release</small></div></div>
+      <div class="timeline-note"><span class="status-dot"></span><p>These milestones describe published software. They do not imply production deployments, adoption, or independently validated detection accuracy.</p></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/CHANGELOG.md">Canonical changelog</a><span>Slide 16 of 18</span></div>
+    </section>
+
+    <section class="slide roadmap" id="slide-17" data-kind="primary" aria-labelledby="title-17">
+      <div class="slide-heading"><h2 id="title-17">Grow coverage.<br><em>Keep the limits.</em></h2><p class="dek">Milestone-based direction. No delivery dates are implied.</p></div>
+      <div class="roadmap-lanes"><article class="roadmap-now"><span>NOW · RELEASED</span><h3>Make the current core dependable</h3><ul><li>Stable 0.6.0 package</li><li>Embedded and IoT repository analysis</li><li>Reports carry coverage and provenance</li></ul></article><article><span>NEXT · ROADMAP</span><h3>Qualify specific extensions</h3><ul><li>Validate experimental semantic analysis</li><li>Improve evidence quality and review workflow</li><li>Expand evaluation with adjudicated labels</li></ul></article><article><span>V1.0 · VISION</span><h3>Capability-aware project analysis</h3><ul><li>Inspectable stage selection</li><li>Consistent adapters and status contracts</li><li>Broader targets only when qualified</li></ul></article><article><span>BEYOND · RESEARCH</span><h3>Explore harder domains</h3><ul><li>Formal and cryptographic analysis</li><li>More cross-layer relationships</li><li>Evidence-backed scope, stage by stage</li></ul></article></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/src/vigil_fuse/support-matrix.json">See today's support states</a><span>Slide 17 of 18</span></div>
+    </section>
+    <section class="slide close" id="slide-18" data-kind="primary" aria-labelledby="title-18">
+      <div class="close-mark" aria-hidden="true">F</div><div class="close-copy"><h2 id="title-18">Try it on<br><em>a real project.</em></h2><p class="dek">Review the scope, run a local scan, and tell us where the evidence helps or falls short.</p><div class="close-actions"><a class="primary-link" href="https://github.com/VIGIL-IoT/VIGIL-FUSE">Explore the repository <span aria-hidden="true">↗</span></a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md">Read the usage guide <span aria-hidden="true">↗</span></a><a href="https://pypi.org/project/vigil-fuse/0.6.0/">Install release 0.6.0 <span aria-hidden="true">↗</span></a></div><div class="close-install"><code>python -m pip install vigil-fuse==0.6.0</code></div></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">VIGIL-IoT / VIGIL-FUSE</a><span>Slide 18 of 18</span></div>
+    </section>
+
+    <section class="slide appendix" id="slide-19" data-kind="appendix" aria-labelledby="title-19">
+      <div class="slide-heading"><h2 id="title-19">Read the support status<br><em>before the feature name.</em></h2></div>
+      <div class="appendix-grid"><article><span class="cap-state current">SUPPORTED</span><h3>Documented current stage</h3><p>Implemented scope is listed in the matrix and can be selected for supported inputs.</p></article><article><span class="cap-state partial">PARTIAL</span><h3>Coverage is bounded</h3><p>A limited format or analysis route, or a stage that can leave unknowns based on its inputs.</p></article><article><span class="cap-state experimental">EXPERIMENTAL</span><h3>Qualification in progress</h3><p>Evidence is narrow or exploratory. It should not be presented as broadly validated coverage.</p></article><article><span class="cap-state planned">PLANNED</span><h3>Not implemented</h3><p>A roadmap item. It is not selected by a current scan.</p></article></div>
+      <p class="footnote">The JSON support matrix is the machine-readable source for current statuses; documentation gives the detailed scope and limits.</p><div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/src/vigil_fuse/support-matrix.json">Support matrix</a><span>APPENDIX</span></div>
+    </section>
+
+    <section class="slide appendix" id="slide-20" data-kind="appendix" aria-labelledby="title-20">
+      <div class="slide-heading"><h2 id="title-20">Local by default.<br><em>Boundaries still matter.</em></h2></div>
+      <div class="trust-grid"><div><b>Target files</b><p>Read within bounded discovery and per-stage limits. Native rules do not import project code.</p></div><div><b>Project commands</b><p>Build files and compilation database commands are data. FUSE does not execute them.</p></div><div><b>Optional tools</b><p>Run only when selected. Host mode has host privileges; Docker mode is explicit and relies on trusted local images.</p></div><div><b>Network access</b><p>Core local scan needs no hosted service. Some optional advisory paths may use the network.</p></div><div><b>Hardware</b><p>File evidence only. FUSE does not contact a device or verify physical connectivity.</p></div><div><b>Finding status</b><p>Candidate signals need human validation. Severity is not proof of exploitability or deployment.</p></div></div>
+      <p class="footnote">See the threat model before using optional analyzers on untrusted inputs.</p><div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/threat-model.md">Threat model</a><span>APPENDIX</span></div>
+    </section>
+
+    <section class="slide appendix sources" id="slide-21" data-kind="appendix" aria-labelledby="title-21">
+      <div class="slide-heading"><h2 id="title-21">Every claim has<br><em>a path to its source.</em></h2></div>
+      <div class="source-columns"><div><h3>Repository evidence</h3><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/README.md">Project overview and release</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/architecture.md">Architecture and limits</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/finding-schema.md">Finding schema</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/usage.md">Install and reports</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/evaluation-program-dashboard.md">Evaluation program</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/docs/experiments/clang-semantic-cli-integration-2026-12-04.md">Clang fixture record</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/CHANGELOG.md">Release history</a></div><div><h3>External context</h3><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, Secure Software Development Framework</a><a href="https://www.cisa.gov/sites/default/files/2025-08/2025_CISA_SBOM_Minimum_Elements.pdf">CISA SBOM Minimum Elements, 2025 draft</a><a href="https://pypi.org/project/vigil-fuse/0.6.0/">PyPI release 0.6.0</a></div></div>
+      <div class="attribution"><b>Project authors</b><span>Shantanu · Shivam · Armaan Malhotra</span><small>Names from package metadata. No roles inferred. VIGIL-FUSE uses its custom Restricted Use License v1.2, not an OSI-approved open-source license.</small></div>
+      <div class="slide-source"><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">Source repository</a><span>END</span></div>
+    </section>
+  </main>
+  <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
+  <noscript><p class="noscript">Enable JavaScript for slide navigation. The content is available as a static document when printed.</p></noscript>
+</body>
+</html>

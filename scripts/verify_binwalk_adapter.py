@@ -9,7 +9,6 @@ import io
 import json
 import lzma
 import os
-import shutil
 import struct
 import subprocess
 import sys
@@ -19,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from vigil_fuse.analyzer_runtime import resolve_host_executable
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_TIMEOUT_SECONDS = 240
@@ -211,7 +211,7 @@ def configure_binwalk_environment(
 ) -> Path | None:
     """Make an explicitly supplied Binwalk executable discoverable by FUSE."""
     if executable is None:
-        discovered = shutil.which("binwalk", path=env.get("PATH"))
+        discovered = resolve_host_executable("binwalk", search_path=env.get("PATH"))
         return Path(discovered) if discovered else None
 
     resolved = executable.expanduser().resolve()

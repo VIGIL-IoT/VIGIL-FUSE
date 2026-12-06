@@ -8,8 +8,49 @@ from typing import Mapping, Sequence
 
 from .path_safety import assert_no_path_aliases
 
-SUPPORTED_ANALYZERS = frozenset({"syft", "osv-scanner", "binwalk", "gitleaks", "trivy"})
+SUPPORTED_ANALYZERS = frozenset({"syft", "osv-scanner", "binwalk", "gitleaks", "trivy", "semgrep"})
 _DIGEST_REFERENCE = re.compile(r"(?:^|@)sha256:([0-9a-f]{64})$")
+
+
+@dataclass(frozen=True)
+class ContainerPolicy:
+    network: str = "none"
+    filesystem: str = "read-only-input"
+    devices: tuple[str, ...] = ()
+    cpu: int = 1
+    memory_mb: int = 2048
+    pids: int = 64
+    timeout: int = 300
+    stdout_limit: int = 8 * 1024 * 1024
+    stderr_limit: int = 1024 * 1024
+    artifact_size: int = 8 * 1024 * 1024
+    temporary_mb: int = 1024
+    working_directory: str = "/work"
+    environment: tuple[str, ...] = ("HOME=/work", "TMPDIR=/work")
+    executable_scratch: bool = False
+
+    def validate(self) -> None:
+        if (
+            self.network != "none"
+            or self.filesystem != "read-only-input"
+            or self.devices
+            or self.working_directory != "/work"
+            or self.environment != ("HOME=/work", "TMPDIR=/work")
+            or type(self.executable_scratch) is not bool
+        ):
+            raise ValueError("Unsupported sandbox policy")
+        for value, maximum in (
+            (self.cpu, 4),
+            (self.memory_mb, 8192),
+            (self.pids, 256),
+            (self.timeout, 3600),
+            (self.stdout_limit, 16 * 1024 * 1024),
+            (self.stderr_limit, 2 * 1024 * 1024),
+            (self.artifact_size, 16 * 1024 * 1024),
+            (self.temporary_mb, 4096),
+        ):
+            if type(value) is not int or not 1 <= value <= maximum:
+                raise ValueError("Invalid sandbox budget")
 
 
 @dataclass(frozen=True)
@@ -76,6 +117,32 @@ def parse_image_assignments(values: Sequence[str]) -> dict[str, str]:
             raise ValueError(f"Sandbox image for {analyzer} was specified more than once")
         images[analyzer] = validate_image_reference(reference)
     return images
+
+
+def container_isolation_arguments(
+    policy: ContainerPolicy, *, authorized_network: bool = False
+) -> list[str]:
+    """Apply one container isolation policy for all external evidence adapters."""
+    policy.validate()
+    memory = (
+        f"{policy.memory_mb // 1024}g" if policy.memory_mb % 1024 == 0 else f"{policy.memory_mb}m"
+    )
+    return [
+        "--network",
+        "bridge" if authorized_network else "none",
+        "--ipc=private",
+        "--cgroupns=private",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges=true",
+        f"--pids-limit={policy.pids}",
+        f"--memory={memory}",
+        f"--memory-swap={memory}",
+        f"--cpus={policy.cpu}",
+        f"--user={container_user()}",
+        "--ulimit",
+        "core=0",
+    ]
 
 
 def _container_path(path: Path, root: Path, destination: str) -> str | None:
@@ -161,25 +228,16 @@ def build_create_command(
     if not command or Path(command[0]).stem.casefold() != analyzer:
         raise ValueError(f"Sandbox command does not match configured analyzer {analyzer}")
 
-    network = "bridge" if analyzer == "osv-scanner" and sandbox.allow_osv_network else "none"
+    policy = ContainerPolicy(memory_mb=1024, temporary_mb=64)
     result = [
         sandbox.runtime,
         "create",
         "--pull=never",
         "--name",
         container_name,
-        "--network",
-        network,
-        "--ipc=private",
-        "--cgroupns=private",
-        "--read-only",
-        "--cap-drop=ALL",
-        "--security-opt=no-new-privileges=true",
-        "--pids-limit=64",
-        "--memory=1g",
-        "--memory-swap=1g",
-        "--cpus=1",
-        f"--user={container_user()}",
+        *container_isolation_arguments(
+            policy, authorized_network=analyzer == "osv-scanner" and sandbox.allow_osv_network
+        ),
         "--tmpfs",
         "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777",
         "--env",

@@ -4,15 +4,15 @@ import argparse
 from contextlib import nullcontext
 from dataclasses import asdict, replace
 import hashlib
+import importlib.metadata as importlib_metadata
 import importlib.util
 import json
 import os
 import platform
-import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable, Literal, TextIO, TypedDict
+from typing import TYPE_CHECKING, Callable, Literal, NotRequired, TextIO, TypedDict
 
 from . import __version__
 from . import user_state
@@ -22,7 +22,9 @@ from .analyzer_sandbox import AnalyzerSandbox, parse_image_assignments
 from .analyzer_runtime import (
     analyzer_execution_detail,
     analyzer_sandbox_context,
+    inspect_tool_version,
     resolve_analyzer_executable,
+    resolve_host_executable,
 )
 from .analyzers import (
     AdapterResult,
@@ -38,11 +40,15 @@ from .software_codeql import run_codeql
 from .software_iac import run_trivy_config
 from .software_secrets import run_trivy_secrets
 from .software_container_image import run_trivy_image
+from .software_trivy_sca import run_trivy_sca
 from .software_correlation import correlate_findings
 from .dependency_analyzers import read_sbom_components
 from .baseline import create_baseline, diff_baseline, suppress_finding, unsuppress_finding
 from .build_context import inspect_compilation_database, inspect_platformio
 from .config import ScanConfig, load_config
+from .scanner_contracts import execute_legacy_adapter
+from .crypto_cli import register_commands as register_crypto_commands
+from .crypto_cli import run_command as run_crypto_command
 from .component_graph import build_component_graph
 from .analysis_router import plan_analysis
 from .repo_dna import inspect_repository
@@ -80,6 +86,17 @@ from .policy import (
 )
 from .product_context import import_vex, inspect_provenance, validate_package_purl
 from .profiles import PROFILES, get_profile
+from .producer_federation import (
+    PRODUCERS,
+    PRODUCER_PROFILES,
+    SCHEMA_VERSION as PRODUCER_SCHEMA_VERSION,
+    ExecutionMode,
+    NetworkMode,
+    ProducerRoute,
+    finalize_producer_routes,
+    producer_runs_from_analyzers,
+    route_profile,
+)
 from .reporting import to_json, to_text
 from .reasoning.cli import add_commands, doctor_status, doctor_text, enrich_scan, run_command
 from .report_pdf import write_pdf_report
@@ -97,6 +114,7 @@ from .scanner import (
     scan,
 )
 from .setup.manager import (
+    ToolCheck,
     inspect_environment,
     load_manifest,
     normalize_platform,
@@ -161,6 +179,32 @@ class _ScanPlan(TypedDict):
     network: str
     resource_limits: dict[str, int | float]
     executed: bool
+    producer_federation: dict[str, object] | None
+
+
+class _ProducerReadinessStages(TypedDict):
+    binary: str
+    version_probe: str
+    adapter: str
+    adapter_validation: str
+    live_validation: str
+    package: NotRequired[str]
+
+
+class _ProducerReadinessRow(TypedDict):
+    producer_id: str
+    display_name: str
+    availability: str
+    integration: str
+    readiness_stages: _ProducerReadinessStages
+    summary_status: str
+    version: str | None
+    executable: str | None
+    capabilities: list[str]
+    capability_execution_modes: dict[str, list[str]]
+    sandbox_requirements: dict[str, str]
+    sandbox_requirement: str
+    detail: str
 
 
 def _safe_print(
@@ -174,9 +218,14 @@ def _safe_print(
     print(rendered, end=end, file=file, flush=flush)
 
 
-def _optional_analyzer_available(name: str, sandbox: AnalyzerSandbox | None) -> bool:
+def _optional_analyzer_available(
+    name: str,
+    sandbox: AnalyzerSandbox | None,
+    *,
+    target: Path | None = None,
+) -> bool:
     if sandbox is None:
-        return resolve_analyzer_executable(name) is not None
+        return resolve_analyzer_executable(name, target=target) is not None
     image = sandbox.image_for(name)
     if sandbox.runtime is None or image is None:
         return False
@@ -194,6 +243,371 @@ def _optional_analyzer_available(name: str, sandbox: AnalyzerSandbox | None) -> 
     return inspected.returncode == 0
 
 
+def _producer_routes(
+    *,
+    profile: str,
+    target_kind: str,
+    analyzer_sandbox: AnalyzerSandbox | None,
+    ghidra_install_dir: Path | None,
+    semgrep_config: Path | None,
+    codeql_database: Path | None,
+    container_image: str | None,
+    git_history: bool,
+    trivy_cache_dir: Path | None = None,
+    target: Path | None = None,
+) -> tuple[ProducerRoute, ...]:
+    available: dict[str, bool] = {}
+    for producer_id in PRODUCERS:
+        if producer_id in {"joern", "emba"}:
+            available[producer_id] = False
+        elif producer_id == "ghidra":
+            available[producer_id] = (
+                inspect_ghidra(ghidra_install_dir, target=target).status == "available"
+            )
+        elif producer_id == "lief":
+            available[producer_id] = importlib.util.find_spec("lief") is not None
+        elif producer_id == "codeql":
+            available[producer_id] = codeql_database is not None and _optional_analyzer_available(
+                producer_id, analyzer_sandbox, target=target
+            )
+        else:
+            available[producer_id] = _optional_analyzer_available(
+                producer_id, analyzer_sandbox, target=target
+            )
+
+    execution_mode: Literal["host", "docker"] = "docker" if analyzer_sandbox is not None else "host"
+    trivy_cache_available = False
+    if trivy_cache_dir is not None:
+        try:
+            assert_no_path_aliases(trivy_cache_dir)
+            trivy_cache_available = trivy_cache_dir.is_dir()
+        except (OSError, RuntimeError, ValueError):
+            trivy_cache_available = False
+    return route_profile(
+        profile,
+        target_kind=target_kind,
+        available=available,
+        capability_available={
+            ("trivy", "dependency.inventory"): trivy_cache_available,
+            ("trivy", "dependency.advisory"): trivy_cache_available,
+        },
+        execution_mode=execution_mode,
+        authorized=True,
+        local_semgrep_rules=semgrep_config is not None,
+        local_container_image=container_image is not None,
+        include_history=git_history,
+        allow_high_cost=False,
+    )
+
+
+def _producer_route_plan(
+    *,
+    profile: str,
+    target_kind: str,
+    analyzer_sandbox: AnalyzerSandbox | None,
+    ghidra_install_dir: Path | None,
+    semgrep_config: Path | None,
+    codeql_database: Path | None,
+    container_image: str | None,
+    git_history: bool,
+    trivy_cache_dir: Path | None = None,
+    target: Path | None = None,
+) -> dict[str, object]:
+    routes = _producer_routes(
+        profile=profile,
+        target_kind=target_kind,
+        analyzer_sandbox=analyzer_sandbox,
+        ghidra_install_dir=ghidra_install_dir,
+        semgrep_config=semgrep_config,
+        codeql_database=codeql_database,
+        container_image=container_image,
+        git_history=git_history,
+        trivy_cache_dir=trivy_cache_dir,
+        target=target,
+    )
+    return {
+        "schema_version": PRODUCER_SCHEMA_VERSION,
+        "profile": profile,
+        "plan_only": True,
+        "routes": [route.to_dict() for route in routes],
+        "runs": [],
+    }
+
+
+def _producer_execution_requests(
+    routes: tuple[ProducerRoute, ...], *, target: Path | None = None
+) -> dict[str, bool]:
+    """Map selected federation capabilities onto existing optional adapter switches."""
+    requests = {
+        "sbom": False,
+        "vulnerabilities": False,
+        "trivy_sca_inventory": False,
+        "trivy_sca_advisory": False,
+        "firmware": False,
+        "ghidra": False,
+        "git_history": False,
+        "iac": False,
+        "trivy_secrets": False,
+        "codeql": False,
+    }
+    route_options = {
+        ("dependency.inventory", "trivy"): "trivy_sca_inventory",
+        ("dependency.inventory", "syft"): "sbom",
+        ("dependency.advisory", "trivy"): "trivy_sca_advisory",
+        ("dependency.advisory", "osv-scanner"): "vulnerabilities",
+        ("firmware.signature", "binwalk"): "firmware",
+        ("binary.callgraph", "ghidra"): "ghidra",
+        ("secret.git-history", "gitleaks"): "git_history",
+        ("iac.configuration", "trivy"): "iac",
+        ("secret.current-tree", "trivy"): "trivy_secrets",
+        ("source.semantic-flow", "codeql"): "codeql",
+    }
+    for route in routes:
+        if route.status != "selected" or route.producer_id is None:
+            continue
+        option = route_options.get((route.capability_id, route.producer_id))
+        if option is not None:
+            requests[option] = True
+    return requests
+
+
+def _producer_readiness(
+    checks: tuple[ToolCheck, ...], ghidra: object
+) -> list[_ProducerReadinessRow]:
+    managed_checks = {check.id: check for check in checks}
+    ghidra_status = getattr(ghidra, "status", "unavailable")
+    ghidra_version = getattr(ghidra, "version", None)
+    ghidra_launcher = getattr(ghidra, "launcher", None)
+    ghidra_detail = getattr(ghidra, "detail", "Ghidra readiness was not established.")
+    rows: list[_ProducerReadinessRow] = []
+
+    for producer_id, definition in PRODUCERS.items():
+        version: str | None = None
+        executable: str | None = None
+        detail = ""
+        if producer_id in managed_checks:
+            check = managed_checks[producer_id]
+            executable = check.executable
+            version = check.version
+            detail = check.detail
+            availability = (
+                "available"
+                if check.status == "AVAILABLE"
+                else "unsupported"
+                if check.status in {"UNSUPPORTED", "WRONG_VERSION"}
+                else "broken"
+                if check.status == "BROKEN"
+                else "version-unverified"
+                if executable is not None
+                else "unavailable"
+            )
+        elif producer_id == "ghidra":
+            executable = str(ghidra_launcher) if ghidra_launcher is not None else None
+            version = ghidra_version if isinstance(ghidra_version, str) else None
+            detail = str(ghidra_detail)
+            availability = (
+                "available"
+                if ghidra_status == "available" and version
+                else "unsupported"
+                if ghidra_status == "incompatible"
+                else "version-unverified"
+                if executable is not None
+                else "unavailable"
+            )
+        elif producer_id == "lief":
+            executable = "python package" if importlib.util.find_spec("lief") is not None else None
+            if executable is not None:
+                try:
+                    version = importlib_metadata.version("lief")
+                except importlib_metadata.PackageNotFoundError:
+                    version = None
+            availability = (
+                "available"
+                if version
+                else "version-unverified"
+                if executable is not None
+                else "unavailable"
+            )
+            detail = "LIEF is imported as an optional Python package."
+        else:
+            executable = resolve_analyzer_executable(producer_id)
+            version = inspect_tool_version(executable) if executable is not None else None
+            availability = (
+                "available"
+                if version
+                else "version-unverified"
+                if executable is not None
+                else "unavailable"
+            )
+            if producer_id == "joern":
+                detail = (
+                    "FUSE supports normalized import only; a live Joern runner is not implemented."
+                )
+            elif producer_id == "emba":
+                detail = "FUSE has no managed EMBA runner; deep firmware integration is planned."
+            elif executable is not None and version is None:
+                detail = (
+                    "Executable was found, but the bounded version probe did not confirm a version."
+                )
+            elif version:
+                detail = (
+                    "A bounded version probe completed; version compatibility policy is not pinned."
+                )
+
+        if not detail and not availability == "available":
+            detail = "No usable producer executable or package was found."
+        integration = (
+            "active"
+            if definition.active_capabilities
+            else "import-only"
+            if definition.import_capabilities
+            else "planned"
+        )
+        capabilities = list(
+            dict.fromkeys(
+                (
+                    *definition.active_capabilities,
+                    *definition.import_capabilities,
+                    *definition.planned_capabilities,
+                )
+            )
+        )
+        binary_present = executable is not None and executable != "python package"
+        package_present = executable == "python package"
+        version_probe = (
+            "VERSION_PROBED"
+            if version
+            else "VERSION_PROBE_FAILED"
+            if binary_present or package_present
+            else "NOT_PROBED"
+        )
+        adapter_status = "ADAPTER_AVAILABLE" if integration != "planned" else "BLOCKED"
+        adapter_validation = (
+            "ADAPTER_VALIDATED" if adapter_status == "ADAPTER_AVAILABLE" else "NOT_VALIDATED"
+        )
+        live_validation = "LIVE_VALIDATION_PENDING" if integration == "active" else "BLOCKED"
+        readiness_stages: _ProducerReadinessStages = {
+            "binary": "BINARY_PRESENT" if binary_present else "NOT_FOUND",
+            "version_probe": version_probe,
+            "adapter": adapter_status,
+            "adapter_validation": adapter_validation,
+            "live_validation": live_validation,
+        }
+        if package_present:
+            readiness_stages["package"] = "PACKAGE_PRESENT"
+        elif producer_id == "lief":
+            readiness_stages["package"] = "NOT_FOUND"
+
+        if integration == "planned" or availability in {"unsupported", "broken"}:
+            summary_status = "BLOCKED"
+        elif integration == "import-only":
+            summary_status = "ADAPTER_VALIDATED"
+        elif not binary_present and not package_present:
+            summary_status = "BLOCKED"
+        elif version_probe != "VERSION_PROBED":
+            summary_status = "PACKAGE_PRESENT" if package_present else "BINARY_PRESENT"
+        elif adapter_validation == "ADAPTER_VALIDATED":
+            summary_status = "ADAPTER_VALIDATED"
+        else:
+            summary_status = "ADAPTER_AVAILABLE"
+
+        capability_execution_modes: dict[str, list[str]] = {
+            capability: [
+                str(mode)
+                for mode in dict(definition.capability_modes).get(
+                    capability, definition.execution_modes
+                )
+            ]
+            for capability in capabilities
+        }
+        sandbox_requirements = {
+            capability: (
+                "Docker required"
+                if modes == ["docker"]
+                else "Host only; not an OS sandbox"
+                if modes == ["host"]
+                else "FUSE import only; no analyzer sandbox"
+                if modes == ["import"]
+                else "Native adapter; no external sandbox"
+                if modes == ["native"]
+                else "Host or Docker; Docker is required for strict no-network scans"
+                if producer_id == "semgrep" and set(modes) == {"host", "docker"}
+                else "Host or Docker"
+                if set(modes) == {"host", "docker"}
+                else "See registered execution modes"
+            )
+            for capability, modes in capability_execution_modes.items()
+        }
+        unique_execution_modes = {
+            mode for modes in capability_execution_modes.values() for mode in modes
+        }
+        sandbox_requirement = (
+            "runner not implemented"
+            if integration == "planned"
+            else "FUSE import only"
+            if integration == "import-only"
+            else "host execution only; not an OS sandbox"
+            if unique_execution_modes == {"host"}
+            else "Docker required"
+            if unique_execution_modes == {"docker"}
+            else "host or Docker; use Docker when strict isolation is required"
+            if unique_execution_modes == {"host", "docker"}
+            else "varies by capability; see capability_execution_modes"
+        )
+        rows.append(
+            {
+                "producer_id": producer_id,
+                "display_name": definition.display_name,
+                "availability": availability,
+                "integration": integration,
+                "readiness_stages": readiness_stages,
+                "summary_status": summary_status,
+                "version": safe_terminal_text(version) if version else None,
+                "executable": safe_terminal_text(executable) if executable else None,
+                "capabilities": capabilities,
+                "capability_execution_modes": capability_execution_modes,
+                "sandbox_requirements": sandbox_requirements,
+                "sandbox_requirement": sandbox_requirement,
+                "detail": safe_terminal_text(detail),
+            }
+        )
+    return rows
+
+
+def _producer_tool_digests(
+    sandbox: AnalyzerSandbox, analyzers: tuple[AnalyzerStatus, ...]
+) -> dict[str, str]:
+    image_names = {
+        "semgrep": "semgrep",
+        "syft": "syft",
+        "osv-scanner": "osv-scanner",
+        "binwalk": "binwalk",
+        "gitleaks": "gitleaks",
+        "trivy": "trivy",
+    }
+    observed_producers = {
+        {
+            "gitleaks-history": "gitleaks",
+            "trivy-config": "trivy",
+            "trivy-secrets": "trivy",
+            "trivy-sca-inventory": "trivy",
+            "trivy-sca-advisory": "trivy",
+            "trivy-image": "trivy",
+        }.get(analyzer.name, analyzer.name)
+        for analyzer in analyzers
+    }
+    digests: dict[str, str] = {}
+    for producer_id in sorted(observed_producers):
+        image_name = image_names.get(producer_id)
+        reference = sandbox.image_for(image_name) if image_name is not None else None
+        if reference is None or "sha256:" not in reference:
+            continue
+        digest = reference.rsplit("sha256:", 1)[-1].casefold()
+        if len(digest) == 64 and all(character in "0123456789abcdef" for character in digest):
+            digests[producer_id] = digest
+    return digests
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="vigil-fuse",
@@ -202,6 +616,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"FUSE {__version__}")
     commands = parser.add_subparsers(dest="command")
     register_frontier_commands(commands)
+    register_crypto_commands(commands)
     commands.add_parser("welcome", help="show the FUSE first-run welcome again")
     inspect_parser = commands.add_parser("inspect", help="inspect repository characteristics")
     inspect_parser.add_argument("target", type=Path)
@@ -356,6 +771,11 @@ def _parser() -> argparse.ArgumentParser:
     )
     scan_parser.add_argument("--config", type=Path, help="load scan options from a TOML file")
     scan_parser.add_argument("--profile", choices=tuple(PROFILES), help="input discovery profile")
+    scan_parser.add_argument(
+        "--producer-profile",
+        choices=PRODUCER_PROFILES,
+        help="select an opt-in evidence producer profile and run its available adapters",
+    )
     scan_parser.add_argument(
         "--target-label",
         help="shareable report and baseline identity, such as organization/repository; local paths stay private",
@@ -549,6 +969,14 @@ def _parser() -> argparse.ArgumentParser:
         help="run redacted Trivy secret checks in the Docker analyzer sandbox",
     )
     scan_parser.add_argument(
+        "--trivy-cache-dir",
+        type=Path,
+        help=(
+            "use a prepopulated local Trivy database for producer-profile SCA; "
+            "the cache is mounted read-only and database updates are disabled"
+        ),
+    )
+    scan_parser.add_argument(
         "--container-image",
         help="scan an explicitly selected local Docker image with Trivy; no pulls or database updates",
     )
@@ -583,7 +1011,7 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         metavar="TOOL=IMAGE@sha256:DIGEST",
-        help="local digest-pinned analyzer image; repeat for syft, osv-scanner, binwalk, gitleaks, or trivy",
+        help="local digest-pinned analyzer image; repeat for semgrep, syft, osv-scanner, binwalk, gitleaks, or trivy",
     )
     scan_parser.add_argument(
         "--sandbox-allow-osv-network",
@@ -823,6 +1251,7 @@ def _doctor(
     rtl_availability, rtl_backend, rtl_version, verible_status = inspect_rtl_backend()
     reasoning_config = config.reasoning if config is not None else ScanConfig().reasoning
     reasoning_status = doctor_status(reasoning_config)
+    producer_readiness = _producer_readiness(checks, ghidra)
     if output_format == "json":
         report = {
             "schema_version": 1,
@@ -896,6 +1325,7 @@ def _doctor(
                     "detail": ghidra.detail,
                 }
             ],
+            "producer_readiness": producer_readiness,
         }
         _safe_print(json.dumps(report, indent=2, ensure_ascii=True))
         return 0
@@ -913,6 +1343,39 @@ def _doctor(
                 f"  {check.display_name}: {check.version or 'version unavailable'} "
                 f"[{check.executable}] [{check.status}]"
             )
+    _safe_print("Evidence producer readiness:")
+    for row in producer_readiness:
+        capabilities = row["capabilities"]
+        stages = row["readiness_stages"]
+        stage_details = [
+            ("binary", stages["binary"]),
+            ("version", stages["version_probe"]),
+            ("adapter", stages["adapter"]),
+            ("adapter validation", stages["adapter_validation"]),
+            ("live validation", stages["live_validation"]),
+        ]
+        if "package" in stages:
+            stage_details.insert(1, ("package", stages["package"]))
+        stage_text = "; ".join(f"{name} {status}" for name, status in stage_details)
+        _safe_print(
+            f"  {row['display_name']}: {row['summary_status']} "
+            f"({stage_text})"
+            f" / {row['version'] or 'version not confirmed'}"
+        )
+        if isinstance(capabilities, list):
+            _safe_print("    capabilities: " + ", ".join(str(item) for item in capabilities))
+            for capability in capabilities:
+                modes = row["capability_execution_modes"].get(capability, [])
+                requirement = row["sandbox_requirements"].get(
+                    capability, "no execution mode registered"
+                )
+                _safe_print(
+                    f"    {capability}: execution {', '.join(modes) or 'unknown'}; "
+                    f"sandbox requirement: {requirement}"
+                )
+        _safe_print(f"    sandbox requirement: {row['sandbox_requirement']}")
+        if row["detail"]:
+            _safe_print(f"    {row['detail']}")
     clang_availability = "available" if clang_status.status == "completed" else clang_status.status
     _safe_print(f"  Clang semantic analyzer: {clang_availability}")
     _safe_print(f"  LLVM/Clang version: {clang_status.version or 'not detected'}")
@@ -1085,6 +1548,7 @@ def _scan_plan(
     *,
     target: Path,
     profile: str,
+    producer_profile: str | None,
     target_label: str | None,
     build_dir: Path | None,
     zephyr_hardening_report: Path | None,
@@ -1126,6 +1590,9 @@ def _scan_plan(
     codeql_database: Path | None = None,
     iac: bool = False,
     trivy_secrets: bool = False,
+    trivy_sca_inventory: bool = False,
+    trivy_sca_advisories: bool = False,
+    trivy_cache_dir: Path | None = None,
     container_image: str | None = None,
     path_filtered: bool = False,
 ) -> int:
@@ -1206,7 +1673,7 @@ def _scan_plan(
             max_discovered_directories=max_discovered_directories,
         )
     available = {
-        name: _optional_analyzer_available(name, analyzer_sandbox)
+        name: _optional_analyzer_available(name, analyzer_sandbox, target=target)
         for name in ("syft", "osv-scanner", "binwalk", "gitleaks")
     }
 
@@ -1486,7 +1953,7 @@ def _scan_plan(
                 ),
             }
         )
-    ghidra_probe = inspect_ghidra(ghidra_install_dir) if ghidra else None
+    ghidra_probe = inspect_ghidra(ghidra_install_dir, target=target) if ghidra else None
     ghidra_stage_status: _PlanStageStatus = "skipped"
     ghidra_stage_reason = "optional; select one executable with --ghidra"
     if ghidra:
@@ -1534,9 +2001,9 @@ def _scan_plan(
     )
     if git_history:
         repository_root = False
-        git_available = shutil.which("git") is not None
+        git_available = resolve_host_executable("git", target=target) is not None
         if target.is_dir():
-            git = shutil.which("git")
+            git = resolve_host_executable("git", target=target)
             if git is not None:
                 try:
                     root_result = subprocess.run(
@@ -1585,6 +2052,7 @@ def _scan_plan(
         ("codeql", "codeql", codeql_database is not None, True),
         ("trivy-config", "trivy", iac, False),
         ("trivy-secrets", "trivy", trivy_secrets, False),
+        ("trivy-sca", "trivy", trivy_sca_inventory or trivy_sca_advisories, False),
         ("trivy-image", "trivy", container_image is not None, True),
     ):
         status: _PlanStageStatus = "skipped"
@@ -1592,17 +2060,26 @@ def _scan_plan(
         if requested:
             if path_filtered and name != "trivy-image":
                 reason = "This adapter cannot preserve the requested FUSE path filters."
-            elif host_only and analyzer_sandbox is not None:
+            elif host_only and analyzer_sandbox is not None and name != "semgrep":
                 reason = "This adapter cannot run in the selected Docker analyzer sandbox."
             elif not host_only and analyzer_sandbox is None:
                 reason = "This adapter requires the no-network Docker analyzer sandbox."
-            elif no_network and name in {"semgrep", "codeql", "trivy-image"}:
+            elif no_network and (
+                name in {"codeql", "trivy-image"}
+                or (name == "semgrep" and analyzer_sandbox is None)
+            ):
                 reason = "Strict host network isolation is unavailable; the adapter will not run."
             else:
-                installed = _optional_analyzer_available(tool, analyzer_sandbox)
+                installed = _optional_analyzer_available(tool, analyzer_sandbox, target=target)
+                if name == "trivy-sca" and trivy_cache_dir is None:
+                    installed = False
                 status = "planned" if installed else "unavailable"
                 reason = (
-                    "Explicit bounded analysis; coverage and applicability require review."
+                    "Offline vulnerability scan over Trivy-recognized local manifests using the supplied cache; build inclusion and reachability remain unknown."
+                    if installed and name == "trivy-sca"
+                    else "A local Trivy vulnerability database cache must be supplied with --trivy-cache-dir."
+                    if name == "trivy-sca" and trivy_cache_dir is None
+                    else "Explicit bounded analysis; coverage and applicability require review."
                     if installed
                     else "The configured optional analyzer is unavailable."
                 )
@@ -1632,6 +2109,28 @@ def _scan_plan(
                     else "the selected compilation database could not be indexed"
                 ),
             }
+        )
+
+    producer_federation = None
+    if producer_profile is not None:
+        producer_target_kind = (
+            kind
+            if kind in {"sbom", "firmware-image", "directory"}
+            else "source-file"
+            if get_profile(profile).supports(target)
+            else "unsupported-file"
+        )
+        producer_federation = _producer_route_plan(
+            profile=producer_profile,
+            target_kind=producer_target_kind,
+            analyzer_sandbox=analyzer_sandbox,
+            ghidra_install_dir=ghidra_install_dir,
+            semgrep_config=semgrep_config,
+            codeql_database=codeql_database,
+            container_image=container_image,
+            git_history=git_history,
+            trivy_cache_dir=trivy_cache_dir,
+            target=target,
         )
 
     plan: _ScanPlan = {
@@ -1712,6 +2211,7 @@ def _scan_plan(
             "plan_preview_seconds": plan_preview_seconds,
         },
         "executed": False,
+        "producer_federation": producer_federation,
     }
     if output_format == "json":
         _safe_print(json.dumps(plan, indent=2, ensure_ascii=True))
@@ -1761,6 +2261,19 @@ def _scan_plan(
                 f"translation unit(s); commands will not run."
             )
         _safe_print(f"Selected profile controls analyzer routing: {profile}")
+        if producer_federation is not None:
+            _safe_print(
+                f"Evidence producer profile: {producer_profile} (route plan only; existing analyzer options control execution)"
+            )
+            routes = producer_federation.get("routes")
+            if isinstance(routes, list):
+                for route in routes:
+                    if isinstance(route, dict):
+                        _safe_print(
+                            f"  {route.get('capability', 'unknown')}: "
+                            f"{route.get('producer') or 'none'} / {route.get('status', 'unknown')}"
+                            + (f" ({route['reason']})" if route.get("reason") else "")
+                        )
         for hint in cyber_physical_hints:
             _safe_print(
                 f"Experimental command available: {hint['name']} ({'; '.join(hint['evidence'])})"
@@ -1838,17 +2351,39 @@ def _analyze_with_optional_tools(
     offline_vulnerabilities: bool,
     git_history: bool = False,
     no_network: bool = False,
+    osv_no_network: bool | None = None,
     sbom_input: bool = False,
     semgrep_config: Path | None = None,
     codeql_database: Path | None = None,
     codeql_queries: Path | None = None,
     iac: bool = False,
     trivy_secrets: bool = False,
+    trivy_sca_inventory: bool = False,
+    trivy_sca_advisories: bool = False,
+    trivy_cache_dir: Path | None = None,
     container_image: str | None = None,
     path_filtered: bool = False,
     docker_sandbox: bool = False,
     event_tracker: ScanEventTracker | None = None,
+    scanner_config: ScanConfig | None = None,
 ) -> ScanResult:
+    if scanner_config is not None and scanner_config.scanner.network_access == "deny":
+        no_network = True
+        osv_no_network = True
+        offline_vulnerabilities = True
+
+    def invoke(adapter_id: str, handler: Callable[[], AdapterResult]) -> AdapterResult:
+        return execute_legacy_adapter(
+            adapter_id,
+            target=target,
+            output_dir=output_dir,
+            handler=handler,
+            scanner_settings=scanner_config.scanner if scanner_config is not None else None,
+            adapter_settings=scanner_config.adapter_settings
+            if scanner_config is not None
+            else None,
+        )
+
     analyzers = list(result.analyzers)
     findings = list(result.findings)
     artifacts = list(result.artifacts)
@@ -1916,10 +2451,20 @@ def _analyze_with_optional_tools(
                     detail="The input is already an SBOM; FUSE uses it directly rather than regenerating it.",
                 )
             )
+    elif path_filtered and (sbom or vulnerabilities):
+        inventory_status = "partial"
+        if sbom:
+            analyzers.append(
+                AnalyzerStatus(
+                    "syft",
+                    "skipped",
+                    detail="Dependency inventory cannot preserve the requested FUSE path filters.",
+                )
+            )
     elif sbom or vulnerabilities:
         if event_tracker is not None:
             event_tracker.start_stage("syft", "Dependency inventory", analyzer="syft")
-        syft_result = generate_sbom(target, output_dir)
+        syft_result = invoke("syft", lambda: generate_sbom(target, output_dir))
         analyzers.append(syft_result.status)
         findings.extend(syft_result.findings)
         artifacts.extend(syft_result.artifacts)
@@ -1937,7 +2482,23 @@ def _analyze_with_optional_tools(
             )
 
     if vulnerabilities:
-        if sbom_too_large:
+        if path_filtered:
+            osv_result = None
+            analyzers.append(
+                AnalyzerStatus(
+                    "osv-scanner",
+                    "skipped",
+                    detail="Dependency advisory scanning cannot preserve the requested FUSE path filters.",
+                )
+            )
+            if event_tracker is not None:
+                event_tracker.finish_stage(
+                    "osv-scanner",
+                    StageStatus.SKIPPED,
+                    reason="Dependency advisory scanning cannot preserve the requested FUSE path filters.",
+                    analyzer="osv-scanner",
+                )
+        elif sbom_too_large:
             osv_result = None
         elif firmware_image and sbom_path is None:
             osv_result = None
@@ -1960,12 +2521,15 @@ def _analyze_with_optional_tools(
                 event_tracker.start_stage(
                     "osv-scanner", "Dependency advisories", analyzer="osv-scanner"
                 )
-            osv_result = scan_vulnerabilities(
-                target,
-                output_dir,
-                sbom_path=sbom_path,
-                offline=offline_vulnerabilities,
-                no_network=no_network,
+            osv_result = invoke(
+                "osv-scanner",
+                lambda: scan_vulnerabilities(
+                    target,
+                    output_dir,
+                    sbom_path=sbom_path,
+                    offline=offline_vulnerabilities,
+                    no_network=no_network if osv_no_network is None else osv_no_network,
+                ),
             )
         if osv_result is not None:
             analyzers.append(osv_result.status)
@@ -2003,7 +2567,7 @@ def _analyze_with_optional_tools(
         else:
             if event_tracker is not None:
                 event_tracker.start_stage("binwalk", "Firmware identification", analyzer="binwalk")
-            binwalk_result = identify_firmware(target, output_dir)
+            binwalk_result = invoke("binwalk", lambda: identify_firmware(target, output_dir))
             analyzers.append(binwalk_result.status)
             findings.extend(binwalk_result.findings)
             artifacts.extend(binwalk_result.artifacts)
@@ -2039,14 +2603,17 @@ def _analyze_with_optional_tools(
         else:
             if event_tracker is not None:
                 event_tracker.start_stage("ghidra", "Ghidra analysis", analyzer="ghidra")
-            ghidra_result = analyze_ghidra(
-                target,
-                output_dir,
-                configured_install_dir=ghidra_install_dir,
-                timeout_seconds=ghidra_timeout_seconds,
-                language=ghidra_language,
-                base_address=ghidra_base_address,
-                compiler_spec=ghidra_compiler_spec,
+            ghidra_result = invoke(
+                "ghidra",
+                lambda: analyze_ghidra(
+                    target,
+                    output_dir,
+                    configured_install_dir=ghidra_install_dir,
+                    timeout_seconds=ghidra_timeout_seconds,
+                    language=ghidra_language,
+                    base_address=ghidra_base_address,
+                    compiler_spec=ghidra_compiler_spec,
+                ),
             )
         analyzers.append(ghidra_result.status)
         findings.extend(ghidra_result.findings)
@@ -2065,7 +2632,7 @@ def _analyze_with_optional_tools(
             event_tracker.start_stage(
                 "gitleaks-history", "Git history analysis", analyzer="gitleaks-history"
             )
-        history_result = scan_git_history(target, output_dir)
+        history_result = invoke("gitleaks-history", lambda: scan_git_history(target, output_dir))
         analyzers.append(history_result.status)
         findings.extend(history_result.findings)
         artifacts.extend(history_result.artifacts)
@@ -2083,6 +2650,7 @@ def _analyze_with_optional_tools(
         ("codeql", codeql_database is not None),
         ("trivy-config", iac),
         ("trivy-secrets", trivy_secrets),
+        ("trivy-sca", trivy_sca_inventory or trivy_sca_advisories),
         ("trivy-image", container_image is not None),
     ):
         if not requested:
@@ -2092,17 +2660,27 @@ def _analyze_with_optional_tools(
             "codeql": "CodeQL analysis",
             "trivy-config": "IaC analysis",
             "trivy-secrets": "Secret analysis",
+            "trivy-sca": "Trivy filesystem SCA",
             "trivy-image": "Container image analysis",
         }[name]
         event_started = False
         if path_filtered and name != "trivy-image":
-            adapter = AdapterResult(
-                AnalyzerStatus(
-                    name,
-                    "skipped",
-                    detail="This adapter cannot preserve requested FUSE path filters.",
+            detail = "This adapter cannot preserve requested FUSE path filters."
+            if name == "trivy-sca":
+                skipped_statuses = []
+                if trivy_sca_inventory:
+                    skipped_statuses.append(
+                        AnalyzerStatus("trivy-sca-inventory", "skipped", detail=detail)
+                    )
+                if trivy_sca_advisories:
+                    skipped_statuses.append(
+                        AnalyzerStatus("trivy-sca-advisory", "skipped", detail=detail)
+                    )
+                adapter = AdapterResult(
+                    skipped_statuses[0], capability_statuses=tuple(skipped_statuses[1:])
                 )
-            )
+            else:
+                adapter = AdapterResult(AnalyzerStatus(name, "skipped", detail=detail))
             if event_tracker is not None:
                 event_tracker.finish_stage(
                     name,
@@ -2110,7 +2688,7 @@ def _analyze_with_optional_tools(
                     reason="This adapter cannot preserve requested FUSE path filters.",
                     analyzer=name,
                 )
-        elif name in {"semgrep", "codeql", "trivy-image"} and docker_sandbox:
+        elif name in {"codeql", "trivy-image"} and docker_sandbox:
             adapter = AdapterResult(
                 AnalyzerStatus(
                     name,
@@ -2130,25 +2708,52 @@ def _analyze_with_optional_tools(
             if event_tracker is not None:
                 event_tracker.start_stage(name, display_name, analyzer=name)
                 event_started = True
-            adapter = run_semgrep(
-                target, semgrep_config, no_network=no_network, output_dir=output_dir
+            adapter = invoke(
+                "semgrep",
+                lambda: run_semgrep(
+                    target, semgrep_config, no_network=no_network, output_dir=output_dir
+                ),
             )
         elif name == "codeql":
             assert codeql_database is not None and codeql_queries is not None
             if event_tracker is not None:
                 event_tracker.start_stage(name, display_name, analyzer=name)
                 event_started = True
-            adapter = run_codeql(target, codeql_database, codeql_queries, no_network=no_network)
+            adapter = invoke(
+                "codeql",
+                lambda: run_codeql(target, codeql_database, codeql_queries, no_network=no_network),
+            )
         elif name == "trivy-config":
             if event_tracker is not None:
                 event_tracker.start_stage(name, display_name, analyzer=name)
                 event_started = True
-            adapter = run_trivy_config(target)
+            adapter = invoke("trivy-config", lambda: run_trivy_config(target))
         elif name == "trivy-secrets":
             if event_tracker is not None:
                 event_tracker.start_stage(name, display_name, analyzer=name)
                 event_started = True
-            adapter = run_trivy_secrets(target)
+            adapter = invoke("trivy-secrets", lambda: run_trivy_secrets(target))
+        elif name == "trivy-sca":
+            if trivy_cache_dir is None:
+                adapter = AdapterResult(
+                    AnalyzerStatus(
+                        "trivy-sca-inventory",
+                        "unavailable",
+                        detail="An explicit local Trivy database cache is required for offline SCA.",
+                    )
+                )
+            else:
+                adapter = invoke(
+                    "trivy-sca",
+                    lambda: run_trivy_sca(
+                        target,
+                        cache_dir=trivy_cache_dir,
+                        output_dir=output_dir,
+                        input_sha256=result.input_manifest_sha256,
+                        include_inventory=trivy_sca_inventory,
+                        include_advisories=trivy_sca_advisories,
+                    ),
+                )
         elif no_network:
             adapter = AdapterResult(
                 AnalyzerStatus(
@@ -2169,8 +2774,9 @@ def _analyze_with_optional_tools(
             if event_tracker is not None:
                 event_tracker.start_stage(name, display_name, analyzer=name)
                 event_started = True
-            adapter = run_trivy_image(container_image)
-        analyzers.append(adapter.status)
+            adapter = invoke("trivy-image", lambda: run_trivy_image(container_image, target=target))
+        capability_statuses = getattr(adapter, "capability_statuses", ())
+        analyzers.extend((adapter.status, *capability_statuses))
         findings.extend(adapter.findings)
         artifacts.extend(adapter.artifacts)
         if event_tracker is not None and event_started:
@@ -2181,21 +2787,30 @@ def _analyze_with_optional_tools(
                 detail=adapter.status.detail,
                 analyzer=name,
             )
-        if name == "trivy-image":
+        if name in {"trivy-image", "trivy-sca"}:
             merged = {
                 (c.source, c.ecosystem, c.name, c.version): c
                 for c in (*components, *adapter.software_components)
             }
-            inventory_status = (
-                adapter.status.status
-                if inventory_status == "not-requested"
-                else "completed"
-                if inventory_status == adapter.status.status == "completed"
-                else "partial"
-            )
-            if len(merged) > 10_000:
-                inventory_status = "partial"
-            components = tuple(merged[key] for key in sorted(merged)[:10_000])
+            if name == "trivy-image" or trivy_sca_inventory:
+                inventory_analyzer = next(
+                    (
+                        item
+                        for item in (adapter.status, *capability_statuses)
+                        if item.name == "trivy-sca-inventory"
+                    ),
+                    adapter.status,
+                )
+                inventory_status = (
+                    inventory_analyzer.status
+                    if inventory_status == "not-requested"
+                    else "completed"
+                    if inventory_status == inventory_analyzer.status == "completed"
+                    else "partial"
+                )
+                if len(merged) > 10_000:
+                    inventory_status = "partial"
+                components = tuple(merged[key] for key in sorted(merged)[:10_000])
     if event_tracker is not None:
         event_tracker.start_stage("evidence-correlation", "Evidence correlation")
     findings = list(correlate_findings(tuple(findings)))
@@ -2344,6 +2959,12 @@ def main(
         return 0
     if args.command in {"digital-twin", "flight-bus", "seu", "physical-reachability"}:
         return run_frontier_command(args)
+    if args.command == "crypto":
+        try:
+            return run_crypto_command(args)
+        except (OSError, RuntimeError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
     if args.command == "inspect":
         try:
             dna = inspect_repository(args.target)
@@ -2501,30 +3122,58 @@ def main(
                 "--ghidra-timeout-seconds must be between "
                 f"{GHIDRA_MINIMUM_TIMEOUT_SECONDS} and {GHIDRA_MAXIMUM_TIMEOUT_SECONDS}"
             )
-        if not ghidra and any(
-            value is not None
-            for value in (args.ghidra_language, args.ghidra_base_address, args.ghidra_compiler_spec)
-        ):
-            raise ValueError("Raw-binary Ghidra options require --ghidra")
         git_history = config.git_history if args.git_history is None else args.git_history
+        iac = args.iac
+        trivy_secrets = args.trivy_secrets
+        trivy_sca_inventory = False
+        trivy_sca_advisories = False
+        trivy_cache_dir = args.trivy_cache_dir.expanduser() if args.trivy_cache_dir else None
         offline_vulnerabilities = (
             config.offline_vulnerabilities
             if args.offline_vulnerabilities is None
             else args.offline_vulnerabilities
         )
-        if offline_vulnerabilities and not vulnerabilities:
-            raise ValueError("--offline-vulnerabilities requires --vulnerabilities")
         analyzer_target = Path(args.target).expanduser()
         assert_no_path_aliases(analyzer_target)
-        if firmware and not analyzer_target.is_file():
-            raise ValueError("--firmware requires a single firmware image file")
-        if ghidra and not analyzer_target.is_file() and not args.plan:
-            raise ValueError("--ghidra requires one executable or firmware file")
+        if trivy_cache_dir is not None:
+            if args.producer_profile is None:
+                raise ValueError("--trivy-cache-dir requires --producer-profile")
+            assert_no_path_aliases(trivy_cache_dir)
+            if not trivy_cache_dir.is_dir():
+                raise ValueError("--trivy-cache-dir must name an existing local directory")
+            target_root = analyzer_target.resolve()
+            cache_root = trivy_cache_dir.resolve()
+            if (
+                target_root == cache_root
+                or target_root in cache_root.parents
+                or cache_root in target_root.parents
+            ):
+                raise ValueError("--trivy-cache-dir and the scan target must not overlap")
         sbom_candidate = analyzer_target.is_file() and is_sbom_candidate(analyzer_target)
         sbom_input = analyzer_target.is_file() and (
             (sbom_candidate and analyzer_target.stat().st_size > MAX_SBOM_DETECTION_BYTES)
             or is_sbom_file(analyzer_target)
         )
+        if (
+            args.producer_profile in {"binary", "firmware", "deep-firmware"}
+            and analyzer_target.is_file()
+            and not sbom_input
+        ):
+            ghidra = True
+        if args.producer_profile in {"firmware", "deep-firmware"}:
+            firmware = True
+        if args.producer_profile == "history":
+            git_history = True
+        firmware_input = firmware or ghidra
+        if firmware and not analyzer_target.is_file():
+            raise ValueError("--firmware requires a single firmware image file")
+        if ghidra and not analyzer_target.is_file() and not args.plan:
+            raise ValueError("--ghidra requires one executable or firmware file")
+        if not ghidra and any(
+            value is not None
+            for value in (args.ghidra_language, args.ghidra_base_address, args.ghidra_compiler_spec)
+        ):
+            raise ValueError("Raw-binary Ghidra options require --ghidra")
         if firmware_input and sbom_input:
             raise ValueError("The target is recognized as an SBOM, not a firmware image")
         if args.vex and not args.product_purl:
@@ -2533,12 +3182,6 @@ def main(
             )
         if args.product_purl:
             validate_package_purl(args.product_purl)
-        if args.vex and not vulnerabilities:
-            raise ValueError(
-                "--vex requires --vulnerabilities so review records can match advisory findings"
-            )
-        if args.provenance and not firmware_input:
-            raise ValueError("--provenance requires --firmware or --ghidra")
         if args.hardware_bom and not analyzer_target.is_dir():
             raise ValueError("--hardware-bom requires a project directory target")
         if args.hardware_netlist and not analyzer_target.is_dir():
@@ -2605,7 +3248,6 @@ def main(
             output_dir = _default_output_dir(analyzer_target)
         if output_dir is not None:
             output_dir = assert_no_path_aliases(output_dir, allow_missing=True)
-        optional_analysis = sbom or vulnerabilities or firmware or ghidra or git_history
         sandbox_images = parse_image_assignments(args.sandbox_image)
         if args.analyzer_sandbox == "host" and (sandbox_images or args.sandbox_allow_osv_network):
             raise ValueError(
@@ -2628,7 +3270,9 @@ def main(
                 "Online OSV matching in Docker mode requires explicit --sandbox-allow-osv-network"
             )
         analyzer_sandbox = AnalyzerSandbox(
-            runtime=shutil.which("docker") if args.analyzer_sandbox == "docker" else None,
+            runtime=resolve_host_executable("docker", target=analyzer_target)
+            if args.analyzer_sandbox == "docker"
+            else None,
             images=sandbox_images,
             target=analyzer_target,
             output_dir=output_dir,
@@ -2636,15 +3280,66 @@ def main(
         )
         if (args.codeql_database is None) != (args.codeql_queries is None):
             raise ValueError("--codeql-database and --codeql-queries must be supplied together")
+        producer_routes: tuple[ProducerRoute, ...] = ()
+        if args.producer_profile is not None:
+            producer_target_kind = (
+                "firmware-image"
+                if firmware_input
+                else "sbom"
+                if sbom_input
+                else "directory"
+                if analyzer_target.is_dir()
+                else "source-file"
+                if get_profile(profile).supports(analyzer_target)
+                else "unsupported-file"
+            )
+            producer_routes = _producer_routes(
+                profile=args.producer_profile,
+                target_kind=producer_target_kind,
+                analyzer_sandbox=(analyzer_sandbox if args.analyzer_sandbox == "docker" else None),
+                ghidra_install_dir=ghidra_install_dir,
+                semgrep_config=args.semgrep_config,
+                codeql_database=args.codeql_database,
+                container_image=args.container_image,
+                git_history=git_history,
+                trivy_cache_dir=trivy_cache_dir,
+                target=analyzer_target,
+            )
+            requests = _producer_execution_requests(producer_routes, target=analyzer_target)
+            sbom = sbom or requests["sbom"]
+            vulnerabilities = vulnerabilities or requests["vulnerabilities"]
+            firmware = firmware or requests["firmware"]
+            ghidra = ghidra or requests["ghidra"]
+            git_history = git_history or requests["git_history"]
+            iac = iac or requests["iac"]
+            trivy_secrets = trivy_secrets or requests["trivy_secrets"]
+            trivy_sca_inventory = requests["trivy_sca_inventory"]
+            trivy_sca_advisories = requests["trivy_sca_advisory"]
+            if requests["vulnerabilities"] and not args.sandbox_allow_osv_network:
+                offline_vulnerabilities = True
+        no_network = args.no_network or args.producer_profile is not None
+        osv_no_network = args.no_network or (
+            args.producer_profile is not None and not args.sandbox_allow_osv_network
+        )
+        if offline_vulnerabilities and not vulnerabilities:
+            raise ValueError("--offline-vulnerabilities requires --vulnerabilities")
+        if args.vex and not vulnerabilities:
+            raise ValueError(
+                "--vex requires --vulnerabilities so review records can match advisory findings"
+            )
+        if args.provenance and not firmware_input:
+            raise ValueError("--provenance requires --firmware or --ghidra")
+        optional_analysis = sbom or vulnerabilities or firmware or ghidra or git_history
         optional_analysis = optional_analysis or any(
             (
                 args.semgrep_config,
                 args.codeql_database,
-                args.iac,
-                args.trivy_secrets,
+                iac,
+                trivy_secrets,
                 args.container_image,
             )
         )
+        optional_analysis = optional_analysis or trivy_sca_inventory or trivy_sca_advisories
         path_filtered = bool(include or exclude)
         if optional_analysis and args.output is not None:
             raise ValueError("Use --output-dir when enabling external analyzers")
@@ -2658,6 +3353,7 @@ def main(
             return _scan_plan(
                 target=analyzer_target,
                 profile=profile,
+                producer_profile=args.producer_profile,
                 target_label=target_label,
                 build_dir=args.build_dir,
                 zephyr_hardening_report=args.zephyr_hardening_report,
@@ -2686,7 +3382,7 @@ def main(
                 max_scan_seconds=max_scan_seconds,
                 git_history=git_history,
                 offline_vulnerabilities=offline_vulnerabilities,
-                no_network=args.no_network,
+                no_network=no_network,
                 output_dir=output_dir or Path(".fuse-results"),
                 output_file=args.output,
                 sbom_input=sbom_input,
@@ -2697,8 +3393,11 @@ def main(
                 rule_timeout_seconds=args.rule_timeout,
                 semgrep_config=args.semgrep_config,
                 codeql_database=args.codeql_database,
-                iac=args.iac,
-                trivy_secrets=args.trivy_secrets,
+                iac=iac,
+                trivy_secrets=trivy_secrets,
+                trivy_sca_inventory=trivy_sca_inventory,
+                trivy_sca_advisories=trivy_sca_advisories,
+                trivy_cache_dir=trivy_cache_dir,
                 container_image=args.container_image,
                 path_filtered=path_filtered,
             )
@@ -2771,8 +3470,13 @@ def main(
         for stage_id, stage_name, enabled in (
             ("semgrep", "Semgrep analysis", args.semgrep_config is not None),
             ("codeql", "CodeQL analysis", args.codeql_database is not None),
-            ("trivy-config", "IaC analysis", args.iac),
-            ("trivy-secrets", "Secret analysis", args.trivy_secrets),
+            ("trivy-config", "IaC analysis", iac),
+            ("trivy-secrets", "Secret analysis", trivy_secrets),
+            (
+                "trivy-sca",
+                "Trivy filesystem SCA",
+                trivy_sca_inventory or trivy_sca_advisories,
+            ),
             ("trivy-image", "Container image analysis", args.container_image is not None),
         ):
             if enabled:
@@ -2849,8 +3553,10 @@ def main(
                 coverage_status=clang_status.status,
             )
         network_policy = (
-            "no-network"
-            if args.no_network
+            "explicit-osv-network"
+            if args.sandbox_allow_osv_network
+            else "no-network"
+            if no_network
             else "offline-vulnerabilities"
             if offline_vulnerabilities
             else "network-allowed"
@@ -2859,7 +3565,7 @@ def main(
             or args.codeql_database
             or args.container_image
             else "no-network"
-            if (args.iac or args.trivy_secrets) and args.analyzer_sandbox == "docker"
+            if (iac or trivy_secrets) and args.analyzer_sandbox == "docker"
             else "not-requested"
         )
         result = replace(result, network_policy=network_policy)
@@ -2896,17 +3602,22 @@ def main(
                     ghidra_compiler_spec=args.ghidra_compiler_spec,
                     git_history=git_history,
                     offline_vulnerabilities=offline_vulnerabilities,
-                    no_network=args.no_network,
+                    no_network=no_network,
+                    osv_no_network=osv_no_network,
                     sbom_input=sbom_input,
                     semgrep_config=args.semgrep_config,
                     codeql_database=args.codeql_database,
                     codeql_queries=args.codeql_queries,
-                    iac=args.iac,
-                    trivy_secrets=args.trivy_secrets,
+                    iac=iac,
+                    trivy_secrets=trivy_secrets,
+                    trivy_sca_inventory=trivy_sca_inventory,
+                    trivy_sca_advisories=trivy_sca_advisories,
+                    trivy_cache_dir=trivy_cache_dir,
                     container_image=args.container_image,
                     path_filtered=path_filtered,
                     docker_sandbox=args.analyzer_sandbox == "docker",
                     event_tracker=event_tracker,
+                    scanner_config=config,
                 )
         if args.product_purl:
             result = replace(result, product_purl=args.product_purl)
@@ -2953,7 +3664,7 @@ def main(
             )
         if args.policy is not None:
             event_tracker.start_stage("policy", "Policy evaluation")
-            policy_results = evaluate_policies(args.policy, result)
+            policy_results = evaluate_policies(args.policy, result, target=analyzer_target)
             event_tracker.finish_stage(
                 "policy",
                 StageStatus.COMPLETE,
@@ -2997,6 +3708,57 @@ def main(
                         ),
                     ),
                 )
+        docker_producers = {
+            "semgrep",
+            "syft",
+            "osv-scanner",
+            "binwalk",
+            "gitleaks-history",
+            "trivy-config",
+            "trivy-secrets",
+            "trivy-sca-inventory",
+            "trivy-sca-advisory",
+        }
+        producer_execution_modes: dict[str, ExecutionMode] = {
+            analyzer.name: (
+                "docker"
+                if args.analyzer_sandbox == "docker" and analyzer.name in docker_producers
+                else "host"
+            )
+            for analyzer in result.analyzers
+        }
+        producer_network_modes: dict[str, NetworkMode] = {}
+        if args.analyzer_sandbox == "docker":
+            producer_network_modes["osv-scanner"] = (
+                "bridge" if args.sandbox_allow_osv_network else "none"
+            )
+        producer_runs = producer_runs_from_analyzers(
+            analyzers=result.analyzers,
+            findings=result.findings,
+            artifacts=result.artifacts,
+            input_identity=f"{result.target_kind}:sha256:{result.input_manifest_sha256}",
+            input_sha256=result.input_manifest_sha256,
+            execution_modes=producer_execution_modes,
+            network_modes=producer_network_modes,
+            tool_digests=(
+                _producer_tool_digests(analyzer_sandbox, result.analyzers)
+                if args.analyzer_sandbox == "docker"
+                else {}
+            ),
+        )
+        federation_plan_only = args.producer_profile is None and not producer_runs
+        producer_routes = finalize_producer_routes(
+            producer_routes,
+            producer_runs,
+            plan_only=federation_plan_only,
+        )
+        result = replace(
+            result,
+            producer_profile=args.producer_profile or "unselected",
+            producer_federation_plan_only=federation_plan_only,
+            producer_routes=producer_routes,
+            producer_runs=producer_runs,
+        )
         event_tracker.start_stage("reports", "Report generation")
         if output_dir is not None:
             _write_reports(result, output_dir)
@@ -3099,7 +3861,7 @@ def main(
             except EOFError:
                 report_answer = ""
             if report_answer in {"y", "yes"}:
-                pdf_path, note = write_pdf_report(result, output_dir)
+                pdf_path, note = write_pdf_report(result, output_dir, target=analyzer_target)
                 if pdf_path is not None:
                     _safe_print(f"PDF report written to {pdf_path}", file=sys.stderr)
                 if note:
@@ -3128,8 +3890,10 @@ def main(
         "gitleaks-history": git_history,
         "semgrep": args.semgrep_config is not None,
         "codeql": args.codeql_database is not None,
-        "trivy-config": args.iac,
-        "trivy-secrets": args.trivy_secrets,
+        "trivy-config": iac,
+        "trivy-secrets": trivy_secrets,
+        "trivy-sca-inventory": trivy_sca_inventory,
+        "trivy-sca-advisory": trivy_sca_advisories,
         "trivy-image": args.container_image is not None,
     }
     if any(

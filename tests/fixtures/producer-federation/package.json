@@ -1,0 +1,7 @@
+{
+  "name": "synthetic-device-fixture",
+  "version": "0.0.0",
+  "dependencies": {
+    "synthetic-device-core": "0.0.0-fixture"
+  }
+}

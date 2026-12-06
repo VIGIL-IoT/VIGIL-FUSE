@@ -20,10 +20,18 @@ from vigil_fuse.analyzers import (
 )
 from vigil_fuse.analyzer_runtime import (
     AnalyzerOutputLimitError,
+    _analyzer_environment,
     _macos_temp_directory_parent,
     _run,
+    analyzer_sandbox_context,
+    inspect_tool_version,
+    process_execution_policy,
+    resolve_analyzer_executable,
+    analyzer_sandbox_active,
 )
+from vigil_fuse.analyzer_sandbox import AnalyzerSandbox
 from vigil_fuse.dependency_analyzers import _cvss_v3_score, _source_location
+from vigil_fuse.history_analyzer import _git_command
 
 
 class OSVNormalizationTests(unittest.TestCase):
@@ -143,6 +151,15 @@ class OSVNormalizationTests(unittest.TestCase):
 
 
 class OptionalAnalyzerTests(unittest.TestCase):
+    def test_inspect_tool_version_redacts_untrusted_output(self) -> None:
+        fake_result = subprocess.CompletedProcess(
+            args=["scanner"], returncode=0, stdout="scanner token=version-secret\n", stderr=""
+        )
+        with patch("vigil_fuse.analyzer_runtime._run", return_value=fake_result):
+            version = inspect_tool_version("scanner")
+
+        self.assertEqual("scanner token=[REDACTED]", version)
+
     def test_macos_temp_directory_uses_the_physical_var_prefix(self) -> None:
         self.assertEqual(
             Path("/private/var/folders/session/T"),
@@ -157,7 +174,9 @@ class OptionalAnalyzerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             with (
-                patch("vigil_fuse.dependency_analyzers.shutil.which", return_value=None),
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable", return_value=None
+                ),
                 patch("vigil_fuse.dependency_analyzers._run") as run,
             ):
                 result = generate_sbom(root, root / "reports")
@@ -170,7 +189,9 @@ class OptionalAnalyzerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             with (
-                patch("vigil_fuse.dependency_analyzers.shutil.which", return_value=None),
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable", return_value=None
+                ),
                 patch("vigil_fuse.dependency_analyzers._run") as run,
             ):
                 result = scan_vulnerabilities(root, root / "reports")
@@ -185,7 +206,9 @@ class OptionalAnalyzerTests(unittest.TestCase):
             firmware = root / "firmware.bin"
             firmware.write_bytes(b"firmware")
             with (
-                patch("vigil_fuse.firmware_analyzer.shutil.which", return_value=None),
+                patch(
+                    "vigil_fuse.firmware_analyzer.resolve_analyzer_executable", return_value=None
+                ),
                 patch("vigil_fuse.firmware_analyzer._run") as run,
             ):
                 result = identify_firmware(firmware, root / "reports")
@@ -241,6 +264,17 @@ class OptionalAnalyzerTests(unittest.TestCase):
             )
 
         self.assertEqual(target.resolve(), Path(completed.stdout.strip()).resolve())
+
+    def test_subprocess_path_omits_relative_entries(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            allowed_directory = str(Path(temporary).resolve())
+            path = os.pathsep.join((".", "relative-tools", allowed_directory))
+            with patch.dict(os.environ, {"PATH": path}, clear=False):
+                completed = _run(
+                    [sys.executable, "-c", "import os; print(os.environ['PATH'])"], timeout=5
+                )
+
+        self.assertEqual(allowed_directory, completed.stdout.strip())
 
     def test_subprocess_environment_omits_common_credential_variables(self) -> None:
         keys = (
@@ -315,6 +349,65 @@ class OptionalAnalyzerTests(unittest.TestCase):
             completed = _run([sys.executable, "-c", code], timeout=5)
 
         self.assertEqual("missing", completed.stdout.strip())
+
+    def test_subprocess_environment_removes_git_config_overrides(self) -> None:
+        code = (
+            "import json, os; print(json.dumps({key: os.getenv(key) for key in "
+            + repr(("GIT_CONFIG_COUNT", "GIT_CONFIG_VALUE_0"))
+            + "}))"
+        )
+        with patch.dict(
+            os.environ,
+            {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_VALUE_0": "invalid-without-key"},
+            clear=False,
+        ):
+            completed = _run([sys.executable, "-c", code], timeout=5)
+
+        self.assertEqual(
+            {"GIT_CONFIG_COUNT": None, "GIT_CONFIG_VALUE_0": None}, json.loads(completed.stdout)
+        )
+
+    def test_scanner_policy_blocks_allowlisted_credentials_without_approval(self) -> None:
+        with patch.dict(
+            os.environ,
+            {
+                "GITHUB_TOKEN": "explicit-test-token",
+                "FUSE_ANALYZER_ENV_ALLOWLIST": f"{Path(sys.executable).stem}:GITHUB_TOKEN",
+            },
+            clear=False,
+        ):
+            with process_execution_policy("safe", allow_sensitive_environment=False):
+                environment = _analyzer_environment([sys.executable])
+
+        self.assertNotIn("GITHUB_TOKEN", environment)
+
+    def test_sandbox_image_inspection_does_not_receive_allowlisted_credentials(self) -> None:
+        fake_result = subprocess.CompletedProcess(
+            args=["docker"],
+            returncode=0,
+            stdout='sha256:abc|["/usr/bin/syft"]\n',
+            stderr="",
+        )
+        sandbox = AnalyzerSandbox(
+            runtime="docker",
+            images={"syft": "registry.example/syft@sha256:" + "a" * 64},
+        )
+        with patch.dict(
+            os.environ,
+            {
+                "GITHUB_TOKEN": "image-inspection-token",
+                "FUSE_ANALYZER_ENV_ALLOWLIST": "docker:GITHUB_TOKEN",
+            },
+            clear=False,
+        ):
+            with analyzer_sandbox_context(sandbox, target=Path.cwd()):
+                with patch(
+                    "vigil_fuse.analyzer_runtime.subprocess.run", return_value=fake_result
+                ) as inspect_image:
+                    executable = resolve_analyzer_executable("syft")
+
+        self.assertEqual("/usr/bin/syft", executable)
+        self.assertNotIn("GITHUB_TOKEN", inspect_image.call_args.kwargs["env"])
 
     def test_subprocess_input_is_closed_to_prevent_interactive_waits(self) -> None:
         completed = _run(
@@ -406,7 +499,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, document, "")
 
             with (
-                patch("vigil_fuse.dependency_analyzers.shutil.which", return_value="syft"),
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
+                    return_value="syft",
+                ),
                 patch("vigil_fuse.dependency_analyzers._tool_version", return_value="syft 1.54.0"),
                 patch("vigil_fuse.dependency_analyzers._run", side_effect=run) as mocked_run,
             ):
@@ -452,7 +548,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
                 [], 1, json.dumps(document), "found vulnerability"
             )
             with (
-                patch("vigil_fuse.dependency_analyzers.shutil.which", return_value="osv-scanner"),
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
+                    return_value="osv-scanner",
+                ),
                 patch(
                     "vigil_fuse.dependency_analyzers._tool_version",
                     return_value="osv-scanner 2.3.0",
@@ -484,7 +583,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
                 "No package sources found, --help for usage information.",
             )
             with (
-                patch("vigil_fuse.dependency_analyzers.shutil.which", return_value="osv-scanner"),
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
+                    return_value="osv-scanner",
+                ),
                 patch(
                     "vigil_fuse.dependency_analyzers._tool_version",
                     return_value="osv-scanner version: 2.7.0",
@@ -508,7 +610,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
             (target / "package-lock.json").touch()
             completed = subprocess.CompletedProcess([], 0, '{"results":[]}', "")
             with (
-                patch("vigil_fuse.dependency_analyzers.shutil.which", return_value="osv-scanner"),
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
+                    return_value="osv-scanner",
+                ),
                 patch(
                     "vigil_fuse.dependency_analyzers._tool_version",
                     return_value="OSV-Scanner 2.3.0",
@@ -530,7 +635,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
             output = root / "reports"
             completed = subprocess.CompletedProcess([], 0, "offset | signature\n", "")
             with (
-                patch("vigil_fuse.firmware_analyzer.shutil.which", return_value="binwalk"),
+                patch(
+                    "vigil_fuse.firmware_analyzer.resolve_analyzer_executable",
+                    return_value="binwalk",
+                ),
                 patch("vigil_fuse.firmware_analyzer._tool_version", return_value="Binwalk v3"),
                 patch("vigil_fuse.firmware_analyzer._run", return_value=completed) as mocked_run,
             ):
@@ -555,7 +663,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
             help_output = subprocess.CompletedProcess([], 0, "Binwalk v2.3.3\nUsage: binwalk", "")
             scan_output = subprocess.CompletedProcess([], 0, "gzip compressed data\n", "")
             with (
-                patch("vigil_fuse.firmware_analyzer.shutil.which", return_value="binwalk"),
+                patch(
+                    "vigil_fuse.firmware_analyzer.resolve_analyzer_executable",
+                    return_value="binwalk",
+                ),
                 patch(
                     "vigil_fuse.analyzer_runtime._run", return_value=version_error
                 ) as version_run,
@@ -581,7 +692,10 @@ class OptionalAnalyzerTests(unittest.TestCase):
             output = root / "reports"
             completed = subprocess.CompletedProcess([], 0, "0123456789", "")
             with (
-                patch("vigil_fuse.firmware_analyzer.shutil.which", return_value="binwalk"),
+                patch(
+                    "vigil_fuse.firmware_analyzer.resolve_analyzer_executable",
+                    return_value="binwalk",
+                ),
                 patch("vigil_fuse.firmware_analyzer._tool_version", return_value="Binwalk v3"),
                 patch("vigil_fuse.firmware_analyzer.MAX_BINWALK_REPORT_BYTES", 8),
                 patch("vigil_fuse.firmware_analyzer._run", return_value=completed),
@@ -611,6 +725,43 @@ class GitHistoryAnalyzerTests(unittest.TestCase):
 
         return command
 
+    def test_git_metadata_commands_run_on_host_inside_docker_sandbox(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            sandbox = AnalyzerSandbox(
+                runtime="docker",
+                images={"gitleaks": f"sha256:{'a' * 64}"},
+                target=target,
+            )
+            completed = subprocess.CompletedProcess([], 0, str(target), "")
+            with (
+                patch.dict(
+                    os.environ,
+                    {
+                        "GIT_CONFIG_COUNT": "1",
+                        "GIT_CONFIG_KEY_0": "core.fsmonitor",
+                        "GIT_CONFIG_VALUE_0": "true",
+                        "GIT_DIR": "injected-repository",
+                        "GIT_PAGER": "injected-pager",
+                    },
+                ),
+                patch("vigil_fuse.history_analyzer.resolve_host_executable", return_value="git"),
+                patch(
+                    "vigil_fuse.analyzer_runtime._run_with_environment",
+                    return_value=completed,
+                ) as run_host,
+                analyzer_sandbox_context(sandbox, target=target),
+            ):
+                result = _git_command(target, "rev-parse", "--show-toplevel")
+                self.assertTrue(analyzer_sandbox_active())
+
+        self.assertIsNotNone(result)
+        run_host.assert_called_once()
+        command = run_host.call_args.args[0]
+        environment = run_host.call_args.kwargs["environment"]
+        self.assertEqual(["-c", "core.fsmonitor=false"], command[1:3])
+        self.assertFalse(any(name.casefold().startswith("git_") for name in environment))
+
     def test_history_report_omits_secret_and_commit_author_fields(self) -> None:
         secret = "s3cr3t-history-value-123456"
         report = [
@@ -631,8 +782,12 @@ class GitHistoryAnalyzerTests(unittest.TestCase):
             root = Path(temporary)
             with (
                 patch(
-                    "vigil_fuse.history_analyzer.shutil.which",
-                    side_effect=lambda name: f"{name}.exe",
+                    "vigil_fuse.history_analyzer.resolve_host_executable",
+                    side_effect=lambda name, *, target=None: f"{name}.exe",
+                ),
+                patch(
+                    "vigil_fuse.history_analyzer.resolve_analyzer_executable",
+                    return_value="gitleaks.exe",
                 ),
                 patch("vigil_fuse.history_analyzer._tool_version", return_value="gitleaks 8.30.0"),
                 patch(
@@ -670,8 +825,12 @@ class GitHistoryAnalyzerTests(unittest.TestCase):
             root = Path(temporary)
             with (
                 patch(
-                    "vigil_fuse.history_analyzer.shutil.which",
-                    side_effect=lambda name: f"{name}.exe",
+                    "vigil_fuse.history_analyzer.resolve_host_executable",
+                    side_effect=lambda name, *, target=None: f"{name}.exe",
+                ),
+                patch(
+                    "vigil_fuse.history_analyzer.resolve_analyzer_executable",
+                    return_value="gitleaks.exe",
                 ),
                 patch("vigil_fuse.history_analyzer._tool_version", return_value="gitleaks 8.30.0"),
                 patch(
@@ -700,8 +859,12 @@ class GitHistoryAnalyzerTests(unittest.TestCase):
             nested.mkdir()
             with (
                 patch(
-                    "vigil_fuse.history_analyzer.shutil.which",
-                    side_effect=lambda name: f"{name}.exe",
+                    "vigil_fuse.history_analyzer.resolve_host_executable",
+                    side_effect=lambda name, *, target=None: f"{name}.exe",
+                ),
+                patch(
+                    "vigil_fuse.history_analyzer.resolve_analyzer_executable",
+                    return_value="gitleaks.exe",
                 ),
                 patch("vigil_fuse.history_analyzer._tool_version", return_value="gitleaks 8.30.0"),
                 patch(
@@ -720,11 +883,12 @@ class GitHistoryAnalyzerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
 
-            def which(name: str) -> str | None:
+            def which(name: str, *, target: Path | None = None) -> str | None:
                 return "git.exe" if name == "git" else None
 
             with (
-                patch("vigil_fuse.history_analyzer.shutil.which", side_effect=which),
+                patch("vigil_fuse.history_analyzer.resolve_host_executable", side_effect=which),
+                patch("vigil_fuse.history_analyzer.resolve_analyzer_executable", return_value=None),
                 patch("vigil_fuse.history_analyzer._run") as run,
             ):
                 result = scan_git_history(root, root / "reports")

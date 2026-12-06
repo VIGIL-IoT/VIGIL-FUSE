@@ -255,6 +255,8 @@ class GhidraDiscoveryTests(unittest.TestCase):
             )
             launcher.parent.mkdir(parents=True)
             launcher.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                launcher.chmod(0o755)
             properties = install / "Ghidra" / "application.properties"
             properties.parent.mkdir()
             properties.write_text(
@@ -263,6 +265,8 @@ class GhidraDiscoveryTests(unittest.TestCase):
             )
             java = root / ("java.exe" if os.name == "nt" else "java")
             java.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                java.chmod(0o755)
             completed = subprocess.CompletedProcess(
                 [str(java), "-version"], 0, "", 'openjdk version "25.0.1" 2026-01-01 LTS'
             )
@@ -287,6 +291,66 @@ class GhidraDiscoveryTests(unittest.TestCase):
             probe = ghidra_analyzer.inspect_ghidra(install, environ={}, which=lambda _: None)
         self.assertEqual("unavailable", probe.status)
         self.assertIn("launcher is missing", probe.detail)
+
+    def test_ghidra_installation_inside_scan_target_is_not_executed(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "repository"
+            install = target / "ghidra"
+            launcher = (
+                install
+                / "support"
+                / ("analyzeHeadless.bat" if os.name == "nt" else "analyzeHeadless")
+            )
+            launcher.parent.mkdir(parents=True)
+            launcher.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                launcher.chmod(0o755)
+            properties = install / "Ghidra" / "application.properties"
+            properties.parent.mkdir(parents=True)
+            properties.write_text("application.version=12.2\n", encoding="utf-8")
+
+            probe = ghidra_analyzer.inspect_ghidra(
+                install, environ={}, which=lambda _: None, target=target
+            )
+
+        self.assertEqual("unsupported", probe.status)
+        self.assertIn("inside the current directory or scan target", probe.detail)
+
+    def test_java_from_scan_target_is_not_used(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "repository"
+            target.mkdir()
+            install = root / "ghidra"
+            launcher = (
+                install
+                / "support"
+                / ("analyzeHeadless.bat" if os.name == "nt" else "analyzeHeadless")
+            )
+            launcher.parent.mkdir(parents=True)
+            launcher.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                launcher.chmod(0o755)
+            properties = install / "Ghidra" / "application.properties"
+            properties.parent.mkdir(parents=True)
+            properties.write_text(
+                "application.version=12.2\napplication.java.min=25\n", encoding="utf-8"
+            )
+            java = target / "bin" / ("java.exe" if os.name == "nt" else "java")
+            java.parent.mkdir()
+            java.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                java.chmod(0o755)
+
+            probe = ghidra_analyzer.inspect_ghidra(
+                install,
+                environ={"JAVA_HOME": str(java.parent.parent)},
+                which=lambda _: None,
+                target=target,
+            )
+
+        self.assertEqual("unavailable", probe.status)
+        self.assertIn("JDK was not found", probe.detail)
 
     def test_prefers_launcher_for_current_host_when_archive_has_both(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -317,6 +381,8 @@ class GhidraDiscoveryTests(unittest.TestCase):
             )
             launcher.parent.mkdir(parents=True)
             launcher.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                launcher.chmod(0o755)
             properties = install / "Ghidra" / "application.properties"
             properties.parent.mkdir()
             properties.write_text(
@@ -337,6 +403,8 @@ class GhidraDiscoveryTests(unittest.TestCase):
             )
             launcher.parent.mkdir(parents=True)
             launcher.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                launcher.chmod(0o755)
             properties = install / "Ghidra" / "application.properties"
             properties.parent.mkdir()
             properties.write_text(
@@ -345,6 +413,8 @@ class GhidraDiscoveryTests(unittest.TestCase):
             missing = ghidra_analyzer.inspect_ghidra(install, environ={}, which=lambda _: None)
             java = root / ("java.exe" if os.name == "nt" else "java")
             java.write_text("", encoding="utf-8")
+            if os.name != "nt":
+                java.chmod(0o755)
             completed = subprocess.CompletedProcess(
                 [str(java), "-version"], 0, "", 'openjdk version "21.0.2" 2024-01-16'
             )
@@ -904,12 +974,12 @@ class GhidraCliTests(unittest.TestCase):
                     / "src"
                     / "vigil_fuse"
                     / "schemas"
-                    / "fuse-report-1.18.schema.json"
+                    / "fuse-report-1.19.schema.json"
                 ).read_text(encoding="utf-8")
             )
         Draft202012Validator(schema).validate(report)
         self.assertEqual(0, result_code)
-        self.assertEqual("1.18", report["schema_version"])
+        self.assertEqual("1.19", report["schema_version"])
         self.assertEqual(2, report["summary"]["finding_count"])
         self.assertTrue(report["summary"]["analysis_performed"])
         self.assertEqual(

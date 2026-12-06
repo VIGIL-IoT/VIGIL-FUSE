@@ -262,7 +262,7 @@ def test_project_to_graph_flow_reachability_runtime_correlation_paths_policy(
     assert to_json(scan_result) == baseline
     report.update(evidence_graph=graph.to_dict())
     schema = json.loads(
-        files("vigil_fuse").joinpath("schemas/fuse-report-1.18.schema.json").read_text()
+        files("vigil_fuse").joinpath("schemas/fuse-report-1.19.schema.json").read_text()
     )
     Draft202012Validator(schema).validate(report)
     assert "integration_secret_value" not in json.dumps(report)

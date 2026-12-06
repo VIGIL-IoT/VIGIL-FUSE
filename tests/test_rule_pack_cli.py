@@ -50,7 +50,7 @@ def test_scan_without_rule_packs_keeps_pack_outputs_empty(tmp_path: Path) -> Non
 
     assert result.rule_packs == ()
     assert result.facts == ()
-    assert report["schema_version"] == "1.18"
+    assert report["schema_version"] == "1.19"
     assert report["scan"]["rule_packs"] == []
     assert report["facts"] == []
     assert "vigil.esp-idf/ESP-JTAG-WITH-SECURITY" not in result.rules_available
@@ -104,7 +104,7 @@ def test_scan_includes_selected_pack_facts_composites_and_provenance(tmp_path: P
 
     schema = json.loads(
         (
-            Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.18.schema.json"
+            Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.19.schema.json"
         ).read_text(encoding="utf-8")
     )
     Draft202012Validator.check_schema(schema)

@@ -1,6 +1,8 @@
 # FUSE architecture
 
-FUSE is a [VIGIL](https://github.com/VIGIL-IoT) Project in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT). It is a Python package with a CLI boundary. The core install includes Tree-sitter and the MATLAB grammar for bounded, source-only MATLAB security analysis; optional system analyzers remain separate.
+FUSE is a [VIGIL](https://github.com/VIGIL-IoT) Project in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT). It is a Python package with CLI and GUI boundaries. The optional `matlab` extra includes Tree-sitter and the MATLAB grammar for bounded source-only analysis; optional system analyzers remain separate.
+
+The [canonical reconciliation record](consolidation/architecture-reconciliation.md) defines the shared scanner registry, execution policy, subprocess runtime and container isolation used by producer profiles and passive evidence adapters. [Crypto exposure analysis](crypto-expansion.md) adds opt-in inventory, CBOM and authorized TLS observations with separate qualification limits.
 
 ## Current system architecture
 
@@ -83,7 +85,7 @@ CLI
  ├─ product-context adapter correlates exact CycloneDX VEX identities and SLSA subject digests
  ├─ common Finding model carries severity, confidence, evidence, component identity, and review context
  ├─ bounded identity engine scores independent project markers without executing project files
- ├─ reporters emit text, schema 1.18 JSON, SARIF, inventories, coverage, and artifact hashes
+ ├─ reporters emit text, schema 1.19 JSON, SARIF, inventories, coverage, and artifact hashes
  ├─ bundle writer records report hashes and emits canonical FUSE attribution and CITATION.cff
  └─ baseline review consumes canonical JSON reports to compare changes and apply reasoned suppressions
 ```
@@ -128,7 +130,7 @@ CLI
 The canonical source also contains optional layers adapted from the standalone integration repository:
 
 - The Clang LibTooling producer returns bounded call, argument, macro, and translation-unit observations. A strict Python validator owns acceptance and coverage. Exact direct calls named `gets` produce a CWE-242 candidate; other sensitive API observations do not create findings.
-- Passive repository inspection records bounded repository traits, component relationships, target metadata, and analysis plans. Routing does not autonomously execute tools or expand scan scope.
+- Passive repository inspection records bounded repository traits, component relationships, target metadata, and analysis plans. External adapters run only after explicit selection through a producer profile or analyzer option; repository metadata alone does not start tools or expand scan scope.
 - Device Tree, CMSIS-SVD, physical reachability, cFE bus and policy, resilience indicators, digital-twin descriptions, and Renode mock export preserve partial evidence and unknown device state.
 - Applicability analysis composes an existing FUSE report and recorded product evidence. It does not rerun a scan or infer deployment, shipment, runtime reachability, or physical exposure.
 - The Go/Kubernetes foundation schedules an identity probe under a bounded execution contract. Python validates any returned evidence and remains the security authority.
@@ -220,3 +222,6 @@ flowchart LR
 FUSE examines files and metadata. It has no hardware connection and does not verify that a candidate net is routed, populated, accessible, or enabled on a physical device.
 
 FUSE and SPECTRA-32 have complementary roles in the [VIGIL-IoT suite](https://github.com/VIGIL-IoT): FUSE inspects candidate weaknesses, while SPECTRA-32 can reproduce selected cases in a controlled lab and measure mitigation overhead.
+## Evidence producer federation
+
+The [producer federation guide](evidence-producer-federation.md) documents the single FUSE-owned producer contract, opt-in profile execution, active and planned adapter capabilities, and validation limits. External analyzers contribute bounded evidence references; FUSE retains coverage, provenance, applicability, graph correlation, and unknown-state interpretation. `scan --plan` does not start tools; normal scans only start selected existing adapters whose prerequisites are available.

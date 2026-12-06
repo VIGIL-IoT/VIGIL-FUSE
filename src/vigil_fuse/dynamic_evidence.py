@@ -9,13 +9,12 @@ from importlib.resources import files
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import time
 from typing import Any
 
 from .analyzer_contract import AnalyzerRequest, SandboxPolicy, run_analyzer
-from .analyzer_runtime import _run, AnalyzerOutputLimitError
+from .analyzer_runtime import AnalyzerOutputLimitError, _run, resolve_host_executable
 from .analyzer_sandbox import validate_image_reference
 from .evidence_graph import canonical, object_fields, relative_path
 from .firmware_rootfs import digest
@@ -213,7 +212,7 @@ def execute_plan(plan: ExecutionPlan, source: Path, *, authorized: bool = False)
     if plan.fuzz:
         if source_digest(source / plan.fuzz.corpus) != plan.fuzz.corpus_sha256:
             raise ValueError("Fuzz corpus does not match reviewed plan")
-    runtime = shutil.which("docker")
+    runtime = resolve_host_executable("docker", target=source)
     if runtime is None:
         output.update(state="UNAVAILABLE")
         output["limitations"].append("Docker unavailable; no host fallback.")

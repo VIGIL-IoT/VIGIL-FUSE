@@ -77,7 +77,7 @@ def test_codeql_paths_survive_fuse_report_and_sarif(tmp_path: Path) -> None:
     report = json.loads(to_json(result))
     schema = json.loads(
         (
-            Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.18.schema.json"
+            Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.19.schema.json"
         ).read_text()
     )
     Draft202012Validator(schema).validate(report)
@@ -119,7 +119,7 @@ def test_codeql_runner_uses_existing_database_and_local_queries(tmp_path: Path) 
         return subprocess.CompletedProcess(command, 0, "", "")
 
     with (
-        patch("vigil_fuse.software_codeql.shutil.which", return_value="codeql"),
+        patch("vigil_fuse.software_codeql.resolve_host_executable", return_value="codeql"),
         patch("vigil_fuse.software_codeql.inspect_tool_version", return_value="test"),
         patch("vigil_fuse.software_codeql.run_bounded_host_tool", side_effect=fake_run) as invoke,
     ):

@@ -132,7 +132,7 @@ class ClangSemanticCliTests(unittest.TestCase):
                 / "src"
                 / "vigil_fuse"
                 / "schemas"
-                / "fuse-report-1.18.schema.json"
+                / "fuse-report-1.19.schema.json"
             )
             schema = json.loads(schema_path.read_text(encoding="utf-8"))
             Draft202012Validator(schema).validate(report)

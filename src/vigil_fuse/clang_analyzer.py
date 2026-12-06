@@ -7,13 +7,12 @@ import fnmatch
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from .analyzer_runtime import _run
+from .analyzer_runtime import _run, resolve_host_executable
 from .execution_contract import _object, decode_message
 from .model import AnalyzerStatus, Finding
 
@@ -270,8 +269,10 @@ def validate_evidence(value: object, root: Path, selected: set[str]) -> dict[str
     return document
 
 
-def inspect_clang(executable: str | None = None) -> tuple[str | None, AnalyzerStatus]:
-    path = shutil.which(executable or "fuse-clang-analyzer")
+def inspect_clang(
+    executable: str | None = None, *, target: Path | None = None
+) -> tuple[str | None, AnalyzerStatus]:
+    path = resolve_host_executable(executable or "fuse-clang-analyzer", target=target)
     if path is None:
         return None, AnalyzerStatus(
             "Clang semantic analyzer", "unavailable", detail="not installed"
@@ -374,7 +375,7 @@ def analyze(
                 ),
                 coverage=tuple({"file": name, "state": "PRESENT"} for name in sorted(present)),
             )
-        path, status = inspect_clang(executable)
+        path, status = inspect_clang(executable, target=root)
         if path is None:
             return SemanticResult(
                 status,

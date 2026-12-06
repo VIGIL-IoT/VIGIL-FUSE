@@ -52,7 +52,7 @@ def payload(error=True, exit_code=1):
 
 
 def fake_backend(monkeypatch, data):
-    monkeypatch.setattr(dynamic.shutil, "which", lambda _: "docker")
+    monkeypatch.setattr(dynamic, "resolve_host_executable", lambda name, *, target=None: "docker")
     monkeypatch.setattr(
         dynamic,
         "_run",
@@ -73,16 +73,16 @@ def test_execution_disabled_and_explicit_authorization(tmp_path, monkeypatch):
     def forbidden(*a, **k):
         pytest.fail("Execution attempted without authorization")
 
-    monkeypatch.setattr(dynamic.shutil, "which", forbidden)
+    monkeypatch.setattr(dynamic, "resolve_host_executable", forbidden)
     assert dynamic.execute_plan(selected, tmp_path)["state"] == "NOT_RUN"
     assert dynamic.execute_plan(selected, tmp_path, authorized="yes")["state"] == "NOT_RUN"
 
 
 def test_no_docker_no_host_fallback_and_missing_image(tmp_path, monkeypatch):
     selected = plan(tmp_path)
-    monkeypatch.setattr(dynamic.shutil, "which", lambda _: None)
+    monkeypatch.setattr(dynamic, "resolve_host_executable", lambda *_args, **_kwargs: None)
     assert dynamic.execute_plan(selected, tmp_path, authorized=True)["state"] == "UNAVAILABLE"
-    monkeypatch.setattr(dynamic.shutil, "which", lambda _: "docker")
+    monkeypatch.setattr(dynamic, "resolve_host_executable", lambda name, *, target=None: "docker")
     monkeypatch.setattr(dynamic, "_run", lambda *a, **k: subprocess.CompletedProcess([], 1, "", ""))
     assert dynamic.execute_plan(selected, tmp_path, authorized=True)["state"] == "UNAVAILABLE"
 
@@ -92,6 +92,7 @@ def test_shared_policy_keeps_passive_noexec_and_runtime_strong_isolation(tmp_pat
     request = AnalyzerRequest(
         "dynamic", "clang", selected.image, ("python3", "runner"), (tmp_path,), True
     )
+    assert request.target == tmp_path
     command = container_command(request, selected.policy, "test", "docker")
     for flag in (
         "--network=none",
@@ -183,7 +184,7 @@ def test_container_cleanup_after_timeout_and_large_output(tmp_path, monkeypatch)
     request = AnalyzerRequest(
         "dynamic", "clang", selected.image, ("python3", "runner"), (tmp_path,), True
     )
-    monkeypatch.setattr(contract.shutil, "which", lambda _: "docker")
+    monkeypatch.setattr(contract, "resolve_host_executable", lambda name, *, target=None: "docker")
     cleanup = []
     monkeypatch.setattr(
         contract.subprocess,

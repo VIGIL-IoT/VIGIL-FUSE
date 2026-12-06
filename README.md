@@ -7,6 +7,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/VIGIL-IoT/VIGIL-FUSE/ci.yml?branch=main&label=CI)](https://github.com/VIGIL-IoT/VIGIL-FUSE/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/VIGIL-IoT/VIGIL-FUSE)](https://github.com/VIGIL-IoT/VIGIL-FUSE/releases)
 [![Evaluation report](https://img.shields.io/badge/evaluation-PDF%20report-C84335?logo=adobeacrobatreader&logoColor=white)](https://vigil-iot.github.io/VIGIL-FUSE/)
+[![Pitch deck](https://img.shields.io/badge/pitch%20deck-view-C84335)](https://vigil-iot.github.io/VIGIL-FUSE/pitch/)
 [![PyPI version](https://img.shields.io/pypi/v/vigil-fuse.svg?logo=pypi&label=PyPI)](https://pypi.org/project/vigil-fuse/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![License: VIGIL-FUSE Restricted Use v1.2](https://img.shields.io/badge/license-VIGIL--FUSE%20Restricted%20Use%20v1.2-7c3aed)](LICENSE)
@@ -53,7 +54,7 @@ The published 0.6.0 release remains unchanged. See [installation](docs/installat
 
 `vigil-fuse` with no arguments opens the interactive session without scanning. `/help` lists commands. `/target [directory]` shows or changes the current target, `/profile [name]` selects a profile, `/scan` runs a scan, `/plan` previews it, `/findings` sorts, filters, and pages the latest in-memory result, and `/finding <index|id|fingerprint>` opens one finding. Filters can be combined, for example `/findings severity high confidence medium file src/`; `/findings clear` resets them. `/baseline` opens baseline commands. `/doctor`, `/version`, `/clear`, and `/exit` are also available. The findings view does not rescan, search evidence text, or start optional reasoning. The optional `cliui` extra adds command completion and line editing.
 
-Non-interactive commands include `scan`, `doctor`, `setup`, `baseline`, `inspect`, `reason`, `reasoning-context`, `applicability analyze`, and the focused `digital-twin`, `flight-bus`, `seu`, and `physical-reachability` commands. Use `vigil-fuse --help` and `vigil-fuse scan --help` for the exact options.
+Non-interactive commands include `scan`, `doctor`, `setup`, `baseline`, `inspect`, `reason`, `reasoning-context`, `applicability analyze`, the focused `digital-twin`, `flight-bus`, `seu`, and `physical-reachability` commands, and the experimental opt-in `crypto inventory`, `crypto tls`, and `crypto catalog` commands. See the [crypto expansion guide](docs/crypto-expansion.md) for its limits and formats. Use `vigil-fuse --help` for the exact options.
 
 Declarative rule packs are opt-in through `rules list`, `rules validate`, `rules test`, and `scan --rule-pack`. See the [rule-pack guide](docs/rule-packs.md) for the schema, fixtures, FACT model, composite logic, provenance, and limits.
 

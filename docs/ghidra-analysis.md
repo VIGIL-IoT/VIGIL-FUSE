@@ -1,5 +1,7 @@
 # Optional Ghidra analysis
 
+The existing Ghidra adapter maps to `binary.callgraph`. An opt-in producer profile can select it when the existing host adapter is available; direct `--ghidra` selection remains supported. See the [producer federation guide](evidence-producer-federation.md) for migration and validation status.
+
 FUSE can request static analysis of one compiled executable or firmware image through the separately installed Ghidra Headless Analyzer. This extends the existing firmware path. Binwalk continues to identify binary signatures without extraction; Ghidra adds loader, architecture, function, symbol, string, and cross-reference evidence. Neither adapter executes the selected firmware.
 
 The [pipeline diagram](../site/diagrams/fuse-ghidra-pipeline.html) shows the optional route. The FUSE integration is Python. The trusted `FuseExport.java` script runs inside Ghidra and writes the versioned `ghidra-analysis.json` evidence artifact. FUSE validates and normalizes that artifact into its common finding model.

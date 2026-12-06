@@ -6,14 +6,13 @@ import argparse
 import hashlib
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
-from vigil_fuse.analyzer_runtime import _analyzer_temp_directory_parent
+from vigil_fuse.analyzer_runtime import _analyzer_temp_directory_parent, resolve_host_executable
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,8 +192,8 @@ def main() -> int:
     parser.add_argument("--expected-osv-version", help="require this OSV-Scanner version substring")
     args = parser.parse_args()
 
-    syft = shutil.which("syft")
-    osv_scanner = shutil.which("osv-scanner")
+    syft = resolve_host_executable("syft")
+    osv_scanner = resolve_host_executable("osv-scanner")
     if syft is None or osv_scanner is None:
         parser.error("Syft and OSV-Scanner must be available on PATH")
     syft_version = tool_version(syft, ["version"], args.expected_syft_version)

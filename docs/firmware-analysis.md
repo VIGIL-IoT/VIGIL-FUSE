@@ -16,6 +16,8 @@ An optional in-toto/SLSA statement can be compared with the selected image diges
 
 ## Safety boundary
 
+The `firmware` producer profile plans Binwalk signature identification and Ghidra binary analysis. The `deep-firmware` profile records EMBA capabilities as unavailable until a bounded FUSE runner and controlled validation exist. See the [producer federation guide](evidence-producer-federation.md) for current status.
+
 FUSE never executes firmware and currently has no built-in extraction feature. Do not treat the optional Binwalk process as an OS sandbox. For hostile firmware, use a current trusted Binwalk installation in a disposable, unprivileged environment with its own resource limits.
 
 Any future extraction feature needs a separate design and tests for path traversal, symbolic links, recursive archives, output byte and file-count caps, time limits, and cleanup. It must not execute extracted content.

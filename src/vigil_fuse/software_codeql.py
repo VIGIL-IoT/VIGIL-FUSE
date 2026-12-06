@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -15,6 +14,7 @@ from .analyzer_runtime import (
     AdapterResult,
     AnalyzerOutputLimitError,
     inspect_tool_version,
+    resolve_host_executable,
     run_bounded_host_tool,
 )
 from .path_safety import assert_no_path_aliases
@@ -248,7 +248,7 @@ def run_codeql(target: Path, database: Path, queries: Path, *, no_network: bool)
                 detail="Host network isolation is not available for this adapter; strict no-network mode does not launch it.",
             )
         )
-    executable = shutil.which("codeql")
+    executable = resolve_host_executable("codeql", target=target)
     if not executable:
         return AdapterResult(
             AnalyzerStatus(

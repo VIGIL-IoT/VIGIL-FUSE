@@ -105,7 +105,7 @@ def test_trivy_secrets_requires_sandbox_and_uses_offline_safe_flags(tmp_path: Pa
 
 def test_trivy_secrets_are_exposed_as_an_explicit_plan_stage(tmp_path: Path, capsys) -> None:
     with (
-        patch("vigil_fuse.cli.shutil.which", return_value="docker"),
+        patch("vigil_fuse.cli.resolve_host_executable", return_value="docker"),
         patch("vigil_fuse.cli._optional_analyzer_available", return_value=True),
     ):
         result = main(
@@ -146,8 +146,8 @@ def test_cli_routes_trivy_secret_findings_and_only_persists_redacted_evidence(
     captured = []
     with (
         patch(
-            "vigil_fuse.cli.shutil.which",
-            side_effect=lambda name: "docker" if name == "docker" else None,
+            "vigil_fuse.cli.resolve_host_executable",
+            side_effect=lambda name, *, target=None: "docker" if name == "docker" else None,
         ),
         patch("vigil_fuse.cli.run_trivy_secrets", return_value=result) as run_secrets,
     ):

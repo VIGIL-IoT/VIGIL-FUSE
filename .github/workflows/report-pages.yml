@@ -8,10 +8,18 @@ on:
       - reports/repository-scans/release-0.3.0-transfer-2026-11-12/**
       - scripts/build_multi_repository_report.py
       - scripts/run_repository_scan_pilot.py
+      - scripts/validate_pitch_deck.py
+      - tests/test_pitch_deck.py
+      - pitch/**
+      - README.md
       - .github/workflows/report-pages.yml
   pull_request:
     paths:
       - reports/repository-scans/multi-repository-2026-11-14/**
+      - scripts/validate_pitch_deck.py
+      - tests/test_pitch_deck.py
+      - pitch/**
+      - README.md
       - scripts/build_multi_repository_report.py
       - .github/workflows/report-pages.yml
   workflow_dispatch:
@@ -32,6 +40,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Validate static pitch deck
+        run: python scripts/validate_pitch_deck.py
       - name: Install publication tools
         run: |
           python -m pip install --no-deps .
@@ -53,6 +63,17 @@ jobs:
         with:
           name: fuse-evaluation-report
           path: _report-site/
+      - name: Preserve pitch deck for pull request review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuse-pitch-deck
+          path: pitch/
+      - name: Add pitch deck to Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p _report-site/pitch
+          cp -R pitch/. _report-site/pitch/
       - name: Prepare Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

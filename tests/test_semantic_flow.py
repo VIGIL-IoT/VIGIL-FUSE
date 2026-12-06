@@ -126,24 +126,26 @@ def test_execution_authorization_limits_isolation_and_failures(tmp_path: Path) -
 
     request = replace(request, authorized=True)
     command = container_command(request, SandboxPolicy(), "fixture", "docker")
-    assert "--network=none" in command and "--read-only" in command
+    assert command[command.index("--network") + 1] == "none" and "--read-only" in command
     assert any("readonly" in arg for arg in command)
     assert not any("docker.sock" in arg for arg in command)
     with pytest.raises(ValueError):
         container_command(request, SandboxPolicy(network="bridge"), "fixture", "docker")
-    with patch("vigil_fuse.analyzer_contract.shutil.which", return_value=None):
+    with patch("vigil_fuse.analyzer_contract.resolve_host_executable", return_value=None):
         assert run_analyzer(request).status == "unavailable"
     with (
-        patch("vigil_fuse.analyzer_contract.shutil.which", return_value="docker"),
-        patch("vigil_fuse.analyzer_contract.subprocess.run"),
+        patch("vigil_fuse.analyzer_contract.resolve_host_executable", return_value="docker"),
         patch(
-            "vigil_fuse.analyzer_contract._run", side_effect=subprocess.TimeoutExpired("docker", 1)
+            "vigil_fuse.analyzer_contract._run",
+            side_effect=[
+                subprocess.TimeoutExpired("docker", 1),
+                subprocess.CompletedProcess([], 0, "", ""),
+            ],
         ),
     ):
         assert run_analyzer(request).status == "timeout"
     with (
-        patch("vigil_fuse.analyzer_contract.shutil.which", return_value="docker"),
-        patch("vigil_fuse.analyzer_contract.subprocess.run"),
+        patch("vigil_fuse.analyzer_contract.resolve_host_executable", return_value="docker"),
         patch(
             "vigil_fuse.analyzer_contract._run",
             return_value=subprocess.CompletedProcess([], 0, "{}", ""),

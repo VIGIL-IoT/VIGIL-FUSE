@@ -91,7 +91,9 @@ def test_configure_binwalk_environment_rejects_missing_explicit_executable(
 
 
 def test_configure_binwalk_environment_uses_path_when_no_override_is_given() -> None:
-    with patch("scripts.verify_binwalk_adapter.shutil.which", return_value="/tools/binwalk"):
+    with patch(
+        "scripts.verify_binwalk_adapter.resolve_host_executable", return_value="/tools/binwalk"
+    ):
         resolved = configure_binwalk_environment(None, {"PATH": "/tools"})
 
     assert resolved == Path("/tools/binwalk")

@@ -6,11 +6,34 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from vigil_fuse import dependency_analyzers
 from vigil_fuse.dependency_analyzers import _software_components, read_sbom_components
 from vigil_fuse.model import DependencyComponent, Finding, SoftwareComponent
 from vigil_fuse.reporting import to_json, to_text
 from vigil_fuse.sarif import to_sarif
 from vigil_fuse.scanner import scan
+
+
+def test_syft_filesystem_error_detail_does_not_expose_local_path(
+    monkeypatch, tmp_path: Path
+) -> None:
+    private_path = str(tmp_path / "private-output" / "components.cdx.json")
+    monkeypatch.setattr(
+        dependency_analyzers,
+        "resolve_analyzer_executable",
+        lambda *_args, **_kwargs: "syft",
+    )
+    monkeypatch.setattr(dependency_analyzers, "_tool_version", lambda *_args: None)
+
+    def fail_output_path(*_args, **_kwargs):
+        raise OSError(f"access denied: {private_path}")
+
+    monkeypatch.setattr(dependency_analyzers, "_artifact_destination", fail_output_path)
+    result = dependency_analyzers.generate_sbom(tmp_path / "target", tmp_path / "reports")
+
+    assert result.status.status == "failed"
+    assert private_path not in (result.status.detail or "")
+    assert "OSError" in (result.status.detail or "")
 
 
 def test_cyclonedx_inventory_normalizes_package_ecosystems_and_nested_entries() -> None:
@@ -169,7 +192,7 @@ def test_dependency_presence_advisories_and_unknown_reachability_are_reported(
         software_components=(SoftwareComponent("demo", "1.2.0", "npm", "pkg:npm/demo@1.2.0"),),
     )
     report = json.loads(to_json(result))
-    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.18.schema.json"
+    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.19.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(report)

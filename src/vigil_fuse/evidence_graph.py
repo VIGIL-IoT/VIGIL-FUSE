@@ -8,7 +8,14 @@ import math
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-VERSION = "1.0"
+from .producer_federation import (
+    SCHEMA_VERSION as PRODUCER_SCHEMA_VERSION,
+    ProducerRoute,
+    ProducerRun,
+)
+
+VERSION = "1.1"
+SUPPORTED_VERSIONS = frozenset({"1.0", VERSION})
 MAX_BYTES = 16 * 1024 * 1024
 MAX_NODES = 10000
 MAX_EDGES = 30000
@@ -20,7 +27,7 @@ EDGE_TYPES = frozenset(
 )
 ASSERTIONS = frozenset("OBSERVED ASSERTED INFERRED NEGATED UNKNOWN".split())
 STATUSES = frozenset(
-    "completed partial unsupported unavailable timeout failed skipped incompatible".split()
+    "completed partial unsupported unavailable timeout failed skipped incompatible blocked".split()
 )
 
 
@@ -209,7 +216,10 @@ class EvidenceGraph:
                 "provenance",
             },
         )
-        if row["schema_version"] != VERSION or len(canonical(row).encode()) > MAX_BYTES:
+        if (
+            row["schema_version"] not in SUPPORTED_VERSIONS
+            or len(canonical(row).encode()) > MAX_BYTES
+        ):
             raise ValueError("Unsupported or oversized graph")
         graph = cls(row["target_identity"])
         if not isinstance(row["nodes"], list) or not isinstance(row["edges"], list):
@@ -285,8 +295,15 @@ def graph_from_report(report: dict[str, Any]) -> EvidenceGraph:
 
     for item in report["coverage"]["analyzers"]:
         graph.run(item["name"], item["status"], version=item.get("version") or "unknown")
+    finding_nodes: dict[str, str] = {}
+    finding_records: dict[str, dict[str, Any]] = {}
     for finding in report["findings"]:
         f = graph.node("Finding", finding["fingerprint"], finding=finding)
+        finding_id = text(finding["id"])
+        if finding_id in finding_nodes:
+            raise ValueError("Duplicate finding identifier in report")
+        finding_nodes[finding_id] = f
+        finding_records[finding_id] = finding
         path = finding["location"]["file"]
         # External-tool pseudo locations have no filesystem identity.
         if path and not Path(path).is_absolute() and ":" not in path:
@@ -343,7 +360,224 @@ def graph_from_report(report: dict[str, Any]) -> EvidenceGraph:
             "EvidenceArtifact", [item["path"], item["sha256"]], media_type=item["media_type"]
         )
         link(artifact, run, "derived_from")
+    producer_federation = report.get("producer_federation")
+    if producer_federation is not None:
+        _import_producer_federation(graph, producer_federation, finding_nodes, finding_records)
     return graph
+
+
+def _import_producer_federation(
+    graph: EvidenceGraph,
+    value: object,
+    finding_nodes: dict[str, str],
+    finding_records: dict[str, dict[str, Any]],
+) -> None:
+    federation = object_fields(value, {"schema_version", "profile", "plan_only", "routes", "runs"})
+    if (
+        federation["schema_version"] != PRODUCER_SCHEMA_VERSION
+        or not isinstance(federation["profile"], str)
+        or type(federation["plan_only"]) is not bool
+        or not isinstance(federation["routes"], list)
+        or len(federation["routes"]) > 64
+        or not isinstance(federation["runs"], list)
+        or len(federation["runs"]) > 64
+    ):
+        raise ValueError("Invalid producer federation envelope")
+    profile = text(federation["profile"])
+    routes = tuple(ProducerRoute.from_dict(item) for item in federation["routes"])
+    runs = tuple(ProducerRun.from_dict(item) for item in federation["runs"])
+    if federation["plan_only"] and runs:
+        raise ValueError("Plan-only producer federation cannot contain execution runs")
+    run_routes: dict[tuple[str, str, str], list[ProducerRun]] = {}
+    for run in runs:
+        run_routes.setdefault((run.producer_id, run.capability_id, run.execution_mode), []).append(
+            run
+        )
+    for route in routes:
+        if federation["plan_only"]:
+            if route.execution_status != "planned":
+                raise ValueError("Plan-only producer route has a non-planned execution status")
+            continue
+        if route.status == "selected":
+            if route.producer_id is None or route.execution_mode is None:
+                raise ValueError(
+                    "Selected producer route is missing its producer or execution mode"
+                )
+            route_identity = (route.producer_id, route.capability_id, route.execution_mode)
+            matching_runs = run_routes.get(route_identity, [])
+            if len(matching_runs) != 1:
+                raise ValueError(
+                    "Selected non-plan-only producer route has no matching producer run"
+                )
+            expected_status = {
+                "completed": "executed",
+                "partial": "executed",
+                "skipped": "skipped",
+                "blocked": "blocked",
+                "failed": "failed",
+                "timeout": "timeout",
+                "unavailable": "unavailable",
+                "unsupported": "unsupported",
+            }[matching_runs[0].status]
+        else:
+            expected_status = {
+                "unavailable": "unavailable",
+                "unsupported": "unsupported",
+                "blocked_by_policy": "blocked",
+            }[route.status]
+        if route.execution_status != expected_status:
+            raise ValueError("Producer route execution status does not match its outcome")
+
+    route_nodes: set[str] = set()
+    for route in routes:
+        route_node = graph.node(
+            "Configuration",
+            ["producer-route", profile, route.capability_id],
+            profile=profile,
+            capability=route.capability_id,
+            producer_id=route.producer_id,
+            route_status=route.status,
+            cost=route.cost,
+            fallback=route.fallback,
+            reason=route.reason,
+            execution_mode=route.execution_mode,
+            execution_status=route.execution_status,
+            plan_only=federation["plan_only"],
+        )
+        if route_node in route_nodes:
+            raise ValueError("Duplicate producer route in federation envelope")
+        route_nodes.add(route_node)
+
+    run_ids: set[str] = set()
+    for run in runs:
+        if run.run_id in run_ids:
+            raise ValueError("Duplicate producer run in federation envelope")
+        run_ids.add(run.run_id)
+        graph_run = graph.run(
+            run.producer_id,
+            run.status,
+            version=run.producer_version or "unknown",
+            artifact=run.run_id,
+        )
+        run_metadata = graph.node(
+            "EvidenceArtifact",
+            ["producer-run", run.run_id],
+            producer_id=run.producer_id,
+            capability=run.capability_id,
+            input_identity=run.input_identity,
+            input_sha256=run.input_sha256,
+            execution_mode=run.execution_mode,
+            tool_identity=run.tool_identity,
+            tool_digest=run.tool_digest,
+            configuration_sha256=run.configuration_sha256,
+            sandbox=run.sandbox.to_dict(),
+        )
+        graph.edge(
+            run_metadata,
+            graph_run,
+            "derived_from",
+            producer=graph_run,
+            method="normalized-producer-run",
+            evidence_refs=[run.run_id, run.input_sha256],
+            limitations=[
+                "FUSE validated the normalized envelope; it does not establish a verdict."
+            ],
+        )
+        input_node = graph.node(
+            "EvidenceArtifact",
+            ["producer-input", run.input_sha256],
+            input_identity=run.input_identity,
+            input_sha256=run.input_sha256,
+        )
+        graph.edge(
+            input_node,
+            graph_run,
+            "derived_from",
+            producer=graph_run,
+            method="producer-input-identity",
+            evidence_refs=[run.input_sha256],
+            limitations=["Input identity does not prove finding reachability or runtime behavior."],
+        )
+
+        for coverage in run.coverage:
+            coverage_node = graph.node(
+                "Configuration",
+                ["producer-coverage", run.run_id, coverage.capability_id],
+                capability=coverage.capability_id,
+                status=coverage.status,
+                scope=coverage.scope,
+                findings_observed=coverage.findings_observed,
+                findings_referenced=coverage.findings_referenced,
+                findings_omitted=coverage.findings_omitted,
+            )
+            graph.edge(
+                coverage_node,
+                graph_run,
+                "configured_by",
+                producer=graph_run,
+                method="producer-coverage",
+                evidence_refs=[run.run_id],
+            )
+        for index, limitation in enumerate(run.limitations):
+            limitation_node = graph.node(
+                "Configuration",
+                ["producer-limitation", run.run_id, index],
+                producer_id=run.producer_id,
+                limitation=limitation,
+            )
+            graph.edge(
+                limitation_node,
+                graph_run,
+                "configured_by",
+                producer=graph_run,
+                method="producer-limitation",
+                evidence_refs=[run.run_id],
+            )
+
+        for reference in run.evidence:
+            finding = finding_records.get(reference.finding_id)
+            finding_node = finding_nodes.get(reference.finding_id)
+            if finding is None or finding_node is None:
+                raise ValueError("Producer evidence refers to an unknown FUSE finding")
+            location = finding.get("location")
+            if (
+                finding.get("fingerprint") != reference.fingerprint
+                or finding.get("rule_id") != reference.rule_id
+                or not isinstance(location, dict)
+                or location.get("file") != reference.path
+                or location.get("start_line") != reference.start_line
+            ):
+                raise ValueError("Producer evidence reference does not match its FUSE finding")
+            graph.edge(
+                finding_node,
+                graph_run,
+                "derived_from",
+                producer=graph_run,
+                method="normalized-producer-evidence",
+                evidence_refs=[reference.finding_id, reference.fingerprint],
+                limitations=["Producer evidence is provenance, not a FUSE vulnerability verdict."],
+            )
+
+        for artifact in run.artifacts:
+            artifact_node = graph.node(
+                "EvidenceArtifact",
+                ["producer-artifact", run.run_id, artifact.identity, artifact.sha256],
+                path=relative_path(artifact.identity),
+                media_type=artifact.media_type,
+                artifact_sha256=artifact.sha256,
+            )
+            graph.edge(
+                artifact_node,
+                graph_run,
+                "derived_from",
+                producer=graph_run,
+                method="unverified-producer-artifact-claim",
+                evidence_refs=[artifact.sha256, run.run_id, *graph.provenance],
+                assertion="ASSERTED",
+                limitations=[
+                    "The imported report claims this producer/artifact relationship; report authenticity and referenced artifact content are not verified."
+                ],
+            )
 
 
 def import_sbom(graph: EvidenceGraph, document: dict[str, Any]) -> None:

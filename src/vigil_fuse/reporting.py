@@ -6,9 +6,12 @@ from collections import Counter
 from . import __version__
 from .attribution import REPORT_SCHEMA_VERSION, generated_by_metadata
 from .model import ScanResult
+from .producer_federation import SCHEMA_VERSION as PRODUCER_SCHEMA_VERSION
 from .software_summary import software_summary
 from .support import capability_for_scan
-from .text_safety import safe_terminal_text
+from .text_safety import safe_report_text, safe_terminal_text
+
+MAX_ANALYZER_DETAIL_LENGTH = 512
 
 
 def _input_inventory_scope(result: ScanResult) -> str:
@@ -27,10 +30,18 @@ def _input_inventory_scope(result: ScanResult) -> str:
 
 def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
     counts = Counter(finding.severity for finding in result.findings)
+    federation_plan_only = result.producer_federation_plan_only and not result.producer_runs
     report = {
         "schema_version": REPORT_SCHEMA_VERSION,
         "tool": {"name": "FUSE", "version": __version__},
         "generated_by": generated_by_metadata(),
+        "producer_federation": {
+            "schema_version": PRODUCER_SCHEMA_VERSION,
+            "profile": result.producer_profile,
+            "plan_only": federation_plan_only,
+            "routes": [item.to_dict() for item in result.producer_routes],
+            "runs": [item.to_dict() for item in result.producer_runs],
+        },
         "target": result.target,
         "scan": {
             "target_kind": result.target_kind,
@@ -82,7 +93,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
                     "name": item.name,
                     "status": item.status,
                     "version": item.version,
-                    "detail": item.detail,
+                    "detail": safe_report_text(item.detail, limit=MAX_ANALYZER_DETAIL_LENGTH),
                     "findings": item.findings,
                     "configuration_sha256": item.configuration_sha256,
                     **(
@@ -373,6 +384,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
 
 
 def _to_text(result: ScanResult) -> str:
+    federation_plan_only = result.producer_federation_plan_only and not result.producer_runs
     support = capability_for_scan(result)
     lines = [
         "FUSE - Firmware & Unified Security Engine",
@@ -605,30 +617,76 @@ def _to_text(result: ScanResult) -> str:
         lines.append(
             "Hardware inventory is incomplete because discovery stopped at a resource limit."
         )
+    lines.extend(
+        [
+            "",
+            "Evidence producer federation:",
+            f"  Profile: {result.producer_profile or 'not selected'}",
+            (
+                "  Federation state: plan only; no producer execution was requested."
+                if federation_plan_only
+                else "  Federation state: execution requested; route outcomes and runs follow."
+            ),
+        ]
+    )
+    for route in result.producer_routes[:64]:
+        producer = route.producer_id or "none"
+        route_line = (
+            f"  Route {route.capability_id}: {producer} ({route.status}; "
+            f"execution={route.execution_status}; cost={route.cost})"
+        )
+        if route.execution_mode:
+            route_line += f"; mode={route.execution_mode}"
+        lines.append(route_line)
+        if route.reason:
+            lines.append(f"    Route reason: {route.reason}")
+    for run in result.producer_runs[:64]:
+        version = f"version {run.producer_version}" if run.producer_version else "version unknown"
+        lines.append(
+            f"  Run {run.producer_id} / {run.capability_id}: {run.status} "
+            f"({version}; mode={run.execution_mode}; run={run.run_id})"
+        )
+        sandbox = run.sandbox
+        lines.append(
+            f"    Sandbox: {sandbox.mode}; network={sandbox.network}; "
+            f"read-only={sandbox.input_read_only}; scratch-only={sandbox.scratch_only}; "
+            f"resource-limits={sandbox.resource_limits}"
+        )
+        for producer_coverage in run.coverage[:32]:
+            lines.append(
+                f"    Coverage {producer_coverage.capability_id}: {producer_coverage.status}; "
+                f"observed={producer_coverage.findings_observed}; "
+                f"referenced={producer_coverage.findings_referenced}; "
+                f"omitted={producer_coverage.findings_omitted}; scope={producer_coverage.scope}"
+            )
+        lines.extend(f"    Producer limitation: {item}" for item in run.limitations[:32])
     if result.analyzers:
         lines.append("Analyzers:")
         for analyzer_status in result.analyzers:
+            detail = safe_report_text(analyzer_status.detail, limit=MAX_ANALYZER_DETAIL_LENGTH)
             lines.append(
                 f"  {analyzer_status.name}: {analyzer_status.status}"
-                + (f" ({analyzer_status.detail})" if analyzer_status.detail else "")
+                + (f" ({safe_terminal_text(detail)})" if detail else "")
             )
             if analyzer_status.parse_coverage is not None:
-                coverage = analyzer_status.parse_coverage
+                parse_coverage = analyzer_status.parse_coverage
                 lines.append(
-                    f"    {coverage.parser}: full={coverage.fully_parsed_files}, "
-                    f"partial={coverage.partially_parsed_files}, "
-                    f"unparseable={coverage.unparseable_files}, "
-                    f"unsupported={coverage.unsupported_files}, "
-                    f"failed={coverage.failed_files}, "
-                    f"not_processed={coverage.not_processed_files}"
+                    f"    {parse_coverage.parser}: full={parse_coverage.fully_parsed_files}, "
+                    f"partial={parse_coverage.partially_parsed_files}, "
+                    f"unparseable={parse_coverage.unparseable_files}, "
+                    f"unsupported={parse_coverage.unsupported_files}, "
+                    f"failed={parse_coverage.failed_files}, "
+                    f"not_processed={parse_coverage.not_processed_files}"
                 )
                 lines.extend(
                     f"    Parse diagnostic: {diagnostic.path}: {diagnostic.reason}"
                     + (f" at line {diagnostic.line}" if diagnostic.line is not None else "")
-                    for diagnostic in coverage.diagnostics
+                    for diagnostic in parse_coverage.diagnostics
                 )
-                if coverage.diagnostics_omitted:
-                    lines.append(f"    {coverage.diagnostics_omitted} parse diagnostic(s) omitted")
+                if parse_coverage.diagnostics_omitted:
+                    lines.append(
+                        f"    {parse_coverage.diagnostics_omitted} parse diagnostic(s) omitted"
+                    )
     if result.artifacts:
         lines.append("Artifacts:")
         lines.extend(f"  {artifact.path} [{artifact.media_type}]" for artifact in result.artifacts)

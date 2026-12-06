@@ -19,13 +19,13 @@ from vigil_fuse.scanner import scan
 
 FIXTURES = Path(__file__).parent / "fixtures" / "rtl"
 SCHEMA = (
-    Path(__file__).parents[1] / "src" / "vigil_fuse" / "schemas" / "fuse-report-1.18.schema.json"
+    Path(__file__).parents[1] / "src" / "vigil_fuse" / "schemas" / "fuse-report-1.19.schema.json"
 )
 RTL_RULES = {"FUSE-RTL-001", "FUSE-RTL-002", "FUSE-RTL-003", "FUSE-RTL-004"}
 
 
 def _scan_fixture(name: str) -> tuple[object, dict[str, object]]:
-    with patch("vigil_fuse.rtl_analysis.shutil.which", return_value=None):
+    with patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None):
         result = scan(FIXTURES / name, profile="rtl")
     report = json.loads(to_json(result))
     return result, report
@@ -138,7 +138,7 @@ class RTLAnalysisTests(unittest.TestCase):
 
     def test_unit_cap_is_reported(self) -> None:
         with (
-            patch("vigil_fuse.rtl_analysis.shutil.which", return_value=None),
+            patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
             patch("vigil_fuse.rtl_analysis._RTL_MAX_UNITS", 1),
         ):
             _, report = _scan_fixture("multi_module")
@@ -152,7 +152,7 @@ class RTLAnalysisTests(unittest.TestCase):
         source = SourceFile(path=path, text="module unit; endmodule", byte_size=22)
         artifact = HardwareArtifact(path=path, category="HDL", format="SystemVerilog")
         with (
-            patch("vigil_fuse.rtl_analysis.shutil.which", return_value=None),
+            patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
             patch("vigil_fuse.rtl_analysis.time.monotonic", return_value=10.0),
         ):
             analysis, _, status = analyze_rtl([source], [artifact], FIXTURES, deadline=9.0)

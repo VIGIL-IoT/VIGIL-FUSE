@@ -3,8 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
+from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -263,7 +263,7 @@ def _finding(value: object, image_sha256: str) -> Finding | None:
     )
 
 
-def run_trivy_image(image: str) -> AdapterResult:
+def run_trivy_image(image: str, *, target: Path | None = None) -> AdapterResult:
     """Scan one already-present Docker image without registry access or database updates."""
     if not isinstance(image, str) or not _IMAGE_REFERENCE.fullmatch(image):
         return AdapterResult(
@@ -279,7 +279,7 @@ def run_trivy_image(image: str) -> AdapterResult:
                 detail="Image scanning uses the host Docker engine and is unavailable inside the analyzer sandbox.",
             )
         )
-    executable = resolve_analyzer_executable("trivy", host_lookup=shutil.which)
+    executable = resolve_analyzer_executable("trivy", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(

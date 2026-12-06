@@ -50,7 +50,9 @@ def _trivy_report() -> dict[str, object]:
 def test_trivy_image_adapter_uses_local_only_offline_contract() -> None:
     completed = subprocess.CompletedProcess(["trivy"], 0, json.dumps(_trivy_report()), "")
     with (
-        patch("vigil_fuse.software_container_image.shutil.which", return_value="trivy"),
+        patch(
+            "vigil_fuse.software_container_image.resolve_analyzer_executable", return_value="trivy"
+        ),
         patch(
             "vigil_fuse.software_container_image._tool_version",
             return_value="Version: 0.test",
@@ -93,7 +95,9 @@ def test_trivy_image_adapter_uses_local_only_offline_contract() -> None:
 
 
 def test_trivy_image_adapter_rejects_bad_reference_and_duplicate_json() -> None:
-    with patch("vigil_fuse.software_container_image.shutil.which", return_value="trivy"):
+    with patch(
+        "vigil_fuse.software_container_image.resolve_analyzer_executable", return_value="trivy"
+    ):
         invalid = run_trivy_image("demo:1.2.0; malicious")
     assert invalid.status.status == "failed"
     assert invalid.status.detail == "Image reference has unsupported syntax."
@@ -105,7 +109,9 @@ def test_trivy_image_adapter_rejects_bad_reference_and_duplicate_json() -> None:
         "",
     )
     with (
-        patch("vigil_fuse.software_container_image.shutil.which", return_value="trivy"),
+        patch(
+            "vigil_fuse.software_container_image.resolve_analyzer_executable", return_value="trivy"
+        ),
         patch("vigil_fuse.software_container_image._tool_version", return_value="test"),
         patch("vigil_fuse.software_container_image._run", return_value=completed),
     ):
@@ -164,7 +170,7 @@ def test_container_image_cli_reports_lane_and_redacts_image_reference(tmp_path: 
 
     assert run.called
     report = json.loads((output / "findings.json").read_text(encoding="utf-8"))
-    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.18.schema.json"
+    schema_path = Path(__file__).parents[1] / "src/vigil_fuse/schemas/fuse-report-1.19.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(report)
     assert report["software_security"]["lanes"]["container_image"] == "completed"
