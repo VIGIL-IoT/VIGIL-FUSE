@@ -20,6 +20,17 @@ def test_docker_sandbox_integration_with_local_fixture_image() -> None:
         target = Path(temporary) / "embedded-project"
         target.mkdir()
         (target / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+        (target / "package.json").write_text(
+            json.dumps(
+                {
+                    "name": "fuse-sandbox-fixture",
+                    "version": "1.0.0",
+                    "dependencies": {"is-number": "7.0.0"},
+                }
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         output = target / ".fuse-results"
         output.mkdir()
         previous_report = output / "previous-report.json"
@@ -51,6 +62,8 @@ def test_docker_sandbox_integration_with_local_fixture_image() -> None:
         sbom_path = output / "components.cdx.json"
         sbom = json.loads(sbom_path.read_text(encoding="utf-8"))
         assert sbom["bomFormat"] == "CycloneDX"
+        assert sbom["components"][0]["name"] == "sandbox-fixture"
+        assert report["software_security"]["dependency_inventory"]["component_count"] == 1
         assert report["artifacts"][0]["path"] == "components.cdx.json"
         assert report["artifacts"][0]["sha256"]
 
