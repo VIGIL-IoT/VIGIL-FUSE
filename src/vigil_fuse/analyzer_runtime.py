@@ -440,23 +440,18 @@ def resolve_host_executable(
         if os.name == "nt":
             extensions = tuple(
                 extension.strip()
-                for extension in os.environ.get(
-                    "PATHEXT", ".COM;.EXE;.BAT;.CMD"
-                ).split(os.pathsep)
+                for extension in os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD").split(os.pathsep)
                 if extension.strip().startswith(".")
                 and "/" not in extension
                 and "\\" not in extension
             )
             candidate_names: tuple[str, ...]
-            if any(
-                name.casefold().endswith(extension.casefold()) for extension in extensions
-            ):
+            if any(name.casefold().endswith(extension.casefold()) for extension in extensions):
                 candidate_names = (name,)
             else:
                 candidate_names = tuple(f"{name}{extension}" for extension in extensions)
             candidates = tuple(
-                resolved_directory / candidate_name
-                for candidate_name in candidate_names
+                resolved_directory / candidate_name for candidate_name in candidate_names
             )
         else:
             try:
