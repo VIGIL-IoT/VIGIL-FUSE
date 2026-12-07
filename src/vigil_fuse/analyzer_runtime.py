@@ -436,19 +436,44 @@ def resolve_host_executable(
         if any(_path_is_within(resolved_directory, root) for root in roots):
             continue
 
-        try:
-            candidate = shutil.which(str(resolved_directory / name))
-        except (OSError, RuntimeError, ValueError):
-            continue
-        if candidate is None:
-            continue
-        try:
-            resolved_candidate = Path(candidate).resolve(strict=True)
-        except (OSError, RuntimeError):
-            continue
-        if any(_path_is_within(resolved_candidate, root) for root in roots):
-            continue
-        return str(resolved_candidate)
+        if os.name == "nt":
+            extensions = tuple(
+                extension.strip()
+                for extension in os.environ.get(
+                    "PATHEXT", ".COM;.EXE;.BAT;.CMD"
+                ).split(os.pathsep)
+                if extension.strip().startswith(".")
+                and "/" not in extension
+                and "\\" not in extension
+            )
+            if any(
+                name.casefold().endswith(extension.casefold()) for extension in extensions
+            ):
+                candidate_names = (name,)
+            else:
+                candidate_names = tuple(f"{name}{extension}" for extension in extensions)
+            candidates = (
+                resolved_directory / candidate_name for candidate_name in candidate_names
+            )
+        else:
+            try:
+                candidate = shutil.which(name, path=str(resolved_directory))
+            except (OSError, RuntimeError, ValueError):
+                continue
+            candidates = () if candidate is None else (Path(candidate),)
+
+        for candidate in candidates:
+            try:
+                resolved_candidate = candidate.resolve(strict=True)
+            except (OSError, RuntimeError, ValueError):
+                continue
+            if not resolved_candidate.is_file():
+                continue
+            if os.name != "nt" and not os.access(resolved_candidate, os.X_OK):
+                continue
+            if any(_path_is_within(resolved_candidate, root) for root in roots):
+                continue
+            return str(resolved_candidate)
     return None
 
 
