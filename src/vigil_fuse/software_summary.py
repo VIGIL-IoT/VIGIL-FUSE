@@ -11,7 +11,19 @@ def software_summary(result: ScanResult) -> dict[str, object]:
 
     def combined(*names: str) -> str:
         values = [statuses.get(name, "skipped") for name in names]
-        if any(value in {"partial", "failed", "timeout", "incompatible"} for value in values):
+        if any(
+            value
+            in {
+                "partial",
+                "unavailable",
+                "incompatible",
+                "timeout",
+                "unsupported",
+                "failed",
+                "blocked",
+            }
+            for value in values
+        ):
             return "partial"
         return "completed" if "completed" in values else "skipped"
 

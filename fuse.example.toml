@@ -11,6 +11,29 @@ max_source_bytes = 536870912
 max_scan_seconds = 600
 max_firmware_bytes = 536870912
 
+[scanner]
+# Shared contract settings for adapters invoked through the v1 registry.
+# Network deny is the default; a container-offline adapter needs an active
+# no-network analyzer sandbox before the registry will select it.
+profile = "safe"
+network_access = "deny"
+resource_class = "standard"
+concurrency = 1
+timeout_seconds = 180
+stdout_limit_bytes = 52428800
+stderr_limit_bytes = 2097152
+
+# Adapter-specific settings stay under their adapter name.
+# [adapters.syft]
+# enabled = true
+# timeout_seconds = 240
+# tool_path = "path/to/syft.exe"
+# resource_class = "large"
+# stdout_limit_bytes = 52428800
+#
+# [adapters.syft.options]
+# cataloger = "generic"
+
 [rules]
 disabled = []
 

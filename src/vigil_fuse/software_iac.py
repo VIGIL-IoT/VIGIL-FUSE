@@ -140,7 +140,7 @@ def run_trivy_config(target: Path) -> AdapterResult:
         return AdapterResult(
             AnalyzerStatus("trivy-config", "unsupported", detail="A project directory is required.")
         )
-    executable = resolve_analyzer_executable("trivy")
+    executable = resolve_analyzer_executable("trivy", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(

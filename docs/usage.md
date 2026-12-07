@@ -49,6 +49,10 @@ vigil-fuse doctor
 
 The native scanner uses Python and its declared core parser packages. Optional analyzer stages need their own executables on `PATH`.
 
+## Experimental cryptographic inventory
+
+The feature branch adds opt-in `vigil-fuse crypto inventory`, `crypto tls`, and `crypto catalog` commands. They do not alter regular scan defaults, and they are not part of the published 0.6.0 package. The local inventory can write JSON, SARIF, or CycloneDX 1.7 CBOM. The TLS command requires an explicit authorized-target flag and performs one certificate-verified handshake. See the [crypto expansion guide](crypto-expansion.md) for commands, safety boundaries, and unsupported checks.
+
 ## Interactive terminal launch
 
 The interactive banner and command prompt preserve the terminal background, adapt to narrow terminals and legacy encodings, and honor `NO_COLOR`. Explicit commands and redirected output omit decoration.

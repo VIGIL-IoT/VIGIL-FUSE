@@ -15,7 +15,7 @@ from jsonschema import Draft202012Validator
 
 from vigil_fuse.analyzer_runtime import AnalyzerOutputLimitError
 from vigil_fuse.cli import main
-from vigil_fuse.model import VexReview
+from vigil_fuse.model import AnalyzerStatus, VexReview
 from vigil_fuse.policy import (
     BUILTIN_POLICY,
     OpaInfo,
@@ -87,6 +87,38 @@ class PolicyInputTests(unittest.TestCase):
             result = scan(root, disabled_rules=("FUSE005",))
 
         self.assertEqual("unknown", policy_input(result)["evidence"]["plaintext_mqtt"]["status"])
+
+    def test_blocked_analyzer_keeps_policy_coverage_incomplete(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = self.make_result(Path(temporary))
+            result = replace(
+                result,
+                analyzers=(
+                    *result.analyzers,
+                    AnalyzerStatus("semgrep", "blocked"),
+                ),
+            )
+
+        self.assertFalse(policy_input(result)["coverage"]["scan_complete"])
+
+    def test_blocked_analyzer_status_is_valid_policy_input(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = self.make_result(Path(temporary))
+            result = replace(
+                result,
+                analyzers=(*result.analyzers, AnalyzerStatus("semgrep", "blocked")),
+            )
+        schema_path = (
+            Path(__file__).parents[1]
+            / "src"
+            / "vigil_fuse"
+            / "schemas"
+            / "policy-input-1.0.schema.json"
+        )
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema).validate(policy_input(result))
 
     def test_debug_net_candidate_does_not_claim_external_exposure(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

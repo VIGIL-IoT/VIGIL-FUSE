@@ -1,10 +1,10 @@
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import math
 import re
-import shutil
 import subprocess
 from pathlib import Path
 from typing import Any, Literal
@@ -29,7 +29,7 @@ from .product_context import dependency_component
 
 def generate_sbom(target: Path, output_dir: Path) -> AdapterResult:
     """Generate a local CycloneDX inventory with Syft; never resolve image names."""
-    executable = resolve_analyzer_executable("syft", host_lookup=shutil.which)
+    executable = resolve_analyzer_executable("syft", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(
@@ -46,7 +46,14 @@ def generate_sbom(target: Path, output_dir: Path) -> AdapterResult:
     try:
         sbom_path = _artifact_destination(output_dir, "components.cdx.json")
     except OSError as error:
-        return AdapterResult(AnalyzerStatus("syft", "failed", version=version, detail=str(error)))
+        return AdapterResult(
+            AnalyzerStatus(
+                "syft",
+                "failed",
+                version=version,
+                detail=f"Syft output path could not be prepared ({type(error).__name__}).",
+            )
+        )
     source = f"{'dir' if target.is_dir() else 'file'}:{target.resolve()}"
     command = [executable, "scan", source]
     exclude_pattern = _output_exclude_pattern(target, output_dir)
@@ -91,8 +98,18 @@ def generate_sbom(target: Path, output_dir: Path) -> AdapterResult:
         try:
             safe_write_text(sbom_path, completed.stdout)
         except OSError as error:
+            detail = (
+                "Generated Syft inventory could not be stored because the output is hard-linked."
+                if error.errno == errno.EMLINK
+                else f"Generated Syft inventory could not be stored ({type(error).__name__})."
+            )
             return AdapterResult(
-                AnalyzerStatus("syft", "failed", version=version, detail=str(error))
+                AnalyzerStatus(
+                    "syft",
+                    "failed",
+                    version=version,
+                    detail=detail,
+                )
             )
 
     if completed.returncode != 0 or not sbom_path.is_file():
@@ -689,7 +706,7 @@ def scan_vulnerabilities(
     offline: bool = False,
     no_network: bool = False,
 ) -> AdapterResult:
-    executable = resolve_analyzer_executable("osv-scanner", host_lookup=shutil.which)
+    executable = resolve_analyzer_executable("osv-scanner", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(
@@ -789,7 +806,12 @@ def scan_vulnerabilities(
         )
     except OSError as error:
         return AdapterResult(
-            AnalyzerStatus("osv-scanner", "failed", version=version, detail=str(error))
+            AnalyzerStatus(
+                "osv-scanner",
+                "failed",
+                version=version,
+                detail=f"OSV-Scanner results could not be stored ({type(error).__name__}).",
+            )
         )
     status_name = "completed" if completed.returncode in (0, 1) else "partial"
     detail = (
@@ -806,7 +828,13 @@ def scan_vulnerabilities(
     try:
         artifact = _artifact(result_path, "application/json", output_dir)
     except OSError as error:
-        return AdapterResult(AnalyzerStatus("osv-scanner", "failed", detail=str(error)))
+        return AdapterResult(
+            AnalyzerStatus(
+                "osv-scanner",
+                "failed",
+                detail=f"OSV-Scanner results could not be verified ({type(error).__name__}).",
+            )
+        )
     return AdapterResult(
         AnalyzerStatus(
             "osv-scanner",

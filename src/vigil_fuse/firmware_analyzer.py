@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-import shutil
 import subprocess
 from pathlib import Path
 
@@ -44,7 +43,7 @@ def _binwalk_version(executable: str) -> str | None:
 
 def identify_firmware(target: Path, output_dir: Path) -> AdapterResult:
     """Run Binwalk signature identification only. No extraction option is invoked."""
-    executable = resolve_analyzer_executable("binwalk", host_lookup=shutil.which)
+    executable = resolve_analyzer_executable("binwalk", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(
@@ -89,7 +88,12 @@ def identify_firmware(target: Path, output_dir: Path) -> AdapterResult:
         report_path = _artifact_destination(output_dir, "firmware-identification.txt")
     except OSError as error:
         return AdapterResult(
-            AnalyzerStatus("binwalk", "failed", version=version, detail=str(error))
+            AnalyzerStatus(
+                "binwalk",
+                "failed",
+                version=version,
+                detail=f"Binwalk report path could not be prepared ({type(error).__name__}).",
+            )
         )
     content = (completed.stdout + ("\n" + completed.stderr if completed.stderr else "")).strip()
     if not content:
@@ -100,7 +104,12 @@ def identify_firmware(target: Path, output_dir: Path) -> AdapterResult:
         safe_write_bytes(report_path, content_bytes[:MAX_BINWALK_REPORT_BYTES])
     except OSError as error:
         return AdapterResult(
-            AnalyzerStatus("binwalk", "failed", version=version, detail=str(error))
+            AnalyzerStatus(
+                "binwalk",
+                "failed",
+                version=version,
+                detail=f"Binwalk report could not be stored ({type(error).__name__}).",
+            )
         )
     status = (
         "failed" if completed.returncode != 0 else "partial" if output_truncated else "completed"
@@ -116,7 +125,13 @@ def identify_firmware(target: Path, output_dir: Path) -> AdapterResult:
     try:
         artifact = _artifact(report_path, "text/plain", output_dir)
     except OSError as error:
-        return AdapterResult(AnalyzerStatus("binwalk", "failed", detail=str(error)))
+        return AdapterResult(
+            AnalyzerStatus(
+                "binwalk",
+                "failed",
+                detail=f"Binwalk report could not be verified ({type(error).__name__}).",
+            )
+        )
     return AdapterResult(
         AnalyzerStatus("binwalk", status, version=version, detail=detail),  # type: ignore[arg-type]
         artifacts=(artifact,),

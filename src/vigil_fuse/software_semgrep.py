@@ -3,22 +3,23 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from .analyzer_runtime import (
     MAX_ANALYZER_OUTPUT_BYTES,
     AdapterResult,
     AnalyzerOutputLimitError,
-    inspect_tool_version,
-    run_bounded_host_tool,
+    _run,
+    analyzer_sandbox_active,
+    resolve_analyzer_executable,
 )
 from .path_safety import assert_no_path_aliases
 from .model import AnalyzerStatus, Finding, Severity
 
 _RULE = re.compile(r"^[A-Za-z0-9_.-]{1,200}$")
+_VERSION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]{0,119}$")
 _CWE = re.compile(r"^CWE-(\d+)(?:\b|:)")
 
 
@@ -56,7 +57,13 @@ def validate_local_rules_config(path: Path) -> str:
     return digest
 
 
-def parse_semgrep(data: str, target: Path, version: str | None) -> tuple[tuple[Finding, ...], bool]:
+def _parse_semgrep(
+    data: str,
+    target: Path,
+    version: str | None,
+    *,
+    container_root: str | None = None,
+) -> tuple[tuple[Finding, ...], bool, str | None]:
     if len(data.encode("utf-8")) > MAX_ANALYZER_OUTPUT_BYTES:
         raise ValueError("Analyzer report exceeds byte limit")
     document = json.loads(
@@ -70,6 +77,9 @@ def parse_semgrep(data: str, target: Path, version: str | None) -> tuple[tuple[F
         or not isinstance(document.get("errors"), list)
     ):
         raise ValueError("invalid Semgrep document")
+    report_version = document.get("version")
+    if isinstance(report_version, str) and _VERSION.fullmatch(report_version):
+        version = report_version
     if len(document["results"]) > 10000:
         raise ValueError("too many findings")
     findings: list[Finding] = []
@@ -103,6 +113,23 @@ def parse_semgrep(data: str, target: Path, version: str | None) -> tuple[tuple[F
         ):
             raise ValueError("unsafe location")
         resolved = Path(path)
+        if container_root is not None:
+            mount_root = PurePosixPath(container_root)
+            container_path = PurePosixPath(path)
+            if not mount_root.is_absolute() or any(
+                part in {".", ".."} for part in mount_root.parts
+            ):
+                raise ValueError("invalid container input mount")
+            try:
+                mounted_relative = container_path.relative_to(mount_root)
+            except ValueError:
+                mounted_relative = None
+            if mounted_relative is not None:
+                if not mounted_relative.parts or any(
+                    part in {".", ".."} for part in mounted_relative.parts
+                ):
+                    raise ValueError("invalid container result path")
+                resolved = root.joinpath(*mounted_relative.parts)
         if not resolved.is_absolute():
             resolved = root / resolved
         try:
@@ -168,13 +195,25 @@ def parse_semgrep(data: str, target: Path, version: str | None) -> tuple[tuple[F
                 external_severity=external.upper(),
             )
         )
-    return tuple(findings), bool(document["errors"])
+    return tuple(findings), bool(document["errors"]), version
+
+
+def parse_semgrep(
+    data: str,
+    target: Path,
+    version: str | None,
+    *,
+    container_root: str | None = None,
+) -> tuple[tuple[Finding, ...], bool]:
+    """Normalize bounded Semgrep JSON while preserving the established API."""
+    findings, partial, _ = _parse_semgrep(data, target, version, container_root=container_root)
+    return findings, partial
 
 
 def run_semgrep(
     target: Path, config: Path, *, no_network: bool, output_dir: Path | None = None
 ) -> AdapterResult:
-    if no_network:
+    if no_network and not analyzer_sandbox_active():
         return AdapterResult(
             AnalyzerStatus(
                 "semgrep",
@@ -182,7 +221,7 @@ def run_semgrep(
                 detail="Host network isolation is not available for this adapter; strict no-network mode does not launch it.",
             )
         )
-    executable = shutil.which("semgrep")
+    executable = resolve_analyzer_executable("semgrep", target=target)
     if not executable:
         return AdapterResult(
             AnalyzerStatus("semgrep", "unavailable", detail="Install Semgrep manually.")
@@ -195,7 +234,7 @@ def run_semgrep(
                 detail="A directory target and regular local rule file are required.",
             )
         )
-    version = inspect_tool_version(executable)
+    version: str | None = None
     try:
         digest = validate_local_rules_config(config)
         exclude: list[str] = []
@@ -208,7 +247,12 @@ def run_semgrep(
                 if output_relative == ".":
                     raise ValueError("output directory is target")
                 exclude = ["--exclude", output_relative]
-        result = run_bounded_host_tool(
+        try:
+            config.resolve().relative_to(target.resolve())
+            readonly_mounts: tuple[Path, ...] = ()
+        except ValueError:
+            readonly_mounts = (config.resolve(),)
+        result = _run(
             [
                 executable,
                 "scan",
@@ -221,6 +265,7 @@ def run_semgrep(
                 str(target.resolve()),
             ],
             timeout=180,
+            readonly_mounts=readonly_mounts,
             output_limit_bytes=MAX_ANALYZER_OUTPUT_BYTES,
         )
         if result.returncode != 0:
@@ -234,7 +279,13 @@ def run_semgrep(
             )
         if config_digest(config) != digest:
             raise ValueError("configuration changed during scan")
-        findings, partial = parse_semgrep(result.stdout, target, version)
+        findings, partial, report_version = _parse_semgrep(
+            result.stdout,
+            target,
+            version,
+            container_root="/fuse/input" if analyzer_sandbox_active() else None,
+        )
+        version = report_version
     except subprocess.TimeoutExpired:
         return AdapterResult(
             AnalyzerStatus("semgrep", "timeout", version=version, detail="Semgrep timed out.")

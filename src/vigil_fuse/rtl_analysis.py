@@ -4,7 +4,6 @@ import hashlib
 import json
 import re
 import shlex
-import shutil
 import subprocess
 import tempfile
 import time
@@ -17,6 +16,7 @@ from .analyzer_runtime import (
     AnalyzerOutputLimitError,
     analyzer_sandbox_active,
     inspect_tool_version,
+    resolve_host_executable,
     run_bounded_host_tool,
 )
 from .model import AnalyzerStatus, Finding, HardwareArtifact, RTLAnalysis, Severity, SourceFile
@@ -100,7 +100,7 @@ class _Token:
 
 def inspect_rtl_backend() -> tuple[str, str, str, str]:
     """Return availability, backend, version, and optional Verible state for doctor."""
-    executable = shutil.which("verible-verilog-syntax")
+    executable = resolve_host_executable("verible-verilog-syntax")
     if executable is None:
         return (
             "AVAILABLE",
@@ -1445,7 +1445,7 @@ def analyze_rtl(
     included, declared_tops, unresolved_yosys = _yosys_metadata(
         yosys_sources, root, set(present_paths)
     )
-    executable = shutil.which("verible-verilog-syntax")
+    executable = resolve_host_executable("verible-verilog-syntax", target=root)
     use_verible = executable is not None and not analyzer_sandbox_active()
     version = inspect_tool_version(executable) if use_verible and executable else None
     backend = (

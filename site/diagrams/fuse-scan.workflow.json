@@ -99,7 +99,7 @@
       "type": "database",
       "label": "Report bundle",
       "sublabel": "JSON, text, SARIF",
-      "tag": "schema 1.18",
+      "tag": "schema 1.19",
       "sources": [
         { "path": "src/vigil_fuse/reporting.py", "line": 28, "end_line": 100, "label": "report fields" },
         { "path": "src/vigil_fuse/cli.py", "line": 3000, "end_line": 3042, "label": "write reports" }

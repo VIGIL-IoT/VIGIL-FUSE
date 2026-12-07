@@ -81,7 +81,7 @@
         "files_skipped": {"type": "integer", "minimum": 0},
         "limits_reached": {"type": "array", "maxItems": 128, "items": {"type": "string", "maxLength": 128}},
         "rules_enabled": {"type": "array", "maxItems": 128, "items": {"type": "string", "maxLength": 128}},
-        "rule_statuses": {"type": "object", "maxProperties": 128, "additionalProperties": {"enum": ["completed", "partial", "unavailable", "incompatible", "timeout", "unsupported", "skipped", "failed"]}},
+        "rule_statuses": {"type": "object", "maxProperties": 128, "additionalProperties": {"enum": ["completed", "partial", "unavailable", "incompatible", "timeout", "unsupported", "skipped", "failed", "blocked"]}},
         "finding_count": {"type": "integer", "minimum": 0},
         "omitted_findings": {"type": "integer", "minimum": 0},
         "omitted_components": {"type": "integer", "minimum": 0}
@@ -115,7 +115,7 @@
       "properties": {
         "component_lock_status": {"enum": ["not-detected", "partial", "parser-unavailable", "invalid", "target-matches", "target-mismatch", "target-unverified"]},
         "vex_status": {"enum": ["not-requested", "imported", "partial", "invalid"]},
-        "analyzers": {"type": "object", "maxProperties": 64, "additionalProperties": {"enum": ["completed", "partial", "unavailable", "incompatible", "timeout", "unsupported", "skipped", "failed"]}}
+        "analyzers": {"type": "object", "maxProperties": 64, "additionalProperties": {"enum": ["completed", "partial", "unavailable", "incompatible", "timeout", "unsupported", "skipped", "failed", "blocked"]}}
       }
     }
   },

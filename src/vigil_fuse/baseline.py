@@ -250,12 +250,24 @@ def _completion(report: dict[str, Any]) -> tuple[bool, list[str]]:
             "completed",
             "partial",
             "unavailable",
+            "incompatible",
+            "timeout",
+            "unsupported",
             "failed",
+            "blocked",
             "skipped",
         }:
             reasons.append(f"{name} has an unknown completion status.")
             continue
-        if status in {"partial", "unavailable", "failed"}:
+        if status in {
+            "partial",
+            "unavailable",
+            "incompatible",
+            "timeout",
+            "unsupported",
+            "failed",
+            "blocked",
+        }:
             reasons.append(f"{name} status is {status}.")
         elif status == "skipped" and not (
             isinstance(detail, str)
@@ -285,6 +297,7 @@ def _validate_report(report: dict[str, Any]) -> None:
         "1.16",
         "1.17",
         "1.18",
+        "1.19",
     }:
         raise ValueError("Unsupported FUSE report schema version")
     require_canonical_report(report)

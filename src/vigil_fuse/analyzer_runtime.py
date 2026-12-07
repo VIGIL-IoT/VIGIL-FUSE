@@ -3,6 +3,7 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import math
 import os
 import re
 import signal
@@ -14,11 +15,12 @@ import tempfile
 import threading
 import time
 import uuid
+from datetime import datetime, timezone
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
-from typing import IO, Any, Iterator, Sequence
+from typing import IO, Any, Iterator, Mapping, Sequence, cast
 from ctypes import wintypes
 
 from .analyzer_sandbox import (
@@ -30,10 +32,12 @@ from .analyzer_sandbox import (
 )
 from .model import AnalysisArtifact, AnalyzerStatus, Finding, SoftwareComponent
 from .path_safety import assert_no_path_aliases
+from .scanner_redaction import redact_command_arguments, redact_sensitive_text
 from .setup.tool_paths import resolve_managed_tool
 
 ANALYZER_TIMEOUT_SECONDS = 180
 TOOL_VERSION_TIMEOUT_SECONDS = 5
+SANDBOX_TOOL_VERSION_TIMEOUT_SECONDS = 30
 MAX_ANALYZER_OUTPUT_BYTES = 10 * 1024 * 1024
 MAX_SBOM_BYTES = 50 * 1024 * 1024
 MAX_BINWALK_REPORT_BYTES = 1024 * 1024
@@ -43,6 +47,26 @@ _SENSITIVE_ENVIRONMENT_NAME = re.compile(
     re.IGNORECASE,
 )
 _ANALYZER_ENV_ALLOWLIST = "FUSE_ANALYZER_ENV_ALLOWLIST"
+_UNTRUSTED_TOOL_ENVIRONMENT_NAMES = frozenset(
+    {
+        "pythonhome",
+        "pythonpath",
+        "pythonstartup",
+        "java_tool_options",
+        "jdk_java_options",
+        "node_options",
+        "rubyopt",
+        "perl5opt",
+        "git_dir",
+        "git_work_tree",
+        "git_index_file",
+        "git_common_dir",
+        "git_object_directory",
+        "git_alternate_object_directories",
+        "git_shallow_file",
+        "git_namespace",
+    }
+)
 _WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION = 9
 _WINDOWS_JOB_OBJECT_LIMIT_KILL_ON_CLOSE = 0x00002000
 _WINDOWS_THREAD_SNAPSHOT_FLAG = 0x00000004
@@ -50,6 +74,12 @@ _WINDOWS_THREAD_SUSPEND_RESUME = 0x0002
 _WINDOWS_RESUME_THREAD_FAILED = 0xFFFFFFFF
 _ACTIVE_ANALYZER_SANDBOX: ContextVar[tuple[AnalyzerSandbox, tuple[Path, ...]] | None] = ContextVar(
     "vigil_fuse_analyzer_sandbox", default=None
+)
+_PROCESS_RESOURCE_LIMITS: ContextVar[tuple[int, int, int] | None] = ContextVar(
+    "vigil_fuse_process_resource_limits", default=None
+)
+_ANALYZER_TOOL_PATH_OVERRIDES: ContextVar[Mapping[str, str] | None] = ContextVar(
+    "vigil_fuse_analyzer_tool_path_overrides", default=None
 )
 
 
@@ -108,9 +138,131 @@ class AdapterResult:
     artifacts: tuple[AnalysisArtifact, ...] = ()
     software_components: tuple[SoftwareComponent, ...] = ()
     component_inventory_complete: bool = False
+    capability_statuses: tuple[AnalyzerStatus, ...] = ()
 
 
-def inspect_tools() -> tuple[tuple[str, str | None, str | None], ...]:
+@dataclass(frozen=True)
+class ProcessStreamMetadata:
+    byte_count: int = 0
+    sha256: str | None = None
+    truncated: bool = False
+    redacted_preview: str = ""
+
+
+@dataclass(frozen=True)
+class ProcessExecutionMetadata:
+    arguments_redacted: tuple[str, ...]
+    executable_path: str
+    working_directory_kind: str
+    started_at: str
+    finished_at: str
+    duration_seconds: float
+    exit_code: int | None
+    status: str
+    stdout: ProcessStreamMetadata = ProcessStreamMetadata()
+    stderr: ProcessStreamMetadata = ProcessStreamMetadata()
+    execution_policy: str = "unspecified"
+
+
+_PROCESS_EXECUTION_CAPTURE: ContextVar[list[ProcessExecutionMetadata] | None] = ContextVar(
+    "vigil_fuse_process_execution_capture", default=None
+)
+_PROCESS_EXECUTION_POLICY: ContextVar[str | None] = ContextVar(
+    "vigil_fuse_process_execution_policy", default=None
+)
+_PROCESS_ALLOW_SENSITIVE_ENVIRONMENT: ContextVar[bool | None] = ContextVar(
+    "vigil_fuse_process_allow_sensitive_environment", default=None
+)
+_PROCESS_ALLOW_SENSITIVE_OVERRIDES: ContextVar[bool | None] = ContextVar(
+    "vigil_fuse_process_allow_sensitive_overrides", default=None
+)
+_PROCESS_CANCELLATION_EVENT: ContextVar[threading.Event | None] = ContextVar(
+    "vigil_fuse_process_cancellation_event", default=None
+)
+
+
+@contextmanager
+def capture_process_executions() -> Iterator[list[ProcessExecutionMetadata]]:
+    """Capture bounded execution metadata emitted by shared analyzer subprocesses."""
+    executions: list[ProcessExecutionMetadata] = []
+    token = _PROCESS_EXECUTION_CAPTURE.set(executions)
+    try:
+        yield executions
+    finally:
+        _PROCESS_EXECUTION_CAPTURE.reset(token)
+
+
+@contextmanager
+def process_execution_policy(
+    profile: str,
+    *,
+    allow_sensitive_environment: bool | None = None,
+    allow_sensitive_overrides: bool | None = None,
+) -> Iterator[None]:
+    """Attach an execution policy name to subprocess provenance in the current context."""
+    if allow_sensitive_environment is not None and type(allow_sensitive_environment) is not bool:
+        raise ValueError("Sensitive environment policy must be boolean")
+    if allow_sensitive_overrides is not None and type(allow_sensitive_overrides) is not bool:
+        raise ValueError("Sensitive environment override policy must be boolean")
+    token = _PROCESS_EXECUTION_POLICY.set(profile)
+    sensitive_token = _PROCESS_ALLOW_SENSITIVE_ENVIRONMENT.set(allow_sensitive_environment)
+    override_token = _PROCESS_ALLOW_SENSITIVE_OVERRIDES.set(allow_sensitive_overrides)
+    try:
+        yield
+    finally:
+        _PROCESS_ALLOW_SENSITIVE_ENVIRONMENT.reset(sensitive_token)
+        _PROCESS_ALLOW_SENSITIVE_OVERRIDES.reset(override_token)
+        _PROCESS_EXECUTION_POLICY.reset(token)
+
+
+@contextmanager
+def process_cancellation_event(event: threading.Event | None) -> Iterator[None]:
+    """Propagate one adapter cancellation signal to every shared-runner child."""
+    if event is not None and not isinstance(event, threading.Event):
+        raise ValueError("Process cancellation event is invalid")
+    token = _PROCESS_CANCELLATION_EVENT.set(event)
+    try:
+        yield
+    finally:
+        _PROCESS_CANCELLATION_EVENT.reset(token)
+
+
+@contextmanager
+def process_resource_limits(limits: object) -> Iterator[None]:
+    """Apply adapter-declared timeout and stream caps to legacy shared-runner calls."""
+    timeout = getattr(limits, "timeout_seconds", None)
+    stdout_limit = getattr(limits, "stdout_limit_bytes", None)
+    stderr_limit = getattr(limits, "stderr_limit_bytes", None)
+    if any(
+        not isinstance(value, int) or isinstance(value, bool) or value < 1
+        for value in (timeout, stdout_limit, stderr_limit)
+    ):
+        raise ValueError("Process resource limits are invalid")
+    token = _PROCESS_RESOURCE_LIMITS.set(
+        (cast(int, timeout), cast(int, stdout_limit), cast(int, stderr_limit))
+    )
+    try:
+        yield
+    finally:
+        _PROCESS_RESOURCE_LIMITS.reset(token)
+
+
+@contextmanager
+def analyzer_tool_path_override(paths: Mapping[str, str]) -> Iterator[None]:
+    """Temporarily bind configured tool paths while a registry handler executes."""
+    normalized: dict[str, str] = {}
+    for name, path in paths.items():
+        if not isinstance(name, str) or not name or not isinstance(path, str) or not path:
+            raise ValueError("Analyzer executable override is invalid")
+        normalized[name.casefold()] = path
+    token = _ANALYZER_TOOL_PATH_OVERRIDES.set(normalized)
+    try:
+        yield
+    finally:
+        _ANALYZER_TOOL_PATH_OVERRIDES.reset(token)
+
+
+def inspect_tools(*, target: Path | None = None) -> tuple[tuple[str, str | None, str | None], ...]:
     """Return optional tool availability, executable path, and version for doctor."""
     tools = []
     for display_name, executable_name in (
@@ -122,13 +274,208 @@ def inspect_tools() -> tuple[tuple[str, str | None, str | None], ...]:
         ("CodeQL", "codeql"),
         ("Trivy", "trivy"),
     ):
-        executable = shutil.which(executable_name) or resolve_managed_tool(executable_name)
+        executable = resolve_analyzer_executable(executable_name, target=target)
         tools.append((display_name, executable, _tool_version(executable) if executable else None))
     return tuple(tools)
 
 
 class AnalyzerOutputLimitError(RuntimeError):
-    """Raised when a child process exceeds FUSE's combined diagnostic limit."""
+    """Raised when a child process exceeds FUSE's bounded output budget."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        stdout_metadata: ProcessStreamMetadata = ProcessStreamMetadata(truncated=True),
+        stderr_metadata: ProcessStreamMetadata = ProcessStreamMetadata(),
+    ) -> None:
+        super().__init__(message)
+        self.stdout_metadata = stdout_metadata
+        self.stderr_metadata = stderr_metadata
+
+
+class AnalyzerCancelledError(subprocess.SubprocessError):
+    """Raised after an external analyzer process tree is cancelled and reaped."""
+
+    def __init__(
+        self,
+        command: Sequence[str],
+        *,
+        stdout_metadata: ProcessStreamMetadata = ProcessStreamMetadata(),
+        stderr_metadata: ProcessStreamMetadata = ProcessStreamMetadata(),
+    ) -> None:
+        super().__init__("Analyzer execution was cancelled")
+        self.cmd = list(command)
+        self.stdout_metadata = stdout_metadata
+        self.stderr_metadata = stderr_metadata
+
+
+def _output_metadata(value: str | bytes, *, truncated: bool = False) -> ProcessStreamMetadata:
+    raw = value if isinstance(value, bytes) else value.encode("utf-8", errors="replace")
+    return ProcessStreamMetadata(
+        byte_count=len(raw),
+        sha256=hashlib.sha256(raw).hexdigest(),
+        truncated=truncated,
+        redacted_preview="",
+    )
+
+
+def _record_process_execution(
+    command: Sequence[str],
+    *,
+    started_at: str,
+    start_clock: float,
+    status: str,
+    exit_code: int | None = None,
+    cwd: Path | None = None,
+    stdout: ProcessStreamMetadata | None = None,
+    stderr: ProcessStreamMetadata | None = None,
+) -> None:
+    capture = _PROCESS_EXECUTION_CAPTURE.get()
+    if capture is None:
+        return
+    try:
+        safe_arguments = redact_command_arguments(tuple(command))
+    except (TypeError, ValueError):
+        safe_arguments = ("[COMMAND METADATA OMITTED]",)
+    executable = (shutil.which(command[0]) or command[0]) if command else ""
+    finished_at = datetime.now(timezone.utc).isoformat()
+    capture.append(
+        ProcessExecutionMetadata(
+            arguments_redacted=safe_arguments,
+            executable_path=executable,
+            working_directory_kind="explicit" if cwd is not None else "temporary",
+            started_at=started_at,
+            finished_at=finished_at,
+            duration_seconds=max(0.0, time.monotonic() - start_clock),
+            exit_code=exit_code,
+            status=status,
+            stdout=stdout or ProcessStreamMetadata(),
+            stderr=stderr or ProcessStreamMetadata(),
+            execution_policy=_PROCESS_EXECUTION_POLICY.get() or "unspecified",
+        )
+    )
+
+
+def _path_is_within(path: Path, root: Path) -> bool:
+    try:
+        path.relative_to(root)
+    except ValueError:
+        return False
+    return True
+
+
+def _untrusted_executable_roots(target: Path | None = None) -> tuple[Path, ...] | None:
+    """Return the caller directory and selected target as executable trust boundaries."""
+    try:
+        roots = [Path.cwd().resolve()]
+        if target is not None:
+            resolved_target = Path(target).expanduser().resolve()
+            target_root = resolved_target.parent if resolved_target.is_file() else resolved_target
+            if target_root not in roots:
+                roots.append(target_root)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    return tuple(roots)
+
+
+def _executable_is_in_untrusted_tree(executable: str, target: Path | None = None) -> bool:
+    try:
+        candidate = Path(executable).expanduser().resolve()
+    except (OSError, RuntimeError, ValueError):
+        return True
+    roots = _untrusted_executable_roots(target)
+    return roots is None or any(_path_is_within(candidate, root) for root in roots)
+
+
+def resolve_host_executable(
+    name: str,
+    *,
+    search_path: str | None = None,
+    target: Path | None = None,
+) -> str | None:
+    """Resolve a PATH executable outside the caller directory and selected target."""
+    if not name:
+        return None
+
+    roots = _untrusted_executable_roots(target)
+    if roots is None:
+        return None
+    try:
+        explicit_path = Path(name)
+        is_explicit_path = explicit_path.name != name or "/" in name or "\\" in name
+    except (OSError, RuntimeError, ValueError):
+        return None
+    if is_explicit_path:
+        try:
+            resolved_path = explicit_path.expanduser().resolve(strict=True)
+        except (OSError, RuntimeError, ValueError):
+            return None
+        if not resolved_path.is_file() or any(
+            _path_is_within(resolved_path, root) for root in roots
+        ):
+            return None
+        if os.name != "nt" and not os.access(resolved_path, os.X_OK):
+            return None
+        return str(resolved_path)
+
+    path_value = os.environ.get("PATH", os.defpath) if search_path is None else search_path
+    for entry in path_value.split(os.pathsep):
+        directory_text = entry.strip().strip('"')
+        if not directory_text:
+            continue
+        directory = Path(os.path.expandvars(directory_text)).expanduser()
+        if not directory.is_absolute():
+            # Relative PATH entries can resolve into a scanned tree when the
+            # caller starts in one of its subdirectories.
+            continue
+        try:
+            resolved_directory = directory.resolve(strict=True)
+        except (OSError, RuntimeError):
+            continue
+        if any(_path_is_within(resolved_directory, root) for root in roots):
+            continue
+
+        candidates: tuple[Path, ...]
+        if os.name == "nt":
+            extensions = tuple(
+                extension.strip()
+                for extension in os.environ.get("PATHEXT", ".COM;.EXE;.BAT;.CMD").split(os.pathsep)
+                if extension.strip().startswith(".")
+                and "/" not in extension
+                and "\\" not in extension
+            )
+            candidate_names: tuple[str, ...]
+            if any(name.casefold().endswith(extension.casefold()) for extension in extensions):
+                candidate_names = (name,)
+            else:
+                candidate_names = tuple(f"{name}{extension}" for extension in extensions)
+            candidates = tuple(
+                resolved_directory / candidate_name for candidate_name in candidate_names
+            )
+        else:
+            try:
+                found_executable = shutil.which(name, path=str(resolved_directory))
+            except (OSError, RuntimeError, ValueError):
+                continue
+            if found_executable is None:
+                candidates = ()
+            else:
+                candidates = (Path(found_executable),)
+
+        for path_candidate in candidates:
+            try:
+                resolved_candidate = path_candidate.resolve(strict=True)
+            except (OSError, RuntimeError, ValueError):
+                continue
+            if not resolved_candidate.is_file():
+                continue
+            if os.name != "nt" and not os.access(resolved_candidate, os.X_OK):
+                continue
+            if any(_path_is_within(resolved_candidate, root) for root in roots):
+                continue
+            return str(resolved_candidate)
+    return None
 
 
 @contextmanager
@@ -160,14 +507,34 @@ def resolve_analyzer_executable(
     name: str,
     *,
     host_lookup: Any | None = None,
+    target: Path | None = None,
 ) -> str | None:
     """Resolve a host tool or an explicitly configured local image tool."""
     active = _ACTIVE_ANALYZER_SANDBOX.get()
+    overrides = _ANALYZER_TOOL_PATH_OVERRIDES.get()
+    if active is None and overrides is not None:
+        override = overrides.get(name.casefold())
+        if override is not None:
+            candidate = Path(override).expanduser()
+            return (
+                str(candidate)
+                if candidate.is_file()
+                and not candidate.is_symlink()
+                and not _executable_is_in_untrusted_tree(str(candidate), target)
+                else None
+            )
     if active is None:
-        executable = (host_lookup or shutil.which)(name)
-        if executable:
+        executable = (
+            resolve_host_executable(name, target=target)
+            if host_lookup is None
+            else host_lookup(name)
+        )
+        if executable and not _executable_is_in_untrusted_tree(executable, target):
             return executable
-        return resolve_managed_tool(name)
+        managed = resolve_managed_tool(name)
+        if managed and not _executable_is_in_untrusted_tree(managed, target):
+            return managed
+        return None
     sandbox, _ = active
     if name not in SUPPORTED_ANALYZERS or sandbox.runtime is None:
         return None
@@ -175,22 +542,26 @@ def resolve_analyzer_executable(
     if image is None:
         return None
     try:
-        inspected = subprocess.run(
-            [
-                sandbox.runtime,
-                "image",
-                "inspect",
-                "--format",
-                "{{.Id}}|{{json .Config.Entrypoint}}",
-                image,
-            ],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            text=True,
-            stderr=subprocess.DEVNULL,
-            check=False,
-            timeout=10,
-        )
+        with process_execution_policy(
+            "safe", allow_sensitive_environment=False, allow_sensitive_overrides=False
+        ):
+            inspected = subprocess.run(
+                [
+                    sandbox.runtime,
+                    "image",
+                    "inspect",
+                    "--format",
+                    "{{.Id}}|{{json .Config.Entrypoint}}",
+                    image,
+                ],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                text=True,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                timeout=10,
+                env=_analyzer_environment([sandbox.runtime], allow_sensitive=False),
+            )
     except (OSError, subprocess.TimeoutExpired):
         return None
     if inspected.returncode != 0:
@@ -212,6 +583,19 @@ def resolve_analyzer_executable(
 def analyzer_sandbox_active() -> bool:
     """Return whether optional analyzer calls are scoped to Docker mode."""
     return _ACTIVE_ANALYZER_SANDBOX.get() is not None
+
+
+def analyzer_network_isolated(tool_name: str) -> bool:
+    """Report a configured active sandbox whose runtime enforces no network for a tool."""
+    active = _ACTIVE_ANALYZER_SANDBOX.get()
+    if active is None:
+        return False
+    sandbox, _ = active
+    return bool(
+        sandbox.runtime
+        and tool_name in sandbox.images
+        and not (tool_name == "osv-scanner" and sandbox.allow_osv_network)
+    )
 
 
 def analyzer_unavailable_detail(name: str, host_detail: str) -> str:
@@ -239,25 +623,48 @@ def analyzer_execution_detail(name: str) -> str | None:
     )
 
 
-def _analyzer_environment(command: list[str]) -> dict[str, str]:
-    """Drop common credential-named variables from optional analyzer children.
+def _analyzer_environment(command: list[str], *, allow_sensitive: bool = True) -> dict[str, str]:
+    """Drop credential, interpreter, and Git control variables from analyzer children.
 
     Trusted tools can receive exact variables listed as tool-name:VARIABLE
     pairs in FUSE_ANALYZER_ENV_ALLOWLIST, separated by commas. The allowlist
-    setting itself is never forwarded. This is defense in depth, not isolation.
+    setting itself is never forwarded. Git's ambient repository and config
+    overrides are never forwarded. This is defense in depth, not isolation.
     """
     tool_name = Path(command[0]).stem.casefold() if command else ""
-    allowlist: set[str] = set()
-    for entry in os.environ.get(_ANALYZER_ENV_ALLOWLIST, "").split(","):
-        tool, separator, variable = entry.strip().partition(":")
-        if separator and tool.casefold() == tool_name and variable.strip():
-            allowlist.add(variable.strip().casefold())
-    return {
+    allowlist = _allowed_sensitive_environment_names(tool_name) if allow_sensitive else set()
+    environment = {
         name: value
         for name, value in os.environ.items()
         if name.casefold() != _ANALYZER_ENV_ALLOWLIST.casefold()
+        and not name.casefold().startswith("git_")
+        and name.casefold() not in _UNTRUSTED_TOOL_ENVIRONMENT_NAMES
         and (not _SENSITIVE_ENVIRONMENT_NAME.search(name) or name.casefold() in allowlist)
     }
+    path_value = environment.get("PATH", os.defpath)
+    safe_path_entries = []
+    for entry in path_value.split(os.pathsep):
+        directory = Path(os.path.expandvars(entry.strip().strip('"')))
+        if directory.is_absolute():
+            safe_path_entries.append(str(directory))
+    environment["PATH"] = os.pathsep.join(safe_path_entries)
+    return environment
+
+
+def _allowed_sensitive_environment_names(tool_name: str) -> set[str]:
+    allowlist: set[str] = set()
+    active_policy = _PROCESS_EXECUTION_POLICY.get()
+    if active_policy is not None and _PROCESS_ALLOW_SENSITIVE_ENVIRONMENT.get() is not True:
+        return allowlist
+    for entry in os.environ.get(_ANALYZER_ENV_ALLOWLIST, "").split(","):
+        tool, separator, variable = entry.strip().partition(":")
+        if (
+            separator
+            and tool.casefold() == tool_name
+            and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,127}", variable.strip())
+        ):
+            allowlist.add(variable.strip().casefold())
+    return allowlist
 
 
 def _isolated_analyzer_environment(command: list[str], root: Path) -> dict[str, str]:
@@ -506,19 +913,25 @@ def _analyzer_temp_directory_parent() -> Path | None:
     return _macos_temp_directory_parent(Path(tempfile.gettempdir()), var_target)
 
 
-def _run(
+def _run_impl(
     command: list[str],
     *,
-    timeout: int = ANALYZER_TIMEOUT_SECONDS,
+    timeout: float = ANALYZER_TIMEOUT_SECONDS,
     cwd: Path | None = None,
     readonly_mounts: Sequence[Path] = (),
     output_limit_bytes: int = MAX_ANALYZER_OUTPUT_BYTES,
+    stdout_limit_bytes: int | None = None,
+    stderr_limit_bytes: int | None = None,
     environment_exclude: Sequence[str] = (),
+    environment_overrides: Mapping[str, str] | None = None,
+    cancellation_event: threading.Event | None = None,
+    force_host: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     """Run an optional tool with isolated user paths or an explicit Docker sandbox.
 
     Host mode limits the child process and its default user paths. Docker mode
     adds read-only input, no-network execution by default, and resource limits.
+    `force_host` is reserved for bounded metadata commands, not analyzer tools.
     """
     with tempfile.TemporaryDirectory(
         prefix="vigil-fuse-analyzer-",
@@ -528,6 +941,26 @@ def _run(
         root = Path(temporary)
         assert_no_path_aliases(root)
         environment = _isolated_analyzer_environment(command, root)
+        overrides = environment_overrides or {}
+        has_sensitive_overrides = any(
+            isinstance(name, str) and _SENSITIVE_ENVIRONMENT_NAME.search(name) for name in overrides
+        )
+        if has_sensitive_overrides and _PROCESS_EXECUTION_POLICY.get() is not None:
+            if _PROCESS_ALLOW_SENSITIVE_ENVIRONMENT.get() is not True:
+                raise PermissionError(
+                    "Sensitive process environment is blocked by execution policy"
+                )
+            if _PROCESS_ALLOW_SENSITIVE_OVERRIDES.get() is not True:
+                raise PermissionError("Sensitive process environment overrides are not authorized")
+        for name, value in overrides.items():
+            if (
+                not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,127}", name)
+                or not isinstance(value, str)
+                or len(value) > 8192
+                or "\x00" in value
+            ):
+                raise ValueError("Analyzer environment override is invalid")
+            environment[name] = value
         excluded_names = {name.casefold() for name in environment_exclude}
         if excluded_names:
             environment = {
@@ -535,7 +968,7 @@ def _run(
                 for name, value in environment.items()
                 if name.casefold() not in excluded_names
             }
-        active = _ACTIVE_ANALYZER_SANDBOX.get()
+        active = None if force_host else _ACTIVE_ANALYZER_SANDBOX.get()
         if active is not None:
             sandbox, context_mounts = active
             return _run_in_docker(
@@ -546,6 +979,9 @@ def _run(
                 temporary_root=root,
                 readonly_mounts=(*context_mounts, *readonly_mounts),
                 output_limit_bytes=output_limit_bytes,
+                stdout_limit_bytes=stdout_limit_bytes,
+                stderr_limit_bytes=stderr_limit_bytes,
+                cancellation_event=cancellation_event,
             )
         return _run_with_environment(
             command,
@@ -553,7 +989,105 @@ def _run(
             timeout=timeout,
             cwd=cwd if cwd is not None else root,
             output_limit_bytes=output_limit_bytes,
+            stdout_limit_bytes=stdout_limit_bytes,
+            stderr_limit_bytes=stderr_limit_bytes,
+            cancellation_event=cancellation_event,
         )
+
+
+def _run(
+    command: list[str],
+    *,
+    timeout: float = ANALYZER_TIMEOUT_SECONDS,
+    cwd: Path | None = None,
+    readonly_mounts: Sequence[Path] = (),
+    output_limit_bytes: int = MAX_ANALYZER_OUTPUT_BYTES,
+    stdout_limit_bytes: int | None = None,
+    stderr_limit_bytes: int | None = None,
+    environment_exclude: Sequence[str] = (),
+    environment_overrides: Mapping[str, str] | None = None,
+    cancellation_event: threading.Event | None = None,
+    force_host: bool = False,
+) -> subprocess.CompletedProcess[str]:
+    """Run a bounded optional analyzer and record only sanitized lifecycle metadata."""
+    started_at = datetime.now(timezone.utc).isoformat()
+    start_clock = time.monotonic()
+    effective_cancellation_event = (
+        cancellation_event if cancellation_event is not None else _PROCESS_CANCELLATION_EVENT.get()
+    )
+    configured_limits = _PROCESS_RESOURCE_LIMITS.get()
+    if configured_limits is not None:
+        timeout = min(timeout, configured_limits[0])
+        stdout_limit_bytes = min(stdout_limit_bytes or output_limit_bytes, configured_limits[1])
+        stderr_limit_bytes = min(stderr_limit_bytes or output_limit_bytes, configured_limits[2])
+        output_limit_bytes = min(output_limit_bytes, configured_limits[1] + configured_limits[2])
+    try:
+        completed = _run_impl(
+            command,
+            timeout=timeout,
+            cwd=cwd,
+            readonly_mounts=readonly_mounts,
+            output_limit_bytes=output_limit_bytes,
+            stdout_limit_bytes=stdout_limit_bytes,
+            stderr_limit_bytes=stderr_limit_bytes,
+            environment_exclude=environment_exclude,
+            environment_overrides=environment_overrides,
+            cancellation_event=effective_cancellation_event,
+            force_host=force_host,
+        )
+    except AnalyzerOutputLimitError as error:
+        _record_process_execution(
+            command,
+            started_at=started_at,
+            start_clock=start_clock,
+            status="output_limit",
+            cwd=cwd,
+            stdout=error.stdout_metadata,
+            stderr=error.stderr_metadata,
+        )
+        raise
+    except AnalyzerCancelledError as error:
+        _record_process_execution(
+            command,
+            started_at=started_at,
+            start_clock=start_clock,
+            status="cancelled",
+            cwd=cwd,
+            stdout=error.stdout_metadata,
+            stderr=error.stderr_metadata,
+        )
+        raise
+    except subprocess.TimeoutExpired as error:
+        _record_process_execution(
+            command,
+            started_at=started_at,
+            start_clock=start_clock,
+            status="timeout",
+            cwd=cwd,
+            stdout=getattr(error, "stdout_metadata", None),
+            stderr=getattr(error, "stderr_metadata", None),
+        )
+        raise
+    except OSError:
+        _record_process_execution(
+            command,
+            started_at=started_at,
+            start_clock=start_clock,
+            status="unavailable",
+            cwd=cwd,
+        )
+        raise
+    _record_process_execution(
+        command,
+        started_at=started_at,
+        start_clock=start_clock,
+        status="completed",
+        exit_code=completed.returncode,
+        cwd=cwd,
+        stdout=_output_metadata(completed.stdout or ""),
+        stderr=_output_metadata(completed.stderr or ""),
+    )
+    return completed
 
 
 def _run_in_docker(
@@ -561,10 +1095,13 @@ def _run_in_docker(
     *,
     sandbox: AnalyzerSandbox,
     environment: dict[str, str],
-    timeout: int,
+    timeout: float,
     temporary_root: Path,
     readonly_mounts: Sequence[Path],
     output_limit_bytes: int = MAX_ANALYZER_OUTPUT_BYTES,
+    stdout_limit_bytes: int | None = None,
+    stderr_limit_bytes: int | None = None,
+    cancellation_event: threading.Event | None = None,
 ) -> subprocess.CompletedProcess[str]:
     if not command:
         raise OSError("Docker sandbox received an empty analyzer command")
@@ -612,6 +1149,9 @@ def _run_in_docker(
             timeout=timeout,
             cwd=temporary_root,
             output_limit_bytes=output_limit_bytes,
+            stdout_limit_bytes=stdout_limit_bytes,
+            stderr_limit_bytes=stderr_limit_bytes,
+            cancellation_event=cancellation_event,
         )
         return subprocess.CompletedProcess(
             command,
@@ -775,12 +1315,33 @@ def _run_with_environment(
     command: list[str],
     *,
     environment: dict[str, str],
-    timeout: int = ANALYZER_TIMEOUT_SECONDS,
+    timeout: float = ANALYZER_TIMEOUT_SECONDS,
     cwd: Path | None = None,
     output_limit_bytes: int = MAX_ANALYZER_OUTPUT_BYTES,
+    stdout_limit_bytes: int | None = None,
+    stderr_limit_bytes: int | None = None,
+    cancellation_event: threading.Event | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    if output_limit_bytes < 1:
-        raise ValueError("Analyzer output limit must be positive")
+    if (
+        type(timeout) not in {int, float}
+        or not math.isfinite(timeout)
+        or timeout <= 0
+        or type(output_limit_bytes) is not int
+        or output_limit_bytes < 1
+        or (
+            stdout_limit_bytes is not None
+            and (type(stdout_limit_bytes) is not int or stdout_limit_bytes < 1)
+        )
+        or (
+            stderr_limit_bytes is not None
+            and (type(stderr_limit_bytes) is not int or stderr_limit_bytes < 1)
+        )
+    ):
+        raise ValueError("Analyzer resource limit must be positive")
+    per_stream_limits = {
+        "stdout": stdout_limit_bytes or output_limit_bytes,
+        "stderr": stderr_limit_bytes or output_limit_bytes,
+    }
     job_handle: int | None = None
     if os.name == "nt":
         job_handle = _create_windows_job()
@@ -818,6 +1379,8 @@ def _run_with_environment(
         )
     deadline = time.monotonic() + timeout
     captured = {"stdout": bytearray(), "stderr": bytearray()}
+    observed = {"stdout": 0, "stderr": 0}
+    truncated = {"stdout": False, "stderr": False}
     total = 0
     lock = threading.Lock()
     exceeded = threading.Event()
@@ -848,11 +1411,15 @@ def _run_with_environment(
                 return
             terminate_tree = False
             with lock:
-                remaining = max(0, output_limit_bytes - total)
-                keep = min(len(chunk), remaining)
+                remaining_stream = max(0, per_stream_limits[name] - len(captured[name]))
+                remaining_total = max(0, output_limit_bytes - total)
+                keep = min(len(chunk), remaining_stream, remaining_total)
                 captured[name].extend(chunk[:keep])
+                observed[name] += len(chunk)
                 total += len(chunk)
-                if len(chunk) > remaining and not exceeded.is_set():
+                if keep < len(chunk):
+                    truncated[name] = True
+                if keep < len(chunk) and not exceeded.is_set():
                     exceeded.set()
                     terminate_tree = True
             if terminate_tree:
@@ -866,13 +1433,26 @@ def _run_with_environment(
     for reader in readers:
         reader.start()
     timed_out = False
-    try:
-        returncode = process.wait(timeout=max(0, deadline - time.monotonic()))
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        _terminate_process_tree(process, job_handle)
-        process.wait()
-        returncode = process.returncode if process.returncode is not None else -1
+    cancelled = False
+    returncode: int | None = None
+    while returncode is None:
+        if cancellation_event is not None and cancellation_event.is_set():
+            cancelled = True
+            _terminate_process_tree(process, job_handle)
+            process.wait()
+            returncode = process.returncode if process.returncode is not None else -1
+            break
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            timed_out = True
+            _terminate_process_tree(process, job_handle)
+            process.wait()
+            returncode = process.returncode if process.returncode is not None else -1
+            break
+        try:
+            returncode = process.wait(timeout=min(0.05, remaining))
+        except subprocess.TimeoutExpired:
+            continue
 
     if job_handle is not None:
         _close_windows_job(job_handle)
@@ -890,10 +1470,25 @@ def _run_with_environment(
     if not any(reader.is_alive() for reader in readers):
         process.stdout.close()
         process.stderr.close()
+    stdout_metadata = _output_metadata(bytes(captured["stdout"]), truncated=truncated["stdout"])
+    stderr_metadata = _output_metadata(bytes(captured["stderr"]), truncated=truncated["stderr"])
     if exceeded.is_set():
-        raise AnalyzerOutputLimitError("Analyzer output exceeded the configured limit")
+        raise AnalyzerOutputLimitError(
+            "Analyzer output exceeded the configured limit",
+            stdout_metadata=stdout_metadata,
+            stderr_metadata=stderr_metadata,
+        )
+    if cancelled:
+        raise AnalyzerCancelledError(
+            command,
+            stdout_metadata=stdout_metadata,
+            stderr_metadata=stderr_metadata,
+        )
     if timed_out or drain_timed_out.is_set():
-        raise subprocess.TimeoutExpired(command, timeout)
+        timeout_error = subprocess.TimeoutExpired(command, timeout)
+        timeout_error.stdout_metadata = stdout_metadata  # type: ignore[attr-defined]
+        timeout_error.stderr_metadata = stderr_metadata  # type: ignore[attr-defined]
+        raise timeout_error
     return subprocess.CompletedProcess(
         command,
         returncode,
@@ -903,14 +1498,19 @@ def _run_with_environment(
 
 
 def _tool_version(executable: str) -> str | None:
+    timeout = (
+        SANDBOX_TOOL_VERSION_TIMEOUT_SECONDS
+        if analyzer_sandbox_active()
+        else TOOL_VERSION_TIMEOUT_SECONDS
+    )
     try:
-        completed = _run([executable, "--version"], timeout=TOOL_VERSION_TIMEOUT_SECONDS)
+        completed = _run([executable, "--version"], timeout=timeout)
     except (OSError, subprocess.TimeoutExpired, AnalyzerOutputLimitError):
         return None
     if completed.returncode != 0:
         return None
     lines = (completed.stdout or completed.stderr).strip().splitlines()
-    return lines[0][:120] if lines else None
+    return redact_sensitive_text(lines[0][:120], max_chars=120) if lines else None
 
 
 def inspect_tool_version(executable: str) -> str | None:

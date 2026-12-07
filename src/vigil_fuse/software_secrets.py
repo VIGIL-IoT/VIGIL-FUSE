@@ -139,7 +139,7 @@ def run_trivy_secrets(target: Path) -> AdapterResult:
                 "trivy-secrets", "unsupported", detail="A project directory is required."
             )
         )
-    executable = resolve_analyzer_executable("trivy")
+    executable = resolve_analyzer_executable("trivy", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(

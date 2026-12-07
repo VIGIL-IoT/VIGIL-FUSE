@@ -13,7 +13,7 @@ from .model import ScanResult
 FUSE_NAME = "FUSE"
 FUSE_FULL_NAME = "Firmware & Unified Security Engine"
 FUSE_REPOSITORY = "https://github.com/VIGIL-IoT/VIGIL-FUSE"
-REPORT_SCHEMA_VERSION = "1.18"
+REPORT_SCHEMA_VERSION = "1.19"
 
 
 def generated_by_metadata() -> dict[str, str]:

@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import stat
 import subprocess
 import tempfile
@@ -22,6 +21,7 @@ from .analyzer_runtime import (
     _artifact_destination,
     _run,
     analyzer_sandbox_active,
+    resolve_host_executable,
 )
 from .model import AnalyzerStatus, Finding
 from .path_safety import assert_no_path_aliases, ensure_safe_directory, safe_write_text
@@ -83,7 +83,8 @@ def inspect_ghidra(
     configured_install_dir: str | Path | None = None,
     *,
     environ: Mapping[str, str] | None = None,
-    which: Callable[[str], str | None] = shutil.which,
+    which: Callable[[str], str | None] | None = None,
+    target: Path | None = None,
 ) -> GhidraProbe:
     """Validate one explicitly selected or safely discovered Ghidra installation."""
     environment = os.environ if environ is None else environ
@@ -94,13 +95,22 @@ def inspect_ghidra(
     launcher_from_path: Path | None = None
     if selected_path is None or not str(selected_path).strip():
         launcher_name = "analyzeHeadless.bat" if os.name == "nt" else "analyzeHeadless"
-        launcher_text = which(launcher_name)
+        lookup = which or (lambda name: resolve_host_executable(name, target=target))
+        launcher_text = lookup(launcher_name)
         if launcher_text is None:
             return GhidraProbe(
                 status="unavailable",
                 detail="Ghidra is not installed or GHIDRA_INSTALL_DIR is not configured.",
             )
-        launcher_from_path = Path(launcher_text).expanduser().resolve()
+        launcher_path = resolve_host_executable(
+            str(Path(launcher_text).expanduser().resolve()), target=target
+        )
+        if launcher_path is None:
+            return GhidraProbe(
+                status="unsupported",
+                detail="The discovered Ghidra launcher is inside the current directory or scan target.",
+            )
+        launcher_from_path = Path(launcher_path)
         install_dir = launcher_from_path.parent.parent
     else:
         install_dir = Path(selected_path).expanduser()
@@ -148,14 +158,23 @@ def inspect_ghidra(
             ),
         )
 
-    launcher = launcher_from_path or _headless_launcher(install_dir)
-    if launcher is None or not launcher.is_file():
+    launcher_candidate = launcher_from_path or _headless_launcher(install_dir)
+    if launcher_candidate is None or not launcher_candidate.is_file():
         return GhidraProbe(
             status="unavailable",
             install_dir=install_dir,
             version=version,
             detail="Ghidra is present but its Headless Analyzer launcher is missing.",
         )
+    launcher_path = resolve_host_executable(str(launcher_candidate), target=target)
+    if launcher_path is None:
+        return GhidraProbe(
+            status="unsupported",
+            install_dir=install_dir,
+            version=version,
+            detail="The Ghidra launcher is inside the current directory or scan target.",
+        )
+    launcher = Path(launcher_path)
     if not _headless_launcher_supported_by_host(launcher):
         return GhidraProbe(
             status="unsupported",
@@ -165,7 +184,8 @@ def inspect_ghidra(
             detail="The Ghidra installation has no Headless Analyzer launcher for this host.",
         )
 
-    java_executable = _find_java(environment, which)
+    lookup = which or (lambda name: resolve_host_executable(name, target=target))
+    java_executable = _find_java(environment, lookup, target=target)
     if java_executable is None:
         return GhidraProbe(
             status="unavailable",
@@ -270,17 +290,26 @@ def _parse_java_version(output: str) -> str | None:
     return f"{major}"
 
 
-def _find_java(environ: Mapping[str, str], which: Callable[[str], str | None]) -> Path | None:
+def _find_java(
+    environ: Mapping[str, str],
+    which: Callable[[str], str | None],
+    *,
+    target: Path | None = None,
+) -> Path | None:
     java = which("java")
     if java:
-        return Path(java).expanduser().resolve()
+        java_path = resolve_host_executable(str(Path(java).expanduser().resolve()), target=target)
+        if java_path is not None:
+            return Path(java_path)
     java_home = environ.get("JAVA_HOME")
     if java_home:
         executable = (
             Path(java_home).expanduser() / "bin" / ("java.exe" if os.name == "nt" else "java")
         )
         if executable.is_file():
-            return executable.resolve()
+            java_path = resolve_host_executable(str(executable), target=target)
+            if java_path is not None:
+                return Path(java_path)
     return None
 
 
@@ -1035,7 +1064,7 @@ def analyze_ghidra(
                 ),
             )
         )
-    probe = inspect_ghidra(configured_install_dir)
+    probe = inspect_ghidra(configured_install_dir, target=input_path)
     if probe.status != "available":
         mapped_status: Literal["unavailable", "incompatible", "unsupported"] = probe.status
         return AdapterResult(
@@ -1103,7 +1132,7 @@ def analyze_ghidra(
                         "ghidra",
                         "unsupported",
                         version=probe.version,
-                        detail=str(error)[:320],
+                        detail=f"Ghidra input could not be staged safely ({type(error).__name__}).",
                     )
                 )
 

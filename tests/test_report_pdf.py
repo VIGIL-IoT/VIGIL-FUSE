@@ -73,7 +73,7 @@ class PDFReportTests(unittest.TestCase):
         with (
             TemporaryDirectory() as temporary,
             patch(
-                "vigil_fuse.report_pdf.shutil.which",
+                "vigil_fuse.report_pdf.resolve_host_executable",
                 side_effect=lambda name: f"/opt/miktex/bin/{name}" if name == "xelatex" else None,
             ),
             patch("vigil_fuse.report_pdf.subprocess.run", side_effect=compile_xelatex),
@@ -92,7 +92,7 @@ class PDFReportTests(unittest.TestCase):
     def test_missing_latex_keeps_source_without_claiming_pdf_exists(self) -> None:
         with (
             TemporaryDirectory() as temporary,
-            patch("vigil_fuse.report_pdf.shutil.which", return_value=None),
+            patch("vigil_fuse.report_pdf.resolve_host_executable", return_value=None),
         ):
             output_dir = Path(temporary)
             pdf_path, note = write_pdf_report(self._result(), output_dir)

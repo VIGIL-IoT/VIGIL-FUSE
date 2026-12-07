@@ -15,6 +15,7 @@ from vigil_fuse.analyzer_runtime import (
     _run_in_docker,
     analyzer_sandbox_context,
     analyzer_unavailable_detail,
+    inspect_tool_version,
     resolve_analyzer_executable,
 )
 from vigil_fuse.cli import main
@@ -45,6 +46,48 @@ class SandboxImageValidationTests(unittest.TestCase):
             parse_image_assignments(["unknown=sha256:" + _DIGEST])
         with self.assertRaisesRegex(ValueError, "more than once"):
             parse_image_assignments([f"syft=sha256:{_DIGEST}", f"syft=sha256:{_DIGEST}"])
+
+    def test_semgrep_image_is_supported_by_the_restricted_runner(self) -> None:
+        reference = f"semgrep/semgrep@sha256:{_DIGEST}"
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            config = target / "semgrep.yml"
+            config.write_text("rules: []\n", encoding="utf-8")
+            sandbox = AnalyzerSandbox(
+                runtime="docker",
+                images=parse_image_assignments([f"semgrep={reference}"]),
+                target=target,
+            )
+            command = build_create_command(
+                sandbox,
+                analyzer="semgrep",
+                command=["semgrep", "scan", "--config", str(config), "--json"],
+                container_name="vigil-fuse-analyzer-test",
+            )
+
+        self.assertIn("--network", command)
+        self.assertEqual(command[command.index("--network") + 1], "none")
+        self.assertIn(reference, command)
+        self.assertIn("/fuse/input/semgrep.yml", command)
+
+    def test_sandbox_version_probe_allows_container_startup_time(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            sandbox = AnalyzerSandbox(
+                runtime="docker",
+                images={"semgrep": f"semgrep/semgrep@sha256:{_DIGEST}"},
+                target=target,
+            )
+            with (
+                analyzer_sandbox_context(sandbox, target=target),
+                patch(
+                    "vigil_fuse.analyzer_runtime._run",
+                    return_value=subprocess.CompletedProcess([], 0, "1.188.0\n", ""),
+                ) as invoke,
+            ):
+                self.assertEqual(inspect_tool_version("semgrep"), "1.188.0")
+
+        self.assertEqual(invoke.call_args.kwargs["timeout"], 30)
 
 
 class SandboxBoundaryCliTests(unittest.TestCase):
@@ -233,7 +276,7 @@ class SandboxCommandTests(unittest.TestCase):
 class SandboxResolutionTests(unittest.TestCase):
     def test_plan_checks_local_image_without_host_fallback_or_pull(self) -> None:
         missing = AnalyzerSandbox(runtime=None, images={"syft": f"sha256:{_DIGEST}"})
-        with patch("vigil_fuse.cli.shutil.which") as host_lookup:
+        with patch("vigil_fuse.cli.resolve_analyzer_executable") as host_lookup:
             self.assertFalse(_optional_analyzer_available("syft", missing))
             host_lookup.assert_not_called()
 

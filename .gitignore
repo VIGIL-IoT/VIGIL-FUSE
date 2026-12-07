@@ -20,3 +20,4 @@ site/diagrams/*.browser-check.json
 site/diagrams/*.delivery.json
 site/diagrams/*.finalize.json
 site/diagrams/*.finalize-summary.json
+**/.lake/

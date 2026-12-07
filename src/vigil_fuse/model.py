@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Literal, Protocol
 
 from .parse_resilience import ParseCoverage
 from .project_identity import ProjectIdentity
@@ -40,6 +40,7 @@ class AnalyzerStatus:
         "unsupported",
         "skipped",
         "failed",
+        "blocked",
     ]
     version: str | None = None
     detail: str | None = None
@@ -645,6 +646,99 @@ class Finding:
         }
 
 
+class ProducerCoverageRecord(Protocol):
+    @property
+    def capability_id(self) -> str: ...
+
+    @property
+    def status(self) -> str: ...
+
+    @property
+    def scope(self) -> str: ...
+
+    @property
+    def findings_observed(self) -> int: ...
+
+    @property
+    def findings_referenced(self) -> int: ...
+
+    @property
+    def findings_omitted(self) -> int: ...
+
+
+class ProducerSandboxRecord(Protocol):
+    @property
+    def mode(self) -> str: ...
+
+    @property
+    def network(self) -> str: ...
+
+    @property
+    def input_read_only(self) -> bool | None: ...
+
+    @property
+    def scratch_only(self) -> bool | None: ...
+
+    @property
+    def resource_limits(self) -> bool | None: ...
+
+
+class ProducerRouteRecord(Protocol):
+    @property
+    def capability_id(self) -> str: ...
+
+    @property
+    def producer_id(self) -> str | None: ...
+
+    @property
+    def status(self) -> str: ...
+
+    @property
+    def cost(self) -> str: ...
+
+    @property
+    def reason(self) -> str: ...
+
+    @property
+    def execution_mode(self) -> str | None: ...
+
+    @property
+    def execution_status(self) -> str: ...
+
+    def to_dict(self) -> dict[str, object]: ...
+
+
+class ProducerRunRecord(Protocol):
+    @property
+    def run_id(self) -> str: ...
+
+    @property
+    def producer_id(self) -> str: ...
+
+    @property
+    def producer_version(self) -> str | None: ...
+
+    @property
+    def capability_id(self) -> str: ...
+
+    @property
+    def status(self) -> str: ...
+
+    @property
+    def execution_mode(self) -> str: ...
+
+    @property
+    def coverage(self) -> tuple[ProducerCoverageRecord, ...]: ...
+
+    @property
+    def limitations(self) -> tuple[str, ...]: ...
+
+    @property
+    def sandbox(self) -> ProducerSandboxRecord: ...
+
+    def to_dict(self) -> dict[str, object]: ...
+
+
 @dataclass(frozen=True)
 class ScanResult:
     target: str
@@ -687,6 +781,10 @@ class ScanResult:
     project_identity: ProjectIdentity = field(default_factory=ProjectIdentity)
     rule_packs: tuple[RulePackProvenance, ...] = ()
     facts: tuple[RuleFact, ...] = ()
+    producer_profile: str = "unselected"
+    producer_routes: tuple[ProducerRouteRecord, ...] = ()
+    producer_runs: tuple[ProducerRunRecord, ...] = ()
+    producer_federation_plan_only: bool = True
 
     @property
     def files_skipped(self) -> int:

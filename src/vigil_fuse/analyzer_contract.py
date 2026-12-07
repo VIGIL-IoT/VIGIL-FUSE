@@ -4,55 +4,29 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from pathlib import Path
-import shutil
 import subprocess
 import uuid
 
-from .analyzer_runtime import AnalyzerOutputLimitError, _run
-from .analyzer_sandbox import container_user, validate_image_reference
+from .analyzer_runtime import (
+    AnalyzerCancelledError,
+    AnalyzerOutputLimitError,
+    _run,
+    process_cancellation_event,
+    process_execution_policy,
+    resolve_host_executable,
+)
+from .analyzer_sandbox import ContainerPolicy as SandboxPolicy
+from .analyzer_sandbox import container_isolation_arguments, validate_image_reference
 from .evidence_graph import text
 from .path_safety import assert_no_path_aliases
 
-
-@dataclass(frozen=True)
-class SandboxPolicy:
-    network: str = "none"
-    filesystem: str = "read-only-input"
-    devices: tuple[str, ...] = ()
-    cpu: int = 1
-    memory_mb: int = 2048
-    pids: int = 64
-    timeout: int = 300
-    stdout_limit: int = 8 * 1024 * 1024
-    stderr_limit: int = 1024 * 1024
-    artifact_size: int = 8 * 1024 * 1024
-    temporary_mb: int = 1024
-    working_directory: str = "/work"
-    environment: tuple[str, ...] = ("HOME=/work", "TMPDIR=/work")
-    executable_scratch: bool = False
-
-    def validate(self) -> None:
-        if (
-            self.network != "none"
-            or self.filesystem != "read-only-input"
-            or self.devices
-            or self.working_directory != "/work"
-            or self.environment != ("HOME=/work", "TMPDIR=/work")
-            or type(self.executable_scratch) is not bool
-        ):
-            raise ValueError("Unsupported sandbox policy")
-        for value, maximum in (
-            (self.cpu, 4),
-            (self.memory_mb, 8192),
-            (self.pids, 256),
-            (self.timeout, 3600),
-            (self.stdout_limit, 16 * 1024 * 1024),
-            (self.stderr_limit, 2 * 1024 * 1024),
-            (self.artifact_size, 16 * 1024 * 1024),
-            (self.temporary_mb, 4096),
-        ):
-            if type(value) is not int or not 1 <= value <= maximum:
-                raise ValueError("Invalid sandbox budget")
+__all__ = (
+    "SandboxPolicy",
+    "AnalyzerRequest",
+    "AnalyzerResult",
+    "container_command",
+    "run_analyzer",
+)
 
 
 @dataclass(frozen=True)
@@ -63,6 +37,11 @@ class AnalyzerRequest:
     command: tuple[str, ...]
     inputs: tuple[Path, ...]
     authorized: bool = False
+
+    @property
+    def target(self) -> Path | None:
+        """Use the first read-only mount as the selected analysis target."""
+        return self.inputs[0] if self.inputs else None
 
 
 @dataclass(frozen=True)
@@ -99,20 +78,7 @@ def container_command(
         "--pull=never",
         "--name",
         name,
-        "--network=none",
-        "--read-only",
-        "--cap-drop=ALL",
-        "--security-opt=no-new-privileges=true",
-        "--ipc=private",
-        "--cgroupns=private",
-        "--user",
-        container_user(),
-        f"--cpus={policy.cpu}",
-        f"--memory={policy.memory_mb}m",
-        f"--memory-swap={policy.memory_mb}m",
-        f"--pids-limit={policy.pids}",
-        "--ulimit",
-        "core=0",
+        *container_isolation_arguments(policy),
         "--workdir=/work",
         "--tmpfs",
         f"/work:rw,nosuid,nodev,{'exec' if policy.executable_scratch else 'noexec'},size={policy.temporary_mb}m,mode=1777",
@@ -134,7 +100,7 @@ def run_analyzer(
     request: AnalyzerRequest, policy: SandboxPolicy = SandboxPolicy()
 ) -> AnalyzerResult:
     """No host fallback, image pulling, writable host mounts, or target execution."""
-    runtime = shutil.which("docker")
+    runtime = resolve_host_executable("docker", target=request.target)
     name = "fuse-evidence-" + uuid.uuid4().hex
     command = container_command(request, policy, name, runtime or "docker")
     base = (request.tool, request.tool_version, request.image)
@@ -143,11 +109,15 @@ def run_analyzer(
             *base, status="unavailable", limitations=("Docker unavailable; no host fallback.",)
         )
     try:
-        result = _run(
-            command,
-            timeout=policy.timeout,
-            output_limit_bytes=policy.stdout_limit + policy.stderr_limit,
-        )
+        with process_execution_policy("offline"):
+            result = _run(
+                command,
+                timeout=policy.timeout,
+                output_limit_bytes=policy.stdout_limit + policy.stderr_limit,
+                stdout_limit_bytes=policy.stdout_limit,
+                stderr_limit_bytes=policy.stderr_limit,
+                force_host=True,
+            )
         if result.returncode != 0:
             outcome = AnalyzerResult(
                 *base,
@@ -167,6 +137,10 @@ def run_analyzer(
             outcome = AnalyzerResult(*base, status="completed", stdout=result.stdout)
     except subprocess.TimeoutExpired:
         outcome = AnalyzerResult(*base, status="timeout", limitations=("Analyzer timeout.",))
+    except AnalyzerCancelledError:
+        outcome = AnalyzerResult(
+            *base, status="cancelled", limitations=("Analyzer execution was cancelled.",)
+        )
     except (OSError, AnalyzerOutputLimitError):
         outcome = AnalyzerResult(
             *base,
@@ -175,20 +149,19 @@ def run_analyzer(
         )
     # Killing a Docker client alone does not guarantee container teardown.
     try:
-        cleanup = subprocess.run(
-            [runtime, "rm", "--force", name],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=10,
-            check=False,
-        )
-        if cleanup.returncode != 0 and outcome.status in {"failed", "timeout"}:
+        with process_cancellation_event(None), process_execution_policy("offline"):
+            cleanup = _run(
+                [runtime, "rm", "--force", name],
+                timeout=10,
+                output_limit_bytes=4096,
+                force_host=True,
+            )
+        if cleanup.returncode != 0 and outcome.status in {"failed", "timeout", "cancelled"}:
             outcome = replace(
                 outcome,
                 limitations=(*outcome.limitations, "Container cleanup could not be verified."),
             )
-    except (OSError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired, AnalyzerCancelledError, AnalyzerOutputLimitError):
         outcome = replace(
             outcome,
             status="failed",

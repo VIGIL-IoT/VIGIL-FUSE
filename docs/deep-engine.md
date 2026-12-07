@@ -15,9 +15,9 @@ The report supplies RTL build candidates and hardware inventories. Unavailable a
 contents remain unknown; a manifest reference is not an imported inventory.
 
 `reporting.to_json(result, include_evidence_graph=True)` includes an evidence graph in
-current report schema 1.18. The default report also uses schema 1.18; the graph remains
+current report schema 1.19. The default report also uses schema 1.19; the graph remains
 optional. Historical schemas 1.13 and 1.14 are packaged for existing report readers.
-The graph also has its own 1.0 schema. Graph loading checks
+The graph uses schema 1.1 and accepts prior 1.0 input for compatibility. Graph loading checks
 referential integrity, deterministic identities, producer runs, duplicate keys, numeric
 bounds, maximum 10000 nodes, 30000 edges and 16 MiB JSON. Exceeding limits rejects the
 graph; it never silently truncates evidence. Duplicate assertions deduplicate, whereas

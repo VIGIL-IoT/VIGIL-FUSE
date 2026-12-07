@@ -5,7 +5,6 @@ import json
 import os
 import platform
 import re
-import shutil
 import stat
 import subprocess
 import tarfile
@@ -18,6 +17,7 @@ from typing import IO, Any, Callable
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from ..analyzer_runtime import resolve_host_executable
 from ..path_safety import assert_no_path_aliases, ensure_safe_directory, safe_write_text
 from .tool_paths import MANAGED_TOOL_IDS, managed_tool_directory
 
@@ -249,7 +249,7 @@ def _executable_candidates(spec: ToolSpec) -> tuple[str, ...]:
 def _find_executable(
     spec: ToolSpec,
     *,
-    which: Callable[[str], str | None] = shutil.which,
+    which: Callable[[str], str | None] = resolve_host_executable,
     managed_directory: Path | None = None,
 ) -> str | None:
     for name in _executable_candidates(spec):
@@ -308,7 +308,7 @@ def inspect_tool(
     *,
     system: str | None = None,
     machine: str | None = None,
-    which: Any = shutil.which,
+    which: Any = resolve_host_executable,
     managed_directory: Path | None = None,
 ) -> ToolCheck:
     current_system = (system or platform.system()).casefold()
@@ -408,7 +408,7 @@ def inspect_tools() -> tuple[tuple[str, str | None, str | None], ...]:
 
 
 def powershell_executable(
-    *, system: str | None = None, which: Callable[[str], str | None] = shutil.which
+    *, system: str | None = None, which: Callable[[str], str | None] = resolve_host_executable
 ) -> str | None:
     if (system or platform.system()).casefold() != "windows":
         return None

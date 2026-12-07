@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import time
@@ -17,6 +16,7 @@ from .analyzer_runtime import (
     AnalyzerOutputLimitError,
     _analyzer_environment,
     _run_with_environment,
+    resolve_host_executable,
 )
 from .model import Finding, ScanResult
 from .path_safety import assert_no_path_aliases, is_path_alias, safe_write_text
@@ -61,9 +61,13 @@ class OpaInfo:
         return self.executable is not None and self.version is not None
 
 
-def inspect_opa() -> OpaInfo:
+def inspect_opa(*, target: Path | None = None) -> OpaInfo:
     """Inspect OPA without installing or changing the caller's environment."""
-    executable = shutil.which("opa")
+    executable = (
+        resolve_host_executable("opa", target=target)
+        if target is not None
+        else resolve_host_executable("opa")
+    )
     if executable is None:
         return OpaInfo(None, None)
     command = [executable, "version"]
@@ -176,7 +180,7 @@ def policy_input(result: ScanResult) -> dict[str, object]:
     )
     incomplete_analyzers = any(
         item.status
-        in {"partial", "unavailable", "incompatible", "timeout", "unsupported", "failed"}
+        in {"partial", "unavailable", "incompatible", "timeout", "unsupported", "failed", "blocked"}
         for item in result.analyzers
     )
     scan_complete = (
@@ -315,20 +319,22 @@ def serialize_policy_input(document: dict[str, object]) -> str:
     return encoded
 
 
-def evaluate_policies(policy: str | Path, result: ScanResult) -> dict[str, object]:
+def evaluate_policies(
+    policy: str | Path, result: ScanResult, *, target: Path | None = None
+) -> dict[str, object]:
     """Evaluate explicit Rego modules and normalize their decisions for reporting."""
     modules = resolve_policy_files(policy)
     normalized_input = policy_input(result)
     try:
         input_json = serialize_policy_input(normalized_input)
     except ValueError:
-        info = inspect_opa()
+        info = inspect_opa(target=target)
         return _document(
             info,
             [_unknown_policy(_fallback_policy_id(path), "input_limit") for path in modules],
         )
 
-    info = inspect_opa()
+    info = inspect_opa(target=target)
     if not info.available or info.executable is None:
         return _document(
             info,

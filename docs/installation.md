@@ -22,7 +22,7 @@ For development, include the test, documentation, and interactive terminal tools
 python -m pip install -e ".[dev,cliui,matlab]"
 ~~~
 
-The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing. The research extra is for optional Python analysis scripts and does not enable R or Julia.
+Producer profiles are opt-in with `--producer-profile`; `scan --plan` records route plans without executing analyzers, while a normal scan invokes selected supported adapters. Profiles do not install tools or pull images. Trivy filesystem SCA requires `--analyzer-sandbox docker` and an operator-supplied local database via `--trivy-cache-dir`; the cache is mounted read-only and updates are disabled. The optional esp-idf extra installs PyYAML for bounded dependencies.lock parsing. The research extra is for optional Python analysis scripts and does not enable R or Julia.
 
 ## Published package status
 

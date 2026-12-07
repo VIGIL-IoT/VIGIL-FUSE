@@ -7,14 +7,13 @@ import hashlib
 import json
 import os
 import secrets
-import shutil
 import string
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from vigil_fuse.analyzer_runtime import _analyzer_temp_directory_parent
+from vigil_fuse.analyzer_runtime import _analyzer_temp_directory_parent, resolve_host_executable
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -176,8 +175,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    git = shutil.which("git")
-    gitleaks = shutil.which("gitleaks")
+    git = resolve_host_executable("git")
+    gitleaks = resolve_host_executable("gitleaks")
     if git is None or gitleaks is None:
         parser.error("Git and Gitleaks must be available on PATH")
 

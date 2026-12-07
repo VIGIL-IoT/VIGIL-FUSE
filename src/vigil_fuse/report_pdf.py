@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 from . import __version__
+from .analyzer_runtime import resolve_host_executable
 from .model import ScanResult
 from .terminal import _ASCII_MARK
 from .text_safety import safe_report_text
@@ -187,13 +187,19 @@ Files scanned & Finding candidates & Files skipped
 """
 
 
-def write_pdf_report(result: ScanResult, output_dir: Path) -> tuple[Path | None, str | None]:
+def write_pdf_report(
+    result: ScanResult, output_dir: Path, *, target: Path | None = None
+) -> tuple[Path | None, str | None]:
     """Save a LaTeX report and compile it when a supported engine is available."""
     output_dir = ensure_safe_directory(output_dir)
     tex_path = output_dir / "fuse-report.tex"
     pdf_path = output_dir / "fuse-report.pdf"
-    xelatex = shutil.which("xelatex")
-    pdflatex = shutil.which("pdflatex")
+    if target is None:
+        xelatex = resolve_host_executable("xelatex")
+        pdflatex = resolve_host_executable("pdflatex")
+    else:
+        xelatex = resolve_host_executable("xelatex", target=target)
+        pdflatex = resolve_host_executable("pdflatex", target=target)
     engine = xelatex or pdflatex
     source = _render_report(result, xelatex=xelatex is not None)
     safe_write_text(tex_path, source)

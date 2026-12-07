@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path, PurePosixPath
@@ -21,17 +20,23 @@ from .analyzer_runtime import (
     _tool_version,
     analyzer_unavailable_detail,
     resolve_analyzer_executable,
+    resolve_host_executable,
 )
 from .model import AnalysisArtifact, AnalyzerStatus, Finding
 from .path_safety import assert_no_path_aliases, ensure_safe_directory, safe_write_text
 
 
 def _git_command(target: Path, *arguments: str) -> subprocess.CompletedProcess[str] | None:
-    git = shutil.which("git")
+    git = resolve_host_executable("git", target=target)
     if git is None:
         return None
     try:
-        return _run([git, *arguments], timeout=TOOL_VERSION_TIMEOUT_SECONDS, cwd=target)
+        return _run(
+            [git, "-c", "core.fsmonitor=false", *arguments],
+            timeout=TOOL_VERSION_TIMEOUT_SECONDS,
+            cwd=target,
+            force_host=True,
+        )
     except (OSError, subprocess.TimeoutExpired, AnalyzerOutputLimitError):
         return None
 
@@ -168,7 +173,7 @@ def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
                 detail="Git-history scanning requires a repository-root directory target.",
             )
         )
-    git = shutil.which("git")
+    git = resolve_host_executable("git", target=target)
     if git is None:
         return AdapterResult(
             AnalyzerStatus(
@@ -177,7 +182,7 @@ def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
                 detail="Install Git to inspect repository history.",
             )
         )
-    executable = resolve_analyzer_executable("gitleaks", host_lookup=shutil.which)
+    executable = resolve_analyzer_executable("gitleaks", target=target)
     if executable is None:
         return AdapterResult(
             AnalyzerStatus(

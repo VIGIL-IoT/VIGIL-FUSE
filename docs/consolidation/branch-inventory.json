@@ -1,0 +1,1008 @@
+{
+  "schema_version": "1",
+  "observed_date": "2026-12-06",
+  "initial_main_sha": "f1c50868859edd676f420a7570de1e03cda1034d",
+  "remote_branch_count": 29,
+  "inventory_kind": "initial pre-consolidation snapshot",
+  "deletion_policy": "Final main ancestry or explicit archival preservation and clean worktree checks are required.",
+  "branches": [
+    {
+      "branch": "audit/0.6.1-field-candidate",
+      "initial_sha": "48ddb44030e649e0ae3f38e88d36e600fc85936f",
+      "merge_base_with_initial_main": "48ddb44030e649e0ae3f38e88d36e600fc85936f",
+      "ahead": 0,
+      "behind": 75,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "audit/0.6.1-field-candidate",
+          "mergedAt": "2026-12-02T15:38:39Z",
+          "number": 52,
+          "state": "MERGED",
+          "title": "Document 0.6.1 YAML load candidate triage",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/52"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/accuracy-review-adjudication-queue",
+      "initial_sha": "b01bfea3fbfe826b5970239c56ab4f3959e51f2e",
+      "merge_base_with_initial_main": "b01bfea3fbfe826b5970239c56ab4f3959e51f2e",
+      "ahead": 0,
+      "behind": 31,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/accuracy-review-adjudication-queue",
+          "mergedAt": "2026-12-04T06:11:08Z",
+          "number": 58,
+          "state": "MERGED",
+          "title": "feat: add independent review adjudication queue",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/58"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/build-applicability-foundation",
+      "initial_sha": "e44a5257fe5dba4e0c418a3996a0f75ec2b21d9a",
+      "merge_base_with_initial_main": "e44a5257fe5dba4e0c418a3996a0f75ec2b21d9a",
+      "ahead": 0,
+      "behind": 39,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/build-applicability-foundation",
+          "mergedAt": "2026-12-04T06:02:45Z",
+          "number": 56,
+          "state": "MERGED",
+          "title": "feat: add passive build applicability evidence",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/56"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/cpp-semantic-precision",
+      "initial_sha": "75a7c9a4cc49492b6af51d6b672a3369390cb159",
+      "merge_base_with_initial_main": "75a7c9a4cc49492b6af51d6b672a3369390cb159",
+      "ahead": 0,
+      "behind": 27,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/cpp-semantic-precision",
+          "mergedAt": "2026-12-04T06:31:46Z",
+          "number": 59,
+          "state": "MERGED",
+          "title": "feat: report direct gets calls as C++ candidates",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/59"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/download-artifact-update",
+      "initial_sha": "0de6629765be5dc5196632a9e26fc2096d710e80",
+      "merge_base_with_initial_main": "0de6629765be5dc5196632a9e26fc2096d710e80",
+      "ahead": 0,
+      "behind": 12,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/download-artifact-update",
+          "mergedAt": "2026-12-04T08:41:04Z",
+          "number": 61,
+          "state": "MERGED",
+          "title": "chore(deps): update download-artifact to v8.0.2",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/61"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/fix-language-composition-snapshots",
+      "initial_sha": "5dcbad6d4e516118dc535c52578b322f02ea7ebe",
+      "merge_base_with_initial_main": "5dcbad6d4e516118dc535c52578b322f02ea7ebe",
+      "ahead": 0,
+      "behind": 105,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/fix-language-composition-snapshots",
+          "mergedAt": "2026-12-01T06:30:00Z",
+          "number": 43,
+          "state": "MERGED",
+          "title": "chore: refresh language composition snapshot",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/43"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/fix-python-parser-test-path-coverage",
+      "initial_sha": "a708d37e5d2ab90d65dde6f07ef33c9f47895878",
+      "merge_base_with_initial_main": "a708d37e5d2ab90d65dde6f07ef33c9f47895878",
+      "ahead": 0,
+      "behind": 89,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/fix-python-parser-test-path-coverage",
+          "mergedAt": "2026-12-01T20:13:52Z",
+          "number": 49,
+          "state": "MERGED",
+          "title": "Keep skipped TLS test files out of parser coverage",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/49"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/group-codeql-actions",
+      "initial_sha": "b4785668210794f864e3353588d149ed0c995fd5",
+      "merge_base_with_initial_main": "b4785668210794f864e3353588d149ed0c995fd5",
+      "ahead": 0,
+      "behind": 20,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/group-codeql-actions",
+          "mergedAt": "2026-12-04T08:01:50Z",
+          "number": 60,
+          "state": "MERGED",
+          "title": "chore(deps): align CodeQL action versions",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/60"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/maturity-scorecard",
+      "initial_sha": "d8c310ed1a63cd4150ad20b829222d1909c1356a",
+      "merge_base_with_initial_main": "d8c310ed1a63cd4150ad20b829222d1909c1356a",
+      "ahead": 0,
+      "behind": 22,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/maturity-scorecard",
+          "mergedAt": "2026-12-04T07:11:03Z",
+          "number": 57,
+          "state": "MERGED",
+          "title": "docs: add evidence-based maturity scorecard",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/57"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/pypi-readme-banner",
+      "initial_sha": "76deb53c56b60f281111763ea8fec7aa1138692d",
+      "merge_base_with_initial_main": "76deb53c56b60f281111763ea8fec7aa1138692d",
+      "ahead": 0,
+      "behind": 102,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/pypi-readme-banner",
+          "mergedAt": "2026-12-01T07:04:37Z",
+          "number": 44,
+          "state": "MERGED",
+          "title": "docs: make README banner render on PyPI",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/44"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/readme-fuse-banner",
+      "initial_sha": "ed0e42621ada0f096d1d54903d7301ddeb8250d9",
+      "merge_base_with_initial_main": "ed0e42621ada0f096d1d54903d7301ddeb8250d9",
+      "ahead": 0,
+      "behind": 108,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/readme-fuse-banner",
+          "mergedAt": "2026-12-01T06:09:27Z",
+          "number": 42,
+          "state": "MERGED",
+          "title": "docs: replace README banner artwork",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/42"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "codex/update-language-composition",
+      "initial_sha": "a79b2b290d3c202fc11bcfdf07a3c4000f13f56a",
+      "merge_base_with_initial_main": "a79b2b290d3c202fc11bcfdf07a3c4000f13f56a",
+      "ahead": 0,
+      "behind": 54,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "codex/update-language-composition",
+          "mergedAt": "2026-12-02T16:13:15Z",
+          "number": 54,
+          "state": "MERGED",
+          "title": "chore: refresh language composition assets",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/54"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "dependabot/github_actions/actions/download-artifact-8.0.2",
+      "initial_sha": "b035f96a4421aeff1e4e3db27c20f6973a0f9e31",
+      "merge_base_with_initial_main": "6fe11daa65f4a0b4fa39280e1ca4baba5a5d4993",
+      "ahead": 2,
+      "behind": 21,
+      "unique_commits": [
+        "b035f96a4421aeff1e4e3db27c20f6973a0f9e31\tMerge branch 'main' into dependabot/github_actions/actions/download-artifact-8.0.2",
+        "517ee68c16b5f9911ef9cf34ebb4b9e64f2efe6b\tchore(deps): bump actions/download-artifact from 8.0.1 to 8.0.2"
+      ],
+      "changed_files": [
+        ".github/workflows/pypi-publish.yml"
+      ],
+      "associated_prs": [
+        {
+          "headRefName": "dependabot/github_actions/actions/download-artifact-8.0.2",
+          "mergedAt": null,
+          "number": 32,
+          "state": "CLOSED",
+          "title": "chore(deps): bump actions/download-artifact from 8.0.1 to 8.0.2",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/32"
+        }
+      ],
+      "head_reachable_from_initial_main": false,
+      "classification": "STALE_AUTOMATION",
+      "reason": "The unique version bump has already been applied on main with identical pinned action SHA via PR 60 or 61; do not merge the stale branch.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "dependabot/github_actions/github/codeql-action/analyze-4.39.5",
+      "initial_sha": "81ff5a7ef13f87064b13c9f86e94d7a23d2aa937",
+      "merge_base_with_initial_main": "6fe11daa65f4a0b4fa39280e1ca4baba5a5d4993",
+      "ahead": 2,
+      "behind": 21,
+      "unique_commits": [
+        "81ff5a7ef13f87064b13c9f86e94d7a23d2aa937\tMerge branch 'main' into dependabot/github_actions/github/codeql-action/analyze-4.39.5",
+        "a86150a7830c9450eb7e11263beba8c787c7e759\tchore(deps): bump github/codeql-action/analyze from 4.39.3 to 4.39.5"
+      ],
+      "changed_files": [
+        ".github/workflows/codeql.yml"
+      ],
+      "associated_prs": [
+        {
+          "headRefName": "dependabot/github_actions/github/codeql-action/analyze-4.39.5",
+          "mergedAt": null,
+          "number": 31,
+          "state": "CLOSED",
+          "title": "chore(deps): bump github/codeql-action/analyze from 4.39.3 to 4.39.5",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/31"
+        }
+      ],
+      "head_reachable_from_initial_main": false,
+      "classification": "STALE_AUTOMATION",
+      "reason": "The unique version bump has already been applied on main with identical pinned action SHA via PR 60 or 61; do not merge the stale branch.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "dependabot/github_actions/github/codeql-action/init-4.39.5",
+      "initial_sha": "bcd8dc2d1b2f3d1a04ac425f3709b83cf2b70065",
+      "merge_base_with_initial_main": "6fe11daa65f4a0b4fa39280e1ca4baba5a5d4993",
+      "ahead": 2,
+      "behind": 21,
+      "unique_commits": [
+        "bcd8dc2d1b2f3d1a04ac425f3709b83cf2b70065\tMerge branch 'main' into dependabot/github_actions/github/codeql-action/init-4.39.5",
+        "cb3972b099ecd860d6dedde07e06a94f358c8bb0\tchore(deps): bump github/codeql-action/init from 4.39.3 to 4.39.5"
+      ],
+      "changed_files": [
+        ".github/workflows/codeql.yml"
+      ],
+      "associated_prs": [
+        {
+          "headRefName": "dependabot/github_actions/github/codeql-action/init-4.39.5",
+          "mergedAt": null,
+          "number": 34,
+          "state": "CLOSED",
+          "title": "chore(deps): bump github/codeql-action/init from 4.39.3 to 4.39.5",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/34"
+        }
+      ],
+      "head_reachable_from_initial_main": false,
+      "classification": "STALE_AUTOMATION",
+      "reason": "The unique version bump has already been applied on main with identical pinned action SHA via PR 60 or 61; do not merge the stale branch.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/evidence-producer-federation",
+      "initial_sha": "d23abb7ba7a50a936ef0de3e1a624c0de4693259",
+      "merge_base_with_initial_main": "f1c50868859edd676f420a7570de1e03cda1034d",
+      "ahead": 7,
+      "behind": 0,
+      "unique_commits": [
+        "d23abb7ba7a50a936ef0de3e1a624c0de4693259\tfix: harden producer evidence boundaries",
+        "bf0f83361e8dc6e06093dc7d4ab55b94962454af\tMerge remote-tracking branch 'origin/main' into feat/evidence-producer-federation",
+        "585e19f55d9905f4e43baef8a6a5fe1355a28ee9\tfeat: expose staged producer readiness in doctor",
+        "c49c30886871eee44a0eabc9c514bf22495c75ff\tfix: isolate Git metadata checks from analyzer containers",
+        "75d90e8f3b3aa92162b51e6cf32981bc6af0903f\tfix: link Syft CycloneDX output to producer run",
+        "2560bafa1b7a8f95f3d107a01b4c824a3674d764\tfeat: harden evidence producer federation execution",
+        "eb28d85b5d7ccb333642caffedc3cc23e9ccba56\tfeat: operationalize producer federation foundation"
+      ],
+      "changed_files": [
+        ".github/workflows/ghidra-adapter.yml",
+        "docs/architecture.md",
+        "docs/decisions/ADR-0008-evidence-producer-federation.md",
+        "docs/deep-engine.md",
+        "docs/evidence-producer-federation.md",
+        "docs/finding-schema.md",
+        "docs/firmware-analysis.md",
+        "docs/ghidra-analysis.md",
+        "docs/installation.md",
+        "docs/parser-resilience.md",
+        "docs/roadmap.md",
+        "docs/rule-packs.md",
+        "docs/software-security-analysis.md",
+        "docs/superpowers/plans/2026-12-04-evidence-producer-federation.md",
+        "docs/superpowers/plans/2026-12-06-doctor-producer-readiness.md",
+        "docs/threat-model.md",
+        "docs/traceability.md",
+        "scripts/verify_binwalk_adapter.py",
+        "scripts/verify_dependency_adapters.py",
+        "scripts/verify_gitleaks_adapter.py",
+        "scripts/verify_installed_wheel.py",
+        "src/vigil_fuse/analyzer_contract.py",
+        "src/vigil_fuse/analyzer_runtime.py",
+        "src/vigil_fuse/analyzer_sandbox.py",
+        "src/vigil_fuse/attribution.py",
+        "src/vigil_fuse/baseline.py",
+        "src/vigil_fuse/clang_analyzer.py",
+        "src/vigil_fuse/cli.py",
+        "src/vigil_fuse/dependency_analyzers.py",
+        "src/vigil_fuse/dynamic_evidence.py",
+        "src/vigil_fuse/evidence_graph.py",
+        "src/vigil_fuse/firmware_analyzer.py",
+        "src/vigil_fuse/ghidra_analyzer.py",
+        "src/vigil_fuse/history_analyzer.py",
+        "src/vigil_fuse/model.py",
+        "src/vigil_fuse/policy.py",
+        "src/vigil_fuse/producer_federation.py",
+        "src/vigil_fuse/reasoning/context.py",
+        "src/vigil_fuse/report_compatibility.py",
+        "src/vigil_fuse/report_pdf.py",
+        "src/vigil_fuse/reporting.py",
+        "src/vigil_fuse/rtl_analysis.py",
+        "src/vigil_fuse/schemas/evidence-graph-1.1.schema.json",
+        "src/vigil_fuse/schemas/fuse-report-1.19.schema.json",
+        "src/vigil_fuse/schemas/policy-input-1.0.schema.json",
+        "src/vigil_fuse/setup/manager.py",
+        "src/vigil_fuse/software_codeql.py",
+        "src/vigil_fuse/software_container_image.py",
+        "src/vigil_fuse/software_iac.py",
+        "src/vigil_fuse/software_secrets.py",
+        "src/vigil_fuse/software_semgrep.py",
+        "src/vigil_fuse/software_summary.py",
+        "src/vigil_fuse/software_trivy_sca.py",
+        "src/vigil_fuse/support-matrix.json",
+        "tests/fixtures/producer-federation/.env.example",
+        "tests/fixtures/producer-federation/README.md",
+        "tests/fixtures/producer-federation/binary/synthetic-elf-header.bin",
+        "tests/fixtures/producer-federation/config/Dockerfile",
+        "tests/fixtures/producer-federation/config/fixture.tf",
+        "tests/fixtures/producer-federation/firmware/synthetic-firmware.img",
+        "tests/fixtures/producer-federation/hardware/debug-interface.net",
+        "tests/fixtures/producer-federation/package.json",
+        "tests/fixtures/producer-federation/sbom.cdx.json",
+        "tests/fixtures/producer-federation/source/device_control.c",
+        "tests/test_analyzer_sandbox.py",
+        "tests/test_analyzers.py",
+        "tests/test_binwalk_verification.py",
+        "tests/test_build_and_product_context.py",
+        "tests/test_clang_analyzer.py",
+        "tests/test_cli_clang_semantic.py",
+        "tests/test_cli_embedded_project_integration.py",
+        "tests/test_cli_producer_profiles.py",
+        "tests/test_consolidation_integration.py",
+        "tests/test_deep_engine_integration.py",
+        "tests/test_dynamic_evidence.py",
+        "tests/test_evidence_graph.py",
+        "tests/test_ghidra_analyzer.py",
+        "tests/test_ghidra_benchmark_schema.py",
+        "tests/test_host_executable_resolution.py",
+        "tests/test_identity_attribution.py",
+        "tests/test_policy.py",
+        "tests/test_producer_federation.py",
+        "tests/test_producer_federation_execution.py",
+        "tests/test_reasoning.py",
+        "tests/test_report_compatibility.py",
+        "tests/test_report_pdf.py",
+        "tests/test_report_schema.py",
+        "tests/test_rtl_analysis.py",
+        "tests/test_rule_pack_cli.py",
+        "tests/test_scanner_reporting.py",
+        "tests/test_semantic_flow.py",
+        "tests/test_software_adapter_boundaries.py",
+        "tests/test_software_codeql.py",
+        "tests/test_software_container_image.py",
+        "tests/test_software_dependency_inventory.py",
+        "tests/test_software_secrets.py",
+        "tests/test_software_semgrep.py",
+        "tests/test_software_trivy_sca.py",
+        "tests/test_support.py",
+        "tests/test_syft_producer_artifact.py"
+      ],
+      "associated_prs": [],
+      "head_reachable_from_initial_main": false,
+      "classification": "RECONCILE_REQUIRED",
+      "reason": "Seven unique commits add producer routing, readiness and evidence semantics. Preserve via semantic reconciliation with scanner foundation.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/matlab-security-analysis",
+      "initial_sha": "0acdba3da68f21038c0c0ecd3e2373ab70f08f36",
+      "merge_base_with_initial_main": "0acdba3da68f21038c0c0ecd3e2373ab70f08f36",
+      "ahead": 0,
+      "behind": 91,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "feat/matlab-security-analysis",
+          "mergedAt": "2026-12-01T19:16:41Z",
+          "number": 47,
+          "state": "MERGED",
+          "title": "Add MATLAB security analysis and error-tolerant source parsing",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/47"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/parser-resilience",
+      "initial_sha": "2f45b0410136d863faca0c2c9375aa83352ff72a",
+      "merge_base_with_initial_main": "2f45b0410136d863faca0c2c9375aa83352ff72a",
+      "ahead": 0,
+      "behind": 96,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "feat/parser-resilience",
+          "mergedAt": "2026-12-01T17:08:23Z",
+          "number": 46,
+          "state": "MERGED",
+          "title": "Implement cross-language parser resilience and partial-analysis coverage",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/46"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/pitch-deck-pages",
+      "initial_sha": "b0309e96727ba7950a6ddbe5b840a321bd7ee9a6",
+      "merge_base_with_initial_main": "4afc396d8e7becb881806641083e2898efe6c24a",
+      "ahead": 2,
+      "behind": 4,
+      "unique_commits": [
+        "b0309e96727ba7950a6ddbe5b840a321bd7ee9a6\tci: publish pitch deck through existing Pages workflow",
+        "f0f627979474dfeb8fbb98dfafbf7c70f39e7576\tfeat: add static VIGIL-FUSE pitch deck"
+      ],
+      "changed_files": [
+        ".github/workflows/report-pages.yml",
+        "README.md",
+        "pitch/README.md",
+        "pitch/assets/fuse-mark.svg",
+        "pitch/deck.js",
+        "pitch/index.html",
+        "pitch/styles.css",
+        "scripts/validate_pitch_deck.py",
+        "tests/test_pitch_deck.py"
+      ],
+      "associated_prs": [],
+      "head_reachable_from_initial_main": false,
+      "classification": "MERGE_REQUIRED",
+      "reason": "Two unique commits add pitch Pages content and workflow. Integrate last and reconcile factual claims against final product.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/scan-contracts",
+      "initial_sha": "1a44bc7ed183f8c80d27cf83bd51b890b014cbe2",
+      "merge_base_with_initial_main": "f1c50868859edd676f420a7570de1e03cda1034d",
+      "ahead": 5,
+      "behind": 0,
+      "unique_commits": [
+        "1a44bc7ed183f8c80d27cf83bd51b890b014cbe2\tfix(scanner): preserve sandbox executable resolution",
+        "bca52a9fb31ed50c99d3431417f7716653095109\tfix(scanner): harden execution and redaction controls",
+        "7946b8a8355a5f23b976c780600b67a501c215f1\tdocs(scanner): document adapter contracts and safety",
+        "d608b808ba917ee23e8959b38d704805aa8e8901\tfix(scanner): classify adapter parse failures safely",
+        "c2902d57a30f6ab3fc3e4ffe7014502a2c7af6bc\tfeat(scanner): add shared adapter contract and execution policy"
+      ],
+      "changed_files": [
+        "docs/UNIVERSAL_SCANNER_CONTRACTS.md",
+        "docs/decisions/ADR-0009-universal-scanner-contracts.md",
+        "fuse.example.toml",
+        "src/vigil_fuse/analyzer_runtime.py",
+        "src/vigil_fuse/config.py",
+        "src/vigil_fuse/scanner_contracts.py",
+        "src/vigil_fuse/scanner_redaction.py",
+        "tests/test_analyzers.py",
+        "tests/test_scanner_config.py",
+        "tests/test_scanner_contracts.py"
+      ],
+      "associated_prs": [],
+      "head_reachable_from_initial_main": false,
+      "classification": "SUPERSEDED",
+      "reason": "All five unique commits are reachable from integration/v1-universal-scanner, which is the selected scanner foundation source.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/universal-crypto-security",
+      "initial_sha": "700e2520360fee97b5b74b8020914a16216fa945",
+      "merge_base_with_initial_main": "4afc396d8e7becb881806641083e2898efe6c24a",
+      "ahead": 5,
+      "behind": 4,
+      "unique_commits": [
+        "700e2520360fee97b5b74b8020914a16216fa945\tfix: make crypto path scanning portable",
+        "9951322213d5b99ab45414c527f5b6f6422c0c33\tfix: audit Lean module root in CI",
+        "a5436d449d31ccec3aefcc552a7213baab45cb85\tdocs: record crypto security expansion research",
+        "0735a0272c3bbf299637642e1f5afde1c0673f31\tfeat: add Lean crypto policy verification",
+        "a9e096aba1e9768f8715384cc6d8fa92ecbe6452\tfeat: add opt-in crypto inventory and TLS assessment"
+      ],
+      "changed_files": [
+        ".github/workflows/formal-crypto-policy.yml",
+        ".gitignore",
+        "README.md",
+        "docs/crypto-expansion.md",
+        "docs/formal-crypto-policy.md",
+        "docs/research/anthropic-lattice-research.md",
+        "docs/research/crypto-inventory-benchmark-2026-12-05.json",
+        "docs/research/crypto-project-evaluation.md",
+        "docs/usage.md",
+        "formal/crypto-policy/Main.lean",
+        "formal/crypto-policy/README.md",
+        "formal/crypto-policy/lake-manifest.json",
+        "formal/crypto-policy/lakefile.lean",
+        "formal/crypto-policy/lean-toolchain",
+        "scripts/benchmark_crypto_inventory.py",
+        "src/vigil_fuse/cli.py",
+        "src/vigil_fuse/crypto_cli.py",
+        "src/vigil_fuse/crypto_expansion.py",
+        "tests/test_crypto_expansion.py",
+        "tests/test_crypto_formal.py"
+      ],
+      "associated_prs": [],
+      "head_reachable_from_initial_main": false,
+      "classification": "RECONCILE_REQUIRED",
+      "reason": "Five unique commits add crypto/PQC inventory, bounded TLS, CBOM/SARIF, OQS and Lean. Integrate using shared execution substrate and truthful qualification limits.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "feat/vercel-3d-experience",
+      "initial_sha": "8631837dfff6895cc546785ab2423d3008885cb2",
+      "merge_base_with_initial_main": "8631837dfff6895cc546785ab2423d3008885cb2",
+      "ahead": 0,
+      "behind": 1,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "feat/vercel-3d-experience",
+          "mergedAt": "2026-12-05T08:29:41Z",
+          "number": 63,
+          "state": "MERGED",
+          "title": "Redesign FUSE static site around evidence workflow",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/63"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "integration/v1-universal-scanner",
+      "initial_sha": "7e295837d1eac8cf192f53268e52afdeaaece354",
+      "merge_base_with_initial_main": "f1c50868859edd676f420a7570de1e03cda1034d",
+      "ahead": 7,
+      "behind": 0,
+      "unique_commits": [
+        "7e295837d1eac8cf192f53268e52afdeaaece354\tmerge: integrate sandbox executable resolution fix",
+        "1a44bc7ed183f8c80d27cf83bd51b890b014cbe2\tfix(scanner): preserve sandbox executable resolution",
+        "3048626a3433395590974c9b317a8b0e855d9a60\tmerge: integrate v1 universal scanner foundation",
+        "bca52a9fb31ed50c99d3431417f7716653095109\tfix(scanner): harden execution and redaction controls",
+        "7946b8a8355a5f23b976c780600b67a501c215f1\tdocs(scanner): document adapter contracts and safety",
+        "d608b808ba917ee23e8959b38d704805aa8e8901\tfix(scanner): classify adapter parse failures safely",
+        "c2902d57a30f6ab3fc3e4ffe7014502a2c7af6bc\tfeat(scanner): add shared adapter contract and execution policy"
+      ],
+      "changed_files": [
+        "docs/UNIVERSAL_SCANNER_CONTRACTS.md",
+        "docs/decisions/ADR-0009-universal-scanner-contracts.md",
+        "fuse.example.toml",
+        "src/vigil_fuse/analyzer_runtime.py",
+        "src/vigil_fuse/config.py",
+        "src/vigil_fuse/scanner_contracts.py",
+        "src/vigil_fuse/scanner_redaction.py",
+        "tests/test_analyzers.py",
+        "tests/test_scanner_config.py",
+        "tests/test_scanner_contracts.py"
+      ],
+      "associated_prs": [],
+      "head_reachable_from_initial_main": false,
+      "classification": "RECONCILE_REQUIRED",
+      "reason": "Seven unique commits add the scanner foundation. Reconcile execution, policy, registry and capability responsibilities with federation before integration.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "main",
+      "initial_sha": "f1c50868859edd676f420a7570de1e03cda1034d",
+      "merge_base_with_initial_main": "f1c50868859edd676f420a7570de1e03cda1034d",
+      "ahead": 0,
+      "behind": 0,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [],
+      "head_reachable_from_initial_main": true,
+      "classification": "MAIN",
+      "reason": "Canonical initial main.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "release/0.6.0",
+      "initial_sha": "880d161c7d1cedad7f219ea68160c45d49bdb1cc",
+      "merge_base_with_initial_main": "880d161c7d1cedad7f219ea68160c45d49bdb1cc",
+      "ahead": 0,
+      "behind": 110,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "release/0.6.0",
+          "mergedAt": "2026-12-01T05:55:12Z",
+          "number": 41,
+          "state": "MERGED",
+          "title": "Release VIGIL-FUSE 0.6.0",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/41"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "test/0.7-ground-truth-corpus",
+      "initial_sha": "ac9368dc0d18ee32778dcaba31d842b76084ab07",
+      "merge_base_with_initial_main": "ac9368dc0d18ee32778dcaba31d842b76084ab07",
+      "ahead": 0,
+      "behind": 78,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "test/0.7-ground-truth-corpus",
+          "mergedAt": "2026-12-02T13:11:47Z",
+          "number": 51,
+          "state": "MERGED",
+          "title": "Validate human review packet provenance",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/51"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "test/0.7-parser-torture",
+      "initial_sha": "7fd34d8bbe6b830e36ea9a24808e9099f30a95b6",
+      "merge_base_with_initial_main": "7fd34d8bbe6b830e36ea9a24808e9099f30a95b6",
+      "ahead": 0,
+      "behind": 69,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "test/0.7-parser-torture",
+          "mergedAt": "2026-12-02T15:26:59Z",
+          "number": 53,
+          "state": "MERGED",
+          "title": "Add bounded parser torture campaign evidence",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/53"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "test/matlab-rule-precision",
+      "initial_sha": "cbc3d0ccfd5c208073bd55b5354d88ccb2d77c2f",
+      "merge_base_with_initial_main": "cbc3d0ccfd5c208073bd55b5354d88ccb2d77c2f",
+      "ahead": 0,
+      "behind": 70,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "test/matlab-rule-precision",
+          "mergedAt": "2026-12-02T15:28:50Z",
+          "number": 50,
+          "state": "MERGED",
+          "title": "Improve MATLAB flow precision with conservative unknown coverage",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/50"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    },
+    {
+      "branch": "test/matlab-security-validation",
+      "initial_sha": "ac1ba0d352d0fa217b161f7418ac1dd01f59b8b5",
+      "merge_base_with_initial_main": "ac1ba0d352d0fa217b161f7418ac1dd01f59b8b5",
+      "ahead": 0,
+      "behind": 82,
+      "unique_commits": [],
+      "changed_files": [],
+      "associated_prs": [
+        {
+          "headRefName": "test/matlab-security-validation",
+          "mergedAt": "2026-12-01T20:43:48Z",
+          "number": 48,
+          "state": "MERGED",
+          "title": "Add passive MATLAB validation evidence",
+          "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/pull/48"
+        }
+      ],
+      "head_reachable_from_initial_main": true,
+      "classification": "ALREADY_MERGED",
+      "reason": "The head is an ancestor of initial origin/main; zero unique commits remain.",
+      "delete_allowed": false,
+      "deletion_gate": "Verify final main reachability or preservation, required checks, release integrity and clean worktree before deletion."
+    }
+  ],
+  "local_only_branches": [
+    {
+      "branch": "test/0.6-rc1-real-repository-campaign",
+      "sha": "afd8e91cce49bd97774241ab6680471ef233b31e",
+      "commits_not_reachable_from_any_origin_ref_or_tag": 30,
+      "classification": "ARCHIVE_ONLY",
+      "delete_allowed": false,
+      "reason": "Historical field/research campaign evidence is not represented by any published origin ref or tag. Preserve after sensitive-data review; do not delete its worktree.",
+      "unique_commits": [
+        "afd8e91cce49bd97774241ab6680471ef233b31e\tresearch: finalize RC1 continuation validation",
+        "22e250791847df3a716bb7c0d7e8cdcddf441e22\tresearch: record bounded Dolphin protocol review",
+        "b20e8ef96ca97528536e8cca602d697514a0ae25\tresearch: validate passive cohort 111-120",
+        "2617433ace676af1c7736b61a6bd9e1af59aff4c\ttest: validate cohort 110 and freeze cohort 120",
+        "7247b92e0ad3103924e9ea08af34663200142440\ttest: freeze 110-repository RC validation cohort",
+        "36682510f725054de4adead6b17587a7df9c6bd1\ttest: record cohort 100 repeat validation",
+        "17990187b3608ee34f8e6e51f6a9fae3637ae235\ttest: checkpoint 100-repository RC validation",
+        "12db040872381e3972200848530c5101d942102c\ttest: checkpoint 75 and freeze 100 repo RC validation",
+        "755c01a12f985b6b7cb6d3a19248647bc9581d09\tfix: recognize named GitHub Actions checkout steps",
+        "8060121aaea44025ae35423f1e81b770cd29f3eb\ttest: checkpoint candidate cohort and sanitize state",
+        "af8f88233cc247438f365b130947cddac334143b\ttest: checkpoint PR30 candidate cohort scans",
+        "0ed059016a6d64ff27b279d45316886ad3a0b59e\tfeat: include changed finding IDs in snapshot diffs",
+        "7a9da1dbb95215584eb383549e2989eb27d73372\tfix: keep scanner rule status typed",
+        "6d888005badcba86602a8cee3977a11d4adf3f71\ttest: support isolated candidate cohort scans",
+        "11cc6157da671f16ba638f9ec914d878873b4da5\tfix: avoid overstating parser coverage detail",
+        "1ac4d56c91856f40e283157f26df953658ff1e28\tfix: preserve failed rule status after input errors",
+        "c6229c412237dd144f41d6e25c57f80e3255a61c\tdocs: checkpoint autonomous RC2 validation queue",
+        "5b9c278d7447b467d5dbb4e42a751b676baa2e84\tdocs: link RC1 campaign handoff to review PR",
+        "26b1cfef12fd1e26208e920e765bc4213f46bf85\ttest: finalize 50-repository RC1 campaign",
+        "ad0315ac1eafb8cc1579877ef1ec6395846a96a0\ttest: expand pinned RC1 campaign to 50 repositories",
+        "01d20cba58d3f25e1fc3730900ff9cf5702b21ad\ttest: record 40-repository RC1 campaign results",
+        "99fa72b5b04fed8904c94026ad0cf765d2959d36\ttest: expand pinned RC1 repository cohort to 40",
+        "2979f58eba17ae1bb45f57f132353e4804648915\tfix: keep Python AST rules partial on malformed inputs",
+        "ab4c070fc023e743d137f11f25563fd8ade6f64d\tfix: correct provisional review count",
+        "fbc758a806445e7d04ae43132ed6e6c2c8473da1\ttest: record RIOT scan-limit results",
+        "826b20a26a1b6838269fdcba0cbb8957102d1d61\ttest: checkpoint RTOS and Go RC1 results",
+        "4984b0094a01d3415ac3074dc1b1949fdd136a5f\ttest: record native and embedded RC1 scans",
+        "74a4cd292da47898504f1c3d7ec9dcc7e61a5c37\ttest: add provisional review for RC1 batch",
+        "c630891b761380df35113790bd64296231fb3a95\ttest: record first RC1 scan batch",
+        "221be2a5e00a030c12032f1d412328c244ded6cf\ttest: freeze RC1 public repository campaign"
+      ]
+    },
+    {
+      "branch": "test/0.6.0-field-validation",
+      "sha": "f58ee8394a14a570ff995ad36da4ff6f23df1e7c",
+      "commits_not_reachable_from_any_origin_ref_or_tag": 11,
+      "classification": "ARCHIVE_ONLY",
+      "delete_allowed": false,
+      "reason": "Historical field/research campaign evidence is not represented by any published origin ref or tag. Preserve after sensitive-data review; do not delete its worktree.",
+      "unique_commits": [
+        "f58ee8394a14a570ff995ad36da4ff6f23df1e7c\tfix: redact personal paths from field artifacts",
+        "c457e1c72567ecc38a3a792f393286fb13607893\ttest: record 100-repository field validation",
+        "7bf92a57956b2f00491ae8cb82f7dad57a4704d7\ttest: freeze final 25 field validation targets",
+        "2e1b161e7a5c240560f60885639abf569c056d71\ttest: sync field validation base checkpoint",
+        "a60cc1b56a7868401924939d90795fa4ff8c1d17\tMerge remote-tracking branch 'origin/main' into test/0.6.0-field-validation",
+        "be59a72c14651e69b1dbde67d0892f45558a685e\ttest: record 0.6.0 field repeatability checkpoint",
+        "7ba142c964225984cb1842e21bb81771ce723cb5\ttest: record 0.6.0 field continuation checkpoint 3",
+        "32f868b5abbce31bf817d629cac14c008701607f\ttest: record 0.6.0 field continuation checkpoint 2",
+        "0ece00112c23d7b5d26700d48e651a31205a4cf5\ttest: record 0.6.0 field continuation checkpoint 1",
+        "cb0d20396956a822b90644e0cd49e9b5aa44636d\ttest: freeze 25 new stable field repositories",
+        "61e67a75c07dd873efb4ae20c6adf5b09f4e0ce8\ttest: import FUSE 0.6.0 field baseline"
+      ]
+    },
+    {
+      "branch": "test/0.6.0-post-release-field-validation",
+      "sha": "7362d934ba60e347cff47877cb21f390acd6435a",
+      "commits_not_reachable_from_any_origin_ref_or_tag": 2,
+      "classification": "ARCHIVE_ONLY",
+      "delete_allowed": false,
+      "reason": "Historical field/research campaign evidence is not represented by any published origin ref or tag. Preserve after sensitive-data review; do not delete its worktree.",
+      "unique_commits": [
+        "7362d934ba60e347cff47877cb21f390acd6435a\tchore: preserve field report provenance bytes",
+        "be9b5712196dbbfbeb88531bc638d92b95de8cff\tdocs: complete 0.6.0 field validation campaign"
+      ]
+    }
+  ],
+  "detached_worktree_preservation_risks": [
+    {
+      "path": "worktrees/VIGIL-FUSE-embedded-applicability",
+      "sha": "60a036a9bb19e1aaa1f879320fbbe1a8390de2a8",
+      "unique_commits": 1,
+      "classification": "SUPERSEDED",
+      "reason": "Applicability API and exact schema 1.0 are represented on initial main with later build-context functionality."
+    },
+    {
+      "path": "worktrees/VIGIL-FUSE-fuse001-unittest-context",
+      "sha": "336f799830c2e42f7f3bb2f65bd9a416d2b98a61",
+      "unique_commits": 1,
+      "classification": "SUPERSEDED",
+      "reason": "Patch-equivalent to initial main. Retain until clean-worktree check."
+    },
+    {
+      "path": "worktrees/VIGIL-FUSE-powershell-bootstrap",
+      "sha": "0f9823dae75f7129cfe1bf6c2c62153625c59e20",
+      "unique_commits": 1,
+      "classification": "SUPERSEDED",
+      "reason": "PowerShell implementation, entry script and tests are byte-identical on initial main; documentation is extended there."
+    },
+    {
+      "path": "worktrees/VIGIL-FUSE-software-v2",
+      "sha": "7165c236f49c1f789df07c46db9872ab4a79d790",
+      "unique_commits": 15,
+      "classification": "KEEP_TEMPORARILY",
+      "reason": "Software product functionality is represented on main with later hardening; historical unreviewed cohort manifest remains unique and needs preservation decision."
+    },
+    {
+      "path": "checkouts/fuse-julia-research-engine",
+      "sha": "733749535a5a8ad92ffb7d012548c5b26a958a06",
+      "unique_commits": 1,
+      "classification": "SUPERSEDED",
+      "reason": "Julia implementation, manifests, tests and research document are byte-identical on initial main; architecture documentation is extended there."
+    }
+  ],
+  "release_preservation": {
+    "tag": "v0.6.0",
+    "local_tag_object": "89b2a3c61d54ce8289b73d4203608c81ed9593e8",
+    "local_tag_commit": "37da6f548a5ac35d5b408968ba1d819ed12b1d67",
+    "remote_tag_refs": [
+      "89b2a3c61d54ce8289b73d4203608c81ed9593e8\trefs/tags/v0.6.0"
+    ],
+    "github_release": {
+      "assets": [],
+      "isDraft": false,
+      "isPrerelease": false,
+      "publishedAt": "2026-12-01T07:12:49Z",
+      "tagName": "v0.6.0",
+      "targetCommitish": "main",
+      "url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/releases/tag/v0.6.0"
+    },
+    "pypi_files": [
+      {
+        "filename": "vigil_fuse-0.6.0-py3-none-any.whl",
+        "size": 527045,
+        "sha256": "24fc3528ade354dc26676216e4e6f0267ee21292eb1fd2c706aef1686858d2ac",
+        "url": "https://files.pythonhosted.org/packages/7e/8b/b663d3e75136dc3373e59c2bddce759d9f0063b81b82dbe77a60737f3447/vigil_fuse-0.6.0-py3-none-any.whl"
+      },
+      {
+        "filename": "vigil_fuse-0.6.0.tar.gz",
+        "size": 622851,
+        "sha256": "a0610a88efd503f80f7e4a6c6a5f05ce231b1da12f8c80156b12d6a2a571599c",
+        "url": "https://files.pythonhosted.org/packages/5e/60/a11d98669c849dae2f9aade2f0217df2a4806c60136134b033cde57975bd/vigil_fuse-0.6.0.tar.gz"
+      }
+    ],
+    "release_branch_reachable_from_initial_main": true,
+    "uploaded_github_release_assets_present": false,
+    "notes": "Stable GitHub release exists with no uploaded binary assets. Generated source archives and PyPI wheel/sdist remain available. Do not alter historical assets or tags."
+  },
+  "local_equivalence_and_privacy_review": [
+    "Detached commit 336f799 is patch-equivalent to initial main (git cherry marks it minus). Its experiment document and fixture are already represented.",
+    "Detached 0f9823d PowerShell module, entry script and Pester tests have identical blobs on initial main. Current docs extend the bootstrap documentation with the Python setup coordinator.",
+    "Detached 7337495 Julia implementation, manifest, project, tests and research document have identical blobs on initial main. Only the architecture overview differs because main contains later platform extensions.",
+    "Detached 60a036a applicability schema 1.0 is byte-identical on initial main, and current applicability implementation retains all original public APIs plus bounded build-context assessment. Do not import the old implementation over the newer main.",
+    "Detached software-v2 adds adapters, rules, project identity, correlation and provenance already present on initial main with later security hardening. The only absent historical added paths are the unreviewed cohort manifest, an obsolete packaged CITATION resource and test_scan_provenance.py. Canonical attribution now reads CITATION.cff; tests/test_identity_attribution.py and tests/test_output_safety.py cover current metadata/output behavior. Preserve only the historical cohort manifest if required, after privacy review.",
+    "Local-only test/0.6.0-post-release-field-validation has 12 head files containing absolute profile-path patterns, including logs and checkpoints. Do not publish an archive tag or import raw evidence until sanitization and report-integrity implications are reviewed.",
+    "Local-only test/0.6.0-field-validation has one profile-pattern test fixture file. Local-only RC1 campaign head has no matching profile path patterns, but this bounded check does not audit all historical blobs or other secrets.",
+    "Head-only privacy checks do not qualify an archive tag: tags publish ancestor history too. Keep local-only historical worktrees until a safe tracked subset or fully reviewed archival snapshot is preserved."
+  ]
+}

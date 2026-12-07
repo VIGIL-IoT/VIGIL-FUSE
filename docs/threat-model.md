@@ -72,6 +72,8 @@ Report paths are target relative where applicable. Output directories and their 
 | Output overwrite or filesystem alias | Shared atomic writer rejects aliased parents and special destinations, checks hard links, and replaces directory entries instead of writing through existing inodes | Concurrent filesystem changes can still race with path checks |
 | Misleading vulnerability claims | Severity, confidence, applicability, validation, and coverage are separate; static findings remain unvalidated by default | Users can still misinterpret findings if they ignore these fields and limitations |
 
+| Producer profile selected without execution | Route metadata is interpreted as a completed analyzer run | Missing external evidence may be overlooked | Text and JSON separate planned routes from actual runs and preserve unavailable/unsupported/failed states | Read the producer run and capability coverage before interpreting a zero-finding report | A consumer can still ignore explicit unknown and partial states |
+
 ## FMEA-lite: operational failure modes
 
 This table focuses on failures that can change scan coverage or report durability. It complements the security threat table and does not add guarantees beyond the implementation.

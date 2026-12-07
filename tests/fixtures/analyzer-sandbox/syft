@@ -27,13 +27,13 @@ fi
 for argument in "$@"; do
     case "$argument" in
         cyclonedx-json=*)
-            printf '%s\n' '{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[]}' > "${argument#cyclonedx-json=}"
+            printf '%s\n' '{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[{"type":"library","name":"sandbox-fixture","version":"1.0.0","purl":"pkg:generic/sandbox-fixture@1.0.0"}]}' > "${argument#cyclonedx-json=}"
             exit 0
             ;;
     esac
 done
 if [ "${1-}" = "scan" ] && [ "${2-}" = "dir:/fuse/input" ]; then
-    printf '%s\n' '{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[]}'
+    printf '%s\n' '{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[{"type":"library","name":"sandbox-fixture","version":"1.0.0","purl":"pkg:generic/sandbox-fixture@1.0.0"}]}'
     exit 0
 fi
 printf '%s\n' 'CycloneDX output format was not supplied' >&2
