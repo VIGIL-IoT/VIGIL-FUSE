@@ -436,6 +436,7 @@ def resolve_host_executable(
         if any(_path_is_within(resolved_directory, root) for root in roots):
             continue
 
+        candidates: tuple[Path, ...]
         if os.name == "nt":
             extensions = tuple(
                 extension.strip()
@@ -446,25 +447,30 @@ def resolve_host_executable(
                 and "/" not in extension
                 and "\\" not in extension
             )
+            candidate_names: tuple[str, ...]
             if any(
                 name.casefold().endswith(extension.casefold()) for extension in extensions
             ):
                 candidate_names = (name,)
             else:
                 candidate_names = tuple(f"{name}{extension}" for extension in extensions)
-            candidates = (
-                resolved_directory / candidate_name for candidate_name in candidate_names
+            candidates = tuple(
+                resolved_directory / candidate_name
+                for candidate_name in candidate_names
             )
         else:
             try:
-                candidate = shutil.which(name, path=str(resolved_directory))
+                found_executable = shutil.which(name, path=str(resolved_directory))
             except (OSError, RuntimeError, ValueError):
                 continue
-            candidates = () if candidate is None else (Path(candidate),)
+            if found_executable is None:
+                candidates = ()
+            else:
+                candidates = (Path(found_executable),)
 
-        for candidate in candidates:
+        for path_candidate in candidates:
             try:
-                resolved_candidate = candidate.resolve(strict=True)
+                resolved_candidate = path_candidate.resolve(strict=True)
             except (OSError, RuntimeError, ValueError):
                 continue
             if not resolved_candidate.is_file():
