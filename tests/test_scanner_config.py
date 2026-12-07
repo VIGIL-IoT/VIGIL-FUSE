@@ -20,6 +20,7 @@ def test_scanner_defaults_preserve_existing_scan_configuration(tmp_path: Path) -
     assert config.profile == "generic"
     assert config.scanner.profile == "safe"
     assert config.scanner.network_access == "deny"
+    assert config.scanner_policy_explicit is False
     assert config.scanner.concurrency == 1
     assert config.adapter("syft") is None
     assert config.adapter_settings == {}
@@ -58,6 +59,7 @@ cataloger = "generic"
     policy = execution_policy_from_settings(config.scanner, syft)
 
     assert config.scanner.concurrency == 3
+    assert config.scanner_policy_explicit is True
     assert config.scanner.timeout_seconds == 120
     assert config.scanner.stdout_limit_bytes == 65536
     assert config.adapter_settings["syft"] == syft

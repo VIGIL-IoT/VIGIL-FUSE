@@ -81,6 +81,7 @@ class ScanConfig:
     git_history: bool = False
     reasoning: ReasoningConfig = ReasoningConfig()
     scanner: ScannerRuntimeConfig = ScannerRuntimeConfig()
+    scanner_policy_explicit: bool = True
     adapters: tuple[tuple[str, AdapterRuntimeConfig], ...] = ()
 
     def adapter(self, adapter_id: str) -> AdapterRuntimeConfig | None:
@@ -396,6 +397,7 @@ def load_config(path: str | Path) -> ScanConfig:
     return ScanConfig(
         reasoning=parse_config(reasoning_data),
         scanner=_scanner_runtime_config(scanner_data),
+        scanner_policy_explicit="scanner" in data,
         adapters=_adapter_runtime_configs(adapters_data),
         profile=profile,
         target_label=target_label,

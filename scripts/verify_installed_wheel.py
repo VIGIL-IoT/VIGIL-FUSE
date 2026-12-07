@@ -144,6 +144,7 @@ def main() -> int:
         for name in tuple(test_environment):
             if name.startswith("GIT_CONFIG_"):
                 test_environment.pop(name)
+        test_environment["PATH"] = os.pathsep.join((str(scripts), test_environment.get("PATH", "")))
         test_environment["PYTHONPATH"] = str(root)
         test_result = run(
             [str(python), "-m", "pytest", "-q", str(root / "tests")],

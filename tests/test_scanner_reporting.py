@@ -1164,6 +1164,10 @@ class ScannerAndReporterTests(unittest.TestCase):
                     ["scan", str(sbom), "--vulnerabilities", "--output-dir", str(output)]
                 )
             report = json.loads((output / "findings.json").read_text(encoding="utf-8"))
+            assert osv.call_count == 1, (
+                report["coverage"]["analyzers"],
+                stderr.getvalue(),
+            )
             osv_kwargs = osv.call_args.kwargs
 
         self.assertEqual(0, exit_code)

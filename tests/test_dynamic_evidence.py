@@ -95,15 +95,18 @@ def test_shared_policy_keeps_passive_noexec_and_runtime_strong_isolation(tmp_pat
     assert request.target == tmp_path
     command = container_command(request, selected.policy, "test", "docker")
     for flag in (
-        "--network=none",
         "--read-only",
         "--cap-drop=ALL",
         "--security-opt=no-new-privileges=true",
         "--cpus=1",
-        "--memory=2048m",
+        "--memory=2g",
         "--pids-limit=64",
     ):
         assert flag in command
+    assert any(
+        argument == "--network=none" or command[index : index + 2] == ["--network", "none"]
+        for index, argument in enumerate(command)
+    )
     assert any("/input0,readonly" in arg for arg in command)
     assert any("/work:rw,nosuid,nodev,exec,size=" in arg for arg in command)
     assert any(
@@ -186,17 +189,15 @@ def test_container_cleanup_after_timeout_and_large_output(tmp_path, monkeypatch)
     )
     monkeypatch.setattr(contract, "resolve_host_executable", lambda name, *, target=None: "docker")
     cleanup = []
-    monkeypatch.setattr(
-        contract.subprocess,
-        "run",
-        lambda command, **k: cleanup.append(command) or subprocess.CompletedProcess(command, 0),
-    )
     for failure in (subprocess.TimeoutExpired("docker", 1), AnalyzerOutputLimitError("large")):
 
-        def fail(*a, **k):
-            raise failure
+        def run(command, **kwargs):
+            cleanup.append(command)
+            if command[1] == "run":
+                raise failure
+            return subprocess.CompletedProcess(command, 0, "", "")
 
-        monkeypatch.setattr(contract, "_run", fail)
+        monkeypatch.setattr(contract, "_run", run)
         result = contract.run_analyzer(request, selected.policy)
         assert result.status in {"failed", "timeout"}
         assert cleanup[-1][1:3] == ["rm", "--force"]

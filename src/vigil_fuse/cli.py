@@ -45,8 +45,12 @@ from .software_correlation import correlate_findings
 from .dependency_analyzers import read_sbom_components
 from .baseline import create_baseline, diff_baseline, suppress_finding, unsuppress_finding
 from .build_context import inspect_compilation_database, inspect_platformio
-from .config import ScanConfig, load_config
-from .scanner_contracts import execute_legacy_adapter
+from .config import ScanConfig, ScannerRuntimeConfig, load_config
+from .scanner_contracts import (
+    ExecutionAuthorization,
+    execute_legacy_adapter,
+    target_path_sha256,
+)
 from .crypto_cli import register_commands as register_crypto_commands
 from .crypto_cli import run_command as run_crypto_command
 from .component_graph import build_component_graph
@@ -2367,21 +2371,52 @@ def _analyze_with_optional_tools(
     event_tracker: ScanEventTracker | None = None,
     scanner_config: ScanConfig | None = None,
 ) -> ScanResult:
-    if scanner_config is not None and scanner_config.scanner.network_access == "deny":
+    if (
+        scanner_config is not None
+        and scanner_config.scanner_policy_explicit
+        and scanner_config.scanner.network_access == "deny"
+    ):
         no_network = True
         osv_no_network = True
         offline_vulnerabilities = True
 
     def invoke(adapter_id: str, handler: Callable[[], AdapterResult]) -> AdapterResult:
+        scanner_settings = (
+            scanner_config.scanner if scanner_config is not None else ScannerRuntimeConfig()
+        )
+        if no_network or (
+            adapter_id == "osv-scanner" and (osv_no_network or offline_vulnerabilities)
+        ):
+            scanner_settings = replace(scanner_settings, network_access="deny")
+        elif scanner_config is None or not scanner_config.scanner_policy_explicit:
+            scanner_settings = replace(scanner_settings, network_access="allow")
+        authorization = None
+        if (
+            adapter_id == "osv-scanner"
+            and (scanner_config is None or not scanner_config.scanner_policy_explicit)
+            and scanner_settings.network_access == "allow"
+            and not no_network
+            and not osv_no_network
+            and not offline_vulnerabilities
+        ):
+            target_digest = target_path_sha256(target)
+            authorization = ExecutionAuthorization(
+                authorization_id=f"legacy-osv-network-{target_digest[:20]}",
+                approved_by="legacy vulnerability scan request",
+                target_identity=target_digest,
+                target_path_sha256=target_digest,
+                operations=("network",),
+            )
         return execute_legacy_adapter(
             adapter_id,
             target=target,
             output_dir=output_dir,
             handler=handler,
-            scanner_settings=scanner_config.scanner if scanner_config is not None else None,
+            scanner_settings=scanner_settings,
             adapter_settings=scanner_config.adapter_settings
             if scanner_config is not None
             else None,
+            authorization=authorization,
         )
 
     analyzers = list(result.analyzers)
@@ -3079,7 +3114,9 @@ def main(
     event_tracker: ScanEventTracker | None = None
     try:
         config_path = args.config.expanduser() if args.config else None
-        config = load_config(config_path) if config_path else ScanConfig()
+        config = (
+            load_config(config_path) if config_path else ScanConfig(scanner_policy_explicit=False)
+        )
         if args.clang_semantic and args.compile_commands is None:
             raise ValueError("--clang-semantic requires an explicit --compile-commands path")
         if args.clang_semantic and args.analyzer_sandbox == "docker":

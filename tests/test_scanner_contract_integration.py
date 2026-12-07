@@ -2,6 +2,8 @@ from pathlib import Path
 import subprocess
 from unittest.mock import patch
 
+import pytest
+
 from vigil_fuse.analyzer_contract import AnalyzerRequest, SandboxPolicy, run_analyzer
 from vigil_fuse.analyzer_runtime import AnalyzerCancelledError
 
@@ -34,7 +36,10 @@ def test_passive_container_enforces_stream_limits_in_shared_runner(tmp_path: Pat
     assert calls[1][0][1:3] == ["rm", "--force"]
 
 
-def test_passive_container_cancellation_preserves_status_and_cleanup(tmp_path: Path) -> None:
+@pytest.mark.parametrize("cleanup_code", [0, 1])
+def test_passive_container_cancellation_preserves_status_and_cleanup(
+    tmp_path: Path, cleanup_code: int
+) -> None:
     request = AnalyzerRequest(
         "oqs-scanner",
         "fixture",
@@ -49,7 +54,7 @@ def test_passive_container_cancellation_preserves_status_and_cleanup(tmp_path: P
         calls.append(command)
         if command[1] == "run":
             raise AnalyzerCancelledError("cancelled fixture")
-        return subprocess.CompletedProcess(command, 0, "", "")
+        return subprocess.CompletedProcess(command, cleanup_code, "", "")
 
     with (
         patch("vigil_fuse.analyzer_contract.resolve_host_executable", return_value="docker"),
@@ -59,3 +64,4 @@ def test_passive_container_cancellation_preserves_status_and_cleanup(tmp_path: P
 
     assert result.status == "cancelled"
     assert calls[-1][1:3] == ["rm", "--force"]
+    assert ("Container cleanup could not be verified." in result.limitations) == bool(cleanup_code)

@@ -156,7 +156,7 @@ def run_analyzer(
                 output_limit_bytes=4096,
                 force_host=True,
             )
-        if cleanup.returncode != 0 and outcome.status in {"failed", "timeout"}:
+        if cleanup.returncode != 0 and outcome.status in {"failed", "timeout", "cancelled"}:
             outcome = replace(
                 outcome,
                 limitations=(*outcome.limitations, "Container cleanup could not be verified."),

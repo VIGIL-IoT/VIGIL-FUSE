@@ -1653,6 +1653,7 @@ def default_scanner_registry() -> AdapterRegistry:
             supported_targets=("source_tree", "manifest", "lockfile", "sbom"),
             network_behavior=NetworkBehavior.OPTIONAL,
             offline_enforcement=OfflineEnforcement.TOOL_FLAG,
+            supports_offline=True,
             output_formats=("osv-json",),
             licenses=(_license("cli"), _license("data")),
         ),
@@ -1911,6 +1912,7 @@ def execute_legacy_adapter(
     handler: Callable[[], AdapterResult],
     scanner_settings: object = None,
     adapter_settings: Mapping[str, object] | None = None,
+    authorization: ExecutionAuthorization | None = None,
 ) -> AdapterResult:
     """Gate an existing normalizer through the canonical registry and runtime.
 
@@ -1939,8 +1941,11 @@ def execute_legacy_adapter(
     policy = execution_policy_from_settings(
         scanner_settings,
         settings.get(canonical_id),
+        authorization=authorization,
         granted_operations=("subprocess", "git_history")
         if canonical_id == "gitleaks-history"
+        else ("subprocess", "network")
+        if authorization is not None and "network" in authorization.operations
         else ("subprocess",),
     )
     registry = AdapterRegistry()
