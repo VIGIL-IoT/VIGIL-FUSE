@@ -731,7 +731,29 @@ def _to_text(result: ScanResult) -> str:
             )
         return "\n".join(lines) + "\n"
     if not result.findings:
-        lines.append("No findings from the enabled rules.")
+        # Check for incomplete analysis before claiming no findings
+        incomplete_analyzers = [
+            a.name for a in result.analyzers
+            if a.status in {"failed", "unavailable", "skipped", "blocked", "timeout"}
+        ]
+        if incomplete_analyzers:
+            lines.append(
+                "No findings from completed analyzers. "
+                f"Analysis incomplete: {', '.join(incomplete_analyzers)} "
+                "did not complete successfully."
+            )
+        elif not result.discovery_complete:
+            lines.append(
+                "No findings detected in evaluated coverage. "
+                "Discovery incomplete; some paths were not evaluated."
+            )
+        elif result.limits_reached:
+            lines.append(
+                "No findings detected in evaluated coverage. "
+                f"Analysis limits reached: {', '.join(result.limits_reached)}."
+            )
+        else:
+            lines.append("No findings detected in evaluated coverage.")
         return "\n".join(lines) + "\n"
 
     lines.append("")

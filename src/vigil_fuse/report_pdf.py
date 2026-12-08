@@ -50,6 +50,31 @@ def _latex_text(value: object, *, limit: int = 1600) -> str:
     return "".join(rendered).replace("/", r"/\allowbreak{}")
 
 
+def _get_zero_finding_message(result: ScanResult) -> str:
+    """Generate context-aware message for zero findings."""
+    incomplete_analyzers = [
+        a.name for a in result.analyzers
+        if a.status in {"failed", "unavailable", "skipped", "blocked", "timeout"}
+    ]
+    if incomplete_analyzers:
+        return (
+            "No findings from completed analyzers. "
+            f"Analysis incomplete: {', '.join(incomplete_analyzers)} "
+            "did not complete successfully."
+        )
+    if not result.discovery_complete:
+        return (
+            "No findings detected in evaluated coverage. "
+            "Discovery incomplete; some paths were not evaluated."
+        )
+    if result.limits_reached:
+        return (
+            "No findings detected in evaluated coverage. "
+            f"Analysis limits reached: {', '.join(result.limits_reached)}."
+        )
+    return "No findings detected in evaluated coverage."
+
+
 def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
     counts = {name: 0 for name in ("critical", "high", "medium", "low", "info", "unknown")}
     for finding in result.findings:
@@ -93,7 +118,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
     finding_section = (
         "\n\\section*{Findings}\n" + "\n\\medskip\n".join(findings)
         if findings
-        else "\n\\section*{Findings}\nNo findings were emitted for this scan."
+        else "\n\\section*{Findings}\n" + _latex_text(_get_zero_finding_message(result))
     )
     coverage_lines = [
         f"Selected files: {result.files_selected}",

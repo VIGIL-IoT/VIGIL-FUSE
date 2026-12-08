@@ -63,6 +63,30 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("begin", report)
         self.assertIn(f"v{get_version()}", report)
 
+    def test_zero_finding_message_with_incomplete_analyzers(self) -> None:
+        """Test zero-finding message when analyzers are incomplete."""
+        result = self._result()
+        result.findings = ()
+        # Add an incomplete analyzer
+        from types import SimpleNamespace
+        result.analyzers = (
+            SimpleNamespace(name="test-analyzer", status="failed", detail=None),
+        )
+        report = _render_report(result)
+        self.assertIn("No findings from completed analyzers", report)
+        self.assertIn("Analysis incomplete", report)
+        self.assertIn("test-analyzer", report)
+
+    def test_zero_finding_message_with_incomplete_discovery(self) -> None:
+        """Test zero-finding message when discovery is incomplete."""
+        result = self._result()
+        result.findings = ()
+        result.discovery_complete = False
+        result.analyzers = ()
+        report = _render_report(result)
+        self.assertIn("No findings detected in evaluated coverage", report)
+        self.assertIn("Discovery incomplete", report)
+
     def test_writer_prefers_xelatex_for_times_new_roman_pdf(self) -> None:
         def compile_xelatex(arguments: list[str], **options: object) -> SimpleNamespace:
             self.assertEqual(Path(arguments[0]).name, "xelatex")

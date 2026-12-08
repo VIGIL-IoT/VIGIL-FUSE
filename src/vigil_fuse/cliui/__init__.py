@@ -532,7 +532,28 @@ class Session:
             )
             _print(self._fit(f"Filters: {filters}", width))
         if not self.result.findings:
-            _print("The scan result contains no findings. This is not a security verdict.")
+            # Check for incomplete analysis before claiming no findings
+            incomplete_analyzers = [
+                a.name for a in self.result.analyzers
+                if a.status in {"failed", "unavailable", "skipped", "blocked", "timeout"}
+            ]
+            if incomplete_analyzers:
+                _print(
+                    f"No findings from completed analyzers. "
+                    f"Analysis incomplete: {', '.join(incomplete_analyzers)} did not complete successfully."
+                )
+            elif not self.result.discovery_complete:
+                _print(
+                    "No findings detected in evaluated coverage. "
+                    "Discovery incomplete; some paths were not evaluated."
+                )
+            elif self.result.limits_reached:
+                _print(
+                    "No findings detected in evaluated coverage. "
+                    f"Analysis limits reached: {', '.join(self.result.limits_reached)}."
+                )
+            else:
+                _print("No findings detected in evaluated coverage. This is not a security verdict.")
             return []
         if not findings:
             _print("No findings match these filters. Use /findings clear to remove them.")
