@@ -21,7 +21,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     graph = commands.add_parser(
-        "graph", help="connect a FUSE JSON report without changing findings"
+        "graph",
+        help="connect a FUSE JSON report without changing findings",
+        description=(
+            "Connect various evidence sources (SBOM, Ghidra, build, policy, netlist) "
+            "to a FUSE JSON report to build a unified evidence graph."
+        ),
     )
     graph.add_argument("report", type=Path)
     graph.add_argument("--sbom", type=Path)
@@ -30,14 +35,20 @@ def main() -> int:
     graph.add_argument("--policy", type=Path)
     graph.add_argument("--netlist", type=Path)
     graph.add_argument("--output", type=Path, required=True)
-    semantic = commands.add_parser("semantic", help="import CodeQL SARIF or offline Joern paths")
+    semantic = commands.add_parser(
+        "semantic",
+        help="import CodeQL SARIF or offline Joern paths",
+        description="Import semantic analysis results from CodeQL SARIF or offline Joern path analysis.",
+    )
     semantic.add_argument("input", type=Path)
     semantic.add_argument("--engine", choices=("CodeQL", "Joern"), default="CodeQL")
     semantic.add_argument("--language", default="python")
     semantic.add_argument("--graph", type=Path)
     semantic.add_argument("--output", type=Path, required=True)
     codeql = commands.add_parser(
-        "codeql", help="explicitly query an existing database in a sandbox"
+        "codeql",
+        help="explicitly query an existing database in a sandbox",
+        description="Run CodeQL queries against an existing database in a Docker sandbox.",
     )
     codeql.add_argument("database", type=Path)
     codeql.add_argument("queries", type=Path)
@@ -46,21 +57,35 @@ def main() -> int:
     codeql.add_argument("--authorize-query", action="store_true")
     codeql.add_argument("--output", type=Path, required=True)
     reachability = commands.add_parser(
-        "reachability", help="assess exact package and symbol reachability"
+        "reachability",
+        help="assess exact package and symbol reachability",
+        description=(
+            "Assess whether specific packages or symbols are reachable from entry points "
+            "using call graph and dependency analysis."
+        ),
     )
     reachability.add_argument("graph", type=Path)
     reachability.add_argument("request", type=Path)
     reachability.add_argument("--calls", type=Path)
     reachability.add_argument("--advisory-symbols", type=Path)
     reachability.add_argument("--output", type=Path, required=True)
-    binary = commands.add_parser("binary", help="import LIEF metadata or Ghidra calls")
+    binary = commands.add_parser(
+        "binary",
+        help="import LIEF metadata or Ghidra calls",
+        description="Import binary analysis metadata from LIEF or Ghidra call analysis.",
+    )
     binary.add_argument("input", type=Path)
     binary.add_argument("--kind", choices=("lief", "ghidra-calls"), default="lief")
     binary.add_argument("--graph", type=Path)
     binary.add_argument("--correspondence", type=Path)
     binary.add_argument("--output", type=Path, required=True)
     analyze = commands.add_parser(
-        "binary-analyze", help="explicit sandboxed binary metadata or call analysis"
+        "binary-analyze",
+        help="explicit sandboxed binary metadata or call analysis",
+        description=(
+            "Run binary metadata or call graph analysis in a sandboxed Docker environment "
+            "using LIEF or Ghidra."
+        ),
     )
     analyze.add_argument("input", type=Path)
     analyze.add_argument("--engine", choices=("LIEF", "Ghidra"), default="LIEF")
@@ -68,44 +93,74 @@ def main() -> int:
     analyze.add_argument("--tool-version", required=True)
     analyze.add_argument("--authorize-analysis", action="store_true")
     analyze.add_argument("--output", type=Path, required=True)
-    rootfs = commands.add_parser("rootfs", help="import redacted filesystem intelligence")
+    rootfs = commands.add_parser(
+        "rootfs",
+        help="import redacted filesystem intelligence",
+        description="Import redacted filesystem intelligence from extracted firmware images.",
+    )
     rootfs.add_argument("input", type=Path)
     rootfs.add_argument("--graph", type=Path)
     rootfs.add_argument("--output", type=Path, required=True)
-    extract = commands.add_parser("firmware-extract", help="explicit sandboxed Binwalk extraction")
+    extract = commands.add_parser(
+        "firmware-extract",
+        help="explicit sandboxed Binwalk extraction",
+        description="Extract firmware images using Binwalk in a sandboxed Docker environment.",
+    )
     extract.add_argument("input", type=Path)
     extract.add_argument("--image", required=True)
     extract.add_argument("--tool-version", required=True)
     extract.add_argument("--recursive", action="store_true")
     extract.add_argument("--authorize-extraction", action="store_true")
     extract.add_argument("--output", type=Path, required=True)
-    runtime = commands.add_parser("runtime", help="passively import a sanitizer log")
+    runtime = commands.add_parser(
+        "runtime",
+        help="passively import a sanitizer log",
+        description="Import runtime sanitizer logs (e.g., ASan, UBSan) for evidence correlation.",
+    )
     runtime.add_argument("input", type=Path)
     runtime.add_argument("metadata", type=Path)
     runtime.add_argument("--graph", type=Path)
     runtime.add_argument("--links", type=Path)
     runtime.add_argument("--output", type=Path, required=True)
-    correlation = commands.add_parser("correlate", help="evaluate deterministic cross-layer rules")
+    correlation = commands.add_parser(
+        "correlate",
+        help="evaluate deterministic cross-layer rules",
+        description="Evaluate deterministic cross-layer security rules using evidence graph data.",
+    )
     correlation.add_argument("graph", type=Path)
     correlation.add_argument("--facts", type=Path)
     correlation.add_argument("--output", type=Path, required=True)
-    attacks = commands.add_parser("attack-paths", help="query deterministic attack path candidates")
+    attacks = commands.add_parser(
+        "attack-paths",
+        help="query deterministic attack path candidates",
+        description="Query the evidence graph for deterministic attack path candidates.",
+    )
     attacks.add_argument("graph", type=Path)
     attacks.add_argument("request", type=Path)
     attacks.add_argument("--format", choices=("json", "text"), default="json")
     attacks.add_argument("--output", type=Path, required=True)
-    prepare = commands.add_parser("benchmark-prepare", help="freeze all official OWASP Java labels")
+    prepare = commands.add_parser(
+        "benchmark-prepare",
+        help="freeze all official OWASP Java labels",
+        description="Freeze official OWASP Java labels for benchmark preparation.",
+    )
     prepare.add_argument("root", type=Path)
     prepare.add_argument("--revision", required=True)
     prepare.add_argument("--analysis-commit", required=True)
     prepare.add_argument("--output", type=Path, required=True)
     transfer = commands.add_parser(
-        "benchmark-transfer", help="measure frozen native transfer signals"
+        "benchmark-transfer",
+        help="measure frozen native transfer signals",
+        description="Measure frozen native transfer signals for benchmark evaluation.",
     )
     transfer.add_argument("manifest", type=Path)
     transfer.add_argument("root", type=Path)
     transfer.add_argument("--output", type=Path, required=True)
-    benchmark = commands.add_parser("benchmark-evaluate", help="score reviewed independent labels")
+    benchmark = commands.add_parser(
+        "benchmark-evaluate",
+        help="score reviewed independent labels",
+        description="Score reviewed independent labels against benchmark predictions.",
+    )
     benchmark.add_argument("manifest", type=Path)
     benchmark.add_argument("predictions", type=Path)
     benchmark.add_argument("--output", type=Path, required=True)

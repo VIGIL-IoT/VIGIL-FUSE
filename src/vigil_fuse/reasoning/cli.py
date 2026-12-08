@@ -18,32 +18,44 @@ from .review import read_and_review, render_review
 
 
 def add_commands(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    for name, help_text in (
-        ("reason", "explain completed FUSE findings using an optional local model"),
-        ("reasoning-context", "inspect bounded evidence packets without a model"),
-    ):
-        parser = commands.add_parser(name, help=help_text)
-        parser.add_argument("report", type=Path, help="canonical FUSE findings.json")
-        parser.add_argument(
-            "--finding",
-            required=name == "reasoning-context",
-            help=(
-                "exact finding instance ID or a unique rule ID"
-                if name == "reasoning-context"
-                else "exact finding instance ID or rule ID"
-            ),
-        )
-        parser.add_argument("--config", type=Path, help="load reasoning settings from TOML")
-        if name == "reason":
-            parser.add_argument("--output", type=Path, help="separate reasoning JSON artifact")
-            parser.add_argument(
-                "--repository",
-                type=Path,
-                help="opt in to bounded read-only repository investigation for one finding",
-            )
-        else:
-            parser.add_argument("--output", type=Path, help="write the selected context packet")
-            parser.add_argument("--pretty", action="store_true", help="indent the output JSON")
+    reason_parser = commands.add_parser(
+        "reason",
+        help="explain completed FUSE findings using an optional local model",
+        description=(
+            "Use a local reasoning model (e.g., Ollama) to explain completed FUSE findings "
+            "with additional context and analysis. Requires a configured reasoning endpoint."
+        ),
+    )
+    reason_parser.add_argument("report", type=Path, help="canonical FUSE findings.json")
+    reason_parser.add_argument(
+        "--finding",
+        help="exact finding instance ID or rule ID",
+    )
+    reason_parser.add_argument("--config", type=Path, help="load reasoning settings from TOML")
+    reason_parser.add_argument("--output", type=Path, help="separate reasoning JSON artifact")
+    reason_parser.add_argument(
+        "--repository",
+        type=Path,
+        help="opt in to bounded read-only repository investigation for one finding",
+    )
+
+    context_parser = commands.add_parser(
+        "reasoning-context",
+        help="inspect bounded evidence packets without a model",
+        description=(
+            "Inspect the bounded evidence packets that would be sent to a reasoning model "
+            "without actually invoking the model. Useful for debugging and understanding context."
+        ),
+    )
+    context_parser.add_argument("report", type=Path, help="canonical FUSE findings.json")
+    context_parser.add_argument(
+        "--finding",
+        required=True,
+        help="exact finding instance ID or a unique rule ID",
+    )
+    context_parser.add_argument("--config", type=Path, help="load reasoning settings from TOML")
+    context_parser.add_argument("--output", type=Path, help="write the selected context packet")
+    context_parser.add_argument("--pretty", action="store_true", help="indent the output JSON")
 
 
 def run_command(args: argparse.Namespace, config: ReasoningConfig) -> int:

@@ -622,8 +622,19 @@ def _parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command")
     register_frontier_commands(commands)
     register_crypto_commands(commands)
-    commands.add_parser("welcome", help="show the FUSE first-run welcome again")
-    inspect_parser = commands.add_parser("inspect", help="inspect repository characteristics")
+    commands.add_parser(
+        "welcome",
+        help="show the FUSE first-run welcome again",
+        description="Display the initial FUSE welcome message with getting started information.",
+    )
+    inspect_parser = commands.add_parser(
+        "inspect",
+        help="inspect repository characteristics",
+        description=(
+            "Analyze a repository to identify its type, build system, "
+            "and supported analysis profiles without running a full scan."
+        ),
+    )
     inspect_parser.add_argument("target", type=Path)
     add_commands(commands)
     doctor_parser = commands.add_parser(
@@ -692,11 +703,19 @@ def _parser() -> argparse.ArgumentParser:
         help="auto-consent to pinned user-local tool downloads (non-interactive)",
     )
     baseline_parser = commands.add_parser(
-        "baseline", help="compare findings and manage reasoned suppressions"
+        "baseline",
+        help="compare findings and manage reasoned suppressions",
+        description=(
+            "Manage baseline comparisons for tracking security findings over time. "
+            "Create baselines from complete scans, compare new scans against baselines, "
+            "and manage reasoned suppressions for known issues."
+        ),
     )
     baseline_commands = baseline_parser.add_subparsers(dest="baseline_action", required=True)
     baseline_create = baseline_commands.add_parser(
-        "create", help="save findings from a complete scan as a baseline"
+        "create",
+        help="save findings from a complete scan as a baseline",
+        description="Create a baseline snapshot from a complete FUSE scan for future comparison.",
     )
     baseline_create.add_argument("report", type=Path, help="FUSE findings.json report")
     baseline_create.add_argument(
@@ -706,7 +725,9 @@ def _parser() -> argparse.ArgumentParser:
         help="baseline JSON path",
     )
     baseline_diff = baseline_commands.add_parser(
-        "diff", help="compare a scan report with a saved baseline"
+        "diff",
+        help="compare a scan report with a saved baseline",
+        description="Compare a current scan against a baseline to identify new, fixed, or changed findings.",
     )
     baseline_diff.add_argument("report", type=Path, help="current FUSE findings.json report")
     baseline_diff.add_argument("--baseline", type=Path, required=True, help="baseline JSON path")
@@ -721,7 +742,12 @@ def _parser() -> argparse.ArgumentParser:
         help="exit 1 for an unsuppressed new finding at or above this severity",
     )
     baseline_suppress = baseline_commands.add_parser(
-        "suppress", help="record a reasoned, optionally expiring suppression"
+        "suppress",
+        help="record a reasoned, optionally expiring suppression",
+        description=(
+            "Create a reasoned suppression for a specific finding. "
+            "Suppressions can include an owner, reason, and optional expiry date."
+        ),
     )
     baseline_suppress.add_argument(
         "report", type=Path, help="FUSE findings.json containing the finding"
@@ -741,7 +767,9 @@ def _parser() -> argparse.ArgumentParser:
         help="suppression JSON path",
     )
     baseline_unsuppress = baseline_commands.add_parser(
-        "unsuppress", help="remove a suppression using the current finding report"
+        "unsuppress",
+        help="remove a suppression using the current finding report",
+        description="Remove a suppression for a specific finding from the suppressions file.",
     )
     baseline_unsuppress.add_argument(
         "report", type=Path, help="FUSE findings.json containing the finding"
@@ -756,13 +784,23 @@ def _parser() -> argparse.ArgumentParser:
         help="suppression JSON path",
     )
     applicability_parser = commands.add_parser(
-        "applicability", help="assess dependency findings against recorded product evidence"
+        "applicability",
+        help="assess dependency findings against recorded product evidence",
+        description=(
+            "Assess whether dependency vulnerability findings apply to a specific "
+            "product by correlating them with build and deployment evidence."
+        ),
     )
     applicability_commands = applicability_parser.add_subparsers(
         dest="applicability_action", required=True
     )
     applicability_analyze = applicability_commands.add_parser(
-        "analyze", help="compose a conservative applicability report from a FUSE JSON report"
+        "analyze",
+        help="compose a conservative applicability report from a FUSE JSON report",
+        description=(
+            "Generate an applicability report that evaluates whether dependency "
+            "findings from a FUSE scan are present in the actual product build."
+        ),
     )
     applicability_analyze.add_argument(
         "--report", required=True, type=Path, help="source FUSE findings.json report"
@@ -771,19 +809,36 @@ def _parser() -> argparse.ArgumentParser:
         "--output", type=Path, help="write applicability JSON to this path instead of stdout"
     )
     rules_parser = commands.add_parser(
-        "rules", help="list, validate, and test declarative rule packs"
+        "rules",
+        help="list, validate, and test declarative rule packs",
+        description=(
+            "Manage declarative rule packs for custom security checks. "
+            "List available packs, validate pack syntax, and run bounded test fixtures."
+        ),
     )
     rules_commands = rules_parser.add_subparsers(dest="rules_action", required=True)
-    rules_list = rules_commands.add_parser("list", help="list bundled declarative rule packs")
+    rules_list = rules_commands.add_parser(
+        "list",
+        help="list bundled declarative rule packs",
+        description="Display all bundled and custom rule packs with their metadata.",
+    )
     rules_list.add_argument(
         "--format", choices=("text", "json"), default="text", help="output format"
     )
-    rules_validate = rules_commands.add_parser("validate", help="validate a rule pack")
+    rules_validate = rules_commands.add_parser(
+        "validate",
+        help="validate a rule pack",
+        description="Check a rule pack for syntax errors and structural validity.",
+    )
     rules_validate.add_argument("pack", help="TOML pack path or builtin:<catalog-id>")
     rules_validate.add_argument(
         "--format", choices=("text", "json"), default="text", help="output format"
     )
-    rules_test = rules_commands.add_parser("test", help="run a pack's bounded fixture suite")
+    rules_test = rules_commands.add_parser(
+        "test",
+        help="run a pack's bounded fixture suite",
+        description="Execute the test fixtures defined in a rule pack to verify rule behavior.",
+    )
     rules_test.add_argument("pack", help="TOML pack path or builtin:<catalog-id>")
     rules_test.add_argument(
         "--fixtures", type=Path, help="fixture directory containing manifest.toml"

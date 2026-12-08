@@ -22,11 +22,23 @@ from .path_safety import safe_write_text
 
 def register_commands(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     """Register the separate crypto command family without changing scan defaults."""
-    crypto = commands.add_parser("crypto", help="inventory cryptography and inspect TLS endpoints")
+    crypto = commands.add_parser(
+        "crypto",
+        help="inventory cryptography and inspect TLS endpoints",
+        description=(
+            "Inventory cryptographic algorithms in source code and dependencies, "
+            "and inspect TLS endpoints for certificate and cipher information."
+        ),
+    )
     actions = crypto.add_subparsers(dest="crypto_action", required=True)
 
     inventory = actions.add_parser(
-        "inventory", help="create a bounded local source and dependency crypto inventory"
+        "inventory",
+        help="create a bounded local source and dependency crypto inventory",
+        description=(
+            "Scan a project to identify cryptographic algorithms in source code "
+            "and dependencies, with optional post-quantum analysis via OQS Scanner."
+        ),
     )
     inventory.add_argument("target", type=Path)
     inventory.add_argument("--max-files", type=int, default=20_000)
@@ -47,7 +59,14 @@ def register_commands(commands: argparse._SubParsersAction[argparse.ArgumentPars
         "--external-timeout", type=int, default=300, help="OQS Scanner timeout in seconds"
     )
 
-    tls = actions.add_parser("tls", help="make one certificate-verified TLS 1.2 or newer handshake")
+    tls = actions.add_parser(
+        "tls",
+        help="make one certificate-verified TLS 1.2 or newer handshake",
+        description=(
+            "Perform a TLS 1.2+ handshake to inspect certificate chains, "
+            "cipher suites, and cryptographic parameters of an endpoint."
+        ),
+    )
     tls.add_argument("host", help="authorized DNS name or IP address, without a URL")
     tls.add_argument("--port", type=int, default=443)
     tls.add_argument(
@@ -63,7 +82,11 @@ def register_commands(commands: argparse._SubParsersAction[argparse.ArgumentPars
     tls.add_argument("--format", choices=("json", "sarif", "cbom"), default="json")
     tls.add_argument("--output", type=Path)
 
-    actions.add_parser("catalog", help="show the versioned crypto assessment vocabulary")
+    actions.add_parser(
+        "catalog",
+        help="show the versioned crypto assessment vocabulary",
+        description="Display the cryptographic algorithm classification vocabulary used for assessments.",
+    )
 
 
 def _serialize(report: dict[str, Any], output_format: str) -> str:

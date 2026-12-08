@@ -17,12 +17,23 @@ def read_message(path: Path) -> object:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    create = commands.add_parser("plan", help="explicitly authorize a passive identity probe")
+    create = commands.add_parser(
+        "plan",
+        help="explicitly authorize a passive identity probe",
+        description=(
+            "Create an execution plan for a passive identity probe, "
+            "authorizing the target and specifying the execution backend."
+        ),
+    )
     create.add_argument("plan_id")
     create.add_argument("target_id")
     create.add_argument("sha256")
     create.add_argument("--backend", choices=("local", "docker", "kubernetes"), default="local")
-    check = commands.add_parser("validate", help="validate a captured worker envelope")
+    check = commands.add_parser(
+        "validate",
+        help="validate a captured worker envelope",
+        description="Validate a captured worker envelope against the original execution plan.",
+    )
     check.add_argument("plan", type=Path)
     check.add_argument("result", type=Path)
     check.add_argument("worker_id")

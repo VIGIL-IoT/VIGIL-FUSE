@@ -88,7 +88,14 @@ def frontier_hints(
 
 
 def register_commands(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    twin = commands.add_parser("digital-twin", help="describe selected local SVD peripherals")
+    twin = commands.add_parser(
+        "digital-twin",
+        help="describe selected local SVD peripherals",
+        description=(
+            "Generate a digital twin model from a CMSIS-SVD file, "
+            "optionally correlating with hardware BOM data for peripheral mapping."
+        ),
+    )
     twin.add_argument("target", type=Path, help="root containing the selected inputs")
     twin.add_argument("--svd", required=True, help="local CMSIS-SVD file inside target")
     twin.add_argument(
@@ -110,7 +117,14 @@ def register_commands(commands: argparse._SubParsersAction[argparse.ArgumentPars
         metavar="PERIPHERAL.REGISTER=MASK",
         help="explicit synthetic bits set on each Renode read",
     )
-    bus = commands.add_parser("flight-bus", help="extract partial cFE bus evidence")
+    bus = commands.add_parser(
+        "flight-bus",
+        help="extract partial cFE bus evidence",
+        description=(
+            "Extract cFE (core Flight Executive) software bus evidence from C source files "
+            "to understand application-to-bus message routing."
+        ),
+    )
     bus.add_argument("target", type=Path, help="root containing selected C source files")
     bus.add_argument(
         "--source",
@@ -120,10 +134,24 @@ def register_commands(commands: argparse._SubParsersAction[argparse.ArgumentPars
         help="assign a local C file to an application; repeat as needed",
     )
     bus.add_argument("--policy", help="optional local TOML flight policy inside target")
-    seu = commands.add_parser("seu", help="observe selected resilience indicators")
+    seu = commands.add_parser(
+        "seu",
+        help="observe selected resilience indicators",
+        description=(
+            "Analyze C source for SEU (Single Event Upset) resilience indicators "
+            "such as critical state variables and error handling patterns."
+        ),
+    )
     seu.add_argument("target", type=Path, help="root containing the selected C file")
     seu.add_argument("--source", required=True, help="local C source file inside target")
-    physical = commands.add_parser("physical-reachability", help="correlate explicit pin evidence")
+    physical = commands.add_parser(
+        "physical-reachability",
+        help="correlate explicit pin evidence",
+        description=(
+            "Correlate device tree and hardware netlist evidence to assess "
+            "physical reachability of security findings through pin mappings."
+        ),
+    )
     physical.add_argument("target", type=Path, help="root containing device tree and netlist")
     physical.add_argument("--dts", required=True, help="local DTS file inside target")
     physical.add_argument("--netlist", required=True, help="local KiCad XML netlist inside target")
