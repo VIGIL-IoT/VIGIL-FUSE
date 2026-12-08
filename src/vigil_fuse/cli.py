@@ -2307,11 +2307,16 @@ def _scan_plan(
                 )
             samples = discovery_preview["selected_files_sample"]
             if samples:
-                _safe_print("Selected files (first 100):")
-                for path in samples:
-                    _safe_print(f"  {path}")
+                _safe_print(f"Selected files: {discovery_preview['files_selected']}")
                 if discovery_preview["selected_files_omitted"]:
-                    _safe_print(f"  ... {discovery_preview['selected_files_omitted']} more")
+                    _safe_print(f"  (showing first 10 of {discovery_preview['files_selected']} files)")
+                    for path in samples[:10]:
+                        _safe_print(f"  {path}")
+                else:
+                    for path in samples[:10]:
+                        _safe_print(f"  {path}")
+                    if len(samples) > 10:
+                        _safe_print(f"  ... {len(samples) - 10} more")
             if discovery_preview["hardware_artifact_count"]:
                 _safe_print(
                     f"Hardware artifacts detected by filename: {discovery_preview['hardware_artifact_count']}"
