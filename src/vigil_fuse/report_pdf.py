@@ -218,7 +218,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
 \section*{{Scan summary}}
 \begin{{tabular}}{{ccc}}
 {{\Large\color{{signal}}{result.files_scanned}}} & {{\Large\color{{signal}}{len(result.findings)}}} & {{\Large\color{{signal}}{result.files_skipped}}}\\
-Files scanned & Finding candidates & Files skipped
+Files scanned & Findings & Files skipped
 \end{{tabular}}
 
 \textbf{{Severity:}} {severity_counts}
