@@ -48,6 +48,22 @@ class AnalyzerStatus:
     configuration_sha256: str | None = None
     parse_coverage: ParseCoverage | None = None
 
+    @property
+    def status_explanation(self) -> str:
+        """Human-readable explanation of the analyzer status."""
+        explanations = {
+            "completed": "Analysis completed successfully",
+            "partial": "Analysis partially completed; some results may be incomplete",
+            "unavailable": "Required executable or dependency not detected",
+            "incompatible": "Version or platform incompatible with current environment",
+            "timeout": "Analysis exceeded configured time limit",
+            "unsupported": "Not supported for this target type or configuration",
+            "skipped": "Not selected by active profile or configuration",
+            "failed": "Analyzer returned unusable output or crashed",
+            "blocked": "Blocked by dependency or configuration constraint",
+        }
+        return explanations.get(self.status, f"Unknown status: {self.status}")
+
 
 @dataclass(frozen=True)
 class AnalysisArtifact:

@@ -664,8 +664,9 @@ def _to_text(result: ScanResult) -> str:
         lines.append("Analyzers:")
         for analyzer_status in result.analyzers:
             detail = safe_report_text(analyzer_status.detail, limit=MAX_ANALYZER_DETAIL_LENGTH)
+            explanation = analyzer_status.status_explanation
             lines.append(
-                f"  {analyzer_status.name}: {analyzer_status.status}"
+                f"  {analyzer_status.name}: {analyzer_status.status} - {explanation}"
                 + (f" ({safe_terminal_text(detail)})" if detail else "")
             )
             if analyzer_status.parse_coverage is not None:
