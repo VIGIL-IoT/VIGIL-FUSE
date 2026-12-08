@@ -626,7 +626,14 @@ def _parser() -> argparse.ArgumentParser:
     inspect_parser.add_argument("target", type=Path)
     add_commands(commands)
     doctor_parser = commands.add_parser(
-        "doctor", help="show runtime and optional analyzer availability"
+        "doctor",
+        help="show runtime and optional analyzer availability",
+        description=(
+            "Check the FUSE runtime environment and analyzer availability. "
+            "Examples:\n"
+            "  vigil-fuse doctor\n"
+            "  vigil-fuse doctor --format json"
+        ),
     )
     doctor_parser.add_argument("--config", type=Path, help="load analyzer settings from TOML")
     doctor_parser.add_argument(
@@ -784,7 +791,16 @@ def _parser() -> argparse.ArgumentParser:
         "--format", choices=("text", "json"), default="text", help="output format"
     )
     scan_parser = commands.add_parser(
-        "scan", help="analyze a project, SBOM, or supported firmware input"
+        "scan",
+        help="analyze a project, SBOM, or supported firmware input",
+        description=(
+            "Analyze embedded projects, firmware images, or SBOMs for security findings. "
+            "Examples:\n"
+            "  vigil-fuse scan . --output-dir .fuse-results\n"
+            "  vigil-fuse scan firmware.bin --profile binary\n"
+            "  vigil-fuse scan project/ --producer-profile standard\n"
+            "  vigil-fuse scan sbom.json --profile sbom"
+        ),
     )
     scan_parser.add_argument(
         "target", nargs="?", default=".", help="project directory, file, SBOM, or firmware image"
