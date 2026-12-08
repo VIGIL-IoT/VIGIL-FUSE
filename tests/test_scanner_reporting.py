@@ -864,10 +864,10 @@ class ScannerAndReporterTests(unittest.TestCase):
             exit_code = main(["doctor"])
 
         self.assertEqual(0, exit_code)
-        self.assertIn("Syft: not installed", stdout.getvalue())
+        self.assertIn("Syft: NOT INSTALLED", stdout.getvalue())
         self.assertIn("OSV-Scanner: 2.7.0", stdout.getvalue())
         self.assertIn("Platform:", stdout.getvalue())
-        self.assertIn("Core scanner: available", stdout.getvalue())
+        self.assertIn("Core scanner: AVAILABLE", stdout.getvalue())
 
     def test_hardware_inventory_reports_known_design_bom_and_hdl_files(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

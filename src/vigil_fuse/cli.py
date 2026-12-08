@@ -1376,11 +1376,11 @@ def _doctor(
     _safe_print("External tools:")
     for check in checks:
         if check.executable is None:
-            detail = "not installed" if check.status == "MISSING" else check.status.lower()
+            detail = "NOT INSTALLED" if check.status == "MISSING" else check.status
             _safe_print(f"  {check.display_name}: {detail} [{check.status}]")
         else:
             _safe_print(
-                f"  {check.display_name}: {check.version or 'version unavailable'} "
+                f"  {check.display_name}: {check.version or 'VERSION UNAVAILABLE'} "
                 f"[{check.executable}] [{check.status}]"
             )
     _safe_print("Evidence producer readiness:")
@@ -1400,7 +1400,7 @@ def _doctor(
         _safe_print(
             f"  {row['display_name']}: {row['summary_status']} "
             f"({stage_text})"
-            f" / {row['version'] or 'version not confirmed'}"
+            f" / {row['version'] or 'VERSION NOT CONFIRMED'}"
         )
         if isinstance(capabilities, list):
             _safe_print("    capabilities: " + ", ".join(str(item) for item in capabilities))
@@ -1426,19 +1426,19 @@ def _doctor(
     }
     clang_availability = clang_status_map.get(clang_status.status, clang_status.status.upper())
     _safe_print(f"  Clang semantic analyzer: {clang_availability}")
-    _safe_print(f"  LLVM/Clang version: {clang_status.version or 'not detected'}")
+    _safe_print(f"  LLVM/Clang version: {clang_status.version or 'NOT DETECTED'}")
     _safe_print(f"  Clang detail: {clang_status.detail}")
     _safe_print(f"  Ghidra: {ghidra.status} [{ghidra_status}]")
-    _safe_print(f"  Ghidra version: {ghidra.version or 'not detected'}")
+    _safe_print(f"  Ghidra version: {ghidra.version or 'NOT DETECTED'}")
     _safe_print(
-        "  Headless Analyzer: " + ("available" if ghidra.launcher is not None else "not available")
+        "  Headless Analyzer: " + ("AVAILABLE" if ghidra.launcher is not None else "NOT AVAILABLE")
     )
     _safe_print(
         "  Java: "
         + (
             f"{ghidra.java_version} [{ghidra.java_executable}]"
             if ghidra.java_version
-            else "not available"
+            else "NOT AVAILABLE"
         )
     )
     _safe_print(f"  Ghidra detail: {ghidra.detail}")
@@ -1449,21 +1449,21 @@ def _doctor(
     _safe_print(f"  Verible parser: {verible_status}")
     opa = inspect_opa()
     _safe_print(f"OPA/Rego: {'AVAILABLE' if opa.available else 'UNAVAILABLE'}")
-    _safe_print(f"OPA version: {opa.version or 'not detected'}")
+    _safe_print(f"OPA version: {opa.version or 'NOT DETECTED'}")
     _safe_print("policy engine: optional")
     _safe_print(
         "ESP-IDF lockfile parser: "
         + (
-            "available (PyYAML)"
+            "AVAILABLE (PyYAML)"
             if lock_parser_available()
-            else "not installed; use vigil-fuse[esp-idf]"
+            else "NOT INSTALLED; use vigil-fuse[esp-idf]"
         )
     )
     ps = powershell_executable()
     if platform.system().casefold() == "windows":
-        _safe_print(f"PowerShell: {ps or 'not found'}")
+        _safe_print(f"PowerShell: {ps or 'NOT FOUND'}")
     _safe_print(doctor_text(reasoning_config, reasoning_status), end="")
-    _safe_print("Core scanner: available")
+    _safe_print("Core scanner: AVAILABLE")
     _safe_print(
         "Native rule execution: isolated subprocess, "
         f"{DEFAULT_RULE_TIMEOUT_SECONDS:g} seconds per rule and input"

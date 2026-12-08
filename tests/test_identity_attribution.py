@@ -9,7 +9,8 @@ from io import StringIO
 from pathlib import Path
 
 from vigil_fuse import __version__
-from vigil_fuse.attribution import FUSE_REPOSITORY, generated_by_metadata
+from vigil_fuse.attribution import generated_by_metadata
+from vigil_fuse.branding import REPOSITORY_URL
 from vigil_fuse.cli import _default_output_dir, main
 from vigil_fuse.reporting import to_json, to_text
 from vigil_fuse.sarif import to_sarif
@@ -37,14 +38,14 @@ class IdentityAttributionTests(unittest.TestCase):
         self.assertTrue(
             text.startswith("FUSE - Firmware & Unified Security Engine\nA VIGIL Project\n")
         )
-        self.assertIn(FUSE_REPOSITORY, text)
+        self.assertIn(REPOSITORY_URL, text)
         self.assertIn("Project identity: software", text)
         self.assertIn("Advisory analysis recommendations (no tools auto-enabled):", text)
 
         sarif = json.loads(to_sarif(result))
         driver = sarif["runs"][0]["tool"]["driver"]
         self.assertEqual(__version__, driver["version"])
-        self.assertEqual(FUSE_REPOSITORY, driver["informationUri"])
+        self.assertEqual(REPOSITORY_URL, driver["informationUri"])
         self.assertEqual(generated_by_metadata(), sarif["runs"][0]["properties"]["generatedBy"])
         self.assertEqual("team/sample", sarif["runs"][0]["properties"]["targetLabel"])
         self.assertEqual(

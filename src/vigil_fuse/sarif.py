@@ -6,7 +6,8 @@ from collections import defaultdict
 from urllib.parse import quote
 
 from . import __version__
-from .attribution import FUSE_REPOSITORY, generated_by_metadata
+from .attribution import generated_by_metadata
+from .branding import REPOSITORY_URL
 from .model import Finding, ScanResult
 from .software_summary import software_summary
 
@@ -230,7 +231,7 @@ def to_sarif(result: ScanResult) -> str:
                 "name": "FUSE",
                 "version": __version__,
                 "semanticVersion": __version__,
-                "informationUri": FUSE_REPOSITORY,
+                "informationUri": REPOSITORY_URL,
                 "rules": list(definitions.values()),
             }
         },
