@@ -1380,7 +1380,15 @@ def _doctor(
         _safe_print(f"    sandbox requirement: {row['sandbox_requirement']}")
         if row["detail"]:
             _safe_print(f"    {row['detail']}")
-    clang_availability = "available" if clang_status.status == "completed" else clang_status.status
+    clang_status_map = {
+        "completed": "AVAILABLE",
+        "partial": "PARTIAL",
+        "unavailable": "UNAVAILABLE",
+        "incompatible": "WRONG_VERSION",
+        "unsupported": "UNSUPPORTED",
+        "failed": "FAILED",
+    }
+    clang_availability = clang_status_map.get(clang_status.status, clang_status.status.upper())
     _safe_print(f"  Clang semantic analyzer: {clang_availability}")
     _safe_print(f"  LLVM/Clang version: {clang_status.version or 'not detected'}")
     _safe_print(f"  Clang detail: {clang_status.detail}")
