@@ -2305,6 +2305,8 @@ def _scan_plan(
                     "File types not selected by this source profile: "
                     + ", ".join(f"{kind}={count}" for kind, count in unsupported.items())
                 )
+            if discovery_preview["files_filtered"] > 0:
+                _safe_print(f"Files filtered by path policy: {discovery_preview['files_filtered']}")
             samples = discovery_preview["selected_files_sample"]
             if samples:
                 _safe_print(f"Selected files: {discovery_preview['files_selected']}")
