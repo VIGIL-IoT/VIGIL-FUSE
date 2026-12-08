@@ -6,8 +6,14 @@ from pathlib import Path
 
 from . import __version__
 from .analyzer_runtime import resolve_host_executable
+from .branding import (
+    ASCII_MARK,
+    FOOTER_TEXT,
+    PRODUCT_FULL_NAME,
+    TAGLINE,
+    get_version,
+)
 from .model import ScanResult
-from .terminal import _ASCII_MARK
 from .text_safety import safe_report_text
 from .path_safety import (
     assert_no_path_aliases,
@@ -114,7 +120,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
     )
     cli_logo = r"\par ".join(
         r"\makebox[\linewidth][c]{\ttfamily " + line.replace(" ", r"\ ") + "}"
-        for line in _ASCII_MARK
+        for line in ASCII_MARK
     )
     font_setup = (
         r"\usepackage{fontspec}"
@@ -129,6 +135,12 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         "\n"
         r"\usepackage{mathptmx}"
     )
+    
+    # Pre-escape branding text for LaTeX
+    product_full_name_escaped = _latex_text(PRODUCT_FULL_NAME)
+    tagline_escaped = _latex_text(TAGLINE)
+    footer_text_escaped = _latex_text(FOOTER_TEXT)
+    version_escaped = _latex_text(get_version())
 
     return rf"""\documentclass[10pt,a4paper]{{article}}
 {font_setup}
@@ -151,10 +163,10 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
 {{\small\color{{signal}}
 {cli_logo}
 \par}}
-{{\large Firmware \& Unified Security Engine\par}}
-{{\small by VIGIL \textbullet{{}} v{_latex_text(__version__)}\par}}
-{{\small Static evidence. Explicit coverage.\par}}
-{{\small\texttt{{LOCAL ANALYSIS / Type /help to begin}}\par}}
+{{\large {product_full_name_escaped}\par}}
+{{\small by VIGIL \textbullet{{}} v{version_escaped}\par}}
+{{\small {tagline_escaped}\par}}
+{{\small\texttt{{{footer_text_escaped}}}}}
 \end{{minipage}}}}}}
 \par
 \vspace{{7pt}}

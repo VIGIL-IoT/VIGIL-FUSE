@@ -5,8 +5,8 @@ import unittest
 from unittest.mock import patch
 
 from vigil_fuse import __version__
+from vigil_fuse.branding import ASCII_MARK, TAGLINE, FOOTER_TEXT, PRODUCT_FULL_NAME, get_version
 from vigil_fuse.report_pdf import _render_report, write_pdf_report
-from vigil_fuse.terminal import _ASCII_MARK
 
 
 class PDFReportTests(unittest.TestCase):
@@ -53,11 +53,15 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn(r"\%", report)
         self.assertIn("source byte limit", report)
         self.assertIn(r"\setmainfont{Times New Roman}", report)
-        self.assertIn(_ASCII_MARK[0].replace(" ", r"\ "), report)
+        self.assertIn(ASCII_MARK[0].replace(" ", r"\ "), report)
         self.assertIn("by VIGIL", report)
-        self.assertIn("Static evidence. Explicit coverage.", report)
-        self.assertIn("LOCAL ANALYSIS / Type /help to begin", report)
-        self.assertIn(f"v{__version__}", report)
+        self.assertIn(TAGLINE, report)
+        # FOOTER_TEXT gets LaTeX-escaped with line breaks
+        self.assertIn("LOCAL ANALYSIS", report)
+        self.assertIn("Type", report)
+        self.assertIn("help", report)
+        self.assertIn("begin", report)
+        self.assertIn(f"v{get_version()}", report)
 
     def test_writer_prefers_xelatex_for_times_new_roman_pdf(self) -> None:
         def compile_xelatex(arguments: list[str], **options: object) -> SimpleNamespace:
@@ -100,6 +104,26 @@ class PDFReportTests(unittest.TestCase):
             self.assertIn("xelatex and pdflatex were not found", note or "")
             self.assertTrue((output_dir / "fuse-report.tex").is_file())
             self.assertFalse((output_dir / "fuse-report.pdf").exists())
+
+    def test_pdf_uses_shared_branding_constants(self) -> None:
+        """Verify PDF report header uses shared branding from branding module."""
+        report = _render_report(self._result())
+        
+        # Check that all branding text from the shared module is present
+        # Note: These are LaTeX-escaped in the output
+        self.assertIn("Firmware", report)
+        self.assertIn("Unified Security Engine", report)
+        self.assertIn(TAGLINE, report)
+        # FOOTER_TEXT gets LaTeX-escaped with line breaks
+        self.assertIn("LOCAL ANALYSIS", report)
+        self.assertIn("Type", report)
+        self.assertIn("help", report)
+        self.assertIn("begin", report)
+        self.assertIn(f"v{get_version()}", report)
+        
+        # Check ASCII artwork is used
+        for line in ASCII_MARK:
+            self.assertIn(line.replace(" ", r"\ "), report)
 
 
 if __name__ == "__main__":

@@ -6,24 +6,14 @@ import sys
 import textwrap
 
 from . import __version__
-
-# Skew each row to the right toward the top to give the block-art letters
-# an italic appearance. This remains portable terminal text rather than
-# relying on ANSI italic, which most terminals do not apply to box glyphs.
-_UNICODE_MARK = (
-    "     ███████╗██╗   ██╗███████╗███████╗",
-    "    ██╔════╝██║   ██║██╔════╝██╔════╝",
-    "   █████╗  ██║   ██║███████╗█████╗  ",
-    "  ██╔══╝  ██║   ██║╚════██║██╔══╝  ",
-    " ██║     ╚██████╔╝███████║███████╗",
-    "╚═╝      ╚═════╝ ╚══════╝╚══════╝",
-)
-_ASCII_MARK = (
-    "    FFFFFF   U   U   SSSSS   EEEEEE",
-    "   F        U   U  S        E",
-    "  FFFFF    U   U   SSSS    EEEEE",
-    " F        U   U      S    E",
-    "F         UUU   SSSSS   EEEEEE",
+from .branding import (
+    ASCII_MARK,
+    FOOTER_TEXT,
+    PRODUCT_FULL_NAME,
+    PRODUCT_NAME,
+    TAGLINE,
+    UNICODE_MARK,
+    get_version,
 )
 _STOPS = ((220, 38, 38), (251, 113, 133), (167, 139, 250), (96, 165, 250), (55, 48, 255))
 _RESET = "\033[0m"
@@ -94,11 +84,11 @@ def show_banner() -> None:
     encoding = sys.stderr.encoding or "ascii"
     mark: tuple[str, ...]
     try:
-        "".join(_UNICODE_MARK).encode(encoding)
-        mark = _UNICODE_MARK
+        "".join(UNICODE_MARK).encode(encoding)
+        mark = UNICODE_MARK
         unicode_ok = True
     except (LookupError, UnicodeEncodeError):
-        mark = _ASCII_MARK
+        mark = ASCII_MARK
         unicode_ok = False
 
     # Keep the original italic pixel font, but separate the four letters.
@@ -109,9 +99,9 @@ def show_banner() -> None:
     color = supports_color()
     if columns < 40:
         lines = [
-            _paint("FUSE by VIGIL", "#A78BFA", color, bold=True),
-            _paint(f"v{__version__}  |  local security"[:columns], "#94A3B8", color),
-            _paint("Static evidence. Explicit coverage."[:columns], "#94A3B8", color),
+            _paint(f"{PRODUCT_NAME} by VIGIL", "#A78BFA", color, bold=True),
+            _paint(f"v{get_version()}  |  local security"[:columns], "#94A3B8", color),
+            _paint(TAGLINE[:columns], "#94A3B8", color),
         ]
         print("\n".join(lines) + "\n", file=sys.stderr)
         return
@@ -161,17 +151,17 @@ def show_banner() -> None:
     lines.extend(
         [
             frame(),
-            frame("Firmware & Unified Security Engine", tint="#E2E8F0"),
+            frame(PRODUCT_FULL_NAME, tint="#E2E8F0"),
             frame(
-                f"by VIGIL   •   v{__version__}"
+                f"by VIGIL   •   v{get_version()}"
                 if unicode_ok
-                else f"by VIGIL   |   v{__version__}",
+                else f"by VIGIL   |   v{get_version()}",
                 tint="#94A3B8",
             ),
-            frame("Static evidence. Explicit coverage.", tint="#94A3B8"),
+            frame(TAGLINE, tint="#94A3B8"),
             frame(),
             _paint(bottom_left + rule * inner + bottom_right, frame_color, color),
-            _paint("  LOCAL ANALYSIS  /  Type /help to begin", "#60A5FA", color),
+            _paint(f"  {FOOTER_TEXT}", "#60A5FA", color),
             "",
         ]
     )
@@ -203,9 +193,9 @@ def show_first_run_welcome() -> None:
 
     lines = [""]
     lines.extend(
-        _paint(line, "#FB7185", color, bold=True) for line in wrap("Thank you for getting FUSE.")
+        _paint(line, "#FB7185", color, bold=True) for line in wrap(f"Thank you for getting {PRODUCT_NAME}.")
     )
-    lines.extend(wrap("FUSE is the Firmware & Unified Security Engine by VIGIL."))
+    lines.extend(wrap(f"{PRODUCT_NAME} is the {PRODUCT_FULL_NAME} by VIGIL."))
     lines.extend(
         wrap(
             "Your analysis starts locally. Optional analyzers and local reasoning "
@@ -230,7 +220,7 @@ def show_first_run_welcome() -> None:
             lines.extend(wrap(description, indent="    " if width >= 6 else ""))
 
     lines.append("")
-    lines.extend(_paint(line, "#60A5FA", color, bold=True) for line in wrap("Welcome to FUSE."))
+    lines.extend(_paint(line, "#60A5FA", color, bold=True) for line in wrap(f"Welcome to {PRODUCT_NAME}."))
     lines.append("")
     print("\n".join(lines), file=sys.stderr)
 
@@ -238,7 +228,7 @@ def show_first_run_welcome() -> None:
 def _unicode_available() -> bool:
     encoding = sys.stderr.encoding or "ascii"
     try:
-        "".join(_UNICODE_MARK).encode(encoding)
+        "".join(UNICODE_MARK).encode(encoding)
         return True
     except (LookupError, UnicodeEncodeError):
         return False

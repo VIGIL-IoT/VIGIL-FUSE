@@ -1,0 +1,67 @@
+"""Shared branding constants and artwork for VIGIL-FUSE.
+
+This module provides the single source of truth for VIGIL-FUSE branding
+used across CLI banners, PDF reports, and other output formats.
+"""
+
+from __future__ import annotations
+
+from . import __version__
+
+# Product identity
+PRODUCT_NAME = "FUSE"
+PRODUCT_FULL_NAME = "Firmware & Unified Security Engine"
+ORGANIZATION = "VIGIL"
+TAGLINE = "Static evidence. Explicit coverage."
+FOOTER_TEXT = "LOCAL ANALYSIS / Type /help to begin"
+
+# ASCII artwork (portable, used in PDF and non-Unicode terminals)
+ASCII_MARK = (
+    "    FFFFFF   U   U   SSSSS   EEEEEE",
+    "   F        U   U  S        E",
+    "  FFFFF    U   U   SSSS    EEEEE",
+    " F        U   U      S    E",
+    "F         UUU   SSSSS   EEEEEE",
+)
+
+# Unicode artwork (fancy, used in modern terminals with UTF-8 support)
+UNICODE_MARK = (
+    "     ███████╗██╗   ██╗███████╗███████╗",
+    "    ██╔════╝██║   ██║██╔════╝██╔════╝",
+    "   █████╗  ██║   ██║███████╗█████╗  ",
+    "  ██╔══╝  ██║   ██║╚════██║██╔══╝  ",
+    " ██║     ╚██████╔╝███████║███████╗",
+    "╚═╝      ╚═════╝ ╚══════╝╚══════╝",
+)
+
+
+def get_version() -> str:
+    """Return the current version string."""
+    return __version__
+
+
+def get_branding_text() -> dict[str, str]:
+    """Return all branding text as a dictionary.
+    
+    Returns:
+        A dict with keys: product_name, product_full_name, organization,
+        tagline, footer_text, version.
+    """
+    return {
+        "product_name": PRODUCT_NAME,
+        "product_full_name": PRODUCT_FULL_NAME,
+        "organization": ORGANIZATION,
+        "tagline": TAGLINE,
+        "footer_text": FOOTER_TEXT,
+        "version": get_version(),
+    }
+
+
+def get_ascii_artwork() -> tuple[str, ...]:
+    """Return the ASCII artwork tuple for PDF and non-Unicode terminals."""
+    return ASCII_MARK
+
+
+def get_unicode_artwork() -> tuple[str, ...]:
+    """Return the Unicode artwork tuple for modern terminals."""
+    return UNICODE_MARK
