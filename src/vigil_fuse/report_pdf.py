@@ -121,11 +121,17 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         else "\n\\section*{Findings}\n" + _latex_text(_get_zero_finding_message(result))
     )
     coverage_lines = [
-        f"Selected files: {result.files_selected}",
-        f"Scanned files: {result.files_scanned}",
-        f"Skipped files: {result.files_skipped}",
-        "Discovery complete: " + ("yes" if result.discovery_complete else "no"),
+        f"Files discovered: {result.files_discovered}",
+        f"Files selected: {result.files_selected}",
+        f"Files scanned: {result.files_scanned}",
+        f"Files skipped: {result.files_skipped}",
     ]
+    if result.files_filtered:
+        coverage_lines.append(f"Files filtered: {result.files_filtered}")
+    if result.unsupported_file_types:
+        unsupported_count = sum(result.unsupported_file_types.values())
+        coverage_lines.append(f"Unsupported file types: {unsupported_count}")
+    coverage_lines.append("Discovery complete: " + ("yes" if result.discovery_complete else "no"))
     if result.limits_reached:
         coverage_lines.append("Limits reached: " + ", ".join(result.limits_reached))
     coverage = "\\\\\n".join(_latex_text(line) for line in coverage_lines)

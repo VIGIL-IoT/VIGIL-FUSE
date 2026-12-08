@@ -28,9 +28,12 @@ class PDFReportTests(unittest.TestCase):
         )
         return SimpleNamespace(
             findings=(finding,),
+            files_discovered=14,
             files_scanned=12,
             files_selected=13,
             files_skipped=1,
+            files_filtered=0,
+            unsupported_file_types={},
             discovery_complete=False,
             limits_reached=("source byte limit",),
             analyzers=(),
