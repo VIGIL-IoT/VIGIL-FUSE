@@ -129,7 +129,12 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
     if result.limits_reached:
         coverage_lines.append("Limits reached: " + ", ".join(result.limits_reached))
     coverage = "\\\\\n".join(_latex_text(line) for line in coverage_lines)
-    analyzers = [f"{item.name}: {item.status}" for item in result.analyzers]
+    analyzers = []
+    for item in result.analyzers:
+        line = f"{item.name}: {item.status}"
+        if item.detail:
+            line += f" ({item.detail})"
+        analyzers.append(line)
     analyzer_section = (
         "\\section*{Analysis stages}\n" + "\\\\\n".join(_latex_text(item) for item in analyzers)
         if analyzers

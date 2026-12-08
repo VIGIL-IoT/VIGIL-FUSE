@@ -87,6 +87,17 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("No findings detected in evaluated coverage", report)
         self.assertIn("Discovery incomplete", report)
 
+    def test_analyzer_status_with_detail(self) -> None:
+        """Test analyzer status includes detail field when available."""
+        result = self._result()
+        result.analyzers = (
+            SimpleNamespace(name="test-analyzer", status="failed", detail="required executable not detected"),
+        )
+        report = _render_report(result)
+        self.assertIn("test-analyzer", report)
+        self.assertIn("failed", report)
+        self.assertIn("required executable not detected", report)
+
     def test_writer_prefers_xelatex_for_times_new_roman_pdf(self) -> None:
         def compile_xelatex(arguments: list[str], **options: object) -> SimpleNamespace:
             self.assertEqual(Path(arguments[0]).name, "xelatex")
