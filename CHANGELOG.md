@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.0 - TBD
+
+### Changed
+
+- Normalized CLI status labels to uppercase for consistency (AVAILABLE, UNAVAILABLE, NOT INSTALLED, VERSION UNAVAILABLE, etc.)
+- Consolidated branding constants to a shared `branding.py` module for single-source version and core branding strings
+- Updated PDF report to use shared branding constants, ensuring consistency with CLI output
+- Improved zero-finding language to distinguish between analyzer failures and profile omissions
+- Added human-readable explanations for analyzer statuses in CLI and report outputs
+- Reduced CLI discovery preview spam by limiting displayed files and summarizing filtered file counts
+- Changed "Finding candidates" to "Findings" in PDF scan summary table for clearer terminology
+- Improved setup command help text with detailed descriptions of each mode
+- Added usage examples to scan and doctor command help text
+
+### Fixed
+
+- Fixed contradictory doctor status output for Clang analyzer by normalizing status labels
+- Separated analyzer failure from zero findings to prevent false alarms when profiles intentionally exclude analyzers
+- Removed duplicate branding strings across multiple files (attribution.py, cli.py, reporting.py, gui/backend.py, sarif.py)
+
 ## 0.5.0 - 2026-11-28
 
 ### Added
