@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, Callable, Literal, NotRequired, TextIO, TypedD
 from . import __version__
 from . import user_state
 from .attribution import citation_cff_text, scan_provenance_json
+from .branding import PRODUCT_FULL_NAME
 from .applicability import analyze_report, write_report as write_applicability_report
 from .analyzer_sandbox import AnalyzerSandbox, parse_image_assignments
 from .analyzer_runtime import (
@@ -615,7 +616,7 @@ def _producer_tool_digests(
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="vigil-fuse",
-        description="FUSE, the Firmware & Unified Security Engine. A VIGIL Project.",
+        description=f"FUSE, the {PRODUCT_FULL_NAME}. A VIGIL Project.",
     )
     parser.add_argument("--version", action="version", version=f"FUSE {__version__}")
     commands = parser.add_subparsers(dest="command")

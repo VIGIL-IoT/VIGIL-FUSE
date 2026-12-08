@@ -5,6 +5,7 @@ from collections import Counter
 
 from . import __version__
 from .attribution import REPORT_SCHEMA_VERSION, generated_by_metadata
+from .branding import PRODUCT_FULL_NAME, REPOSITORY_URL
 from .model import ScanResult
 from .producer_federation import SCHEMA_VERSION as PRODUCER_SCHEMA_VERSION
 from .software_summary import software_summary
@@ -387,9 +388,9 @@ def _to_text(result: ScanResult) -> str:
     federation_plan_only = result.producer_federation_plan_only and not result.producer_runs
     support = capability_for_scan(result)
     lines = [
-        "FUSE - Firmware & Unified Security Engine",
+        f"FUSE - {PRODUCT_FULL_NAME}",
         "A VIGIL Project",
-        "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+        REPOSITORY_URL,
         "",
         f"FUSE scan: {result.target}",
         f"Target kind: {result.target_kind}",

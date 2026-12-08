@@ -8,20 +8,18 @@ from importlib.resources import files
 from typing import Mapping
 
 from . import __version__
+from .branding import PRODUCT_FULL_NAME, PRODUCT_NAME, REPOSITORY_URL
 from .model import ScanResult
 
-FUSE_NAME = "FUSE"
-FUSE_FULL_NAME = "Firmware & Unified Security Engine"
-FUSE_REPOSITORY = "https://github.com/VIGIL-IoT/VIGIL-FUSE"
 REPORT_SCHEMA_VERSION = "1.19"
 
 
 def generated_by_metadata() -> dict[str, str]:
     return {
-        "name": FUSE_NAME,
-        "full_name": FUSE_FULL_NAME,
+        "name": PRODUCT_NAME,
+        "full_name": PRODUCT_FULL_NAME,
         "project": "VIGIL",
-        "repository": FUSE_REPOSITORY,
+        "repository": REPOSITORY_URL,
         "version": __version__,
     }
 

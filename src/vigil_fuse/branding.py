@@ -12,6 +12,7 @@ from . import __version__
 PRODUCT_NAME = "FUSE"
 PRODUCT_FULL_NAME = "Firmware & Unified Security Engine"
 ORGANIZATION = "VIGIL"
+REPOSITORY_URL = "https://github.com/VIGIL-IoT/VIGIL-FUSE"
 TAGLINE = "Static evidence. Explicit coverage."
 FOOTER_TEXT = "LOCAL ANALYSIS / Type /help to begin"
 

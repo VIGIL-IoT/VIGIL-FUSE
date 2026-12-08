@@ -16,6 +16,7 @@ from typing import Any
 from ..finding_query import filter_findings as filter_findings
 from ..finding_query import paginate_findings as paginate_findings
 from ..report_compatibility import require_canonical_report
+from ..branding import PRODUCT_FULL_NAME, REPOSITORY_URL
 
 PROFILES = frozenset({"generic", "esp-idf", "zephyr", "embedded-linux", "rtl"})
 REPORT_FILES = (
@@ -187,8 +188,8 @@ def prepare_export_metadata(output: Path, report: dict[str, Any]) -> None:
     tool = report.get("tool")
     version = tool.get("version", "unknown") if isinstance(tool, dict) else "unknown"
     (output / "fuse-citation.txt").write_text(
-        f"FUSE: Firmware & Unified Security Engine, version {version}.\n"
-        "https://github.com/VIGIL-IoT/VIGIL-FUSE\n"
+        f"FUSE: {PRODUCT_FULL_NAME}, version {version}.\n"
+        f"{REPOSITORY_URL}\n"
         "For authorship and revision details, see the repository CITATION.cff.\n",
         encoding="utf-8",
     )
