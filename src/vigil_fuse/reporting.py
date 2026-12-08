@@ -733,9 +733,10 @@ def _to_text(result: ScanResult) -> str:
         return "\n".join(lines) + "\n"
     if not result.findings:
         # Check for incomplete analysis before claiming no findings
+        # Skipped analyzers are intentional profile omissions, not failures
         incomplete_analyzers = [
             a.name for a in result.analyzers
-            if a.status in {"failed", "unavailable", "skipped", "blocked", "timeout"}
+            if a.status in {"failed", "unavailable", "blocked", "timeout"}
         ]
         if incomplete_analyzers:
             lines.append(
@@ -743,6 +744,7 @@ def _to_text(result: ScanResult) -> str:
                 f"Analysis incomplete: {', '.join(incomplete_analyzers)} "
                 "did not complete successfully."
             )
+            lines.append("This is not a security verdict; run with all analyzers available for full coverage.")
         elif not result.discovery_complete:
             lines.append(
                 "No findings detected in evaluated coverage. "
@@ -754,7 +756,8 @@ def _to_text(result: ScanResult) -> str:
                 f"Analysis limits reached: {', '.join(result.limits_reached)}."
             )
         else:
-            lines.append("No findings detected in evaluated coverage.")
+            lines.append("No findings from the enabled rules.")
+            lines.append("This is not a security verdict.")
         return "\n".join(lines) + "\n"
 
     lines.append("")

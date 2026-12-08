@@ -533,15 +533,17 @@ class Session:
             _print(self._fit(f"Filters: {filters}", width))
         if not self.result.findings:
             # Check for incomplete analysis before claiming no findings
+            # Skipped analyzers are intentional profile omissions, not failures
             incomplete_analyzers = [
                 a.name for a in self.result.analyzers
-                if a.status in {"failed", "unavailable", "skipped", "blocked", "timeout"}
+                if a.status in {"failed", "unavailable", "blocked", "timeout"}
             ]
             if incomplete_analyzers:
                 _print(
                     f"No findings from completed analyzers. "
                     f"Analysis incomplete: {', '.join(incomplete_analyzers)} did not complete successfully."
                 )
+                _print("This is not a security verdict; run with all analyzers available for full coverage.")
             elif not self.result.discovery_complete:
                 _print(
                     "No findings detected in evaluated coverage. "
@@ -553,7 +555,8 @@ class Session:
                     f"Analysis limits reached: {', '.join(self.result.limits_reached)}."
                 )
             else:
-                _print("No findings detected in evaluated coverage. This is not a security verdict.")
+                _print("No findings from the enabled rules.")
+                _print("This is not a security verdict.")
             return []
         if not findings:
             _print("No findings match these filters. Use /findings clear to remove them.")
