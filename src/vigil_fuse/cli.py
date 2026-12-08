@@ -638,20 +638,35 @@ def _parser() -> argparse.ArgumentParser:
         "--format", choices=("text", "json"), default="text", help="doctor output format"
     )
     setup_parser = commands.add_parser(
-        "setup", help="check or prepare the FUSE analysis environment"
+        "setup",
+        help="check or prepare the FUSE analysis environment",
+        description=(
+            "Validate and install optional analysis tools. "
+            "The core scanner requires no external dependencies. "
+            "Optional tools extend coverage to firmware binaries, "
+            "hardware designs, dependency analysis, and more."
+        ),
     )
     setup_modes = setup_parser.add_mutually_exclusive_group()
     setup_modes.add_argument(
-        "--minimal", action="store_true", help="validate only the core Python environment"
+        "--minimal",
+        action="store_true",
+        help="validate only the core Python environment (no downloads)",
     )
     setup_modes.add_argument(
-        "--recommended", action="store_true", help="install or detect recommended tools"
+        "--recommended",
+        action="store_true",
+        help="install or detect recommended tools for common embedded analysis",
     )
     setup_modes.add_argument(
-        "--full", action="store_true", help="include optional-heavy production analyzers"
+        "--full",
+        action="store_true",
+        help="include optional-heavy production analyzers (Ghidra, Yosys, etc.)",
     )
     setup_modes.add_argument(
-        "--research", action="store_true", help="report research-only packages and toolchains"
+        "--research",
+        action="store_true",
+        help="report research-only packages and toolchains (detection only, no installation)",
     )
     setup_parser.add_argument(
         "--dry-run",
@@ -659,10 +674,14 @@ def _parser() -> argparse.ArgumentParser:
         help="show actions without downloading or changing the machine",
     )
     setup_parser.add_argument(
-        "--upgrade", action="store_true", help="replace older FUSE-managed tool copies"
+        "--upgrade",
+        action="store_true",
+        help="replace older FUSE-managed tool copies with newer versions",
     )
     setup_parser.add_argument(
-        "--yes", action="store_true", help="consent to pinned user-local tool downloads"
+        "--yes",
+        action="store_true",
+        help="auto-consent to pinned user-local tool downloads (non-interactive)",
     )
     baseline_parser = commands.add_parser(
         "baseline", help="compare findings and manage reasoned suppressions"
