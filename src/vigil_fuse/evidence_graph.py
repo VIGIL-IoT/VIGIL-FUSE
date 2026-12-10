@@ -381,7 +381,9 @@ def import_active_validation(graph: EvidenceGraph, artifact: object) -> Evidence
         raise ValueError("Active validation source finding is not uniquely present in the graph")
     finding_node = graph.nodes[finding_nodes[0]]
     finding_attributes = finding_node.get("attributes")
-    finding_record = finding_attributes.get("finding") if isinstance(finding_attributes, dict) else None
+    finding_record = (
+        finding_attributes.get("finding") if isinstance(finding_attributes, dict) else None
+    )
     if not isinstance(finding_record, dict):
         raise ValueError("Active validation source finding record is missing")
     if (

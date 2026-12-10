@@ -553,9 +553,7 @@ def validate_active_validation_artifact(value: object) -> dict[str, Any]:
     scope = value["target_scope"]
     if not isinstance(scope, dict) or set(scope) != {"kind", "canonical_target", "sha256"}:
         raise ValueError("Active validation scope fields are invalid")
-    if not all(
-        isinstance(scope[field], str) for field in ("kind", "canonical_target", "sha256")
-    ):
+    if not all(isinstance(scope[field], str) for field in ("kind", "canonical_target", "sha256")):
         raise ValueError("Active validation scope fields must be strings")
     scope_object = TargetScope(
         kind=scope["kind"], canonical_target=scope["canonical_target"], digest=scope["sha256"]

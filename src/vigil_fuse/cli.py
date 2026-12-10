@@ -247,9 +247,7 @@ def _assert_active_validation_paths_distinct(
     graph_output: Path,
 ) -> None:
     paths = (source_report, authorization, artifact_output, graph_output)
-    identities = [
-        os.path.normcase(str(path.expanduser().resolve(strict=False))) for path in paths
-    ]
+    identities = [os.path.normcase(str(path.expanduser().resolve(strict=False))) for path in paths]
     if len(set(identities)) != len(identities):
         raise ValueError(
             "Source report, authorization, active artifact, and graph paths must be distinct"
@@ -3358,9 +3356,7 @@ def main(
                 image=args.image,
             )
             import_active_validation(graph, artifact)
-            safe_write_text(
-                artifact_output, json.dumps(artifact, sort_keys=True, indent=2) + "\n"
-            )
+            safe_write_text(artifact_output, json.dumps(artifact, sort_keys=True, indent=2) + "\n")
             safe_write_text(
                 graph_output, json.dumps(graph.to_dict(), sort_keys=True, indent=2) + "\n"
             )
