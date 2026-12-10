@@ -16,6 +16,7 @@ from .. import __version__
 from ..finding_query import filter_review_findings, paginate_findings
 from ..model import Finding, ScanResult
 from ..profiles import PROFILES
+from ..report_semantics import advisory_analysis_summary, incomplete_analyzer_names
 from ..scan_events import ScanEvent, ScanEventSink, ScanEventType, StageStatus
 from ..terminal import _paint, _unicode_available, supports_color
 from ..text_safety import safe_report_text, safe_terminal_text
@@ -359,6 +360,9 @@ def present_scan_result(
     ):
         if coverage[status]:
             _print(f"  {label:<12}{coverage[status]}", file=output_stream)
+    advisory_summary = advisory_analysis_summary(result.analyzers)
+    if advisory_summary:
+        _print(f"  {advisory_summary}", file=output_stream)
     _print(f"\nElapsed    {elapsed:.2f}s", file=output_stream)
     _print(
         "\nFindings are security signals, not confirmed exploits. Use /findings to review them.",
@@ -534,16 +538,15 @@ class Session:
         if not self.result.findings:
             # Check for incomplete analysis before claiming no findings
             # Skipped analyzers are intentional profile omissions, not failures
-            incomplete_analyzers = [
-                a.name for a in self.result.analyzers
-                if a.status in {"failed", "unavailable", "blocked", "timeout"}
-            ]
+            incomplete_analyzers = incomplete_analyzer_names(self.result.analyzers)
             if incomplete_analyzers:
                 _print(
                     f"No findings from completed analyzers. "
                     f"Analysis incomplete: {', '.join(incomplete_analyzers)} did not complete successfully."
                 )
-                _print("This is not a security verdict; run with all analyzers available for full coverage.")
+                _print(
+                    "This is not a security verdict; run with all analyzers available for full coverage."
+                )
             elif not self.result.discovery_complete:
                 _print(
                     "No findings detected in evaluated coverage. "

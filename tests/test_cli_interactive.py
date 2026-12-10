@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from vigil_fuse import cli as cli_module
 from vigil_fuse.cli import main
 from vigil_fuse.cliui import (
     COMMANDS,
@@ -24,6 +25,59 @@ class TTYBuffer(StringIO):
 
 
 class InteractiveTests(unittest.TestCase):
+    def test_interactive_menu_wires_pdf_prompt_to_scan(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            with (
+                patch("vigil_fuse.cli.Path.cwd", return_value=target),
+                patch("builtins.input", return_value="1"),
+                patch("vigil_fuse.cli.main", return_value=0) as dispatch,
+                redirect_stderr(StringIO()),
+            ):
+                exit_code = cli_module._interactive_launch(confirm=False)
+
+        self.assertEqual(0, exit_code)
+        self.assertEqual(["scan", str(target)], dispatch.call_args.args[0])
+        self.assertTrue(dispatch.call_args.kwargs["_prompt_for_pdf"])
+        self.assertTrue(dispatch.call_args.kwargs["_interactive_scan"])
+
+    def test_pdf_prompt_is_optional_and_reports_missing_engine(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "project"
+            target.mkdir()
+            (target / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            output = target / "reports"
+            with (
+                patch("builtins.input", return_value="no") as answer,
+                patch("vigil_fuse.cli.write_pdf_report") as pdf,
+                redirect_stderr(StringIO()),
+            ):
+                exit_code = main(
+                    ["scan", str(target), "--output-dir", str(output), "--format", "json"],
+                    _show_banner=False,
+                    _prompt_for_pdf=True,
+                )
+            self.assertEqual(0, exit_code)
+            answer.assert_called_once_with("Create a PDF report? [y/N] ")
+            pdf.assert_not_called()
+
+            with (
+                patch("builtins.input", return_value="yes"),
+                patch(
+                    "vigil_fuse.cli.write_pdf_report",
+                    return_value=(None, "xelatex and pdflatex are unavailable; LaTeX saved."),
+                ) as pdf,
+                redirect_stderr(StringIO()) as errors,
+            ):
+                exit_code = main(
+                    ["scan", str(target), "--output-dir", str(output), "--format", "json"],
+                    _show_banner=False,
+                    _prompt_for_pdf=True,
+                )
+        self.assertEqual(0, exit_code)
+        pdf.assert_called_once()
+        self.assertIn("xelatex and pdflatex are unavailable", errors.getvalue())
+
     def test_registry_and_completion(self) -> None:
         self.assertEqual(len(COMMANDS), len(REGISTRY))
         self.assertEqual([c.name for c in completions("/do")], ["doctor"])
@@ -156,6 +210,27 @@ class InteractiveTests(unittest.TestCase):
         self.assertIn("Unavailable 1", summary)
         self.assertIn("Skipped     1", summary)
         self.assertIn("Failed      1", summary)
+
+    def test_scan_summary_reports_advisory_not_run_without_zero_vulnerability_claim(self) -> None:
+        from dataclasses import replace
+
+        from vigil_fuse.cliui import present_scan_result
+        from vigil_fuse.model import AnalyzerStatus
+        from vigil_fuse.scanner import scan
+
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "device.py").write_text("pass\n", encoding="utf-8")
+            result = replace(
+                scan(target),
+                analyzers=(AnalyzerStatus("osv-scanner", "skipped", findings=0),),
+            )
+            with redirect_stderr(StringIO()) as output:
+                present_scan_result(result, None)
+
+        summary = output.getvalue()
+        self.assertIn("Advisory analysis: OSV-Scanner NOT RUN", summary)
+        self.assertNotIn("0 vulnerabilities", summary)
 
     def test_dispatch_handles_interrupt_without_traceback(self) -> None:
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()) as errors:
