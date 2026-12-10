@@ -1,268 +1,293 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "5521e42987b78427cbb3a86f29cf846a0a6f2c68a9299ca84472d786f1a306ad",
+  "input_sha256": "da234fcd99061a52631e45321f669c68c804813e5427daef1c0083ff9a321ae8",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
   ],
-  "total_classified_bytes": 31969724,
-  "total_classified_files": 1668,
-  "language_count": 36,
+  "total_classified_bytes": 33136516,
+  "total_classified_files": 1744,
+  "language_count": 39,
   "languages": [
     {
       "name": "JSON",
-      "bytes": 24167882,
-      "files": 688,
-      "percentage": 75.59615466182942,
+      "bytes": 24396067,
+      "files": 701,
+      "percentage": 73.62290893828428,
       "color": "#292929"
     },
     {
       "name": "Python",
-      "bytes": 3329765,
-      "files": 326,
-      "percentage": 10.41536986681524,
+      "bytes": 3934770,
+      "files": 353,
+      "percentage": 11.87442276671452,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "bytes": 1365285,
-      "files": 184,
-      "percentage": 4.270556104894744,
+      "bytes": 1535749,
+      "files": 203,
+      "percentage": 4.6346121601920975,
       "color": "#083fa1"
     },
     {
       "name": "HTML",
-      "bytes": 1070870,
-      "files": 9,
-      "percentage": 3.34963792618291,
+      "bytes": 1203385,
+      "files": 10,
+      "percentage": 3.6315978420905806,
       "color": "#e34c26"
     },
     {
       "name": "Text",
       "bytes": 874201,
       "files": 167,
-      "percentage": 2.7344652709544817,
+      "percentage": 2.6381801876817708,
       "color": "hsl(180, 72%, 64%)"
     },
     {
       "name": "SVG",
-      "bytes": 520773,
-      "files": 69,
-      "percentage": 1.628956821773,
+      "bytes": 520947,
+      "files": 70,
+      "percentage": 1.5721236354479753,
       "color": "#ff9900"
     },
     {
       "name": "CSV",
       "bytes": 173843,
       "files": 23,
-      "percentage": 0.5437738530367043,
+      "percentage": 0.5246266686576223,
       "color": "#237346"
     },
     {
       "name": "JavaScript",
-      "bytes": 116537,
-      "files": 5,
-      "percentage": 0.36452300933220444,
+      "bytes": 122456,
+      "files": 10,
+      "percentage": 0.36955001545726773,
       "color": "#f1e05a"
     },
     {
       "name": "CSS",
-      "bytes": 86794,
-      "files": 3,
-      "percentage": 0.2714881116896724,
+      "bytes": 96430,
+      "files": 4,
+      "percentage": 0.2910082641156361,
       "color": "#663399"
     },
     {
       "name": "YAML",
-      "bytes": 66554,
-      "files": 29,
-      "percentage": 0.20817821261140695,
+      "bytes": 71015,
+      "files": 30,
+      "percentage": 0.21431040004326346,
       "color": "#cb171e"
     },
     {
       "name": "PowerShell",
       "bytes": 43269,
       "files": 3,
-      "percentage": 0.1353436770364361,
+      "percentage": 0.13057800041501044,
       "color": "#012456"
     },
     {
       "name": "Java",
       "bytes": 29786,
       "files": 2,
-      "percentage": 0.09316939989847894,
+      "percentage": 0.0898887499216876,
       "color": "#b07219"
     },
     {
       "name": "TOML",
-      "bytes": 20430,
+      "bytes": 21084,
       "files": 7,
-      "percentage": 0.06390421137198432,
+      "percentage": 0.06362769097390927,
       "color": "#9c4221"
     },
     {
       "name": "Go Checksums",
       "bytes": 16405,
       "files": 1,
-      "percentage": 0.051314174623465623,
+      "percentage": 0.0495073169430365,
       "color": "#00ADD8"
     },
     {
       "name": "Go",
       "bytes": 14259,
       "files": 3,
-      "percentage": 0.04460157366388274,
+      "percentage": 0.04303107785984501,
       "color": "#00ADD8"
+    },
+    {
+      "name": "C++",
+      "bytes": 12444,
+      "files": 2,
+      "percentage": 0.037553736789951005,
+      "color": "#f34b7d"
     },
     {
       "name": "Julia",
       "bytes": 11606,
       "files": 7,
-      "percentage": 0.036303097267902595,
+      "percentage": 0.035024804659608756,
       "color": "#a270ba"
-    },
-    {
-      "name": "C++",
-      "bytes": 11212,
-      "files": 2,
-      "percentage": 0.03507068124829604,
-      "color": "#f34b7d"
     },
     {
       "name": "R",
       "bytes": 10426,
       "files": 5,
-      "percentage": 0.0326121051279642,
+      "percentage": 0.03146377850948482,
       "color": "#198CE7"
     },
     {
       "name": "MATLAB",
       "bytes": 9224,
       "files": 77,
-      "percentage": 0.02885229788033203,
+      "percentage": 0.02783636034639248,
       "color": "#e16737"
     },
     {
       "name": "TeX",
       "bytes": 8502,
       "files": 2,
-      "percentage": 0.026593911164200228,
+      "percentage": 0.025657495193520043,
       "color": "#3D6117"
     },
     {
+      "name": "Lean 4",
+      "bytes": 7085,
+      "files": 2,
+      "percentage": 0.021381245994600034,
+      "color": "hsl(127, 72%, 64%)"
+    },
+    {
       "name": "C",
-      "bytes": 4944,
-      "files": 20,
-      "percentage": 0.015464631474453767,
+      "bytes": 5397,
+      "files": 22,
+      "percentage": 0.01628716790866004,
       "color": "#555555"
     },
     {
       "name": "Rego",
       "bytes": 3852,
       "files": 1,
-      "percentage": 0.012048899765290435,
+      "percentage": 0.011624637907014727,
       "color": "#7d9199"
     },
     {
       "name": "Go Module",
       "bytes": 3167,
       "files": 1,
-      "percentage": 0.009906247548461788,
+      "percentage": 0.009557432048680073,
       "color": "#00ADD8"
     },
     {
       "name": "SystemVerilog",
       "bytes": 2831,
       "files": 13,
-      "percentage": 0.008855253176411532,
+      "percentage": 0.00854344494152614,
       "color": "#DAE1C2"
     },
     {
       "name": "Ruby",
       "bytes": 1479,
       "files": 1,
-      "percentage": 0.004626252012685502,
+      "percentage": 0.004463353962740078,
       "color": "#701516"
+    },
+    {
+      "name": "Shell",
+      "bytes": 1457,
+      "files": 1,
+      "percentage": 0.004396961949771665,
+      "color": "#89e051"
+    },
+    {
+      "name": "XML",
+      "bytes": 1405,
+      "files": 3,
+      "percentage": 0.0042400353736645096,
+      "color": "#0060ac"
     },
     {
       "name": "CMake",
       "bytes": 1326,
       "files": 1,
-      "percentage": 0.00414767421826976,
+      "percentage": 0.004001627690732484,
       "color": "#DA3434"
     },
     {
-      "name": "Shell",
-      "bytes": 1249,
-      "files": 1,
-      "percentage": 0.003906821341341577,
-      "color": "#89e051"
-    },
-    {
-      "name": "XML",
-      "bytes": 992,
-      "files": 2,
-      "percentage": 0.003102935765100756,
-      "color": "#0060ac"
-    },
-    {
       "name": "Dockerfile",
-      "bytes": 776,
-      "files": 3,
-      "percentage": 0.0024272965259255915,
+      "bytes": 840,
+      "files": 4,
+      "percentage": 0.002534967767884831,
       "color": "#384d54"
     },
     {
       "name": "INI",
       "bytes": 428,
       "files": 4,
-      "percentage": 0.0013387666405878262,
+      "percentage": 0.0012916264341127474,
       "color": "#d1dbe0"
     },
     {
       "name": "Git Attributes",
-      "bytes": 321,
+      "bytes": 385,
       "files": 1,
-      "percentage": 0.0010040749804408695,
+      "percentage": 0.0011618602269472143,
       "color": "#F44D27"
+    },
+    {
+      "name": "Ignore List",
+      "bytes": 344,
+      "files": 1,
+      "percentage": 0.0010381296573242643,
+      "color": "#000000"
     },
     {
       "name": "Verilog",
       "bytes": 251,
       "files": 3,
-      "percentage": 0.0007851178195970663,
+      "percentage": 0.0007574725115941579,
       "color": "#DAE1C2"
     },
     {
       "name": "Objective-C",
       "bytes": 212,
       "files": 2,
-      "percentage": 0.0006631274014126616,
+      "percentage": 0.0006397775795137908,
       "color": "#438eff"
     },
     {
-      "name": "Ignore List",
-      "bytes": 187,
+      "name": "HCL",
+      "bytes": 57,
       "files": 1,
-      "percentage": 0.0005849284153970175,
-      "color": "#000000"
+      "percentage": 0.00017201566996361356,
+      "color": "#844FBA"
     },
     {
       "name": "Tcl",
       "bytes": 55,
       "files": 1,
-      "percentage": 0.0001720377692344169,
+      "percentage": 0.00016598003242103063,
       "color": "#e4cc98"
+    },
+    {
+      "name": "Dotenv",
+      "bytes": 46,
+      "files": 1,
+      "percentage": 0.00013881966347940744,
+      "color": "#e5d559"
     },
     {
       "name": "KiCad Layout",
       "bytes": 31,
       "files": 1,
-      "percentage": 9.696674265939862e-05,
+      "percentage": 9.355238191003544e-05,
       "color": "#2f4aab"
     }
   ],
   "unclassified_files": [
+    {
+      "path": "formal/crypto-policy/lean-toolchain",
+      "bytes": 25
+    },
     {
       "path": "src/vigil_fuse/resources/citation.cff",
       "bytes": 660
@@ -533,12 +558,22 @@
       "path": "reports/repository-scans/multi-repository-2026-11-14/publication/scan-results.png",
       "bytes": 31471,
       "mime_type": "image/png"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/binary/synthetic-elf-header.bin",
+      "bytes": 64,
+      "mime_type": "application/octet-stream"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/firmware/synthetic-firmware.img",
+      "bytes": 94,
+      "mime_type": "text/plain"
     }
   ],
   "file_inventory": [
     {
       "path": ".gitattributes",
-      "bytes": 321,
+      "bytes": 385,
       "language": "Git Attributes",
       "classification": "language",
       "generated": false,
@@ -592,7 +627,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 7155,
+      "bytes": 8044,
       "language": "YAML",
       "classification": "language",
       "generated": false,
@@ -645,6 +680,15 @@
       "mime_type": "text/x-yaml"
     },
     {
+      "path": ".github/workflows/formal-crypto-policy.yml",
+      "bytes": 2079,
+      "language": "YAML",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/x-yaml"
+    },
+    {
       "path": ".github/workflows/fuse-action-dogfood.yml",
       "bytes": 1117,
       "language": "YAML",
@@ -673,7 +717,7 @@
     },
     {
       "path": ".github/workflows/language-composition.yml",
-      "bytes": 1655,
+      "bytes": 2352,
       "language": "YAML",
       "classification": "language",
       "generated": false,
@@ -691,7 +735,7 @@
     },
     {
       "path": ".github/workflows/report-pages.yml",
-      "bytes": 2886,
+      "bytes": 3682,
       "language": "YAML",
       "classification": "language",
       "generated": false,
@@ -709,7 +753,7 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 187,
+      "bytes": 344,
       "language": "Ignore List",
       "classification": "language",
       "generated": false,
@@ -718,7 +762,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 8224,
+      "bytes": 10065,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -754,7 +798,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 11517,
+      "bytes": 12731,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1015,7 +1059,7 @@
     },
     {
       "path": "docs/AI_SKILLS_REFERENCE.md",
-      "bytes": 11072,
+      "bytes": 11480,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1050,8 +1094,17 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/UNIVERSAL_SCANNER_CONTRACTS.md",
+      "bytes": 15715,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/architecture.md",
-      "bytes": 24985,
+      "bytes": 29365,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1113,6 +1166,33 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/consolidation/architecture-reconciliation.md",
+      "bytes": 4146,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/consolidation/branch-inventory.json",
+      "bytes": 49864,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "docs/consolidation/branch-inventory.md",
+      "bytes": 8405,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/contributing.md",
       "bytes": 2698,
       "language": "Markdown",
@@ -1123,7 +1203,16 @@
     },
     {
       "path": "docs/cpp-semantic-analysis.md",
-      "bytes": 11211,
+      "bytes": 13927,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/crypto-expansion.md",
+      "bytes": 7839,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1194,8 +1283,35 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/decisions/ADR-0008-evidence-producer-federation.md",
+      "bytes": 4869,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/decisions/ADR-0008-static-vite-site.md",
+      "bytes": 2699,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/decisions/ADR-0009-universal-scanner-contracts.md",
+      "bytes": 4433,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/deep-engine.md",
-      "bytes": 17631,
+      "bytes": 17665,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1231,7 +1347,7 @@
     },
     {
       "path": "docs/diagrams/fuse-trust-boundaries.html",
-      "bytes": 16469,
+      "bytes": 16327,
       "language": "HTML",
       "classification": "language",
       "generated": false,
@@ -1264,6 +1380,33 @@
       "generated": false,
       "vendored": false,
       "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/evidence-producer-federation.md",
+      "bytes": 24566,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/experiments/artifacts/native-clang-cli-2026-12-04/findings.json",
+      "bytes": 17149,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "docs/experiments/artifacts/native-clang-cli-2026-12-04/findings.sarif",
+      "bytes": 10174,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/plain"
     },
     {
       "path": "docs/experiments/binwalk-adapter-e2e-2026-10-31.md",
@@ -1354,6 +1497,24 @@
       "generated": false,
       "vendored": false,
       "mime_type": "application/json"
+    },
+    {
+      "path": "docs/experiments/clang-semantic-cli-integration-2026-12-04.json",
+      "bytes": 8868,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "docs/experiments/clang-semantic-cli-integration-2026-12-04.md",
+      "bytes": 3361,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
     },
     {
       "path": "docs/experiments/clean-source-repeat-2026-10-31.md",
@@ -1600,7 +1761,7 @@
     },
     {
       "path": "docs/finding-schema.md",
-      "bytes": 26972,
+      "bytes": 27398,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1609,7 +1770,7 @@
     },
     {
       "path": "docs/firmware-analysis.md",
-      "bytes": 2100,
+      "bytes": 2419,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1626,8 +1787,26 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/formal-crypto-policy.md",
+      "bytes": 2250,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/generated-artifacts.md",
+      "bytes": 2893,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/ghidra-analysis.md",
-      "bytes": 11010,
+      "bytes": 11306,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1681,7 +1860,7 @@
     },
     {
       "path": "docs/installation.md",
-      "bytes": 4001,
+      "bytes": 4403,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1726,7 +1905,7 @@
     },
     {
       "path": "docs/local-reasoning.md",
-      "bytes": 15389,
+      "bytes": 15661,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1887,8 +2066,35 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/research/anthropic-lattice-research.md",
+      "bytes": 7723,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/research/architecture-and-testing-guidance-2026-11-01.md",
       "bytes": 3497,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/research/crypto-inventory-benchmark-2026-12-05.json",
+      "bytes": 1203,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "docs/research/crypto-project-evaluation.md",
+      "bytes": 23463,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -1969,7 +2175,7 @@
     },
     {
       "path": "docs/roadmap.md",
-      "bytes": 20580,
+      "bytes": 21775,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2041,7 +2247,7 @@
     },
     {
       "path": "docs/software-security-analysis.md",
-      "bytes": 11957,
+      "bytes": 12341,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2085,6 +2291,33 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/superpowers/plans/2026-12-04-evidence-producer-federation.md",
+      "bytes": 15431,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-06-doctor-producer-readiness.md",
+      "bytes": 5091,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-10-fuse-stabilize-validate-federate.md",
+      "bytes": 17882,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/superpowers/specs/2026-12-03-build-applicability-foundation-design.md",
       "bytes": 8118,
       "language": "Markdown",
@@ -2095,7 +2328,7 @@
     },
     {
       "path": "docs/threat-model.md",
-      "bytes": 17067,
+      "bytes": 17486,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2104,7 +2337,7 @@
     },
     {
       "path": "docs/traceability.md",
-      "bytes": 11638,
+      "bytes": 11676,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2113,7 +2346,7 @@
     },
     {
       "path": "docs/usage.md",
-      "bytes": 15861,
+      "bytes": 17092,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2131,7 +2364,7 @@
     },
     {
       "path": "docs/website.md",
-      "bytes": 756,
+      "bytes": 1549,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2148,8 +2381,53 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "formal/crypto-policy/Main.lean",
+      "bytes": 6878,
+      "language": "Lean 4",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "formal/crypto-policy/README.md",
+      "bytes": 1252,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "formal/crypto-policy/lake-manifest.json",
+      "bytes": 153,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "formal/crypto-policy/lakefile.lean",
+      "bytes": 207,
+      "language": "Lean 4",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "formal/crypto-policy/lean-toolchain",
+      "bytes": 25,
+      "language": null,
+      "classification": "unclassified",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/plain"
+    },
+    {
       "path": "fuse.example.toml",
-      "bytes": 1469,
+      "bytes": 2123,
       "language": "TOML",
       "classification": "language",
       "generated": false,
@@ -2194,7 +2472,7 @@
     },
     {
       "path": "native/clang-analyzer/src/main.cpp",
-      "bytes": 11014,
+      "bytes": 12246,
       "language": "C++",
       "classification": "language",
       "generated": false,
@@ -2209,6 +2487,69 @@
       "generated": false,
       "vendored": false,
       "mime_type": "text/plain"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 26903,
+      "language": "JSON",
+      "classification": "language",
+      "generated": true,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "package.json",
+      "bytes": 338,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "pitch/README.md",
+      "bytes": 1350,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "pitch/assets/fuse-mark.svg",
+      "bytes": 174,
+      "language": "SVG",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "image/svg+xml"
+    },
+    {
+      "path": "pitch/deck.js",
+      "bytes": 4033,
+      "language": "JavaScript",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/javascript"
+    },
+    {
+      "path": "pitch/index.html",
+      "bytes": 33913,
+      "language": "HTML",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/html"
+    },
+    {
+      "path": "pitch/styles.css",
+      "bytes": 30619,
+      "language": "CSS",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/css"
     },
     {
       "path": "pyproject.toml",
@@ -10644,6 +10985,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "scripts/benchmark_crypto_inventory.py",
+      "bytes": 2946,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "scripts/benchmark_ghidra_adapter.py",
       "bytes": 9931,
       "language": "Python",
@@ -10714,6 +11064,15 @@
       "generated": false,
       "vendored": false,
       "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/build-site.mjs",
+      "bytes": 1302,
+      "language": "JavaScript",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/javascript"
     },
     {
       "path": "scripts/build_binary_detection_comparison.py",
@@ -11040,8 +11399,26 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "scripts/update-site-csp.mjs",
+      "bytes": 2545,
+      "language": "JavaScript",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/javascript"
+    },
+    {
       "path": "scripts/validate_docs.py",
       "bytes": 5616,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/validate_pitch_deck.py",
+      "bytes": 6243,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11077,7 +11454,7 @@
     },
     {
       "path": "scripts/verify_binwalk_adapter.py",
-      "bytes": 13829,
+      "bytes": 13897,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11086,7 +11463,7 @@
     },
     {
       "path": "scripts/verify_dependency_adapters.py",
-      "bytes": 9685,
+      "bytes": 9718,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11104,7 +11481,7 @@
     },
     {
       "path": "scripts/verify_gitleaks_adapter.py",
-      "bytes": 7957,
+      "bytes": 7990,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11113,7 +11490,7 @@
     },
     {
       "path": "scripts/verify_installed_wheel.py",
-      "bytes": 7407,
+      "bytes": 7508,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11130,8 +11507,8 @@
       "mime_type": "application/x-python"
     },
     {
-      "path": "site/ARCHIVED.md",
-      "bytes": 388,
+      "path": "site/README.md",
+      "bytes": 424,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -11203,7 +11580,7 @@
     },
     {
       "path": "site/data/support-matrix.json",
-      "bytes": 27235,
+      "bytes": 29234,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -11230,7 +11607,7 @@
     },
     {
       "path": "site/diagrams/fuse-scan-flow.html",
-      "bytes": 12679,
+      "bytes": 12535,
       "language": "HTML",
       "classification": "language",
       "generated": false,
@@ -11239,12 +11616,21 @@
     },
     {
       "path": "site/diagrams/fuse-scan.html",
-      "bytes": 841146,
+      "bytes": 948387,
       "language": "HTML",
       "classification": "language",
       "generated": false,
       "vendored": false,
       "mime_type": "text/html"
+    },
+    {
+      "path": "site/diagrams/fuse-scan.workflow.json",
+      "bytes": 6973,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
     },
     {
       "path": "site/fresh-validation/data.json",
@@ -11257,7 +11643,7 @@
     },
     {
       "path": "site/fresh-validation/index.html",
-      "bytes": 10131,
+      "bytes": 9866,
       "language": "HTML",
       "classification": "language",
       "generated": false,
@@ -11310,8 +11696,17 @@
       "mime_type": "text/csv"
     },
     {
+      "path": "site/hero-scene.js",
+      "bytes": 8523,
+      "language": "JavaScript",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/javascript"
+    },
+    {
       "path": "site/index.html",
-      "bytes": 33390,
+      "bytes": 25587,
       "language": "HTML",
       "classification": "language",
       "generated": false,
@@ -11329,7 +11724,7 @@
     },
     {
       "path": "site/regression/index.html",
-      "bytes": 10142,
+      "bytes": 9857,
       "language": "HTML",
       "classification": "language",
       "generated": false,
@@ -11383,7 +11778,7 @@
     },
     {
       "path": "site/script.js",
-      "bytes": 21403,
+      "bytes": 10521,
       "language": "JavaScript",
       "classification": "language",
       "generated": false,
@@ -11392,7 +11787,7 @@
     },
     {
       "path": "site/styles.css",
-      "bytes": 49676,
+      "bytes": 28693,
       "language": "CSS",
       "classification": "language",
       "generated": false,
@@ -11428,7 +11823,7 @@
     },
     {
       "path": "src/vigil_fuse/analyzer_contract.py",
-      "bytes": 6973,
+      "bytes": 6202,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11437,7 +11832,7 @@
     },
     {
       "path": "src/vigil_fuse/analyzer_runtime.py",
-      "bytes": 34585,
+      "bytes": 59239,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11446,7 +11841,7 @@
     },
     {
       "path": "src/vigil_fuse/analyzer_sandbox.py",
-      "bytes": 8631,
+      "bytes": 10969,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11482,7 +11877,7 @@
     },
     {
       "path": "src/vigil_fuse/attribution.py",
-      "bytes": 3103,
+      "bytes": 3045,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11491,7 +11886,7 @@
     },
     {
       "path": "src/vigil_fuse/baseline.py",
-      "bytes": 29422,
+      "bytes": 29687,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11501,6 +11896,15 @@
     {
       "path": "src/vigil_fuse/binary_intelligence.py",
       "bytes": 8253,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/branding.py",
+      "bytes": 2350,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11536,7 +11940,7 @@
     },
     {
       "path": "src/vigil_fuse/clang_analyzer.py",
-      "bytes": 16849,
+      "bytes": 19373,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11545,7 +11949,7 @@
     },
     {
       "path": "src/vigil_fuse/cli.py",
-      "bytes": 125788,
+      "bytes": 174649,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11554,7 +11958,7 @@
     },
     {
       "path": "src/vigil_fuse/cliui/__init__.py",
-      "bytes": 38438,
+      "bytes": 39834,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11572,7 +11976,7 @@
     },
     {
       "path": "src/vigil_fuse/config.py",
-      "bytes": 8820,
+      "bytes": 17210,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11589,8 +11993,26 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "src/vigil_fuse/crypto_cli.py",
+      "bytes": 6244,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/crypto_expansion.py",
+      "bytes": 50044,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "src/vigil_fuse/deep_evidence.py",
-      "bytes": 15989,
+      "bytes": 17801,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11599,7 +12021,7 @@
     },
     {
       "path": "src/vigil_fuse/dependency_analyzers.py",
-      "bytes": 31575,
+      "bytes": 35017,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11634,8 +12056,17 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "src/vigil_fuse/docker_readiness.py",
+      "bytes": 11026,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "src/vigil_fuse/dynamic_evidence.py",
-      "bytes": 16628,
+      "bytes": 16665,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11671,7 +12102,7 @@
     },
     {
       "path": "src/vigil_fuse/evidence_graph.py",
-      "bytes": 20347,
+      "bytes": 29938,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11680,7 +12111,7 @@
     },
     {
       "path": "src/vigil_fuse/execution.py",
-      "bytes": 1614,
+      "bytes": 1934,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11716,7 +12147,7 @@
     },
     {
       "path": "src/vigil_fuse/firmware_analyzer.py",
-      "bytes": 4349,
+      "bytes": 4735,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11761,7 +12192,7 @@
     },
     {
       "path": "src/vigil_fuse/frontier_cli.py",
-      "bytes": 12666,
+      "bytes": 13514,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11770,7 +12201,7 @@
     },
     {
       "path": "src/vigil_fuse/ghidra_analyzer.py",
-      "bytes": 50385,
+      "bytes": 51714,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11824,7 +12255,7 @@
     },
     {
       "path": "src/vigil_fuse/gui/backend.py",
-      "bytes": 6715,
+      "bytes": 6735,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11878,7 +12309,7 @@
     },
     {
       "path": "src/vigil_fuse/history_analyzer.py",
-      "bytes": 14928,
+      "bytes": 15463,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11932,7 +12363,7 @@
     },
     {
       "path": "src/vigil_fuse/model.py",
-      "bytes": 22394,
+      "bytes": 25323,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -11986,7 +12417,16 @@
     },
     {
       "path": "src/vigil_fuse/policy.py",
-      "bytes": 27413,
+      "bytes": 27647,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/producer_federation.py",
+      "bytes": 58775,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12040,7 +12480,7 @@
     },
     {
       "path": "src/vigil_fuse/reasoning/cli.py",
-      "bytes": 6034,
+      "bytes": 6555,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12058,7 +12498,7 @@
     },
     {
       "path": "src/vigil_fuse/reasoning/context.py",
-      "bytes": 20027,
+      "bytes": 20043,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12148,7 +12588,7 @@
     },
     {
       "path": "src/vigil_fuse/report_compatibility.py",
-      "bytes": 1171,
+      "bytes": 1187,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12157,7 +12597,16 @@
     },
     {
       "path": "src/vigil_fuse/report_pdf.py",
-      "bytes": 8552,
+      "bytes": 11287,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/report_semantics.py",
+      "bytes": 1938,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12166,7 +12615,7 @@
     },
     {
       "path": "src/vigil_fuse/reporting.py",
-      "bytes": 36943,
+      "bytes": 41419,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12247,7 +12696,7 @@
     },
     {
       "path": "src/vigil_fuse/rtl_analysis.py",
-      "bytes": 65256,
+      "bytes": 65306,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12553,7 +13002,7 @@
     },
     {
       "path": "src/vigil_fuse/sarif.py",
-      "bytes": 11322,
+      "bytes": 11341,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12562,7 +13011,7 @@
     },
     {
       "path": "src/vigil_fuse/scan_events.py",
-      "bytes": 13404,
+      "bytes": 14625,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12572,6 +13021,24 @@
     {
       "path": "src/vigil_fuse/scanner.py",
       "bytes": 63919,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/scanner_contracts.py",
+      "bytes": 84021,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/scanner_redaction.py",
+      "bytes": 5209,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12626,6 +13093,15 @@
     {
       "path": "src/vigil_fuse/schemas/evidence-graph-1.0.schema.json",
       "bytes": 5379,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "src/vigil_fuse/schemas/evidence-graph-1.1.schema.json",
+      "bytes": 5404,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -12716,6 +13192,15 @@
     {
       "path": "src/vigil_fuse/schemas/fuse-report-1.18.schema.json",
       "bytes": 81181,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "src/vigil_fuse/schemas/fuse-report-1.19.schema.json",
+      "bytes": 96841,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -12832,7 +13317,7 @@
     },
     {
       "path": "src/vigil_fuse/schemas/policy-input-1.0.schema.json",
-      "bytes": 6790,
+      "bytes": 6812,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -12949,7 +13434,7 @@
     },
     {
       "path": "src/vigil_fuse/setup/manager.py",
-      "bytes": 27812,
+      "bytes": 27886,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12985,7 +13470,7 @@
     },
     {
       "path": "src/vigil_fuse/software_codeql.py",
-      "bytes": 14422,
+      "bytes": 14463,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -12994,7 +13479,7 @@
     },
     {
       "path": "src/vigil_fuse/software_container_image.py",
-      "bytes": 13329,
+      "bytes": 13360,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13012,7 +13497,7 @@
     },
     {
       "path": "src/vigil_fuse/software_iac.py",
-      "bytes": 7788,
+      "bytes": 7803,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13021,7 +13506,7 @@
     },
     {
       "path": "src/vigil_fuse/software_secrets.py",
-      "bytes": 8111,
+      "bytes": 8126,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13030,7 +13515,7 @@
     },
     {
       "path": "src/vigil_fuse/software_semgrep.py",
-      "bytes": 9947,
+      "bytes": 11923,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13039,7 +13524,16 @@
     },
     {
       "path": "src/vigil_fuse/software_summary.py",
-      "bytes": 2959,
+      "bytes": 3173,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "src/vigil_fuse/software_trivy_sca.py",
+      "bytes": 21130,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13057,7 +13551,7 @@
     },
     {
       "path": "src/vigil_fuse/support-matrix.json",
-      "bytes": 27235,
+      "bytes": 29234,
       "language": "JSON",
       "classification": "language",
       "generated": false,
@@ -13102,7 +13596,7 @@
     },
     {
       "path": "src/vigil_fuse/terminal.py",
-      "bytes": 13219,
+      "bytes": 12246,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -13156,7 +13650,7 @@
     },
     {
       "path": "tests/fixtures/analyzer-sandbox/Dockerfile",
-      "bytes": 198,
+      "bytes": 238,
       "language": "Dockerfile",
       "classification": "language",
       "generated": false,
@@ -13165,8 +13659,17 @@
     },
     {
       "path": "tests/fixtures/analyzer-sandbox/syft",
-      "bytes": 1249,
+      "bytes": 1457,
       "language": "Shell",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/detection_validation/opentitan_style_test_key.c",
+      "bytes": 280,
+      "language": "C",
       "classification": "language",
       "generated": false,
       "vendored": true,
@@ -14109,6 +14612,96 @@
       "mime_type": "text/plain"
     },
     {
+      "path": "tests/fixtures/producer-federation/.env.example",
+      "bytes": 46,
+      "language": "Dotenv",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/README.md",
+      "bytes": 692,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/binary/synthetic-elf-header.bin",
+      "bytes": 64,
+      "language": null,
+      "classification": "non_language_asset",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/octet-stream"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/config/Dockerfile",
+      "bytes": 24,
+      "language": "Dockerfile",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/config/fixture.tf",
+      "bytes": 57,
+      "language": "HCL",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/firmware/synthetic-firmware.img",
+      "bytes": 94,
+      "language": null,
+      "classification": "non_language_asset",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/hardware/debug-interface.net",
+      "bytes": 413,
+      "language": "XML",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/package.json",
+      "bytes": 133,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/sbom.cdx.json",
+      "bytes": 290,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "tests/fixtures/producer-federation/source/device_control.c",
+      "bytes": 173,
+      "language": "C",
+      "classification": "language",
+      "generated": false,
+      "vendored": true,
+      "mime_type": "text/plain"
+    },
+    {
       "path": "tests/fixtures/reasoning/uart.case.json",
       "bytes": 346,
       "language": "JSON",
@@ -15019,7 +15612,7 @@
     },
     {
       "path": "tests/test_analyzer_sandbox.py",
-      "bytes": 23056,
+      "bytes": 27881,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15028,7 +15621,7 @@
     },
     {
       "path": "tests/test_analyzer_sandbox_docker.py",
-      "bytes": 2279,
+      "bytes": 2768,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15046,7 +15639,7 @@
     },
     {
       "path": "tests/test_analyzers.py",
-      "bytes": 32198,
+      "bytes": 42052,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15109,7 +15702,7 @@
     },
     {
       "path": "tests/test_binwalk_verification.py",
-      "bytes": 7917,
+      "bytes": 7942,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15136,7 +15729,16 @@
     },
     {
       "path": "tests/test_clang_analyzer.py",
-      "bytes": 18382,
+      "bytes": 27766,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_cli_clang_semantic.py",
+      "bytes": 14131,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15154,7 +15756,16 @@
     },
     {
       "path": "tests/test_cli_interactive.py",
-      "bytes": 11265,
+      "bytes": 14646,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_cli_producer_profiles.py",
+      "bytes": 17140,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15182,6 +15793,24 @@
     {
       "path": "tests/test_cross_layer.py",
       "bytes": 7031,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_crypto_expansion.py",
+      "bytes": 6877,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_crypto_formal.py",
+      "bytes": 1444,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15243,6 +15872,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_docker_readiness.py",
+      "bytes": 9303,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_docs_validation.py",
       "bytes": 2142,
       "language": "Python",
@@ -15253,7 +15891,7 @@
     },
     {
       "path": "tests/test_dynamic_evidence.py",
-      "bytes": 7373,
+      "bytes": 7653,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15298,7 +15936,7 @@
     },
     {
       "path": "tests/test_evidence_graph.py",
-      "bytes": 6229,
+      "bytes": 16493,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15342,8 +15980,17 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_federation_scanner_bridge.py",
+      "bytes": 4505,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_finding_query.py",
-      "bytes": 13937,
+      "bytes": 15559,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15388,7 +16035,7 @@
     },
     {
       "path": "tests/test_ghidra_analyzer.py",
-      "bytes": 39207,
+      "bytes": 42041,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15468,6 +16115,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_host_executable_resolution.py",
+      "bytes": 5068,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_human_review_sample.py",
       "bytes": 4295,
       "language": "Python",
@@ -15478,7 +16134,7 @@
     },
     {
       "path": "tests/test_identity_attribution.py",
-      "bytes": 6758,
+      "bytes": 6786,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15639,6 +16295,15 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_pitch_deck.py",
+      "bytes": 276,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_platform_context.py",
       "bytes": 21162,
       "language": "Python",
@@ -15658,7 +16323,25 @@
     },
     {
       "path": "tests/test_policy.py",
-      "bytes": 17194,
+      "bytes": 18406,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_producer_federation.py",
+      "bytes": 27576,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_producer_federation_execution.py",
+      "bytes": 12327,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15703,7 +16386,7 @@
     },
     {
       "path": "tests/test_reasoning_review.py",
-      "bytes": 15213,
+      "bytes": 17367,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15739,7 +16422,7 @@
     },
     {
       "path": "tests/test_report_compatibility.py",
-      "bytes": 6522,
+      "bytes": 6821,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15748,7 +16431,7 @@
     },
     {
       "path": "tests/test_report_pdf.py",
-      "bytes": 4465,
+      "bytes": 10328,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15757,7 +16440,7 @@
     },
     {
       "path": "tests/test_report_schema.py",
-      "bytes": 8265,
+      "bytes": 8316,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15793,7 +16476,7 @@
     },
     {
       "path": "tests/test_repository_scan_dashboard.py",
-      "bytes": 2809,
+      "bytes": 3066,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15811,7 +16494,7 @@
     },
     {
       "path": "tests/test_rtl_analysis.py",
-      "bytes": 8435,
+      "bytes": 9203,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15883,7 +16566,34 @@
     },
     {
       "path": "tests/test_scan_events.py",
-      "bytes": 15603,
+      "bytes": 18077,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_scanner_config.py",
+      "bytes": 4094,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_scanner_contract_integration.py",
+      "bytes": 2339,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_scanner_contracts.py",
+      "bytes": 45436,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15892,7 +16602,7 @@
     },
     {
       "path": "tests/test_scanner_reporting.py",
-      "bytes": 59337,
+      "bytes": 63875,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15910,7 +16620,7 @@
     },
     {
       "path": "tests/test_semantic_flow.py",
-      "bytes": 5608,
+      "bytes": 5645,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15936,8 +16646,17 @@
       "mime_type": "application/x-python"
     },
     {
+      "path": "tests/test_site_build.py",
+      "bytes": 5714,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "tests/test_site_security_headers.py",
-      "bytes": 3682,
+      "bytes": 3700,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15946,7 +16665,7 @@
     },
     {
       "path": "tests/test_software_adapter_boundaries.py",
-      "bytes": 3826,
+      "bytes": 4085,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15955,7 +16674,7 @@
     },
     {
       "path": "tests/test_software_codeql.py",
-      "bytes": 5816,
+      "bytes": 5827,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15964,7 +16683,7 @@
     },
     {
       "path": "tests/test_software_container_image.py",
-      "bytes": 6959,
+      "bytes": 7062,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -15982,7 +16701,7 @@
     },
     {
       "path": "tests/test_software_dependency_inventory.py",
-      "bytes": 7106,
+      "bytes": 8004,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -16027,7 +16746,7 @@
     },
     {
       "path": "tests/test_software_secrets.py",
-      "bytes": 6419,
+      "bytes": 6457,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -16036,7 +16755,16 @@
     },
     {
       "path": "tests/test_software_semgrep.py",
-      "bytes": 3097,
+      "bytes": 6065,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_software_trivy_sca.py",
+      "bytes": 12273,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -16045,7 +16773,7 @@
     },
     {
       "path": "tests/test_support.py",
-      "bytes": 1617,
+      "bytes": 2327,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -16055,6 +16783,15 @@
     {
       "path": "tests/test_svd.py",
       "bytes": 3423,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_syft_producer_artifact.py",
+      "bytes": 1168,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -16117,12 +16854,21 @@
     },
     {
       "path": "vercel.json",
-      "bytes": 2297,
+      "bytes": 2169,
       "language": "JSON",
       "classification": "language",
       "generated": false,
       "vendored": false,
       "mime_type": "application/json"
+    },
+    {
+      "path": "vite.config.mjs",
+      "bytes": 398,
+      "language": "JavaScript",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/javascript"
     }
   ]
 }
