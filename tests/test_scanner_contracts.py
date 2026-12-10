@@ -33,6 +33,7 @@ from vigil_fuse.scanner_contracts import (
     ExecutionPolicy,
     LicenseMetadata,
     NetworkBehavior,
+    TargetScope,
     OfflineEnforcement,
     ResourceLimits,
     capture_process_executions,
@@ -302,16 +303,26 @@ def test_registry_preserves_container_executable_resolution_for_handlers(
 
 
 def test_policy_requires_explicit_authorization_for_active_modes() -> None:
+    scope = TargetScope.from_url("https://lab.example")
     active = _manifest(
         adapter_id="web-probe",
         dangerous_modes=("active_web",),
         required_operations=("subprocess", "active_web", "network"),
         network_behavior=NetworkBehavior.ACTIVE,
+        target_scope_kinds=("url-origin",),
         supports_offline=False,
     )
     safe = ExecutionPolicy.safe()
 
-    assert safe.is_compatible(active, target_identity="repo:sample")[0] is False
+    assert (
+        safe.is_compatible(
+            active,
+            target_identity=scope.identity,
+            target_scope_sha256=scope.digest,
+            target_scope_kind=scope.kind,
+        )[0]
+        is False
+    )
     with pytest.raises(ValueError, match="authorization"):
         ExecutionPolicy(
             profile="authorized-active",
@@ -322,9 +333,11 @@ def test_policy_requires_explicit_authorization_for_active_modes() -> None:
     authorization = ExecutionAuthorization(
         authorization_id="approval-42",
         approved_by="repository-owner",
-        target_identity="repo:sample",
-        target_path_sha256=target_path_sha256(Path("repo/sample")),
+        target_identity=scope.identity,
+        target_path_sha256=None,
         operations=("network", "active_web"),
+        target_scope_sha256=scope.digest,
+        target_scope_kind=scope.kind,
     )
     policy = ExecutionPolicy(
         profile="authorized-active",
@@ -335,16 +348,18 @@ def test_policy_requires_explicit_authorization_for_active_modes() -> None:
     assert (
         policy.is_compatible(
             active,
-            target_identity="repo:sample",
-            target_path_sha256=target_path_sha256(Path("repo/sample")),
+            target_identity=scope.identity,
+            target_scope_sha256=scope.digest,
+            target_scope_kind=scope.kind,
         )[0]
         is True
     )
     assert (
         policy.is_compatible(
             active,
-            target_identity="repo:other",
-            target_path_sha256=target_path_sha256(Path("repo/sample")),
+            target_identity=scope.identity,
+            target_scope_sha256=TargetScope.from_url("https://other.example").digest,
+            target_scope_kind=scope.kind,
         )[0]
         is False
     )

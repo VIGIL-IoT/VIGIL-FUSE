@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import logging
 import os
@@ -135,6 +136,96 @@ class OfflineEnforcement(StrEnum):
     NONE = "none"
     TOOL_FLAG = "tool-flag"
     CONTAINER = "container"
+
+
+@dataclass(frozen=True)
+class TargetScope:
+    """Canonical authorization scope for one explicit resource target."""
+
+    kind: Literal["filesystem", "url-origin", "service-endpoint"]
+    canonical_target: str
+    digest: str
+
+    def __post_init__(self) -> None:
+        if self.kind not in {"filesystem", "url-origin", "service-endpoint"}:
+            raise ValueError("Target scope kind is invalid")
+        if (
+            not isinstance(self.canonical_target, str)
+            or not 1 <= len(self.canonical_target) <= 2048
+        ):
+            raise ValueError("Canonical target scope is invalid")
+        if not re.fullmatch(r"[0-9a-f]{64}", self.digest):
+            raise ValueError("Target scope digest is invalid")
+        expected = hashlib.sha256(
+            f"{self.kind}\0{self.canonical_target}".encode("utf-8")
+        ).hexdigest()
+        if self.digest != expected:
+            raise ValueError("Target scope digest does not match its canonical target")
+
+    @property
+    def identity(self) -> str:
+        return f"scope:{self.digest}"
+
+    @classmethod
+    def from_url(cls, value: str) -> TargetScope:
+        """Build a TLS URL-origin scope, rejecting paths and URL credentials."""
+        if (
+            not isinstance(value, str)
+            or not value
+            or len(value) > 2048
+            or value != value.strip()
+            or any(ord(character) < 32 for character in value)
+        ):
+            raise ValueError("TLS target must be a bounded HTTPS URL")
+        try:
+            parsed = urlsplit(value)
+            host = parsed.hostname
+            parsed_port = parsed.port
+            port = 443 if parsed_port is None else parsed_port
+        except ValueError:
+            raise ValueError("TLS target URL is invalid") from None
+        if (
+            parsed.scheme.casefold() != "https"
+            or not parsed.netloc
+            or parsed.netloc.endswith(":")
+            or host is None
+            or parsed.username is not None
+            or parsed.password is not None
+            or parsed.path not in {"", "/"}
+            or parsed.query
+            or parsed.fragment
+            or not 1 <= port <= 65535
+        ):
+            raise ValueError("TLS target must be an HTTPS origin without credentials or path")
+        if "%" in host:
+            raise ValueError("TLS target host must not use percent encoding")
+        try:
+            address = ipaddress.ip_address(host)
+        except ValueError:
+            try:
+                normalized_host = host.rstrip(".").encode("idna").decode("ascii").casefold()
+            except UnicodeError:
+                raise ValueError("TLS target host is invalid") from None
+            labels = normalized_host.split(".")
+            if (
+                not normalized_host
+                or len(normalized_host) > 253
+                or any(
+                    not label
+                    or len(label) > 63
+                    or not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", label)
+                    for label in labels
+                )
+            ):
+                raise ValueError("TLS target host is invalid") from None
+            canonical_host = normalized_host
+        else:
+            canonical_host = (
+                f"[{address.compressed}]" if address.version == 6 else address.compressed
+            )
+        canonical_target = f"https://{canonical_host}:{port}"
+        digest = hashlib.sha256(f"url-origin\0{canonical_target}".encode("utf-8")).hexdigest()
+        return cls("url-origin", canonical_target, digest)
 
 
 class AdapterExecutionStatus(StrEnum):
@@ -368,6 +459,7 @@ class AdapterManifest:
     required_operations: tuple[str, ...] = ("subprocess",)
     dangerous_modes: tuple[str, ...] = ()
     network_behavior: NetworkBehavior = NetworkBehavior.NONE
+    target_scope_kinds: tuple[str, ...] = ()
     offline_enforcement: OfflineEnforcement = OfflineEnforcement.NONE
     filesystem_behavior: str = "read-only-input"
     process_behavior: str = "bounded-subprocess"
@@ -411,6 +503,14 @@ class AdapterManifest:
         object.__setattr__(self, "supported_platforms", platforms)
         if not isinstance(self.network_behavior, NetworkBehavior):
             raise ValueError("Adapter network behavior is invalid")
+        scope_kinds = tuple(sorted(set(self.target_scope_kinds)))
+        if any(
+            kind not in {"filesystem", "url-origin", "service-endpoint"} for kind in scope_kinds
+        ):
+            raise ValueError("Adapter target scope kind is invalid")
+        if self.network_behavior is NetworkBehavior.ACTIVE and not scope_kinds:
+            raise ValueError("Active network adapters must declare an explicit target scope kind")
+        object.__setattr__(self, "target_scope_kinds", scope_kinds)
         if not isinstance(self.offline_enforcement, OfflineEnforcement):
             raise ValueError("Adapter offline enforcement declaration is invalid")
         if self.supports_offline and self.network_behavior is not NetworkBehavior.NONE:
@@ -485,9 +585,11 @@ class ExecutionAuthorization:
     authorization_id: str
     approved_by: str
     target_identity: str
-    target_path_sha256: str
+    target_path_sha256: str | None
     operations: tuple[str, ...]
     expires_at: str | None = None
+    target_scope_sha256: str | None = None
+    target_scope_kind: str | None = None
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -497,10 +599,25 @@ class ExecutionAuthorization:
         ):
             if not isinstance(value, str) or not 1 <= len(value) <= 256:
                 raise ValueError(f"Authorization {name} is invalid")
-        if not isinstance(self.target_path_sha256, str) or not re.fullmatch(
-            r"[0-9a-f]{64}", self.target_path_sha256
+        if self.target_path_sha256 is not None and (
+            not isinstance(self.target_path_sha256, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", self.target_path_sha256)
         ):
             raise ValueError("Authorization target path digest is invalid")
+        if self.target_scope_sha256 is not None and (
+            not isinstance(self.target_scope_sha256, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", self.target_scope_sha256)
+        ):
+            raise ValueError("Authorization target scope digest is invalid")
+        if (self.target_path_sha256 is None) == (self.target_scope_sha256 is None):
+            raise ValueError("Authorization must bind exactly one filesystem path or target scope")
+        if self.target_scope_sha256 is None:
+            if self.target_scope_kind is not None:
+                raise ValueError(
+                    "Filesystem authorization cannot declare a network target scope kind"
+                )
+        elif self.target_scope_kind not in {"filesystem", "url-origin", "service-endpoint"}:
+            raise ValueError("Authorization target scope kind is required")
         operations = tuple(sorted(set(self.operations)))
         if not operations or any(not _IDENTIFIER.fullmatch(item) for item in operations):
             raise ValueError("Authorization operations are invalid")
@@ -519,12 +636,27 @@ class ExecutionAuthorization:
         target_identity: str,
         target_path_sha256: str | None,
         *,
+        target_scope_sha256: str | None = None,
+        target_scope_kind: str | None = None,
         now: datetime | None = None,
     ) -> bool:
+        scope_matches = (
+            (
+                target_scope_sha256 == self.target_scope_sha256
+                and target_scope_kind == self.target_scope_kind
+                and target_path_sha256 is None
+            )
+            if self.target_scope_sha256 is not None
+            else (
+                target_scope_sha256 is None
+                and target_scope_kind is None
+                and target_path_sha256 == self.target_path_sha256
+            )
+        )
         if (
             operation not in self.operations
             or target_identity != self.target_identity
-            or target_path_sha256 != self.target_path_sha256
+            or not scope_matches
         ):
             return False
         if self.expires_at is None:
@@ -611,13 +743,19 @@ class ExecutionPolicy:
         target_identity: str,
         *,
         target_path_sha256: str | None = None,
+        target_scope_sha256: str | None = None,
+        target_scope_kind: str | None = None,
         authorization_required: bool = False,
     ) -> bool:
         if operation not in self.granted_operations:
             return False
         if operation in _HIGH_RISK_OPERATIONS or authorization_required:
             return self.authorization is not None and self.authorization.permits(
-                operation, target_identity, target_path_sha256
+                operation,
+                target_identity,
+                target_path_sha256,
+                target_scope_sha256=target_scope_sha256,
+                target_scope_kind=target_scope_kind,
             )
         return True
 
@@ -627,6 +765,8 @@ class ExecutionPolicy:
         *,
         target_identity: str,
         target_path_sha256: str | None = None,
+        target_scope_sha256: str | None = None,
+        target_scope_kind: str | None = None,
         network_isolation_available: bool = False,
     ) -> tuple[bool, str | None]:
         if (
@@ -636,9 +776,17 @@ class ExecutionPolicy:
             return False, "Adapter resource class exceeds the configured policy tier."
         for operation in manifest.required_operations:
             if not self.operation_allowed(
-                operation, target_identity, target_path_sha256=target_path_sha256
+                operation,
+                target_identity,
+                target_path_sha256=target_path_sha256,
+                target_scope_sha256=target_scope_sha256,
+                target_scope_kind=target_scope_kind,
             ):
                 return False, f"Execution policy does not grant {operation}."
+        if manifest.network_behavior is NetworkBehavior.ACTIVE and (
+            target_scope_kind not in manifest.target_scope_kinds or target_scope_sha256 is None
+        ):
+            return False, "Active adapter requires an explicitly supplied target scope."
         for mode in manifest.dangerous_modes:
             if mode in {"network", "vulnerability_database_download", "rule_download"}:
                 if self.network_access == "deny" and manifest.supports_offline:
@@ -657,11 +805,17 @@ class ExecutionPolicy:
                 mode,
                 target_identity,
                 target_path_sha256=target_path_sha256,
+                target_scope_sha256=target_scope_sha256,
+                target_scope_kind=target_scope_kind,
                 authorization_required=True,
             ):
                 return False, f"Execution policy blocks {mode}."
         if self.network_access == "allow" and not self.operation_allowed(
-            "network", target_identity, target_path_sha256=target_path_sha256
+            "network",
+            target_identity,
+            target_path_sha256=target_path_sha256,
+            target_scope_sha256=target_scope_sha256,
+            target_scope_kind=target_scope_kind,
         ):
             if manifest.network_behavior is not NetworkBehavior.NONE:
                 return False, "Network access requires explicit target-scoped authorization."
@@ -705,6 +859,7 @@ class AdapterInvocation:
     target_type: str
     target_identity: str
     policy: ExecutionPolicy = ExecutionPolicy()
+    target_scope: TargetScope | None = None
     adapter_settings: Mapping[str, object] = field(default_factory=dict)
     data_provenance: tuple[DataProvenance, ...] = ()
     cancellation_event: threading.Event | None = None
@@ -716,6 +871,11 @@ class AdapterInvocation:
             raise ValueError("Adapter target type is invalid")
         if not isinstance(self.target_identity, str) or not 1 <= len(self.target_identity) <= 512:
             raise ValueError("Adapter target identity is invalid")
+        if self.target_scope is not None:
+            if not isinstance(self.target_scope, TargetScope):
+                raise ValueError("Adapter target scope is invalid")
+            if self.target_identity != self.target_scope.identity:
+                raise ValueError("Adapter identity does not match its target scope")
         if self.cancellation_event is not None and not isinstance(
             self.cancellation_event, threading.Event
         ):
@@ -1028,6 +1188,14 @@ def _setting(settings: object, name: str, default: object = None) -> object:
     return getattr(settings, name, default)
 
 
+def _invocation_scope_values(
+    invocation: AdapterInvocation,
+) -> tuple[str | None, str | None, str | None]:
+    if invocation.target_scope is not None:
+        return None, invocation.target_scope.digest, invocation.target_scope.kind
+    return target_path_sha256(invocation.target), None, None
+
+
 class AdapterRegistry:
     """Thread-safe data-driven registry for adapter manifests and optional handlers."""
 
@@ -1225,10 +1393,13 @@ class AdapterRegistry:
                 AdapterExecutionStatus.UNSUPPORTED,
                 "Adapter is unavailable on this platform.",
             )
+        path_digest, scope_digest, scope_kind = _invocation_scope_values(invocation)
         allowed, reason = invocation.policy.is_compatible(
             manifest,
             target_identity=invocation.target_identity,
-            target_path_sha256=target_path_sha256(invocation.target),
+            target_path_sha256=path_digest,
+            target_scope_sha256=scope_digest,
+            target_scope_kind=scope_kind,
             network_isolation_available=analyzer_network_isolated(manifest.executable.command_name),
         )
         if not allowed:
@@ -1316,7 +1487,9 @@ class AdapterRegistry:
                 allow_sensitive_environment=invocation.policy.operation_allowed(
                     "credential_access",
                     invocation.target_identity,
-                    target_path_sha256=target_path_sha256(invocation.target),
+                    target_path_sha256=path_digest,
+                    target_scope_sha256=scope_digest,
+                    target_scope_kind=scope_kind,
                 ),
                 allow_sensitive_overrides=False,
             ):
@@ -1813,11 +1986,13 @@ def run_safe_process(
     if not _platform_supported(manifest, current_platform()):
         raise PermissionError("Adapter manifest does not support this platform")
     policy = invocation.policy
-    target_digest = target_path_sha256(invocation.target)
+    target_digest, scope_digest, scope_kind = _invocation_scope_values(invocation)
     allowed, reason = policy.is_compatible(
         manifest,
         target_identity=invocation.target_identity,
         target_path_sha256=target_digest,
+        target_scope_sha256=scope_digest,
+        target_scope_kind=scope_kind,
         network_isolation_available=analyzer_network_isolated(manifest.executable.command_name),
     )
     if not allowed:
@@ -1826,6 +2001,8 @@ def run_safe_process(
         "subprocess",
         invocation.target_identity,
         target_path_sha256=target_digest,
+        target_scope_sha256=scope_digest,
+        target_scope_kind=scope_kind,
     ):
         raise PermissionError("Execution policy blocks subprocess launch")
     resolved_executable = resolve_analyzer_executable(
@@ -1871,6 +2048,8 @@ def run_safe_process(
         "credential_access",
         invocation.target_identity,
         target_path_sha256=target_digest,
+        target_scope_sha256=scope_digest,
+        target_scope_kind=scope_kind,
     )
     if has_sensitive_overrides and not credential_authorized:
         raise PermissionError("Sensitive process environment requires credential authorization")
@@ -2102,6 +2281,7 @@ __all__ = (
     "ResourceLimits",
     "ScannerObservation",
     "SecretEvidence",
+    "TargetScope",
     "capture_process_executions",
     "create_secret_evidence",
     "default_scanner_registry",
