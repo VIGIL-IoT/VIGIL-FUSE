@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Added separate `authorize-target` and `validate` commands for inert planning and explicitly authorized TLS protocol observations with a digest-pinned local SSLyze container.
+- Added versioned active-validation artifacts and evidence-graph import that preserve canonical findings and mark cross-layer correlation unresolved.
+- Added support-matrix execution classes and documented active-validation boundaries, output, and unverified live status.
+
 ### Changed
 
 - Normalized CLI status labels to uppercase for consistency (AVAILABLE, UNAVAILABLE, NOT INSTALLED, VERSION UNAVAILABLE, etc.)

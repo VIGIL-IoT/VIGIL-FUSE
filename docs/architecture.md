@@ -240,3 +240,5 @@ FUSE and SPECTRA-32 have complementary roles in the [VIGIL-IoT suite](https://gi
 ## Evidence producer federation
 
 The [producer federation guide](evidence-producer-federation.md) documents the single FUSE-owned producer contract, opt-in profile execution, active and planned adapter capabilities, and validation limits. External analyzers contribute bounded evidence references; FUSE retains coverage, provenance, applicability, graph correlation, and unknown-state interpretation. `scan --plan` does not start tools; normal scans only start selected existing adapters whose prerequisites are available.
+
+TLS endpoint validation is registered separately from the passive scanner registry and is invoked only through `validate`. Its `--plan` mode is inert; execution needs an unexpired authorization bound to one canonical HTTPS origin. The first producer records normalized TLS protocol observations in a sidecar artifact and links that artifact to the source finding with unresolved correlation. See [ADR-0010](decisions/ADR-0010-authorized-active-validation.md) and the [operator guide](active-validation.md).

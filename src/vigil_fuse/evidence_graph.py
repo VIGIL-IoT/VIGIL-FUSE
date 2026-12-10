@@ -366,6 +366,122 @@ def graph_from_report(report: dict[str, Any]) -> EvidenceGraph:
     return graph
 
 
+def import_active_validation(graph: EvidenceGraph, artifact: object) -> EvidenceGraph:
+    """Add a bounded active-validation run without changing its source finding."""
+    from .active_validation import validate_active_validation_artifact
+
+    value = validate_active_validation_artifact(artifact)
+    fingerprint = value["source_finding_fingerprint"]
+    finding_nodes = [
+        node_id
+        for node_id, node in graph.nodes.items()
+        if node["type"] == "Finding" and node["identity"] == fingerprint
+    ]
+    if len(finding_nodes) != 1:
+        raise ValueError("Active validation source finding is not uniquely present in the graph")
+    finding_node = graph.nodes[finding_nodes[0]]
+    finding_attributes = finding_node.get("attributes")
+    finding_record = finding_attributes.get("finding") if isinstance(finding_attributes, dict) else None
+    if not isinstance(finding_record, dict):
+        raise ValueError("Active validation source finding record is missing")
+    if (
+        finding_record.get("id") != value["source_finding_id"]
+        and finding_record.get("fingerprint") != value["source_finding_id"]
+    ):
+        raise ValueError("Active validation source finding id does not match the graph")
+    finding_digest = hashlib.sha256(canonical(finding_record).encode("utf-8")).hexdigest()
+    if finding_digest != value["source_finding_hash"]:
+        raise ValueError("Active validation source finding hash does not match the graph")
+    target_scope = value["target_scope"]
+    run_info = value["run"]
+    producer_info = value["producer"]
+    artifact_digest = hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
+    provenance = identity("active-validation-artifact", artifact_digest)
+    graph.provenance = sorted(set([*graph.provenance, provenance]))
+    run = graph.run(
+        producer_info["id"],
+        run_info["status"],
+        version=producer_info["version"],
+        artifact=artifact_digest,
+    )
+    target = graph.node(
+        "Service",
+        [target_scope["kind"], target_scope["sha256"]],
+        canonical_target=target_scope["canonical_target"],
+        scope_sha256=target_scope["sha256"],
+    )
+    validation_artifact = graph.node(
+        "EvidenceArtifact",
+        ["active-validation", artifact_digest],
+        schema_version=value["schema_version"],
+        sha256=artifact_digest,
+        producer=producer_info["id"],
+    )
+    evidence_refs = [provenance, artifact_digest]
+    limitations = [
+        "Active endpoint observations are separate evidence and do not rewrite canonical findings.",
+        "The relationship between this endpoint and the source finding remains unresolved.",
+    ]
+    graph.edge(
+        finding_nodes[0],
+        validation_artifact,
+        "corresponds_to",
+        producer=run,
+        method="explicit-source-finding-binding",
+        evidence_refs=evidence_refs,
+        assertion="UNKNOWN",
+        limitations=limitations,
+    )
+    target_assertion = (
+        "OBSERVED"
+        if run_info["status"] in {"completed", "partial"} and value["observations"]
+        else "UNKNOWN"
+    )
+    graph.edge(
+        target,
+        validation_artifact,
+        "verified_by",
+        producer=run,
+        method="authorized-target-scope",
+        evidence_refs=evidence_refs,
+        assertion=target_assertion,
+        limitations=limitations,
+    )
+    for observation in value["observations"]:
+        if not isinstance(observation, dict):
+            raise ValueError("Active validation observation must be an object")
+        key = observation.get("protocol")
+        if not isinstance(key, str):
+            raise ValueError("Active validation observation protocol is missing")
+        observation_node = graph.node(
+            "RuntimeObservation",
+            [artifact_digest, observation.get("kind"), key],
+            observation=observation,
+            target_scope_sha256=target_scope["sha256"],
+        )
+        graph.edge(
+            observation_node,
+            validation_artifact,
+            "derived_from",
+            producer=run,
+            method="sslyze-normalized-json",
+            evidence_refs=evidence_refs,
+            assertion="OBSERVED",
+            limitations=limitations,
+        )
+        graph.edge(
+            target,
+            observation_node,
+            "corresponds_to",
+            producer=run,
+            method="sslyze-target-location",
+            evidence_refs=evidence_refs,
+            assertion="OBSERVED",
+            limitations=limitations,
+        )
+    return graph
+
+
 def _import_producer_federation(
     graph: EvidenceGraph,
     value: object,

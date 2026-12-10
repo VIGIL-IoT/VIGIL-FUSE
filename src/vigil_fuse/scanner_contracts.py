@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib
 import ipaddress
 import json
 import logging
@@ -17,7 +18,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from enum import StrEnum
 from pathlib import Path, PurePosixPath, PureWindowsPath
-from typing import Callable, Mapping, Sequence, Literal
+from typing import Callable, Mapping, Sequence, Literal, cast
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .analyzer_runtime import (
@@ -59,10 +60,12 @@ _HIGH_RISK_OPERATIONS = frozenset(
         "rule_download",
         "target_execution",
         "target_write",
+        "tls_endpoint_validation",
         "vulnerability_database_download",
     }
 )
 _MAX_ADAPTER_CONCURRENCY = 32
+ACTIVE_SSLYZE_VERSION = "7.0.1"
 _RESOURCE_CLASS_RANKS = {
     "light": 0,
     "small": 0,
@@ -147,14 +150,18 @@ class TargetScope:
     digest: str
 
     def __post_init__(self) -> None:
-        if self.kind not in {"filesystem", "url-origin", "service-endpoint"}:
+        if not isinstance(self.kind, str) or self.kind not in {
+            "filesystem",
+            "url-origin",
+            "service-endpoint",
+        }:
             raise ValueError("Target scope kind is invalid")
         if (
             not isinstance(self.canonical_target, str)
             or not 1 <= len(self.canonical_target) <= 2048
         ):
             raise ValueError("Canonical target scope is invalid")
-        if not re.fullmatch(r"[0-9a-f]{64}", self.digest):
+        if not isinstance(self.digest, str) or not re.fullmatch(r"[0-9a-f]{64}", self.digest):
             raise ValueError("Target scope digest is invalid")
         expected = hashlib.sha256(
             f"{self.kind}\0{self.canonical_target}".encode("utf-8")
@@ -192,6 +199,8 @@ class TargetScope:
             or parsed.username is not None
             or parsed.password is not None
             or parsed.path not in {"", "/"}
+            or "?" in value
+            or "#" in value
             or parsed.query
             or parsed.fragment
             or not 1 <= port <= 65535
@@ -444,6 +453,16 @@ _PRODUCER_CATALOG: dict[str, ProducerDefinition] = {
         ("native", "import"),
         "Apache-2.0",
         "https://github.com/lief-project/LIEF",
+    ),
+    "sslyze": ProducerDefinition(
+        "sslyze",
+        "SSLyze",
+        ("tls.endpoint-validation",),
+        (),
+        (),
+        ("docker",),
+        "AGPL-3.0-only",
+        "https://github.com/nabla-c0d3/sslyze",
     ),
 }
 
@@ -1799,8 +1818,10 @@ def _license(component: str) -> LicenseMetadata:
     return LicenseMetadata(component=component, status="unverified", redistribution="unknown")
 
 
-def default_scanner_registry() -> AdapterRegistry:
+def default_scanner_registry(*, include_active: bool = False) -> AdapterRegistry:
     """Return the small v1 foundation registry for existing optional adapters."""
+    if type(include_active) is not bool:
+        raise ValueError("Active adapter selection must be boolean")
     registry = AdapterRegistry()
     registry.register(
         AdapterManifest(
@@ -1848,6 +1869,8 @@ def default_scanner_registry() -> AdapterRegistry:
         handler=_handle_gitleaks,
     )
     for definition in _PRODUCER_CATALOG.values():
+        if definition.producer_id == "sslyze":
+            continue
         adapter_id = (
             "gitleaks-history" if definition.producer_id == "gitleaks" else definition.producer_id
         )
@@ -1874,6 +1897,55 @@ def default_scanner_registry() -> AdapterRegistry:
                     replace(existing, producer=definition),
                     handler,
                 )
+    if include_active:
+        definition = _PRODUCER_CATALOG["sslyze"]
+        manifest = AdapterManifest(
+            adapter_id="sslyze",
+            display_name="SSLyze TLS endpoint validator",
+            executable=ExecutableIdentity(
+                "docker", container_image=f"nablac0d3/sslyze:{ACTIVE_SSLYZE_VERSION}"
+            ),
+            capabilities=("tls.endpoint-validation",),
+            supported_targets=("tls_endpoint",),
+            required_operations=("subprocess", "network", "tls_endpoint_validation"),
+            dangerous_modes=("network", "tls_endpoint_validation"),
+            network_behavior=NetworkBehavior.ACTIVE,
+            target_scope_kinds=("url-origin",),
+            offline_enforcement=OfflineEnforcement.NONE,
+            process_behavior="isolated-container",
+            output_formats=("fuse-active-validation/1.0",),
+            default_limits=ResourceLimits(
+                timeout_seconds=180,
+                stdout_limit_bytes=8 * 1024 * 1024,
+                stderr_limit_bytes=64 * 1024,
+            ),
+            resource_class="standard",
+            licenses=(
+                LicenseMetadata(
+                    component="cli",
+                    license_id="AGPL-3.0-only",
+                    status="verified",
+                    redistribution="restricted",
+                    source_url="https://github.com/nabla-c0d3/sslyze",
+                ),
+            ),
+            producer=definition,
+        )
+
+        def handle_sslyze(invocation: AdapterInvocation) -> AdapterResult:
+            handler = cast(
+                Callable[[AdapterInvocation, AdapterManifest], AdapterResult],
+                getattr(
+                    importlib.import_module("vigil_fuse.active_validation"),
+                    "sslyze_adapter_handler",
+                ),
+            )
+            return handler(invocation, manifest)
+
+        registry.register(
+            manifest,
+            handler=handle_sslyze,
+        )
     return registry
 
 

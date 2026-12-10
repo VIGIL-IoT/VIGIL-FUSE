@@ -198,6 +198,10 @@ vigil-fuse scan path/to/firmware.bin \
 
 The result is signature evidence, not proof that a specific device runs the image. FUSE does not extract or execute firmware.
 
+## Authorized active validation
+
+`scan` remains passive. Use `vigil-fuse validate --plan` to preview a selected finding and one exact HTTPS origin without inspecting Docker or contacting the endpoint. Running the active TLS check requires a separate, short-lived authorization artifact and an already local digest-pinned SSLyze image. It records protocol observations and an adjacent evidence graph without changing the source finding. Follow the [authorized active validation guide](active-validation.md) for commands, authorization boundaries, and artifact semantics. Nmap, ZAP, and Nuclei are not currently active producers.
+
 ## Hardware inputs
 
 Repository scans inventory recognizable hardware filenames. The inventory indicates that a design or manufacturing file may be present. FUSE does not parse every schematic or PCB format by default, and file presence does not prove a debug interface is accessible.

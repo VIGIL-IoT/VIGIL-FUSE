@@ -52,6 +52,7 @@ from .build_context import inspect_compilation_database, inspect_platformio
 from .config import ScanConfig, ScannerRuntimeConfig, load_config
 from .scanner_contracts import (
     ExecutionAuthorization,
+    TargetScope,
     execute_legacy_adapter,
     target_path_sha256,
 )
@@ -106,6 +107,18 @@ from .producer_federation import (
     producer_runs_from_analyzers,
     route_profile,
 )
+from .active_validation import (
+    MAX_AUTHORIZATION_BYTES,
+    MAX_SOURCE_REPORT_BYTES,
+    active_validation_plan,
+    create_authorization_document,
+    decode_authorization_document,
+    execute_active_validation,
+    parse_authorization_document,
+    source_finding_binding,
+)
+from .evidence_graph import decode_json as decode_evidence_json
+from .evidence_graph import graph_from_report, import_active_validation
 from .reporting import to_json, to_text
 from .reasoning.cli import add_commands, doctor_status, doctor_text, enrich_scan, run_command
 from .report_pdf import write_pdf_report
@@ -225,6 +238,22 @@ def _safe_print(
 ) -> None:
     rendered = sep.join(safe_terminal_text(str(value)) for value in values)
     print(rendered, end=end, file=file, flush=flush)
+
+
+def _assert_active_validation_paths_distinct(
+    source_report: Path,
+    authorization: Path,
+    artifact_output: Path,
+    graph_output: Path,
+) -> None:
+    paths = (source_report, authorization, artifact_output, graph_output)
+    identities = [
+        os.path.normcase(str(path.expanduser().resolve(strict=False))) for path in paths
+    ]
+    if len(set(identities)) != len(identities):
+        raise ValueError(
+            "Source report, authorization, active artifact, and graph paths must be distinct"
+        )
 
 
 def _optional_analyzer_available(
@@ -640,6 +669,59 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     inspect_parser.add_argument("target", type=Path)
+    authorize_parser = commands.add_parser(
+        "authorize-target",
+        help="create a short-lived authorization for one exact HTTPS origin",
+        description=(
+            "Record an explicit operator authorization for non-exploitative TLS validation "
+            "against one HTTPS origin. This does not verify ownership or contact the target."
+        ),
+    )
+    authorize_parser.add_argument("target", help="exact HTTPS origin, without a path")
+    authorize_parser.add_argument(
+        "--approved-by", required=True, help="operator or team identifier"
+    )
+    authorize_parser.add_argument("--expires-at", help="authorization expiry in ISO-8601 format")
+    authorize_parser.add_argument(
+        "--output", type=Path, required=True, help="write the authorization JSON to this path"
+    )
+    authorize_parser.add_argument(
+        "--confirm-authorization",
+        action="store_true",
+        required=True,
+        help="confirm you are authorized to perform TLS checks against this exact origin",
+    )
+    validate_parser = commands.add_parser(
+        "validate",
+        help="plan or run explicitly authorized TLS endpoint validation",
+        description=(
+            "Create a separate active-validation artifact for an exact target and source finding. "
+            "--plan is inert. Execution requires a matching short-lived authorization file and "
+            "a locally available digest-pinned SSLyze image."
+        ),
+    )
+    validate_parser.add_argument("report", type=Path, help="source FUSE findings.json report")
+    validate_parser.add_argument("--finding", required=True, help="finding id or fingerprint")
+    validate_parser.add_argument("--target", required=True, help="exact HTTPS origin to validate")
+    validate_parser.add_argument(
+        "--profile", choices=("safe-active",), default="safe-active", help="bounded active profile"
+    )
+    validate_parser.add_argument(
+        "--image", required=True, help="official digest-pinned SSLyze image"
+    )
+    validate_parser.add_argument(
+        "--authorization-file", type=Path, help="matching short-lived authorization JSON"
+    )
+    validate_parser.add_argument("--plan", action="store_true", help="show the inert plan only")
+    validate_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path(".fuse-results/active-validation.json"),
+        help="active-validation artifact output path",
+    )
+    validate_parser.add_argument(
+        "--graph-output", type=Path, help="evidence graph output path (defaults beside artifact)"
+    )
     add_commands(commands)
     doctor_parser = commands.add_parser(
         "doctor",
@@ -3214,6 +3296,85 @@ def main(
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "authorize-target":
+        try:
+            authorized_scope = TargetScope.from_url(args.target)
+            document = create_authorization_document(
+                args.target,
+                args.approved_by,
+                expires_at=args.expires_at,
+            )
+            safe_write_text(args.output, json.dumps(document, sort_keys=True, indent=2) + "\n")
+            _safe_print(f"Authorization recorded for {authorized_scope.canonical_target}")
+            _safe_print(f"Authorization file: {args.output}")
+            return 0
+        except (OSError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
+    if args.command == "validate":
+        try:
+            scope = TargetScope.from_url(args.target)
+            report_path = args.report.expanduser()
+            if report_path.is_symlink() or not report_path.is_file():
+                raise ValueError("Source report must be a regular, non-symlink file")
+            if report_path.stat().st_size > MAX_SOURCE_REPORT_BYTES:
+                raise ValueError("Source report exceeds the byte limit")
+            report_bytes = report_path.read_bytes()
+            source_finding_binding(report_bytes, args.finding)
+            if args.plan:
+                _safe_print(
+                    json.dumps(active_validation_plan(scope, args.finding, args.image), indent=2)
+                )
+                return 0
+            report = decode_evidence_json(report_bytes, MAX_SOURCE_REPORT_BYTES)
+            if not isinstance(report, dict):
+                raise ValueError("Source report must be a JSON object")
+            graph = graph_from_report(report)
+            if args.authorization_file is None:
+                raise ValueError(
+                    "Execution requires --authorization-file; use --plan for an inert plan"
+                )
+            authorization_path = args.authorization_file.expanduser()
+            if authorization_path.is_symlink() or not authorization_path.is_file():
+                raise ValueError("Authorization must be a regular, non-symlink file")
+            if authorization_path.stat().st_size > MAX_AUTHORIZATION_BYTES:
+                raise ValueError("Authorization file exceeds the byte limit")
+            document = decode_authorization_document(authorization_path.read_bytes())
+            authorization = parse_authorization_document(document, expected_scope=scope)
+            artifact_output = args.output.expanduser()
+            graph_output = (
+                args.graph_output.expanduser()
+                if args.graph_output is not None
+                else artifact_output.with_name(f"{artifact_output.stem}.graph.json")
+            )
+            _assert_active_validation_paths_distinct(
+                report_path, authorization_path, artifact_output, graph_output
+            )
+            artifact = execute_active_validation(
+                source_report=report_bytes,
+                source_finding_id=args.finding,
+                scope=scope,
+                authorization=authorization,
+                image=args.image,
+            )
+            import_active_validation(graph, artifact)
+            safe_write_text(
+                artifact_output, json.dumps(artifact, sort_keys=True, indent=2) + "\n"
+            )
+            safe_write_text(
+                graph_output, json.dumps(graph.to_dict(), sort_keys=True, indent=2) + "\n"
+            )
+            run_info = artifact.get("run")
+            run_status = (
+                run_info.get("status", "unknown") if isinstance(run_info, dict) else "unknown"
+            )
+            _safe_print(f"Active validation status: {run_status}")
+            _safe_print(f"Artifact: {args.output}")
+            _safe_print(f"Evidence graph: {graph_output}")
+            return 0
+        except (OSError, PermissionError, ValueError, RuntimeError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
     if args.command == "welcome":
         show_banner()
         show_first_run_welcome()
