@@ -5,7 +5,6 @@ import shutil
 import sys
 import textwrap
 
-from . import __version__
 from .branding import (
     ASCII_MARK,
     FOOTER_TEXT,
@@ -15,6 +14,7 @@ from .branding import (
     UNICODE_MARK,
     get_version,
 )
+
 _STOPS = ((220, 38, 38), (251, 113, 133), (167, 139, 250), (96, 165, 250), (55, 48, 255))
 _RESET = "\033[0m"
 
@@ -193,7 +193,8 @@ def show_first_run_welcome() -> None:
 
     lines = [""]
     lines.extend(
-        _paint(line, "#FB7185", color, bold=True) for line in wrap(f"Thank you for getting {PRODUCT_NAME}.")
+        _paint(line, "#FB7185", color, bold=True)
+        for line in wrap(f"Thank you for getting {PRODUCT_NAME}.")
     )
     lines.extend(wrap(f"{PRODUCT_NAME} is the {PRODUCT_FULL_NAME} by VIGIL."))
     lines.extend(
@@ -220,7 +221,9 @@ def show_first_run_welcome() -> None:
             lines.extend(wrap(description, indent="    " if width >= 6 else ""))
 
     lines.append("")
-    lines.extend(_paint(line, "#60A5FA", color, bold=True) for line in wrap(f"Welcome to {PRODUCT_NAME}."))
+    lines.extend(
+        _paint(line, "#60A5FA", color, bold=True) for line in wrap(f"Welcome to {PRODUCT_NAME}.")
+    )
     lines.append("")
     print("\n".join(lines), file=sys.stderr)
 

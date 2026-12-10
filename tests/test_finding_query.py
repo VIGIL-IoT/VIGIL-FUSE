@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from contextlib import redirect_stdout
 import builtins
+from dataclasses import replace
 from io import StringIO
 import os
 from pathlib import Path
@@ -22,6 +23,7 @@ from vigil_fuse.model import (
     ScanResult,
     VexReview,
 )
+from vigil_fuse.report_semantics import incomplete_analyzer_names
 
 
 def make_finding(
@@ -325,8 +327,50 @@ def test_no_result_and_zero_findings_are_conservative_and_do_not_scan() -> None:
     session.result = make_result(())
     with redirect_stdout(StringIO()) as output:
         session.execute("/findings", lambda *a, **k: 99)
-    assert "contains no findings" in output.getvalue()
+    assert "No findings from the enabled rules." in output.getvalue()
     assert "not a security verdict" in output.getvalue()
+
+
+def test_skipped_analyzer_is_not_incomplete_but_partial_analyzer_is() -> None:
+    skipped_session = Session(
+        Path("project"),
+        result=replace(make_result(()), analyzers=(AnalyzerStatus("optional", "skipped"),)),
+    )
+    with redirect_stdout(StringIO()) as output:
+        skipped_session.execute("/findings", lambda *a, **k: 99)
+    assert "No findings from the enabled rules." in output.getvalue()
+    assert "Analysis incomplete" not in output.getvalue()
+
+    partial_session = Session(
+        Path("project"),
+        result=replace(make_result(()), analyzers=(AnalyzerStatus("semgrep", "partial"),)),
+    )
+    with redirect_stdout(StringIO()) as output:
+        partial_session.execute("/findings", lambda *a, **k: 99)
+    assert "No findings from completed analyzers." in output.getvalue()
+    assert "Analysis incomplete: semgrep" in output.getvalue()
+
+
+def test_shared_zero_finding_status_set_flags_every_incomplete_stage() -> None:
+    incomplete_statuses = (
+        "failed",
+        "partial",
+        "unavailable",
+        "incompatible",
+        "blocked",
+        "timeout",
+    )
+    statuses = tuple(
+        AnalyzerStatus(f"stage-{status}", status) for status in incomplete_statuses
+    ) + (
+        AnalyzerStatus("optional", "skipped"),
+        AnalyzerStatus("other-target", "unsupported"),
+        AnalyzerStatus("ok", "completed"),
+    )
+
+    assert incomplete_analyzer_names(statuses) == tuple(
+        f"stage-{status}" for status in incomplete_statuses
+    )
 
 
 def test_narrow_terminal_and_no_color_render_plain_ascii_compatible_rows() -> None:

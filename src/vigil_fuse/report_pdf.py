@@ -4,7 +4,6 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import __version__
 from .analyzer_runtime import resolve_host_executable
 from .branding import (
     ASCII_MARK,
@@ -14,6 +13,11 @@ from .branding import (
     get_version,
 )
 from .model import ScanResult
+from .report_semantics import (
+    advisory_analysis_summary,
+    analyzer_presentation_detail,
+    incomplete_analyzer_names,
+)
 from .text_safety import safe_report_text
 from .path_safety import (
     assert_no_path_aliases,
@@ -42,20 +46,26 @@ _LATEX_ESCAPES = str.maketrans(
 def _latex_text(value: object, *, limit: int = 1600) -> str:
     text = safe_report_text(value, limit=limit) or "Not provided"
     rendered: list[str] = []
+    unbroken_length = 0
     for character in text:
         if ord(character) > 127:
-            rendered.append(r"\texttt{U+" + f"{ord(character):04X}" + "}")
+            escaped = r"\texttt{U+" + f"{ord(character):04X}" + "}"
         else:
-            rendered.append(character.translate(_LATEX_ESCAPES))
-    return "".join(rendered).replace("/", r"/\allowbreak{}")
+            escaped = character.translate(_LATEX_ESCAPES)
+        rendered.append(escaped)
+        if character.isspace():
+            unbroken_length = 0
+            continue
+        unbroken_length += 1
+        if character in "/\\" or unbroken_length >= 32:
+            rendered.append(r"\allowbreak{}")
+            unbroken_length = 0
+    return "".join(rendered)
 
 
 def _get_zero_finding_message(result: ScanResult) -> str:
     """Generate context-aware message for zero findings."""
-    incomplete_analyzers = [
-        a.name for a in result.analyzers
-        if a.status in {"failed", "unavailable", "skipped", "blocked", "timeout"}
-    ]
+    incomplete_analyzers = incomplete_analyzer_names(result.analyzers)
     if incomplete_analyzers:
         return (
             "No findings from completed analyzers. "
@@ -86,6 +96,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         if finding.start_line is not None:
             location += f" : {finding.start_line}"
         findings.append(
+            "\\Needspace{4\\baselineskip}\n"
             "\\subsection*{\\textcolor{signal}{"
             + _latex_text(finding.severity.upper())
             + "} \\textbar{} "
@@ -127,19 +138,25 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         f"Files skipped: {result.files_skipped}",
     ]
     if result.files_filtered:
-        coverage_lines.append(f"Files filtered: {result.files_filtered}")
+        coverage_lines.append(f"Files filtered by path policy: {result.files_filtered}")
     if result.unsupported_file_types:
         unsupported_count = sum(result.unsupported_file_types.values())
-        coverage_lines.append(f"Unsupported file types: {unsupported_count}")
+        coverage_lines.append(f"Files not selected by source profile: {unsupported_count}")
+        coverage_lines.append("Other FUSE inventory lanes may still recognize these file types.")
     coverage_lines.append("Discovery complete: " + ("yes" if result.discovery_complete else "no"))
+    advisory_summary = advisory_analysis_summary(result.analyzers)
+    if advisory_summary:
+        coverage_lines.append(advisory_summary)
     if result.limits_reached:
         coverage_lines.append("Limits reached: " + ", ".join(result.limits_reached))
     coverage = "\\\\\n".join(_latex_text(line) for line in coverage_lines)
     analyzers = []
     for item in result.analyzers:
-        line = f"{item.name}: {item.status}"
-        if item.detail:
-            line += f" ({item.detail})"
+        name = safe_report_text(item.name, limit=128) or "Analyzer"
+        line = f"{name}: {item.status} - {item.status_explanation}"
+        detail = analyzer_presentation_detail(item.detail)
+        if detail:
+            line += f" (detail: {detail})"
         analyzers.append(line)
     analyzer_section = (
         "\\section*{Analysis stages}\n" + "\\\\\n".join(_latex_text(item) for item in analyzers)
@@ -171,7 +188,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         "\n"
         r"\usepackage{mathptmx}"
     )
-    
+
     # Pre-escape branding text for LaTeX
     product_full_name_escaped = _latex_text(PRODUCT_FULL_NAME)
     tagline_escaped = _latex_text(TAGLINE)
@@ -181,6 +198,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
     return rf"""\documentclass[10pt,a4paper]{{article}}
 {font_setup}
 \usepackage{{color}}
+\usepackage{{needspace}}
 \definecolor{{signal}}{{rgb}}{{0.851,0.169,0.129}}
 \definecolor{{frame}}{{rgb}}{{0.376,0.396,0.851}}
 \setlength{{\oddsidemargin}}{{-15.6pt}}

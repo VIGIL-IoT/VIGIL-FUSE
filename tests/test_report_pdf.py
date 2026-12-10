@@ -4,9 +4,10 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from vigil_fuse import __version__
-from vigil_fuse.branding import ASCII_MARK, TAGLINE, FOOTER_TEXT, PRODUCT_FULL_NAME, get_version
+from vigil_fuse.branding import ASCII_MARK, TAGLINE, get_version
+from vigil_fuse.model import AnalyzerStatus
 from vigil_fuse.report_pdf import _render_report, write_pdf_report
+from vigil_fuse.report_semantics import analyzer_presentation_detail
 
 
 class PDFReportTests(unittest.TestCase):
@@ -52,7 +53,7 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("FUSE-FIND-001", report)
         self.assertIn("security-guidance", report)
         self.assertIn(r"\&", report)
-        self.assertIn(r"\textbackslash{}input", report)
+        self.assertIn(r"\textbackslash{}\allowbreak{}input", report)
         self.assertIn(r"\%", report)
         self.assertIn("source byte limit", report)
         self.assertIn(r"\setmainfont{Times New Roman}", report)
@@ -70,15 +71,43 @@ class PDFReportTests(unittest.TestCase):
         """Test zero-finding message when analyzers are incomplete."""
         result = self._result()
         result.findings = ()
-        # Add an incomplete analyzer
-        from types import SimpleNamespace
-        result.analyzers = (
-            SimpleNamespace(name="test-analyzer", status="failed", detail=None),
-        )
+        result.analyzers = (AnalyzerStatus("test-analyzer", "failed"),)
         report = _render_report(result)
         self.assertIn("No findings from completed analyzers", report)
         self.assertIn("Analysis incomplete", report)
         self.assertIn("test-analyzer", report)
+
+    def test_zero_findings_treats_skipped_as_omission_and_partial_as_incomplete(self) -> None:
+        result = self._result()
+        result.findings = ()
+        result.discovery_complete = True
+        result.limits_reached = ()
+        result.analyzers = (AnalyzerStatus("optional", "skipped"),)
+        skipped_report = _render_report(result)
+        self.assertIn("No findings detected in evaluated coverage", skipped_report)
+        self.assertNotIn("Analysis incomplete", skipped_report)
+
+        result.analyzers = (AnalyzerStatus("semgrep", "partial"),)
+        partial_report = _render_report(result)
+        self.assertIn("Analysis incomplete", partial_report)
+        self.assertIn("semgrep", partial_report)
+
+    def test_advisory_summary_distinguishes_not_run_from_completed_zero(self) -> None:
+        result = self._result()
+        result.findings = ()
+        result.discovery_complete = True
+        result.limits_reached = ()
+        result.analyzers = (AnalyzerStatus("osv-scanner", "skipped", findings=0),)
+        skipped_report = _render_report(result)
+        self.assertIn("Advisory analysis: OSV-Scanner NOT RUN", skipped_report)
+        self.assertNotIn("0 vulnerabilities", skipped_report)
+
+        result.analyzers = (AnalyzerStatus("osv-scanner", "completed", findings=0),)
+        completed_report = _render_report(result)
+        self.assertIn(
+            "Advisory analysis: OSV-Scanner completed; 0 advisories observed in evaluated coverage",
+            completed_report,
+        )
 
     def test_zero_finding_message_with_incomplete_discovery(self) -> None:
         """Test zero-finding message when discovery is incomplete."""
@@ -94,12 +123,47 @@ class PDFReportTests(unittest.TestCase):
         """Test analyzer status includes detail field when available."""
         result = self._result()
         result.analyzers = (
-            SimpleNamespace(name="test-analyzer", status="failed", detail="required executable not detected"),
+            AnalyzerStatus("test-analyzer", "failed", detail="required executable not detected"),
         )
         report = _render_report(result)
         self.assertIn("test-analyzer", report)
         self.assertIn("failed", report)
+        self.assertIn("Analyzer returned unusable output or crashed", report)
         self.assertIn("required executable not detected", report)
+
+    def test_analyzer_detail_is_bounded_in_pdf_presentation(self) -> None:
+        result = self._result()
+        detail = "diagnostic-" * 60
+        result.analyzers = (AnalyzerStatus("test-analyzer", "failed", detail=detail),)
+
+        report = _render_report(result)
+
+        self.assertIn("Analyzer returned unusable output or crashed", report)
+        bounded_detail = analyzer_presentation_detail(detail)
+        self.assertEqual(480, len(bounded_detail or ""))
+        self.assertTrue((bounded_detail or "").endswith("…"))
+        self.assertLess(report.count("diagnostic-"), 44)
+        self.assertIn(r"\texttt{U+2026}", report)
+
+    def test_pdf_explains_source_profile_file_counts_and_breaks_long_content(self) -> None:
+        result = self._result()
+        result.unsupported_file_types = {".md": 3}
+        result.files_filtered = 2
+        finding = result.findings[0]
+        canonical_path = "C:\\" + "nested-directory_" * 18 + "firmware-image.bin"
+        finding.file = canonical_path
+        finding.title = "long-title-" * 20
+
+        report = _render_report(result)
+
+        self.assertIn("Files not selected by source profile: 3", report)
+        self.assertNotIn("Unsupported file types: 3", report)
+        self.assertIn("Files filtered by path policy: 2", report)
+        self.assertIn("Other FUSE inventory lanes may still recognize these file types", report)
+        self.assertIn(r"\usepackage{needspace}", report)
+        self.assertIn(r"\Needspace{4\baselineskip}", report)
+        self.assertIn(r"\allowbreak{}", report)
+        self.assertEqual(canonical_path, finding.file)
 
     def test_writer_prefers_xelatex_for_times_new_roman_pdf(self) -> None:
         def compile_xelatex(arguments: list[str], **options: object) -> SimpleNamespace:
@@ -146,7 +210,7 @@ class PDFReportTests(unittest.TestCase):
     def test_pdf_uses_shared_branding_constants(self) -> None:
         """Verify PDF report header uses shared branding from branding module."""
         report = _render_report(self._result())
-        
+
         # Check that all branding text from the shared module is present
         # Note: These are LaTeX-escaped in the output
         self.assertIn("Firmware", report)
@@ -158,7 +222,7 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("help", report)
         self.assertIn("begin", report)
         self.assertIn(f"v{get_version()}", report)
-        
+
         # Check ASCII artwork is used
         for line in ASCII_MARK:
             self.assertIn(line.replace(" ", r"\ "), report)

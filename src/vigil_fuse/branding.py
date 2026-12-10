@@ -43,7 +43,7 @@ def get_version() -> str:
 
 def get_branding_text() -> dict[str, str]:
     """Return all branding text as a dictionary.
-    
+
     Returns:
         A dict with keys: product_name, product_full_name, organization,
         tagline, footer_text, version.
