@@ -78,6 +78,10 @@ The optional [desktop GUI](docs/desktop-gui.md) provides local plans, findings, 
 
 The machine-readable [support matrix](src/vigil_fuse/support-matrix.json) labels each capability as detected, basic, supported, partial, experimental, planned, or unsupported. Optional tool absence is reported as stage coverage, not a core scanner failure. See [limitations](docs/limitations.md) and the layer-specific guides linked from the [documentation index](docs/usage.md).
 
+## Evidence stages and authority
+
+FUSE separates its native electronics and embedded analysis from passive external producers, optional AI-assisted assessment, and explicitly authorized active validation. A finding can have high confidence that a pattern was detected while its applicability is unknown and its validation status is `not-validated`. AI review writes a separate, non-authoritative artifact and cannot edit canonical findings. Normal `scan` commands stay passive; the narrow `crypto tls` handshake requires an explicit authorized target. See the [architecture](docs/architecture.md) and [local review boundaries](docs/local-reasoning.md).
+
 ## Historical NVIDIA regression
 
 The migration record preserves a deterministic scan of `NVIDIA/edk2-nvidia` at commit `cb638768ec174bb2041f87569409c53e4af4292e` (`uefi-202609.1`): 1,223 files selected and scanned, none skipped, discovery complete, and one `FUSE001` review candidate with medium severity, high confidence, unknown applicability, and no validation. It is not a confirmed NVIDIA vulnerability, and the rules were not tuned to reproduce it. See the [full migration record](docs/standalone-fuse-final-migration.md).

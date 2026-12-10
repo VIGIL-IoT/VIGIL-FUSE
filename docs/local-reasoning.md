@@ -1,10 +1,13 @@
-# Optional local reasoning over deterministic FUSE evidence
+# Optional AI-assisted security assessment of FUSE evidence
 
-FUSE establishes findings and evidence. One optional local Ollama model explains a
-completed finding at a time. The default model is `qwen3.5:4b`. This layer does not
-discover vulnerabilities, change severity, confidence, applicability, coverage or
-policy, confirm unknowns, execute commands, apply patches or use tools. If the
-model disappears, deterministic FUSE scans continue to work.
+FUSE establishes detection candidates and evidence. One optional local Ollama model
+reviews a completed finding at a time using the fixed, read-only evidence protocol.
+The assessment can describe whether the supplied evidence supports the detection,
+what remains unknown about security impact, and which evidence is missing. It writes
+a separate review artifact. It does not perform active validation, discover
+vulnerabilities, change severity, scanner confidence, applicability, validation
+status, coverage or policy, confirm unknowns, execute commands, or apply patches.
+Deterministic FUSE scans continue to work without a model.
 
 ## Manual prerequisites
 
@@ -199,7 +202,7 @@ and rendering live under `src/vigil_fuse/reasoning/`. Preserve that ordering and
 the existing scan exit checks when integrating a parallel CLI branch.
 Secret-candidate reasoning contexts withhold finding text, source paths, related settings and policy details before model calls. The deterministic finding and report remain authoritative.
 
-## Optional read-only repository review
+## Optional AI-assisted assessment with read-only repository context
 
 The separate `reason --repository` mode lets a configured provider review one exact canonical finding and request additional context through fixed, read-only operations:
 

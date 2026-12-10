@@ -54,6 +54,21 @@ sequenceDiagram
 
 The deployment model is a local command-line process. There is no FUSE server or required cloud service. Optional analyzers are separate executables invoked only when selected. Physical devices, firmware flashing, and network probing are outside the analysis path.
 
+## Evidence stages and authority
+
+FUSE keeps four evidence stages distinct:
+
+1. **Native FUSE core** owns electronics and embedded analysis, including RTL, firmware, hardware files, build context, device configuration, and cross-layer relationships. Its rules report security-relevant candidates with their evidence and coverage.
+2. **Passive external producers** add optional software and supply-chain evidence, such as source, dependency, IaC, binary, and history analysis. These tools contribute observations to FUSE reporting; they do not replace the native hardware and firmware analysis or prove that an observation affects a shipped product.
+3. **AI-assisted security assessment** is optional and non-authoritative. It uses the existing bounded review protocol and writes a separate artifact. It may assess how the supplied evidence bears on a detection and its security interpretation, but it cannot change canonical findings, severity, scanner confidence, applicability, validation status, or coverage.
+4. **Authorized active validation** is a separate, explicitly scoped interaction with a user-supplied target. Ordinary `scan` remains passive and never probes a URL or device discovered in repository content. The existing `crypto tls` command is a narrow opt-in, certificate-verified handshake; the broader finding-linked validation workflow remains under development. See [cryptographic inventory and TLS observations](crypto-expansion.md).
+
+Finding fields answer different questions. Severity describes potential impact; confidence describes the strength of evidence for the detection; applicability asks whether the condition applies to the shipped product; validation status records independent checks. A high-confidence detection can therefore have unknown applicability and remain not validated. A review disposition such as `LIKELY_FALSE_POSITIVE` is contextual evidence, not a suppression and not a mutation of the canonical finding.
+
+The OpenTitan evaluation is a semantic reference, not a claim that any particular candidate is exploitable. The synthetic [detection-versus-validation fixture](../tests/fixtures/detection_validation/opentitan_style_test_key.c) is not OpenTitan source and contains no usable key. It verifies that a private-key boundary marker can remain a raw FUSE002 detection while product applicability and vulnerability interpretation remain unresolved.
+
+Keep evaluation metrics separate as well: detection coverage and precision measure raw observations; security-validation coverage and precision measure adjudication of candidate applicability; active-validation coverage and outcome rates measure explicitly authorized checks. Track false escalations, false dismissals, and abstentions separately. Keep AI review metrics separate from deterministic scanner metrics, and do not collapse these stages into one accuracy score.
+
 The repository also contains a static product website. It is a presentation layer, not a scan service. Vite bundles the site and its local Three.js scene into static files for Vercel. The README and `docs/` remain the canonical technical references; the site must match their current package, schema, capability, and limitation claims:
 
 ```mermaid

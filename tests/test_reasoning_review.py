@@ -170,6 +170,64 @@ def test_mocked_evidence_request_loop_keeps_canonical_report_immutable(tmp_path:
     assert saved["authority"]["canonical_findings_modified"] is False
 
 
+def test_opentitan_style_fake_key_review_keeps_detection_and_validation_separate(
+    tmp_path: Path,
+) -> None:
+    fixture = (
+        Path(__file__).parents[1]
+        / "tests"
+        / "fixtures"
+        / "detection_validation"
+        / "opentitan_style_test_key.c"
+    )
+    repository = tmp_path / "repository"
+    raw, report = scanned_report(
+        repository,
+        "opentitan/device_config.c",
+        fixture.read_text(encoding="utf-8"),
+    )
+    canonical_findings = json.loads(raw)["findings"]
+    finding = next(item for item in canonical_findings if item["rule_id"] == "FUSE002")
+    assert finding["confidence"] == "high"
+    assert finding["applicability"] == "unknown"
+    assert finding["validation_status"] == "not-validated"
+
+    def digest(value: object) -> str:
+        normalized = json.dumps(
+            value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+        )
+        return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+    canonical_findings_sha256 = digest(canonical_findings)
+    canonical_finding_sha256 = digest(finding)
+    provider = MockReasoningProvider(
+        [
+            response(
+                disposition="LIKELY_FALSE_POSITIVE",
+                vulnerability_interpretation_supported="NOT_SUPPORTED",
+                missing_evidence=["No production deployment evidence is available."],
+            )
+        ]
+    )
+
+    artifact = review_report(
+        raw,
+        repository,
+        provider,
+        finding_id=finding["id"],
+    )
+
+    reviewed = artifact["findings"][0]
+    assert reviewed["review"]["disposition"] == "LIKELY_FALSE_POSITIVE"
+    assert reviewed["review"]["detection_supported"] == "SUPPORTED"
+    assert reviewed["review"]["vulnerability_interpretation_supported"] == "NOT_SUPPORTED"
+    assert reviewed["canonical_finding_sha256"] == canonical_finding_sha256
+    assert artifact["canonical_findings_sha256"] == canonical_findings_sha256
+    assert artifact["authority"]["canonical_findings_modified"] is False
+    assert report["findings"] == canonical_findings
+    assert json.loads(raw)["findings"] == canonical_findings
+
+
 def test_unsupported_request_is_returned_as_data_and_round_limit_is_partial(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
