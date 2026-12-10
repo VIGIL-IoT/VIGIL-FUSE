@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -10,6 +11,11 @@ from scripts import build_repository_scan_dashboard as dashboard
 
 
 class RepositoryScanDashboardTests(unittest.TestCase):
+    def test_site_support_matrix_matches_canonical_fuse_matrix(self) -> None:
+        generated = json.loads(dashboard.SITE_SUPPORT_MATRIX_PATH.read_text(encoding="utf-8"))
+
+        self.assertEqual(dashboard.build_support_matrix(), generated)
+
     def test_normalize_report_accepts_current_schema_115(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

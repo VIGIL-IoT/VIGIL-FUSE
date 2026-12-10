@@ -11,6 +11,20 @@
   },
   "capabilities": [
     {
+      "id": "crypto.exposure",
+      "input": "Selected source files, dependency metadata and explicitly authorized TLS endpoints",
+      "profile": null,
+      "label": "experimental",
+      "scope": "Opt-in classical and post-quantum algorithm inventory, CycloneDX CBOM and SARIF, one verified TLS handshake, and optional digest-pinned OQS evidence.",
+      "limitations": [
+        "Lexical presence does not establish algorithm use, build inclusion, runtime reachability or exploitability",
+        "PQC inventory does not prove quantum vulnerability or establish migration urgency",
+        "TLS requires explicit authorization; a single handshake does not assess full server configuration",
+        "OQS binary availability, adapter qualification and live validation are separate facts",
+        "The finite Lean classification policy does not prove implementations secure"
+      ]
+    },
+    {
       "id": "source.clang-semantic",
       "input": "Explicit compile_commands.json with passive arguments arrays",
       "profile": "generic",
@@ -525,6 +539,19 @@
       ]
     },
     {
+      "id": "producer.federation",
+      "input": "Explicit producer profile and validated analyzer evidence",
+      "profile": null,
+      "label": "experimental",
+      "scope": "FUSE-owned bounded producer routes, normalized finding references, coverage, sandbox metadata, provenance, and evidence-graph integration.",
+      "limitations": [
+        "scan --plan records route metadata without execution; a normal opt-in profile scan invokes only selected supported adapters",
+        "Existing explicit analyzer options control execution; unavailable, unsupported, failed, and partial results remain unknown or incomplete",
+        "Joern and EMBA live FUSE runners are not implemented; Trivy filesystem SCA requires a supplied local read-only cache and has no live validation",
+        "Controlled live validation through the producer envelope and representative routing evaluation remain pending"
+      ]
+    },
+    {
       "id": "software.native",
       "input": "Software projects",
       "profile": null,
@@ -564,9 +591,10 @@
       "input": "Software projects",
       "profile": null,
       "label": "partial",
-      "scope": "Optional Syft CycloneDX inventory, supplied CycloneDX or SPDX 2.x JSON, Trivy local-image inventory, and OSV advisory matching; reports component presence separately from advisory matches.",
+      "scope": "Optional Syft CycloneDX inventory, supplied CycloneDX or SPDX 2.x JSON, Trivy local-image and filesystem SCA inventory, and OSV advisory matching; reports component presence separately from advisory matches.",
       "limitations": [
         "Requires explicit analyzer options and installed tools",
+        "Trivy filesystem SCA requires an explicit prepopulated local cache in the Docker sandbox; database freshness and live SCA output are unverified",
         "Inventory presence and advisory matches do not prove reachability",
         "Component report is capped at 10000 entries"
       ]
