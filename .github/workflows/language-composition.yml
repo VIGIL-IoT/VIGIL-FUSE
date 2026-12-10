@@ -10,6 +10,14 @@ on:
         required: false
         default: main
         type: string
+      mode:
+        description: Check committed assets or generate assets for the selected ref
+        required: false
+        default: check
+        type: choice
+        options:
+          - check
+          - generate
 
 permissions: {}
 
@@ -19,7 +27,7 @@ concurrency:
 
 jobs:
   generate:
-    name: Classify current main
+    name: Classify selected ref
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -27,6 +35,7 @@ jobs:
     env:
       FUSE_LINGUIST_IMAGE: ghcr.io/github-linguist/linguist@sha256:cfe77ac6fe1d7d46c2e705922f53ddb8260f2bbe37ccceb8d9ef13ddce151fb6
       FUSE_LANGUAGE_REF: ${{ inputs.source_ref || 'main' }}
+      FUSE_LANGUAGE_MODE: ${{ inputs.mode || 'check' }}
     steps:
       - name: Check out selected ref
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,12 +53,13 @@ jobs:
         run: docker pull "$FUSE_LINGUIST_IMAGE"
       - name: Test inventory and Linguist file classification
         run: python -m pytest -q tests/test_language_composition.py
-      - name: Verify committed SVG and JSON match main
-        run: >-
-          python scripts/generate_language_composition.py
-          --repo "$GITHUB_WORKSPACE"
-          --ref "$FUSE_LANGUAGE_REF"
-          --check
+      - name: Check or generate SVG and JSON
+        run: |
+          if [ "$FUSE_LANGUAGE_MODE" = "generate" ]; then
+            python scripts/generate_language_composition.py --repo "$GITHUB_WORKSPACE" --ref "$FUSE_LANGUAGE_REF"
+          else
+            python scripts/generate_language_composition.py --repo "$GITHUB_WORKSPACE" --ref "$FUSE_LANGUAGE_REF" --check
+          fi
       - name: Upload generated assets
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
