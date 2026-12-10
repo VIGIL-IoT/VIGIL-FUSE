@@ -248,7 +248,9 @@ class SandboxCommandTests(unittest.TestCase):
             target = root / "scan"
             reports = target / ".fuse-results"
             reports.mkdir(parents=True)
-            sbom = reports / "components.cdx.json"
+            sbom_mount = root / "osv-input"
+            sbom_mount.mkdir()
+            sbom = sbom_mount / "components.cdx.json"
             sbom.write_text('{"bomFormat":"CycloneDX"}', encoding="utf-8")
             sandbox = AnalyzerSandbox(
                 runtime="docker",
@@ -260,16 +262,18 @@ class SandboxCommandTests(unittest.TestCase):
                 analyzer="osv-scanner",
                 command=["osv-scanner", "scan", "source", "--format", "json", "-L", str(sbom)],
                 container_name="vigil-fuse-analyzer-test",
-                extra_readonly_mounts=(sbom,),
+                extra_readonly_mounts=(sbom_mount,),
             )
-            resolved_sbom = sbom.resolve()
-            resolved_reports = reports.resolve()
+            resolved_sbom_mount = sbom_mount.resolve()
+            resolved_target = target.resolve()
 
         joined = "\n".join(command)
-        self.assertIn("/fuse/readonly-0", command)
-        readonly_sbom_mount = f"source={resolved_sbom},target=/fuse/readonly-0,readonly"
+        self.assertIn("/fuse/readonly-0/components.cdx.json", command)
+        readonly_sbom_mount = f"source={resolved_sbom_mount},target=/fuse/readonly-0,readonly"
         self.assertIn(readonly_sbom_mount, joined)
-        self.assertNotIn(str(resolved_reports), joined.replace(readonly_sbom_mount, ""))
+        self.assertNotIn(str(resolved_target), joined)
+        self.assertIn("--entrypoint\nosv-scanner", joined)
+        self.assertIn("--pull=never", command)
         self.assertNotIn("/fuse/output", joined)
 
 
@@ -374,6 +378,27 @@ class SandboxRuntimeValidationTests(unittest.TestCase):
             output.mkdir()
             sbom = output / "components.cdx.json"
             sbom.write_text('{"bomFormat":"CycloneDX"}', encoding="utf-8")
+            captured_mounts: list[Path] = []
+
+            def run_osv(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+                readonly_mounts = kwargs["readonly_mounts"]
+                self.assertEqual(1, len(readonly_mounts))
+                mount_directory = readonly_mounts[0]
+                captured_mounts.append(mount_directory)
+                self.assertTrue(mount_directory.is_dir())
+                self.assertEqual([sbom.name], [path.name for path in mount_directory.iterdir()])
+                self.assertEqual(
+                    sbom.read_text(encoding="utf-8"),
+                    (mount_directory / sbom.name).read_text(encoding="utf-8"),
+                )
+                self.assertEqual(
+                    str(mount_directory / sbom.name),
+                    command[command.index("-L") + 1],
+                )
+                return subprocess.CompletedProcess(
+                    ["osv-scanner"], 0, stdout='{"results":[]}', stderr=""
+                )
+
             with (
                 patch(
                     "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
@@ -385,18 +410,50 @@ class SandboxRuntimeValidationTests(unittest.TestCase):
                 patch("vigil_fuse.dependency_analyzers.analyzer_sandbox_active", return_value=True),
                 patch(
                     "vigil_fuse.dependency_analyzers._run",
-                    return_value=subprocess.CompletedProcess(
-                        ["osv-scanner"], 0, stdout='{"results":[]}', stderr=""
-                    ),
+                    side_effect=run_osv,
                 ) as run,
             ):
                 result = scan_vulnerabilities(target, output, sbom_path=sbom)
                 self.assertEqual("completed", result.status.status)
-                self.assertEqual((sbom,), run.call_args.kwargs["readonly_mounts"])
+                self.assertEqual((captured_mounts[0],), run.call_args.kwargs["readonly_mounts"])
+                self.assertTrue(captured_mounts[0].name.startswith("vigil-fuse-osv-input-"))
+                self.assertFalse(captured_mounts[0].exists())
                 self.assertEqual(
                     '{"results":[]}\n',
                     (output / "osv-results.json").read_text(encoding="utf-8"),
                 )
+
+    def test_osv_preserves_filename_when_the_sbom_is_the_scan_target(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            sbom = root / "components.cdx.json"
+            sbom.write_text('{"bomFormat":"CycloneDX"}', encoding="utf-8")
+            output = root / "reports"
+            captured_mounts: list[Path] = []
+
+            def run_osv(command: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+                mount_directory = kwargs["readonly_mounts"][0]
+                captured_mounts.append(mount_directory)
+                self.assertEqual([sbom.name], [path.name for path in mount_directory.iterdir()])
+                self.assertEqual(str(mount_directory / sbom.name), command[command.index("-L") + 1])
+                return subprocess.CompletedProcess(
+                    ["osv-scanner"], 0, stdout='{"results":[]}', stderr=""
+                )
+
+            with (
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
+                    return_value="osv-scanner",
+                ),
+                patch("vigil_fuse.dependency_analyzers._tool_version", return_value="test"),
+                patch("vigil_fuse.dependency_analyzers.analyzer_sandbox_active", return_value=True),
+                patch("vigil_fuse.dependency_analyzers._run", side_effect=run_osv) as run,
+            ):
+                result = scan_vulnerabilities(sbom, output, sbom_path=sbom)
+
+        self.assertEqual("completed", result.status.status)
+        self.assertEqual((captured_mounts[0],), run.call_args.kwargs["readonly_mounts"])
+        self.assertFalse(captured_mounts[0].exists())
 
     def test_osv_network_opt_in_rejects_offline_modes(self) -> None:
         for offline_option in ("--offline-vulnerabilities", "--no-network"):

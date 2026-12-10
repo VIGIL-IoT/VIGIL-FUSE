@@ -161,6 +161,20 @@ class RTLAnalysisTests(unittest.TestCase):
         self.assertEqual("partial", status.status if status else None)
         self.assertEqual(1, status.parse_coverage.not_processed_files if status else None)
 
+    def test_structural_fallback_does_not_claim_complete_parse_coverage(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "unit.sv").write_text(
+                "module unit(input logic clk); endmodule\n", encoding="utf-8"
+            )
+            with patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None):
+                result = scan(root, profile="rtl")
+
+        status = next(item for item in result.analyzers if item.name == "rtl-security-analysis")
+        self.assertEqual("partial", status.status)
+        self.assertIsNotNone(status.parse_coverage)
+        self.assertEqual(1, status.parse_coverage.partially_parsed_files)
+
     def test_doctor_reports_builtin_backend_when_verible_is_missing(self) -> None:
         with (
             patch(

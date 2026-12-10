@@ -37,6 +37,7 @@ from vigil_fuse.scanner_contracts import (
     ResourceLimits,
     capture_process_executions,
     default_scanner_registry,
+    execute_legacy_adapter,
     execution_policy_from_settings,
     run_safe_process,
     scanner_observation_from_finding,
@@ -1232,3 +1233,39 @@ def test_safe_process_runner_reports_bounded_output_truncation(
     assert metadata.truncated is True
     assert metadata.byte_count <= 128
     assert metadata.sha256 is not None
+
+
+def test_legacy_adapter_failure_reports_bounded_safe_diagnostics(tmp_path: Path) -> None:
+    target = tmp_path / "target"
+    target.mkdir()
+    synthetic_private_path = "C:" + "\\Users\\" + "private\\repo"
+    raw_stderr = f"api_key=sk_fixture_secret {synthetic_private_path}"
+
+    def handler() -> AdapterResult:
+        _run(
+            [sys.executable, "-c", f"import sys; sys.stderr.write({raw_stderr!r})"],
+            timeout=5,
+        )
+        return AdapterResult(
+            AnalyzerStatus("syft", "failed", version="fixture-1.2", detail="Invalid output.")
+        )
+
+    result = execute_legacy_adapter(
+        "syft",
+        target=target,
+        output_dir=tmp_path / "reports",
+        handler=handler,
+    )
+
+    detail = result.status.detail or ""
+    assert result.status.status == "failed"
+    assert "tool version: fixture-1.2" in detail
+    assert "execution mode: host process" in detail
+    assert "network policy: deny" in detail
+    assert "timeout=180s" in detail
+    assert "stderr summary:" in detail
+    assert "raw output omitted" in detail
+    assert "api_key" not in detail
+    assert "sk_fixture_secret" not in detail
+    synthetic_private_prefix = "C:" + "\\Users\\" + "private"
+    assert synthetic_private_prefix not in detail

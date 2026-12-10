@@ -178,6 +178,7 @@ def map_argument(
     argument: str,
     *,
     sandbox: AnalyzerSandbox,
+    analyzer: str,
     extra_readonly_mounts: Sequence[Path] = (),
 ) -> str:
     """Translate mounted host paths to fixed container paths, rejecting escapes."""
@@ -201,7 +202,8 @@ def map_argument(
     roots: list[tuple[Path, str]] = [
         (root, f"/fuse/readonly-{index}") for index, root in enumerate(extra_readonly_mounts)
     ]
-    if sandbox.target is not None:
+    mount_target = not (analyzer == "osv-scanner" and extra_readonly_mounts)
+    if sandbox.target is not None and mount_target:
         roots.append((sandbox.target, "/fuse/input"))
     for root, destination in roots:
         mapped = _container_path(path, root, destination)
@@ -228,6 +230,7 @@ def build_create_command(
     if not command or Path(command[0]).stem.casefold() != analyzer:
         raise ValueError(f"Sandbox command does not match configured analyzer {analyzer}")
 
+    mount_target = not (analyzer == "osv-scanner" and extra_readonly_mounts)
     policy = ContainerPolicy(memory_mb=1024, temporary_mb=64)
     result = [
         sandbox.runtime,
@@ -253,7 +256,7 @@ def build_create_command(
     ]
     if analyzer == "syft":
         result.extend(("--env", "SYFT_CHECK_FOR_APP_UPDATE=false"))
-    if sandbox.target is not None:
+    if sandbox.target is not None and mount_target:
         result.extend(
             (
                 "--mount",
@@ -267,7 +270,7 @@ def build_create_command(
                 _mount_argument(root, f"/fuse/readonly-{index}", readonly=True),
             )
         )
-    report_mask = report_mask_destination(sandbox)
+    report_mask = report_mask_destination(sandbox) if mount_target else None
     if report_mask is not None:
         result.extend(
             (
@@ -277,11 +280,16 @@ def build_create_command(
         )
 
     working_directory = "/tmp"
-    if sandbox.target is not None and sandbox.target.is_dir():
+    if sandbox.target is not None and sandbox.target.is_dir() and mount_target:
         working_directory = "/fuse/input"
     result.extend(("--workdir", working_directory, "--entrypoint", command[0], image))
     result.extend(
-        map_argument(argument, sandbox=sandbox, extra_readonly_mounts=extra_readonly_mounts)
+        map_argument(
+            argument,
+            sandbox=sandbox,
+            analyzer=analyzer,
+            extra_readonly_mounts=extra_readonly_mounts,
+        )
         for argument in command[1:]
     )
     return result

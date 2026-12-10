@@ -1707,7 +1707,11 @@ def default_scanner_registry() -> AdapterRegistry:
 def _handle_syft(invocation: AdapterInvocation) -> AdapterResult:
     from .dependency_analyzers import generate_sbom
 
-    return generate_sbom(invocation.target, invocation.output_dir)
+    return generate_sbom(
+        invocation.target,
+        invocation.output_dir,
+        timeout_seconds=invocation.policy.resource_limits.timeout_seconds,
+    )
 
 
 def _handle_osv(invocation: AdapterInvocation) -> AdapterResult:
@@ -1725,7 +1729,11 @@ def _handle_osv(invocation: AdapterInvocation) -> AdapterResult:
 def _handle_gitleaks(invocation: AdapterInvocation) -> AdapterResult:
     from .history_analyzer import scan_git_history
 
-    return scan_git_history(invocation.target, invocation.output_dir)
+    return scan_git_history(
+        invocation.target,
+        invocation.output_dir,
+        timeout_seconds=invocation.policy.resource_limits.timeout_seconds,
+    )
 
 
 def execution_policy_from_settings(
@@ -1960,7 +1968,23 @@ def execute_legacy_adapter(
     )
     execution = registry.execute(canonical_id, invocation, discover_executable=False)
     if execution.normalized_result is not None:
-        return execution.normalized_result
+        normalized = execution.normalized_result
+        if normalized.status.status in {"failed", "timeout", "blocked"} or (
+            normalized.status.status == "partial" and execution.command_metadata
+        ):
+            normalized = replace(
+                normalized,
+                status=replace(
+                    normalized.status,
+                    detail=_legacy_execution_diagnostic_detail(
+                        normalized.status.detail,
+                        execution,
+                        invocation,
+                        tool_version=normalized.status.version,
+                    ),
+                ),
+            )
+        return normalized
     statuses: dict[
         AdapterExecutionStatus,
         Literal[
@@ -1987,7 +2011,58 @@ def execute_legacy_adapter(
     }
     status = statuses[execution.status]
     detail = "; ".join((*execution.errors, *execution.warnings, *execution.coverage))
+    if status in {"partial", "failed", "timeout", "blocked"}:
+        detail = _legacy_execution_diagnostic_detail(
+            detail,
+            execution,
+            invocation,
+            tool_version=execution.provenance.tool_version if execution.provenance else None,
+        )
     return AdapterResult(AnalyzerStatus(adapter_id, status, detail=detail or None))
+
+
+def _legacy_execution_diagnostic_detail(
+    detail: str | None,
+    execution: AdapterExecutionResult,
+    invocation: AdapterInvocation,
+    *,
+    tool_version: str | None,
+) -> str:
+    """Append bounded execution facts without retaining raw external output."""
+    limits = invocation.policy.resource_limits
+    stderr_bytes = sum(item.byte_count for item in execution.stderr_metadata)
+    stderr_truncated = any(item.truncated for item in execution.stderr_metadata)
+    process_statuses = {item.status for item in execution.command_metadata}
+    if execution.status is AdapterExecutionStatus.TIMEOUT or "timeout" in process_statuses:
+        resource_limit = f"timeout ({limits.timeout_seconds}s)"
+        remediation = "Increase this adapter's timeout within its safe bound or choose a narrower explicit scope."
+    elif "output_limit" in process_statuses:
+        resource_limit = "bounded subprocess output cap"
+        remediation = "Reduce the selected input scope or adjust the configured output cap within its safe bound."
+    elif execution.status is AdapterExecutionStatus.CANCELLED or "cancelled" in process_statuses:
+        resource_limit = "cancelled by the operator"
+        remediation = "Rerun only if cancellation was unintended."
+    else:
+        resource_limit = "none reported"
+        remediation = "Check the tool version and verify that the input format is supported."
+    stderr_summary = (
+        f"{stderr_bytes} captured bytes"
+        + (", truncated at the configured cap" if stderr_truncated else "")
+        + "; raw output omitted"
+        if stderr_bytes
+        else "no stderr captured"
+    )
+    mode = "Docker sandbox" if analyzer_sandbox_active() else "host process"
+    parts = [detail.strip()] if isinstance(detail, str) and detail.strip() else []
+    parts.append(
+        "Execution diagnostics: "
+        f"tool version: {tool_version or 'unavailable'}; execution mode: {mode}; "
+        f"network policy: {invocation.policy.network_access}; "
+        f"limits: timeout={limits.timeout_seconds}s, stdout={limits.stdout_limit_bytes} bytes, "
+        f"stderr={limits.stderr_limit_bytes} bytes; resource limit hit: {resource_limit}; "
+        f"stderr summary: {stderr_summary}; remediation: {remediation}"
+    )
+    return redact_sensitive_text(" ".join(parts), max_chars=1024)
 
 
 def deterministic_execution_order(

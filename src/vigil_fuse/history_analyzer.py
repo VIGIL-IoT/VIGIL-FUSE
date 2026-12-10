@@ -153,8 +153,18 @@ def _gitleaks_findings(document: object, target: Path, version: str | None) -> t
     return tuple(findings)
 
 
-def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
+def scan_git_history(
+    target: Path, output_dir: Path, *, timeout_seconds: int = ANALYZER_TIMEOUT_SECONDS
+) -> AdapterResult:
     """Optionally scan commits reachable from HEAD without persisting secret values."""
+    if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 3600:
+        return AdapterResult(
+            AnalyzerStatus(
+                "gitleaks-history",
+                "failed",
+                detail="Gitleaks timeout must be between 1 and 3600 seconds.",
+            )
+        )
     try:
         assert_no_path_aliases(target)
     except (OSError, ValueError):
@@ -282,7 +292,7 @@ def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
                 "--report-path=-",
                 "--exit-code=0",
                 "--timeout",
-                str(ANALYZER_TIMEOUT_SECONDS),
+                str(timeout_seconds),
                 "--no-banner",
                 "--no-color",
                 "--log-level=fatal",
@@ -293,7 +303,7 @@ def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
             ]
             completed = _run(
                 command,
-                timeout=ANALYZER_TIMEOUT_SECONDS + 5,
+                timeout=timeout_seconds,
                 cwd=selected_target,
                 readonly_mounts=(temporary_dir,),
             )
@@ -301,9 +311,9 @@ def scan_git_history(target: Path, output_dir: Path) -> AdapterResult:
         return AdapterResult(
             AnalyzerStatus(
                 "gitleaks-history",
-                "failed",
+                "timeout",
                 version=version,
-                detail="Timed out after 180 seconds; no raw report was saved.",
+                detail=f"Gitleaks exceeded its {timeout_seconds}-second wall-time limit; no raw report was saved.",
             )
         )
     except OSError as error:

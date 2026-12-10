@@ -95,6 +95,52 @@ class TrivyFilesystemScaTests(unittest.TestCase):
         self.assertEqual(parsed.findings, ())
         self.assertEqual(parsed.components, ())
 
+    def test_valid_filesystem_report_without_results_is_an_empty_advisory_result(self) -> None:
+        with TemporaryDirectory() as temporary:
+            report = json.dumps(
+                {
+                    "SchemaVersion": 2,
+                    "CreatedAt": "2026-12-10T12:00:00Z",
+                    "ArtifactName": "/fuse/input",
+                    "ArtifactType": "filesystem",
+                    "Metadata": {"ImageConfig": {}},
+                }
+            )
+            parsed = parse_trivy_sca_report(
+                report, Path(temporary), input_sha256="a" * 64, version="0.69.0"
+            )
+
+        self.assertFalse(parsed.inventory_complete)
+        self.assertTrue(parsed.advisory_complete)
+        self.assertEqual(parsed.findings, ())
+        self.assertEqual(parsed.components, ())
+
+    def test_report_without_results_still_requires_valid_trivy_identity(self) -> None:
+        with TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            malformed_reports = (
+                {"SchemaVersion": 2, "ArtifactType": "filesystem"},
+                {
+                    "SchemaVersion": 2,
+                    "ArtifactName": "/fuse/input",
+                    "ArtifactType": "filesystem",
+                    "Metadata": [],
+                },
+                {
+                    "SchemaVersion": "2",
+                    "ArtifactName": "/fuse/input",
+                    "ArtifactType": "filesystem",
+                },
+            )
+            for document in malformed_reports:
+                with (
+                    self.subTest(document=document),
+                    self.assertRaisesRegex(ValueError, "Invalid Trivy"),
+                ):
+                    parse_trivy_sca_report(
+                        json.dumps(document), target, input_sha256="a" * 64, version=None
+                    )
+
     def test_inventory_without_matches_does_not_claim_complete_advisory_coverage(self) -> None:
         with TemporaryDirectory() as temporary:
             target = Path(temporary)

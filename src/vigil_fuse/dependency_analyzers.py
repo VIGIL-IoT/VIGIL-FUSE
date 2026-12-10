@@ -4,8 +4,11 @@ import errno
 import hashlib
 import json
 import math
+import os
 import re
+import stat
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any, Literal
 
@@ -23,12 +26,23 @@ from .analyzer_runtime import (
     resolve_analyzer_executable,
 )
 from .model import AnalyzerStatus, Finding, SoftwareComponent
-from .path_safety import assert_no_path_aliases, ensure_safe_directory, safe_write_text
+from .path_safety import (
+    assert_no_path_aliases,
+    ensure_safe_directory,
+    safe_write_bytes,
+    safe_write_text,
+)
 from .product_context import dependency_component
 
 
-def generate_sbom(target: Path, output_dir: Path) -> AdapterResult:
+def generate_sbom(target: Path, output_dir: Path, *, timeout_seconds: int = 180) -> AdapterResult:
     """Generate a local CycloneDX inventory with Syft; never resolve image names."""
+    if type(timeout_seconds) is not int or not 1 <= timeout_seconds <= 3600:
+        return AdapterResult(
+            AnalyzerStatus(
+                "syft", "failed", detail="Syft timeout must be between 1 and 3600 seconds."
+            )
+        )
     executable = resolve_analyzer_executable("syft", target=target)
     if executable is None:
         return AdapterResult(
@@ -61,10 +75,15 @@ def generate_sbom(target: Path, output_dir: Path) -> AdapterResult:
         command.extend(["--exclude", f"./{exclude_pattern}"])
     command.extend(["--output", "cyclonedx-json"])
     try:
-        completed = _run(command, output_limit_bytes=MAX_SBOM_BYTES)
+        completed = _run(command, timeout=timeout_seconds, output_limit_bytes=MAX_SBOM_BYTES)
     except subprocess.TimeoutExpired:
         return AdapterResult(
-            AnalyzerStatus("syft", "failed", version=version, detail="Timed out after 180 seconds.")
+            AnalyzerStatus(
+                "syft",
+                "timeout",
+                version=version,
+                detail=f"Syft exceeded its {timeout_seconds}-second wall-time limit.",
+            )
         )
     except OSError as error:
         return AdapterResult(
@@ -737,20 +756,18 @@ def scan_vulnerabilities(
         command.extend(["-L", str(target.resolve())])
 
     try:
-        readonly_mounts = (
-            (inventory_path,)
-            if analyzer_sandbox_active()
-            and inventory_path is not None
-            and inventory_path.resolve() != target.resolve()
-            else ()
-        )
-        completed = (
-            _run(command, readonly_mounts=readonly_mounts) if readonly_mounts else _run(command)
-        )
+        if analyzer_sandbox_active() and inventory_path is not None:
+            with tempfile.TemporaryDirectory(prefix="vigil-fuse-osv-input-") as temporary:
+                mount_directory = ensure_safe_directory(Path(temporary))
+                mounted_input = _copy_bounded_osv_input(inventory_path, mount_directory)
+                command[command.index("-L") + 1] = str(mounted_input)
+                completed = _run(command, readonly_mounts=(mount_directory,))
+        else:
+            completed = _run(command)
     except subprocess.TimeoutExpired:
         return AdapterResult(
             AnalyzerStatus(
-                "osv-scanner", "failed", version=version, detail="Timed out after 180 seconds."
+                "osv-scanner", "timeout", version=version, detail="Timed out after 180 seconds."
             )
         )
     except OSError as error:
@@ -759,7 +776,16 @@ def scan_vulnerabilities(
                 "osv-scanner",
                 "failed",
                 version=version,
-                detail=f"Could not start OSV-Scanner ({type(error).__name__}).",
+                detail=f"Could not prepare the OSV input or start OSV-Scanner ({type(error).__name__}).",
+            )
+        )
+    except ValueError as error:
+        return AdapterResult(
+            AnalyzerStatus(
+                "osv-scanner",
+                "failed",
+                version=version,
+                detail=f"Could not prepare the OSV input or start OSV-Scanner ({type(error).__name__}).",
             )
         )
     except AnalyzerOutputLimitError:
@@ -846,3 +872,37 @@ def scan_vulnerabilities(
         findings=findings,
         artifacts=(artifact,),
     )
+
+
+def _copy_bounded_osv_input(source: Path, mount_directory: Path) -> Path:
+    """Copy one stable, bounded SBOM into a directory containing no other inputs."""
+    source_path = assert_no_path_aliases(source)
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(source_path, flags)
+    try:
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_SBOM_BYTES:
+            raise OSError(errno.EFBIG, "OSV SBOM must be a regular file within the size limit")
+        with os.fdopen(descriptor, "rb", closefd=False) as stream:
+            content = stream.read(MAX_SBOM_BYTES + 1)
+        after = os.fstat(descriptor)
+        path_after = os.stat(source_path, follow_symlinks=False)
+        assert_no_path_aliases(source_path)
+        identity_before = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+        identity_after = (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+        identity_path = (
+            path_after.st_dev,
+            path_after.st_ino,
+            path_after.st_size,
+            path_after.st_mtime_ns,
+        )
+        if len(content) > MAX_SBOM_BYTES or len(content) != before.st_size:
+            raise OSError(errno.EFBIG, "OSV SBOM changed or exceeded the size limit")
+        if identity_before != identity_after or identity_before != identity_path:
+            raise OSError(errno.EBUSY, "OSV SBOM changed while it was copied")
+    finally:
+        os.close(descriptor)
+
+    destination = mount_directory / source_path.name
+    safe_write_bytes(destination, content)
+    return destination

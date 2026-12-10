@@ -244,19 +244,38 @@ def parse_trivy_sca_report(
         object_pairs_hook=_unique_object,
         parse_constant=lambda _: (_ for _ in ()).throw(ValueError("invalid number")),
     )
-    results = document.get("Results") if isinstance(document, dict) else None
     if (
         not isinstance(document, dict)
         or type(document.get("SchemaVersion")) is not int
         or document.get("SchemaVersion") != 2
         or document.get("ArtifactType") != "filesystem"
-        or not isinstance(results, list)
-        or len(results) > _MAX_RESULTS
     ):
         raise ValueError("Invalid Trivy filesystem SCA document")
 
+    results_missing = "Results" not in document
+    if results_missing:
+        artifact_name = document.get("ArtifactName")
+        metadata = document.get("Metadata")
+        created_at = document.get("CreatedAt")
+        if (
+            not isinstance(artifact_name, str)
+            or not artifact_name.strip()
+            or len(artifact_name) > 4096
+            or ("Metadata" in document and not isinstance(metadata, dict))
+            or ("CreatedAt" in document and not isinstance(created_at, str))
+        ):
+            raise ValueError("Invalid Trivy filesystem SCA document")
+        results: list[Any] = []
+    else:
+        raw_results = document.get("Results")
+        if not isinstance(raw_results, list):
+            raise ValueError("Invalid Trivy filesystem SCA document")
+        results = raw_results
+    if len(results) > _MAX_RESULTS:
+        raise ValueError("Invalid Trivy filesystem SCA document")
+
     inventory_complete = bool(results)
-    advisory_complete = bool(results)
+    advisory_complete = results_missing or bool(results)
     packages_seen = 0
     findings_seen = 0
     components: dict[tuple[str, str, str, str], SoftwareComponent] = {}

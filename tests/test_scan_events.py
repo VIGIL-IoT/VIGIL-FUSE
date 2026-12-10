@@ -12,6 +12,9 @@ from unittest.mock import patch
 
 from vigil_fuse.cli import main
 from vigil_fuse.cliui import TerminalProgressSink
+from vigil_fuse.analyzers import AdapterResult
+from vigil_fuse.analyzer_runtime import _run
+from vigil_fuse.model import AnalyzerStatus
 from vigil_fuse.profiles import get_profile
 from vigil_fuse.scan_events import (
     CompositeScanEventSink,
@@ -79,6 +82,58 @@ class ScanEventTests(unittest.TestCase):
         self.assertTrue(tracker.active is False)
         completed = sink.events[-1]
         self.assertEqual(tracker.elapsed_seconds, completed.elapsed_seconds)
+
+    def test_heartbeat_reports_running_process_without_claiming_percentage(self) -> None:
+        sink = RecordingScanEventSink()
+        tracker = ScanEventTracker(sink)
+        tracker.start_scan("sample-project", "balanced")
+        tracker.plan_stage("syft", "Dependency inventory", analyzer="syft")
+        tracker.start_stage("syft", "Dependency inventory")
+        tracker.heartbeat("syft", elapsed_seconds=30.0, timeout_seconds=240)
+
+        heartbeat = sink.events[-1]
+        self.assertEqual(ScanEventType.STAGE_PROGRESS, heartbeat.type)
+        self.assertEqual(StageStatus.RUNNING, heartbeat.status)
+        self.assertIsNone(heartbeat.completed_units)
+        self.assertIsNone(heartbeat.total_units)
+        self.assertEqual(30.0, heartbeat.elapsed_seconds)
+        self.assertIn("still running", heartbeat.message or "")
+        self.assertIn("240s", heartbeat.message or "")
+
+    def test_cli_surfaces_external_analyzer_process_heartbeats(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "project"
+            target.mkdir()
+            (target / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            output = root / "reports"
+            progress = StringIO()
+
+            def run_syft(*_: object, **__: object) -> AdapterResult:
+                _run([os.sys.executable, "-c", "import time; time.sleep(0.08)"], timeout=1)
+                return AdapterResult(AnalyzerStatus("syft", "completed"))
+
+            with (
+                patch("vigil_fuse.analyzer_runtime.PROCESS_HEARTBEAT_INTERVAL_SECONDS", 0.01),
+                patch("vigil_fuse.cli.generate_sbom", side_effect=run_syft),
+                redirect_stdout(StringIO()),
+                redirect_stderr(progress),
+            ):
+                main(
+                    [
+                        "scan",
+                        str(target),
+                        "--profile",
+                        "generic",
+                        "--sbom",
+                        "--output-dir",
+                        str(output),
+                    ]
+                )
+
+        progress_text = progress.getvalue().casefold()
+        self.assertIn("process still running", progress_text)
+        self.assertIn("timeout limit 1s", progress_text)
 
     def test_distinct_terminal_states_and_invalid_transitions(self) -> None:
         sink = RecordingScanEventSink()
