@@ -123,6 +123,7 @@ strict = true
 branch = true
 relative_files = true
 source = ["vigil_fuse"]
+omit = ["*/parsers/antlr/systemverilog/generated/*"]
 
 [tool.coverage.report]
 show_missing = true
