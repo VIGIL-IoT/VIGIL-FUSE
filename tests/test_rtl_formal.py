@@ -93,6 +93,68 @@ def test_lowerer_rejects_multiple_always_ff_writers() -> None:
         lower_rtl_transition(unit, target_signal="debug_enable", guard_signal="auth_ok")
 
 
+def test_lowerer_rejects_signed_scalar_inputs() -> None:
+    unit = _unit(
+        _source(
+            "if (!rst_n) debug_enable <= 1'b0;\n"
+            "else debug_enable <= !auth_ok && flag && (flag != 1);",
+            ports=(
+                "input logic clk, input logic rst_n, input logic auth_ok, "
+                "input logic debug_req, input logic signed flag, output logic debug_enable"
+            ),
+        )
+    )
+
+    with pytest.raises(ValueError, match="(?i)signed"):
+        lower_rtl_transition(unit, target_signal="debug_enable", guard_signal="auth_ok")
+
+
+def test_lowerer_rejects_inherited_packed_target_width() -> None:
+    unit = _unit(
+        _source(
+            "if (!rst_n) debug_enable <= 1'b0;\n"
+            "else if (auth_ok) debug_enable <= '1;",
+            ports=(
+                "input logic clk, input logic rst_n, input logic auth_ok, "
+                "output logic [7:0] unused, debug_enable"
+            ),
+        )
+    )
+
+    with pytest.raises(ValueError, match="one-bit"):
+        lower_rtl_transition(unit, target_signal="debug_enable", guard_signal="auth_ok")
+
+
+def test_lowerer_rejects_reset_value_overridden_by_later_assignment() -> None:
+    unit = _unit(
+        _source(
+            "if (!rst_n) debug_enable <= 1'b1;\n"
+            "else debug_enable <= 1'b0;\n"
+            "debug_enable <= 1'b0;"
+        )
+    )
+
+    with pytest.raises(ValueError, match="(?i)single.*reset|reset.*single"):
+        lower_rtl_transition(unit, target_signal="debug_enable", guard_signal="auth_ok")
+
+
+def test_lowerer_rejects_unsupported_module_item_before_process() -> None:
+    unit = _unit(
+        """module candidate (input logic clk, input logic rst_n, input logic auth_ok,
+          input logic debug_req, output logic debug_enable);
+          assign (strong1, weak0) debug_enable = 1'b1;
+          always_ff @(posedge clk) begin
+            if (!rst_n) debug_enable <= 1'b0;
+            else if (auth_ok) debug_enable <= debug_req;
+          end
+        endmodule
+        """
+    )
+
+    with pytest.raises(ValueError, match="(?i)module item|declaration"):
+        lower_rtl_transition(unit, target_signal="debug_enable", guard_signal="auth_ok")
+
+
 def test_lowerer_accepts_reset_equality_to_a_one_bit_literal() -> None:
     unit = _unit(
         _source(

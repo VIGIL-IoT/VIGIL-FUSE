@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
+import vigil_fuse.formal_validation as formal_validation
 from vigil_fuse.formal_validation import (
     BooleanExpression,
     GuardedAssignment,
@@ -61,6 +62,27 @@ def test_bounded_query_is_deterministic_and_uses_one_bit_vectors() -> None:
     assert "debug_enable" not in first.smt2
     assert "auth_ok" not in first.smt2
     assert first.symbol_map
+
+
+def test_expression_metadata_stops_when_the_node_limit_is_exceeded(monkeypatch) -> None:
+    monkeypatch.setattr(formal_validation, "MAX_FORMAL_EXPRESSION_NODES", 4)
+
+    class ExpandingExpression:
+        op = "or"
+        signal_name = None
+
+        def __init__(self) -> None:
+            self.accesses = 0
+
+        @property
+        def operands(self):
+            self.accesses += 1
+            if self.accesses > 4:
+                raise RuntimeError("expression traversal exceeded its bound")
+            return (self, self)
+
+    with pytest.raises(ValueError, match="expression node limit"):
+        formal_validation._expression_metadata(ExpandingExpression())
 
 
 def test_bounded_query_checks_reset_state_and_all_transitions() -> None:

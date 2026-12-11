@@ -226,6 +226,8 @@ def _ports(unit: RTLUnitSyntax) -> tuple[dict[str, tuple[str, bool]], set[str]]:
     ports: dict[str, tuple[str, bool]] = {}
     directions: set[str] = set()
     current_direction: str | None = None
+    current_packed = False
+    current_signed = False
     for part in _split_top_level(header[1:-1], ","):
         if not part:
             raise ValueError("Empty module port declarations are unsupported")
@@ -237,11 +239,21 @@ def _ports(unit: RTLUnitSyntax) -> tuple[dict[str, tuple[str, bool]], set[str]]:
             if direction_positions[0] != 0 or len(direction_positions) > 1:
                 raise ValueError("Unsupported RTL port declaration")
             current_direction = words[0]
+            current_packed = False
+            current_signed = False
         if current_direction is None:
             raise ValueError("Every module port must declare its direction")
         if any(word in {"inout", "ref", "interface"} for word in words):
             raise ValueError("Only input and output ports are supported")
         has_packed_width = "[" in words
+        if has_packed_width:
+            current_packed = True
+        if "signed" in words:
+            current_signed = True
+        if "unsigned" in words:
+            current_signed = False
+        if current_signed:
+            raise ValueError("Signed RTL ports are unsupported")
         names = [
             token.text
             for token in part
@@ -265,10 +277,52 @@ def _ports(unit: RTLUnitSyntax) -> tuple[dict[str, tuple[str, bool]], set[str]]:
         name = names[0]
         if name in ports:
             raise ValueError("Duplicate RTL port declaration")
-        ports[name] = (current_direction, not has_packed_width)
+        ports[name] = (current_direction, not current_packed)
         if current_direction == "input":
             directions.add(name)
     return ports, directions
+
+
+def _module_declarations(tokens: tuple[RTLToken, ...]) -> dict[str, bool]:
+    """Parse only simple signal declarations before the supported process."""
+    cursor = _TokenCursor(tokens)
+    declarations: dict[str, bool] = {}
+    while cursor.peek() is not None:
+        declaration_type = cursor.take().text
+        if declaration_type not in _DECLARATION_TYPES:
+            raise ValueError("Unsupported module item or declaration before always_ff")
+
+        packed = False
+        while cursor.peek() in _QUALIFIERS:
+            qualifier = cursor.take().text
+            if qualifier == "signed":
+                raise ValueError("Signed RTL declarations are unsupported")
+        if cursor.accept("["):
+            packed = True
+            depth = 1
+            while depth:
+                token = cursor.take()
+                if token.text == "[":
+                    depth += 1
+                elif token.text == "]":
+                    depth -= 1
+        while cursor.peek() in _QUALIFIERS:
+            qualifier = cursor.take().text
+            if qualifier == "signed":
+                raise ValueError("Signed RTL declarations are unsupported")
+
+        while True:
+            name = cursor.take()
+            if name.kind != "identifier" or name.text in _RTL_KEYWORDS:
+                raise ValueError("Unsupported module signal declaration")
+            if name.text in declarations:
+                raise ValueError("Duplicate module signal declaration")
+            declarations[name.text] = not packed
+            if cursor.accept(","):
+                continue
+            cursor.expect(";")
+            break
+    return declarations
 
 
 def _take_parenthesized(cursor: _TokenCursor) -> tuple[RTLToken, ...]:
@@ -337,6 +391,10 @@ def _first_statement(statement: _Statement) -> _Statement:
     while isinstance(current, _Block):
         if not current.statements:
             raise ValueError("The RTL process is empty")
+        if len(current.statements) != 1:
+            raise ValueError(
+                "The always_ff process must contain a single reset-controlled statement"
+            )
         current = current.statements[0]
     return current
 
@@ -401,25 +459,11 @@ def _flatten(
 
 
 def _target_is_one_bit(
-    unit: RTLUnitSyntax, ports: dict[str, tuple[str, bool]], target: str
+    ports: dict[str, tuple[str, bool]], declarations: dict[str, bool], target: str
 ) -> bool:
     if target in ports:
         return ports[target][1]
-    tokens = unit.body
-    for index, token in enumerate(tokens[:-1]):
-        if token.text not in _DECLARATION_TYPES:
-            continue
-        cursor = index + 1
-        packed = cursor < len(tokens) and tokens[cursor].text == "["
-        if packed:
-            while cursor < len(tokens) and tokens[cursor].text != "]":
-                cursor += 1
-            cursor += 1
-        while cursor < len(tokens) and tokens[cursor].text in _QUALIFIERS:
-            cursor += 1
-        if cursor < len(tokens) and tokens[cursor].text == target:
-            return not packed
-    return False
+    return declarations.get(target, False)
 
 
 def lower_rtl_transition(
@@ -435,8 +479,6 @@ def lower_rtl_transition(
     if any(token.conditional for token in tokens):
         raise ValueError("Conditional RTL tokens are unsupported")
     ports, input_ports = _ports(unit)
-    if not _target_is_one_bit(unit, ports, target_signal):
-        raise ValueError("Formal target must be declared as a one-bit signal")
     if guard_signal not in input_ports:
         raise ValueError("Formal guard must be a declared input port")
     if ports.get(target_signal, ("", False))[0] == "input":
@@ -448,6 +490,12 @@ def lower_rtl_transition(
     process_indexes = [index for index, token in enumerate(unit.body) if token.text == "always_ff"]
     if len(process_indexes) != 1:
         raise ValueError("Exactly one always_ff process is supported")
+    process_index = process_indexes[0]
+    declarations = _module_declarations(unit.body[:process_index])
+    if set(declarations) & set(ports):
+        raise ValueError("Module body declarations must not redeclare ANSI ports")
+    if not _target_is_one_bit(ports, declarations, target_signal):
+        raise ValueError("Formal target must be declared as a one-bit signal")
     if any(
         unit.body[index].text == "assign"
         and index + 1 < len(unit.body)
@@ -456,7 +504,7 @@ def lower_rtl_transition(
     ):
         raise ValueError("Continuous target assignments are unsupported")
 
-    process = _TokenCursor(unit.body, process_indexes[0])
+    process = _TokenCursor(unit.body, process_index)
     process.expect("always_ff")
     process.expect("@")
     event_tokens = _take_parenthesized(process)

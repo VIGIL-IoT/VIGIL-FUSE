@@ -169,14 +169,14 @@ def _expression_metadata(expression: BooleanExpression) -> tuple[set[str], int, 
     while stack:
         current, depth = stack.pop()
         nodes += 1
+        if nodes > MAX_FORMAL_EXPRESSION_NODES:
+            raise ValueError("Formal expression node limit exceeded")
+        if depth > MAX_FORMAL_EXPRESSION_DEPTH:
+            raise ValueError("Formal expression nesting limit exceeded")
         maximum_depth = max(maximum_depth, depth)
         if current.op == "signal" and current.signal_name is not None:
             names.add(current.signal_name)
         stack.extend((operand, depth + 1) for operand in current.operands)
-    if nodes > MAX_FORMAL_EXPRESSION_NODES:
-        raise ValueError("Formal expression node limit exceeded")
-    if maximum_depth > MAX_FORMAL_EXPRESSION_DEPTH:
-        raise ValueError("Formal expression nesting limit exceeded")
     return names, nodes, maximum_depth
 
 

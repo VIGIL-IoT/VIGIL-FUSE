@@ -4,7 +4,7 @@ FUSE provides two explicit, experimental validation commands. `formal-validate-r
 
 ## Bounded RTL command
 
-Install Z3 and/or cvc5 separately and make the executable available on `PATH`. FUSE does not download solvers. Choose a source file, target register, and guard input explicitly:
+Install FUSE's optional ANTLR runtime extra with `python -m pip install "vigil-fuse[antlr]"` before using this command. Install Z3 and/or cvc5 separately and make the executable available on `PATH`; FUSE does not download solvers. Choose a source file, target register, and guard input explicitly:
 
 ```powershell
 vigil-fuse formal-validate-rtl .\tests\fixtures\formal\guard_latched.sv `
@@ -19,7 +19,7 @@ The bounded model currently accepts one module with scalar ANSI ports, one singl
 
 The bound is 1 through 10 transitions, default 4. The property is checked at the initial state using the initial guard value, then at each successor state using the guard sampled on the transition that produced that state. This makes the registered target and its sampled input correspond to the same transition. Solver timeouts are 1 through 30 seconds, default 5; generated queries and solver output are limited to 64 KiB. The model also caps source size, variable count, expression size/depth, and assignment count.
 
-The lowerer abstains on unsupported or ambiguous syntax, including buses, arithmetic, multiple processes/writers, missing reset, non-ANSI ports, unresolved internal signal references, preprocessor conditionals, and unsupported procedural statements. An unsupported artifact is not a clean result and the command exits nonzero.
+The lowerer abstains on unsupported or ambiguous syntax, including packed buses (also when a port inherits its width), signed declarations, arithmetic, multiple processes/writers, missing reset, non-ANSI ports, unresolved internal signal references, preprocessor conditionals, module items beyond simple signal declarations, and unsupported procedural statements. An unsupported artifact is not a clean result and the command exits nonzero.
 
 ## Result meaning
 

@@ -402,6 +402,7 @@
       "limitations": [
         "Supports one module, scalar ANSI ports, one always_ff target, a constant reset assignment, nested if/else, and a small Boolean expression set",
         "Does not preprocess macros or includes, elaborate hierarchy, model buses, arithmetic, multiple state variables, or prove synthesis and runtime behavior",
+        "Rejects signed declarations and module items beyond simple signal declarations and the selected always_ff process",
         "SAT and UNSAT describe only the encoded finite transition bound; no proof artifact or security finding is produced",
         "Solvers are optional local executables and are never invoked during normal scans"
       ],
