@@ -1,51 +1,68 @@
-# Bounded Formal Validation (Experimental)
+# Hardware Formal Validation (Experimental)
 
-FUSE provides two explicit, experimental validation commands. `formal-validate-rtl` can use the FUSE custom SMT route, the optional Yosys/SymbiYosys route, or compare both on the supported debug property. `formal-spin-demo` checks one FUSE-authored synthetic Promela state machine. Neither command runs during `scan`, changes a `Finding`, or confirms a vulnerability.
+FUSE can formally validate selected RTL security properties under explicit models and assumptions. This workflow is opt-in. The `formal-validate-rtl` command supports the custom SMT route, the optional Yosys/SymbiYosys route, or comparison of both for the supported debug property. `formal-spin-demo` checks one FUSE-authored synthetic Promela state machine. These commands do not run during `scan`, change a `Finding`, or confirm a vulnerability.
 
-## Bounded RTL command
+## Property and applicability
 
-Install FUSE's optional ANTLR runtime extra with `python -m pip install "vigil-fuse[antlr]"` before using this command. Install Z3 and/or cvc5 separately and make the executable available on `PATH`; FUSE does not download solvers. Choose a source file, target register, and guard input explicitly:
+The initial versioned property is `FUSE-PROP-RTL-DEBUG-AUTH@1`: a modeled debug-enable state must not be asserted when the sampled authorization guard is false. Its contract requires explicit target, guard, clock, and reset bindings plus structural evidence for the selected debug-control behavior. Signal names alone do not establish applicability. The optional `--candidate-id` is a caller-supplied label; it does not resolve or alter a FUSE finding.
+
+The evidence-graph importer can attach a validated artifact to one uniquely selected finding after checking the source report and fingerprint. It adds separate artifact, property, validation, and optional trace relationships while leaving the finding record unchanged.
+
+## Run a bounded RTL check
+
+Install FUSE with its optional ANTLR parser extra. Install Z3 and/or cvc5 separately for the custom SMT route. The Yosys/SymbiYosys adapter is optional and requires local Yosys, SBY, and a supported solver. FUSE does not download or install these tools during a scan.
 
 ```powershell
-vigil-fuse formal-validate-rtl .\tests\fixtures\formal\guard_latched.sv `
+vigil-fuse formal-validate-rtl .\tests\fixtures\formal\guard_clearing.sv `
   --target debug_enable --guard auth_ok --bound 4 --solver both `
-  --candidate-id FUSE001-candidate-7 `
+  --backend both --toolchain-root C:\tools\oss-cad-suite `
+  --candidate-id debug-auth-demo `
   --output .\formal-result.json --smt2-output .\formal-query.smt2
 ```
 
-The command writes a separate JSON sidecar and a deterministic SMT-LIB query. The sidecar records the source digest and relative path, target and guard, encoding version, finite transition bound, assumptions, problem digest, generated symbol map, solver versions, durations, statuses, and any counterexample values. It does not include raw source text or source expressions. The SMT-LIB uses generated symbols and is independently inspectable.
+`--backend` accepts `custom-smt`, `symbiyosys`, `both`, or `auto`. The default is `custom-smt`. `--solver` accepts `z3`, `cvc5`, or `both`; the latter requires both selected solvers to agree. `--backend both` compares the custom SMT and SBY routes for the same source, bindings, assumptions, and transition bound. A disagreement remains inconclusive. `auto` chooses only an applicable route whose required tools are available. It does not fall back after a runtime error.
 
-`--backend` selects `custom-smt` (default), `symbiyosys`, `both`, or `auto`. The SBY route requires local Yosys, SymbiYosys, and at least one supported solver, either on `PATH` or under a supplied `--toolchain-root`. FUSE does not download these tools. `--solver` selects `z3`, `cvc5`, or `both`; the latter requires both selected solvers to agree. The engine option `--backend both` compares the custom SMT and SBY outcomes for the same source, bindings, assumptions, and transition bound. A disagreement remains `VALIDATION_CONFLICT`. `auto` selects only an applicable route whose required tools are available; it does not retry another backend after a run fails.
+## Model and execution limits
 
-The SBY adapter accepts one supported debug-control property with one positive-edge clock, an active-low synchronous reset, and explicit target and guard bindings. It uses a generated harness and copied source in a temporary workspace, checks bounded SBY status and trace files, and records normalized results. Its source, run time, process output, and trace are bounded. This is not an OS sandbox: Yosys, SBY, and the solver run with the current user's privileges. Use a trusted toolchain and only run it on RTL you are willing to have parsed by those host tools. The ordinary analyzer Docker mode does not sandbox this backend; selecting it fails closed without launching host tools or falling back to another execution mode.
+The custom SMT route accepts one module with scalar ANSI ports, one single-writer `always_ff` target, a reset-first branch assigning a one-bit constant, nested `if`/`else`, and a small Boolean expression grammar. It models declared one-bit inputs as unconstrained Boolean inputs, constrains the recognized reset active at state zero, and starts the target at its reset-assigned value. The bound is 1 to 10 transitions, default 4. Custom SMT solver timeouts are 1 to 30 seconds, default 5. Query and output sizes, source size, variables, expression depth, and assignments are bounded.
 
-The bounded model currently accepts one module with scalar ANSI ports, one single-writer `always_ff` process and target, a reset-first branch that assigns a one-bit constant, nested `if`/`else`, and one-bit signal/literal expressions using `!`, `&&`, `||`, `==`, and `!=`. The named guard must be a declared one-bit input. Only declared one-bit input ports vary in the model. The clock is not treated as data. The reset input is constrained active at state zero, and the target starts at the value assigned in the reset branch.
+The SBY route accepts one supported debug-control property with one positive-edge clock, an active-low synchronous reset, and explicit target and guard bindings. It uses a generated harness and copied source in a temporary workspace, checks bounded SBY status and trace files, and does not edit the target source. The timeout is bounded to 1 to 30 seconds, default 10. The route performs bounded model checking, not induction or an unbounded proof. Its engine depth includes a priming sample, which is recorded separately from the semantic transition bound. It rejects unsupported or ambiguous clocks, resets, source directives, and bindings instead of guessing the target build configuration.
 
-The bound is 1 through 10 transitions, default 4. The property is checked at the initial state using the initial guard value, then at each successor state using the guard sampled on the transition that produced that state. This makes the registered target and its sampled input correspond to the same transition. Solver timeouts are 1 through 30 seconds, default 5; generated queries and solver output are limited to 64 KiB. The model also caps source size, variable count, expression size/depth, and assignment count.
+The toolchain root must be outside the current working tree and target tree. FUSE builds a restricted child-process `PATH` from selected tool locations and the supplied suite. Generated inputs, process output, and traces are bounded. This is not an operating-system sandbox: Yosys, SBY, and the solver run with the current user's privileges. Use a trusted toolchain and only run it on RTL you are willing to have parsed by those host tools. The ordinary analyzer Docker mode does not sandbox this backend; selecting it fails closed without launching host tools or falling back to another execution mode.
 
-The lowerer abstains on unsupported or ambiguous syntax, including packed buses (also when a port inherits its width), signed declarations, arithmetic, multiple processes/writers, missing reset, non-ANSI ports, unresolved internal signal references, preprocessor conditionals, module items beyond simple signal declarations, and unsupported procedural statements. An unsupported artifact is not a clean result and the command exits nonzero.
+The custom SMT model uses two-state Boolean values. It does not represent SystemVerilog `X` or `Z`; the SBY route also does not establish four-state equivalence to simulation or silicon. Four-state numeric literals are rejected by the adapter. Asynchronous reset events, multiple clocks, unknown reset sequencing, hierarchy, and selected build elaboration are outside the supported contract. Unsupported packed buses, arithmetic, multiple state writers, includes, preprocessor conditionals, and other unmodeled constructs do not become a passing result. Solver timeouts remain distinct from unsupported or incomplete models.
 
-## Result meaning
+## Outcome semantics
 
-- `SAT` means the solver found a violating trace in this encoded model and finite bound. Model values are recorded when extraction succeeds.
-- `UNSAT` means no violating trace exists in this encoded model and finite bound. It does not prove a property for all time or for the compiled/synthesized design.
-- `UNKNOWN`, `TIMEOUT`, `ERROR`, and `UNSUPPORTED` remain distinct inconclusive or incomplete states.
-- `SOLVER_DISAGREEMENT` is reported if two requested solvers return different definitive outcomes. FUSE does not choose the more favorable result.
-- The SBY route normalizes `PASS` to `BOUNDED_NO_COUNTEREXAMPLE` and a validated `FAIL` trace to `COUNTEREXAMPLE_FOUND`. A bounded pass is not an unbounded proof. Invalid or incomplete traces do not become counterexample evidence.
-- The sidecar sets `proof_artifact` to null. Solver output is evidence about the supplied encoding, not a proof certificate or security assessment.
+The artifact keeps normalized FUSE outcomes separate from backend-native labels such as `SAT`, `UNSAT`, `PASS`, and `FAIL`:
 
-The selected property asks whether the target can be active while the guard is false. A `candidate_id` links the artifact to a caller-supplied candidate label only; it does not read or modify FUSE findings.
+- `COUNTEREXAMPLE_FOUND` means a validated violating trace exists in the encoded model and finite bound.
+- `BOUNDED_NO_COUNTEREXAMPLE` means no violating trace was found within the encoded model and bound. It is not `PROPERTY_PROVEN`.
+- `PROPERTY_PROVEN` is reserved for a method that establishes an unbounded property; the current RTL adapter does not produce it.
+- `UNKNOWN`, `TIMEOUT`, `UNSUPPORTED`, `TOOL_ERROR`, `MODEL_INCOMPLETE`, and `VALIDATION_CONFLICT` remain inconclusive. Missing reset or clock evidence cannot become a favorable result.
+- For the custom SMT route, `SAT` means a violating assignment was found and `UNSAT` means none exists within this encoded model and finite bound. These labels do not establish a property for all time or for a compiled design.
+- `SOLVER_DISAGREEMENT` is reported if requested solvers return different definitive outcomes. FUSE does not select the more favorable result.
+- The SBY route normalizes a `PASS` to `BOUNDED_NO_COUNTEREXAMPLE` and a validated `FAIL` trace to `COUNTEREXAMPLE_FOUND`. Invalid or incomplete traces do not become counterexample evidence.
+- The sidecar sets `proof_artifact` to null. Solver output is not a proof certificate or security assessment.
 
-## Synthetic SPIN command
+A counterexample violates the encoded property under its assumptions. It does not by itself establish reachability in a released build or practical exploitability on hardware.
+
+## SPIN example
 
 ```powershell
 vigil-fuse formal-spin-demo --output .\spin-demo.json
 ```
 
-This command checks one fixed three-state authorization FSM with SPIN and a local C compiler. The model intentionally permits an unauthenticated transition to a debug-allowed state, so the expected demonstration outcome is `COUNTEREXAMPLE`. This is not generated from RTL and says nothing about a scanned repository. SPIN and the compiler are optional; missing tools produce `UNSUPPORTED`. The timeout is 1 through 20 seconds per stage, default 10, and output is bounded.
+This runs one FUSE-authored three-state Promela authorization example. It intentionally has an unauthenticated transition and is not translated from RTL or a scanned project. SPIN and a local C compiler are optional. The result applies only to that fixed model and configured search.
 
-## Doctor and dependency behavior
+## Tool readiness and reproducible evidence
 
-`vigil-fuse doctor --format json` reports each solver's binary/version, adapter availability, and live-validation state independently, plus a derived summary. Yosys, SBY, their toolchain root, and solver readiness are separate stages. SPIN, its C compiler, and live validation are likewise separate readiness facts. Solver packages, Yosys/SBY, SPIN, and C compilers are not Python runtime dependencies. Ordinary scans do not call them and continue to use the existing RTL scan path.
+`vigil-fuse doctor --format json` reports producer/tool presence, adapter availability, and live-validation readiness as separate stages, plus a derived summary. Yosys, SBY, toolchain-root configuration, and solver readiness are separate facts. SPIN, its C compiler, and live validation are likewise separate readiness facts. These optional tools are not Python runtime dependencies. Ordinary scans do not call them and continue to use the existing RTL scan path.
 
-The current RTL and Promela scope, decisions, and reproducible smoke evidence are recorded in [ADR-0012](decisions/ADR-0012-bounded-formal-validation.md) and the [formal validation smoke record](experiments/formal-validation-smoke-2026-12-11.md).
+The [formal hardware assurance evaluation](experiments/formal-hardware-assurance-2026-12-11.md) records pinned parser-only source snapshots, licenses, assertion-macro inventory, mutation cases, solver agreement, setup friction, timings, and a deterministic report digest. External corpus parsing is not formal validation: those rows are explicitly `NOT_RUN`. The [machine-readable report](../reports/experiments/formal-hardware-assurance-2026-12-11.json) carries per-row hashes and results.
+
+## Backend responsibilities
+
+FUSE owns the narrow property contract, exact bindings, deterministic custom SMT query, bounded subprocess policy, normalized artifact, and conservative interpretation. The custom SMT route is useful for small FUSE-owned models and direct solver comparison. Yosys/SymbiYosys owns supported RTL parsing, preparation, and bounded hardware model checking; FUSE does not grow a second general elaborator. SPIN remains for explicit protocol or FSM models, not automatic RTL translation. Bitwuzla was measured as an evaluation solver, but it is not integrated as a runtime backend because the bounded benchmark showed no reliable advantage.
+
+For upstream tool semantics and installation, see the [Yosys installation guide](https://yosyshq.readthedocs.io/projects/yosys/en/stable/getting_started/installation.html), [SymbiYosys documentation](https://yosyshq.readthedocs.io/projects/sby/en/stable/), the [YosysHQ OSS CAD Suite releases](https://github.com/YosysHQ/oss-cad-suite-build/releases), and [Bitwuzla build documentation](https://bitwuzla.github.io/docs/install.html).

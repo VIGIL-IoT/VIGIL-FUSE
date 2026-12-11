@@ -379,9 +379,9 @@
       "input": "Selected Verilog/SystemVerilog sources and literal Yosys project metadata",
       "profile": null,
       "label": "experimental",
-      "scope": "Reports bounded module, port, parameter, process, assignment, instance, clock/reset, debug/test, security-constant, and state-machine candidates. Verible is optional; a built-in structural parser is the fallback.",
+      "scope": "Reports bounded module, port, parameter, process, assignment, instance, clock/reset, debug/test, security-constant, and state-machine candidates. Verible is optional; a built-in structural parser is the fallback. Formal validation is a separate explicit workflow.",
       "limitations": [
-        "No formal verification",
+        "The structural scan does not run formal validation",
         "No gate-level proof",
         "No timing analysis",
         "No physical FPGA proof",
@@ -398,13 +398,14 @@
       "input": "An explicitly selected Verilog/SystemVerilog source, one target signal, and one input guard signal",
       "profile": null,
       "label": "experimental",
-      "scope": "Produces a deterministic SMT-LIB query and optional Z3/cvc5 results for a narrow resettable one-bit sequential subset.",
+      "scope": "Applies the versioned DEBUG_REQUIRES_AUTH property to explicit RTL signal bindings. Produces deterministic SMT-LIB and optional Z3/cvc5 results, or uses an isolated generated harness with optional Yosys/SymbiYosys bounded model checking. Validation artifacts can be linked into the evidence graph without changing findings.",
       "limitations": [
-        "Supports one module, scalar ANSI ports, one always_ff target, a constant reset assignment, nested if/else, and a small Boolean expression set",
-        "Does not preprocess macros or includes, elaborate hierarchy, model buses, arithmetic, multiple state variables, or prove synthesis and runtime behavior",
-        "Rejects signed declarations and module items beyond simple signal declarations and the selected always_ff process",
-        "SAT and UNSAT describe only the encoded finite transition bound; no proof artifact or security finding is produced",
-        "Solvers are optional local executables and are never invoked during normal scans"
+        "Currently defines one property, FUSE-PROP-RTL-DEBUG-AUTH@1, for a single positive-edge clock, synchronous active-low reset, and explicitly bound debug target and authorization guard",
+        "The custom SMT route supports one module, scalar ANSI ports, one always_ff target, a constant reset assignment, nested if/else, and a small Boolean expression set",
+        "The SBY route uses a generated temporary harness and bounded model checking; it does not select or elaborate the released project build",
+        "Macros, includes, hierarchy, multiple clocks, asynchronous reset events, buses in the custom model, four-state X/Z behavior, gate-level behavior, and physical exposure are not established",
+        "A bounded no-counterexample result is not an unbounded proof; unsupported, incomplete, conflicting, or timed-out runs remain inconclusive",
+        "Solver and hardware-formal tools are optional local executables and are never invoked during normal scans"
       ],
       "execution_classes": [
         "NATIVE"

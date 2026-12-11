@@ -1,5 +1,7 @@
 # FUSE Hardware Assurance Architecture Audit
 
+> This document records a baseline audit at the commit below. The campaign update at the end describes the follow-on implementation; the baseline observations remain historical.
+
 **Audited at:** `19b6260d25ad5319c1510905db45719032be7d30`
 **Continuation branch:** `codex/formal-hardware-assurance`
 
@@ -69,10 +71,30 @@ severity, confidence, applicability, or validation status automatically.
 ## Environment and research record
 
 Official YosysHQ documentation describes SBY as a driver for bounded and
-unbounded safety checks, cover generation, and liveness work. The free OSS CAD
-Suite is the documented bundle for Yosys, SBY, and solvers. Its current Windows
-workflow is officially supported, with WSL recommended for the best Windows
-experience. Bitwuzla supports fixed-size bit-vectors and can be compared via
-SMT-LIB or SBY, but it remains optional until measurements justify routing to
-it. The design and implementation plan record the precise versions, limits,
-and results observed during this campaign.
+unbounded safety checks, cover generation, and liveness work. The Yosys
+installation guide lists the OSS CAD Suite `windows-x64` build as targeting
+Windows 10 and 11; its source-build guidance regularly tests Linux and macOS,
+and recommends WSL instead of a Cygwin build on Windows. This campaign used
+the prebuilt Windows suite and did not build Yosys from source. Bitwuzla's
+documentation describes support for fixed-size bit-vectors, floating point,
+arrays, and uninterpreted functions. Its Windows build instructions use
+MinGW-w64 or MSYS2. It remains evaluation-only because the measured queries
+showed no dependable runtime advantage. See the [Yosys installation guide],
+[SBY documentation], and [Bitwuzla build documentation].
+
+[Yosys installation guide]: https://yosyshq.readthedocs.io/projects/yosys/en/stable/getting_started/installation.html
+[SBY documentation]: https://yosyshq.readthedocs.io/projects/sby/en/stable/
+[Bitwuzla build documentation]: https://bitwuzla.github.io/docs/install.html
+
+## Campaign update
+
+The formal hardware assurance continuation implements the versioned property
+`FUSE-PROP-RTL-DEBUG-AUTH@1`, an opt-in bounded SymbiYosys adapter, normalized
+counterexample artifacts, and evidence-graph import. The custom SMT and SBY
+routes agree on safe and deliberately mutated fixtures under the recorded
+assumptions and finite bound. Missing-reset and missing-clock fixtures remain
+unsupported. The pinned external corpus is parser-only; it produced no external
+formal-validation claims. The overall capability remains experimental because
+the FUSE lowerer covers a narrow RTL subset and the larger corpus mostly parses
+partially or times out. See the [formal validation guide](formal-validation.md)
+and the [campaign report](experiments/formal-hardware-assurance-2026-12-11.md).

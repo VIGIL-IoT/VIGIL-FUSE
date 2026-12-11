@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- The prior tested formal-validation work at `19b6260d25ad5319c1510905db45719032be7d30` was merged to `main` as PR #68 (`e81ad0e5087fa3d08c046e0f891201029e7ea3ae`) at the user's explicit request. This assurance campaign starts from that merge commit; do not rewrite history or merge this new feature branch automatically.
+- The prior formal-validation work merged as PR #68, and the assurance foundation merged as PR #70. This evaluation branch starts at the verified PR #70 merge commit `1170a5b78437eee3023e8f539b4c8cd58765f845`. The user explicitly directed this work to be merged to `main`; publish through a normal PR and merge only after required checks pass. Do not rewrite history or bypass branch protections.
 - Formal execution remains explicit and opt-in. Ordinary scans never invoke external solvers.
 - No target build scripts, downloaded source-controlled tools, or generated permanent edits to target repositories.
 - Bound source size, parser work, generated harness and query size, wall-clock time, stdout/stderr, trace size, and retained signals.
@@ -142,14 +142,15 @@ first sampled clock is reserved for reset and `$past` validity. Record both.
 - Consumes: the normalized property/backends and pinned read-only external corpus snapshots.
 - Produces: machine-readable evaluation rows plus a report with pinned source commits, parser/formal coverage, outcomes, timeouts, unsupported cases, and runtime.
 
-- [ ] Add safe/mutated debug fixtures and false-confidence cases. Verify removed authorization guards change the result to a counterexample; incomplete reset/clock models remain inconclusive.
-- [ ] Differentially run identical bounded property instances on Z3, cvc5, and Bitwuzla when available. Compare only matching assumptions, bound, and generated model fingerprint. Preserve conflicts.
-- [ ] Select bounded pinned examples from a small Verilog design, RISC-V core, crypto block, FPGA peripheral, and OpenTitan security controller. Record exact commits and licensing.
-- [ ] Inventory existing assertions/assumptions/covers. Do not claim formal validation for modules that only parse.
-- [ ] Run the corpus twice and check deterministic non-runtime fields.
-- [ ] Benchmark model-generation and solver times on equivalent 8/32/64-bit and state-transition cases where the SBY/Yosys path supports them. Record setup friction separately from solver runtime.
-- [ ] Run focused formal, parser, and corpus tests; expected all deterministic fixtures pass and external corpus rows carry explicit unsupported/inconclusive outcomes where appropriate.
-- [ ] Commit as `test(formal): add differential and corpus evaluation`.
+- [x] Add safe/mutated debug fixtures and false-confidence cases. Removed authorization guards produce counterexamples; incomplete reset/clock models remain inconclusive.
+- [x] Differentially run identical bounded property instances on Z3, cvc5, and Bitwuzla. Comparisons match assumptions, bound, and query fingerprint; no conflicts occurred.
+- [x] Pin small Verilog, RISC-V, crypto, FPGA peripheral, and OpenTitan security-controller snapshots with exact revisions and license text.
+- [x] Inventory assertion/assumption/cover keywords and macros. External corpus rows remain parser-only with formal validation `NOT_RUN`.
+- [x] Run the corpus twice and compare deterministic non-runtime fields; stable digests match.
+- [x] Benchmark 8/32/64-bit direct solver queries and the one-bit state-transition case. Record setup friction separately from solver runtime.
+- [x] Add the machine-readable evaluation report at `reports/experiments/formal-hardware-assurance-2026-12-11.json` and the human report at `docs/experiments/formal-hardware-assurance-2026-12-11.md`.
+- [x] Run focused formal, parser, and corpus tests; deterministic fixtures pass and external corpus rows remain explicitly unvalidated.
+- [x] Commit the bounded runtime corrections and corpus evaluation as `fix(formal): bound configured tool and parser probes` and `test(formal): add differential and corpus evaluation`.
 
 ### Task 7: Documentation, CI, packaging, and final review
 
@@ -160,12 +161,12 @@ first sampled clock is reserved for reset and `$past` validity. Record both.
 - Modify: `.github/workflows/ci.yml` only for a separate optional formal job
 - Modify: package verification scripts only if required
 
-- [ ] Document property IDs/versions, applicability, reset/clock/X-Z limits, backend routing, exact result semantics, installation, security interpretation, and evidence graph usage.
-- [ ] Record why custom SMT, Yosys/SBY, and SPIN own distinct responsibilities, and the measured Bitwuzla decision.
-- [ ] Keep core CI and base package independent of optional formal tools. Any external integration job uses only pinned local fixtures and bounded commands.
+- [x] Document property IDs/versions, applicability, reset/clock/X-Z limits, backend routing, exact result semantics, installation, security interpretation, and evidence graph usage.
+- [x] Record why custom SMT, Yosys/SBY, and SPIN own distinct responsibilities, and the measured Bitwuzla decision.
+- [x] Keep core CI and base package independent of optional formal tools. No CI change was needed: current core CI and base dependencies do not require formal tools.
 - [ ] Run Ruff, mypy, focused parser/formal/graph tests, full suite, docs validation, build, clean base-install smoke, and optional formal-tool smoke where available.
 - [ ] Inspect final diff, generated artifacts, target immutability, path/secret scan, and clean status.
-- [ ] Create coherent commits and push the tested branch. Open a draft PR against the prior formal-validation branch unless that branch has merged and the diff can target `main` cleanly.
+- [ ] Create coherent commits, push the tested branch, and open a PR against `main`. Merge through the normal repository flow after required checks pass, as explicitly directed by the user.
 
 ## Review Focus
 
