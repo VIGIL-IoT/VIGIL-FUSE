@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
+import math
 import os
 from pathlib import Path
 import re
@@ -18,7 +19,13 @@ from .analyzer_runtime import (
     resolve_host_executable,
     run_bounded_host_tool,
 )
-from .formal_contracts import PropertyBinding
+from .formal_contracts import (
+    FormalBackendRun,
+    FormalTraceSample,
+    FormalTraceSummary,
+    FormalValidationArtifact,
+    PropertyBinding,
+)
 from .formal_validation import MAX_FORMAL_BOUND, MAX_FORMAL_SOURCE_BYTES
 from .path_safety import assert_no_path_aliases, safe_write_text
 from .rtl_ir import RTLFileIR, RTLUnitSyntax
@@ -29,6 +36,10 @@ DEFAULT_SBY_TIMEOUT_SECONDS = 10
 MAX_SBY_OUTPUT_BYTES = 64 * 1024
 MAX_SBY_STATUS_BYTES = 256
 MAX_SBY_TRACE_BYTES = 2 * 1024 * 1024
+MAX_VCD_SIGNALS = 128
+MAX_VCD_LINES = 100_000
+MAX_VCD_LINE_LENGTH = 4096
+MAX_VCD_SCOPE_DEPTH = 32
 _SUPPORTED_SOLVERS = frozenset({"z3", "cvc5"})
 _FORMAL_SOURCE_FEATURES = frozenset(
     {
@@ -52,6 +63,9 @@ _UNKNOWN_LITERAL = re.compile(r"(?i)(?:\d[\d_]*'[s]?[bodh][0-9a-f_]*[xz?][0-9a-f
 _SBY_STATUS_LINE = re.compile(r"(PASS|FAIL|UNKNOWN|ERROR)(?: [0-9]+ [0-9]+)?\Z")
 _RTL_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_$]{0,127}\Z")
 _MODEL_DOMAIN = b"VIGIL-FUSE-SBY-BMC-v1\0"
+_VCD_SIMPLE_VALUE = re.compile(r"([01xXzZ])([^\s]+)\Z")
+_VCD_VECTOR_VALUE = re.compile(r"[bB]([01xXzZ]+)\s+([^\s]+)\Z")
+_VCD_TIME = re.compile(r"#([0-9]+)\Z")
 
 
 @dataclass(frozen=True)
@@ -635,3 +649,279 @@ def run_sby_validation(
             started=started,
             diagnostic_code="formal-workspace-error",
         )
+
+
+def _trace_samples(
+    raw_trace: bytes, binding: PropertyBinding, *, maximum_step: int
+) -> tuple[tuple[FormalTraceSample, ...], int]:
+    if not isinstance(raw_trace, bytes) or not raw_trace or len(raw_trace) > MAX_SBY_TRACE_BYTES:
+        raise ValueError("VCD trace is empty or exceeds its 2 MiB size limit")
+    try:
+        text = raw_trace.decode("utf-8", errors="strict")
+    except UnicodeDecodeError as error:
+        raise ValueError("VCD trace is not valid UTF-8") from error
+    lines = text.splitlines()
+    if len(lines) > MAX_VCD_LINES:
+        raise ValueError("VCD trace exceeds its line limit")
+
+    scope_stack: list[str] = []
+    declarations: dict[str, int] = {}
+    selected_ids: dict[str, str] = {}
+    selected_names = {
+        binding.target_signal: "target",
+        binding.guard_signal: "guard",
+        binding.reset_signal: "reset",
+    }
+    step_id: str | None = None
+    variable_count = 0
+    header_end_index: int | None = None
+
+    for line_index, line in enumerate(lines):
+        if len(line) > MAX_VCD_LINE_LENGTH:
+            raise ValueError("VCD trace contains an oversized line")
+        stripped = line.strip()
+        if not stripped:
+            continue
+        fields = stripped.split()
+        if fields[0] == "$scope":
+            if len(fields) != 4 or fields[3] != "$end" or len(scope_stack) >= MAX_VCD_SCOPE_DEPTH:
+                raise ValueError("VCD scope declaration is malformed or too deep")
+            scope_stack.append(fields[2])
+        elif fields[0] == "$upscope":
+            if fields != ["$upscope", "$end"] or not scope_stack:
+                raise ValueError("VCD scope nesting is malformed")
+            scope_stack.pop()
+        elif fields[0] == "$var":
+            if len(fields) < 6 or fields[-1] != "$end":
+                raise ValueError("VCD variable declaration is malformed")
+            variable_count += 1
+            if variable_count > MAX_VCD_SIGNALS:
+                raise ValueError("VCD trace exceeds the 128 signal limit")
+            try:
+                width = int(fields[2])
+            except ValueError as error:
+                raise ValueError("VCD variable width is invalid") from error
+            identifier, reference = fields[3], fields[4]
+            if width < 1 or not identifier or any(character.isspace() for character in identifier):
+                raise ValueError("VCD variable metadata is invalid")
+            previous_width = declarations.get(identifier)
+            if previous_width is not None and previous_width != width:
+                raise ValueError("VCD aliases disagree about signal width")
+            declarations[identifier] = width
+            if reference == "smt_step":
+                if step_id is not None and step_id != identifier:
+                    raise ValueError("VCD trace contains ambiguous smt_step variables")
+                step_id = identifier
+            if tuple(scope_stack) == ("fuse_formal_top",) and reference in selected_names:
+                if width != 1:
+                    raise ValueError("VCD property signals must be scalar")
+                logical_name = selected_names[reference]
+                previous_id = selected_ids.get(logical_name)
+                if previous_id is not None and previous_id != identifier:
+                    raise ValueError("VCD property signal declaration is ambiguous")
+                selected_ids[logical_name] = identifier
+        elif fields == ["$enddefinitions", "$end"]:
+            if scope_stack:
+                raise ValueError("VCD scope nesting is incomplete")
+            header_end_index = line_index
+            break
+        elif fields[0] in {"$version", "$timescale", "$date", "$comment"}:
+            if fields[-1] != "$end":
+                raise ValueError("Multi-line VCD header directives are unsupported")
+        else:
+            raise ValueError("VCD trace has an unsupported header directive")
+
+    if header_end_index is None:
+        raise ValueError("VCD trace is missing enddefinitions")
+    if step_id is None or any(name not in selected_ids for name in ("target", "guard", "reset")):
+        raise ValueError("VCD trace is missing smt_step or a bound property signal")
+    if step_id in selected_ids.values():
+        raise ValueError("VCD smt_step cannot alias a property signal")
+
+    values_by_id: dict[str, str] = {}
+    seen_selected: set[str] = set()
+    samples: list[FormalTraceSample] = []
+    current_time: int | None = None
+    current_step: int | None = None
+    group_step_changed = False
+    value_change_count = 0
+
+    def finish_time_group() -> None:
+        if not group_step_changed:
+            return
+        if current_step is None or current_step > maximum_step:
+            raise ValueError("VCD trace step exceeds the recorded semantic bound")
+        expected_step = len(samples)
+        if current_step != expected_step:
+            raise ValueError("VCD smt_step values must start at zero and be contiguous")
+        samples.append(
+            FormalTraceSample(
+                step=current_step,
+                target=values_by_id.get(selected_ids["target"], "x"),  # type: ignore[arg-type]
+                guard=values_by_id.get(selected_ids["guard"], "x"),  # type: ignore[arg-type]
+                reset=values_by_id.get(selected_ids["reset"], "x"),  # type: ignore[arg-type]
+            )
+        )
+
+    for line in lines[header_end_index + 1 :]:
+        if len(line) > MAX_VCD_LINE_LENGTH:
+            raise ValueError("VCD trace contains an oversized line")
+        stripped = line.strip()
+        if not stripped:
+            continue
+        timestamp_match = _VCD_TIME.fullmatch(stripped)
+        if timestamp_match is not None:
+            timestamp = int(timestamp_match.group(1))
+            if current_time is not None:
+                if timestamp < current_time:
+                    raise ValueError("VCD timestamps must be nondecreasing")
+                finish_time_group()
+            current_time = timestamp
+            group_step_changed = False
+            continue
+        if stripped.startswith("$"):
+            if stripped in {"$dumpvars", "$dumpall", "$dumpoff", "$dumpon", "$end"}:
+                continue
+            if stripped.startswith("$comment ") and stripped.endswith(" $end"):
+                continue
+            raise ValueError("VCD trace contains an unsupported value directive")
+        if current_time is None:
+            raise ValueError("VCD value changes require an initial timestamp")
+
+        simple_match = _VCD_SIMPLE_VALUE.fullmatch(stripped)
+        vector_match = _VCD_VECTOR_VALUE.fullmatch(stripped)
+        if simple_match is not None:
+            value = simple_match.group(1).casefold()
+            identifier = simple_match.group(2)
+            bits = value
+        elif vector_match is not None:
+            bits = vector_match.group(1).casefold()
+            identifier = vector_match.group(2)
+            value = bits[-1]
+        else:
+            raise ValueError("VCD value change is malformed")
+        if identifier not in declarations:
+            raise ValueError("VCD value change references an undeclared identifier")
+        width = declarations[identifier]
+        value_change_count += 1
+        if value_change_count > MAX_VCD_LINES:
+            raise ValueError("VCD trace exceeds its value-change limit")
+        if identifier == step_id:
+            if any(bit not in "01" for bit in bits) or len(bits) > width:
+                raise ValueError("VCD smt_step is not a bounded two-state integer")
+            next_step = int(bits, 2)
+            if next_step != current_step:
+                current_step = next_step
+                group_step_changed = True
+        if identifier in selected_ids.values():
+            if width != 1 or len(bits) != 1 or value not in "01xz":
+                raise ValueError("VCD property value is not one four-state scalar")
+            values_by_id[identifier] = value
+            seen_selected.add(identifier)
+        elif len(bits) > width or any(bit not in "01xz" for bit in bits):
+            raise ValueError("VCD value width or alphabet is invalid")
+    if current_time is not None:
+        finish_time_group()
+    if any(identifier not in seen_selected for identifier in selected_ids.values()):
+        raise ValueError("VCD trace does not contain values for every bound property signal")
+    if not 2 <= len(samples) <= maximum_step + 1:
+        raise ValueError("VCD trace has too few or too many sampled cycles")
+    violation_step = next(
+        (
+            sample.step
+            for sample in samples[1:]
+            if sample.target == "1" and samples[sample.step - 1].guard == "0"
+        ),
+        None,
+    )
+    if violation_step is None:
+        raise ValueError("VCD counterexample does not demonstrate the bound property violation")
+    return tuple(samples), violation_step
+
+
+def normalize_sby_trace(
+    result: SbyRunResult, binding: PropertyBinding
+) -> FormalTraceSummary:
+    """Parse a bounded SBY counterexample into deterministic property samples."""
+    if not isinstance(result, SbyRunResult) or not isinstance(binding, PropertyBinding):
+        raise ValueError("A SymbiYosys run and validated property binding are required")
+    if (
+        result.native_status != "FAIL"
+        or result.trace_bytes is None
+        or result.trace_relative_path != "formal/engine_0/trace.vcd"
+        or result.engine_depth != result.bound + 1
+        or type(result.bound) is not int
+        or not 1 <= result.bound <= MAX_FORMAL_BOUND
+    ):
+        raise ValueError("Trace normalization requires a bounded SBY FAIL result and trace")
+    digest = hashlib.sha256(result.trace_bytes).hexdigest()
+    if result.trace_sha256 != digest:
+        raise ValueError("SBY trace digest does not match its raw VCD bytes")
+    samples, violation_step = _trace_samples(result.trace_bytes, binding, maximum_step=result.bound)
+    return FormalTraceSummary(
+        trace_sha256=digest,
+        samples=samples,
+        violation_step=violation_step,
+    )
+
+
+def build_sby_artifact(
+    prepared: PreparedSbyInput,
+    result: SbyRunResult,
+    *,
+    validation_id: str,
+    finding_fingerprint: str | None = None,
+) -> FormalValidationArtifact:
+    """Create a path-free artifact and drop raw VCD bytes from its serialized form."""
+    _validate_prepared(prepared)
+    if not isinstance(result, SbyRunResult):
+        raise ValueError("A SymbiYosys backend run is required")
+    if (
+        result.bound != prepared.bound
+        or result.engine_depth != prepared.engine_depth
+        or result.solver != prepared.solver
+        or result.native_status
+        not in {"PASS", "FAIL", "UNKNOWN", "ERROR", "TIMEOUT", "UNSUPPORTED"}
+        or not isinstance(result.elapsed_seconds, (int, float))
+        or not math.isfinite(result.elapsed_seconds)
+        or result.elapsed_seconds < 0
+        or type(result.timeout_seconds) is not int
+        or not 1 <= result.timeout_seconds <= MAX_SBY_TIMEOUT_SECONDS
+    ):
+        raise ValueError("SymbiYosys backend run metadata does not match the prepared input")
+    trace: FormalTraceSummary | None = None
+    model_complete = True
+    diagnostic_code = result.diagnostic_code
+    if result.native_status == "FAIL":
+        try:
+            trace = normalize_sby_trace(result, prepared.binding)
+        except ValueError:
+            model_complete = False
+            diagnostic_code = diagnostic_code or "counterexample-trace-invalid"
+    elif result.trace_bytes is not None or result.trace_relative_path is not None:
+        raise ValueError("Only a native SBY FAIL result may carry a counterexample trace")
+    backend_run = FormalBackendRun(
+        backend="symbiyosys",
+        backend_version=result.sby_version or "NOT_AVAILABLE",
+        method="bounded-model-checking",
+        native_status=result.native_status,
+        bound=result.bound,
+        engine_depth=result.engine_depth,
+        model_fingerprint=prepared.model_fingerprint,
+        assumptions=prepared.binding.assumptions,
+        runtime_ms=min(300_000, max(0, round(result.elapsed_seconds * 1000))),
+        timeout_ms=result.timeout_seconds * 1000,
+        model_complete=model_complete,
+        solver_id=result.solver,
+        solver_version=result.solver_version,
+        diagnostic_code=diagnostic_code,
+        yosys_version=result.yosys_version,
+    )
+    return FormalValidationArtifact(
+        validation_id=validation_id,
+        binding=prepared.binding,
+        model_fingerprint=prepared.model_fingerprint,
+        backend_runs=(backend_run,),
+        finding_fingerprint=finding_fingerprint,
+        trace=trace,
+    )

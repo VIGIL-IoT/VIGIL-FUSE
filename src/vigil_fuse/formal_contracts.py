@@ -387,6 +387,8 @@ class FormalBackendRun:
     solver_id: str | None = None
     solver_version: str | None = None
     diagnostic_code: str | None = None
+    engine_depth: int | None = None
+    yosys_version: str | None = None
 
     def __post_init__(self) -> None:
         if self.backend not in {"custom-smt", "symbiyosys", "spin", "z3", "cvc5"}:
@@ -404,6 +406,21 @@ class FormalBackendRun:
                 raise ValueError("Bounded formal run requires a bound from 1 through 1000")
         elif self.bound is not None:
             raise ValueError("Unbounded proof run must not declare a finite bound")
+        if self.engine_depth is not None:
+            if (
+                type(self.engine_depth) is not int
+                or self.method != "bounded-model-checking"
+                or not 1 <= self.engine_depth <= 1001
+            ):
+                raise ValueError("Formal engine depth is invalid")
+            if (
+                self.backend != "symbiyosys"
+                or self.bound is None
+                or self.engine_depth != self.bound + 1
+            ):
+                raise ValueError("SymbiYosys engine depth must equal the semantic bound plus one")
+        elif self.backend == "symbiyosys" and self.method == "bounded-model-checking":
+            raise ValueError("SymbiYosys runs must record their engine depth")
         _require_sha256(self.model_fingerprint, "Formal model fingerprint")
         _require_string_tuple(self.assumptions, "Formal backend assumptions")
         if type(self.runtime_ms) is not int or not 0 <= self.runtime_ms <= 300_000:
@@ -416,6 +433,10 @@ class FormalBackendRun:
             _require_text(self.solver_id, "Formal solver ID", maximum=64)
         if self.solver_version is not None:
             _require_text(self.solver_version, "Formal solver version", maximum=128)
+        if self.yosys_version is not None:
+            _require_text(self.yosys_version, "Yosys version", maximum=256)
+        if self.yosys_version is not None and self.backend != "symbiyosys":
+            raise ValueError("Yosys version is only valid for a SymbiYosys backend run")
         if self.diagnostic_code is not None:
             _require_text(self.diagnostic_code, "Formal diagnostic code", maximum=128)
 
@@ -434,12 +455,93 @@ class FormalBackendRun:
             "native_status": self.native_status.strip().upper(),
             "outcome": self.outcome.value,
             "bound": self.bound,
+            "engine_depth": self.engine_depth,
             "model_fingerprint": self.model_fingerprint,
             "assumptions": list(self.assumptions),
             "runtime_ms": self.runtime_ms,
             "timeout_ms": self.timeout_ms,
             "model_complete": self.model_complete,
             "diagnostic_code": self.diagnostic_code,
+            "yosys_version": self.yosys_version,
+        }
+
+
+FormalTraceScalar = Literal["0", "1", "x", "z"]
+
+
+@dataclass(frozen=True)
+class FormalTraceSample:
+    """One scalar property state sampled at a formal engine cycle."""
+
+    step: int
+    target: FormalTraceScalar
+    guard: FormalTraceScalar
+    reset: FormalTraceScalar
+
+    def __post_init__(self) -> None:
+        if type(self.step) is not int or not 0 <= self.step <= 1000:
+            raise ValueError("Formal trace step is invalid")
+        for field_name in ("target", "guard", "reset"):
+            value = getattr(self, field_name)
+            if not isinstance(value, str) or value not in {"0", "1", "x", "z"}:
+                raise ValueError(f"Formal trace {field_name} must be a four-state scalar")
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "step": self.step,
+            "target": self.target,
+            "guard": self.guard,
+            "reset": self.reset,
+        }
+
+
+@dataclass(frozen=True)
+class FormalTraceSummary:
+    """Small deterministic trace excerpt, with no retained VCD or tool paths."""
+
+    trace_sha256: str
+    samples: tuple[FormalTraceSample, ...]
+    violation_step: int
+    trace_format: ClassVar[str] = "fuse-sby-vcd-scalar-1"
+
+    def __post_init__(self) -> None:
+        _require_sha256(self.trace_sha256, "Formal trace fingerprint")
+        if (
+            not isinstance(self.samples, tuple)
+            or not 2 <= len(self.samples) <= 12
+            or any(not isinstance(sample, FormalTraceSample) for sample in self.samples)
+        ):
+            raise ValueError("Formal trace summary requires two through twelve typed samples")
+        if tuple(sample.step for sample in self.samples) != tuple(range(len(self.samples))):
+            raise ValueError("Formal trace samples must start at zero and be contiguous")
+        if type(self.violation_step) is not int or not 1 <= self.violation_step < len(self.samples):
+            raise ValueError("Formal trace violation step is invalid")
+        current = self.samples[self.violation_step]
+        previous = self.samples[self.violation_step - 1]
+        if current.target != "1" or previous.guard != "0":
+            raise ValueError("Formal trace does not demonstrate the bound authorization violation")
+        first_violation = next(
+            (
+                sample.step
+                for sample in self.samples[1:]
+                if sample.target == "1" and self.samples[sample.step - 1].guard == "0"
+            ),
+            None,
+        )
+        if first_violation != self.violation_step:
+            raise ValueError("Formal trace must identify its first property violation")
+
+    @property
+    def cycle_count(self) -> int:
+        return len(self.samples)
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "format": self.trace_format,
+            "sha256": self.trace_sha256,
+            "cycle_count": self.cycle_count,
+            "violation_step": self.violation_step,
+            "samples": [sample.to_dict() for sample in self.samples],
         }
 
 
@@ -454,6 +556,7 @@ class FormalValidationArtifact:
     backend_runs: tuple[FormalBackendRun, ...]
     limitations: tuple[str, ...] = ()
     finding_fingerprint: str | None = None
+    trace: FormalTraceSummary | None = None
 
     def __post_init__(self) -> None:
         _require_text(self.validation_id, "Formal validation ID", maximum=128)
@@ -475,6 +578,11 @@ class FormalValidationArtifact:
         binding_assumptions = set(self.binding.assumptions)
         if any(not binding_assumptions.issubset(set(run.assumptions)) for run in self.backend_runs):
             raise ValueError("Formal backend run must preserve property assumptions")
+        if self.trace is not None:
+            if not isinstance(self.trace, FormalTraceSummary):
+                raise ValueError("Formal artifact trace must be a normalized scalar summary")
+            if not any(run.outcome is FormalOutcome.COUNTEREXAMPLE_FOUND for run in self.backend_runs):
+                raise ValueError("Formal trace summary requires a counterexample backend result")
         if self.finding_fingerprint is not None:
             _require_sha256(self.finding_fingerprint, "Formal finding fingerprint")
             if self.finding_fingerprint != self.binding.candidate_fingerprint:
@@ -540,4 +648,6 @@ class FormalValidationArtifact:
         }
         if self.finding_fingerprint is not None:
             result["finding_fingerprint"] = self.finding_fingerprint
+        if self.trace is not None:
+            result["trace"] = self.trace.to_dict()
         return result

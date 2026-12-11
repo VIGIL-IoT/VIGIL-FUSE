@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/src/vigil_fuse/schemas/formal-validation-v2.schema.json",
+  "title": "FUSE Formal Validation Artifact v2",
+  "description": "Path-free normalized formal validation evidence. Bounded outcomes are not unbounded proofs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "validation_id",
+    "candidate",
+    "property",
+    "source",
+    "model_fingerprint",
+    "binding",
+    "backend_runs",
+    "outcome",
+    "interpretation",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "fuse-formal-validation-2" },
+    "validation_id": { "$ref": "#/$defs/text128" },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "fingerprint"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text128" },
+        "fingerprint": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "const": "FUSE-PROP-RTL-DEBUG-AUTH@1" },
+        "version": { "const": 1 }
+      }
+    },
+    "source": { "$ref": "#/$defs/source" },
+    "model_fingerprint": { "$ref": "#/$defs/sha256" },
+    "finding_fingerprint": { "$ref": "#/$defs/sha256" },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "property_id",
+        "candidate_id",
+        "candidate_fingerprint",
+        "source",
+        "module",
+        "signals",
+        "reset",
+        "structural_evidence",
+        "assumptions"
+      ],
+      "properties": {
+        "property_id": { "const": "FUSE-PROP-RTL-DEBUG-AUTH@1" },
+        "candidate_id": { "$ref": "#/$defs/text128" },
+        "candidate_fingerprint": { "$ref": "#/$defs/sha256" },
+        "source": { "$ref": "#/$defs/source" },
+        "module": { "$ref": "#/$defs/identifier" },
+        "signals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target", "guard", "clock", "reset"],
+          "properties": {
+            "target": { "$ref": "#/$defs/identifier" },
+            "guard": { "$ref": "#/$defs/identifier" },
+            "clock": { "$ref": "#/$defs/identifier" },
+            "reset": { "$ref": "#/$defs/identifier" }
+          }
+        },
+        "reset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["polarity", "style"],
+          "properties": {
+            "polarity": { "const": "active-low" },
+            "style": { "const": "synchronous" }
+          }
+        },
+        "structural_evidence": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "source_signal", "target_signal"],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "debug-control-path",
+                  "authorization-guard",
+                  "clocked-target",
+                  "synchronous-reset"
+                ]
+              },
+              "source_signal": { "$ref": "#/$defs/identifier" },
+              "target_signal": { "$ref": "#/$defs/identifier" }
+            }
+          }
+        },
+        "assumptions": { "$ref": "#/$defs/textArray" }
+      }
+    },
+    "backend_runs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/backendRun" }
+    },
+    "outcome": { "$ref": "#/$defs/outcome" },
+    "interpretation": { "$ref": "#/$defs/text512" },
+    "limitations": { "$ref": "#/$defs/textArray" },
+    "trace": { "$ref": "#/$defs/trace" }
+  },
+  "$defs": {
+    "text128": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "text512": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?![/\\\\])(?![A-Za-z]:)(?!.*(?:^|[/\\\\])\\.\\.(?:[/\\\\]|$))[^:]+$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "textArray": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text512" }
+    },
+    "outcome": {
+      "enum": [
+        "COUNTEREXAMPLE_FOUND",
+        "BOUNDED_NO_COUNTEREXAMPLE",
+        "PROPERTY_PROVEN",
+        "UNKNOWN",
+        "TIMEOUT",
+        "UNSUPPORTED",
+        "TOOL_ERROR",
+        "MODEL_INCOMPLETE",
+        "VALIDATION_CONFLICT"
+      ]
+    },
+    "backendRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "backend_version",
+        "solver",
+        "method",
+        "native_status",
+        "outcome",
+        "bound",
+        "engine_depth",
+        "model_fingerprint",
+        "assumptions",
+        "runtime_ms",
+        "timeout_ms",
+        "model_complete",
+        "diagnostic_code",
+        "yosys_version"
+      ],
+      "properties": {
+        "backend": { "enum": ["custom-smt", "symbiyosys", "spin", "z3", "cvc5"] },
+        "backend_version": { "$ref": "#/$defs/text128" },
+        "solver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "version"],
+          "properties": {
+            "id": { "anyOf": [{ "$ref": "#/$defs/text128" }, { "type": "null" }] },
+            "version": { "anyOf": [{ "$ref": "#/$defs/text128" }, { "type": "null" }] }
+          }
+        },
+        "method": { "enum": ["bounded-model-checking", "unbounded-proof"] },
+        "native_status": {
+          "enum": [
+            "SAT",
+            "UNSAT",
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "TIMEOUT",
+            "ERROR",
+            "UNSUPPORTED",
+            "MODEL_INCOMPLETE",
+            "SOLVER_DISAGREEMENT"
+          ]
+        },
+        "outcome": { "$ref": "#/$defs/outcome" },
+        "bound": { "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 1000 }, { "type": "null" }] },
+        "engine_depth": { "anyOf": [{ "type": "integer", "minimum": 1, "maximum": 1001 }, { "type": "null" }] },
+        "model_fingerprint": { "$ref": "#/$defs/sha256" },
+        "assumptions": { "$ref": "#/$defs/textArray" },
+        "runtime_ms": { "type": "integer", "minimum": 0, "maximum": 300000 },
+        "timeout_ms": { "type": "integer", "minimum": 1, "maximum": 300000 },
+        "model_complete": { "type": "boolean" },
+        "diagnostic_code": { "anyOf": [{ "$ref": "#/$defs/text128" }, { "type": "null" }] },
+        "yosys_version": { "anyOf": [{ "$ref": "#/$defs/text512" }, { "type": "null" }] }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "sha256", "cycle_count", "violation_step", "samples"],
+      "properties": {
+        "format": { "const": "fuse-sby-vcd-scalar-1" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "cycle_count": { "type": "integer", "minimum": 2, "maximum": 12 },
+        "violation_step": { "type": "integer", "minimum": 1, "maximum": 11 },
+        "samples": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["step", "target", "guard", "reset"],
+            "properties": {
+              "step": { "type": "integer", "minimum": 0, "maximum": 11 },
+              "target": { "enum": ["0", "1", "x", "z"] },
+              "guard": { "enum": ["0", "1", "x", "z"] },
+              "reset": { "enum": ["0", "1", "x", "z"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

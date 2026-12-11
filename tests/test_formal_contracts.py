@@ -1,10 +1,14 @@
 from dataclasses import FrozenInstanceError, replace
+import json
+from pathlib import Path
 
 import pytest
 
 from vigil_fuse.formal_contracts import (
     FormalBackendRun,
     FormalOutcome,
+    FormalTraceSample,
+    FormalTraceSummary,
     FormalValidationArtifact,
     PropertyBinding,
     StructuralEvidence,
@@ -82,6 +86,8 @@ def _run(
     method: str = "bounded-model-checking",
     native_status: str = "PASS",
     model_complete: bool = True,
+    engine_depth: int | None = None,
+    yosys_version: str | None = None,
 ) -> FormalBackendRun:
     return FormalBackendRun(
         backend="symbiyosys",
@@ -96,6 +102,14 @@ def _run(
         runtime_ms=12,
         timeout_ms=5000,
         model_complete=model_complete,
+        engine_depth=(
+            engine_depth
+            if engine_depth is not None
+            else 5
+            if method == "bounded-model-checking"
+            else None
+        ),
+        yosys_version=yosys_version,
     )
 
 
@@ -237,7 +251,12 @@ def test_artifact_detects_conflicting_definitive_backend_results() -> None:
         model_fingerprint=MODEL_FINGERPRINT,
         backend_runs=(
             _run(native_status="PASS"),
-            replace(_run(native_status="FAIL"), backend="z3", backend_version="5.5.0"),
+            replace(
+                _run(native_status="FAIL"),
+                backend="z3",
+                backend_version="5.5.0",
+                engine_depth=None,
+            ),
         ),
     )
 
@@ -264,3 +283,68 @@ def test_artifact_rejects_method_or_assumption_drift_from_property_contract() ->
             model_fingerprint=MODEL_FINGERPRINT,
             backend_runs=(incomplete_assumptions,),
         )
+
+
+def test_sby_artifact_schema_preserves_versions_depth_assumptions_and_trace_digest() -> None:
+    trace = FormalTraceSummary(
+        trace_sha256="e" * 64,
+        samples=(
+            FormalTraceSample(step=0, target="0", guard="0", reset="0"),
+            FormalTraceSample(step=1, target="1", guard="0", reset="1"),
+        ),
+        violation_step=1,
+    )
+    artifact = FormalValidationArtifact(
+        validation_id="fva-schema-sby",
+        binding=_binding(),
+        model_fingerprint=MODEL_FINGERPRINT,
+        backend_runs=(
+            _run(
+                native_status="FAIL",
+                engine_depth=5,
+                yosys_version="Yosys 0.71",
+            ),
+        ),
+        limitations=("A bounded counterexample applies only to the encoded model.",),
+        trace=trace,
+    )
+    document = artifact.to_dict()
+    schema_path = (
+        Path(__file__).parent.parent
+        / "src"
+        / "vigil_fuse"
+        / "schemas"
+        / "formal-validation-v2.schema.json"
+    )
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+
+    from jsonschema import Draft202012Validator, ValidationError
+
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(document)
+    assert document["outcome"] == FormalOutcome.COUNTEREXAMPLE_FOUND.value
+    assert document["backend_runs"][0]["method"] == "bounded-model-checking"  # type: ignore[index]
+    assert document["backend_runs"][0]["bound"] == 4  # type: ignore[index]
+    assert document["backend_runs"][0]["engine_depth"] == 5  # type: ignore[index]
+    assert document["backend_runs"][0]["backend_version"] == "0.61"  # type: ignore[index]
+    assert document["backend_runs"][0]["yosys_version"] == "Yosys 0.71"  # type: ignore[index]
+    assert document["backend_runs"][0]["solver"]["version"] == "5.5.0"  # type: ignore[index]
+    assert document["backend_runs"][0]["assumptions"] == list(_binding().assumptions)  # type: ignore[index]
+    assert document["source"]["sha256"] == _binding().source_sha256  # type: ignore[index]
+    assert document["model_fingerprint"] == MODEL_FINGERPRINT
+    assert document["trace"]["sha256"] == "e" * 64  # type: ignore[index]
+    assert (
+        "A bounded counterexample applies only to the encoded model."
+        in document["limitations"]  # type: ignore[operator]
+    )
+    assert "design.sv" not in str(document)
+
+    for unsafe_path in (
+        r"C:\private\rtl.sv",
+        r"\\server\share\rtl.sv",
+        r"rtl\..\private.sv",
+    ):
+        invalid_document = json.loads(json.dumps(document))
+        invalid_document["source"]["path"] = unsafe_path
+        with pytest.raises(ValidationError):
+            Draft202012Validator(schema).validate(invalid_document)
