@@ -58,7 +58,7 @@ b11 t
 
 
 def _parse(source: str, path: str = "rtl/debug_control.sv"):
-    parsed = parse_systemverilog(source, path, deadline=time.monotonic() + 3)
+    parsed = parse_systemverilog(source, path, deadline=time.monotonic() + 8)
     assert parsed.value is not None
     return parsed.value
 
@@ -314,7 +314,18 @@ def test_runner_uses_fixed_argv_caps_and_removes_success_workspace(
     monkeypatch.setattr(
         backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).stem}.exe"
     )
-    monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
+    version_probes: list[tuple[dict[str, str] | None, int | None]] = []
+
+    def inspect_version(
+        executable: str,
+        *,
+        environment_overrides: dict[str, str] | None = None,
+        timeout_seconds: int | None = None,
+    ) -> str:
+        version_probes.append((environment_overrides, timeout_seconds))
+        return "test-version"
+
+    monkeypatch.setattr(backend, "inspect_tool_version", inspect_version)
     monkeypatch.setattr(
         backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
     )
@@ -340,6 +351,11 @@ def test_runner_uses_fixed_argv_caps_and_removes_success_workspace(
     assert observed["output_limit_bytes"] == MAX_SBY_OUTPUT_BYTES
     assert "smtbmc cvc5" in observed["config"]
     assert result.native_status == "PASS"
+    assert len(version_probes) == 2
+    assert all(
+        environment == observed["environment_overrides"] and timeout == 15
+        for environment, timeout in version_probes
+    ), (version_probes, observed["environment_overrides"])
     assert not Path(observed["cwd"]).exists()
 
 
@@ -353,7 +369,11 @@ def test_runner_maps_timeout_and_cleans_workspace(
     monkeypatch.setattr(
         backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).name}"
     )
-    monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
+    monkeypatch.setattr(
+        backend,
+        "inspect_tool_version",
+        lambda executable, **kwargs: "test-version",
+    )
     monkeypatch.setattr(
         backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
     )
@@ -380,7 +400,11 @@ def test_runner_maps_output_limit_and_cleans_workspace(
     monkeypatch.setattr(
         backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).stem}.exe"
     )
-    monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
+    monkeypatch.setattr(
+        backend,
+        "inspect_tool_version",
+        lambda executable, **kwargs: "test-version",
+    )
     monkeypatch.setattr(
         backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
     )
@@ -409,7 +433,11 @@ def test_runner_retains_only_bounded_counterexample_bytes_and_cleans_workspace(
     monkeypatch.setattr(
         backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).name}"
     )
-    monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
+    monkeypatch.setattr(
+        backend,
+        "inspect_tool_version",
+        lambda executable, **kwargs: "test-version",
+    )
     monkeypatch.setattr(
         backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
     )

@@ -773,7 +773,7 @@ def _parser() -> argparse.ArgumentParser:
     formal_parser.add_argument(
         "--toolchain-root",
         type=Path,
-        help="isolated YosysHQ toolchain root containing bin and lib directories",
+        help="local YosysHQ toolchain root containing bin and lib directories",
     )
     formal_parser.add_argument(
         "--timeout",
@@ -847,7 +847,7 @@ def _parser() -> argparse.ArgumentParser:
     doctor_parser.add_argument(
         "--formal-toolchain-root",
         type=Path,
-        help="inspect an isolated YosysHQ toolchain root containing bin and lib directories",
+        help="inspect a local YosysHQ toolchain root containing bin and lib directories",
     )
     doctor_parser.add_argument(
         "--format", choices=("text", "json"), default="text", help="doctor output format"
@@ -1923,13 +1923,12 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
             )
             solver_runs = []
             for solver_name in selected_solver_names:
-                if search_path is not None:
+                if args.toolchain_root is None:
                     execution = run_formal_solver(
                         problem,
                         backend=solver_name,
                         timeout_seconds=timeout_seconds,
                         target=resolved_source,
-                        search_path=search_path,
                     )
                 else:
                     execution = run_formal_solver(
@@ -1937,6 +1936,8 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
                         backend=solver_name,
                         timeout_seconds=timeout_seconds,
                         target=resolved_source,
+                        search_path=search_path,
+                        toolchain_root=args.toolchain_root,
                     )
                 solver_runs.append(execution)
             executions = tuple(solver_runs)

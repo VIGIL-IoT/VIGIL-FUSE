@@ -7,6 +7,7 @@ import importlib
 from importlib import metadata
 import importlib.util
 from dataclasses import replace
+import math
 from pathlib import Path
 import re
 import shutil
@@ -23,6 +24,7 @@ _MAX_TOKENS = 200_000
 _MAX_UNITS = 500
 _MAX_NESTING = 256
 _MAX_PARSE_SECONDS_PER_FILE = 8.0
+_MAX_EXPLICIT_PARSE_SECONDS_PER_FILE = 30.0
 _MAX_DIAGNOSTICS = 8
 _MAX_TOKEN_TEXT = 512
 _CONTROL_TOKEN_TEXT = re.compile(r"[\x00-\x1f\x7f]")
@@ -504,8 +506,26 @@ def _failure(
     return ParseResult.partial(PARSER_NAME, None, (diagnostic,))
 
 
-def parse_systemverilog(source: str, path: str, *, deadline: float) -> ParseResult[RTLFileIR]:
+def parse_systemverilog(
+    source: str,
+    path: str,
+    *,
+    deadline: float,
+    per_file_timeout_seconds: float | None = None,
+) -> ParseResult[RTLFileIR]:
     """Parse one source without preprocessing, executing target code, or unbounded recovery."""
+    if per_file_timeout_seconds is None:
+        timeout_seconds = _MAX_PARSE_SECONDS_PER_FILE
+    elif (
+        isinstance(per_file_timeout_seconds, bool)
+        or not isinstance(per_file_timeout_seconds, (int, float))
+        or not math.isfinite(per_file_timeout_seconds)
+        or per_file_timeout_seconds <= 0
+        or per_file_timeout_seconds > _MAX_EXPLICIT_PARSE_SECONDS_PER_FILE
+    ):
+        raise ValueError("per-file timeout must be greater than zero and no more than 30 seconds")
+    else:
+        timeout_seconds = float(per_file_timeout_seconds)
     if not isinstance(source, str):
         return _failure(path, "invalid-source", "source must be decoded text", status="unparseable")
     try:
@@ -516,7 +536,7 @@ def parse_systemverilog(source: str, path: str, *, deadline: float) -> ParseResu
         )
     if len(source_bytes) > _MAX_FILE_BYTES:
         return _failure(path, "resource-limit", "source exceeds the 2 MiB parser limit")
-    parse_deadline = min(deadline, time.monotonic() + _MAX_PARSE_SECONDS_PER_FILE)
+    parse_deadline = min(deadline, time.monotonic() + timeout_seconds)
     if time.monotonic() >= parse_deadline:
         return _failure(path, "resource-limit", "parser deadline expired before parsing")
     if _max_delimiter_depth(source, _MAX_NESTING):

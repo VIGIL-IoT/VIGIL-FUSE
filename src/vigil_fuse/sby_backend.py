@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import math
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -19,6 +18,7 @@ from .analyzer_runtime import (
     resolve_host_executable,
     run_bounded_host_tool,
 )
+from .formal_toolchain import _path_is_within, formal_tool_environment
 from .formal_contracts import (
     FormalBackendRun,
     FormalTraceSample,
@@ -368,49 +368,6 @@ def parse_sby_status(status_text: str) -> Literal["PASS", "FAIL", "UNKNOWN", "ER
     return match.group(1)  # type: ignore[return-value]
 
 
-def _tool_environment(
-    executables: tuple[str, ...], *, toolchain_root: Path | None, target: Path | None
-) -> dict[str, str]:
-    paths = [str(Path(executable).resolve().parent) for executable in executables]
-    root: Path | None = None
-    lib_dir: Path | None = None
-    if toolchain_root is not None:
-        root = toolchain_root.expanduser().resolve(strict=True)
-        bin_dir = (root / "bin").resolve(strict=True)
-        lib_dir = (root / "lib").resolve(strict=True)
-        if not bin_dir.is_dir() or not lib_dir.is_dir():
-            raise ValueError("Formal toolchain root must contain bin and lib directories")
-        trusted_roots = [Path.cwd().resolve()]
-        if target is not None:
-            resolved_target = target.expanduser().resolve()
-            trusted_roots.append(
-                resolved_target.parent if resolved_target.is_file() else resolved_target
-            )
-        if any(
-            _path_is_within(root, untrusted_root)
-            or _path_is_within(bin_dir, untrusted_root)
-            or _path_is_within(lib_dir, untrusted_root)
-            for untrusted_root in trusted_roots
-        ):
-            raise ValueError("Formal toolchain paths must be outside the current and target trees")
-        paths[:0] = [str(bin_dir), str(lib_dir)]
-    system_root = os.environ.get("SystemRoot") or os.environ.get("WINDIR")
-    if system_root and (Path(system_root) / "System32").is_dir():
-        paths.append(str(Path(system_root) / "System32"))
-    path_value = os.pathsep.join(dict.fromkeys(paths))
-    overrides = {"PATH": path_value}
-    if root is not None:
-        assert lib_dir is not None
-        overrides["YOSYSHQ_ROOT"] = str(root)
-        python_path = lib_dir / ("python3.exe" if os.name == "nt" else "python3")
-        if python_path.is_file():
-            resolved_python = resolve_host_executable(str(python_path), target=target)
-            if resolved_python is None:
-                raise ValueError("Formal toolchain Python path is unsafe")
-            overrides["PYTHON_EXECUTABLE"] = resolved_python
-    return overrides
-
-
 def _within_workspace(path: Path, workspace: Path) -> bool:
     try:
         resolved_path = path.resolve(strict=True)
@@ -419,14 +376,6 @@ def _within_workspace(path: Path, workspace: Path) -> bool:
     except (OSError, RuntimeError, ValueError):
         return False
     return path.is_file() and not path.is_symlink()
-
-
-def _path_is_within(path: Path, root: Path) -> bool:
-    try:
-        path.resolve(strict=True).relative_to(root.resolve())
-    except (OSError, RuntimeError, ValueError):
-        return False
-    return True
 
 
 def _base_result(
@@ -518,10 +467,16 @@ def run_sby_validation(
     )
     executables = (sby_executable, yosys_executable, solver_executable)
     try:
-        environment = _tool_environment(executables, toolchain_root=toolchain_root, target=target)
-        sby_version = inspect_tool_version(sby_executable)
+        environment = formal_tool_environment(
+            executables, toolchain_root=toolchain_root, target=target
+        )
+        sby_version = inspect_tool_version(
+            sby_executable, environment_overrides=environment, timeout_seconds=15
+        )
         yosys_version = _inspect_yosys_version(yosys_executable, environment)
-        solver_version = inspect_tool_version(solver_executable)
+        solver_version = inspect_tool_version(
+            solver_executable, environment_overrides=environment, timeout_seconds=15
+        )
     except (OSError, RuntimeError, ValueError):
         return _base_result(
             "ERROR",

@@ -161,6 +161,25 @@ class OptionalAnalyzerTests(unittest.TestCase):
 
         self.assertEqual("scanner token=[REDACTED]", version)
 
+    def test_inspect_tool_version_accepts_bounded_timeout_and_environment(self) -> None:
+        fake_result = subprocess.CompletedProcess(
+            args=["sby"], returncode=0, stdout="SBY test-version\n", stderr=""
+        )
+        environment = {"PATH": "C:/formal/bin;C:/formal/lib"}
+        with patch("vigil_fuse.analyzer_runtime._run", return_value=fake_result) as run:
+            version = inspect_tool_version(
+                "sby", environment_overrides=environment, timeout_seconds=15
+            )
+
+        self.assertEqual("SBY test-version", version)
+        self.assertEqual(15, run.call_args.kwargs["timeout"])
+        self.assertEqual(environment, run.call_args.kwargs["environment_overrides"])
+
+    def test_inspect_tool_version_rejects_unbounded_timeout(self) -> None:
+        for timeout in (0, 31, True):
+            with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+                inspect_tool_version("sby", timeout_seconds=timeout)
+
     def test_macos_temp_directory_uses_the_physical_var_prefix(self) -> None:
         self.assertEqual(
             Path("/private/var/folders/session/T"),

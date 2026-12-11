@@ -4,6 +4,8 @@ from pathlib import Path
 import random
 from unittest.mock import patch
 
+import pytest
+
 from vigil_fuse.parse_resilience import ParseResult
 from vigil_fuse.parsers.antlr.systemverilog import adapter
 from vigil_fuse.rtl_ir import RTLFileIR
@@ -235,6 +237,29 @@ def test_per_file_time_limit_returns_partial_coverage() -> None:
     assert result.status == "partial"
     assert result.value is None
     assert result.diagnostics[0].reason == "resource-limit"
+
+
+def test_bounded_timeout_override_parses_with_a_larger_explicit_budget() -> None:
+    with patch.object(adapter, "_MAX_PARSE_SECONDS_PER_FILE", 0.0):
+        result = adapter.parse_systemverilog(
+            ACCEPTANCE_MODULE,
+            "rtl/access_ctrl.sv",
+            deadline=adapter.time.monotonic() + 20,
+            per_file_timeout_seconds=20,
+        )
+
+    assert result.status == "full"
+
+
+def test_timeout_override_rejects_values_outside_the_hard_bound() -> None:
+    for timeout in (0.0, 30.1, float("nan"), True):
+        with pytest.raises(ValueError, match="per-file timeout"):
+            adapter.parse_systemverilog(
+                ACCEPTANCE_MODULE,
+                "rtl/access_ctrl.sv",
+                deadline=adapter.time.monotonic() + 30,
+                per_file_timeout_seconds=timeout,
+            )
 
 
 def test_token_limit_truncates_with_an_explicit_diagnostic() -> None:
