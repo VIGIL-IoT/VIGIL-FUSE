@@ -103,7 +103,20 @@ jobs:
         run: python -m ruff format --check src tests scripts
       - name: Run FUSE security self-scan
         run: |
-          vigil-fuse scan . --no-network --no-sbom --no-vulnerabilities --no-firmware --no-git-history --exclude "tests/fixtures/matlab-security/**" --exclude "tests/fixtures/parser-torture/**" --exclude "tests/fixtures/rtl/**" --format json --output "$RUNNER_TEMP/fuse-self-scan.json"
+          # Keep a bounded 3 MiB source limit so the generated ANTLR parser is scanned in full.
+          vigil-fuse scan . \
+            --no-network \
+            --no-sbom \
+            --no-vulnerabilities \
+            --no-firmware \
+            --no-git-history \
+            --max-file-bytes 3145728 \
+            --exclude "tests/fixtures/matlab-security/**" \
+            --exclude "tests/fixtures/parser-torture/**" \
+            --exclude "tests/fixtures/rtl/**" \
+            --exclude "tests/fixtures/software-hybrid/rtl/**" \
+            --format json \
+            --output "$RUNNER_TEMP/fuse-self-scan.json"
           python - <<'PY'
           import json
           import os
