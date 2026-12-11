@@ -373,7 +373,9 @@ def graph_from_report(report: dict[str, Any]) -> EvidenceGraph:
             "RTLSignal",
             list(key),
             observation="security-relevant-identifier",
-            direction=direction if direction in {"input", "output", "inout", "internal"} else "unknown",
+            direction=direction
+            if direction in {"input", "output", "inout", "internal"}
+            else "unknown",
             conditional=conditional,
             source_line=line,
         )

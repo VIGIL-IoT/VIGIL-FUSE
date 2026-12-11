@@ -430,7 +430,10 @@ def _unit_syntax(
         if keyword_index is None:
             continue
         name_index = keyword_index + 1
-        while name_index < len(span) and span[name_index].text.casefold() in {"automatic", "static"}:
+        while name_index < len(span) and span[name_index].text.casefold() in {
+            "automatic",
+            "static",
+        }:
             name_index += 1
         while name_index < len(span) and span[name_index].kind != "identifier":
             name_index += 1
@@ -501,16 +504,16 @@ def _failure(
     return ParseResult.partial(PARSER_NAME, None, (diagnostic,))
 
 
-def parse_systemverilog(
-    source: str, path: str, *, deadline: float
-) -> ParseResult[RTLFileIR]:
+def parse_systemverilog(source: str, path: str, *, deadline: float) -> ParseResult[RTLFileIR]:
     """Parse one source without preprocessing, executing target code, or unbounded recovery."""
     if not isinstance(source, str):
         return _failure(path, "invalid-source", "source must be decoded text", status="unparseable")
     try:
         source_bytes = source.encode("utf-8", errors="strict")
     except UnicodeEncodeError:
-        return _failure(path, "invalid-source", "source is not valid UTF-8 text", status="unparseable")
+        return _failure(
+            path, "invalid-source", "source is not valid UTF-8 text", status="unparseable"
+        )
     if len(source_bytes) > _MAX_FILE_BYTES:
         return _failure(path, "resource-limit", "source exceeds the 2 MiB parser limit")
     parse_deadline = min(deadline, time.monotonic() + _MAX_PARSE_SECONDS_PER_FILE)
@@ -570,9 +573,7 @@ def parse_systemverilog(
         if token.type == token_type.EOF:
             break
         symbolic_name = (
-            lexer.symbolicNames[token.type]
-            if 0 <= token.type < len(lexer.symbolicNames)
-            else ""
+            lexer.symbolicNames[token.type] if 0 <= token.type < len(lexer.symbolicNames) else ""
         )
         if token.channel == lexer.COMMENTS or token.channel == token_type.HIDDEN_CHANNEL:
             continue
@@ -596,7 +597,9 @@ def parse_systemverilog(
                     macro_depth = max(0, macro_depth - 1)
                 continue
             if symbolic_name == "SOURCE_TEXT":
-                source_text_tokens.append((token.text or "", token.line, token.column, macro_depth > 0))
+                source_text_tokens.append(
+                    (token.text or "", token.line, token.column, macro_depth > 0)
+                )
                 directives.append(
                     _make_token("source_text", path, token.line, token.column, directive=True)
                 )
@@ -657,7 +660,7 @@ def parse_systemverilog(
     value = RTLFileIR(
         path=path,
         tokens=tuple(file_tokens[:_MAX_TOKENS]),
-        directives=tuple(directives[:_MAX_DIAGNOSTICS * 16]),
+        directives=tuple(directives[: _MAX_DIAGNOSTICS * 16]),
         units=units,
         omitted_units=omitted_units,
     )

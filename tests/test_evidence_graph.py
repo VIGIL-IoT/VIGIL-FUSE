@@ -158,8 +158,16 @@ def test_graph_maps_rtl_security_signals_and_conservative_assignment_references(
     ]
     assert len(assignments) == 1
     assert assignments[0]["assertion"] == "INFERRED"
-    assert any("runtime reachability are not resolved" in item for item in assignments[0]["limitations"])
-    schema = Path(__file__).parents[1] / "src" / "vigil_fuse" / "schemas" / "evidence-graph-1.1.schema.json"
+    assert any(
+        "runtime reachability are not resolved" in item for item in assignments[0]["limitations"]
+    )
+    schema = (
+        Path(__file__).parents[1]
+        / "src"
+        / "vigil_fuse"
+        / "schemas"
+        / "evidence-graph-1.1.schema.json"
+    )
     Draft202012Validator(json.loads(schema.read_text(encoding="utf-8"))).validate(
         graph_result.to_dict()
     )

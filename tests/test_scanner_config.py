@@ -30,9 +30,7 @@ def test_scanner_defaults_preserve_existing_scan_configuration(tmp_path: Path) -
 
 @pytest.mark.parametrize("backend", ("native", "antlr", "auto"))
 def test_scan_config_selects_an_rtl_parser_backend(tmp_path: Path, backend: str) -> None:
-    config = load_config(
-        _write_config(tmp_path, f"[scan]\nrtl_parser = '{backend}'\n")
-    )
+    config = load_config(_write_config(tmp_path, f"[scan]\nrtl_parser = '{backend}'\n"))
 
     assert config.rtl_parser == backend
 

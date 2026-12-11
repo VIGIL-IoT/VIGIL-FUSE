@@ -149,7 +149,9 @@ def _source_paths(root: Path) -> list[Path]:
     return sorted(paths, key=lambda item: item.relative_to(root).as_posix().casefold())
 
 
-def _summarize(rows: list[dict[str, Any]], parser_key: str, *, omitted_files: int) -> dict[str, Any]:
+def _summarize(
+    rows: list[dict[str, Any]], parser_key: str, *, omitted_files: int
+) -> dict[str, Any]:
     statuses: Counter[str] = Counter()
     totals: Counter[str] = Counter()
     elapsed_ms = 0.0

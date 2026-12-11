@@ -70,7 +70,7 @@ def test_syntax_errors_retain_partial_units_and_bounded_diagnostics() -> None:
 
 
 def test_preprocessor_directives_remain_partial_without_expansion() -> None:
-    source = "`include \"defs.svh\"\n`ifdef FUSE_DEBUG\nmodule candidate; endmodule\n`endif\n"
+    source = '`include "defs.svh"\n`ifdef FUSE_DEBUG\nmodule candidate; endmodule\n`endif\n'
 
     result = _parse(source)
 
@@ -81,9 +81,7 @@ def test_preprocessor_directives_remain_partial_without_expansion() -> None:
 
 
 def test_preprocessor_tokens_keep_include_paths_and_conditional_source_distinct() -> None:
-    result = _parse(
-        '`include "defs.svh"\n`ifdef FUSE_DEBUG\nmodule candidate; endmodule\n`endif\n'
-    )
+    result = _parse('`include "defs.svh"\n`ifdef FUSE_DEBUG\nmodule candidate; endmodule\n`endif\n')
 
     assert result.value is not None
     tokens = {(token.text, token.kind, token.conditional) for token in result.value.tokens}
@@ -118,7 +116,9 @@ def test_escaped_identifier_line_terminator_is_not_retained_as_token_text() -> N
 
     assert result.status == "full"
     assert result.value is not None
-    assert any(token.text == "signal" and token.kind == "identifier" for token in result.value.tokens)
+    assert any(
+        token.text == "signal" and token.kind == "identifier" for token in result.value.tokens
+    )
     assert all(
         not any(ord(character) < 32 or ord(character) == 127 for character in token.text)
         for token in result.value.tokens
@@ -135,8 +135,12 @@ def test_structural_fixture_reaches_fuse_ir_without_vulnerability_claim() -> Non
     units, omitted = _rtl_file_ir_units(result.value, 500)
     assert omitted == 0
     access = next(unit for unit in units if unit["name"] == "access_ctrl")
-    parsed, _, events, _ = _parse_unit(access, "tests/fixtures/rtl/antlr/structural_features.sv", "SystemVerilog")
-    unit_ir = _rtl_unit_ir(access, parsed, events, "tests/fixtures/rtl/antlr/structural_features.sv")
+    parsed, _, events, _ = _parse_unit(
+        access, "tests/fixtures/rtl/antlr/structural_features.sv", "SystemVerilog"
+    )
+    unit_ir = _rtl_unit_ir(
+        access, parsed, events, "tests/fixtures/rtl/antlr/structural_features.sv"
+    )
 
     assert unit_ir is not None
     facts = unit_ir.to_report_dict()["facts"]

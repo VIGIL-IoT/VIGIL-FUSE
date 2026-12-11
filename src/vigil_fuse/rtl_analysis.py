@@ -1405,7 +1405,9 @@ def _rtl_unit_ir(
     if isinstance(ports, list):
         for port in ports[:_RTL_MAX_ITEMS]:
             if isinstance(port, dict) and isinstance(port.get("name"), str):
-                add_fact("port", port["name"], syntax.location.line, {"direction": port.get("direction")})
+                add_fact(
+                    "port", port["name"], syntax.location.line, {"direction": port.get("direction")}
+                )
 
     parameters = report_unit.get("parameters")
     if isinstance(parameters, list):
@@ -1414,7 +1416,16 @@ def _rtl_unit_ir(
                 add_fact("parameter", name, syntax.location.line)
 
     declaration_words = _TYPE_WORDS | {
-        "wire", "tri0", "tri1", "triand", "trior", "trireg", "wand", "wor", "supply0", "supply1"
+        "wire",
+        "tri0",
+        "tri1",
+        "triand",
+        "trior",
+        "trireg",
+        "wand",
+        "wor",
+        "supply0",
+        "supply1",
     }
     structural_tokens = [
         _Token(item.text, item.location.line, item.kind, item.conditional) for item in syntax_tokens
@@ -1427,7 +1438,9 @@ def _rtl_unit_ir(
             continue
         end = _end_at_semicolon(structural_tokens, index + 1)
         for piece in _split(structural_tokens[index + 1 : end], ","):
-            left = piece[: next((i for i, item in enumerate(piece) if item.value == "="), len(piece))]
+            left = piece[
+                : next((i for i, item in enumerate(piece) if item.value == "="), len(piece))
+            ]
             names = [
                 item.value
                 for item in left
@@ -1709,7 +1722,9 @@ def analyze_rtl(
             adapter.inspect_antlr_runtime()["summary"]["status"] == "AVAILABLE"
         )
         antlr_adapter = adapter
-    executable = None if use_antlr else resolve_host_executable("verible-verilog-syntax", target=root)
+    executable = (
+        None if use_antlr else resolve_host_executable("verible-verilog-syntax", target=root)
+    )
     use_verible = executable is not None and not analyzer_sandbox_active() and not use_antlr
     version = inspect_tool_version(executable) if use_verible and executable else None
     backend = (
@@ -1719,7 +1734,9 @@ def analyze_rtl(
         if use_verible
         else "FUSE structural parser (Verible unavailable or sandboxed)"
     )
-    parser_version = antlr_adapter.ANTLR_VERSION if use_antlr and antlr_adapter else version or "builtin-1"
+    parser_version = (
+        antlr_adapter.ANTLR_VERSION if use_antlr and antlr_adapter else version or "builtin-1"
+    )
     parse_coverage_parser = (
         antlr_adapter.PARSER_NAME
         if use_antlr and antlr_adapter

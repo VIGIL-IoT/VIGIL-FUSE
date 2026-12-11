@@ -17,9 +17,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 GRAMMAR_DIR = ROOT / "grammars" / "antlr" / "systemverilog"
-OUTPUT_DIR = (
-    ROOT / "src" / "vigil_fuse" / "parsers" / "antlr" / "systemverilog" / "generated"
-)
+OUTPUT_DIR = ROOT / "src" / "vigil_fuse" / "parsers" / "antlr" / "systemverilog" / "generated"
 ANTLR_VERSION = "4.13.2"
 ANTLR_JAR_NAME = f"antlr-{ANTLR_VERSION}-complete.jar"
 ANTLR_JAR_SHA256 = "eae2dfa119a64327444672aff63e9ec35a20180dc5b8090b7a6ab85125df4d76"
@@ -32,9 +30,7 @@ GRAMMAR_BLOBS = {
 GENERATED_NAMES = ("SystemVerilogLexer.py", "SystemVerilogParser.py")
 
 
-def verify_generator_checksum(
-    jar_path: Path, expected_sha256: str = ANTLR_JAR_SHA256
-) -> None:
+def verify_generator_checksum(jar_path: Path, expected_sha256: str = ANTLR_JAR_SHA256) -> None:
     """Reject missing or modified generator binaries before execution."""
     if not jar_path.is_file():
         raise FileNotFoundError(f"ANTLR generator not found: {jar_path}")
@@ -48,7 +44,9 @@ def verify_generator_version(output: str, expected_version: str = ANTLR_VERSION)
     match = re.search(r"ANTLR Parser Generator\s+Version\s+(\d+\.\d+\.\d+)", output)
     if match is None or match.group(1) != expected_version:
         actual = match.group(1) if match else "unknown"
-        raise ValueError(f"ANTLR generator version mismatch: expected {expected_version}, got {actual}")
+        raise ValueError(
+            f"ANTLR generator version mismatch: expected {expected_version}, got {actual}"
+        )
 
 
 def verify_pinned_grammar_files(grammar_dir: Path = GRAMMAR_DIR) -> None:
@@ -178,7 +176,9 @@ def _annotate_generated_source(source: str, filename: str) -> str:
     if license_start < 0 or license_end < 0:
         raise ValueError(f"Pinned grammar is missing its upstream license header: {grammar_name}")
     license_lines = grammar_source[license_start + 2 : license_end].strip().splitlines()
-    python_license = "\n".join(f"# {line.rstrip()}" if line.strip() else "#" for line in license_lines)
+    python_license = "\n".join(
+        f"# {line.rstrip()}" if line.strip() else "#" for line in license_lines
+    )
     generated_from = re.compile(
         rf"(?m)^# Generated from .+ by ANTLR {re.escape(ANTLR_VERSION)}[ \t]*$"
     )
@@ -230,7 +230,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return generate(check=args.check, generator_jar=args.generator_jar)
-    except (FileNotFoundError, OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+    except (
+        FileNotFoundError,
+        OSError,
+        RuntimeError,
+        ValueError,
+        subprocess.TimeoutExpired,
+    ) as error:
         print(f"ANTLR generation error: {error}", file=sys.stderr)
         return 2
 
