@@ -1,5 +1,7 @@
 [scan]
 profile = "generic"
+# Experimental RTL parser: native (default), antlr, or auto.
+rtl_parser = "native"
 # Optional stable identity for reports and baselines. Set this to your own name.
 # target_label = "organization/repository"
 include = []

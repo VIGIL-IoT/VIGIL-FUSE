@@ -109,6 +109,70 @@ def test_graph_rejects_duplicate_producer_coverage_capabilities(tmp_path: Path) 
         eg.graph_from_report(report)
 
 
+def test_graph_maps_rtl_security_signals_and_conservative_assignment_references() -> None:
+    fixture = Path(__file__).parent / "fixtures" / "rtl" / "insecure"
+    report = json.loads(to_json(scan(fixture, profile="rtl", rtl_parser="antlr")))
+
+    graph_result = eg.graph_from_report(report)
+    modules = {
+        node["identity"][1]: node
+        for node in graph_result.nodes.values()
+        if node["type"] == "RTLModule"
+    }
+    signals = {
+        node["identity"][2]: node
+        for node in graph_result.nodes.values()
+        if node["type"] == "RTLSignal"
+    }
+
+    assert "external_debug_enable" in modules
+    assert signals["external_debug_enable"]["attributes"]["direction"] == "input"
+    assert signals["debug_mux"]["attributes"]["direction"] == "output"
+    module_id = next(
+        node_id
+        for node_id, node in graph_result.nodes.items()
+        if node["type"] == "RTLModule" and node["identity"][1] == "external_debug_enable"
+    )
+    debug_input_id = next(
+        node_id
+        for node_id, node in graph_result.nodes.items()
+        if node["type"] == "RTLSignal" and node["identity"][2] == "external_debug_enable"
+    )
+    debug_output_id = next(
+        node_id
+        for node_id, node in graph_result.nodes.items()
+        if node["type"] == "RTLSignal" and node["identity"][2] == "debug_mux"
+    )
+    assert any(
+        edge["source"] == module_id
+        and edge["target"] == debug_input_id
+        and edge["relation"] == "references"
+        for edge in graph_result.edges.values()
+    )
+    assignments = [
+        edge
+        for edge in graph_result.edges.values()
+        if edge["source"] == debug_input_id
+        and edge["target"] == debug_output_id
+        and edge["relation"] == "references"
+    ]
+    assert len(assignments) == 1
+    assert assignments[0]["assertion"] == "INFERRED"
+    assert any(
+        "runtime reachability are not resolved" in item for item in assignments[0]["limitations"]
+    )
+    schema = (
+        Path(__file__).parents[1]
+        / "src"
+        / "vigil_fuse"
+        / "schemas"
+        / "evidence-graph-1.1.schema.json"
+    )
+    Draft202012Validator(json.loads(schema.read_text(encoding="utf-8"))).validate(
+        graph_result.to_dict()
+    )
+
+
 def test_graph_rejects_non_plan_only_selected_route_without_a_matching_run(
     tmp_path: Path,
 ) -> None:

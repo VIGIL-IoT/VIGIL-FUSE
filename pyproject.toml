@@ -34,6 +34,7 @@ classifiers = [
 
 [project.optional-dependencies]
 cliui = ["prompt-toolkit>=3.0.53,<4"]
+antlr = ["antlr4-python3-runtime==4.13.2"]
 esp-idf = ["PyYAML>=6.0.4,<7"]
 matlab = ["tree-sitter>=0.25,<0.28", "tree-sitter-matlab>=1.3.4,<1.4"]
 research = ["jsonschema>=4.26.0,<5", "matplotlib>=3.10,<4", "psutil>=7.2.2,<8"]
@@ -77,16 +78,21 @@ vigil_fuse = ["hardware_advisories.json", "schemas/*.json", "resources/ghidra/*.
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-extend-exclude = ["tests/fixtures/parser-torture/python/**/*.py"]
+extend-exclude = [
+  "tests/fixtures/parser-torture/python/**/*.py",
+  "src/vigil_fuse/parsers/antlr/systemverilog/generated/**/*.py",
+]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
 
 [tool.mypy]
 python_version = "3.11"
+exclude = ["src/vigil_fuse/parsers/antlr/systemverilog/generated/.*"]
 files = [
   "src/vigil_fuse",
   "scripts/benchmark_scan.py",
+  "scripts/compare_rtl_parsers.py",
   "scripts/benchmark_rule_pack_engine.py",
   "scripts/generate_language_composition.py",
   "scripts/benchmark_repository_cohort.py",
@@ -117,6 +123,7 @@ strict = true
 branch = true
 relative_files = true
 source = ["vigil_fuse"]
+omit = ["*/parsers/antlr/systemverilog/generated/*"]
 
 [tool.coverage.report]
 show_missing = true

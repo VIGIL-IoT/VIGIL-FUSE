@@ -374,8 +374,11 @@ def scan(
     max_discovered_directories: int = MAX_DISCOVERED_DIRECTORIES,
     max_source_bytes: int = MAX_TOTAL_SOURCE_BYTES,
     max_scan_seconds: int = MAX_SCAN_SECONDS,
+    rtl_parser: Literal["native", "antlr", "auto"] = "native",
     event_tracker: ScanEventTracker | None = None,
 ) -> ScanResult:
+    if rtl_parser not in {"native", "antlr", "auto"}:
+        raise ValueError("rtl_parser must be one of: native, antlr, auto")
     requested = Path(target).expanduser()
     try:
         assert_no_path_aliases(requested)
@@ -1102,6 +1105,7 @@ def scan(
             hardware_items,
             requested if requested.is_dir() else requested.parent,
             deadline=scan_deadline,
+            rtl_parser=rtl_parser,
         )
     except Exception:
         rtl_analysis = RTLAnalysis(

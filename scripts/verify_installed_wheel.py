@@ -135,7 +135,7 @@ def main() -> int:
         ).resolve()
         assert installed_module.is_relative_to(environment_path.resolve())
         run(
-            [str(python), "-m", "pip", "install", f"{wheels[0]}[test,matlab]"],
+            [str(python), "-m", "pip", "install", f"{wheels[0]}[test,matlab,antlr]"],
             cwd=outside,
             env=environment,
         )

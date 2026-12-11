@@ -57,9 +57,7 @@ config = load_config("fuse.toml")
 target = Path(".").resolve()
 registry = default_scanner_registry()
 target_identity = config.target_label or "path-sha256:" + target_path_sha256(target)
-policy = execution_policy_from_settings(
-    config.scanner, config.adapter("osv-scanner")
-)
+policy = execution_policy_from_settings(config.scanner, config.adapter("osv-scanner"))
 invocation = AdapterInvocation(
     target=target,
     output_dir=Path(".fuse-results"),

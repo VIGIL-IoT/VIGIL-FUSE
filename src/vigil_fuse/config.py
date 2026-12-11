@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 import math
+from typing import Literal, cast
 
 from .profiles import PROFILES
 from .reasoning.config import ReasoningConfig, parse_config
@@ -60,6 +61,7 @@ class AdapterRuntimeConfig:
 @dataclass(frozen=True)
 class ScanConfig:
     profile: str = "generic"
+    rtl_parser: Literal["native", "antlr", "auto"] = "native"
     target_label: str | None = None
     include: tuple[str, ...] = ()
     exclude: tuple[str, ...] = ()
@@ -304,6 +306,7 @@ def load_config(path: str | Path) -> ScanConfig:
         "max_source_bytes",
         "max_scan_seconds",
         "max_firmware_bytes",
+        "rtl_parser",
     }
     unknown_rules = set(rules_data) - {"disabled"}
     unknown_report = set(report_data) - {"output_dir"}
@@ -324,6 +327,14 @@ def load_config(path: str | Path) -> ScanConfig:
     profile = scan_data.get("profile", "generic")
     if not isinstance(profile, str) or profile not in PROFILES:
         raise ValueError(f"Config profile must be one of: {', '.join(PROFILES)}")
+    rtl_parser_value = scan_data.get("rtl_parser", "native")
+    if not isinstance(rtl_parser_value, str) or rtl_parser_value not in {
+        "native",
+        "antlr",
+        "auto",
+    }:
+        raise ValueError("Config 'scan.rtl_parser' must be native, antlr, or auto")
+    rtl_parser = cast(Literal["native", "antlr", "auto"], rtl_parser_value)
     target_label = scan_data.get("target_label")
     if target_label is not None:
         target_label = validate_target_label(target_label)
@@ -400,6 +411,7 @@ def load_config(path: str | Path) -> ScanConfig:
         scanner_policy_explicit="scanner" in data,
         adapters=_adapter_runtime_configs(adapters_data),
         profile=profile,
+        rtl_parser=rtl_parser,
         target_label=target_label,
         include=_string_list(scan_data.get("include", []), "scan.include"),
         exclude=_string_list(scan_data.get("exclude", []), "scan.exclude"),

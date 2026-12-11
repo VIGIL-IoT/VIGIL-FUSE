@@ -41,6 +41,8 @@
               "Pin",
               "Policy",
               "RuntimeObservation",
+              "RTLModule",
+              "RTLSignal",
               "Service",
               "Symbol",
               "TranslationUnit",

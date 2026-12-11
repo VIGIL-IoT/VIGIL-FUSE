@@ -1,6 +1,6 @@
 # Dependency model
 
-FUSE uses the Python standard library for the base scanner, CLI, reports, and setup coordination. `pyproject.toml` is the packaging source of truth. The base pip installation has no runtime dependencies. The optional `matlab` extra installs Tree-sitter and its MATLAB grammar for source-only MATLAB analysis; it does not install system software or MATLAB.
+FUSE uses the Python standard library for the base scanner, CLI, reports, and setup coordination. `pyproject.toml` is the packaging source of truth. The base pip installation has no runtime dependencies. The optional `matlab` extra installs Tree-sitter and its MATLAB grammar for source-only MATLAB analysis; it does not install system software or MATLAB. The optional `antlr` extra installs the pinned ANTLR 4.13.2 Python runtime for the experimental SystemVerilog backend. Java and the ANTLR generator are only needed when regenerating the committed parser files.
 
 The setup manifest is `src/vigil_fuse/setup/tools.json`, schema version 1. It is packaged in the wheel and stores platform assets, HTTPS publisher URLs, pinned SHA-256 digests, version commands, categories, and manual installation sources. The downloader checks the declared publisher, HTTPS redirect host, size limit, checksum, and extracted executable version before placing a tool in the managed directory.
 

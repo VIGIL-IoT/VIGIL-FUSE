@@ -19,8 +19,9 @@ SUPPORTED_VERSIONS = frozenset({"1.0", VERSION})
 MAX_BYTES = 16 * 1024 * 1024
 MAX_NODES = 10000
 MAX_EDGES = 30000
+MAX_RTL_GRAPH_SIGNALS = 2000
 NODE_TYPES = frozenset(
-    "Finding File Function Symbol Component Package Advisory FirmwareImage Binary HardwareComponent Net Pin Interface BuildTarget TranslationUnit Policy AnalyzerRun EvidenceArtifact Filesystem Service Configuration RuntimeObservation CallPath VulnerableSymbol".split()
+    "Finding File Function Symbol Component Package Advisory FirmwareImage Binary HardwareComponent Net Pin Interface BuildTarget TranslationUnit Policy AnalyzerRun EvidenceArtifact Filesystem Service Configuration RuntimeObservation CallPath VulnerableSymbol RTLModule RTLSignal".split()
 )
 EDGE_TYPES = frozenset(
     "contains builds includes depends_on calls may_call flows_to connected_to configured_by derived_from verified_by supports contradicts corresponds_to sanitized_by references".split()
@@ -343,11 +344,139 @@ def graph_from_report(report: dict[str, Any]) -> EvidenceGraph:
         )
         for item in context.get("configuration_files", []):
             link(target, file(item["path"], item.get("sha256") or "unknown"), "configured_by")
-    for item in report.get("hardware_inventory", {}).get("rtl_analysis", {}).get("files", []):
-        if isinstance(item, dict) and item.get("path"):
-            f = file(item["path"], item.get("sha256") or "unknown")
-            candidate = graph.node("BuildTarget", ["rtl-candidate", item["path"]])
-            link(candidate, f, "includes", "INFERRED")
+    rtl_analysis = report.get("hardware_inventory", {}).get("rtl_analysis", {})
+    rtl_modules: dict[tuple[str, str], str] = {}
+    rtl_signals: dict[tuple[str, str, str], str] = {}
+
+    def rtl_signal(
+        path: str,
+        module_name: str,
+        module_id: str,
+        name: object,
+        line: int,
+        *,
+        direction: str = "unknown",
+        conditional: bool = False,
+    ) -> str | None:
+        try:
+            signal_name = text(name)
+        except ValueError:
+            return None
+        if len(signal_name) > 512:
+            return None
+        key = (path, module_name, signal_name)
+        if key in rtl_signals:
+            return rtl_signals[key]
+        if len(rtl_signals) >= MAX_RTL_GRAPH_SIGNALS:
+            return None
+        signal_id = graph.node(
+            "RTLSignal",
+            list(key),
+            observation="security-relevant-identifier",
+            direction=direction
+            if direction in {"input", "output", "inout", "internal"}
+            else "unknown",
+            conditional=conditional,
+            source_line=line,
+        )
+        rtl_signals[key] = signal_id
+        link(module_id, signal_id, "references", "INFERRED")
+        return signal_id
+
+    rtl_files = rtl_analysis.get("files", []) if isinstance(rtl_analysis, dict) else []
+    if isinstance(rtl_files, list):
+        for item in rtl_files[:200]:
+            if not isinstance(item, dict) or not item.get("path"):
+                continue
+            path = relative_path(item["path"])
+            source_file = file(path, item.get("sha256") or "unknown")
+            candidate = graph.node("BuildTarget", ["rtl-candidate", path])
+            link(candidate, source_file, "includes", "INFERRED")
+            units = item.get("units", [])
+            if not isinstance(units, list):
+                continue
+            for unit in units[:100]:
+                if (
+                    not isinstance(unit, dict)
+                    or unit.get("kind") != "module"
+                    or not isinstance(unit.get("name"), str)
+                ):
+                    continue
+                module_name = text(unit["name"])
+                line = unit.get("line")
+                if type(line) is not int or line < 1:
+                    continue
+                module_id = graph.node(
+                    "RTLModule",
+                    [path, module_name, line],
+                    language=text(item.get("language") or "unknown"),
+                    parser_backend=text(item.get("parse_status") or "unknown"),
+                    source_line=line,
+                )
+                link(source_file, module_id, "contains", "OBSERVED")
+                rtl_modules[(path, module_name)] = module_id
+                signals = unit.get("debug_test_signals", [])
+                if not isinstance(signals, list):
+                    continue
+                for signal in signals[:100]:
+                    if not isinstance(signal, dict):
+                        continue
+                    signal_line = signal.get("line")
+                    if type(signal_line) is not int or signal_line < 1:
+                        signal_line = line
+                    rtl_signal(
+                        path,
+                        module_name,
+                        module_id,
+                        signal.get("name"),
+                        signal_line,
+                        direction=str(signal.get("direction", "unknown")),
+                        conditional=signal.get("conditional") is True,
+                    )
+
+    events = rtl_analysis.get("evidence", []) if isinstance(rtl_analysis, dict) else []
+    if isinstance(events, list):
+        for event in events[:200]:
+            if not isinstance(event, dict) or event.get("kind") != "rtl-debug-control":
+                continue
+            raw_path = event.get("file")
+            raw_module = event.get("module")
+            raw_evidence = event.get("evidence")
+            if not isinstance(raw_path, str) or not isinstance(raw_module, str):
+                continue
+            path = relative_path(raw_path)
+            module_name = text(raw_module)
+            matched_module_id = rtl_modules.get((path, module_name))
+            if matched_module_id is None:
+                continue
+            event_line = event.get("line")
+            if type(event_line) is not int or event_line < 1:
+                event_line = 1
+            source_id = rtl_signal(
+                path, module_name, matched_module_id, event.get("signal"), event_line
+            )
+            controls = raw_evidence.get("controls", []) if isinstance(raw_evidence, dict) else []
+            if source_id is None or not isinstance(controls, list):
+                continue
+            for target_name in controls[:100]:
+                target_id = rtl_signal(
+                    path, module_name, matched_module_id, target_name, event_line
+                )
+                if target_id is None or target_id == source_id:
+                    continue
+                graph.edge(
+                    source_id,
+                    target_id,
+                    "references",
+                    producer=run,
+                    method="rtl-static-assignment-input",
+                    evidence_refs=[*graph.provenance, f"{path}:{line}:rtl-debug-control"],
+                    assertion="INFERRED",
+                    limitations=[
+                        "Static identifier occurrence in an assignment expression; control flow and runtime reachability are not resolved.",
+                        "This relationship does not establish synthesized use, physical exposure, or a vulnerability.",
+                    ],
+                )
     for item in report.get("hardware_bom", {}).get("components", []):
         graph.node("HardwareComponent", [report["hardware_bom"].get("sha256"), item["reference"]])
     netlist = report.get("hardware_netlist", {})

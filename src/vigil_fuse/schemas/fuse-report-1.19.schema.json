@@ -492,6 +492,10 @@
                           "type": "integer",
                           "minimum": 1,
                           "maximum": 1000000000
+                        },
+                        "message": {
+                          "type": "string",
+                          "maxLength": 240
                         }
                       },
                       "additionalProperties": false
@@ -713,7 +717,11 @@
                       "too-large",
                       "time-limit",
                       "verible",
-                      "structural-fallback"
+                        "structural-fallback",
+                        "antlr",
+                        "antlr-unsupported",
+                        "antlr-unparseable",
+                        "antlr-failed"
                     ]
                   },
                   "syntax_error_count": {
@@ -2292,6 +2300,8 @@
                   "Pin",
                   "Policy",
                   "RuntimeObservation",
+                  "RTLModule",
+                  "RTLSignal",
                   "Service",
                   "Symbol",
                   "TranslationUnit",

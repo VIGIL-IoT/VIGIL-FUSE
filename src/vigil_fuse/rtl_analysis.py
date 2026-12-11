@@ -10,7 +10,7 @@ import time
 from bisect import bisect_right
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, Sequence
+from typing import Any, Literal, Sequence
 
 from .analyzer_runtime import (
     AnalyzerOutputLimitError,
@@ -27,6 +27,7 @@ from .parse_resilience import (
     ParseResult,
 )
 from .path_safety import assert_no_path_aliases, resolve_inside_directory, safe_write_text
+from .rtl_ir import RTLFileIR, RTLFact, RTLSourceLocation, RTLToken, RTLUnitIR, RTLUnitSyntax
 
 RTL_SUFFIXES = frozenset({".v", ".vh", ".sv", ".svh"})
 _RTL_MAX_FILES = 200
@@ -943,7 +944,7 @@ def _conditional_tokens(tokens: Sequence[_Token]) -> tuple[list[_Token], list[st
         directive = token.value.lstrip("`").casefold() if token.kind == "directive" else ""
         if directive == "endif":
             depth = max(0, depth - 1)
-        result.append(_Token(token.value, token.line, token.kind, depth > 0))
+        result.append(_Token(token.value, token.line, token.kind, token.conditional or depth > 0))
         if directive in {"ifdef", "ifndef"}:
             depth += 1
         if directive in {"ifdef", "ifndef", "elsif"} and index + 1 < len(tokens):
@@ -951,6 +952,36 @@ def _conditional_tokens(tokens: Sequence[_Token]) -> tuple[list[_Token], list[st
             if macro not in macros:
                 macros.append(macro)
     return result, macros[:_RTL_MAX_ITEMS]
+
+
+def _rtl_file_ir_units(file_ir: RTLFileIR, limit: int) -> tuple[list[dict[str, object]], int]:
+    """Project parser-neutral ANTLR unit spans into the existing FUSE extractor input."""
+    units: list[dict[str, object]] = []
+    omitted = 0
+
+    def convert(token: RTLToken) -> _Token:
+        return _Token(
+            value=token.text,
+            line=token.location.line,
+            kind=token.kind,
+            conditional=token.conditional,
+        )
+
+    for syntax in file_ir.units:
+        if len(units) >= limit:
+            omitted += 1
+            continue
+        units.append(
+            {
+                "kind": syntax.kind,
+                "name": syntax.name,
+                "line": syntax.location.line,
+                "header": [convert(token) for token in syntax.header],
+                "body": [convert(token) for token in syntax.body],
+                "syntax": syntax,
+            }
+        )
+    return units, omitted + file_ir.omitted_units
 
 
 def _sensitive_constant_evidence(
@@ -1284,6 +1315,240 @@ def _parse_unit(
     return unit, instance_types, evidence, reset_evidence
 
 
+def _rtl_unit_ir(
+    raw: dict[str, object],
+    report_unit: dict[str, object],
+    events: Sequence[dict[str, object]],
+    file_path: str,
+) -> RTLUnitIR | None:
+    """Normalize extracted facts before security evidence reaches FUSE rules."""
+    syntax = raw.get("syntax")
+    if not isinstance(syntax, RTLUnitSyntax):
+        raw_header = raw.get("header")
+        raw_body = raw.get("body")
+        raw_line_value = raw.get("line", 1)
+        raw_line = raw_line_value if type(raw_line_value) is int else 1
+        try:
+            syntax = RTLUnitSyntax(
+                kind=str(raw["kind"]),
+                name=str(raw["name"]),
+                location=RTLSourceLocation(file_path, max(1, raw_line), 1),
+                header=tuple(
+                    RTLToken(
+                        item.value[:512] or "?",
+                        item.kind,
+                        RTLSourceLocation(file_path, max(1, item.line), 1),
+                        item.conditional,
+                    )
+                    for collection in (raw_header,)
+                    if isinstance(collection, list)
+                    for item in collection
+                    if isinstance(item, _Token)
+                ),
+                body=tuple(
+                    RTLToken(
+                        item.value[:512] or "?",
+                        item.kind,
+                        RTLSourceLocation(file_path, max(1, item.line), 1),
+                        item.conditional,
+                    )
+                    for collection in (raw_body,)
+                    if isinstance(collection, list)
+                    for item in collection
+                    if isinstance(item, _Token)
+                ),
+            )
+        except (KeyError, TypeError, ValueError):
+            return None
+
+    syntax_tokens = (*syntax.header, *syntax.body)
+    facts: list[RTLFact] = []
+    evidence_facts: list[RTLFact] = []
+    seen: set[tuple[str, str, int]] = set()
+    source_locations: dict[tuple[str, int], RTLSourceLocation] = {}
+    for item in syntax_tokens:
+        source_locations.setdefault((item.text, item.location.line), item.location)
+
+    def source_location(name: str, fallback_line: int) -> RTLSourceLocation:
+        location = source_locations.get((name, max(1, fallback_line)))
+        return location if location is not None else RTLSourceLocation(file_path, fallback_line, 1)
+
+    def add_fact(
+        kind: str,
+        name: str,
+        line: int,
+        attributes: dict[str, object] | None = None,
+        *,
+        evidence: bool = False,
+    ) -> None:
+        if len(facts) + len(evidence_facts) >= 1000:
+            return
+        location = source_location(name, max(1, line))
+        key = (kind, name, location.line)
+        if not evidence and key in seen:
+            return
+        converted: list[tuple[str, str | int | float | bool | None | tuple[str, ...]]] = []
+        for attribute, value in (attributes or {}).items():
+            if isinstance(value, list) and all(isinstance(item, str) for item in value):
+                converted.append((attribute, tuple(value[:100])))
+            elif isinstance(value, (str, int, float, bool)) or value is None:
+                converted.append((attribute, value))
+        try:
+            item = RTLFact(kind, name[:512] or "?", location, tuple(converted))
+        except ValueError:
+            return
+        (evidence_facts if evidence else facts).append(item)
+        if not evidence:
+            seen.add(key)
+
+    ports = report_unit.get("ports")
+    if isinstance(ports, list):
+        for port in ports[:_RTL_MAX_ITEMS]:
+            if isinstance(port, dict) and isinstance(port.get("name"), str):
+                add_fact(
+                    "port", port["name"], syntax.location.line, {"direction": port.get("direction")}
+                )
+
+    parameters = report_unit.get("parameters")
+    if isinstance(parameters, list):
+        for name in parameters[:_RTL_MAX_ITEMS]:
+            if isinstance(name, str):
+                add_fact("parameter", name, syntax.location.line)
+
+    declaration_words = _TYPE_WORDS | {
+        "wire",
+        "tri0",
+        "tri1",
+        "triand",
+        "trior",
+        "trireg",
+        "wand",
+        "wor",
+        "supply0",
+        "supply1",
+    }
+    structural_tokens = [
+        _Token(item.text, item.location.line, item.kind, item.conditional) for item in syntax_tokens
+    ]
+    for index, token in enumerate(structural_tokens):
+        if token.value.casefold() not in declaration_words:
+            continue
+        previous = structural_tokens[index - 1].value.casefold() if index else ""
+        if previous in {"parameter", "localparam", "typedef", "enum"}:
+            continue
+        end = _end_at_semicolon(structural_tokens, index + 1)
+        for piece in _split(structural_tokens[index + 1 : end], ","):
+            left = piece[
+                : next((i for i, item in enumerate(piece) if item.value == "="), len(piece))
+            ]
+            names = [
+                item.value
+                for item in left
+                if _identifier(item)
+                and item.value.casefold() not in _TYPE_WORDS
+                and item.value.casefold() not in _KEYWORDS
+            ]
+            if names:
+                add_fact("signal", names[-1], token.line, {"declared_type": token.value})
+
+    assignments = report_unit.get("assignments")
+    if isinstance(assignments, list):
+        for assignment in assignments[:_RTL_MAX_ITEMS]:
+            if not isinstance(assignment, dict) or not isinstance(assignment.get("signal"), str):
+                continue
+            add_fact(
+                "assignment",
+                assignment["signal"],
+                int(assignment.get("line", syntax.location.line)),
+                {
+                    "operator": assignment.get("operator"),
+                    "value_kind": assignment.get("value_kind"),
+                    "conditional": assignment.get("conditional", False),
+                },
+            )
+
+    processes = report_unit.get("always_blocks")
+    if isinstance(processes, list):
+        for process in processes[:_RTL_MAX_ITEMS]:
+            if isinstance(process, dict):
+                add_fact(
+                    "process",
+                    str(process.get("kind", "always")),
+                    int(process.get("line", syntax.location.line)),
+                    {"clock_signals": process.get("clock_signals", [])},
+                )
+
+    for token in structural_tokens:
+        value = token.value.casefold()
+        if value in {"if", "else"}:
+            add_fact("condition", value, token.line)
+        elif value in {"case", "casez", "casex"}:
+            add_fact("case", value, token.line)
+
+    instances = report_unit.get("instances")
+    if isinstance(instances, list):
+        for instance in instances[:_RTL_MAX_ITEMS]:
+            if isinstance(instance, dict) and isinstance(instance.get("name"), str):
+                add_fact(
+                    "instance",
+                    instance["name"],
+                    int(instance.get("line", syntax.location.line)),
+                    {"module_type": instance.get("type")},
+                )
+
+    state_machines = report_unit.get("state_machines")
+    if isinstance(state_machines, list):
+        for machine in state_machines[:_RTL_MAX_ITEMS]:
+            if isinstance(machine, dict) and isinstance(machine.get("signal"), str):
+                add_fact(
+                    "state-candidate",
+                    machine["signal"],
+                    int(machine.get("line", syntax.location.line)),
+                    {"states": machine.get("states", [])},
+                )
+
+    for event in events[:_RTL_MAX_EVIDENCE]:
+        kind = event.get("kind")
+        name = event.get("signal")
+        evidence = event.get("evidence")
+        if kind not in _RULES or not isinstance(name, str) or not isinstance(evidence, dict):
+            continue
+        event_line = event.get("line")
+        fact_line = event_line if type(event_line) is int else syntax.location.line
+        add_fact(
+            str(kind),
+            name,
+            fact_line,
+            evidence,
+            evidence=True,
+        )
+    return RTLUnitIR(syntax=syntax, facts=tuple(facts), evidence=tuple(evidence_facts))
+
+
+def _security_events_from_rtl_ir(unit_ir: RTLUnitIR) -> list[dict[str, object]]:
+    events: list[dict[str, object]] = []
+    for fact in unit_ir.evidence:
+        report_fact = fact.to_report_dict()
+        attributes = report_fact.get("attributes")
+        if not isinstance(attributes, dict):
+            continue
+        evidence: dict[str, object] = {
+            key: list(value) if isinstance(value, tuple) else value
+            for key, value in attributes.items()
+        }
+        events.append(
+            {
+                "kind": fact.kind,
+                "module": unit_ir.syntax.name,
+                "signal": fact.name,
+                "file": fact.location.path,
+                "line": fact.location.line,
+                "evidence": evidence,
+            }
+        )
+    return events
+
+
 def _yosys_metadata(
     sources: Sequence[SourceFile], root: Path, rtl_paths: set[str]
 ) -> tuple[dict[str, list[dict[str, object]]], list[str], bool]:
@@ -1414,7 +1679,10 @@ def analyze_rtl(
     root: Path,
     *,
     deadline: float,
+    rtl_parser: Literal["native", "antlr", "auto"] = "native",
 ) -> tuple[RTLAnalysis, tuple[Finding, ...], AnalyzerStatus | None]:
+    if rtl_parser not in {"native", "antlr", "auto"}:
+        raise ValueError("rtl_parser must be one of: native, antlr, auto")
     present_paths = sorted(
         {
             item.path
@@ -1445,17 +1713,36 @@ def analyze_rtl(
     included, declared_tops, unresolved_yosys = _yosys_metadata(
         yosys_sources, root, set(present_paths)
     )
-    executable = resolve_host_executable("verible-verilog-syntax", target=root)
-    use_verible = executable is not None and not analyzer_sandbox_active()
+    antlr_adapter: Any | None = None
+    use_antlr = False
+    if rtl_parser in {"antlr", "auto"}:
+        from .parsers.antlr.systemverilog import adapter
+
+        use_antlr = rtl_parser == "antlr" or (
+            adapter.inspect_antlr_runtime()["summary"]["status"] == "AVAILABLE"
+        )
+        antlr_adapter = adapter
+    executable = (
+        None if use_antlr else resolve_host_executable("verible-verilog-syntax", target=root)
+    )
+    use_verible = executable is not None and not analyzer_sandbox_active() and not use_antlr
     version = inspect_tool_version(executable) if use_verible and executable else None
     backend = (
-        "Verible token parser + FUSE structural extraction"
+        "ANTLR SystemVerilog parser + FUSE structural extraction"
+        if use_antlr
+        else "Verible token parser + FUSE structural extraction"
         if use_verible
         else "FUSE structural parser (Verible unavailable or sandboxed)"
     )
-    parser_version = version or "builtin-1"
+    parser_version = (
+        antlr_adapter.ANTLR_VERSION if use_antlr and antlr_adapter else version or "builtin-1"
+    )
     parse_coverage_parser = (
-        "verible-verilog-syntax+fuse-rtl-structural" if use_verible else "fuse-rtl-structural"
+        antlr_adapter.PARSER_NAME
+        if use_antlr and antlr_adapter
+        else "verible-verilog-syntax+fuse-rtl-structural"
+        if use_verible
+        else "fuse-rtl-structural"
     )
     parse_coverage_accumulator = ParseCoverageAccumulator(parse_coverage_parser)
     limitations = [
@@ -1468,7 +1755,7 @@ def analyze_rtl(
         "Only literal Yosys read_verilog paths and hierarchy -top values are recognized; scripts are never executed.",
         "PRESENT means no explicit Yosys inclusion was observed; it does not prove exclusion from another build.",
     ]
-    if not use_verible:
+    if not use_verible and not use_antlr:
         limitations.append(
             "The built-in parser is a bounded structural fallback, not a complete Verilog/SystemVerilog compiler."
         )
@@ -1480,6 +1767,7 @@ def analyze_rtl(
     all_units: list[dict[str, object]] = []
     files: list[dict[str, object]] = []
     events: list[dict[str, object]] = []
+    finding_events: list[dict[str, object]] = []
     findings: list[Finding] = []
     module_names: set[str] = set()
     instantiated_types: set[str] = set()
@@ -1488,7 +1776,11 @@ def analyze_rtl(
     parsed_files = 0
     omitted_units = 0
     omitted_evidence = 0
-    parser_partial = not use_verible or unresolved_yosys or len(present_paths) > _RTL_MAX_FILES
+    parser_partial = (
+        (not use_verible and not use_antlr)
+        or unresolved_yosys
+        or len(present_paths) > _RTL_MAX_FILES
+    )
     omitted_files = max(0, len(present_paths) - _RTL_MAX_FILES)
     if omitted_files:
         limitations.append(f"RTL file analysis was capped at {_RTL_MAX_FILES} files.")
@@ -1530,6 +1822,47 @@ def analyze_rtl(
         tokens: list[_Token] | None = None
         syntax_errors = 0
         parser_error: str | None = None
+        antlr_result: ParseResult[Any] | None = None
+        antlr_file: RTLFileIR | None = None
+        if use_antlr and antlr_adapter is not None:
+            antlr_result = antlr_adapter.parse_systemverilog(
+                source.text,
+                file_path,
+                deadline=deadline,
+            )
+            syntax_errors = sum(
+                diagnostic.error_count
+                for diagnostic in antlr_result.diagnostics
+                if diagnostic.reason == "syntax-error"
+            )
+            if antlr_result.value is None:
+                status_name = {
+                    "unsupported": "antlr-unsupported",
+                    "unparseable": "antlr-unparseable",
+                    "failed": "antlr-failed",
+                }.get(antlr_result.status, "antlr-failed")
+                file_record.update(
+                    {
+                        "parse_status": status_name,
+                        "syntax_error_count": syntax_errors,
+                    }
+                )
+                files.append(file_record)
+                parser_partial = True
+                parse_coverage_accumulator.record(antlr_result)
+                continue
+            antlr_file = antlr_result.value
+            tokens = [
+                _Token(
+                    value=token.text,
+                    line=token.location.line,
+                    kind=token.kind,
+                    conditional=token.conditional,
+                )
+                for token in antlr_file.tokens[:_RTL_MAX_TOKENS]
+            ]
+            if antlr_result.status != "full":
+                parser_partial = True
         if use_verible and executable:
             remaining_seconds = deadline - time.monotonic()
             if remaining_seconds >= 1.0:
@@ -1567,7 +1900,9 @@ def analyze_rtl(
             parser_partial = True
         file_record.update(
             {
-                "parse_status": "verible"
+                "parse_status": "antlr"
+                if use_antlr
+                else "verible"
                 if use_verible and parser_error is None
                 else "structural-fallback",
                 "syntax_error_count": syntax_errors,
@@ -1575,8 +1910,11 @@ def analyze_rtl(
                 "includes": includes,
             }
         )
-        units_raw, file_omitted_units = _module_units(
-            tokens, min(_RTL_MAX_ITEMS, max(0, _RTL_MAX_UNITS - len(all_units)))
+        unit_limit = min(_RTL_MAX_ITEMS, max(0, _RTL_MAX_UNITS - len(all_units)))
+        units_raw, file_omitted_units = (
+            _rtl_file_ir_units(antlr_file, unit_limit)
+            if antlr_file is not None
+            else _module_units(tokens, unit_limit)
         )
         if file_omitted_units:
             omitted_units += file_omitted_units
@@ -1590,8 +1928,16 @@ def analyze_rtl(
             all_units.append(unit)
             instantiated_types.update(instance_types)
             evidence_room = max(0, _RTL_MAX_EVIDENCE - len(events))
-            events.extend(unit_events[:evidence_room])
+            selected_events = unit_events[:evidence_room]
+            events.extend(selected_events)
             omitted_evidence += max(0, len(unit_events) - evidence_room)
+            unit_ir = _rtl_unit_ir(raw, unit, selected_events, file_path)
+            if unit_ir is None:
+                finding_events.extend(
+                    event for event in selected_events if event.get("kind") in _RULES
+                )
+            else:
+                finding_events.extend(_security_events_from_rtl_ir(unit_ir))
             if unit["kind"] == "module":
                 module_names.add(str(unit["name"]))
                 if unit["testbench_candidate"]:
@@ -1601,7 +1947,39 @@ def analyze_rtl(
         file_record["units"] = file_units[:_RTL_MAX_ITEMS]
         files.append(file_record)
         parsed_files += 1
-        if (
+        if antlr_result is not None:
+            result_for_coverage = antlr_result
+            extra_diagnostics: list[ParseDiagnostic] = []
+            if file_omitted_units:
+                extra_diagnostics.append(
+                    ParseDiagnostic(
+                        path=file_path,
+                        parser=parse_coverage_parser,
+                        status="partial",
+                        reason="resource-limit",
+                        error_count=file_omitted_units,
+                    )
+                )
+            if time.monotonic() >= deadline:
+                extra_diagnostics.append(
+                    ParseDiagnostic(
+                        path=file_path,
+                        parser=parse_coverage_parser,
+                        status="partial",
+                        reason="resource-limit",
+                        error_count=1,
+                        message="RTL structural extraction reached the scan deadline",
+                    )
+                )
+            if extra_diagnostics and result_for_coverage.status == "full":
+                result_for_coverage = ParseResult.partial(
+                    parse_coverage_parser,
+                    antlr_file,
+                    tuple(extra_diagnostics),
+                )
+            parse_coverage_accumulator.record(result_for_coverage)
+            parser_partial |= result_for_coverage.status != "full"
+        elif (
             file_record["parse_status"] == "verible"
             and syntax_errors == 0
             and not macros
@@ -1648,7 +2026,7 @@ def analyze_rtl(
     for unit in all_units:
         if unit["kind"] == "module":
             unit["top_candidate"] = unit["name"] in inferred_tops
-    for event in events:
+    for event in finding_events:
         if len(findings) >= _RTL_MAX_EVIDENCE:
             break
         finding = _finding(event)

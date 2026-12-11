@@ -40,6 +40,7 @@ MAX_PARSE_DIAGNOSTICS_PER_ANALYZER = 20
 MAX_PARSE_PATH_LENGTH = 512
 MAX_PARSER_NAME_LENGTH = 80
 MAX_DIAGNOSTIC_REASON_LENGTH = 64
+MAX_PARSE_MESSAGE_LENGTH = 240
 _CONTROL_CHARACTERS = re.compile(r"[\x00-\x1f\x7f]")
 _WINDOWS_DRIVE_PATH = re.compile(r"^[A-Za-z]:")
 T = TypeVar("T")
@@ -78,12 +79,15 @@ class ParseDiagnostic:
     recovered_regions: int | None = None
     line: int | None = None
     column: int | None = None
+    message: str | None = None
 
     def __post_init__(self) -> None:
         if self.status not in PARSE_STATES:
             raise ValueError(f"unknown parse diagnostic state: {self.status}")
         if self.reason not in PARSE_REASONS:
             raise ValueError(f"unknown parse diagnostic reason: {self.reason}")
+        if self.message is not None and not isinstance(self.message, str):
+            raise ValueError("parse diagnostic message must be text")
 
     def to_report_dict(self) -> dict[str, object]:
         result: dict[str, object] = {
@@ -102,6 +106,9 @@ class ParseDiagnostic:
             result["line"] = min(1_000_000_000, max(1, int(self.line)))
         if self.column is not None:
             result["column"] = min(1_000_000_000, max(1, int(self.column)))
+        if self.message is not None:
+            message = _CONTROL_CHARACTERS.sub("?", self.message).strip()
+            result["message"] = message[:MAX_PARSE_MESSAGE_LENGTH]
         return result
 
 
@@ -143,7 +150,7 @@ class ParseResult(Generic[T]):
     def partial(
         cls,
         parser: str,
-        value: T,
+        value: T | None,
         diagnostics: tuple[ParseDiagnostic, ...],
         *,
         diagnostics_omitted: int = 0,
@@ -195,6 +202,11 @@ class ParseResult(Generic[T]):
             diag_parser = item.get("parser")
             if not isinstance(path, str) or not isinstance(diag_parser, str):
                 continue
+            message = item.get("message")
+            if isinstance(message, str):
+                message = message[:MAX_PARSE_MESSAGE_LENGTH]
+            else:
+                message = None
             diagnostics.append(
                 ParseDiagnostic(
                     path=path,
@@ -205,6 +217,7 @@ class ParseResult(Generic[T]):
                     recovered_regions=_optional_safe_int(item.get("recovered_regions")),
                     line=_optional_safe_int(item.get("line")),
                     column=_optional_safe_int(item.get("column")),
+                    message=message,
                 )
             )
         return ParseResult[None](
