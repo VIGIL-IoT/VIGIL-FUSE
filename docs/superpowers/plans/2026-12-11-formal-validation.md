@@ -69,16 +69,22 @@
 - [x] Add Z3, cvc5, SPIN, and C-compiler readiness without making optional tools a core scanner requirement.
 - [x] Add formal capabilities to the support matrix and document the command, result semantics, bit-width restriction, timeouts, and unsupported cases.
 - [x] Add ADR-0012 with the PySMT, direct SMT-LIB, SPIN, Bitwuzla, and SymbiYosys evaluation.
-- [ ] Run focused formal, RTL, doctor, docs, and packaging checks.
+- [x] Run focused formal, RTL, doctor, docs, and packaging checks.
 
 ## Task 7: Empirical validation and final review
 
 - [x] Verify local solver/compiler versions and run the same guard-safe and guard-bypass problems through Z3 and cvc5.
 - [x] Verify solver agreement and record exact input fingerprints, bounds, versions, and runtime; do not claim benchmark performance from a smoke test.
 - [x] Run the synthetic SPIN model and record the C compiler/version.
-- [ ] Run `python -m ruff check src tests scripts`, `python -m mypy`, `python -m pytest -q`, `python scripts/validate_docs.py`, and a wheel/package smoke check.
-- [ ] Inspect final diff and ensure no binaries, caches, credentials, or target source are committed.
-- [ ] Commit coherent implementation slices and push the tested `codex/formal-validation` branch; open a draft PR only after the branch is reviewable.
+- [x] Run `python -m ruff check src tests scripts`, `python -m mypy`, `python -m pytest -q`, `python scripts/validate_docs.py`, and a wheel/package smoke check.
+- [x] Inspect final diff and ensure no binaries, caches, credentials, or target source are committed.
+- [x] Commit coherent implementation slices and push the tested `codex/formal-validation` branch; open a draft PR only after the branch is reviewable.
+
+## Final review outcome
+
+The fresh whole-branch review found no Critical issues and five Important RTL/formula-boundary issues. They were fixed in `765457e` with focused regressions. One Minor remains deferred: counterexample-query augmentation can exceed the nominal 64 KiB SMT input cap by a small bounded amount.
+
+Final full-suite result: 1,646 passed, 21 skipped, and 331 subtests passed. The clean installed-wheel smoke passed with 1,644 passed, 23 skipped, and 331 subtests passed. Ruff, mypy, documentation validation, and wheel/sdist builds passed.
 
 ## Review focus
 
