@@ -20,7 +20,9 @@ SOLVERS_AVAILABLE = shutil.which("z3") is not None and shutil.which("cvc5") is n
 FIXTURES = Path(__file__).parent / "fixtures" / "formal"
 
 
-@pytest.mark.skipif(not SOLVERS_AVAILABLE, reason="local Z3 and cvc5 executables are not both available")
+@pytest.mark.skipif(
+    not SOLVERS_AVAILABLE, reason="local Z3 and cvc5 executables are not both available"
+)
 @pytest.mark.parametrize(
     ("fixture_name", "expected_status"),
     [

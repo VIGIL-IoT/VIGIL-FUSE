@@ -112,8 +112,7 @@ def test_lowerer_rejects_signed_scalar_inputs() -> None:
 def test_lowerer_rejects_inherited_packed_target_width() -> None:
     unit = _unit(
         _source(
-            "if (!rst_n) debug_enable <= 1'b0;\n"
-            "else if (auth_ok) debug_enable <= '1;",
+            "if (!rst_n) debug_enable <= 1'b0;\nelse if (auth_ok) debug_enable <= '1;",
             ports=(
                 "input logic clk, input logic rst_n, input logic auth_ok, "
                 "output logic [7:0] unused, debug_enable"
@@ -128,9 +127,7 @@ def test_lowerer_rejects_inherited_packed_target_width() -> None:
 def test_lowerer_rejects_reset_value_overridden_by_later_assignment() -> None:
     unit = _unit(
         _source(
-            "if (!rst_n) debug_enable <= 1'b1;\n"
-            "else debug_enable <= 1'b0;\n"
-            "debug_enable <= 1'b0;"
+            "if (!rst_n) debug_enable <= 1'b1;\nelse debug_enable <= 1'b0;\ndebug_enable <= 1'b0;"
         )
     )
 
