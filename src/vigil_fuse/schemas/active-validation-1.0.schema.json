@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vigil-iot.github.io/VIGIL-FUSE/schemas/active-validation-1.0.schema.json",
+  "title": "FUSE Active Validation Artifact 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_report_hash",
+    "source_finding_id",
+    "source_finding_fingerprint",
+    "source_finding_hash",
+    "target_scope",
+    "authorization",
+    "producer",
+    "run",
+    "coverage",
+    "observations",
+    "raw_output_sha256",
+    "correlation",
+    "assessment",
+    "authority",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "fuse-active-validation/1.0" },
+    "source_report_hash": { "$ref": "#/$defs/sha256" },
+    "source_finding_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "source_finding_fingerprint": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "source_finding_hash": { "$ref": "#/$defs/sha256" },
+    "target_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "canonical_target", "sha256"],
+      "properties": {
+        "kind": { "const": "url-origin" },
+        "canonical_target": { "type": "string", "minLength": 9, "maxLength": 2048 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "operations", "expires_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "operations": { "const": ["network", "tls_endpoint_validation"] },
+        "expires_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "execution_mode", "container_image", "container_digest"],
+      "properties": {
+        "id": { "const": "sslyze" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "execution_mode": { "const": "docker" },
+        "container_image": {
+          "type": "string",
+          "pattern": "^nablac0d3/sslyze:7\\.0\\.1@sha256:[0-9a-f]{64}$"
+        },
+        "container_digest": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "completed_at", "status", "timeout_seconds", "network_mode"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" },
+        "status": { "enum": ["completed", "partial", "unavailable", "failed", "timeout", "blocked"] },
+        "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 600 },
+        "network_mode": { "const": "bridge" }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "enum": ["TLS 1.0", "TLS 1.1", "TLS 1.2", "TLS 1.3"] }
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "protocol", "supported", "status"],
+        "properties": {
+          "kind": { "const": "tls.protocol.support" },
+          "protocol": { "enum": ["TLS 1.0", "TLS 1.1", "TLS 1.2", "TLS 1.3"] },
+          "supported": { "type": "boolean" },
+          "status": { "const": "observed" }
+        }
+      }
+    },
+    "raw_output_sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "correlation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_finding_id", "evidence_for", "evidence_against", "unresolved"],
+      "properties": {
+        "source_finding_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "evidence_for": { "type": "array", "maxItems": 32, "items": { "type": "string", "maxLength": 512 } },
+        "evidence_against": { "type": "array", "maxItems": 32, "items": { "type": "string", "maxLength": 512 } },
+        "unresolved": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "type": "string", "maxLength": 512 } }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["security_applicability", "validation_state", "rationale"],
+      "properties": {
+        "security_applicability": { "const": "unknown" },
+        "validation_state": { "const": "unresolved" },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_finding_modified"],
+      "properties": { "canonical_finding_modified": { "const": false } }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": { "status": { "const": "completed" } },
+            "required": ["status"]
+          }
+        },
+        "required": ["run"]
+      },
+      "then": {
+        "properties": {
+          "coverage": { "minItems": 4 },
+          "observations": { "minItems": 4 },
+          "raw_output_sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": { "status": { "const": "partial" } },
+            "required": ["status"]
+          }
+        },
+        "required": ["run"]
+      },
+      "then": { "properties": { "raw_output_sha256": { "$ref": "#/$defs/sha256" } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": {
+              "status": { "enum": ["unavailable", "failed", "timeout", "blocked"] }
+            },
+            "required": ["status"]
+          }
+        },
+        "required": ["run"]
+      },
+      "then": {
+        "properties": {
+          "coverage": { "maxItems": 0 },
+          "observations": { "maxItems": 0 },
+          "raw_output_sha256": { "type": "null" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

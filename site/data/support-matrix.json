@@ -11,6 +11,24 @@
   },
   "capabilities": [
     {
+      "id": "crypto.exposure",
+      "input": "Selected source files, dependency metadata and explicitly authorized TLS endpoints",
+      "profile": null,
+      "label": "experimental",
+      "scope": "Opt-in classical and post-quantum algorithm inventory, CycloneDX CBOM and SARIF, one verified TLS handshake, and optional digest-pinned OQS evidence.",
+      "limitations": [
+        "Lexical presence does not establish algorithm use, build inclusion, runtime reachability or exploitability",
+        "PQC inventory does not prove quantum vulnerability or establish migration urgency",
+        "TLS requires explicit authorization; a single handshake does not assess full server configuration",
+        "OQS binary availability, adapter qualification and live validation are separate facts",
+        "The finite Lean classification policy does not prove implementations secure"
+      ],
+      "execution_classes": [
+        "NATIVE",
+        "ACTIVE_VALIDATION"
+      ]
+    },
+    {
       "id": "source.clang-semantic",
       "input": "Explicit compile_commands.json with passive arguments arrays",
       "profile": "generic",
@@ -21,6 +39,9 @@
         "Only exact direct gets() calls create a candidate; no general data flow, symbolic execution or runtime reachability",
         "Narrow compiler argument allowlist; main-file observations only",
         "Host execution is not an OS sandbox; isolate untrusted inputs"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -34,6 +55,9 @@
         "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
         "No build resolution",
         "No runtime or device validation"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -48,6 +72,9 @@
         "Only straight-line assignments, simple aliases, string construction, and a shell-safe validatestring allowlist are covered",
         "Function parameters, interprocedural flow, runtime reachability, command-form sinks, dynamic dispatch, filesystem paths, and network flows are not analyzed",
         "GNU Octave-specific constructs are unsupported; no MATLAB runtime or Code Analyzer is invoked"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -60,6 +87,9 @@
         "Source-only settings are conditional",
         "Generated build inspection requires explicit --build-dir",
         "Does not prove the selected build is released"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -72,6 +102,9 @@
         "Generated build metadata requires explicit --build-dir",
         "Does not run Zephyr hardenconfig",
         "Does not prove the selected build is released"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -84,6 +117,9 @@
         "Does not invoke the build system",
         "Does not prove that the selected build is shipped",
         "Does not evaluate Kconfig dependencies"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -96,6 +132,9 @@
         "Does not invoke west or the build system",
         "Hardening results require an explicit report produced by Zephyr",
         "Does not prove that the selected build is shipped"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -109,6 +148,9 @@
         "Missing or unsafe includes produce partial coverage",
         "Does not build or test any environment",
         "Does not compare environment-specific compiled output"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -121,6 +163,9 @@
         "An extension does not prove a file is firmware",
         "No digest or format validation is performed",
         "The listed path set is bounded"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -137,6 +182,9 @@
         "The pull_request_target check does not infer whether later steps build or execute checked-out content",
         "Not a general YAML, shell, expression, sanitization, permission-inheritance, or event-taint analyzer",
         "Findings describe workflow supply-chain candidates, not device vulnerabilities"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -148,6 +196,9 @@
       "limitations": [
         "Does not validate PCB routing, physical access, population state, or debug-port configuration",
         "Does not export a netlist or invoke KiCad"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -160,6 +211,9 @@
         "Catalog coverage is narrow and does not represent every hardware advisory",
         "BOM identifiers and silicon revisions are user-supplied and not independently verified",
         "A match does not establish affected configuration, exploitability, or deployed-product exposure"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -171,6 +225,9 @@
       "limitations": [
         "Does not validate PCB routing, physical access, plaintext storage, or readable contents",
         "Requires a selected or uniquely detected KiCad XML netlist and an explicit BOM"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -182,6 +239,9 @@
       "limitations": [
         "Compiler commands and project code are never executed",
         "This metadata inventory does not run the separate opt-in Clang semantic stage"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -194,6 +254,9 @@
         "Requires the optional PyYAML extra",
         "Does not prove a resolved component was built or shipped",
         "Manifest freshness is not verified"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -204,6 +267,9 @@
       "scope": "Generic native rules over the expanded embedded Linux file profile.",
       "limitations": [
         "Does not resolve the selected image build or installed package set"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -215,6 +281,9 @@
       "limitations": [
         "Source selection does not establish synthesis inclusion",
         "Does not resolve all FPGA project formats or macro values"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -225,6 +294,9 @@
       "scope": "Recognizes the supplied inventory and records it as the analysis target.",
       "limitations": [
         "Advisory matching requires OSV-Scanner"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -235,6 +307,9 @@
       "scope": "Matches identified package versions to OSV advisories.",
       "limitations": [
         "Does not prove package inclusion in a shipped device or vulnerable code reachability"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -246,6 +321,9 @@
       "limitations": [
         "No extraction, filesystem analysis, or execution",
         "Default 512 MiB input cap is configurable up to 2 GiB"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -261,6 +339,9 @@
         "No symbolic execution, taint analysis, or full data-flow analysis is performed",
         "Raw binary analysis requires an explicit language ID and base address",
         "Host execution is process-bounded but is not an OS-level sandbox"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -273,6 +354,9 @@
         "Requires Git and Gitleaks",
         "Shallow history is partial",
         "Does not validate whether a matched credential is still usable"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -285,6 +369,9 @@
         "Presence-only filename detection does not assess hardware security",
         "KiCad netlist parsing is a separate candidate analyzer",
         "Detailed BOM parsing requires the explicit hardware.hbom-import capability"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -301,6 +388,9 @@
         "No runtime validation",
         "PRESENT is not synthesis inclusion; only literal Yosys read_verilog references are marked BUILD_INCLUDED",
         "No complete macro, include, or project elaboration"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -312,6 +402,9 @@
       "limitations": [
         "Does not validate part specifications or assess circuit security",
         "Import is limited to UTF-8 CSV and TSV"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -324,6 +417,9 @@
         "VEX signatures are not authenticated",
         "Imported review does not change finding severity or fail thresholds",
         "Only exact PURL and advisory matches are applied"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -335,6 +431,9 @@
       "limitations": [
         "Signature and builder trust are not verified",
         "Does not validate build policy or provenance completeness"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -347,6 +446,9 @@
         "Does not resolve preprocessing or pinctrl",
         "Does not prove physical access or exploitability",
         "Requires an explicit finding and pin mapping"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -360,6 +462,9 @@
         "Policy uses exact symbolic matches only",
         "No runtime routing or privilege validation",
         "F Prime is not implemented"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -371,6 +476,9 @@
       "limitations": [
         "Partial static patterns do not prove radiation safety or absence of protection",
         "No cross-file or hardware analysis"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -384,6 +492,9 @@
         "BOM matches are unverified candidates",
         "Renode export has not been execution-tested",
         "No firmware execution or QEMU export"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -397,6 +508,9 @@
         "Policy results are separate from FUSE findings and do not assign vulnerability severity",
         "Unsupported or incomplete evidence is unknown",
         "No formal certification or compliance status is claimed"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -407,6 +521,9 @@
       "scope": "Physical device testing is outside the current FUSE workflow.",
       "limitations": [
         "Not performed by the current FUSE scanner"
+      ],
+      "execution_classes": [
+        "PLANNED"
       ]
     },
     {
@@ -420,6 +537,9 @@
         "Inspection does not execute code, build tools, package managers, or use the network",
         "Symbolic links are excluded and make identity incomplete; bounded inspection can return unknown",
         "Recommendations are advisory and do not enable analyzers or change scan routing"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -431,6 +551,9 @@
       "limitations": [
         "Opt-in section; existing finding verdicts are unchanged",
         "Imported producer assertions are not independent verification"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -443,6 +566,9 @@
         "No target build or FUSE-owned compiler/CPG",
         "Path feasibility and deployed exploitability remain unknown",
         "Live optional engines are not verified by fixture tests"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -454,6 +580,9 @@
       "limitations": [
         "Runtime exposure remains unknown",
         "Name-only or inferred calls do not establish reachability"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -465,6 +594,9 @@
       "limitations": [
         "Missing hardening is not a confirmed vulnerability",
         "Live LIEF and new Ghidra producer execution remain unverified"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -477,6 +609,9 @@
         "Extraction is opt-in and needs a pinned sandbox image",
         "No emulation or physical/runtime exposure claim",
         "Live extraction remains unverified"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -488,6 +623,9 @@
       "limitations": [
         "No automatic target execution",
         "Runtime observations do not establish deployed exploitability"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -499,6 +637,9 @@
       "limitations": [
         "Observed, asserted, inferred and unknown evidence remain separate",
         "No automatic severity upgrade or physical access claim"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -510,6 +651,9 @@
       "limitations": [
         "No AI-generated chains or automatic exploitability verdict",
         "VALIDATED display state is reviewed test scope only"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -522,6 +666,26 @@
         "Authored fixtures are regression evidence only",
         "Initial OWASP semantic predictions are UNKNOWN; accuracy is unmeasured",
         "Independent human field review and other capability corpora remain pending"
+      ],
+      "execution_classes": [
+        "NATIVE"
+      ]
+    },
+    {
+      "id": "producer.federation",
+      "input": "Explicit producer profile and validated analyzer evidence",
+      "profile": null,
+      "label": "experimental",
+      "scope": "FUSE-owned bounded producer routes, normalized finding references, coverage, sandbox metadata, provenance, evidence-graph integration, and a separate exact-scope TLS validation producer.",
+      "limitations": [
+        "scan --plan records route metadata without execution; a normal opt-in profile scan invokes only selected supported adapters",
+        "Existing explicit analyzer options control execution; unavailable, unsupported, failed, and partial results remain unknown or incomplete",
+        "Joern and EMBA live FUSE runners are not implemented; Trivy filesystem SCA requires a supplied local read-only cache and has no live validation",
+        "Controlled live validation through the producer envelope and representative routing evaluation remain pending",
+        "The active TLS producer is excluded from normal scanner registries and profiles; it runs only through the separate validate command"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -535,6 +699,9 @@
         "C/C++ semantic observations, RTL, workflow YAML, and Dockerfile checks retain separate bounded analyzer contracts",
         "No taint tracking",
         "No runtime verification"
+      ],
+      "execution_classes": [
+        "NATIVE"
       ]
     },
     {
@@ -546,6 +713,9 @@
       "limitations": [
         "Host execution is skipped with strict no-network",
         "No live version verified"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -557,6 +727,9 @@
       "limitations": [
         "No database construction",
         "No live version verified"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -564,11 +737,15 @@
       "input": "Software projects",
       "profile": null,
       "label": "partial",
-      "scope": "Optional Syft CycloneDX inventory, supplied CycloneDX or SPDX 2.x JSON, Trivy local-image inventory, and OSV advisory matching; reports component presence separately from advisory matches.",
+      "scope": "Optional Syft CycloneDX inventory, supplied CycloneDX or SPDX 2.x JSON, Trivy local-image and filesystem SCA inventory, and OSV advisory matching; reports component presence separately from advisory matches.",
       "limitations": [
         "Requires explicit analyzer options and installed tools",
+        "Trivy filesystem SCA requires an explicit prepopulated local cache in the Docker sandbox; database freshness and live SCA output are unverified",
         "Inventory presence and advisory matches do not prove reachability",
         "Component report is capped at 10000 entries"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -581,6 +758,9 @@
         "Trivy reports findings only and cannot prove file-level coverage",
         "No live Trivy version verified",
         "No comprehensive secret detection claim"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -592,6 +772,9 @@
       "limitations": [
         "No live Trivy version verified",
         "Remote modules cannot be fetched"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -605,6 +788,9 @@
         "Requires pre-cached Trivy databases",
         "No image scan in Docker analyzer sandbox",
         "No live Trivy validation"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
       ]
     },
     {
@@ -615,7 +801,36 @@
       "scope": "Existing GitHub Actions static checks.",
       "limitations": [
         "No general CI taint analysis"
+      ],
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ]
+    },
+    {
+      "id": "tls.endpoint-validation",
+      "input": "One explicitly supplied HTTPS origin and one source finding from a FUSE report",
+      "profile": "validate --profile safe-active",
+      "label": "experimental",
+      "execution_classes": [
+        "ACTIVE_VALIDATION"
+      ],
+      "scope": "The separate validate command can run SSLyze 7.0.1 from a locally present digest-pinned Docker image after exact-origin authorization. It observes TLS 1.0 through TLS 1.3 protocol support only.",
+      "limitations": [
+        "Plan mode does not inspect Docker or contact the target",
+        "Execution requires an unexpired authorization bound to the exact HTTPS origin and TLS validation operations",
+        "The image must already be local; execution uses --pull=never",
+        "No public target has been used for validation and live integration remains unverified",
+        "TLS observations are separate evidence and never change the canonical finding",
+        "Nmap, ZAP, and Nuclei producers are not implemented in this release slice"
       ]
     }
-  ]
+  ],
+  "execution_classes": {
+    "NATIVE": "Native FUSE analysis, inventory, and evidence handling.",
+    "PASSIVE_EXTERNAL": "Selected local external producers with no target network interaction.",
+    "AI_ASSISTED": "Separate contextual assistance that cannot modify canonical findings.",
+    "ACTIVE_VALIDATION": "Explicitly authorized and bounded live target interaction.",
+    "PLANNED": "No executable implementation is available yet.",
+    "UNSUPPORTED": "No applicable producer is available for this input."
+  }
 }

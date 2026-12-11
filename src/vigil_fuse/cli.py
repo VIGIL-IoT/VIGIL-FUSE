@@ -11,8 +11,9 @@ import os
 import platform
 import subprocess
 import sys
+import time
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable, Literal, NotRequired, TextIO, TypedDict
+from typing import TYPE_CHECKING, Callable, Literal, Mapping, NotRequired, TextIO, TypedDict
 
 from . import __version__
 from . import user_state
@@ -24,9 +25,11 @@ from .analyzer_runtime import (
     analyzer_execution_detail,
     analyzer_sandbox_context,
     inspect_tool_version,
+    process_heartbeat_callback,
     resolve_analyzer_executable,
     resolve_host_executable,
 )
+from .docker_readiness import inspect_docker_readiness
 from .analyzers import (
     AdapterResult,
     analyze_ghidra,
@@ -49,6 +52,7 @@ from .build_context import inspect_compilation_database, inspect_platformio
 from .config import ScanConfig, ScannerRuntimeConfig, load_config
 from .scanner_contracts import (
     ExecutionAuthorization,
+    TargetScope,
     execute_legacy_adapter,
     target_path_sha256,
 )
@@ -62,6 +66,7 @@ from .ghidra_analyzer import (
     GHIDRA_MAXIMUM_INPUT_BYTES,
     GHIDRA_MAXIMUM_TIMEOUT_SECONDS,
     GHIDRA_MINIMUM_TIMEOUT_SECONDS,
+    GHIDRA_SUPPORTED_VERSION,
     detect_binary_input,
 )
 from .esp_idf_lock import lock_parser_available
@@ -102,6 +107,18 @@ from .producer_federation import (
     producer_runs_from_analyzers,
     route_profile,
 )
+from .active_validation import (
+    MAX_AUTHORIZATION_BYTES,
+    MAX_SOURCE_REPORT_BYTES,
+    active_validation_plan,
+    create_authorization_document,
+    decode_authorization_document,
+    execute_active_validation,
+    parse_authorization_document,
+    source_finding_binding,
+)
+from .evidence_graph import decode_json as decode_evidence_json
+from .evidence_graph import graph_from_report, import_active_validation
 from .reporting import to_json, to_text
 from .reasoning.cli import add_commands, doctor_status, doctor_text, enrich_scan, run_command
 from .report_pdf import write_pdf_report
@@ -221,6 +238,20 @@ def _safe_print(
 ) -> None:
     rendered = sep.join(safe_terminal_text(str(value)) for value in values)
     print(rendered, end=end, file=file, flush=flush)
+
+
+def _assert_active_validation_paths_distinct(
+    source_report: Path,
+    authorization: Path,
+    artifact_output: Path,
+    graph_output: Path,
+) -> None:
+    paths = (source_report, authorization, artifact_output, graph_output)
+    identities = [os.path.normcase(str(path.expanduser().resolve(strict=False))) for path in paths]
+    if len(set(identities)) != len(identities):
+        raise ValueError(
+            "Source report, authorization, active artifact, and graph paths must be distinct"
+        )
 
 
 def _optional_analyzer_available(
@@ -636,6 +667,59 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     inspect_parser.add_argument("target", type=Path)
+    authorize_parser = commands.add_parser(
+        "authorize-target",
+        help="create a short-lived authorization for one exact HTTPS origin",
+        description=(
+            "Record an explicit operator authorization for non-exploitative TLS validation "
+            "against one HTTPS origin. This does not verify ownership or contact the target."
+        ),
+    )
+    authorize_parser.add_argument("target", help="exact HTTPS origin, without a path")
+    authorize_parser.add_argument(
+        "--approved-by", required=True, help="operator or team identifier"
+    )
+    authorize_parser.add_argument("--expires-at", help="authorization expiry in ISO-8601 format")
+    authorize_parser.add_argument(
+        "--output", type=Path, required=True, help="write the authorization JSON to this path"
+    )
+    authorize_parser.add_argument(
+        "--confirm-authorization",
+        action="store_true",
+        required=True,
+        help="confirm you are authorized to perform TLS checks against this exact origin",
+    )
+    validate_parser = commands.add_parser(
+        "validate",
+        help="plan or run explicitly authorized TLS endpoint validation",
+        description=(
+            "Create a separate active-validation artifact for an exact target and source finding. "
+            "--plan is inert. Execution requires a matching short-lived authorization file and "
+            "a locally available digest-pinned SSLyze image."
+        ),
+    )
+    validate_parser.add_argument("report", type=Path, help="source FUSE findings.json report")
+    validate_parser.add_argument("--finding", required=True, help="finding id or fingerprint")
+    validate_parser.add_argument("--target", required=True, help="exact HTTPS origin to validate")
+    validate_parser.add_argument(
+        "--profile", choices=("safe-active",), default="safe-active", help="bounded active profile"
+    )
+    validate_parser.add_argument(
+        "--image", required=True, help="official digest-pinned SSLyze image"
+    )
+    validate_parser.add_argument(
+        "--authorization-file", type=Path, help="matching short-lived authorization JSON"
+    )
+    validate_parser.add_argument("--plan", action="store_true", help="show the inert plan only")
+    validate_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path(".fuse-results/active-validation.json"),
+        help="active-validation artifact output path",
+    )
+    validate_parser.add_argument(
+        "--graph-output", type=Path, help="evidence graph output path (defaults beside artifact)"
+    )
     add_commands(commands)
     doctor_parser = commands.add_parser(
         "doctor",
@@ -648,6 +732,13 @@ def _parser() -> argparse.ArgumentParser:
         ),
     )
     doctor_parser.add_argument("--config", type=Path, help="load analyzer settings from TOML")
+    doctor_parser.add_argument(
+        "--sandbox-image",
+        action="append",
+        default=[],
+        metavar="TOOL=IMAGE",
+        help="check a digest-pinned image in the local Docker store without pulling or running it",
+    )
     doctor_parser.add_argument(
         "--ghidra-install-dir",
         type=Path,
@@ -1325,6 +1416,7 @@ def _doctor(
     config: ScanConfig | None = None,
     config_path: Path | None = None,
     ghidra_install_dir: Path | None = None,
+    sandbox_images: Mapping[str, str] | None = None,
     output_format: str = "text",
 ) -> int:
     selected_install = _resolve_ghidra_install_dir(
@@ -1333,6 +1425,26 @@ def _doctor(
         config_path,
     )
     ghidra = inspect_ghidra(selected_install)
+    ghidra_install_dir = getattr(ghidra, "install_dir", None)
+    ghidra_install_present = isinstance(ghidra_install_dir, Path) and ghidra_install_dir.is_dir()
+    ghidra_version = getattr(ghidra, "version", None)
+    ghidra_launcher = getattr(ghidra, "launcher", None)
+    ghidra_java_executable = getattr(ghidra, "java_executable", None)
+    ghidra_java_version = getattr(ghidra, "java_version", None)
+    ghidra_version_compatibility = (
+        "COMPATIBLE"
+        if ghidra_version == GHIDRA_SUPPORTED_VERSION
+        else "INCOMPATIBLE"
+        if ghidra_version is not None
+        else "UNCONFIRMED"
+    )
+    ghidra_java_compatibility = (
+        "COMPATIBLE"
+        if ghidra.status == "available"
+        else "INCOMPATIBLE"
+        if ghidra_java_version is not None and ghidra.status == "incompatible"
+        else "UNCONFIRMED"
+    )
     ghidra_status = {
         "available": "AVAILABLE",
         "unavailable": "OPTIONAL",
@@ -1343,6 +1455,8 @@ def _doctor(
 
     _, clang_status = inspect_clang()
     checks = inspect_environment()
+    docker_check = next((check for check in checks if check.id == "docker"), None)
+    docker_readiness = inspect_docker_readiness(docker_check, sandbox_images)
     rtl_availability, rtl_backend, rtl_version, verible_status = inspect_rtl_backend()
     reasoning_config = config.reasoning if config is not None else ScanConfig().reasoning
     reasoning_status = doctor_status(reasoning_config)
@@ -1421,6 +1535,23 @@ def _doctor(
                 }
             ],
             "producer_readiness": producer_readiness,
+            "docker_runtime": docker_readiness,
+            "ghidra_runtime": {
+                "installation": "PRESENT" if ghidra_install_present else "NOT_FOUND",
+                "version": ghidra_version,
+                "version_compatibility": ghidra_version_compatibility,
+                "headless_analyzer": "PRESENT" if ghidra_launcher is not None else "NOT_FOUND",
+                "java": {
+                    "executable_status": "PRESENT"
+                    if ghidra_java_executable is not None
+                    else "NOT_FOUND",
+                    "executable": str(ghidra_java_executable) if ghidra_java_executable else None,
+                    "version": ghidra_java_version,
+                    "compatibility": ghidra_java_compatibility,
+                },
+                "adapter": "ADAPTER_AVAILABLE",
+                "live_validation": "NOT_RUN",
+            },
         }
         _safe_print(json.dumps(report, indent=2, ensure_ascii=True))
         return 0
@@ -1438,6 +1569,28 @@ def _doctor(
                 f"  {check.display_name}: {check.version or 'VERSION UNAVAILABLE'} "
                 f"[{check.executable}] [{check.status}]"
             )
+    docker_cli = docker_readiness["cli"]
+    docker_daemon = docker_readiness["daemon"]
+    _safe_print(
+        "Docker readiness: "
+        f"CLI {docker_cli['status']} ({docker_cli['version_status']}; "
+        f"{docker_cli['version'] or 'version unconfirmed'}); "
+        f"daemon {docker_daemon['status']}"
+        + (f" ({docker_daemon['version']})" if docker_daemon["version"] else "")
+        + f"; summary {docker_readiness['summary_status']}; live validation NOT RUN"
+    )
+    docker_context = docker_readiness["context"]
+    _safe_print(
+        "  Docker context: "
+        f"{docker_context['status']}"
+        + (f" ({docker_context['name']})" if docker_context["name"] else "")
+        + f"; {docker_context['detail']}"
+    )
+    if not docker_readiness["images"]:
+        _safe_print("  Docker images: NOT CHECKED (no image selected; no image was pulled)")
+    for image in docker_readiness["images"]:
+        _safe_print(f"  Docker image {image['analyzer']}: {image['status']} ({image['reference']})")
+        _safe_print(f"    {image['detail']}")
     _safe_print("Evidence producer readiness:")
     for row in producer_readiness:
         capabilities = row["capabilities"]
@@ -1483,19 +1636,25 @@ def _doctor(
     _safe_print(f"  Clang semantic analyzer: {clang_availability}")
     _safe_print(f"  LLVM/Clang version: {clang_status.version or 'NOT DETECTED'}")
     _safe_print(f"  Clang detail: {clang_status.detail}")
-    _safe_print(f"  Ghidra: {ghidra.status} [{ghidra_status}]")
-    _safe_print(f"  Ghidra version: {ghidra.version or 'NOT DETECTED'}")
     _safe_print(
-        "  Headless Analyzer: " + ("AVAILABLE" if ghidra.launcher is not None else "NOT AVAILABLE")
+        "  Ghidra: "
+        f"{'PRESENT' if ghidra_install_present else 'NOT FOUND'}; "
+        f"version {ghidra_version or 'NOT DETECTED'} [{ghidra_version_compatibility}]"
+    )
+    _safe_print(
+        "  Headless Analyzer: " + ("PRESENT" if ghidra_launcher is not None else "NOT FOUND")
     )
     _safe_print(
         "  Java: "
         + (
-            f"{ghidra.java_version} [{ghidra.java_executable}]"
-            if ghidra.java_version
-            else "NOT AVAILABLE"
+            f"{ghidra_java_version} [{ghidra_java_executable}] [{ghidra_java_compatibility}]"
+            if ghidra_java_version and ghidra_java_executable
+            else "EXECUTABLE PRESENT; VERSION NOT CONFIRMED"
+            if ghidra_java_executable
+            else "NOT FOUND"
         )
     )
+    _safe_print("  Ghidra adapter: ADAPTER AVAILABLE; live validation NOT RUN")
     _safe_print(f"  Ghidra detail: {ghidra.detail}")
     rtl_availability, rtl_backend, rtl_version, verible_status = inspect_rtl_backend()
     _safe_print(f"RTL analyzer: {rtl_availability}")
@@ -2402,7 +2561,9 @@ def _scan_plan(
             if samples:
                 _safe_print(f"Selected files: {discovery_preview['files_selected']}")
                 if discovery_preview["selected_files_omitted"]:
-                    _safe_print(f"  (showing first 10 of {discovery_preview['files_selected']} files)")
+                    _safe_print(
+                        f"  (showing first 10 of {discovery_preview['files_selected']} files)"
+                    )
                     for path in samples[:10]:
                         _safe_print(f"  {path}")
                 else:
@@ -2441,6 +2602,19 @@ def _scan_plan(
             f"{rule_timeout_seconds:g} seconds per rule/input, {max_scan_seconds} seconds total"
         )
     return 0
+
+
+def _annotate_analyzer_execution_status(analyzer: AnalyzerStatus, tool: str) -> AnalyzerStatus:
+    """Retain sandbox mode and network policy for incomplete tool outcomes."""
+    if analyzer.status not in {"completed", "partial", "failed", "timeout"}:
+        return analyzer
+    execution_detail = analyzer_execution_detail(tool)
+    if execution_detail is None:
+        return analyzer
+    return replace(
+        analyzer,
+        detail=f"{analyzer.detail or ''} {execution_detail}".strip(),
+    )
 
 
 def _analyze_with_optional_tools(
@@ -2513,17 +2687,41 @@ def _analyze_with_optional_tools(
                 target_path_sha256=target_digest,
                 operations=("network",),
             )
+
+        def handler_with_heartbeat() -> AdapterResult:
+            if event_tracker is None:
+                return handler()
+            adapter_started = time.monotonic()
+
+            def emit_heartbeat(_: float, timeout_seconds: float) -> None:
+                event_tracker.heartbeat(
+                    adapter_id,
+                    elapsed_seconds=max(0.0, time.monotonic() - adapter_started),
+                    timeout_seconds=timeout_seconds,
+                )
+
+            with process_heartbeat_callback(emit_heartbeat):
+                return handler()
+
         return execute_legacy_adapter(
             adapter_id,
             target=target,
             output_dir=output_dir,
-            handler=handler,
+            handler=handler_with_heartbeat,
             scanner_settings=scanner_settings,
             adapter_settings=scanner_config.adapter_settings
             if scanner_config is not None
             else None,
             authorization=authorization,
         )
+
+    def adapter_timeout_seconds(adapter_id: str) -> int:
+        if scanner_config is None:
+            return ScannerRuntimeConfig().timeout_seconds
+        adapter_config = scanner_config.adapter(adapter_id)
+        if adapter_config is not None and adapter_config.timeout_seconds is not None:
+            return adapter_config.timeout_seconds
+        return scanner_config.scanner.timeout_seconds
 
     analyzers = list(result.analyzers)
     findings = list(result.findings)
@@ -2605,7 +2803,12 @@ def _analyze_with_optional_tools(
     elif sbom or vulnerabilities:
         if event_tracker is not None:
             event_tracker.start_stage("syft", "Dependency inventory", analyzer="syft")
-        syft_result = invoke("syft", lambda: generate_sbom(target, output_dir))
+        syft_result = invoke(
+            "syft",
+            lambda: generate_sbom(
+                target, output_dir, timeout_seconds=adapter_timeout_seconds("syft")
+            ),
+        )
         analyzers.append(syft_result.status)
         findings.extend(syft_result.findings)
         artifacts.extend(syft_result.artifacts)
@@ -2773,7 +2976,12 @@ def _analyze_with_optional_tools(
             event_tracker.start_stage(
                 "gitleaks-history", "Git history analysis", analyzer="gitleaks-history"
             )
-        history_result = invoke("gitleaks-history", lambda: scan_git_history(target, output_dir))
+        history_result = invoke(
+            "gitleaks-history",
+            lambda: scan_git_history(
+                target, output_dir, timeout_seconds=adapter_timeout_seconds("gitleaks-history")
+            ),
+        )
         analyzers.append(history_result.status)
         findings.extend(history_result.findings)
         artifacts.extend(history_result.artifacts)
@@ -2967,16 +3175,8 @@ def _analyze_with_optional_tools(
     execution_annotated: list[AnalyzerStatus] = []
     for analyzer in analyzers:
         tool = analyzer_names.get(analyzer.name)
-        execution_detail = (
-            analyzer_execution_detail(tool)
-            if tool is not None and analyzer.status in {"completed", "partial", "failed"}
-            else None
-        )
-        if execution_detail is not None:
-            analyzer = replace(
-                analyzer,
-                detail=f"{analyzer.detail or ''} {execution_detail}".strip(),
-            )
+        if tool is not None:
+            analyzer = _annotate_analyzer_execution_status(analyzer, tool)
         execution_annotated.append(analyzer)
     analyzers = execution_annotated
     return replace(
@@ -3094,6 +3294,83 @@ def main(
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "authorize-target":
+        try:
+            authorized_scope = TargetScope.from_url(args.target)
+            document = create_authorization_document(
+                args.target,
+                args.approved_by,
+                expires_at=args.expires_at,
+            )
+            safe_write_text(args.output, json.dumps(document, sort_keys=True, indent=2) + "\n")
+            _safe_print(f"Authorization recorded for {authorized_scope.canonical_target}")
+            _safe_print(f"Authorization file: {args.output}")
+            return 0
+        except (OSError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
+    if args.command == "validate":
+        try:
+            scope = TargetScope.from_url(args.target)
+            report_path = args.report.expanduser()
+            if report_path.is_symlink() or not report_path.is_file():
+                raise ValueError("Source report must be a regular, non-symlink file")
+            if report_path.stat().st_size > MAX_SOURCE_REPORT_BYTES:
+                raise ValueError("Source report exceeds the byte limit")
+            report_bytes = report_path.read_bytes()
+            source_finding_binding(report_bytes, args.finding)
+            if args.plan:
+                _safe_print(
+                    json.dumps(active_validation_plan(scope, args.finding, args.image), indent=2)
+                )
+                return 0
+            report = decode_evidence_json(report_bytes, MAX_SOURCE_REPORT_BYTES)
+            if not isinstance(report, dict):
+                raise ValueError("Source report must be a JSON object")
+            graph = graph_from_report(report)
+            if args.authorization_file is None:
+                raise ValueError(
+                    "Execution requires --authorization-file; use --plan for an inert plan"
+                )
+            authorization_path = args.authorization_file.expanduser()
+            if authorization_path.is_symlink() or not authorization_path.is_file():
+                raise ValueError("Authorization must be a regular, non-symlink file")
+            if authorization_path.stat().st_size > MAX_AUTHORIZATION_BYTES:
+                raise ValueError("Authorization file exceeds the byte limit")
+            document = decode_authorization_document(authorization_path.read_bytes())
+            authorization = parse_authorization_document(document, expected_scope=scope)
+            artifact_output = args.output.expanduser()
+            graph_output = (
+                args.graph_output.expanduser()
+                if args.graph_output is not None
+                else artifact_output.with_name(f"{artifact_output.stem}.graph.json")
+            )
+            _assert_active_validation_paths_distinct(
+                report_path, authorization_path, artifact_output, graph_output
+            )
+            artifact = execute_active_validation(
+                source_report=report_bytes,
+                source_finding_id=args.finding,
+                scope=scope,
+                authorization=authorization,
+                image=args.image,
+            )
+            import_active_validation(graph, artifact)
+            safe_write_text(artifact_output, json.dumps(artifact, sort_keys=True, indent=2) + "\n")
+            safe_write_text(
+                graph_output, json.dumps(graph.to_dict(), sort_keys=True, indent=2) + "\n"
+            )
+            run_info = artifact.get("run")
+            run_status = (
+                run_info.get("status", "unknown") if isinstance(run_info, dict) else "unknown"
+            )
+            _safe_print(f"Active validation status: {run_status}")
+            _safe_print(f"Artifact: {args.output}")
+            _safe_print(f"Evidence graph: {graph_output}")
+            return 0
+        except (OSError, PermissionError, ValueError, RuntimeError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
     if args.command == "welcome":
         show_banner()
         show_first_run_welcome()
@@ -3134,10 +3411,12 @@ def main(
                 config.ghidra_install_dir,
                 config_path,
             )
+            sandbox_images = parse_image_assignments(args.sandbox_image)
             return _doctor(
                 config=config,
                 config_path=config_path,
                 ghidra_install_dir=install_dir,
+                sandbox_images=sandbox_images,
                 output_format=args.format,
             )
         except (OSError, ValueError) as error:

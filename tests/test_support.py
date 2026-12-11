@@ -46,6 +46,27 @@ class SupportMatrixTests(unittest.TestCase):
         self.assertIn("Joern", limitations)
         self.assertIn("EMBA", limitations)
 
+    def test_active_tls_support_is_explicit_and_execution_classes_are_distinct(self) -> None:
+        document = support_matrix()
+        capability = {item["id"]: item for item in document["capabilities"]}[
+            "tls.endpoint-validation"
+        ]
+
+        self.assertEqual(
+            {
+                "NATIVE",
+                "PASSIVE_EXTERNAL",
+                "AI_ASSISTED",
+                "ACTIVE_VALIDATION",
+                "PLANNED",
+                "UNSUPPORTED",
+            },
+            set(document["execution_classes"]),
+        )
+        self.assertEqual(["ACTIVE_VALIDATION"], capability["execution_classes"])
+        self.assertEqual("experimental", capability["label"])
+        self.assertIn("unverified", " ".join(capability["limitations"]).casefold())
+
     def test_project_identity_is_experimental_and_discloses_heuristic_limits(self) -> None:
         capabilities = {item["id"]: item for item in support_matrix()["capabilities"]}
         identity = capabilities["project.identity"]

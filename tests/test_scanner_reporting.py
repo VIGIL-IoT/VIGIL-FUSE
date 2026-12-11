@@ -9,6 +9,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from vigil_fuse import cli as cli_module
 from vigil_fuse.analyzers import AdapterResult
 from vigil_fuse.cli import main
 from vigil_fuse.config import load_config
@@ -24,6 +25,17 @@ from vigil_fuse.setup.manager import ToolCheck
 
 
 class ScannerAndReporterTests(unittest.TestCase):
+    def test_timeout_analyzer_status_keeps_sandbox_execution_details(self) -> None:
+        status = AnalyzerStatus("syft", "timeout", detail="Timed out after 2 seconds.")
+        with patch(
+            "vigil_fuse.cli.analyzer_execution_detail",
+            return_value="Docker sandbox: network disabled; limits enforced.",
+        ):
+            annotated = cli_module._annotate_analyzer_execution_status(status, "syft")
+
+        self.assertIn("Docker sandbox", annotated.detail or "")
+        self.assertIn("network disabled", annotated.detail or "")
+
     @staticmethod
     def credential_assignment(value: str) -> str:
         key = "pass" + "word"
@@ -582,6 +594,54 @@ class ScannerAndReporterTests(unittest.TestCase):
             (root / "app.py").write_text("transport = 'https://device.example'\n", encoding="utf-8")
             report = to_text(scan(root))
         self.assertIn("No findings from the enabled rules.", report)
+
+    def test_text_report_treats_skipped_as_omission_and_partial_as_incomplete(self) -> None:
+        from dataclasses import replace
+
+        from vigil_fuse.model import AnalyzerStatus
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "app.py").write_text("value = 1\n", encoding="utf-8")
+            base = scan(root)
+
+        skipped = replace(
+            base,
+            findings=(),
+            analyzers=(AnalyzerStatus("optional", "skipped"),),
+        )
+        skipped_report = to_text(skipped)
+        self.assertIn("No findings from the enabled rules.", skipped_report)
+        self.assertNotIn("Analysis incomplete", skipped_report)
+
+        partial = replace(
+            base,
+            findings=(),
+            analyzers=(AnalyzerStatus("semgrep", "partial"),),
+        )
+        partial_report = to_text(partial)
+        self.assertIn("No findings from completed analyzers.", partial_report)
+        self.assertIn("Analysis incomplete: semgrep", partial_report)
+
+    def test_text_and_json_reports_distinguish_advisory_not_run_from_completed_zero(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            (target / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            result = replace(
+                scan(target),
+                analyzers=(AnalyzerStatus("osv-scanner", "skipped", findings=0),),
+            )
+
+        text_report = to_text(result)
+        json_report = json.loads(to_json(result))
+        osv = next(
+            item for item in json_report["coverage"]["analyzers"] if item["name"] == "osv-scanner"
+        )
+        self.assertIn("Advisory analysis: OSV-Scanner NOT RUN", text_report)
+        self.assertEqual("skipped", osv["status"])
+        self.assertEqual(0, osv["findings"])
+        self.assertNotIn("0 vulnerabilities", text_report)
+        self.assertNotIn("0 vulnerabilities", json.dumps(json_report))
 
     def test_unsupported_only_target_is_not_reported_as_clean_scan(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -1174,6 +1234,54 @@ class ScannerAndReporterTests(unittest.TestCase):
         self.assertEqual("sbom", report["scan"]["target_kind"])
         self.assertEqual(sbom, osv_kwargs["sbom_path"])
         generate.assert_not_called()
+
+    def test_adapter_specific_timeout_config_reaches_syft_and_gitleaks(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "project"
+            target.mkdir()
+            (target / "main.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+            config = root / "fuse.toml"
+            config.write_text(
+                """
+[scan]
+profile = "generic"
+
+[scanner]
+timeout_seconds = 300
+
+[adapters.syft]
+timeout_seconds = 240
+
+[adapters.gitleaks-history]
+timeout_seconds = 270
+""",
+                encoding="utf-8",
+            )
+            output = root / "reports"
+            syft_result = AdapterResult(AnalyzerStatus("syft", "timeout"))
+            gitleaks_result = AdapterResult(AnalyzerStatus("gitleaks-history", "timeout"))
+            with (
+                patch("vigil_fuse.cli.generate_sbom", return_value=syft_result) as syft,
+                patch("vigil_fuse.cli.scan_git_history", return_value=gitleaks_result) as gitleaks,
+                redirect_stdout(StringIO()),
+                redirect_stderr(StringIO()),
+            ):
+                main(
+                    [
+                        "scan",
+                        str(target),
+                        "--config",
+                        str(config),
+                        "--sbom",
+                        "--git-history",
+                        "--output-dir",
+                        str(output),
+                    ]
+                )
+
+        self.assertEqual(240, syft.call_args.kwargs["timeout_seconds"])
+        self.assertEqual(270, gitleaks.call_args.kwargs["timeout_seconds"])
 
     def test_strict_no_network_mode_is_passed_to_osv_and_recorded(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

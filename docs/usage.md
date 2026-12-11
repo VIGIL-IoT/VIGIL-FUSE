@@ -47,6 +47,14 @@ vigil-fuse --version
 vigil-fuse doctor
 ```
 
+Doctor reports executable and version checks separately from adapter readiness. It inspects the selected Docker context locally and probes the daemon only when that context uses a Unix socket or Windows named pipe. Remote contexts are reported as skipped. The daemon probe is bounded, starts no container, and never checks a remote endpoint. To check a selected digest-pinned image in the local Docker store, pass it explicitly:
+
+```sh
+vigil-fuse doctor --sandbox-image trivy=ghcr.io/a/trivy@sha256:<64-hex-digest>
+```
+
+The image check uses local `docker image inspect`; it never pulls the image. Live analyzer validation remains `NOT RUN` until a separate controlled integration check is performed.
+
 The native scanner uses Python and its declared core parser packages. Optional analyzer stages need their own executables on `PATH`.
 
 ## Experimental cryptographic inventory
@@ -189,6 +197,10 @@ vigil-fuse scan path/to/firmware.bin \
 ```
 
 The result is signature evidence, not proof that a specific device runs the image. FUSE does not extract or execute firmware.
+
+## Authorized active validation
+
+`scan` remains passive. Use `vigil-fuse validate --plan` to preview a selected finding and one exact HTTPS origin without inspecting Docker or contacting the endpoint. Running the active TLS check requires a separate, short-lived authorization artifact and an already local digest-pinned SSLyze image. It records protocol observations and an adjacent evidence graph without changing the source finding. Follow the [authorized active validation guide](active-validation.md) for commands, authorization boundaries, and artifact semantics. Nmap, ZAP, and Nuclei are not currently active producers.
 
 ## Hardware inputs
 

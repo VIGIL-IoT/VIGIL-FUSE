@@ -11,6 +11,7 @@ from vigil_fuse.baseline import _completion
 from vigil_fuse.model import AnalysisArtifact, AnalyzerStatus, Finding, ScanResult
 from vigil_fuse.producer_federation import (
     PROFILE_CAPABILITIES,
+    PRODUCERS,
     PRODUCER_PROFILES,
     ProducerCoverage,
     ProducerRoute,
@@ -79,6 +80,42 @@ def test_all_profiles_are_registered_and_full_avoids_high_cost_defaults() -> Non
     assert tuple(item.capability_id for item in routes) == PROFILE_CAPABILITIES["standard"]
     assert "source.semantic-flow" not in {item.capability_id for item in routes}
     assert "secret.git-history" not in {item.capability_id for item in routes}
+
+
+def test_full_profile_routes_applicable_capabilities_for_sbom_and_firmware() -> None:
+    available = {name: False for name in PRODUCERS}
+    sbom_routes = route_profile(
+        "full",
+        target_kind="sbom",
+        available=available,
+        execution_mode="docker",
+    )
+    firmware_routes = route_profile(
+        "full",
+        target_kind="firmware-image",
+        available=available,
+        execution_mode="docker",
+    )
+
+    assert {item.capability_id for item in sbom_routes} == {
+        "dependency.inventory",
+        "dependency.advisory",
+    }
+    assert {item.capability_id for item in firmware_routes} == {
+        "firmware.signature",
+        "binary.metadata",
+        "binary.callgraph",
+    }
+    assert {item.capability_id: item.status for item in sbom_routes} == {
+        "dependency.inventory": "unavailable",
+        "dependency.advisory": "unavailable",
+    }
+    assert {item.capability_id: item.status for item in firmware_routes} == {
+        "firmware.signature": "unavailable",
+        "binary.metadata": "blocked_by_policy",
+        "binary.callgraph": "blocked_by_policy",
+    }
+    assert all(item.reason for item in (*sbom_routes, *firmware_routes))
 
 
 def test_deep_firmware_does_not_claim_unimplemented_emba_as_available() -> None:
@@ -715,7 +752,8 @@ def test_scan_report_serializes_the_producer_contract_and_validates_schema() -> 
     assert report["producer_federation"]["routes"][0]["capability"] == "source.pattern"
     assert report["producer_federation"]["runs"][0]["producer_id"] == "semgrep"
     analyzer_detail = report["coverage"]["analyzers"][0]["detail"]
-    assert len(analyzer_detail) <= 512
+    assert len(analyzer_detail) == 512
+    assert analyzer_detail.startswith("diagnostic-")
     assert "\n" not in analyzer_detail
     assert "\u202e" not in analyzer_detail
     schema_path = (
@@ -736,6 +774,7 @@ def test_scan_report_serializes_the_producer_contract_and_validates_schema() -> 
         line for line in text_report.splitlines() if line.startswith("  semgrep: completed")
     )
     assert len(analyzer_line) < 550
+    assert analyzer_line.endswith("…)")
     assert "\u202e" not in analyzer_line
     assert "Federation state: execution requested; route outcomes and runs follow." in text_report
 

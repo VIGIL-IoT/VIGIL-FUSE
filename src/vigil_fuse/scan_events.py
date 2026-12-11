@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import StrEnum
+import math
 from typing import Protocol
 import time
 
@@ -229,6 +230,39 @@ class ScanEventTracker:
                 completed_units=completed_units,
                 total_units=total_units,
                 message=message,
+                analyzer=analyzer,
+            )
+        )
+
+    def heartbeat(
+        self,
+        stage_id: str,
+        *,
+        elapsed_seconds: float,
+        timeout_seconds: float,
+    ) -> None:
+        """Record that a bounded analyzer process is still running."""
+        stage = self._stages.get(stage_id)
+        if stage is None or stage[1] is not StageStatus.RUNNING:
+            raise ValueError(f"stage {stage_id!r} is not running")
+        if (
+            type(elapsed_seconds) not in {int, float}
+            or not math.isfinite(elapsed_seconds)
+            or elapsed_seconds < 0
+            or type(timeout_seconds) not in {int, float}
+            or not math.isfinite(timeout_seconds)
+            or timeout_seconds <= 0
+        ):
+            raise ValueError("heartbeat timing values are invalid")
+        name, _, analyzer = stage
+        self._sink.emit(
+            ScanEvent(
+                ScanEventType.STAGE_PROGRESS,
+                stage_id=stage_id,
+                stage_name=name,
+                status=StageStatus.RUNNING,
+                elapsed_seconds=float(elapsed_seconds),
+                message=f"Process still running; timeout limit {timeout_seconds:g}s.",
                 analyzer=analyzer,
             )
         )

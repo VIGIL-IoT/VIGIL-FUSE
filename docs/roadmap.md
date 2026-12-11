@@ -40,7 +40,17 @@ FUSE is the inspection and evidence-orchestration tool in the [VIGIL-IoT suite](
 
 - Added one bounded FUSE-owned producer contract and profile-to-adapter execution for supported existing integrations. `scan --plan` stays plan-only; a normal opt-in profile scan records each selected route and its matching run.
 - Current JSON is schema 1.19 and the evidence graph is schema 1.1 with 1.0 import compatibility. Normalized producer references link to FUSE findings; synthetic tests also join producer evidence to build inclusion and hardware topology.
-- Trivy filesystem SCA is mapped to independent inventory and advisory routes, requires a supplied local cache, and runs offline with the cache mounted read-only. Parser and route fixtures pass in the pinned sandbox; no live Trivy image or database was available. This is not federation-ready: controlled live producers, hunter/verifier and Codex Security reviews, hosted checks, and representative routing/performance evaluation remain open. Joern and EMBA runners remain unimplemented. See the [federation guide](evidence-producer-federation.md) and [ADR-0008](decisions/ADR-0008-evidence-producer-federation.md).
+- Trivy filesystem SCA is mapped to independent inventory and advisory routes, requires a supplied local cache, and runs offline with the cache mounted read-only. Parser and route fixtures pass in the pinned sandbox; no live Trivy image or database was available. This remains experimental: controlled producer validation, reviews, hosted checks, and representative routing/performance evaluation remain open. Joern and EMBA runners remain unimplemented. See the [federation guide](evidence-producer-federation.md) and [ADR-0008](decisions/ADR-0008-evidence-producer-federation.md).
+
+## 1.3 Authorized active validation - experimental
+
+- Added a separate `validate` command with inert plan mode and exact-origin, short-lived authorization. Normal `scan` and passive producer profiles do not include active network producers.
+- The first active capability is TLS protocol support via the official SSLyze 7.0.1 Docker image pinned by digest. The image must already be local. Execution uses `--pull=never`, bridge networking after authorization, a fixed protocol-only command, resource limits, and a bounded output parser.
+- A versioned sidecar binds the source report and finding hashes, target scope, authorization, producer image, coverage, observations, and unresolved correlation. Evidence graph import leaves the canonical finding unchanged.
+- Unit fixtures, policy blocks, schema validation, and inert CLI plan checks cover the local contract. No controlled endpoint or Docker execution has been validated live. The capability therefore remains experimental and active federation is partial.
+- Nmap, ZAP, Nuclei template workflows, exploit execution, credential attacks, target writes, and physical validation remain planned or unsupported. Metrics for detection and validation must use separate denominators; no accuracy values are claimed.
+
+See the [active validation guide](active-validation.md) and [ADR-0010](decisions/ADR-0010-authorized-active-validation.md).
 
 ## 0.3 research-backed foundations - in progress
 

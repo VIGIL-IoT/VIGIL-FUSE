@@ -76,7 +76,11 @@ The optional [desktop GUI](docs/desktop-gui.md) provides local plans, findings, 
 - **Research:** offline R and Julia workflows are separate from normal scans. The documented Rust decision is `NO_RUST_NEEDED_YET`; Zig remains `NO_ZIG_NEEDED`. Neither is a production runtime dependency.
 - **Deep evidence development:** the explicit `python -m vigil_fuse.deep_evidence` CLI connects versioned graphs, semantic paths, dependency reachability, binary/rootfs metadata, runtime observations, cross-layer candidates, attack paths and policy evidence. Existing scan findings remain separate. See the [deep-engine guide](docs/deep-engine.md) and [independent benchmark program](docs/independent-benchmark.md), including unavailable live-tool coverage and unmeasured accuracy.
 
-The machine-readable [support matrix](src/vigil_fuse/support-matrix.json) labels each capability as detected, basic, supported, partial, experimental, planned, or unsupported. Optional tool absence is reported as stage coverage, not a core scanner failure. See [limitations](docs/limitations.md) and the layer-specific guides linked from the [documentation index](docs/usage.md).
+The machine-readable [support matrix](src/vigil_fuse/support-matrix.json) reports capability status and execution class, including native, passive external, AI-assisted, active validation, planned, and unsupported layers. Optional tool absence is reported as stage coverage, not a core scanner failure. See [limitations](docs/limitations.md) and the layer-specific guides linked from the [documentation index](docs/usage.md).
+
+## Evidence stages and authority
+
+FUSE separates native electronics and embedded analysis, passive external producers, optional AI-assisted assessment, and explicitly authorized active validation. The support matrix labels each capability with its execution class. A finding can have high confidence that a pattern was detected while its applicability is unknown and its validation status is `not-validated`. AI review writes a separate, non-authoritative artifact and cannot edit canonical findings. Normal `scan` commands stay passive. The separate `validate` command plans or runs the bounded SSLyze TLS producer against one exact authorized HTTPS origin; it writes a separate artifact and never edits a canonical finding. See the [architecture](docs/architecture.md), [authorized active validation guide](docs/active-validation.md), and [local review boundaries](docs/local-reasoning.md).
 
 ## Historical NVIDIA regression
 

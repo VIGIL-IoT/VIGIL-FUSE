@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.6.0 - TBD
+## Unreleased
+
+### Added
+
+- Added separate `authorize-target` and `validate` commands for inert planning and explicitly authorized TLS protocol observations with a digest-pinned local SSLyze container.
+- Added versioned active-validation artifacts and evidence-graph import that preserve canonical findings and mark cross-layer correlation unresolved.
+- Added support-matrix execution classes and documented active-validation boundaries, output, and unverified live status.
 
 ### Changed
 
@@ -13,6 +19,10 @@
 - Changed "Finding candidates" to "Findings" in PDF scan summary table for clearer terminology
 - Improved setup command help text with detailed descriptions of each mode
 - Added usage examples to scan and doctor command help text
+- Unified zero-finding semantics across text, PDF, and interactive findings views; bounded PDF analyzer details and improved long-content page breaks
+- Expanded `doctor` readiness reporting to separate Docker CLI, local daemon context and status, selected local images, Ghidra, Java compatibility, adapter availability, and live validation; remote Docker contexts are skipped
+- Regenerated the site support matrix from the canonical matrix and added a parity regression
+- Documented native FUSE analysis, passive producer evidence, non-authoritative AI assessment, and authorized active validation as separate stages
 
 ### Fixed
 

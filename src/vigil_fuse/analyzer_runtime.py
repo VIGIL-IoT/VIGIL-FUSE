@@ -20,7 +20,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
-from typing import IO, Any, Iterator, Mapping, Sequence, cast
+from typing import IO, Any, Callable, Iterator, Mapping, Sequence, cast
 from ctypes import wintypes
 
 from .analyzer_sandbox import (
@@ -36,6 +36,7 @@ from .scanner_redaction import redact_command_arguments, redact_sensitive_text
 from .setup.tool_paths import resolve_managed_tool
 
 ANALYZER_TIMEOUT_SECONDS = 180
+PROCESS_HEARTBEAT_INTERVAL_SECONDS = 15
 TOOL_VERSION_TIMEOUT_SECONDS = 5
 SANDBOX_TOOL_VERSION_TIMEOUT_SECONDS = 30
 MAX_ANALYZER_OUTPUT_BYTES = 10 * 1024 * 1024
@@ -179,6 +180,9 @@ _PROCESS_ALLOW_SENSITIVE_OVERRIDES: ContextVar[bool | None] = ContextVar(
 _PROCESS_CANCELLATION_EVENT: ContextVar[threading.Event | None] = ContextVar(
     "vigil_fuse_process_cancellation_event", default=None
 )
+_PROCESS_HEARTBEAT_CALLBACK: ContextVar[Callable[[float, float], None] | None] = ContextVar(
+    "vigil_fuse_process_heartbeat_callback", default=None
+)
 
 
 @contextmanager
@@ -225,6 +229,31 @@ def process_cancellation_event(event: threading.Event | None) -> Iterator[None]:
         yield
     finally:
         _PROCESS_CANCELLATION_EVENT.reset(token)
+
+
+@contextmanager
+def process_heartbeat_callback(
+    callback: Callable[[float, float], None] | None,
+) -> Iterator[None]:
+    """Report bounded process-alive heartbeats to the active scan event sink."""
+    if callback is not None and not callable(callback):
+        raise ValueError("Process heartbeat callback is invalid")
+    token = _PROCESS_HEARTBEAT_CALLBACK.set(callback)
+    try:
+        yield
+    finally:
+        _PROCESS_HEARTBEAT_CALLBACK.reset(token)
+
+
+def _emit_process_heartbeat(elapsed_seconds: float, timeout_seconds: float) -> None:
+    callback = _PROCESS_HEARTBEAT_CALLBACK.get()
+    if callback is None:
+        return
+    try:
+        callback(elapsed_seconds, timeout_seconds)
+    except Exception:
+        # Progress sinks must never change analyzer execution or its result.
+        return
 
 
 @contextmanager
@@ -1377,7 +1406,9 @@ def _run_with_environment(
             env=environment,
             start_new_session=True,
         )
-    deadline = time.monotonic() + timeout
+    process_started = time.monotonic()
+    deadline = process_started + timeout
+    last_heartbeat = process_started
     captured = {"stdout": bytearray(), "stderr": bytearray()}
     observed = {"stdout": 0, "stderr": 0}
     truncated = {"stdout": False, "stderr": False}
@@ -1442,13 +1473,20 @@ def _run_with_environment(
             process.wait()
             returncode = process.returncode if process.returncode is not None else -1
             break
-        remaining = deadline - time.monotonic()
+        now = time.monotonic()
+        remaining = deadline - now
         if remaining <= 0:
             timed_out = True
             _terminate_process_tree(process, job_handle)
             process.wait()
             returncode = process.returncode if process.returncode is not None else -1
             break
+        if (
+            _PROCESS_HEARTBEAT_CALLBACK.get() is not None
+            and now - last_heartbeat >= PROCESS_HEARTBEAT_INTERVAL_SECONDS
+        ):
+            _emit_process_heartbeat(now - process_started, timeout)
+            last_heartbeat = now
         try:
             returncode = process.wait(timeout=min(0.05, remaining))
         except subprocess.TimeoutExpired:

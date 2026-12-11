@@ -25,6 +25,7 @@ from vigil_fuse.analyzer_runtime import (
     _run,
     analyzer_sandbox_context,
     inspect_tool_version,
+    process_heartbeat_callback,
     process_execution_policy,
     resolve_analyzer_executable,
     analyzer_sandbox_active,
@@ -487,6 +488,21 @@ class OptionalAnalyzerTests(unittest.TestCase):
 
             self.assertFalse(marker.exists(), "analyzer descendant survived the output limit")
 
+    def test_shared_process_runner_emits_bounded_running_heartbeats(self) -> None:
+        heartbeats: list[tuple[float, float]] = []
+        with (
+            patch("vigil_fuse.analyzer_runtime.PROCESS_HEARTBEAT_INTERVAL_SECONDS", 0.01),
+            process_heartbeat_callback(
+                lambda elapsed, timeout: heartbeats.append((elapsed, timeout))
+            ),
+        ):
+            completed = _run([sys.executable, "-c", "import time; time.sleep(0.08)"], timeout=1)
+
+        self.assertEqual(0, completed.returncode)
+        self.assertTrue(heartbeats)
+        self.assertTrue(all(0 < elapsed < timeout for elapsed, timeout in heartbeats))
+        self.assertTrue(all(timeout == 1 for _, timeout in heartbeats))
+
     def test_syft_generates_hashed_cyclonedx_artifact(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -519,6 +535,28 @@ class OptionalAnalyzerTests(unittest.TestCase):
         self.assertIn("--exclude", mocked_run.call_args.args[0])
         self.assertIn("./reports/**", mocked_run.call_args.args[0])
         self.assertEqual(["--output", "cyclonedx-json"], mocked_run.call_args.args[0][-2:])
+
+    def test_syft_uses_configured_timeout_and_reports_timeout_status(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / "project"
+            target.mkdir()
+            with (
+                patch(
+                    "vigil_fuse.dependency_analyzers.resolve_analyzer_executable",
+                    return_value="syft",
+                ),
+                patch("vigil_fuse.dependency_analyzers._tool_version", return_value="syft 1.54.0"),
+                patch(
+                    "vigil_fuse.dependency_analyzers._run",
+                    side_effect=subprocess.TimeoutExpired(["syft"], timeout=240),
+                ) as mocked_run,
+            ):
+                result = generate_sbom(target, root / "reports", timeout_seconds=240)
+
+        self.assertEqual("timeout", result.status.status)
+        self.assertIn("240-second", result.status.detail)
+        self.assertEqual(240, mocked_run.call_args.kwargs["timeout"])
 
     def test_osv_exit_code_one_is_valid_when_findings_are_returned(self) -> None:
         document = {
@@ -819,6 +857,35 @@ class GitHistoryAnalyzerTests(unittest.TestCase):
         self.assertIn("--redact=100", command)
         self.assertIn("--report-path=-", command)
         self.assertEqual("git-history-findings.json", result.artifacts[0].path)
+
+    def test_gitleaks_uses_configured_timeout_and_reports_timeout_status(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with (
+                patch(
+                    "vigil_fuse.history_analyzer.resolve_host_executable",
+                    side_effect=lambda name, *, target=None: f"{name}.exe",
+                ),
+                patch(
+                    "vigil_fuse.history_analyzer.resolve_analyzer_executable",
+                    return_value="gitleaks.exe",
+                ),
+                patch("vigil_fuse.history_analyzer._tool_version", return_value="gitleaks 8.30.0"),
+                patch(
+                    "vigil_fuse.history_analyzer._git_command", side_effect=self._git_metadata(root)
+                ),
+                patch(
+                    "vigil_fuse.history_analyzer._run",
+                    side_effect=subprocess.TimeoutExpired(["gitleaks"], timeout=240),
+                ) as run,
+            ):
+                result = scan_git_history(root, root / "reports", timeout_seconds=240)
+                command = run.call_args.args[0]
+
+        self.assertEqual("timeout", result.status.status)
+        self.assertIn("240-second", result.status.detail)
+        self.assertEqual("240", command[command.index("--timeout") + 1])
+        self.assertEqual(240, run.call_args.kwargs["timeout"])
 
     def test_shallow_history_is_partial_and_says_history_is_incomplete(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

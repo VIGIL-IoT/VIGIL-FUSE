@@ -8,11 +8,15 @@ from .attribution import REPORT_SCHEMA_VERSION, generated_by_metadata
 from .branding import PRODUCT_FULL_NAME, REPOSITORY_URL
 from .model import ScanResult
 from .producer_federation import SCHEMA_VERSION as PRODUCER_SCHEMA_VERSION
+from .report_semantics import (
+    MAX_ANALYZER_DETAIL_LENGTH,
+    analyzer_presentation_detail,
+    advisory_analysis_summary,
+    incomplete_analyzer_names,
+)
 from .software_summary import software_summary
 from .support import capability_for_scan
 from .text_safety import safe_report_text, safe_terminal_text
-
-MAX_ANALYZER_DETAIL_LENGTH = 512
 
 
 def _input_inventory_scope(result: ScanResult) -> str:
@@ -503,6 +507,7 @@ def _to_text(result: ScanResult) -> str:
             f"Files not selected by the source profile: {sum(result.unsupported_file_types.values())}"
         )
     if result.unsupported_file_types:
+        lines.append("Other FUSE inventory lanes may still recognize these file types.")
         lines.extend(
             f"  {file_type}: {count}" for file_type, count in result.unsupported_file_types.items()
         )
@@ -664,7 +669,7 @@ def _to_text(result: ScanResult) -> str:
     if result.analyzers:
         lines.append("Analyzers:")
         for analyzer_status in result.analyzers:
-            detail = safe_report_text(analyzer_status.detail, limit=MAX_ANALYZER_DETAIL_LENGTH)
+            detail = analyzer_presentation_detail(analyzer_status.detail)
             explanation = analyzer_status.status_explanation
             lines.append(
                 f"  {analyzer_status.name}: {analyzer_status.status} - {explanation}"
@@ -689,6 +694,9 @@ def _to_text(result: ScanResult) -> str:
                     lines.append(
                         f"    {parse_coverage.diagnostics_omitted} parse diagnostic(s) omitted"
                     )
+    advisory_summary = advisory_analysis_summary(result.analyzers)
+    if advisory_summary:
+        lines.append(advisory_summary)
     if result.artifacts:
         lines.append("Artifacts:")
         lines.extend(f"  {artifact.path} [{artifact.media_type}]" for artifact in result.artifacts)
@@ -735,17 +743,16 @@ def _to_text(result: ScanResult) -> str:
     if not result.findings:
         # Check for incomplete analysis before claiming no findings
         # Skipped analyzers are intentional profile omissions, not failures
-        incomplete_analyzers = [
-            a.name for a in result.analyzers
-            if a.status in {"failed", "unavailable", "blocked", "timeout"}
-        ]
+        incomplete_analyzers = incomplete_analyzer_names(result.analyzers)
         if incomplete_analyzers:
             lines.append(
                 "No findings from completed analyzers. "
                 f"Analysis incomplete: {', '.join(incomplete_analyzers)} "
                 "did not complete successfully."
             )
-            lines.append("This is not a security verdict; run with all analyzers available for full coverage.")
+            lines.append(
+                "This is not a security verdict; run with all analyzers available for full coverage."
+            )
         elif not result.discovery_complete:
             lines.append(
                 "No findings detected in evaluated coverage. "

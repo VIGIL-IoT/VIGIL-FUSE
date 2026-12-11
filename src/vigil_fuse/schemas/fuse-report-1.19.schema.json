@@ -518,17 +518,20 @@
           ],
           "properties": {
             "scope": {
-              "type": "string"
+              "type": "string",
+              "description": "For directory inputs, regular files encountered during bounded discovery that were not selected by the active source profile; this does not mean the file type is unsupported by every FUSE lane."
             },
             "complete": {
               "type": "boolean"
             },
             "unsupported_file_count": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "description": "Count of files not selected by the active source profile within the reported inventory scope."
             },
             "unsupported_file_types": {
               "type": "object",
+              "description": "Legacy field name retained for compatibility. Keys count extensions not selected by the active source profile and do not imply that other FUSE lanes cannot recognize them.",
               "additionalProperties": {
                 "type": "integer",
                 "minimum": 0

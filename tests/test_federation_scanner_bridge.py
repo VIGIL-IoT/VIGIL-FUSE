@@ -16,7 +16,7 @@ from vigil_fuse.scanner_contracts import (
 
 
 def test_federation_metadata_comes_from_canonical_adapter_manifests() -> None:
-    manifests = default_scanner_registry().list_adapters()
+    manifests = default_scanner_registry(include_active=True).list_adapters()
     projected = {item.producer.producer_id: item.producer for item in manifests if item.producer}
     assert PRODUCERS == projected
     assert projected["gitleaks"].active_capabilities == ("secret.git-history",)

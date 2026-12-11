@@ -235,6 +235,12 @@ def test_doctor_reports_producer_availability_separately_from_fuse_integration()
     report = json.loads(stdout.getvalue())
     readiness = {row["producer_id"]: row for row in report["producer_readiness"]}
     assert exit_code == 0
+    assert report["docker_runtime"]["cli"]["status"] == "NOT_FOUND"
+    assert report["docker_runtime"]["daemon"]["status"] == "NOT_PROBED"
+    assert report["docker_runtime"]["live_validation"] == "NOT_RUN"
+    assert report["ghidra_runtime"]["installation"] == "NOT_FOUND"
+    assert report["ghidra_runtime"]["headless_analyzer"] == "NOT_FOUND"
+    assert report["ghidra_runtime"]["java"]["executable_status"] == "NOT_FOUND"
     assert readiness["semgrep"]["availability"] == "unavailable"
     assert readiness["semgrep"]["capabilities"] == ["source.pattern"]
     assert readiness["semgrep"]["readiness_stages"] == {

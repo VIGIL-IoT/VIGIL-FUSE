@@ -51,7 +51,7 @@ _SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 
 PRODUCERS: dict[str, ProducerDefinition] = {
     manifest.producer.producer_id: manifest.producer
-    for manifest in default_scanner_registry().list_adapters()
+    for manifest in default_scanner_registry(include_active=True).list_adapters()
     if manifest.producer is not None
 }
 
@@ -156,6 +156,13 @@ CAPABILITIES: dict[str, CapabilityDefinition] = {
         ("emba",),
         ("firmware-image",),
         "high",
+    ),
+    "tls.endpoint-validation": CapabilityDefinition(
+        "tls.endpoint-validation",
+        "Authorized, non-exploitative TLS protocol observations for one explicit HTTPS origin.",
+        ("sslyze",),
+        ("tls-endpoint",),
+        "medium",
     ),
 }
 
