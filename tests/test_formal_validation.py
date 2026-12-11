@@ -19,6 +19,7 @@ from vigil_fuse.formal_validation import (
     derive_formal_status,
     inspect_formal_readiness,
     run_formal_solver,
+    select_formal_backend,
     serialize_bounded_query,
 )
 
@@ -371,3 +372,82 @@ def test_formal_doctor_reports_binary_adapter_and_live_validation_separately() -
     assert readiness["solvers"]["z3"]["binary"]["status"] == "MISSING"
     assert readiness["solvers"]["z3"]["adapter"]["status"] == "AVAILABLE"
     assert readiness["solvers"]["z3"]["live_validation"]["status"] == "NOT_RUN"
+    assert readiness["symbiyosys"]["adapter"]["status"] == "AVAILABLE"
+    assert readiness["symbiyosys"]["live_validation"]["status"] == "NOT_RUN"
+    assert readiness["symbiyosys"]["summary_status"] == "OPTIONAL"
+    assert readiness["symbiyosys"]["toolchain_root"]["status"] == "PATH"
+
+
+@pytest.mark.parametrize(
+    ("custom_model", "custom_tools", "sby_model", "sby_tools", "expected"),
+    [
+        (True, True, True, True, "custom-smt"),
+        (False, True, True, True, "symbiyosys"),
+        (True, False, True, True, "symbiyosys"),
+        (True, False, True, False, "unsupported"),
+        (False, False, False, False, "unsupported"),
+    ],
+)
+def test_auto_formal_backend_uses_capability_and_tool_readiness(
+    custom_model: bool,
+    custom_tools: bool,
+    sby_model: bool,
+    sby_tools: bool,
+    expected: str,
+) -> None:
+    assert (
+        select_formal_backend(
+            "auto",
+            custom_model_supported=custom_model,
+            custom_tools_ready=custom_tools,
+            sby_model_supported=sby_model,
+            sby_tools_ready=sby_tools,
+        )
+        == expected
+    )
+
+
+def test_formal_doctor_reports_yosys_sby_solver_and_live_stages_independently() -> None:
+    stage_status = {
+        "z3": {"status": "AVAILABLE", "version": "Z3 test"},
+        "cvc5": {"status": "MISSING", "version": None},
+        "yosys": {"status": "AVAILABLE", "version": "Yosys test"},
+        "sby": {"status": "MISSING", "version": None},
+    }
+
+    with patch.object(
+        formal_validation,
+        "_formal_binary_stage",
+        side_effect=lambda name, **_kwargs: stage_status.get(
+            name, {"status": "MISSING", "version": None}
+        ),
+    ):
+        readiness = inspect_formal_readiness()
+
+    sby = readiness["symbiyosys"]
+    assert sby["yosys"]["status"] == "AVAILABLE"
+    assert sby["sby"]["status"] == "MISSING"
+    assert sby["solvers"]["z3"]["status"] == "AVAILABLE"
+    assert sby["solvers"]["cvc5"]["status"] == "MISSING"
+    assert sby["adapter"]["status"] == "AVAILABLE"
+    assert sby["live_validation"]["status"] == "NOT_RUN"
+    assert sby["summary_status"] == "PARTIAL"
+
+
+def test_formal_doctor_marks_an_invalid_isolated_toolchain_root_partial(
+    tmp_path, monkeypatch
+) -> None:
+    monkeypatch.setattr(
+        formal_validation,
+        "_formal_binary_stage",
+        lambda *_args, **_kwargs: {"status": "AVAILABLE", "version": "test"},
+    )
+
+    readiness = inspect_formal_readiness(toolchain_root=tmp_path / "missing-toolchain")
+
+    assert readiness["symbiyosys"]["toolchain_root"] == {
+        "status": "INVALID",
+        "configured": True,
+    }
+    assert readiness["symbiyosys"]["yosys"]["status"] == "AVAILABLE"
+    assert readiness["symbiyosys"]["summary_status"] == "PARTIAL"

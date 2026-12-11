@@ -13,7 +13,17 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import TYPE_CHECKING, Callable, Literal, Mapping, NotRequired, TextIO, TypedDict
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    Callable,
+    Literal,
+    Mapping,
+    NotRequired,
+    TextIO,
+    TypedDict,
+    cast,
+)
 
 from . import __version__
 from . import user_state
@@ -722,10 +732,11 @@ def _parser() -> argparse.ArgumentParser:
     )
     formal_parser = commands.add_parser(
         "formal-validate-rtl",
-        help="run an opt-in bounded RTL guard check with local SMT solvers",
+        help="run an opt-in bounded RTL property check with a selected formal backend",
         description=(
-            "Lower the documented one-bit RTL subset into deterministic SMT-LIB and run selected "
-            "local solvers. This creates a separate validation sidecar and never changes findings."
+            "Run the documented one-bit RTL property with the FUSE custom SMT backend, "
+            "SymbiYosys, both, or an evidence-driven automatic selection. Validation creates a "
+            "separate sidecar and never changes findings."
         ),
     )
     formal_parser.add_argument("source", type=Path, help="one SystemVerilog source file")
@@ -746,6 +757,23 @@ def _parser() -> argparse.ArgumentParser:
         choices=("z3", "cvc5", "both"),
         default="both",
         help="local solver backend(s); both requires agreement",
+    )
+    formal_parser.add_argument(
+        "--backend",
+        choices=("custom-smt", "symbiyosys", "both", "auto"),
+        default="custom-smt",
+        help="formal engine selection; default preserves the custom SMT route",
+    )
+    formal_parser.add_argument(
+        "--request",
+        help="debug request input for the SymbiYosys property binding when ambiguous",
+    )
+    formal_parser.add_argument("--clock", help="assert the detected SymbiYosys clock binding")
+    formal_parser.add_argument("--reset", help="assert the detected SymbiYosys reset binding")
+    formal_parser.add_argument(
+        "--toolchain-root",
+        type=Path,
+        help="isolated YosysHQ toolchain root containing bin and lib directories",
     )
     formal_parser.add_argument(
         "--timeout",
@@ -815,6 +843,11 @@ def _parser() -> argparse.ArgumentParser:
         "--ghidra-install-dir",
         type=Path,
         help="override GHIDRA_INSTALL_DIR for installation discovery",
+    )
+    doctor_parser.add_argument(
+        "--formal-toolchain-root",
+        type=Path,
+        help="inspect an isolated YosysHQ toolchain root containing bin and lib directories",
     )
     doctor_parser.add_argument(
         "--format", choices=("text", "json"), default="text", help="doctor output format"
@@ -1488,16 +1521,225 @@ def _resolve_ghidra_install_dir(
     return config_path.expanduser().parent / path
 
 
+def _formal_expression_signals(expression: object) -> set[str]:
+    names: set[str] = set()
+    stack = [expression]
+    while stack:
+        current = stack.pop()
+        signal_name = getattr(current, "signal_name", None)
+        if isinstance(signal_name, str):
+            names.add(signal_name)
+        operands = getattr(current, "operands", ())
+        if isinstance(operands, tuple):
+            stack.extend(operands)
+    return names
+
+
+def _formal_sby_binding(
+    *,
+    module: Any,
+    model: Any,
+    source_path: str,
+    source_sha256: str,
+    target_signal: str,
+    guard_signal: str,
+    candidate_id: str | None,
+    requested_clock: str | None,
+    requested_reset: str | None,
+    requested_signal: str | None,
+) -> Any:
+    from .formal_contracts import (
+        PropertyBinding,
+        StructuralEvidence,
+        formal_candidate_fingerprint,
+        get_property_definition,
+    )
+
+    body = getattr(module, "body", ())
+    process_indexes = [index for index, token in enumerate(body) if token.text == "always_ff"]
+    if len(process_indexes) != 1:
+        raise ValueError("SYMBIYOSYS_UNSUPPORTED_PROCESS")
+    clock_index = process_indexes[0] + 4
+    if clock_index >= len(body) or tuple(
+        token.text for token in body[process_indexes[0] + 1 : clock_index]
+    ) != ("@", "(", "posedge"):
+        raise ValueError("SYMBIYOSYS_UNSUPPORTED_CLOCK")
+    clock_signal = body[clock_index].text
+    if requested_clock is not None and requested_clock != clock_signal:
+        raise ValueError("SYMBIYOSYS_CLOCK_BINDING_MISMATCH")
+
+    initial_inputs: tuple[tuple[str, bool], ...] = model.initial_inputs
+    if len(initial_inputs) != 1:
+        raise ValueError("SYMBIYOSYS_RESET_ASSUMPTION_REQUIRED")
+    reset_signal, reset_value = initial_inputs[0]
+    if reset_value is not False:
+        raise ValueError("SYMBIYOSYS_RESET_ASSUMPTION_REQUIRED")
+    if requested_reset is not None and requested_reset != reset_signal:
+        raise ValueError("SYMBIYOSYS_RESET_BINDING_MISMATCH")
+
+    assignments = getattr(model, "assignments", ())
+    referenced_signals: set[str] = set()
+    for assignment in assignments:
+        referenced_signals.update(_formal_expression_signals(assignment.condition))
+        referenced_signals.update(_formal_expression_signals(assignment.value))
+    candidates = sorted(
+        (set(getattr(model, "input_signals", ())) - {guard_signal, reset_signal})
+        & referenced_signals
+    )
+    if requested_signal is not None:
+        if requested_signal not in candidates:
+            raise ValueError("SYMBIYOSYS_REQUEST_BINDING_MISMATCH")
+        request_signal = requested_signal
+    elif len(candidates) == 1:
+        request_signal = candidates[0]
+    else:
+        raise ValueError("SYMBIYOSYS_REQUEST_BINDING_REQUIRED")
+
+    module_name = getattr(module, "name", None)
+    if not isinstance(module_name, str):
+        raise ValueError("SYMBIYOSYS_MODULE_BINDING_INVALID")
+    candidate_fingerprint = formal_candidate_fingerprint(
+        source_sha256=source_sha256,
+        module_name=module_name,
+        target_signal=target_signal,
+        guard_signal=guard_signal,
+        clock_signal=clock_signal,
+        reset_signal=reset_signal,
+        request_signal=request_signal,
+    )
+    evidence_common = {
+        "source_path": source_path,
+        "source_sha256": source_sha256,
+        "candidate_fingerprint": candidate_fingerprint,
+        "module_name": module_name,
+        "target_signal": target_signal,
+    }
+    structural_evidence = (
+        StructuralEvidence(
+            kind="debug-control-path", source_signal=request_signal, **evidence_common
+        ),
+        StructuralEvidence(
+            kind="authorization-guard", source_signal=guard_signal, **evidence_common
+        ),
+        StructuralEvidence(kind="clocked-target", source_signal=clock_signal, **evidence_common),
+        StructuralEvidence(kind="synchronous-reset", source_signal=reset_signal, **evidence_common),
+    )
+    definition = get_property_definition("FUSE-PROP-RTL-DEBUG-AUTH@1")
+    return PropertyBinding(
+        property_id=definition.property_id,
+        candidate_id=candidate_id or f"formal-{candidate_fingerprint[:16]}",
+        candidate_fingerprint=candidate_fingerprint,
+        source_path=source_path,
+        source_sha256=source_sha256,
+        module_name=module_name,
+        target_signal=target_signal,
+        guard_signal=guard_signal,
+        clock_signal=clock_signal,
+        reset_signal=reset_signal,
+        reset_polarity="active-low",
+        reset_style="synchronous",
+        structural_evidence=structural_evidence,
+        assumptions=definition.assumptions,
+    )
+
+
+def _formal_solver_names(solver: str) -> tuple[Literal["z3", "cvc5"], ...]:
+    if solver == "both":
+        return ("z3", "cvc5")
+    if solver == "z3":
+        return ("z3",)
+    if solver == "cvc5":
+        return ("cvc5",)
+    raise ValueError("Formal solver selection is unsupported")
+
+
+def _formal_sby_outcome(artifacts: list[Any]) -> str:
+    if not artifacts:
+        return "UNKNOWN"
+    outcomes = {artifact.outcome.value for artifact in artifacts}
+    if "MODEL_INCOMPLETE" in outcomes:
+        return "MODEL_INCOMPLETE"
+    definitive = outcomes & {"COUNTEREXAMPLE_FOUND", "BOUNDED_NO_COUNTEREXAMPLE"}
+    if len(definitive) > 1:
+        return "VALIDATION_CONFLICT"
+    for outcome in ("TIMEOUT", "TOOL_ERROR", "UNSUPPORTED", "UNKNOWN"):
+        if outcome in outcomes:
+            return outcome
+    if definitive:
+        return str(next(iter(definitive)))
+    return "UNKNOWN"
+
+
+def _formal_backend_comparison(custom_status: str, sby_outcome: str) -> str:
+    if custom_status == "SOLVER_DISAGREEMENT" or sby_outcome == "VALIDATION_CONFLICT":
+        return "VALIDATION_CONFLICT"
+    expected = {
+        "SAT": "COUNTEREXAMPLE_FOUND",
+        "UNSAT": "BOUNDED_NO_COUNTEREXAMPLE",
+    }.get(custom_status)
+    if expected is None or sby_outcome not in {
+        "COUNTEREXAMPLE_FOUND",
+        "BOUNDED_NO_COUNTEREXAMPLE",
+    }:
+        return "INCONCLUSIVE"
+    if expected == sby_outcome:
+        return (
+            "AGREEMENT_COUNTEREXAMPLE"
+            if expected == "COUNTEREXAMPLE_FOUND"
+            else "AGREEMENT_BOUNDED_NO_COUNTEREXAMPLE"
+        )
+    return "VALIDATION_CONFLICT"
+
+
+def _execute_formal_sby(
+    *,
+    args: argparse.Namespace,
+    source_text: str,
+    rtl: Any,
+    binding: Any,
+    source_sha256: str,
+    resolved_source: Path,
+) -> list[Any]:
+    from .sby_backend import build_sby_artifact, prepare_sby_input, run_sby_validation
+
+    artifacts = []
+    for solver in _formal_solver_names(args.solver):
+        prepared = prepare_sby_input(
+            source_text,
+            rtl,
+            binding,
+            bound=args.bound,
+            solver=solver,
+        )
+        result = run_sby_validation(
+            prepared,
+            timeout_seconds=args.timeout,
+            target=resolved_source,
+            toolchain_root=args.toolchain_root,
+        )
+        artifacts.append(
+            build_sby_artifact(
+                prepared,
+                result,
+                validation_id=f"fva-{source_sha256[:16]}-{args.bound}-{solver}",
+            )
+        )
+    return artifacts
+
+
 def _formal_validate_rtl(args: argparse.Namespace) -> int:
     from .formal_validation import (
         DEFAULT_FORMAL_BOUND,
         DEFAULT_SOLVER_TIMEOUT_SECONDS,
+        FormalBackendSelection,
         MAX_FORMAL_SOURCE_BYTES,
         SolverExecution,
         SolverStatus,
         build_formal_artifact,
         derive_formal_status,
+        inspect_formal_readiness,
         run_formal_solver,
+        select_formal_backend,
         serialize_bounded_query,
     )
     from .parsers.antlr.systemverilog import adapter as antlr_adapter
@@ -1518,6 +1760,9 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
 
     output_path = args.output.expanduser()
     smt2_path = (args.smt2_output or output_path.with_suffix(".smt2")).expanduser()
+    requested_backend = cast(FormalBackendSelection, getattr(args, "backend", "custom-smt"))
+    if requested_backend == "symbiyosys" and args.smt2_output is not None:
+        raise ValueError("--smt2-output applies only to custom-smt or both backends")
     resolved_outputs = {
         str(path.resolve(strict=False)).casefold() for path in (output_path, smt2_path)
     }
@@ -1543,6 +1788,9 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
 
     model = None
     problem = None
+    source_text: str | None = None
+    rtl = None
+    selected_module = None
     source_line: int | None = None
     if unsupported_code is None and raw_source is not None:
         try:
@@ -1558,7 +1806,8 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
             if parsed.status != "full" or parsed.value is None or parsed.value.directives:
                 unsupported_code = "rtl-parse-incomplete"
             else:
-                modules = [unit for unit in parsed.value.units if unit.kind == "module"]
+                rtl = parsed.value
+                modules = [unit for unit in rtl.units if unit.kind == "module"]
                 if args.module_name is not None:
                     modules = [unit for unit in modules if unit.name == args.module_name]
                 elif len(modules) != 1:
@@ -1567,9 +1816,10 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
                 if len(modules) != 1:
                     unsupported_code = unsupported_code or "module-not-found-or-ambiguous"
                 else:
+                    selected_module = modules[0]
                     try:
                         model = lower_rtl_transition(
-                            modules[0],
+                            selected_module,
                             target_signal=args.target,
                             guard_signal=args.guard,
                         )
@@ -1582,58 +1832,275 @@ def _formal_validate_rtl(args: argparse.Namespace) -> int:
                             else "rtl-unsupported"
                         )
 
-    executions: tuple[SolverExecution, ...] = ()
-    if problem is not None and model is not None:
-        safe_write_text(smt2_path, problem.smt2)
-        timeout_seconds = args.timeout or DEFAULT_SOLVER_TIMEOUT_SECONDS
-        if args.solver == "both":
-            executions = (
-                run_formal_solver(
-                    problem, backend="z3", timeout_seconds=timeout_seconds, target=resolved_source
-                ),
-                run_formal_solver(
-                    problem, backend="cvc5", timeout_seconds=timeout_seconds, target=resolved_source
-                ),
+    selected_solver_names = _formal_solver_names(args.solver)
+    custom_model_supported = model is not None and problem is not None
+    sby_binding = None
+    sby_preparation_error = unsupported_code or "SYMBIYOSYS_MODEL_INCOMPLETE"
+    sby_model_supported = False
+    if (
+        requested_backend in {"symbiyosys", "both", "auto"}
+        and source_text is not None
+        and source_sha256 is not None
+        and rtl is not None
+        and selected_module is not None
+        and model is not None
+    ):
+        try:
+            sby_binding = _formal_sby_binding(
+                module=selected_module,
+                model=model,
+                source_path=source_path_for_report,
+                source_sha256=source_sha256,
+                target_signal=args.target,
+                guard_signal=args.guard,
+                candidate_id=args.candidate_id,
+                requested_clock=args.clock,
+                requested_reset=args.reset,
+                requested_signal=args.request,
             )
-        elif args.solver == "z3":
-            executions = (
-                run_formal_solver(
-                    problem, backend="z3", timeout_seconds=timeout_seconds, target=resolved_source
-                ),
-            )
-        else:
-            executions = (
-                run_formal_solver(
-                    problem, backend="cvc5", timeout_seconds=timeout_seconds, target=resolved_source
-                ),
-            )
-        status: SolverStatus = derive_formal_status(executions)
-    else:
-        status = "UNSUPPORTED"
+            from .sby_backend import prepare_sby_input
 
-    artifact = build_formal_artifact(
-        status=status,
-        source_sha256=source_sha256,
-        source_path=source_path_for_report,
-        source_line=source_line,
-        target_signal=args.target,
-        guard_signal=args.guard,
-        bound=args.bound if args.bound is not None else DEFAULT_FORMAL_BOUND,
-        candidate_id=args.candidate_id,
-        problem=problem,
-        executions=executions,
-        model=model,
-        diagnostic_code=unsupported_code,
+            prepare_sby_input(
+                source_text,
+                rtl,
+                sby_binding,
+                bound=args.bound,
+                solver=selected_solver_names[0],
+            )
+            sby_model_supported = True
+        except ValueError as error:
+            sby_preparation_error = str(error)
+
+    readiness: dict[str, object] = {}
+    if requested_backend == "auto" and (custom_model_supported or sby_model_supported):
+        readiness = inspect_formal_readiness(toolchain_root=args.toolchain_root)
+    solver_readiness = readiness.get("solvers", {})
+    custom_tools_ready = isinstance(solver_readiness, dict) and all(
+        isinstance(solver_readiness.get(name), dict)
+        and isinstance(solver_readiness[name].get("binary"), dict)
+        and solver_readiness[name]["binary"].get("status") == "AVAILABLE"
+        for name in selected_solver_names
     )
+    sby_readiness = readiness.get("symbiyosys", {})
+    sby_tool_stages_ready = (
+        isinstance(sby_readiness, dict)
+        and isinstance(sby_readiness.get("toolchain_root"), dict)
+        and sby_readiness["toolchain_root"].get("status") in {"PATH", "AVAILABLE"}
+        and isinstance(sby_readiness.get("yosys"), dict)
+        and sby_readiness["yosys"].get("status") == "AVAILABLE"
+        and isinstance(sby_readiness.get("sby"), dict)
+        and sby_readiness["sby"].get("status") == "AVAILABLE"
+    )
+    sby_solver_stages = sby_readiness.get("solvers", {}) if isinstance(sby_readiness, dict) else {}
+    sby_tools_ready = bool(
+        sby_tool_stages_ready
+        and isinstance(sby_solver_stages, dict)
+        and all(
+            isinstance(sby_solver_stages.get(name), dict)
+            and sby_solver_stages[name].get("status") == "AVAILABLE"
+            for name in selected_solver_names
+        )
+    )
+    selected_backend = select_formal_backend(
+        requested_backend,
+        custom_model_supported=custom_model_supported,
+        custom_tools_ready=custom_tools_ready,
+        sby_model_supported=sby_model_supported,
+        sby_tools_ready=sby_tools_ready,
+    )
+    if selected_backend == "symbiyosys" and args.smt2_output is not None:
+        raise ValueError("--smt2-output applies only when the custom SMT backend is selected")
+
+    def run_custom_smt() -> tuple[str, dict[str, object]]:
+        executions: tuple[SolverExecution, ...] = ()
+        if problem is not None and model is not None:
+            safe_write_text(smt2_path, problem.smt2)
+            timeout_seconds = args.timeout or DEFAULT_SOLVER_TIMEOUT_SECONDS
+            search_path = (
+                str(args.toolchain_root.expanduser() / "bin")
+                if args.toolchain_root is not None
+                else None
+            )
+            solver_runs = []
+            for solver_name in selected_solver_names:
+                if search_path is not None:
+                    execution = run_formal_solver(
+                        problem,
+                        backend=solver_name,
+                        timeout_seconds=timeout_seconds,
+                        target=resolved_source,
+                        search_path=search_path,
+                    )
+                else:
+                    execution = run_formal_solver(
+                        problem,
+                        backend=solver_name,
+                        timeout_seconds=timeout_seconds,
+                        target=resolved_source,
+                    )
+                solver_runs.append(execution)
+            executions = tuple(solver_runs)
+            custom_status: SolverStatus = derive_formal_status(executions)
+        else:
+            custom_status = "UNSUPPORTED"
+        document = build_formal_artifact(
+            status=custom_status,
+            source_sha256=source_sha256,
+            source_path=source_path_for_report,
+            source_line=source_line,
+            target_signal=args.target,
+            guard_signal=args.guard,
+            bound=args.bound if args.bound is not None else DEFAULT_FORMAL_BOUND,
+            candidate_id=args.candidate_id,
+            problem=problem,
+            executions=executions,
+            model=model,
+            diagnostic_code=unsupported_code,
+        )
+        return custom_status, document
+
+    if selected_backend == "symbiyosys":
+        if sby_binding is None or source_text is None or source_sha256 is None or rtl is None:
+            report: dict[str, object] = {
+                "schema_version": "fuse-formal-routing-1",
+                "requested_backend": requested_backend,
+                "selected_backend": "symbiyosys",
+                "status": "UNSUPPORTED",
+                "diagnostic_code": sby_preparation_error,
+            }
+            safe_write_text(
+                output_path,
+                json.dumps(report, sort_keys=True, ensure_ascii=True, indent=2) + "\n",
+            )
+            _safe_print(f"Formal backend selection: {requested_backend} -> symbiyosys")
+            _safe_print(f"Formal result: UNSUPPORTED ({sby_preparation_error})")
+            _safe_print(f"Validation sidecar: {output_path}")
+            return 2
+        sby_artifacts = _execute_formal_sby(
+            args=args,
+            source_text=source_text,
+            rtl=rtl,
+            binding=sby_binding,
+            source_sha256=source_sha256,
+            resolved_source=resolved_source,
+        )
+        outcome = _formal_sby_outcome(sby_artifacts)
+        if requested_backend == "symbiyosys" and len(sby_artifacts) == 1:
+            report = sby_artifacts[0].to_dict()
+        elif len(sby_artifacts) == 1:
+            report = {
+                "schema_version": "fuse-formal-routing-1",
+                "requested_backend": requested_backend,
+                "selected_backend": "symbiyosys",
+                "status": outcome,
+                "artifact": sby_artifacts[0].to_dict(),
+            }
+        else:
+            report = {
+                "schema_version": "fuse-formal-routing-1",
+                "requested_backend": requested_backend,
+                "selected_backend": "symbiyosys",
+                "status": outcome,
+                "backend_artifacts": [artifact.to_dict() for artifact in sby_artifacts],
+            }
+        safe_write_text(
+            output_path,
+            json.dumps(report, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False) + "\n",
+        )
+        _safe_print(f"Formal backend selection: {requested_backend} -> symbiyosys")
+        _safe_print(f"Formal result: {outcome}")
+        _safe_print(f"Validation sidecar: {output_path}")
+        return 0 if outcome in {"COUNTEREXAMPLE_FOUND", "BOUNDED_NO_COUNTEREXAMPLE"} else 2
+
+    if selected_backend == "unsupported":
+        custom_artifact = build_formal_artifact(
+            status="UNSUPPORTED",
+            source_sha256=source_sha256,
+            source_path=source_path_for_report,
+            source_line=source_line,
+            target_signal=args.target,
+            guard_signal=args.guard,
+            bound=args.bound if args.bound is not None else DEFAULT_FORMAL_BOUND,
+            candidate_id=args.candidate_id,
+            problem=problem,
+            executions=(),
+            model=model,
+            diagnostic_code=unsupported_code or "formal-backend-not-ready",
+        )
+        custom_artifact["routing"] = {"requested": "auto", "selected": "unsupported"}
+        safe_write_text(
+            output_path,
+            json.dumps(
+                custom_artifact, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False
+            )
+            + "\n",
+        )
+        _safe_print("Formal backend selection: auto -> unsupported")
+        _safe_print("No formal backend is both applicable and ready; no solver was launched.")
+        _safe_print(f"Validation sidecar: {output_path}")
+        return 2
+
+    custom_status, custom_artifact = run_custom_smt()
+    if selected_backend == "both":
+        both_artifacts: list[Any] = []
+        if (
+            sby_binding is not None
+            and source_text is not None
+            and source_sha256 is not None
+            and rtl is not None
+        ):
+            both_artifacts = _execute_formal_sby(
+                args=args,
+                source_text=source_text,
+                rtl=rtl,
+                binding=sby_binding,
+                source_sha256=source_sha256,
+                resolved_source=resolved_source,
+            )
+        sby_outcome = _formal_sby_outcome(both_artifacts)
+        comparison = _formal_backend_comparison(custom_status, sby_outcome)
+        overall_status = "AGREEMENT" if comparison.startswith("AGREEMENT_") else comparison
+        report = {
+            "schema_version": "fuse-formal-routing-1",
+            "requested_backend": requested_backend,
+            "selected_backend": "both",
+            "status": overall_status,
+            "comparison": comparison,
+            "comparison_basis": {
+                "property_id": "FUSE-PROP-RTL-DEBUG-AUTH@1",
+                "source_sha256": source_sha256,
+                "bound_transitions": args.bound,
+                "same_source_and_binding": sby_binding is not None,
+                "binding": sby_binding.to_dict() if sby_binding is not None else None,
+                "model_fingerprints_are_backend_specific": True,
+            },
+            "custom_smt": custom_artifact,
+            "symbiyosys": [artifact.to_dict() for artifact in both_artifacts],
+            "symbiyosys_diagnostic": None if both_artifacts else sby_preparation_error,
+        }
+        safe_write_text(
+            output_path,
+            json.dumps(report, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False) + "\n",
+        )
+        _safe_print(f"Formal backend selection: {requested_backend} -> both")
+        _safe_print(f"Formal backend comparison: {comparison}")
+        _safe_print(f"Validation sidecar: {output_path}")
+        return 0 if overall_status == "AGREEMENT" else 2
+
+    if requested_backend == "auto":
+        custom_artifact["routing"] = {"requested": "auto", "selected": selected_backend}
     safe_write_text(
         output_path,
-        json.dumps(artifact, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False) + "\n",
+        json.dumps(custom_artifact, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False)
+        + "\n",
     )
-    _safe_print(f"Bounded formal result: {status}")
+    if requested_backend != "custom-smt":
+        _safe_print(f"Formal backend selection: {requested_backend} -> {selected_backend}")
+    _safe_print(f"Bounded formal result: {custom_status}")
     _safe_print("Interpretation is limited to the recorded one-bit model and transition bound.")
     _safe_print(f"SMT-LIB: {smt2_path if problem is not None else 'not generated'}")
     _safe_print(f"Validation sidecar: {output_path}")
-    if status in {"SAT", "UNSAT"}:
+    if custom_status in {"SAT", "UNSAT"}:
         return 0
     return 2
 
@@ -1671,6 +2138,7 @@ def _doctor(
     config_path: Path | None = None,
     ghidra_install_dir: Path | None = None,
     sandbox_images: Mapping[str, str] | None = None,
+    formal_toolchain_root: Path | None = None,
     output_format: str = "text",
 ) -> int:
     selected_install = _resolve_ghidra_install_dir(
@@ -1717,7 +2185,7 @@ def _doctor(
     antlr_readiness = inspect_antlr_runtime()
     from .formal_validation import inspect_formal_readiness
 
-    formal_readiness = inspect_formal_readiness()
+    formal_readiness = inspect_formal_readiness(toolchain_root=formal_toolchain_root)
     reasoning_config = config.reasoning if config is not None else ScanConfig().reasoning
     reasoning_status = doctor_status(reasoning_config)
     producer_readiness = _producer_readiness(checks, ghidra)
@@ -1960,6 +2428,47 @@ def _doctor(
                 f"adapter {adapter_stage.get('status')}; "
                 f"live validation {live_stage.get('status')}; "
                 f"summary {solver_row.get('summary_status')}"
+            )
+    sby_readiness = formal_readiness.get("symbiyosys")
+    if isinstance(sby_readiness, dict):
+        yosys_stage = sby_readiness.get("yosys", {})
+        sby_stage = sby_readiness.get("sby", {})
+        toolchain_stage = sby_readiness.get("toolchain_root", {})
+        sby_solvers = sby_readiness.get("solvers", {})
+        adapter_stage = sby_readiness.get("adapter", {})
+        live_stage = sby_readiness.get("live_validation", {})
+        if all(
+            isinstance(stage, dict)
+            for stage in (
+                toolchain_stage,
+                yosys_stage,
+                sby_stage,
+                sby_solvers,
+                adapter_stage,
+                live_stage,
+            )
+        ):
+            _safe_print("  SymbiYosys readiness stages:")
+            _safe_print(f"    toolchain root: {toolchain_stage.get('status')}")
+            _safe_print(
+                f"    Yosys binary: {yosys_stage.get('status')} "
+                f"({yosys_stage.get('version') or 'version unconfirmed'})"
+            )
+            _safe_print(
+                f"    SBY binary: {sby_stage.get('status')} "
+                f"({sby_stage.get('version') or 'version unconfirmed'})"
+            )
+            for solver_name in ("z3", "cvc5"):
+                solver_stage = sby_solvers.get(solver_name)
+                if isinstance(solver_stage, dict):
+                    _safe_print(
+                        f"    {solver_name} binary: {solver_stage.get('status')} "
+                        f"({solver_stage.get('version') or 'version unconfirmed'})"
+                    )
+            _safe_print(
+                f"    adapter: {adapter_stage.get('status')}; "
+                f"live validation: {live_stage.get('status')}; "
+                f"summary: {sby_readiness.get('summary_status')}"
             )
     python_packages = formal_readiness.get("python_packages")
     if isinstance(python_packages, dict):
@@ -3759,6 +4268,7 @@ def main(
                 config_path=config_path,
                 ghidra_install_dir=install_dir,
                 sandbox_images=sandbox_images,
+                formal_toolchain_root=args.formal_toolchain_root,
                 output_format=args.format,
             )
         except (OSError, ValueError) as error:
