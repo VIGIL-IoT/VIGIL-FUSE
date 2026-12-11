@@ -18,6 +18,7 @@ def test_scanner_defaults_preserve_existing_scan_configuration(tmp_path: Path) -
     config = load_config(_write_config(tmp_path, "[scan]\nprofile = 'generic'\n"))
 
     assert config.profile == "generic"
+    assert config.rtl_parser == "native"
     assert config.scanner.profile == "safe"
     assert config.scanner.network_access == "deny"
     assert config.scanner_policy_explicit is False
@@ -25,6 +26,20 @@ def test_scanner_defaults_preserve_existing_scan_configuration(tmp_path: Path) -
     assert config.adapter("syft") is None
     assert config.adapter_settings == {}
     assert execution_policy_from_settings(config.scanner).profile == "safe"
+
+
+@pytest.mark.parametrize("backend", ("native", "antlr", "auto"))
+def test_scan_config_selects_an_rtl_parser_backend(tmp_path: Path, backend: str) -> None:
+    config = load_config(
+        _write_config(tmp_path, f"[scan]\nrtl_parser = '{backend}'\n")
+    )
+
+    assert config.rtl_parser == backend
+
+
+def test_scan_config_rejects_unknown_rtl_parser_backend(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="scan.rtl_parser"):
+        load_config(_write_config(tmp_path, "[scan]\nrtl_parser = 'unknown'\n"))
 
 
 def test_scanner_config_parses_resource_policy_and_namespaced_adapter_options(

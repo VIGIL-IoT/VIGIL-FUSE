@@ -958,6 +958,11 @@ def _parser() -> argparse.ArgumentParser:
     scan_parser.add_argument("--config", type=Path, help="load scan options from a TOML file")
     scan_parser.add_argument("--profile", choices=tuple(PROFILES), help="input discovery profile")
     scan_parser.add_argument(
+        "--rtl-parser",
+        choices=("native", "antlr", "auto"),
+        help="experimental RTL parser backend (default: config or native)",
+    )
+    scan_parser.add_argument(
         "--producer-profile",
         choices=PRODUCER_PROFILES,
         help="select an opt-in evidence producer profile and run its available adapters",
@@ -1458,6 +1463,9 @@ def _doctor(
     docker_check = next((check for check in checks if check.id == "docker"), None)
     docker_readiness = inspect_docker_readiness(docker_check, sandbox_images)
     rtl_availability, rtl_backend, rtl_version, verible_status = inspect_rtl_backend()
+    from .parsers.antlr.systemverilog.adapter import inspect_antlr_runtime
+
+    antlr_readiness = inspect_antlr_runtime()
     reasoning_config = config.reasoning if config is not None else ScanConfig().reasoning
     reasoning_status = doctor_status(reasoning_config)
     producer_readiness = _producer_readiness(checks, ghidra)
@@ -1484,6 +1492,7 @@ def _doctor(
                 "version": rtl_version,
                 "verible_parser_status": verible_status,
             },
+            "antlr_rtl_parser": antlr_readiness,
             "local_reasoning": {
                 "category": "OPTIONAL_HEAVY",
                 "status": (
@@ -1661,6 +1670,20 @@ def _doctor(
     _safe_print(f"  backend: {rtl_backend}")
     _safe_print(f"  version: {rtl_version}")
     _safe_print(f"  Verible parser: {verible_status}")
+    antlr_summary = antlr_readiness["summary"]["status"]
+    _safe_print(f"ANTLR SystemVerilog parser: {antlr_summary}")
+    _safe_print(
+        "  runtime: "
+        f"{antlr_readiness['runtime']['status']} "
+        f"({antlr_readiness['runtime']['version']})"
+    )
+    _safe_print(
+        "  generated parser: "
+        f"{antlr_readiness['generated_parser']['status']} "
+        f"({antlr_readiness['generated_parser']['version']})"
+    )
+    _safe_print(f"  Java generator runtime: {antlr_readiness['java']['status']} [DEVELOPER_ONLY]")
+    _safe_print(f"  ANTLR generator: {antlr_readiness['generator']['status']} [DEVELOPER_ONLY]")
     opa = inspect_opa()
     _safe_print(f"OPA/Rego: {'AVAILABLE' if opa.available else 'UNAVAILABLE'}")
     _safe_print(f"OPA version: {opa.version or 'NOT DETECTED'}")
@@ -3514,6 +3537,7 @@ def main(
                 raise ValueError("--policy cannot be combined with --plan")
             resolve_policy_files(args.policy)
         profile = args.profile or config.profile
+        rtl_parser = args.rtl_parser or config.rtl_parser
         target_label = args.target_label if args.target_label is not None else config.target_label
         include = (*config.include, *args.include)
         exclude = (*config.exclude, *args.exclude)
@@ -3931,6 +3955,7 @@ def main(
             max_discovered_directories=max_discovered_directories,
             max_source_bytes=max_source_bytes,
             max_scan_seconds=max_scan_seconds,
+            rtl_parser=rtl_parser,
             rule_timeout_seconds=args.rule_timeout,
             firmware_image=firmware_input,
             sbom_input=sbom_input,

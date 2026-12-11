@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import builtins
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -32,6 +33,130 @@ def _scan_fixture(name: str) -> tuple[object, dict[str, object]]:
 
 
 class RTLAnalysisTests(unittest.TestCase):
+    def test_cli_rtl_parser_option_overrides_configured_backend(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "unit.sv").write_text(
+                "module unit(input logic clk); endmodule\n", encoding="utf-8"
+            )
+            config = root / "fuse.toml"
+            config.write_text("[scan]\nprofile = 'rtl'\nrtl_parser = 'native'\n", encoding="utf-8")
+            with (
+                patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
+                redirect_stdout(StringIO()) as output,
+            ):
+                exit_code = main(
+                    [
+                        "scan",
+                        str(root),
+                        "--config",
+                        str(config),
+                        "--rtl-parser",
+                        "antlr",
+                        "--format",
+                        "json",
+                    ],
+                    _show_banner=False,
+                )
+
+        self.assertEqual(0, exit_code)
+        report = json.loads(output.getvalue())
+        self.assertIn("ANTLR", report["hardware_inventory"]["rtl_analysis"]["backend"])
+        Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8"))).validate(report)
+
+    def test_explicit_antlr_backend_reports_parser_and_preserves_candidate_rules(self) -> None:
+        with patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None):
+            result = scan(FIXTURES / "insecure", profile="rtl", rtl_parser="antlr")
+
+        analysis = result.hardware_inventory.rtl_analysis
+        status = next(item for item in result.analyzers if item.name == "rtl-security-analysis")
+        self.assertIn("ANTLR", analysis.backend)
+        self.assertEqual("antlr-systemverilog-4.13.2", status.parse_coverage.parser)
+        self.assertGreater(status.parse_coverage.selected_files, 0)
+        self.assertTrue(
+            {"FUSE-RTL-001", "FUSE-RTL-002", "FUSE-RTL-003", "FUSE-RTL-004"}
+            <= {f.rule_id for f in result.findings}
+        )
+
+    def test_explicit_antlr_backend_never_falls_back_when_runtime_is_missing(self) -> None:
+        from vigil_fuse.parsers.antlr.systemverilog import adapter
+
+        with (
+            patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
+            patch.object(adapter, "_runtime_version", return_value=None),
+        ):
+            result = scan(FIXTURES / "insecure", profile="rtl", rtl_parser="antlr")
+
+        analysis = result.hardware_inventory.rtl_analysis
+        status = next(item for item in result.analyzers if item.name == "rtl-security-analysis")
+        self.assertIn("ANTLR", analysis.backend)
+        self.assertEqual(0, analysis.module_count)
+        self.assertEqual(len(status.parse_coverage.diagnostics), 4)
+        self.assertEqual(4, status.parse_coverage.unsupported_files)
+        self.assertEqual(0, len(result.findings))
+
+    def test_auto_backend_selects_native_when_antlr_runtime_is_unavailable(self) -> None:
+        from vigil_fuse.parsers.antlr.systemverilog import adapter
+
+        unavailable = {
+            "summary": {"status": "OPTIONAL_MISSING"},
+            "runtime": {"status": "MISSING", "version": "NOT_INSTALLED"},
+            "generated_parser": {"status": "AVAILABLE", "version": "4.13.2"},
+            "java": {"status": "AVAILABLE", "scope": "DEVELOPER_ONLY"},
+            "generator": {"status": "NOT_INSTALLED", "scope": "DEVELOPER_ONLY"},
+        }
+        with (
+            patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
+            patch.object(adapter, "inspect_antlr_runtime", return_value=unavailable),
+        ):
+            result = scan(FIXTURES / "insecure", profile="rtl", rtl_parser="auto")
+
+        status = next(item for item in result.analyzers if item.name == "rtl-security-analysis")
+        self.assertNotIn("ANTLR", result.hardware_inventory.rtl_analysis.backend)
+        self.assertEqual("fuse-rtl-structural", status.parse_coverage.parser)
+
+    def test_auto_backend_selects_antlr_when_runtime_and_parser_are_available(self) -> None:
+        from vigil_fuse.parsers.antlr.systemverilog import adapter
+
+        available = {
+            "summary": {"status": "AVAILABLE"},
+            "runtime": {"status": "AVAILABLE", "version": "4.13.2"},
+            "generated_parser": {"status": "AVAILABLE", "version": "4.13.2"},
+            "java": {"status": "NOT_INSTALLED", "scope": "DEVELOPER_ONLY"},
+            "generator": {"status": "NOT_INSTALLED", "scope": "DEVELOPER_ONLY"},
+        }
+        with (
+            patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
+            patch.object(adapter, "inspect_antlr_runtime", return_value=available),
+        ):
+            result = scan(FIXTURES / "insecure", profile="rtl", rtl_parser="auto")
+
+        status = next(item for item in result.analyzers if item.name == "rtl-security-analysis")
+        self.assertIn("ANTLR", result.hardware_inventory.rtl_analysis.backend)
+        self.assertEqual("antlr-systemverilog-4.13.2", status.parse_coverage.parser)
+
+    def test_scanner_rejects_unknown_rtl_parser_backend(self) -> None:
+        with self.assertRaisesRegex(ValueError, "rtl_parser"):
+            scan(FIXTURES / "insecure", profile="rtl", rtl_parser="unknown")
+
+    def test_default_scan_does_not_import_antlr_runtime_or_generated_parser(self) -> None:
+        original_import = builtins.__import__
+
+        def reject_antlr_import(name, *args, **kwargs):
+            if name == "antlr4" or name.startswith(
+                "vigil_fuse.parsers.antlr.systemverilog.generated"
+            ):
+                raise AssertionError(f"default scan imported optional ANTLR module: {name}")
+            return original_import(name, *args, **kwargs)
+
+        with (
+            patch("vigil_fuse.rtl_analysis.resolve_host_executable", return_value=None),
+            patch("builtins.__import__", side_effect=reject_antlr_import),
+        ):
+            result = scan(FIXTURES / "secure", profile="rtl")
+
+        self.assertIn("FUSE structural parser", result.hardware_inventory.rtl_analysis.backend)
+
     def test_unexpected_rtl_analyzer_error_is_reported_as_failed(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -197,6 +322,26 @@ class RTLAnalysisTests(unittest.TestCase):
         self.assertIn("RTL analyzer: AVAILABLE", output.getvalue())
         self.assertIn("backend: FUSE structural parser", output.getvalue())
         self.assertIn("version: builtin-1", output.getvalue())
+
+    def test_doctor_reports_antlr_readiness_stages_independently(self) -> None:
+        from vigil_fuse.parsers.antlr.systemverilog import adapter
+
+        readiness = {
+            "summary": {"status": "OPTIONAL_MISSING"},
+            "runtime": {"status": "MISSING", "version": "NOT_INSTALLED"},
+            "generated_parser": {"status": "AVAILABLE", "version": "4.13.2"},
+            "java": {"status": "AVAILABLE", "scope": "DEVELOPER_ONLY"},
+            "generator": {"status": "NOT_INSTALLED", "scope": "DEVELOPER_ONLY"},
+        }
+        with (
+            patch.object(adapter, "inspect_antlr_runtime", return_value=readiness),
+            redirect_stdout(StringIO()) as output,
+        ):
+            exit_code = main(["doctor", "--format", "json"])
+
+        self.assertEqual(0, exit_code)
+        report = json.loads(output.getvalue())
+        self.assertEqual(readiness, report["antlr_rtl_parser"])
 
 
 if __name__ == "__main__":
