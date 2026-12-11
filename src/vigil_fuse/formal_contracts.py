@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+import hashlib
+import json
 from pathlib import PurePosixPath
 import re
 from types import MappingProxyType
@@ -21,6 +23,7 @@ _REQUIRED_EVIDENCE = (
     "clocked-target",
     "synchronous-reset",
 )
+MAX_FORMAL_ARTIFACT_BYTES = 32 * 1024
 _EVIDENCE_KINDS = frozenset(_REQUIRED_EVIDENCE)
 _NATIVE_STATUSES = frozenset(
     {
@@ -92,6 +95,62 @@ def _require_string_tuple(values: object, field: str, *, max_items: int = 64) ->
     if len(set(values)) != len(values):
         raise ValueError(f"{field} must not contain duplicates")
     return values
+
+
+def _object_fields(
+    value: object, required: set[str], *, optional: set[str] | None = None
+) -> dict[str, object]:
+    allowed = required | (optional or set())
+    if (
+        not isinstance(value, dict)
+        or not required.issubset(value)
+        or not set(value).issubset(allowed)
+    ):
+        raise ValueError("Formal artifact has missing or unknown fields")
+    return value
+
+
+def _string_list(value: object, field: str, *, maximum: int = 64) -> tuple[str, ...]:
+    if not isinstance(value, list) or len(value) > maximum:
+        raise ValueError(f"{field} must be a bounded list")
+    return tuple(_require_text(item, field) for item in value)
+
+
+def formal_candidate_fingerprint(
+    *,
+    source_sha256: str,
+    module_name: str,
+    target_signal: str,
+    guard_signal: str,
+    clock_signal: str,
+    reset_signal: str,
+    request_signal: str,
+) -> str:
+    """Fingerprint the source and exact signals used for one formal candidate."""
+    _require_sha256(source_sha256, "Formal source fingerprint")
+    for name, value in (
+        ("Formal module", module_name),
+        ("Formal target", target_signal),
+        ("Formal guard", guard_signal),
+        ("Formal clock", clock_signal),
+        ("Formal reset", reset_signal),
+        ("Formal request", request_signal),
+    ):
+        _require_identifier(value, name)
+    material = "\0".join(
+        (
+            source_sha256,
+            module_name,
+            target_signal,
+            guard_signal,
+            clock_signal,
+            reset_signal,
+            request_signal,
+        )
+    )
+    return hashlib.sha256(
+        b"VIGIL-FUSE-FORMAL-CANDIDATE-v1\0" + material.encode("utf-8")
+    ).hexdigest()
 
 
 @dataclass(frozen=True)
@@ -297,11 +356,89 @@ class PropertyBinding:
                 raise ValueError(
                     "Structural debug-control evidence must identify a separate request signal"
                 )
+        request_signal = next(
+            item.source_signal
+            for item in self.structural_evidence
+            if item.kind == "debug-control-path"
+        )
+        expected_fingerprint = formal_candidate_fingerprint(
+            source_sha256=self.source_sha256,
+            module_name=self.module_name,
+            target_signal=self.target_signal,
+            guard_signal=self.guard_signal,
+            clock_signal=self.clock_signal,
+            reset_signal=self.reset_signal,
+            request_signal=request_signal,
+        )
+        if self.candidate_fingerprint != expected_fingerprint:
+            raise ValueError("Formal candidate fingerprint does not match its source and bindings")
         assumptions = _require_string_tuple(self.assumptions, "Formal binding assumptions")
         if not self.assumptions:
             raise ValueError("Formal binding assumptions must be explicit")
         if not set(definition.assumptions).issubset(assumptions):
             raise ValueError("Formal binding must include all property assumptions")
+
+    @classmethod
+    def from_dict(cls, value: object) -> PropertyBinding:
+        """Decode a strict source-bound property binding."""
+        row = _object_fields(
+            value,
+            {
+                "property_id",
+                "candidate_id",
+                "candidate_fingerprint",
+                "source",
+                "module",
+                "signals",
+                "reset",
+                "structural_evidence",
+                "assumptions",
+            },
+        )
+        property_id = _require_text(row["property_id"], "Formal property ID", maximum=128)
+        source = _object_fields(row["source"], {"path", "sha256"})
+        signals = _object_fields(row["signals"], {"target", "guard", "clock", "reset"})
+        reset = _object_fields(row["reset"], {"polarity", "style"})
+        raw_evidence = row["structural_evidence"]
+        if not isinstance(raw_evidence, list) or len(raw_evidence) > 4:
+            raise ValueError("Formal structural evidence must be a bounded list")
+        source_path = _require_relative_source_path(source["path"])
+        source_sha256 = _require_sha256(source["sha256"], "Formal source fingerprint")
+        candidate_fingerprint = _require_sha256(
+            row["candidate_fingerprint"], "Formal candidate fingerprint"
+        )
+        module_name = _require_identifier(row["module"], "Formal module")
+        target_signal = _require_identifier(signals["target"], "Formal target")
+        evidence: list[StructuralEvidence] = []
+        for raw_item in raw_evidence:
+            item = _object_fields(raw_item, {"kind", "source_signal", "target_signal"})
+            evidence.append(
+                StructuralEvidence(
+                    kind=item["kind"],  # type: ignore[arg-type]
+                    source_path=source_path,
+                    source_sha256=source_sha256,
+                    candidate_fingerprint=candidate_fingerprint,
+                    module_name=module_name,
+                    source_signal=item["source_signal"],  # type: ignore[arg-type]
+                    target_signal=item["target_signal"],  # type: ignore[arg-type]
+                )
+            )
+        return cls(
+            property_id=property_id,
+            candidate_id=row["candidate_id"],  # type: ignore[arg-type]
+            candidate_fingerprint=candidate_fingerprint,
+            source_path=source_path,
+            source_sha256=source_sha256,
+            module_name=module_name,
+            target_signal=target_signal,
+            guard_signal=signals["guard"],  # type: ignore[arg-type]
+            clock_signal=signals["clock"],  # type: ignore[arg-type]
+            reset_signal=signals["reset"],  # type: ignore[arg-type]
+            reset_polarity=reset["polarity"],  # type: ignore[arg-type]
+            reset_style=reset["style"],  # type: ignore[arg-type]
+            structural_evidence=tuple(evidence),
+            assumptions=_string_list(row["assumptions"], "Formal binding assumptions"),
+        )
 
     def to_dict(self) -> dict[str, object]:
         """Serialize only explicit bindings and compact source-bound relations."""
@@ -440,6 +577,53 @@ class FormalBackendRun:
         if self.diagnostic_code is not None:
             _require_text(self.diagnostic_code, "Formal diagnostic code", maximum=128)
 
+    @classmethod
+    def from_dict(cls, value: object) -> FormalBackendRun:
+        """Decode one backend result and verify its declared normalized outcome."""
+        row = _object_fields(
+            value,
+            {
+                "backend",
+                "backend_version",
+                "solver",
+                "method",
+                "native_status",
+                "outcome",
+                "bound",
+                "engine_depth",
+                "model_fingerprint",
+                "assumptions",
+                "runtime_ms",
+                "timeout_ms",
+                "model_complete",
+                "diagnostic_code",
+                "yosys_version",
+            },
+        )
+        solver = _object_fields(row["solver"], {"id", "version"})
+        run = cls(
+            backend=_require_text(row["backend"], "Formal backend", maximum=64),  # type: ignore[arg-type]
+            backend_version=_require_text(
+                row["backend_version"], "Formal backend version", maximum=128
+            ),
+            method=_require_text(row["method"], "Formal method", maximum=64),  # type: ignore[arg-type]
+            native_status=_require_text(row["native_status"], "Formal native status", maximum=64),
+            bound=row["bound"],  # type: ignore[arg-type]
+            engine_depth=row["engine_depth"],  # type: ignore[arg-type]
+            model_fingerprint=_require_sha256(row["model_fingerprint"], "Formal model fingerprint"),
+            assumptions=_string_list(row["assumptions"], "Formal backend assumptions"),
+            runtime_ms=row["runtime_ms"],  # type: ignore[arg-type]
+            timeout_ms=row["timeout_ms"],  # type: ignore[arg-type]
+            model_complete=row["model_complete"],  # type: ignore[arg-type]
+            solver_id=solver["id"],  # type: ignore[arg-type]
+            solver_version=solver["version"],  # type: ignore[arg-type]
+            diagnostic_code=row["diagnostic_code"],  # type: ignore[arg-type]
+            yosys_version=row["yosys_version"],  # type: ignore[arg-type]
+        )
+        if row["outcome"] != run.outcome.value:
+            raise ValueError("Formal backend declared outcome does not match its native result")
+        return run
+
     @property
     def outcome(self) -> FormalOutcome:
         return normalize_formal_outcome(
@@ -494,6 +678,16 @@ class FormalTraceSample:
             "reset": self.reset,
         }
 
+    @classmethod
+    def from_dict(cls, value: object) -> FormalTraceSample:
+        row = _object_fields(value, {"step", "target", "guard", "reset"})
+        return cls(
+            step=row["step"],  # type: ignore[arg-type]
+            target=row["target"],  # type: ignore[arg-type]
+            guard=row["guard"],  # type: ignore[arg-type]
+            reset=row["reset"],  # type: ignore[arg-type]
+        )
+
 
 @dataclass(frozen=True)
 class FormalTraceSummary:
@@ -544,6 +738,27 @@ class FormalTraceSummary:
             "samples": [sample.to_dict() for sample in self.samples],
         }
 
+    @classmethod
+    def from_dict(cls, value: object) -> FormalTraceSummary:
+        row = _object_fields(
+            value, {"format", "sha256", "cycle_count", "violation_step", "samples"}
+        )
+        if row["format"] != cls.trace_format:
+            raise ValueError("Formal trace format is unsupported")
+        if type(row["cycle_count"]) is not int:
+            raise ValueError("Formal trace cycle count must be an integer")
+        raw_samples = row["samples"]
+        if not isinstance(raw_samples, list) or len(raw_samples) > 12:
+            raise ValueError("Formal trace samples must be a bounded list")
+        trace = cls(
+            trace_sha256=_require_sha256(row["sha256"], "Formal trace fingerprint"),
+            samples=tuple(FormalTraceSample.from_dict(item) for item in raw_samples),
+            violation_step=row["violation_step"],  # type: ignore[arg-type]
+        )
+        if row["cycle_count"] != trace.cycle_count:
+            raise ValueError("Formal trace declared cycle count does not match its samples")
+        return trace
+
 
 @dataclass(frozen=True)
 class FormalValidationArtifact:
@@ -581,12 +796,12 @@ class FormalValidationArtifact:
         if self.trace is not None:
             if not isinstance(self.trace, FormalTraceSummary):
                 raise ValueError("Formal artifact trace must be a normalized scalar summary")
-            if not any(run.outcome is FormalOutcome.COUNTEREXAMPLE_FOUND for run in self.backend_runs):
+            if not any(
+                run.outcome is FormalOutcome.COUNTEREXAMPLE_FOUND for run in self.backend_runs
+            ):
                 raise ValueError("Formal trace summary requires a counterexample backend result")
         if self.finding_fingerprint is not None:
             _require_sha256(self.finding_fingerprint, "Formal finding fingerprint")
-            if self.finding_fingerprint != self.binding.candidate_fingerprint:
-                raise ValueError("Formal finding fingerprint does not match the candidate binding")
         _require_string_tuple(self.limitations, "Formal artifact limitations")
         ordered = tuple(
             sorted(
@@ -595,6 +810,89 @@ class FormalValidationArtifact:
             )
         )
         object.__setattr__(self, "backend_runs", ordered)
+
+    @classmethod
+    def from_dict(cls, value: object) -> FormalValidationArtifact:
+        """Decode a bounded, strict v2 artifact and verify duplicated envelope fields."""
+        row = _object_fields(
+            value,
+            {
+                "schema_version",
+                "validation_id",
+                "candidate",
+                "property",
+                "source",
+                "model_fingerprint",
+                "binding",
+                "backend_runs",
+                "outcome",
+                "interpretation",
+                "limitations",
+            },
+            optional={"finding_fingerprint", "trace"},
+        )
+        try:
+            encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+            if len(encoded.encode("utf-8")) > MAX_FORMAL_ARTIFACT_BYTES:
+                raise ValueError("Formal artifact exceeds its byte limit")
+        except (TypeError, UnicodeError, RecursionError) as error:
+            raise ValueError("Formal artifact must be bounded JSON data") from error
+        if row["schema_version"] != cls.schema_version:
+            raise ValueError("Formal artifact schema version is unsupported")
+        binding = PropertyBinding.from_dict(row["binding"])
+        candidate = _object_fields(row["candidate"], {"id", "fingerprint"})
+        property_row = _object_fields(row["property"], {"id", "version"})
+        source = _object_fields(row["source"], {"path", "sha256"})
+        definition = get_property_definition(binding.property_id)
+        if (
+            _require_text(candidate["id"], "Formal candidate ID", maximum=128)
+            != binding.candidate_id
+            or _require_sha256(candidate["fingerprint"], "Formal candidate fingerprint")
+            != binding.candidate_fingerprint
+        ):
+            raise ValueError("Formal artifact candidate envelope does not match its binding")
+        if (
+            property_row["id"] != definition.property_id
+            or type(property_row["version"]) is not int
+            or property_row["version"] != definition.property_version
+        ):
+            raise ValueError("Formal artifact property envelope does not match its binding")
+        if (
+            _require_relative_source_path(source["path"]) != binding.source_path
+            or _require_sha256(source["sha256"], "Formal source fingerprint")
+            != binding.source_sha256
+        ):
+            raise ValueError("Formal artifact source envelope does not match its binding")
+        raw_runs = row["backend_runs"]
+        if not isinstance(raw_runs, list) or not 1 <= len(raw_runs) <= 8:
+            raise ValueError("Formal artifact backend runs must be a bounded list")
+        limitations = _string_list(row["limitations"], "Formal artifact limitations")
+        trace = FormalTraceSummary.from_dict(row["trace"]) if "trace" in row else None
+        artifact = cls(
+            validation_id=_require_text(row["validation_id"], "Formal validation ID", maximum=128),
+            binding=binding,
+            model_fingerprint=_require_sha256(
+                row["model_fingerprint"], "Formal artifact model fingerprint"
+            ),
+            backend_runs=tuple(FormalBackendRun.from_dict(item) for item in raw_runs),
+            limitations=limitations,
+            finding_fingerprint=(
+                _require_sha256(row["finding_fingerprint"], "Formal finding fingerprint")
+                if "finding_fingerprint" in row
+                else None
+            ),
+            trace=trace,
+        )
+        if row["outcome"] != artifact.outcome.value:
+            raise ValueError("Formal artifact declared outcome does not match backend results")
+        if (
+            _require_text(row["interpretation"], "Formal artifact interpretation")
+            != definition.interpretation
+        ):
+            raise ValueError("Formal artifact interpretation does not match its property version")
+        if artifact.to_dict() != value:
+            raise ValueError("Formal artifact is not in canonical serialized form")
+        return artifact
 
     @property
     def outcome(self) -> FormalOutcome:

@@ -66,12 +66,16 @@ def _parse(source: str, path: str = "rtl/debug_control.sv"):
 def _binding(source: str, **overrides: object) -> PropertyBinding:
     source_path = str(overrides.get("source_path", "rtl/debug_control.sv"))
     source_hash = hashlib.sha256(source.encode("utf-8")).hexdigest()
-    candidate_hash = "b" * 64
     module = str(overrides.get("module_name", "debug_control"))
     target = str(overrides.get("target_signal", "debug_enable"))
     guard = str(overrides.get("guard_signal", "auth_ok"))
     clock = str(overrides.get("clock_signal", "clk"))
     reset = str(overrides.get("reset_signal", "rst_n"))
+    request = str(overrides.get("request_signal", "debug_req"))
+    candidate_material = "\0".join((source_hash, module, target, guard, clock, reset, request))
+    candidate_hash = hashlib.sha256(
+        b"VIGIL-FUSE-FORMAL-CANDIDATE-v1\0" + candidate_material.encode("utf-8")
+    ).hexdigest()
     common = {
         "source_path": source_path,
         "source_sha256": source_hash,
@@ -80,7 +84,7 @@ def _binding(source: str, **overrides: object) -> PropertyBinding:
         "target_signal": target,
     }
     evidence = (
-        StructuralEvidence(kind="debug-control-path", source_signal="debug_req", **common),
+        StructuralEvidence(kind="debug-control-path", source_signal=request, **common),
         StructuralEvidence(kind="authorization-guard", source_signal=guard, **common),
         StructuralEvidence(kind="clocked-target", source_signal=clock, **common),
         StructuralEvidence(kind="synchronous-reset", source_signal=reset, **common),
@@ -201,13 +205,13 @@ def test_unsupported_directives_modules_reset_styles_and_xz_are_rejected(
 
 
 def test_multiple_clocked_processes_are_rejected(source: str) -> None:
-    selected_source = source.replace("endmodule", "    always_ff @(posedge aux_clk) begin end\nendmodule")
+    selected_source = source.replace(
+        "endmodule", "    always_ff @(posedge aux_clk) begin end\nendmodule"
+    )
     binding = _binding(selected_source)
 
     with pytest.raises(ValueError):
-        prepare_sby_input(
-            selected_source, _parse(selected_source), binding, bound=4, solver="z3"
-        )
+        prepare_sby_input(selected_source, _parse(selected_source), binding, bound=4, solver="z3")
 
 
 @pytest.mark.parametrize(
@@ -249,10 +253,17 @@ def test_vcd_normalizer_preserves_unknowns_aliases_and_violation_step(source: st
     "trace",
     [
         VCD_TRACE.replace("$var wire 1 a debug_enable $end\n", ""),
-        VCD_TRACE.replace("$var wire 1 a debug_enable $end", "$var wire 2 a debug_enable [1:0] $end"),
+        VCD_TRACE.replace(
+            "$var wire 1 a debug_enable $end", "$var wire 2 a debug_enable [1:0] $end"
+        ),
         VCD_TRACE.replace("#20", "#5", 1),
-        VCD_TRACE.replace("xa\n", "", 1).replace("b0 a\n", "", 1).replace("0a\n", "", 1).replace("1a\n", "", 1),
-        VCD_TRACE.replace("$enddefinitions $end", "$enddefinitions $end\n$var wire 1 a duplicate $end"),
+        VCD_TRACE.replace("xa\n", "", 1)
+        .replace("b0 a\n", "", 1)
+        .replace("0a\n", "", 1)
+        .replace("1a\n", "", 1),
+        VCD_TRACE.replace(
+            "$enddefinitions $end", "$enddefinitions $end\n$var wire 1 a duplicate $end"
+        ),
     ],
 )
 def test_vcd_normalizer_rejects_malformed_or_incomplete_traces(source: str, trace: str) -> None:
@@ -300,9 +311,13 @@ def test_runner_uses_fixed_argv_caps_and_removes_success_workspace(
     prepared = prepare_sby_input(source, _parse(source), _binding(source), bound=2, solver="cvc5")
     observed: dict[str, object] = {}
 
-    monkeypatch.setattr(backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).stem}.exe")
+    monkeypatch.setattr(
+        backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).stem}.exe"
+    )
     monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
-    monkeypatch.setattr(backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test")
+    monkeypatch.setattr(
+        backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
+    )
 
     def fake_run(command, *, timeout, output_limit_bytes, cwd, environment_overrides):
         observed.update(
@@ -335,9 +350,13 @@ def test_runner_maps_timeout_and_cleans_workspace(
 
     prepared = prepare_sby_input(source, _parse(source), _binding(source), bound=2, solver="z3")
     observed: dict[str, Path] = {}
-    monkeypatch.setattr(backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).name}")
+    monkeypatch.setattr(
+        backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).name}"
+    )
     monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
-    monkeypatch.setattr(backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test")
+    monkeypatch.setattr(
+        backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
+    )
 
     def fake_timeout(command, *, timeout, output_limit_bytes, cwd, environment_overrides):
         observed["cwd"] = cwd
@@ -358,9 +377,13 @@ def test_runner_maps_output_limit_and_cleans_workspace(
 
     prepared = prepare_sby_input(source, _parse(source), _binding(source), bound=2, solver="z3")
     observed: dict[str, Path] = {}
-    monkeypatch.setattr(backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).stem}.exe")
+    monkeypatch.setattr(
+        backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).stem}.exe"
+    )
     monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
-    monkeypatch.setattr(backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test")
+    monkeypatch.setattr(
+        backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
+    )
 
     def fake_output_limit(command, *, timeout, output_limit_bytes, cwd, environment_overrides):
         observed["cwd"] = cwd
@@ -383,9 +406,13 @@ def test_runner_retains_only_bounded_counterexample_bytes_and_cleans_workspace(
     prepared = prepare_sby_input(source, _parse(source), _binding(source), bound=2, solver="z3")
     observed: dict[str, Path] = {}
     trace = b"$version\nfixture\n$end\n"
-    monkeypatch.setattr(backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).name}")
+    monkeypatch.setattr(
+        backend, "resolve_host_executable", lambda name, **kwargs: f"C:/safe/{Path(name).name}"
+    )
     monkeypatch.setattr(backend, "inspect_tool_version", lambda executable: "test-version")
-    monkeypatch.setattr(backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test")
+    monkeypatch.setattr(
+        backend, "_inspect_yosys_version", lambda executable, environment: "Yosys test"
+    )
 
     def fake_failure(command, *, timeout, output_limit_bytes, cwd, environment_overrides):
         observed["cwd"] = cwd

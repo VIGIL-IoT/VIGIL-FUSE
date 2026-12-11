@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 
 from vigil_fuse import cli
 
@@ -166,6 +167,91 @@ def test_explicit_symbiyosys_backend_does_not_fall_back_to_custom_solver(
     assert report["backend_runs"][0]["backend"] == "symbiyosys"
     assert observed["prepared"].binding.structural_evidence
     assert observed["kwargs"]["toolchain_root"] == tmp_path / "toolchain"
+
+
+def test_cli_formal_artifact_imports_as_immutable_report_evidence(tmp_path, monkeypatch) -> None:
+    from vigil_fuse import evidence_graph as eg, sby_backend
+
+    source = tmp_path / "candidate.sv"
+    source.write_text(SOURCE, encoding="utf-8")
+    output = tmp_path / "formal.json"
+    result = sby_backend.SbyRunResult(
+        native_status="PASS",
+        bound=4,
+        engine_depth=5,
+        solver="z3",
+        sby_version="SBY test",
+        solver_version="Z3 test",
+        yosys_version="Yosys test",
+        return_code=0,
+        elapsed_seconds=0.01,
+        timeout_seconds=30,
+    )
+    monkeypatch.setattr(sby_backend, "run_sby_validation", lambda *_args, **_kwargs: result)
+
+    code = cli.main(
+        [
+            "formal-validate-rtl",
+            str(source),
+            "--target",
+            "debug_enable",
+            "--guard",
+            "auth_ok",
+            "--request",
+            "debug_req",
+            "--backend",
+            "symbiyosys",
+            "--solver",
+            "z3",
+            "--bound",
+            "4",
+            "--output",
+            str(output),
+        ],
+        _show_banner=False,
+    )
+
+    formal_document = json.loads(output.read_text(encoding="utf-8"))
+    assert code == 0
+    assert formal_document["outcome"] == "BOUNDED_NO_COUNTEREXAMPLE"
+    finding = {
+        "id": "FUSE-RTL-002:candidate.sv:2",
+        "fingerprint": hashlib.sha256(b"CLI finding").hexdigest(),
+        "analyzer": "rtl-security",
+        "rule_id": "FUSE-RTL-002",
+        "location": {"file": "candidate.sv"},
+    }
+    report = {
+        "schema_version": "fuse-report-1",
+        "target": "cli-formal-import",
+        "scan": {"input_manifest_sha256": "1" * 64},
+        "coverage": {"analyzers": []},
+        "findings": [finding],
+        "hardware_inventory": {
+            "rtl_analysis": {
+                "files": [
+                    {
+                        "path": "candidate.sv",
+                        "language": "systemverilog",
+                        "parse_status": "antlr",
+                        "units": [{"kind": "module", "name": "candidate", "line": 1}],
+                    }
+                ],
+                "evidence": [],
+            }
+        },
+    }
+    graph = eg.graph_from_report(report)
+    eg.import_formal_validation(
+        graph,
+        source_report=report,
+        finding_id=finding["id"],
+        finding_fingerprint=finding["fingerprint"],
+        finding_sha256=hashlib.sha256(eg.canonical(finding).encode("utf-8")).hexdigest(),
+        artifact=formal_document,
+    )
+
+    assert eg.EvidenceGraph.from_dict(graph.to_dict()).to_dict() == graph.to_dict()
 
 
 def test_auto_backend_does_not_fallback_after_selected_custom_backend_fails(

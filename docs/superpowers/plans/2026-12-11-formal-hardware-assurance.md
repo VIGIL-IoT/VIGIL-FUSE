@@ -123,12 +123,12 @@ first sampled clock is reserved for reset and `$past` validity. Record both.
 - Consumes: a source report, exactly one selected finding, its canonical fingerprint/hash, and a valid formal artifact.
 - Produces: an evidence-artifact node and bounded finding/property/validation/trace relationships without changing the finding record.
 
-- [ ] Test unique finding binding, source mismatch, candidate hash mismatch, duplicate/unknown fields, and graph roundtrip.
-- [ ] Test that importing formal evidence leaves all finding fields byte-for-byte unchanged.
-- [ ] Run tests and observe failures before implementing the importer.
-- [ ] Implement deterministic graph import using existing node/edge vocabulary where possible. Keep trace cycles in one compact artifact, not one graph node per cycle.
-- [ ] Run `python -m pytest tests/test_evidence_graph.py tests/test_formal_cli.py -q`; expected all pass.
-- [ ] Commit as `feat(formal): link validation artifacts to findings`.
+- [x] Test unique finding binding, source mismatch, candidate hash mismatch, duplicate/unknown fields, and graph roundtrip.
+- [x] Test that importing formal evidence leaves all finding fields byte-for-byte unchanged.
+- [x] Run tests and observe failures before implementing the importer.
+- [x] Implement deterministic graph import using existing node/edge vocabulary where possible. Keep trace cycles in one compact artifact, not one graph node per cycle.
+- [x] Run `.venv/Scripts/python.exe -m pytest tests/test_evidence_graph.py tests/test_formal_cli.py tests/test_formal_contracts.py tests/test_sby_backend.py tests/test_formal_validation.py -q`; 128 passed.
+- [x] Commit as `feat(formal): link validation artifacts to findings`.
 
 ### Task 6: Differential, mutation, and real-world evaluation
 

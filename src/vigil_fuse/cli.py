@@ -1551,6 +1551,7 @@ def _formal_sby_binding(
     from .formal_contracts import (
         PropertyBinding,
         StructuralEvidence,
+        formal_candidate_fingerprint,
         get_property_definition,
     )
 
@@ -1597,20 +1598,15 @@ def _formal_sby_binding(
     module_name = getattr(module, "name", None)
     if not isinstance(module_name, str):
         raise ValueError("SYMBIYOSYS_MODULE_BINDING_INVALID")
-    fingerprint_material = "\0".join(
-        (
-            source_sha256,
-            module_name,
-            target_signal,
-            guard_signal,
-            clock_signal,
-            reset_signal,
-            request_signal,
-        )
-    ).encode("utf-8")
-    candidate_fingerprint = hashlib.sha256(
-        b"VIGIL-FUSE-FORMAL-CANDIDATE-v1\0" + fingerprint_material
-    ).hexdigest()
+    candidate_fingerprint = formal_candidate_fingerprint(
+        source_sha256=source_sha256,
+        module_name=module_name,
+        target_signal=target_signal,
+        guard_signal=guard_signal,
+        clock_signal=clock_signal,
+        reset_signal=reset_signal,
+        request_signal=request_signal,
+    )
     evidence_common = {
         "source_path": source_path,
         "source_sha256": source_sha256,

@@ -1,3 +1,5 @@
+import copy
+import hashlib
 from dataclasses import FrozenInstanceError, replace
 import json
 from pathlib import Path
@@ -21,7 +23,24 @@ from vigil_fuse.formal_contracts import (
 PROPERTY_ID = "FUSE-PROP-RTL-DEBUG-AUTH@1"
 SOURCE_PATH = "rtl/debug_control.sv"
 SOURCE_SHA256 = "a" * 64
-CANDIDATE_FINGERPRINT = "b" * 64
+
+
+def _candidate_fingerprint(
+    source_sha256: str = SOURCE_SHA256,
+    module: str = "debug_control",
+    target: str = "debug_enable",
+    guard: str = "auth_ok",
+    clock: str = "clk",
+    reset: str = "rst_n",
+    request: str = "debug_req",
+) -> str:
+    material = "\0".join((source_sha256, module, target, guard, clock, reset, request))
+    return hashlib.sha256(
+        b"VIGIL-FUSE-FORMAL-CANDIDATE-v1\0" + material.encode("utf-8")
+    ).hexdigest()
+
+
+CANDIDATE_FINGERPRINT = _candidate_fingerprint()
 MODEL_FINGERPRINT = "c" * 64
 
 
@@ -151,6 +170,16 @@ def test_binding_keeps_exact_signal_and_candidate_evidence_bindings() -> None:
     )
 
 
+def test_binding_rejects_candidate_hash_not_derived_from_its_bound_source_and_signals() -> None:
+    wrong_hash = _candidate_fingerprint(guard="other_auth")
+    evidence = tuple(
+        replace(item, candidate_fingerprint=wrong_hash) for item in _structural_evidence()
+    )
+
+    with pytest.raises(ValueError, match="candidate fingerprint does not match"):
+        _binding(candidate_fingerprint=wrong_hash, structural_evidence=evidence)
+
+
 def test_binding_rejects_name_only_candidates_without_structural_evidence() -> None:
     with pytest.raises(ValueError, match="structural evidence"):
         _binding(structural_evidence=())
@@ -244,6 +273,46 @@ def test_artifact_serialization_is_deterministic_and_keeps_relative_source_only(
         artifact.model_fingerprint = "d" * 64  # type: ignore[misc]
 
 
+def test_finding_fingerprint_is_independent_of_formal_candidate_fingerprint() -> None:
+    finding_fingerprint = "f" * 64
+    artifact = FormalValidationArtifact(
+        validation_id="fva-finding-binding",
+        binding=_binding(),
+        model_fingerprint=MODEL_FINGERPRINT,
+        backend_runs=(_run(),),
+        finding_fingerprint=finding_fingerprint,
+    )
+
+    assert finding_fingerprint != artifact.binding.candidate_fingerprint
+    assert artifact.to_dict()["finding_fingerprint"] == finding_fingerprint
+
+
+def test_formal_artifact_decoder_roundtrips_and_rejects_unknown_fields() -> None:
+    artifact = FormalValidationArtifact(
+        validation_id="fva-decode",
+        binding=_binding(),
+        model_fingerprint=MODEL_FINGERPRINT,
+        backend_runs=(_run(),),
+    )
+    decoder = getattr(FormalValidationArtifact, "from_dict", None)
+    assert callable(decoder), "FormalValidationArtifact.from_dict must validate serialized input"
+    if not callable(decoder):
+        return
+
+    document = artifact.to_dict()
+    assert decoder(document).to_dict() == document
+
+    with_unknown = copy.deepcopy(document)
+    with_unknown["unexpected"] = True
+    with pytest.raises(ValueError, match="unknown|fields"):
+        decoder(with_unknown)
+
+    nested_unknown = copy.deepcopy(document)
+    nested_unknown["binding"]["unexpected"] = True  # type: ignore[index]
+    with pytest.raises(ValueError, match="unknown|fields"):
+        decoder(nested_unknown)
+
+
 def test_artifact_detects_conflicting_definitive_backend_results() -> None:
     artifact = FormalValidationArtifact(
         validation_id="fva-conflict",
@@ -334,8 +403,7 @@ def test_sby_artifact_schema_preserves_versions_depth_assumptions_and_trace_dige
     assert document["model_fingerprint"] == MODEL_FINGERPRINT
     assert document["trace"]["sha256"] == "e" * 64  # type: ignore[index]
     assert (
-        "A bounded counterexample applies only to the encoded model."
-        in document["limitations"]  # type: ignore[operator]
+        "A bounded counterexample applies only to the encoded model." in document["limitations"]  # type: ignore[operator]
     )
     assert "design.sv" not in str(document)
 
