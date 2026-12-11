@@ -33,6 +33,136 @@ def graph() -> eg.EvidenceGraph:
     return result
 
 
+def _formal_report() -> dict[str, object]:
+    finding = {
+        "id": "FUSE-RTL-002:rtl/debug_control.sv:8",
+        "fingerprint": hashlib.sha256(b"selected finding").hexdigest(),
+        "analyzer": "rtl-security",
+        "rule_id": "FUSE-RTL-002",
+        "location": {"file": "rtl/debug_control.sv"},
+    }
+    return {
+        "schema_version": "fuse-report-1",
+        "target": "formal-import-fixture",
+        "scan": {"input_manifest_sha256": "1" * 64},
+        "coverage": {"analyzers": []},
+        "findings": [finding],
+        "hardware_inventory": {
+            "rtl_analysis": {
+                "files": [
+                    {
+                        "path": "rtl/debug_control.sv",
+                        "language": "systemverilog",
+                        "parse_status": "antlr",
+                        "units": [{"kind": "module", "name": "debug_control", "line": 1}],
+                    }
+                ],
+                "evidence": [],
+            }
+        },
+    }
+
+
+def _formal_artifact(*, trace: bool = False, source_path: str = "rtl/debug_control.sv"):
+    from vigil_fuse.formal_contracts import (
+        FormalBackendRun,
+        FormalTraceSample,
+        FormalTraceSummary,
+        FormalValidationArtifact,
+        PropertyBinding,
+        StructuralEvidence,
+        get_property_definition,
+    )
+
+    property_id = "FUSE-PROP-RTL-DEBUG-AUTH@1"
+    source_sha256 = "a" * 64
+    model_fingerprint = "c" * 64
+    signals = ("debug_enable", "auth_ok", "clk", "rst_n", "debug_req")
+    material = "\0".join((source_sha256, "debug_control", *signals[:4], signals[4]))
+    candidate_fingerprint = hashlib.sha256(
+        b"VIGIL-FUSE-FORMAL-CANDIDATE-v1\0" + material.encode("utf-8")
+    ).hexdigest()
+    common = {
+        "source_path": source_path,
+        "source_sha256": source_sha256,
+        "candidate_fingerprint": candidate_fingerprint,
+        "module_name": "debug_control",
+        "target_signal": signals[0],
+    }
+    evidence = (
+        StructuralEvidence(kind="debug-control-path", source_signal=signals[4], **common),
+        StructuralEvidence(kind="authorization-guard", source_signal=signals[1], **common),
+        StructuralEvidence(kind="clocked-target", source_signal=signals[2], **common),
+        StructuralEvidence(kind="synchronous-reset", source_signal=signals[3], **common),
+    )
+    binding = PropertyBinding(
+        property_id=property_id,
+        candidate_id="FUSE-RTL-002:rtl/debug_control.sv:8",
+        candidate_fingerprint=candidate_fingerprint,
+        source_path=source_path,
+        source_sha256=source_sha256,
+        module_name="debug_control",
+        target_signal=signals[0],
+        guard_signal=signals[1],
+        clock_signal=signals[2],
+        reset_signal=signals[3],
+        reset_polarity="active-low",
+        reset_style="synchronous",
+        structural_evidence=evidence,
+        assumptions=get_property_definition(property_id).assumptions,
+    )
+    backend_run = FormalBackendRun(
+        backend="symbiyosys",
+        backend_version="SBY test",
+        method="bounded-model-checking",
+        native_status="FAIL" if trace else "PASS",
+        bound=4,
+        engine_depth=5,
+        model_fingerprint=model_fingerprint,
+        assumptions=binding.assumptions,
+        runtime_ms=12,
+        timeout_ms=5000,
+        solver_id="z3",
+        solver_version="Z3 test",
+        yosys_version="Yosys test",
+    )
+    trace_summary = (
+        FormalTraceSummary(
+            trace_sha256="e" * 64,
+            samples=(
+                FormalTraceSample(step=0, target="0", guard="0", reset="0"),
+                FormalTraceSample(step=1, target="1", guard="0", reset="1"),
+            ),
+            violation_step=1,
+        )
+        if trace
+        else None
+    )
+    return FormalValidationArtifact(
+        validation_id="fva-formal-import",
+        binding=binding,
+        model_fingerprint=model_fingerprint,
+        backend_runs=(backend_run,),
+        trace=trace_summary,
+    )
+
+
+def _formal_import(graph: eg.EvidenceGraph, report: dict[str, object], artifact: object):
+    importer = getattr(eg, "import_formal_validation", None)
+    assert callable(importer), "evidence_graph.import_formal_validation must be available"
+    finding = report["findings"][0]  # type: ignore[index]
+    assert isinstance(finding, dict)
+    finding_hash = hashlib.sha256(eg.canonical(finding).encode("utf-8")).hexdigest()
+    return importer(
+        graph,
+        source_report=report,
+        finding_id=finding["id"],
+        finding_fingerprint=finding["fingerprint"],
+        finding_sha256=finding_hash,
+        artifact=artifact,
+    )
+
+
 def test_deterministic_roundtrip_dedup_and_contradictions() -> None:
     g = graph()
     assert g.to_dict() == graph().to_dict()
@@ -46,6 +176,88 @@ def test_deterministic_roundtrip_dedup_and_contradictions() -> None:
     assert len(g.edges) == 2
     assert edge["confidence"] is None
     assert eg.identity("File", ["a.c", "a" * 64]) != eg.identity("File", ["a.c", "b" * 64])
+
+
+def test_formal_evidence_import_preserves_finding_and_roundtrips() -> None:
+    report = _formal_report()
+    finding = report["findings"][0]  # type: ignore[index]
+    finding_before = json.dumps(finding, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    evidence = eg.graph_from_report(report)
+
+    _formal_import(evidence, report, _formal_artifact().to_dict())
+
+    assert (
+        json.dumps(finding, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        == finding_before
+    )
+    assert any(
+        node["type"] == "EvidenceArtifact" and node["attributes"].get("formal_validation") is True
+        for node in evidence.nodes.values()
+    )
+    assert eg.EvidenceGraph.from_dict(evidence.to_dict()).to_dict() == evidence.to_dict()
+
+
+def test_formal_evidence_import_rejects_report_mismatch_without_mutation() -> None:
+    report = _formal_report()
+    evidence = eg.graph_from_report(report)
+    before = evidence.to_dict()
+    different_report = copy.deepcopy(report)
+    different_report["target"] = "different-source-report"
+
+    with pytest.raises(ValueError, match="source report|report provenance"):
+        _formal_import(evidence, different_report, _formal_artifact().to_dict())
+
+    assert evidence.to_dict() == before
+
+
+def test_formal_evidence_import_rejects_source_path_and_candidate_hash_mismatch() -> None:
+    report = _formal_report()
+    evidence = eg.graph_from_report(report)
+    wrong_source = _formal_artifact(source_path="rtl/other_design.sv").to_dict()
+    with pytest.raises(ValueError, match="source path|source binding"):
+        _formal_import(evidence, report, wrong_source)
+
+    wrong_candidate = _formal_artifact().to_dict()
+    wrong_fingerprint = "0" * 64
+    wrong_candidate["candidate"]["fingerprint"] = wrong_fingerprint  # type: ignore[index]
+    wrong_candidate["binding"]["candidate_fingerprint"] = wrong_fingerprint  # type: ignore[index]
+    with pytest.raises(ValueError, match="candidate fingerprint"):
+        _formal_import(evidence, report, wrong_candidate)
+
+
+def test_formal_trace_is_one_bounded_artifact_not_cycle_nodes() -> None:
+    report = _formal_report()
+    evidence = eg.graph_from_report(report)
+
+    _formal_import(evidence, report, _formal_artifact(trace=True).to_dict())
+
+    trace_nodes = [
+        node
+        for node in evidence.nodes.values()
+        if node["type"] == "EvidenceArtifact" and node["attributes"].get("trace") is True
+    ]
+    assert len(trace_nodes) == 1
+    assert len(trace_nodes[0]["attributes"]["samples"]) == 2
+    assert len(evidence.nodes) < 20
+
+
+def test_formal_evidence_import_rejects_duplicate_json_fields_and_duplicate_findings() -> None:
+    report = _formal_report()
+    evidence = eg.graph_from_report(report)
+    artifact_json = json.dumps(_formal_artifact().to_dict(), separators=(",", ":"))
+    duplicate_json = artifact_json.replace(
+        '"validation_id":"fva-formal-import"',
+        '"validation_id":"fva-formal-import","validation_id":"fva-formal-import"',
+        1,
+    ).encode("utf-8")
+    with pytest.raises(ValueError, match="Duplicate JSON key"):
+        _formal_import(evidence, report, duplicate_json)
+
+    duplicate_report = copy.deepcopy(report)
+    duplicate_report["findings"].append(copy.deepcopy(duplicate_report["findings"][0]))  # type: ignore[index]
+    evidence.provenance = [eg.identity("report", duplicate_report)]
+    with pytest.raises(ValueError, match="unique|duplicate"):
+        _formal_import(evidence, duplicate_report, _formal_artifact().to_dict())
 
 
 def test_graph_preserves_blocked_status_and_reads_the_previous_schema_version() -> None:

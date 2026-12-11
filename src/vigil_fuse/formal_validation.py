@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import hashlib
 import importlib.metadata
 import importlib.util
+import os
 import re
 import subprocess
 import tempfile
@@ -39,6 +40,43 @@ SolverStatus = Literal[
     "UNSUPPORTED",
     "SOLVER_DISAGREEMENT",
 ]
+
+FormalBackendSelection = Literal["custom-smt", "symbiyosys", "both", "auto"]
+ResolvedFormalBackend = Literal["custom-smt", "symbiyosys", "both", "unsupported"]
+
+
+def select_formal_backend(
+    requested: FormalBackendSelection,
+    *,
+    custom_model_supported: bool,
+    custom_tools_ready: bool,
+    sby_model_supported: bool,
+    sby_tools_ready: bool,
+) -> ResolvedFormalBackend:
+    """Resolve ``auto`` once from model capability and tool readiness.
+
+    Runtime errors do not trigger fallback. Explicit selections are preserved so
+    their caller can report unsupported models or unavailable tools directly.
+    """
+    if requested not in {"custom-smt", "symbiyosys", "both", "auto"}:
+        raise ValueError("Formal backend selection is unsupported")
+    if any(
+        type(value) is not bool
+        for value in (
+            custom_model_supported,
+            custom_tools_ready,
+            sby_model_supported,
+            sby_tools_ready,
+        )
+    ):
+        raise ValueError("Formal backend capability and readiness values must be Boolean")
+    if requested != "auto":
+        return requested
+    if custom_model_supported and custom_tools_ready:
+        return "custom-smt"
+    if sby_model_supported and sby_tools_ready:
+        return "symbiyosys"
+    return "unsupported"
 
 
 @dataclass(frozen=True)
@@ -399,6 +437,7 @@ def run_formal_solver(
     backend: Literal["z3", "cvc5"],
     timeout_seconds: int = DEFAULT_SOLVER_TIMEOUT_SECONDS,
     target: Path | None = None,
+    search_path: str | None = None,
 ) -> SolverExecution:
     """Run a locally installed solver with fixed arguments, timeout, and output cap."""
     if backend not in {"z3", "cvc5"}:
@@ -413,7 +452,7 @@ def run_formal_solver(
     )
     from .path_safety import safe_write_text
 
-    executable = resolve_host_executable(backend, target=target)
+    executable = resolve_host_executable(backend, search_path=search_path, target=target)
     if executable is None:
         return SolverExecution(
             backend=backend,
@@ -694,7 +733,10 @@ def build_formal_artifact(
 
 
 def _formal_binary_stage(
-    name: str, *, version_args: tuple[str, ...] = ("--version",)
+    name: str,
+    *,
+    version_args: tuple[str, ...] = ("--version",),
+    search_path: str | None = None,
 ) -> dict[str, str | None]:
     from .analyzer_runtime import (
         MAX_ANALYZER_OUTPUT_BYTES,
@@ -703,17 +745,28 @@ def _formal_binary_stage(
         run_bounded_host_tool,
     )
 
-    executable = resolve_host_executable(name)
+    executable = resolve_host_executable(name, search_path=search_path)
     if executable is None:
         return {"status": "MISSING", "version": None}
-    if version_args == ("--version",):
+    if version_args == ("--version",) and search_path is None:
         version = inspect_tool_version(executable)
     else:
+        environment_overrides = None
+        if search_path is not None:
+            search_directories = [search_path]
+            lib_directory = Path(search_path).parent / "lib"
+            if lib_directory.is_dir():
+                search_directories.append(str(lib_directory))
+            system_root = os.environ.get("SystemRoot") or os.environ.get("WINDIR")
+            if system_root and (Path(system_root) / "System32").is_dir():
+                search_directories.append(str(Path(system_root) / "System32"))
+            environment_overrides = {"PATH": os.pathsep.join(search_directories)}
         try:
             completed = run_bounded_host_tool(
                 [executable, *version_args],
                 timeout=5,
                 output_limit_bytes=min(MAX_ANALYZER_OUTPUT_BYTES, 2048),
+                environment_overrides=environment_overrides,
             )
         except (OSError, RuntimeError, subprocess.TimeoutExpired):
             version = None
@@ -723,14 +776,32 @@ def _formal_binary_stage(
     return {"status": "AVAILABLE", "version": version}
 
 
-def inspect_formal_readiness() -> dict[str, object]:
+def inspect_formal_readiness(*, toolchain_root: Path | None = None) -> dict[str, object]:
     """Report optional formal tools as independent stages plus derived summaries."""
+    search_path: str | None = None
+    if toolchain_root is None:
+        toolchain_stage: dict[str, object] = {"status": "PATH", "configured": False}
+    else:
+        try:
+            resolved_root = toolchain_root.expanduser().resolve(strict=True)
+            valid_root = (resolved_root / "bin").is_dir() and (resolved_root / "lib").is_dir()
+        except (OSError, RuntimeError, ValueError):
+            valid_root = False
+            resolved_root = None
+        toolchain_stage = {
+            "status": "AVAILABLE" if valid_root else "INVALID",
+            "configured": True,
+        }
+        if resolved_root is not None:
+            search_path = str(resolved_root / "bin")
     solvers: dict[str, object] = {}
+    solver_binary_stages: dict[str, dict[str, str | None]] = {}
     available_solvers = 0
     for name in ("z3", "cvc5"):
-        binary = _formal_binary_stage(name)
+        binary = _formal_binary_stage(name, search_path=search_path)
         available = binary["status"] == "AVAILABLE"
         available_solvers += int(available)
+        solver_binary_stages[name] = binary
         solvers[name] = {
             "binary": binary,
             "adapter": {"status": "AVAILABLE", "protocol": "SMT-LIB 2"},
@@ -738,10 +809,10 @@ def inspect_formal_readiness() -> dict[str, object]:
             "summary_status": "READY_FOR_VALIDATION" if available else "OPTIONAL",
         }
 
-    spin_binary = _formal_binary_stage("spin", version_args=("-V",))
+    spin_binary = _formal_binary_stage("spin", version_args=("-V",), search_path=search_path)
     compiler = None
     for name in ("gcc", "clang", "cl"):
-        candidate = _formal_binary_stage(name)
+        candidate = _formal_binary_stage(name, search_path=search_path)
         if candidate["status"] == "AVAILABLE":
             compiler = {"name": name, **candidate}
             break
@@ -776,10 +847,38 @@ def inspect_formal_readiness() -> dict[str, object]:
         summary = "PARTIAL"
     else:
         summary = "OPTIONAL"
+    yosys_binary = _formal_binary_stage("yosys", version_args=("-V",), search_path=search_path)
+    sby_binary = _formal_binary_stage("sby", search_path=search_path)
+    sby_solver_available = any(
+        stage["status"] == "AVAILABLE" for stage in solver_binary_stages.values()
+    )
+    if (
+        toolchain_stage["status"] in {"PATH", "AVAILABLE"}
+        and yosys_binary["status"] == "AVAILABLE"
+        and sby_binary["status"] == "AVAILABLE"
+        and sby_solver_available
+    ):
+        sby_summary = "READY_FOR_VALIDATION"
+    elif any(
+        stage["status"] == "AVAILABLE"
+        for stage in (yosys_binary, sby_binary, *solver_binary_stages.values())
+    ):
+        sby_summary = "PARTIAL"
+    else:
+        sby_summary = "OPTIONAL"
     return {
         "readiness_summary": summary,
         "solvers": solvers,
         "python_packages": python_packages,
+        "symbiyosys": {
+            "toolchain_root": toolchain_stage,
+            "yosys": yosys_binary,
+            "sby": sby_binary,
+            "solvers": solver_binary_stages,
+            "adapter": {"status": "AVAILABLE", "method": "bounded-model-checking"},
+            "live_validation": {"status": "NOT_RUN"},
+            "summary_status": sby_summary,
+        },
         "promela_spin": {
             "binary": spin_binary,
             "adapter": {"status": "AVAILABLE", "model": "synthetic authorization FSM"},

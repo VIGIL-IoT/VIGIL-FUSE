@@ -613,6 +613,303 @@ def import_active_validation(graph: EvidenceGraph, artifact: object) -> Evidence
     return graph
 
 
+def import_formal_validation(
+    graph: EvidenceGraph,
+    *,
+    source_report: object,
+    finding_id: object,
+    finding_fingerprint: object,
+    finding_sha256: object,
+    artifact: object,
+) -> EvidenceGraph:
+    """Attach one validated formal artifact without modifying its source finding."""
+    from .formal_contracts import (
+        MAX_FORMAL_ARTIFACT_BYTES,
+        FormalOutcome,
+        FormalValidationArtifact,
+        get_property_definition,
+    )
+
+    if not isinstance(graph, EvidenceGraph) or not isinstance(source_report, dict):
+        raise ValueError("A report-backed evidence graph and source report are required")
+    try:
+        report_bytes = canonical(source_report).encode("utf-8")
+    except ValueError as error:
+        raise ValueError("Formal source report is invalid") from error
+    if len(report_bytes) > MAX_BYTES:
+        raise ValueError("Formal source report exceeds its byte limit")
+    report_identity = identity("report", source_report)
+    scan = source_report.get("scan")
+    if not isinstance(scan, dict) or not isinstance(scan.get("input_manifest_sha256"), str):
+        raise ValueError("Formal source report is missing its input manifest")
+    expected_target = identity(
+        "project", [source_report.get("target"), scan["input_manifest_sha256"]]
+    )
+    if graph.target_identity != expected_target or report_identity not in graph.provenance:
+        raise ValueError("Formal source report provenance does not match the evidence graph")
+
+    selected_id = text(finding_id)
+    selected_fingerprint = text(finding_fingerprint)
+    selected_hash = text(finding_sha256)
+
+    def valid_sha256(value: str) -> bool:
+        return len(value) == 64 and all(character in "0123456789abcdef" for character in value)
+
+    if not valid_sha256(selected_fingerprint) or not valid_sha256(selected_hash):
+        raise ValueError("Formal finding fingerprint and hash must be lowercase SHA-256 values")
+    raw_findings = source_report.get("findings")
+    if not isinstance(raw_findings, list) or len(raw_findings) > 100_000:
+        raise ValueError("Formal source report findings are invalid or oversized")
+    selected_records = [
+        item
+        for item in raw_findings
+        if isinstance(item, dict)
+        and item.get("id") == selected_id
+        and item.get("fingerprint") == selected_fingerprint
+    ]
+    if (
+        len(selected_records) != 1
+        or sum(isinstance(item, dict) and item.get("id") == selected_id for item in raw_findings)
+        != 1
+        or sum(
+            isinstance(item, dict) and item.get("fingerprint") == selected_fingerprint
+            for item in raw_findings
+        )
+        != 1
+    ):
+        raise ValueError("Formal source finding must be uniquely selected by ID and fingerprint")
+    finding_record = selected_records[0]
+    finding_digest = hashlib.sha256(canonical(finding_record).encode("utf-8")).hexdigest()
+    if finding_digest != selected_hash:
+        raise ValueError("Formal source finding hash does not match the canonical finding record")
+    finding_nodes = [
+        (node_id, node)
+        for node_id, node in graph.nodes.items()
+        if node.get("type") == "Finding" and node.get("identity") == selected_fingerprint
+    ]
+    if len(finding_nodes) != 1:
+        raise ValueError("Formal source finding is not uniquely present in the graph")
+    finding_node_id, finding_node = finding_nodes[0]
+    finding_attributes = finding_node.get("attributes")
+    if (
+        not isinstance(finding_attributes, dict)
+        or finding_attributes.get("finding") != finding_record
+        or hashlib.sha256(canonical(finding_attributes.get("finding")).encode("utf-8")).hexdigest()
+        != selected_hash
+    ):
+        raise ValueError("Formal source finding record or hash does not match the graph")
+
+    if isinstance(artifact, bytes):
+        artifact_value = decode_json(artifact, MAX_FORMAL_ARTIFACT_BYTES)
+    elif isinstance(artifact, FormalValidationArtifact):
+        artifact_value = artifact.to_dict()
+    else:
+        artifact_value = artifact
+    formal_artifact = FormalValidationArtifact.from_dict(artifact_value)
+    if (
+        formal_artifact.finding_fingerprint is not None
+        and formal_artifact.finding_fingerprint != selected_fingerprint
+    ):
+        raise ValueError("Formal artifact finding fingerprint does not match the selected finding")
+    binding = formal_artifact.binding
+    location = finding_record.get("location")
+    if not isinstance(location, dict):
+        raise ValueError("Formal finding source location is missing")
+    try:
+        finding_path = relative_path(location.get("file"))
+    except ValueError as error:
+        raise ValueError("Formal finding source path is invalid") from error
+    if finding_path != binding.source_path:
+        raise ValueError("Formal artifact source path does not match the selected finding")
+
+    inventory = source_report.get("hardware_inventory")
+    rtl_analysis = inventory.get("rtl_analysis") if isinstance(inventory, dict) else None
+    rtl_files = rtl_analysis.get("files") if isinstance(rtl_analysis, dict) else None
+    if not isinstance(rtl_files, list) or len(rtl_files) > 10_000:
+        raise ValueError("Formal source report has no bounded RTL inventory")
+    matching_modules: list[dict[str, Any]] = []
+    source_digest_verified = False
+    for file_record in rtl_files:
+        if not isinstance(file_record, dict) or not isinstance(file_record.get("path"), str):
+            continue
+        try:
+            file_path = relative_path(file_record["path"])
+        except ValueError:
+            continue
+        if file_path != binding.source_path:
+            continue
+        digest = file_record.get("sha256")
+        if digest not in (None, "unknown") and digest != binding.source_sha256:
+            raise ValueError("Formal artifact source digest does not match the RTL inventory")
+        if digest == binding.source_sha256:
+            source_digest_verified = True
+        units = file_record.get("units")
+        if not isinstance(units, list) or len(units) > 1000:
+            continue
+        matching_modules.extend(
+            unit
+            for unit in units
+            if isinstance(unit, dict)
+            and unit.get("kind") == "module"
+            and unit.get("name") == binding.module_name
+        )
+    if len(matching_modules) != 1:
+        raise ValueError("Formal module binding is not unique in the source report RTL inventory")
+
+    definition = get_property_definition(binding.property_id)
+    artifact_document = formal_artifact.to_dict()
+    artifact_digest = hashlib.sha256(canonical(artifact_document).encode("utf-8")).hexdigest()
+    artifact_provenance = identity("formal-validation-artifact", artifact_digest)
+    trial = EvidenceGraph.from_dict(graph.to_dict())
+    trial.provenance = sorted(set([*trial.provenance, artifact_provenance]))
+    outcome = formal_artifact.outcome
+    if outcome in {
+        FormalOutcome.COUNTEREXAMPLE_FOUND,
+        FormalOutcome.BOUNDED_NO_COUNTEREXAMPLE,
+        FormalOutcome.PROPERTY_PROVEN,
+    }:
+        run_status = "completed"
+    elif outcome in {FormalOutcome.TIMEOUT}:
+        run_status = "timeout"
+    elif outcome is FormalOutcome.UNSUPPORTED:
+        run_status = "unsupported"
+    elif outcome is FormalOutcome.TOOL_ERROR:
+        run_status = "failed"
+    elif outcome is FormalOutcome.UNKNOWN:
+        run_status = "partial"
+    else:
+        run_status = "partial"
+    producer_run = trial.run(
+        "fuse-formal-validation",
+        run_status,
+        version=formal_artifact.schema_version,
+        artifact=artifact_digest,
+    )
+    property_node = trial.node(
+        "Policy",
+        [definition.property_id, definition.property_version],
+        property_id=definition.property_id,
+        property_version=definition.property_version,
+        name=definition.name,
+        security_intent=definition.security_intent,
+        assumptions=list(binding.assumptions),
+        bounded_only=definition.bounded_only,
+    )
+    backend_summaries = [
+        {
+            "backend": run.backend,
+            "backend_version": run.backend_version,
+            "solver": run.solver_id,
+            "solver_version": run.solver_version,
+            "method": run.method,
+            "native_status": run.native_status.strip().upper(),
+            "outcome": run.outcome.value,
+            "bound": run.bound,
+            "engine_depth": run.engine_depth,
+            "runtime_ms": run.runtime_ms,
+            "timeout_ms": run.timeout_ms,
+            "model_fingerprint": run.model_fingerprint,
+        }
+        for run in formal_artifact.backend_runs
+    ]
+    artifact_limitations = list(
+        dict.fromkeys((*definition.limitations, *formal_artifact.limitations))
+    )
+    validation_node = trial.node(
+        "EvidenceArtifact",
+        ["formal-validation", artifact_digest],
+        formal_validation=True,
+        schema_version=formal_artifact.schema_version,
+        sha256=artifact_digest,
+        validation_id=formal_artifact.validation_id,
+        candidate_fingerprint=binding.candidate_fingerprint,
+        source_sha256=binding.source_sha256,
+        source_path=binding.source_path,
+        property_id=definition.property_id,
+        outcome=outcome.value,
+        backend_runs=backend_summaries,
+        limitations=artifact_limitations,
+    )
+    evidence_refs = sorted(set([report_identity, artifact_provenance]))
+    base_limitations = [
+        "Formal evidence applies only to the encoded RTL model, property, finite bound, and recorded assumptions.",
+        "A formal result does not establish exploitability, selected-build identity, physical accessibility, or device behavior.",
+    ]
+    if not source_digest_verified:
+        base_limitations.append(
+            "The source report has no per-file digest for this RTL path, so its file bytes are not independently matched to the formal source digest."
+        )
+    trial.edge(
+        finding_node_id,
+        property_node,
+        "corresponds_to",
+        producer=producer_run,
+        method="explicit-formal-property-binding",
+        evidence_refs=evidence_refs,
+        assertion="UNKNOWN",
+        limitations=base_limitations,
+    )
+    trial.edge(
+        finding_node_id,
+        validation_node,
+        "corresponds_to",
+        producer=producer_run,
+        method="canonical-finding-binding",
+        evidence_refs=evidence_refs,
+        assertion="UNKNOWN",
+        limitations=base_limitations,
+    )
+    if outcome is FormalOutcome.COUNTEREXAMPLE_FOUND:
+        relation, assertion = "contradicts", "ASSERTED"
+        result_limitation = "The counterexample demonstrates a violation only in this encoded model under its assumptions."
+    elif outcome in {FormalOutcome.BOUNDED_NO_COUNTEREXAMPLE, FormalOutcome.PROPERTY_PROVEN}:
+        relation, assertion = "supports", "ASSERTED"
+        result_limitation = "No counterexample at the recorded bound is not an unbounded proof."
+    else:
+        relation, assertion = "corresponds_to", "UNKNOWN"
+        result_limitation = "The formal outcome is inconclusive for this property and bound."
+    trial.edge(
+        validation_node,
+        property_node,
+        relation,
+        producer=producer_run,
+        method="normalized-formal-result",
+        evidence_refs=evidence_refs,
+        assertion=assertion,
+        limitations=[*base_limitations, result_limitation],
+    )
+    if formal_artifact.trace is not None:
+        trace = formal_artifact.trace
+        trace_node = trial.node(
+            "EvidenceArtifact",
+            ["formal-trace", artifact_digest],
+            trace=True,
+            sha256=trace.trace_sha256,
+            format=trace.trace_format,
+            cycle_count=trace.cycle_count,
+            violation_step=trace.violation_step,
+            samples=[sample.to_dict() for sample in trace.samples],
+        )
+        trial.edge(
+            trace_node,
+            validation_node,
+            "derived_from",
+            producer=producer_run,
+            method="normalized-scalar-counterexample-trace",
+            evidence_refs=evidence_refs,
+            assertion="OBSERVED",
+            limitations=base_limitations,
+        )
+
+    trial.to_dict()
+    graph.nodes = trial.nodes
+    graph.edges = trial.edges
+    graph.producer_runs = trial.producer_runs
+    graph.coverage = trial.coverage
+    graph.provenance = trial.provenance
+    return graph
+
+
 def _import_producer_federation(
     graph: EvidenceGraph,
     value: object,
