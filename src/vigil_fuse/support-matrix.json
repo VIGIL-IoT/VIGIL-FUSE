@@ -394,6 +394,38 @@
       ]
     },
     {
+      "id": "formal.bounded-rtl-validation",
+      "input": "An explicitly selected Verilog/SystemVerilog source, one target signal, and one input guard signal",
+      "profile": null,
+      "label": "experimental",
+      "scope": "Produces a deterministic SMT-LIB query and optional Z3/cvc5 results for a narrow resettable one-bit sequential subset.",
+      "limitations": [
+        "Supports one module, scalar ANSI ports, one always_ff target, a constant reset assignment, nested if/else, and a small Boolean expression set",
+        "Does not preprocess macros or includes, elaborate hierarchy, model buses, arithmetic, multiple state variables, or prove synthesis and runtime behavior",
+        "Rejects signed declarations and module items beyond simple signal declarations and the selected always_ff process",
+        "SAT and UNSAT describe only the encoded finite transition bound; no proof artifact or security finding is produced",
+        "Solvers are optional local executables and are never invoked during normal scans"
+      ],
+      "execution_classes": [
+        "NATIVE"
+      ]
+    },
+    {
+      "id": "formal.promela-synthetic-demo",
+      "input": "FUSE-authored three-state Promela authorization example",
+      "profile": null,
+      "label": "experimental",
+      "scope": "Checks one fixed synthetic authorization state machine with SPIN and an available C compiler.",
+      "limitations": [
+        "The model is not generated from RTL or a target repository",
+        "The intentional unauthenticated transition demonstrates counterexample reporting only",
+        "A result is limited to the fixed model and SPIN search configuration"
+      ],
+      "execution_classes": [
+        "NATIVE"
+      ]
+    },
+    {
       "id": "hardware.hbom-import",
       "input": "Explicit CSV or TSV hardware BOM",
       "profile": null,

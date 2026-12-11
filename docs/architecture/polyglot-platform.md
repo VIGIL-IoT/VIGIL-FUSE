@@ -34,7 +34,7 @@ FUSE inventories `.v`, `.vh`, `.sv`, and `.svh` files separately from FPGA proje
 
 The default native path uses Verible tokens when available and otherwise uses FUSE's built-in structural tokenizer. An experimental ANTLR SystemVerilog backend can be selected with `--rtl-parser antlr` or `[scan].rtl_parser = "antlr"`; `auto` selects it only when its pinned runtime and generated parser are present. It shares the FUSE structural extractor and remains opt-in. Neither path elaborates a complete project or expands preprocessor directives. Literal Yosys `read_verilog` references can mark a present file `BUILD_INCLUDED`; otherwise the file remains `PRESENT`. The latter does not mean excluded.
 
-This path does not perform formal verification, gate-level proof, timing analysis, physical FPGA validation, or runtime validation. It does not claim that a selected source was programmed into a device, is reachable, or is physically exposed. See the [RTL analysis guide](../rtl-security-analysis.md) for evidence categories and backend limits.
+The structural scan path does not perform formal verification, gate-level proof, timing analysis, physical FPGA validation, or runtime validation. A separate opt-in formal command supports a narrow one-bit bounded model and is documented independently. Neither path claims that selected source was programmed into a device, is reachable, or is physically exposed. See the [RTL analysis guide](../rtl-security-analysis.md) and [formal validation guide](../formal-validation.md) for evidence categories and limits.
 
 ## Optional Julia research
 

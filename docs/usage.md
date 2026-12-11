@@ -99,7 +99,7 @@ vigil-fuse scan path/to/embedded-linux-project --profile embedded-linux --plan
 
 Use `generic` for projects without a specific profile. FUSE does not run PlatformIO, `west`, CMake, compilers, or commands listed in `compile_commands.json`.
 
-Use `rtl` to focus discovery on Verilog/SystemVerilog, Yosys scripts, and common FPGA constraints. Generic scans also select `.v`, `.vh`, `.sv`, `.svh`, and `.ys` files. RTL presence does not imply build inclusion; see the [RTL security-analysis guide](rtl-security-analysis.md).
+Use `rtl` to focus discovery on Verilog/SystemVerilog, Yosys scripts, and common FPGA constraints. Generic scans also select `.v`, `.vh`, `.sv`, `.svh`, and `.ys` files. RTL presence does not imply build inclusion; see the [RTL security-analysis guide](rtl-security-analysis.md). Formal checks are separate explicit commands, are never run during a normal scan, and support only a narrow one-bit RTL subset; see the [formal validation guide](formal-validation.md).
 
 ## Scan a project
 
@@ -247,7 +247,7 @@ Additional migrated layers:
 - [Compiler-semantic C/C++ evidence](cpp-semantic-analysis.md)
 - [Embedded applicability](embedded-applicability.md)
 - [Cyber-physical analysis](physical-reachability.md), [digital-twin descriptions](digital-twin.md), [flight software](flight-software-analysis.md), and [resilience indicators](radiation-resilience.md)
-- [RTL and FPGA analysis](rtl-security-analysis.md) and [Rego/OPA policy evaluation](policy-as-code.md)
+- [RTL and FPGA analysis](rtl-security-analysis.md), [bounded formal validation](formal-validation.md), and [Rego/OPA policy evaluation](policy-as-code.md)
 - [Go/Kubernetes execution foundation](kubernetes-operator.md)
 - [Offline Julia research](research/julia-research-engine.md) and [R workflows](../research/R/README.md)
 - [Final standalone repository migration report](standalone-fuse-final-migration.md) and [machine-readable parity ledger](../migration/full-parity-ledger.json)
