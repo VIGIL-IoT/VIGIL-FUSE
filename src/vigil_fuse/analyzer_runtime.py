@@ -1557,12 +1557,12 @@ def inspect_tool_version(executable: str) -> str | None:
 
 
 def run_bounded_host_tool(
-    command: Sequence[str], *, timeout: int, output_limit_bytes: int
+    command: Sequence[str], *, timeout: int, output_limit_bytes: int, cwd: Path | None = None
 ) -> subprocess.CompletedProcess[str]:
     """Run a host-only optional parser without bypassing an explicitly selected sandbox."""
     if analyzer_sandbox_active():
         raise OSError("The selected analyzer sandbox is not configured for this tool")
-    return _run(list(command), timeout=timeout, output_limit_bytes=output_limit_bytes)
+    return _run(list(command), timeout=timeout, cwd=cwd, output_limit_bytes=output_limit_bytes)
 
 
 def _output_exclude_pattern(target: Path, output_dir: Path) -> str | None:

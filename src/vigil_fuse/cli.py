@@ -720,6 +720,78 @@ def _parser() -> argparse.ArgumentParser:
     validate_parser.add_argument(
         "--graph-output", type=Path, help="evidence graph output path (defaults beside artifact)"
     )
+    formal_parser = commands.add_parser(
+        "formal-validate-rtl",
+        help="run an opt-in bounded RTL guard check with local SMT solvers",
+        description=(
+            "Lower the documented one-bit RTL subset into deterministic SMT-LIB and run selected "
+            "local solvers. This creates a separate validation sidecar and never changes findings."
+        ),
+    )
+    formal_parser.add_argument("source", type=Path, help="one SystemVerilog source file")
+    formal_parser.add_argument("--target", required=True, help="one-bit target signal")
+    formal_parser.add_argument("--guard", required=True, help="required one-bit input guard")
+    formal_parser.add_argument(
+        "--module", dest="module_name", help="module name when source has several"
+    )
+    formal_parser.add_argument(
+        "--bound",
+        type=int,
+        choices=range(1, 11),
+        default=4,
+        help="maximum transition count (1 through 10; default: 4)",
+    )
+    formal_parser.add_argument(
+        "--solver",
+        choices=("z3", "cvc5", "both"),
+        default="both",
+        help="local solver backend(s); both requires agreement",
+    )
+    formal_parser.add_argument(
+        "--timeout",
+        type=int,
+        choices=range(1, 31),
+        default=5,
+        help="timeout in seconds per solver (1 through 30; default: 5)",
+    )
+    formal_parser.add_argument(
+        "--candidate-id", help="optional candidate identifier to link in the sidecar"
+    )
+    formal_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path(".fuse-results/formal-validation.json"),
+        help="write the separate formal result sidecar",
+    )
+    formal_parser.add_argument(
+        "--smt2-output", type=Path, help="write SMT-LIB input (defaults beside the JSON sidecar)"
+    )
+    spin_parser = commands.add_parser(
+        "formal-spin-demo",
+        help="check the fixed synthetic authorization FSM with local SPIN",
+        description=(
+            "Build and check one synthetic three-state Promela authorization example. It is not "
+            "generated from RTL or a user project."
+        ),
+    )
+    spin_parser.add_argument(
+        "--timeout",
+        type=int,
+        choices=range(1, 21),
+        default=10,
+        help="timeout in seconds per SPIN/compiler/verifier stage (1 through 20)",
+    )
+    spin_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path(".fuse-results/promela-spin.json"),
+        help="write the separate model-checking sidecar",
+    )
+    spin_parser.add_argument(
+        "--model-output",
+        type=Path,
+        help="write the Promela model (defaults beside the JSON sidecar)",
+    )
     add_commands(commands)
     doctor_parser = commands.add_parser(
         "doctor",
@@ -1416,6 +1488,183 @@ def _resolve_ghidra_install_dir(
     return config_path.expanduser().parent / path
 
 
+def _formal_validate_rtl(args: argparse.Namespace) -> int:
+    from .formal_validation import (
+        DEFAULT_FORMAL_BOUND,
+        DEFAULT_SOLVER_TIMEOUT_SECONDS,
+        MAX_FORMAL_SOURCE_BYTES,
+        SolverExecution,
+        SolverStatus,
+        build_formal_artifact,
+        derive_formal_status,
+        run_formal_solver,
+        serialize_bounded_query,
+    )
+    from .parsers.antlr.systemverilog import adapter as antlr_adapter
+    from .rtl_formal import lower_rtl_transition
+    from .rtl_ir import RTLSourceLocation
+
+    source_path = args.source.expanduser()
+    resolved_source = source_path.resolve(strict=True)
+    resolved_cwd = Path.cwd().resolve(strict=True)
+    try:
+        relative_path = resolved_source.relative_to(resolved_cwd).as_posix()
+    except ValueError:
+        relative_path = resolved_source.name
+    try:
+        source_path_for_report = RTLSourceLocation(relative_path, 1, 1).path
+    except ValueError:
+        source_path_for_report = "source.sv"
+
+    output_path = args.output.expanduser()
+    smt2_path = (args.smt2_output or output_path.with_suffix(".smt2")).expanduser()
+    resolved_outputs = {
+        str(path.resolve(strict=False)).casefold() for path in (output_path, smt2_path)
+    }
+    if len(resolved_outputs) != 2 or str(resolved_source).casefold() in resolved_outputs:
+        raise ValueError("Formal output paths must be distinct from each other and from the source")
+
+    raw_source: bytes | None = None
+    source_sha256: str | None = None
+    unsupported_code: str | None = None
+    try:
+        if resolved_source.stat().st_size > MAX_FORMAL_SOURCE_BYTES:
+            unsupported_code = "source-size-limit"
+        else:
+            with resolved_source.open("rb") as source_stream:
+                raw_source = source_stream.read(MAX_FORMAL_SOURCE_BYTES + 1)
+            if len(raw_source) > MAX_FORMAL_SOURCE_BYTES:
+                raw_source = None
+                unsupported_code = "source-size-limit"
+            else:
+                source_sha256 = hashlib.sha256(raw_source).hexdigest()
+    except OSError:
+        raise
+
+    model = None
+    problem = None
+    source_line: int | None = None
+    if unsupported_code is None and raw_source is not None:
+        try:
+            source_text = raw_source.decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            unsupported_code = "source-encoding-unsupported"
+        else:
+            parsed = antlr_adapter.parse_systemverilog(
+                source_text,
+                source_path_for_report,
+                deadline=time.monotonic() + 8,
+            )
+            if parsed.status != "full" or parsed.value is None or parsed.value.directives:
+                unsupported_code = "rtl-parse-incomplete"
+            else:
+                modules = [unit for unit in parsed.value.units if unit.kind == "module"]
+                if args.module_name is not None:
+                    modules = [unit for unit in modules if unit.name == args.module_name]
+                elif len(modules) != 1:
+                    modules = []
+                    unsupported_code = "module-selection-required"
+                if len(modules) != 1:
+                    unsupported_code = unsupported_code or "module-not-found-or-ambiguous"
+                else:
+                    try:
+                        model = lower_rtl_transition(
+                            modules[0],
+                            target_signal=args.target,
+                            guard_signal=args.guard,
+                        )
+                        source_line = min(item.line for item in model.assignments)
+                        problem = serialize_bounded_query(model, bound=args.bound)
+                    except ValueError as error:
+                        unsupported_code = (
+                            "formula-or-resource-limit"
+                            if "limit" in str(error).casefold() or "64 kib" in str(error).casefold()
+                            else "rtl-unsupported"
+                        )
+
+    executions: tuple[SolverExecution, ...] = ()
+    if problem is not None and model is not None:
+        safe_write_text(smt2_path, problem.smt2)
+        timeout_seconds = args.timeout or DEFAULT_SOLVER_TIMEOUT_SECONDS
+        if args.solver == "both":
+            executions = (
+                run_formal_solver(
+                    problem, backend="z3", timeout_seconds=timeout_seconds, target=resolved_source
+                ),
+                run_formal_solver(
+                    problem, backend="cvc5", timeout_seconds=timeout_seconds, target=resolved_source
+                ),
+            )
+        elif args.solver == "z3":
+            executions = (
+                run_formal_solver(
+                    problem, backend="z3", timeout_seconds=timeout_seconds, target=resolved_source
+                ),
+            )
+        else:
+            executions = (
+                run_formal_solver(
+                    problem, backend="cvc5", timeout_seconds=timeout_seconds, target=resolved_source
+                ),
+            )
+        status: SolverStatus = derive_formal_status(executions)
+    else:
+        status = "UNSUPPORTED"
+
+    artifact = build_formal_artifact(
+        status=status,
+        source_sha256=source_sha256,
+        source_path=source_path_for_report,
+        source_line=source_line,
+        target_signal=args.target,
+        guard_signal=args.guard,
+        bound=args.bound if args.bound is not None else DEFAULT_FORMAL_BOUND,
+        candidate_id=args.candidate_id,
+        problem=problem,
+        executions=executions,
+        model=model,
+        diagnostic_code=unsupported_code,
+    )
+    safe_write_text(
+        output_path,
+        json.dumps(artifact, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False) + "\n",
+    )
+    _safe_print(f"Bounded formal result: {status}")
+    _safe_print("Interpretation is limited to the recorded one-bit model and transition bound.")
+    _safe_print(f"SMT-LIB: {smt2_path if problem is not None else 'not generated'}")
+    _safe_print(f"Validation sidecar: {output_path}")
+    if status in {"SAT", "UNSAT"}:
+        return 0
+    return 2
+
+
+def _formal_spin_demo(args: argparse.Namespace) -> int:
+    from .promela_validation import (
+        build_promela_artifact,
+        run_synthetic_spin_check,
+        synthetic_authorization_model,
+    )
+
+    output_path = args.output.expanduser()
+    model_path = (args.model_output or output_path.with_suffix(".pml")).expanduser()
+    resolved = {str(path.resolve(strict=False)).casefold() for path in (output_path, model_path)}
+    if len(resolved) != 2:
+        raise ValueError("Promela model and result sidecar paths must be distinct")
+    model = synthetic_authorization_model()
+    execution = run_synthetic_spin_check(timeout_seconds=args.timeout)
+    safe_write_text(model_path, model)
+    artifact = build_promela_artifact(execution)
+    safe_write_text(
+        output_path,
+        json.dumps(artifact, sort_keys=True, ensure_ascii=True, indent=2, allow_nan=False) + "\n",
+    )
+    _safe_print(f"Synthetic SPIN result: {execution.status}")
+    _safe_print("This result describes only the fixed Promela demonstration model.")
+    _safe_print(f"Promela model: {model_path}")
+    _safe_print(f"Model-checking sidecar: {output_path}")
+    return 0 if execution.status in {"COUNTEREXAMPLE", "SAFE_WITHIN_MODEL"} else 2
+
+
 def _doctor(
     *,
     config: ScanConfig | None = None,
@@ -1466,6 +1715,9 @@ def _doctor(
     from .parsers.antlr.systemverilog.adapter import inspect_antlr_runtime
 
     antlr_readiness = inspect_antlr_runtime()
+    from .formal_validation import inspect_formal_readiness
+
+    formal_readiness = inspect_formal_readiness()
     reasoning_config = config.reasoning if config is not None else ScanConfig().reasoning
     reasoning_status = doctor_status(reasoning_config)
     producer_readiness = _producer_readiness(checks, ghidra)
@@ -1493,6 +1745,7 @@ def _doctor(
                 "verible_parser_status": verible_status,
             },
             "antlr_rtl_parser": antlr_readiness,
+            "formal_validation": formal_readiness,
             "local_reasoning": {
                 "category": "OPTIONAL_HEAVY",
                 "status": (
@@ -1684,6 +1937,60 @@ def _doctor(
     )
     _safe_print(f"  Java generator runtime: {antlr_readiness['java']['status']} [DEVELOPER_ONLY]")
     _safe_print(f"  ANTLR generator: {antlr_readiness['generator']['status']} [DEVELOPER_ONLY]")
+    _safe_print(
+        "Formal validation readiness: "
+        f"{formal_readiness['readiness_summary']} (live validation reported separately)"
+    )
+    formal_solver_rows = formal_readiness.get("solvers")
+    if isinstance(formal_solver_rows, dict):
+        for solver_name in ("z3", "cvc5"):
+            solver_row = formal_solver_rows.get(solver_name)
+            if not isinstance(solver_row, dict):
+                continue
+            binary_stage = solver_row.get("binary", {})
+            adapter_stage = solver_row.get("adapter", {})
+            live_stage = solver_row.get("live_validation", {})
+            if not all(
+                isinstance(stage, dict) for stage in (binary_stage, adapter_stage, live_stage)
+            ):
+                continue
+            _safe_print(
+                f"  {solver_name}: binary {binary_stage.get('status')} "
+                f"({binary_stage.get('version') or 'version unconfirmed'}); "
+                f"adapter {adapter_stage.get('status')}; "
+                f"live validation {live_stage.get('status')}; "
+                f"summary {solver_row.get('summary_status')}"
+            )
+    python_packages = formal_readiness.get("python_packages")
+    if isinstance(python_packages, dict):
+        pysmt_package = python_packages.get("PySMT")
+        if isinstance(pysmt_package, dict):
+            _safe_print(
+                "  PySMT package: "
+                f"{pysmt_package.get('status')} "
+                f"({pysmt_package.get('version') or 'not installed'}); "
+                f"adapter {pysmt_package.get('adapter_status')}"
+            )
+    spin_readiness = formal_readiness.get("promela_spin")
+    if isinstance(spin_readiness, dict):
+        spin_binary = spin_readiness.get("binary", {})
+        spin_adapter = spin_readiness.get("adapter", {})
+        compiler_stage = spin_readiness.get("c_compiler", {})
+        spin_live = spin_readiness.get("live_validation", {})
+        if all(
+            isinstance(stage, dict)
+            for stage in (spin_binary, spin_adapter, compiler_stage, spin_live)
+        ):
+            _safe_print(
+                "  SPIN: "
+                f"binary {spin_binary.get('status')} "
+                f"({spin_binary.get('version') or 'version unconfirmed'}); "
+                f"adapter {spin_adapter.get('status')}; "
+                f"C compiler {compiler_stage.get('status')} "
+                f"({compiler_stage.get('name') or 'not found'}); "
+                f"live validation {spin_live.get('status')}; "
+                f"summary {spin_readiness.get('summary_status')}"
+            )
     opa = inspect_opa()
     _safe_print(f"OPA/Rego: {'AVAILABLE' if opa.available else 'UNAVAILABLE'}")
     _safe_print(f"OPA version: {opa.version or 'NOT DETECTED'}")
@@ -3423,6 +3730,18 @@ def main(
             )
             return 0
         except (OSError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
+    if args.command == "formal-validate-rtl":
+        try:
+            return _formal_validate_rtl(args)
+        except (OSError, RuntimeError, ValueError) as error:
+            _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
+            return 2
+    if args.command == "formal-spin-demo":
+        try:
+            return _formal_spin_demo(args)
+        except (OSError, RuntimeError, ValueError) as error:
             _safe_print(f"vigil-fuse: {error}", file=sys.stderr)
             return 2
     if args.command == "doctor":
