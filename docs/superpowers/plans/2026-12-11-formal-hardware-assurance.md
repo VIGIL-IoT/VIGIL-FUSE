@@ -104,12 +104,12 @@ first sampled clock is reserved for reset and `$past` validity. Record both.
 - Consumes: current `formal-validate-rtl` command and the new normalized adapters.
 - Produces: backward-compatible explicit backend selection (`custom SMT`, `SymbiYosys`, `both`, or evidence-driven `auto`) and separate Yosys/SBY/solver readiness stages with one derived summary.
 
-- [ ] Add tests that existing `formal-validate-rtl` arguments keep their current behavior and status codes.
-- [ ] Add tests for backend routing, unavailable optional tools, no silent fallback from an incomplete model, and `doctor` stage/summary independence.
-- [ ] Run the tests and observe failures before changing CLI behavior.
-- [ ] Implement opt-in routing. `auto` chooses only from established model capabilities and tool readiness, and records the choice.
-- [ ] Run focused CLI/doctor/formal tests; expected all pass with no external tools required.
-- [ ] Commit as `feat(formal): route RTL properties to available backends`.
+- [x] Add tests that existing `formal-validate-rtl` arguments keep their current behavior and status codes.
+- [x] Add tests for backend routing, unavailable optional tools, no silent fallback from an incomplete model, and `doctor` stage/summary independence.
+- [x] Run the tests and observe failures before changing CLI behavior.
+- [x] Implement opt-in routing. `auto` chooses only from established model capabilities and tool readiness, and records the choice.
+- [x] Run focused CLI/doctor/formal tests; expected all pass with no external tools required.
+- [x] Commit as `feat(formal): route RTL properties to available backends`.
 
 ### Task 5: Bind candidates and import graph evidence
 
