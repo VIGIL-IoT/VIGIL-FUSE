@@ -1,0 +1,3 @@
+# Keep immutable upstream snapshots and license copies byte-faithful.
+external/* -whitespace
+licenses/* -whitespace

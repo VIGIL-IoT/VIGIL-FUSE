@@ -1,0 +1,796 @@
+{
+  "benchmarks": {
+    "interpretation": "The 8/32/64-bit cases measure identical direct SMT solver queries. They are not claims of FUSE RTL-model or security-property coverage at those widths.",
+    "setup_friction": {
+      "global_path_mutation": false,
+      "normal_scan_downloads": false,
+      "toolchain_root_explicit": true,
+      "windows_dll_search_path": "suite/bin and suite/lib are both required for cvc5"
+    },
+    "solver_microbenchmarks": [
+      {
+        "model_generation_seconds": 2.6e-05,
+        "problem_sha256": "13c1fa7162d9d787870385e874d01cf96f2b689070b7d95ced77305392dc6b68",
+        "query_kind": "unsatisfiable modular increment fixed point",
+        "solver_results": [
+          {
+            "backend": "z3",
+            "diagnostic_code": null,
+            "elapsed_seconds": 0.094,
+            "problem_sha256": "13c1fa7162d9d787870385e874d01cf96f2b689070b7d95ced77305392dc6b68",
+            "status": "UNSAT",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          {
+            "backend": "cvc5",
+            "diagnostic_code": null,
+            "elapsed_seconds": 0.094,
+            "problem_sha256": "13c1fa7162d9d787870385e874d01cf96f2b689070b7d95ced77305392dc6b68",
+            "status": "UNSAT",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          {
+            "backend": "bitwuzla",
+            "elapsed_seconds": 0.080998,
+            "problem_sha256": "13c1fa7162d9d787870385e874d01cf96f2b689070b7d95ced77305392dc6b68",
+            "status": "UNSAT",
+            "version": "0.9.1",
+            "version_probe_seconds": 0.074895
+          }
+        ],
+        "width_bits": 8
+      },
+      {
+        "model_generation_seconds": 1.6e-05,
+        "problem_sha256": "3d88976e97eca7fe9efe7cf2b0956e401a9d6de3d32c0437b47b77a503324388",
+        "query_kind": "unsatisfiable modular increment fixed point",
+        "solver_results": [
+          {
+            "backend": "z3",
+            "diagnostic_code": null,
+            "elapsed_seconds": 0.203,
+            "problem_sha256": "3d88976e97eca7fe9efe7cf2b0956e401a9d6de3d32c0437b47b77a503324388",
+            "status": "UNSAT",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          {
+            "backend": "cvc5",
+            "diagnostic_code": null,
+            "elapsed_seconds": 0.109,
+            "problem_sha256": "3d88976e97eca7fe9efe7cf2b0956e401a9d6de3d32c0437b47b77a503324388",
+            "status": "UNSAT",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          {
+            "backend": "bitwuzla",
+            "elapsed_seconds": 0.083243,
+            "problem_sha256": "3d88976e97eca7fe9efe7cf2b0956e401a9d6de3d32c0437b47b77a503324388",
+            "status": "UNSAT",
+            "version": "0.9.1",
+            "version_probe_seconds": 0.07063
+          }
+        ],
+        "width_bits": 32
+      },
+      {
+        "model_generation_seconds": 1.4e-05,
+        "problem_sha256": "064fad0d494c1a04d2c581481d144f41952946e804a442fc4c84dd72f6b76450",
+        "query_kind": "unsatisfiable modular increment fixed point",
+        "solver_results": [
+          {
+            "backend": "z3",
+            "diagnostic_code": null,
+            "elapsed_seconds": 0.094,
+            "problem_sha256": "064fad0d494c1a04d2c581481d144f41952946e804a442fc4c84dd72f6b76450",
+            "status": "UNSAT",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          {
+            "backend": "cvc5",
+            "diagnostic_code": null,
+            "elapsed_seconds": 0.109,
+            "problem_sha256": "064fad0d494c1a04d2c581481d144f41952946e804a442fc4c84dd72f6b76450",
+            "status": "UNSAT",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          {
+            "backend": "bitwuzla",
+            "elapsed_seconds": 0.079131,
+            "problem_sha256": "064fad0d494c1a04d2c581481d144f41952946e804a442fc4c84dd72f6b76450",
+            "status": "UNSAT",
+            "version": "0.9.1",
+            "version_probe_seconds": 0.068277
+          }
+        ],
+        "width_bits": 64
+      }
+    ],
+    "state_transition": {
+      "bound_transitions": 4,
+      "fuse_model_support": "one-bit Boolean transition subset",
+      "model_generation_seconds": 0.000244,
+      "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+      "rtl_parse_seconds": 0.011989,
+      "solver_results": [
+        {
+          "backend": "z3",
+          "diagnostic_code": null,
+          "elapsed_seconds": 0.094,
+          "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "status": "UNSAT",
+          "version": "Z3 version 4.15.5 - 64 bit"
+        },
+        {
+          "backend": "cvc5",
+          "diagnostic_code": null,
+          "elapsed_seconds": 0.109,
+          "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "status": "UNSAT",
+          "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+        },
+        {
+          "backend": "bitwuzla",
+          "elapsed_seconds": 0.127195,
+          "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "status": "UNSAT",
+          "version": "0.9.1",
+          "version_probe_seconds": 0.141255
+        }
+      ],
+      "symbiyosys_runs": [
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.594,
+          "model_fingerprint": "afad93accde0f5127ed96faabe6d95f56ba917c3ebd508b462fecee43c37651d",
+          "native_status": "PASS",
+          "outcome": "BOUNDED_NO_COUNTEREXAMPLE",
+          "solver": {
+            "id": "z3",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        },
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.688,
+          "model_fingerprint": "afad93accde0f5127ed96faabe6d95f56ba917c3ebd508b462fecee43c37651d",
+          "native_status": "PASS",
+          "outcome": "BOUNDED_NO_COUNTEREXAMPLE",
+          "solver": {
+            "id": "cvc5",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        }
+      ],
+      "width_bits": 1
+    },
+    "status": "COMPLETED"
+  },
+  "campaign": "formal-hardware-assurance-2026-12-11",
+  "differential_validation": [
+    {
+      "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+      "bound_transitions": 4,
+      "comparison": "AGREEMENT",
+      "conflicts_preserved": false,
+      "fixture": "debug-auth-safe",
+      "model_fingerprint": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+      "mutation": "safe",
+      "property_id": "FUSE-PROP-RTL-DEBUG-AUTH@1",
+      "solver_results": [
+        {
+          "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+          "backend": "z3",
+          "bound_transitions": 4,
+          "diagnostic_code": null,
+          "model_fingerprint": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "same_assumptions": true,
+          "same_problem_fingerprint": true,
+          "status": "UNSAT",
+          "version": "Z3 version 4.15.5 - 64 bit"
+        },
+        {
+          "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+          "backend": "cvc5",
+          "bound_transitions": 4,
+          "diagnostic_code": null,
+          "model_fingerprint": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "same_assumptions": true,
+          "same_problem_fingerprint": true,
+          "status": "UNSAT",
+          "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+        },
+        {
+          "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+          "backend": "bitwuzla",
+          "bound_transitions": 4,
+          "elapsed_seconds": 0.140185,
+          "model_fingerprint": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+          "same_assumptions": true,
+          "same_problem_fingerprint": true,
+          "status": "UNSAT",
+          "version": "0.9.1",
+          "version_probe_seconds": 0.103264
+        }
+      ]
+    },
+    {
+      "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+      "bound_transitions": 4,
+      "comparison": "AGREEMENT",
+      "conflicts_preserved": false,
+      "fixture": "debug-auth-guard-removed",
+      "model_fingerprint": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+      "mutation": "mutated",
+      "property_id": "FUSE-PROP-RTL-DEBUG-AUTH@1",
+      "solver_results": [
+        {
+          "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+          "backend": "z3",
+          "bound_transitions": 4,
+          "diagnostic_code": null,
+          "model_fingerprint": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+          "problem_sha256": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+          "same_assumptions": true,
+          "same_problem_fingerprint": true,
+          "status": "SAT",
+          "version": "Z3 version 4.15.5 - 64 bit"
+        },
+        {
+          "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+          "backend": "cvc5",
+          "bound_transitions": 4,
+          "diagnostic_code": null,
+          "model_fingerprint": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+          "problem_sha256": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+          "same_assumptions": true,
+          "same_problem_fingerprint": true,
+          "status": "SAT",
+          "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+        },
+        {
+          "assumptions_sha256": "cdbf29baa159b4f19e46636f097d612cb0bddd2de1c928c2d5f30b1c0f400d5a",
+          "backend": "bitwuzla",
+          "bound_transitions": 4,
+          "elapsed_seconds": 0.078188,
+          "model_fingerprint": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+          "problem_sha256": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+          "same_assumptions": true,
+          "same_problem_fingerprint": true,
+          "status": "SAT",
+          "version": "0.9.1",
+          "version_probe_seconds": 0.07722
+        }
+      ]
+    }
+  ],
+  "formal_fixtures": [
+    {
+      "comparison": "AGREEMENT_BOUNDED_NO_COUNTEREXAMPLE",
+      "custom_smt": {
+        "assumptions": [
+          "Only declared one-bit input ports vary at each modeled state.",
+          "The target starts at its recognized reset-assigned value.",
+          "The recognized reset input is active at state zero.",
+          "The initial state uses its state-zero guard; each successor uses its sampled transition guard.",
+          "Only the documented one-bit synchronous subset is represented."
+        ],
+        "diagnostic_code": null,
+        "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+        "solver_runs": [
+          {
+            "backend": "z3",
+            "diagnostic_code": null,
+            "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+            "status": "UNSAT",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          {
+            "backend": "cvc5",
+            "diagnostic_code": null,
+            "problem_sha256": "2912a661b313fae484472c0921e4fb9387eb61a38fe3acfa754a56e20f6e51ac",
+            "status": "UNSAT",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          }
+        ],
+        "status": "UNSAT"
+      },
+      "exit_code": 0,
+      "expectation_match": true,
+      "expected_comparison": "AGREEMENT_BOUNDED_NO_COUNTEREXAMPLE",
+      "expected_custom_status": "UNSAT",
+      "id": "debug-auth-safe",
+      "path": "tests/fixtures/formal/guard_clearing.sv",
+      "source_sha256": "8cbf6927476fc4014bcd9b20441689fe10ca50cab9e6a7594ab0b35bac221251",
+      "status": "AGREEMENT",
+      "symbiyosys": [
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.594,
+          "model_fingerprint": "afad93accde0f5127ed96faabe6d95f56ba917c3ebd508b462fecee43c37651d",
+          "native_status": "PASS",
+          "outcome": "BOUNDED_NO_COUNTEREXAMPLE",
+          "solver": {
+            "id": "z3",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        },
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.688,
+          "model_fingerprint": "afad93accde0f5127ed96faabe6d95f56ba917c3ebd508b462fecee43c37651d",
+          "native_status": "PASS",
+          "outcome": "BOUNDED_NO_COUNTEREXAMPLE",
+          "solver": {
+            "id": "cvc5",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        }
+      ]
+    },
+    {
+      "comparison": "AGREEMENT_COUNTEREXAMPLE",
+      "custom_smt": {
+        "assumptions": [
+          "Only declared one-bit input ports vary at each modeled state.",
+          "The target starts at its recognized reset-assigned value.",
+          "The recognized reset input is active at state zero.",
+          "The initial state uses its state-zero guard; each successor uses its sampled transition guard.",
+          "Only the documented one-bit synchronous subset is represented."
+        ],
+        "diagnostic_code": null,
+        "problem_sha256": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+        "solver_runs": [
+          {
+            "backend": "z3",
+            "diagnostic_code": null,
+            "problem_sha256": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+            "status": "SAT",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          {
+            "backend": "cvc5",
+            "diagnostic_code": null,
+            "problem_sha256": "7fe36bee48dcb574e6910dc82d90824a241baac30a3829388f270a2671ea9155",
+            "status": "SAT",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          }
+        ],
+        "status": "SAT"
+      },
+      "exit_code": 0,
+      "expectation_match": true,
+      "expected_comparison": "AGREEMENT_COUNTEREXAMPLE",
+      "expected_custom_status": "SAT",
+      "id": "debug-auth-guard-removed",
+      "path": "tests/fixtures/formal_hardware/debug_control_unguarded.sv",
+      "source_sha256": "97f1605df1ae2f95a46b311416697422cee4e5840c5914d7302a24025222cd48",
+      "status": "AGREEMENT",
+      "symbiyosys": [
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.563,
+          "model_fingerprint": "4bce2f0382caab7fc7985f345398768d655cc47b1902536aaefd1cc4f6ca2ed0",
+          "native_status": "FAIL",
+          "outcome": "COUNTEREXAMPLE_FOUND",
+          "solver": {
+            "id": "z3",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        },
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.672,
+          "model_fingerprint": "4bce2f0382caab7fc7985f345398768d655cc47b1902536aaefd1cc4f6ca2ed0",
+          "native_status": "FAIL",
+          "outcome": "COUNTEREXAMPLE_FOUND",
+          "solver": {
+            "id": "cvc5",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        }
+      ]
+    },
+    {
+      "comparison": "AGREEMENT_COUNTEREXAMPLE",
+      "custom_smt": {
+        "assumptions": [
+          "Only declared one-bit input ports vary at each modeled state.",
+          "The target starts at its recognized reset-assigned value.",
+          "The recognized reset input is active at state zero.",
+          "The initial state uses its state-zero guard; each successor uses its sampled transition guard.",
+          "Only the documented one-bit synchronous subset is represented."
+        ],
+        "diagnostic_code": null,
+        "problem_sha256": "ec4d6e069fe8cbd3a1af5c7074cbff454e5ae59336562240e138dafb412d84fd",
+        "solver_runs": [
+          {
+            "backend": "z3",
+            "diagnostic_code": null,
+            "problem_sha256": "ec4d6e069fe8cbd3a1af5c7074cbff454e5ae59336562240e138dafb412d84fd",
+            "status": "SAT",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          {
+            "backend": "cvc5",
+            "diagnostic_code": null,
+            "problem_sha256": "ec4d6e069fe8cbd3a1af5c7074cbff454e5ae59336562240e138dafb412d84fd",
+            "status": "SAT",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          }
+        ],
+        "status": "SAT"
+      },
+      "exit_code": 0,
+      "expectation_match": true,
+      "expected_comparison": "AGREEMENT_COUNTEREXAMPLE",
+      "expected_custom_status": "SAT",
+      "id": "debug-auth-latched",
+      "path": "tests/fixtures/formal/guard_latched.sv",
+      "source_sha256": "d1378cf26946d003906f0244ab14dc72d9c7d1ec2c08bd74b07ffc548c043a6d",
+      "status": "AGREEMENT",
+      "symbiyosys": [
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.563,
+          "model_fingerprint": "2898cc3b94b563be6f1d247769d46cec8ce5303bbcd328a8345da2d78faaef46",
+          "native_status": "FAIL",
+          "outcome": "COUNTEREXAMPLE_FOUND",
+          "solver": {
+            "id": "z3",
+            "version": "Z3 version 4.15.5 - 64 bit"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        },
+        {
+          "backend": "symbiyosys",
+          "backend_version": "SBY v0.71-7-gb21f778",
+          "bound": 4,
+          "diagnostic_code": null,
+          "elapsed_seconds": 1.578,
+          "model_fingerprint": "2898cc3b94b563be6f1d247769d46cec8ce5303bbcd328a8345da2d78faaef46",
+          "native_status": "FAIL",
+          "outcome": "COUNTEREXAMPLE_FOUND",
+          "solver": {
+            "id": "cvc5",
+            "version": "This is cvc5 version 1.0.1-dev.2.77d0bec48 [git 77d0bec48 on branch main with local modifications]"
+          },
+          "yosys_version": "Yosys 0.71+220 (git sha1 0717fcbab, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)"
+        }
+      ]
+    },
+    {
+      "comparison": "INCONCLUSIVE",
+      "custom_smt": {
+        "assumptions": [
+          "Only declared one-bit input ports vary at each modeled state.",
+          "The target starts at its recognized reset-assigned value.",
+          "The recognized reset input is active at state zero.",
+          "The initial state uses its state-zero guard; each successor uses its sampled transition guard.",
+          "Only the documented one-bit synchronous subset is represented."
+        ],
+        "diagnostic_code": "rtl-unsupported",
+        "problem_sha256": null,
+        "solver_runs": [],
+        "status": "UNSUPPORTED"
+      },
+      "exit_code": 2,
+      "expectation_match": true,
+      "expected_comparison": "INCONCLUSIVE",
+      "expected_custom_status": "UNSUPPORTED",
+      "id": "debug-auth-missing-reset",
+      "path": "tests/fixtures/formal_hardware/debug_control_no_reset.sv",
+      "source_sha256": "b296ad3a68e920978a59628fa62741c6ced7fb9cfa701adf10552130aea07dee",
+      "status": "INCONCLUSIVE",
+      "symbiyosys": []
+    },
+    {
+      "comparison": "INCONCLUSIVE",
+      "custom_smt": {
+        "assumptions": [
+          "Only declared one-bit input ports vary at each modeled state.",
+          "The target starts at its recognized reset-assigned value.",
+          "The recognized reset input is active at state zero.",
+          "The initial state uses its state-zero guard; each successor uses its sampled transition guard.",
+          "Only the documented one-bit synchronous subset is represented."
+        ],
+        "diagnostic_code": "rtl-unsupported",
+        "problem_sha256": null,
+        "solver_runs": [],
+        "status": "UNSUPPORTED"
+      },
+      "exit_code": 2,
+      "expectation_match": true,
+      "expected_comparison": "INCONCLUSIVE",
+      "expected_custom_status": "UNSUPPORTED",
+      "id": "debug-auth-missing-clock",
+      "path": "tests/fixtures/formal_hardware/debug_control_no_clock.sv",
+      "source_sha256": "43a3fee998aef640e8f45b69b02ceb2dd7fe9ec5a915f3f1ddf6e4929c0850b1",
+      "status": "INCONCLUSIVE",
+      "symbiyosys": []
+    }
+  ],
+  "offline_mode": true,
+  "parser_initialization": {
+    "per_file_timeout_seconds": 30,
+    "timeout_scope": "corpus evaluator only; regular parser calls retain the 8-second default",
+    "warmed_before_corpus_rows": true,
+    "warmup_source": "FUSE-owned empty module; no external source",
+    "warmup_timeout_seconds": 8
+  },
+  "pinned_corpus": [
+    {
+      "assertion_inventory": {
+        "assert_keywords": 0,
+        "assert_macros": 0,
+        "assume_keywords": 0,
+        "assume_macros": 0,
+        "cover_keywords": 0,
+        "cover_macros": 0,
+        "method": "lexical keyword and macro counts after comment/string removal"
+      },
+      "category": "small-verilog-design",
+      "formal_validation": {
+        "reason": "A successful parse does not imply a bound or security property was proven.",
+        "status": "NOT_RUN"
+      },
+      "git_blob_sha1": "2a1c67d97d35133b768a4fbc8a749349b89bbcbd",
+      "id": "fusesoc-blinky",
+      "license_sha256": "8a0095b9954467b54be0c81611242582c3a351815cb3b0a4655b90a4d81963e0",
+      "license_snapshot": "licenses\\fusesoc-blinky-LICENSE.txt",
+      "license_spdx": "MIT",
+      "parse": {
+        "diagnostics": [],
+        "directive_count": 0,
+        "parser": "antlr-systemverilog-4.13.2",
+        "status": "full",
+        "unit_count": 1,
+        "unit_names": [
+          "blinky"
+        ]
+      },
+      "parse_seconds": 6.356502,
+      "repository": "fusesoc/blinky",
+      "revision": "496eae5e447151c1ca720f995d292e2e99349b22",
+      "scope": "parser-only; no security property is inferred",
+      "snapshot": "external/blinky.v",
+      "source_bytes": 283,
+      "source_path": "blinky.v",
+      "source_sha256": "32d90c69a9565747fe85c0f9a9698a47f6a35cada317a0619b36549b0c719daf"
+    },
+    {
+      "assertion_inventory": {
+        "assert_keywords": 0,
+        "assert_macros": 16,
+        "assume_keywords": 0,
+        "assume_macros": 0,
+        "cover_keywords": 0,
+        "cover_macros": 5,
+        "method": "lexical keyword and macro counts after comment/string removal"
+      },
+      "category": "risc-v-core",
+      "formal_validation": {
+        "reason": "A successful parse does not imply a bound or security property was proven.",
+        "status": "NOT_RUN"
+      },
+      "git_blob_sha1": "a8021c68b5ce6aeaca11843225076ff291385822",
+      "id": "ibex-core",
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "license_snapshot": "licenses\\ibex-LICENSE.txt",
+      "license_spdx": "Apache-2.0",
+      "parse": {
+        "diagnostics": [
+          {
+            "message": "preprocessor directives and conditional source are not expanded",
+            "reason": "unsupported-syntax"
+          }
+        ],
+        "directive_count": 128,
+        "parser": "antlr-systemverilog-4.13.2",
+        "status": "partial",
+        "unit_count": 1,
+        "unit_names": [
+          "ibex_core"
+        ]
+      },
+      "parse_seconds": 17.484616,
+      "repository": "lowRISC/ibex",
+      "revision": "58bb9a30d47324e51f1cb228f87a19273088ee7d",
+      "scope": "parser and assertion inventory only",
+      "snapshot": "external/ibex_core.sv",
+      "source_bytes": 111308,
+      "source_path": "rtl/ibex_core.sv",
+      "source_sha256": "d64156ec45384e6a56d938610ea8ccefe031c74df93cf55f3392a4c11e3bf9a0"
+    },
+    {
+      "assertion_inventory": {
+        "assert_keywords": 0,
+        "assert_macros": 0,
+        "assume_keywords": 0,
+        "assume_macros": 0,
+        "cover_keywords": 0,
+        "cover_macros": 0,
+        "method": "lexical keyword and macro counts after comment/string removal"
+      },
+      "category": "crypto-block",
+      "formal_validation": {
+        "reason": "A successful parse does not imply a bound or security property was proven.",
+        "status": "NOT_RUN"
+      },
+      "git_blob_sha1": "0fb912c10870c0aa6542efbd2d81167d69d13520",
+      "id": "secworks-aes-core",
+      "license_sha256": "81899e14798bc6a06e02f48959e1825b9e631f0415bccf5b74e589dabd7c7f80",
+      "license_snapshot": "licenses\\secworks-aes-LICENSE.txt",
+      "license_spdx": "BSD-2-Clause",
+      "parse": {
+        "diagnostics": [
+          {
+            "message": "preprocessor directives and conditional source are not expanded",
+            "reason": "unsupported-syntax"
+          }
+        ],
+        "directive_count": 2,
+        "parser": "antlr-systemverilog-4.13.2",
+        "status": "partial",
+        "unit_count": 1,
+        "unit_names": [
+          "aes_core"
+        ]
+      },
+      "parse_seconds": 4.386618,
+      "repository": "secworks/aes",
+      "revision": "422caf0c7099b00fff748d903e5494812d4a1dde",
+      "scope": "parser and assertion inventory only",
+      "snapshot": "external/aes_core.v",
+      "source_bytes": 10630,
+      "source_path": "src/rtl/aes_core.v",
+      "source_sha256": "3ae164050d8b6b4ce57d48ee46dc214f1bae79689865fd437d2c31340a6e93cf"
+    },
+    {
+      "assertion_inventory": {
+        "assert_keywords": 0,
+        "assert_macros": 0,
+        "assume_keywords": 0,
+        "assume_macros": 0,
+        "cover_keywords": 0,
+        "cover_macros": 0,
+        "method": "lexical keyword and macro counts after comment/string removal"
+      },
+      "category": "fpga-peripheral",
+      "formal_validation": {
+        "reason": "A successful parse does not imply a bound or security property was proven.",
+        "status": "NOT_RUN"
+      },
+      "git_blob_sha1": "9c69b48e235a98a32c5157b27584db4d65811127",
+      "id": "verilog-i2c-master",
+      "license_sha256": "9a3d2d9df500459598f939d20f659191c73881eb8d88fd24d0f81a12438320ea",
+      "license_snapshot": "licenses\\verilog-i2c-COPYING.txt",
+      "license_spdx": "MIT",
+      "parse": {
+        "diagnostics": [
+          {
+            "message": "preprocessor directives and conditional source are not expanded",
+            "reason": "unsupported-syntax"
+          }
+        ],
+        "directive_count": 6,
+        "parser": "antlr-systemverilog-4.13.2",
+        "status": "partial",
+        "unit_count": 1,
+        "unit_names": [
+          "i2c_master"
+        ]
+      },
+      "parse_seconds": 7.184692,
+      "repository": "alexforencich/verilog-i2c",
+      "revision": "a65be4045e898a52e791c6ee71f8f79a7cd2e129",
+      "scope": "parser and assertion inventory only",
+      "snapshot": "external/i2c_master.v",
+      "source_bytes": 30518,
+      "source_path": "rtl/i2c_master.v",
+      "source_sha256": "9c4e05759f356e9ddd91af6981a1fcc10466cad0af6e5afb6553787fe9ea0328"
+    },
+    {
+      "assertion_inventory": {
+        "assert_keywords": 0,
+        "assert_macros": 23,
+        "assume_keywords": 0,
+        "assume_macros": 0,
+        "cover_keywords": 0,
+        "cover_macros": 0,
+        "method": "lexical keyword and macro counts after comment/string removal"
+      },
+      "category": "security-controller",
+      "formal_validation": {
+        "reason": "A successful parse does not imply a bound or security property was proven.",
+        "status": "NOT_RUN"
+      },
+      "git_blob_sha1": "3c27b78f3bf94b644b2d070ac2b72fbc13bd176c",
+      "id": "opentitan-alert-handler",
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "license_snapshot": "licenses\\opentitan-LICENSE.txt",
+      "license_spdx": "Apache-2.0",
+      "parse": {
+        "diagnostics": [
+          {
+            "message": "preprocessor directives and conditional source are not expanded",
+            "reason": "unsupported-syntax"
+          }
+        ],
+        "directive_count": 25,
+        "parser": "antlr-systemverilog-4.13.2",
+        "status": "partial",
+        "unit_count": 1,
+        "unit_names": [
+          "alert_handler"
+        ]
+      },
+      "parse_seconds": 10.736251,
+      "repository": "lowRISC/opentitan",
+      "revision": "2336a558b077a7a4ca0b6823bbbeeb41c02c57e7",
+      "scope": "parser and assertion inventory only",
+      "snapshot": "external/opentitan_alert_handler.sv",
+      "source_bytes": 12800,
+      "source_path": "hw/top_earlgrey/ip_autogen/alert_handler/rtl/alert_handler.sv",
+      "source_sha256": "4e59d692605d308d9d98df25a38bcdf5748cbec30782e6261ac98ae49d5911f6"
+    }
+  ],
+  "schema_version": 1,
+  "stable_digest": "d8970c94980c488e40c68f290dbe9e6ef95474c88a45a7e193a17ea12b69b978",
+  "stable_digest_excludes": [
+    "elapsed_seconds",
+    "finished_at",
+    "model_generation_seconds",
+    "parse_seconds",
+    "rtl_parse_seconds",
+    "runtime_ms",
+    "runtime_seconds",
+    "started_at",
+    "version_probe_seconds"
+  ],
+  "summary": {
+    "assert_keyword_occurrences": 0,
+    "assert_macro_occurrences": 39,
+    "assume_keyword_occurrences": 0,
+    "assume_macro_occurrences": 0,
+    "cover_keyword_occurrences": 0,
+    "cover_macro_occurrences": 5,
+    "expectation_failures": [],
+    "external_formal_claims": 0,
+    "formal_fixture_runs": 5,
+    "parser_full": 1,
+    "parser_other": 0,
+    "parser_partial": 4,
+    "pinned_rows": 5
+  },
+  "toolchain_root_configured": true
+}
