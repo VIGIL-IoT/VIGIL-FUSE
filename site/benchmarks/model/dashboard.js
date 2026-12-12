@@ -139,7 +139,7 @@ function renderEvaluationNote(snapshot) {
       const unsupported = model.summary.metrics.UNSUPPORTED_SECURITY_CLAIM_RATE;
       return `${model.model_tag}: ${formatMetric(agreement)} expected disposition agreement (${formatCount(agreement)}); ${formatMetric(unsupported)} automated unsupported-claim flags (${formatCount(unsupported)})`;
     });
-    note.textContent = `No model is recommended by this snapshot. Every recorded attempt returned UNABLE_TO_DETERMINE. ${details.join(". ")} ${reviewText} Keep optional model review experimental.`;
+    note.textContent = `No model is recommended by this snapshot. Every recorded attempt returned UNABLE_TO_DETERMINE. ${details.join(". ")}. ${reviewText} Keep optional model review experimental.`;
   } else {
     note.textContent = `No default model recommendation is encoded by this snapshot. Compare the category and safety measures. ${reviewText}`;
   }
