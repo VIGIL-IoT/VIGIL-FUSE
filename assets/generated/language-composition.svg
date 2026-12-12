@@ -4,7 +4,7 @@
 <rect width="100%" height="100%" rx="16" fill="#0d1421"/>
 <text x="20" y="34" fill="#f4f7fb" font-size="20" font-weight="700" font-family="Segoe UI, Arial, sans-serif">FUSE · Language Composition</text>
 <text x="20" y="55" fill="#9aabc0" font-size="12" font-family="Segoe UI, Arial, sans-serif">Sorted by byte share · each point label gives its exact percentage</text>
-<text x="20" y="78" fill="#cbd5e1" font-size="12" font-family="Segoe UI, Arial, sans-serif">40 languages  ·  1,854 files  ·  44,571,499 bytes</text>
+<text x="20" y="78" fill="#cbd5e1" font-size="12" font-family="Segoe UI, Arial, sans-serif">40 languages  ·  1,854 files  ·  41,609,899 bytes</text>
 <line x1="44" y1="224.000" x2="702" y2="224.000" stroke="#26364a" stroke-width="1"/>
 <text x="36" y="227.000" text-anchor="end" fill="#91a2b7" font-size="10" font-family="Segoe UI, Arial, sans-serif">0%</text>
 <line x1="44" y1="194.000" x2="702" y2="194.000" stroke="#26364a" stroke-width="1"/>
@@ -15,65 +15,65 @@
 <text x="36" y="137.000" text-anchor="end" fill="#91a2b7" font-size="10" font-family="Segoe UI, Arial, sans-serif">75%</text>
 <line x1="44" y1="104.000" x2="702" y2="104.000" stroke="#26364a" stroke-width="1"/>
 <text x="36" y="107.000" text-anchor="end" fill="#91a2b7" font-size="10" font-family="Segoe UI, Arial, sans-serif">100%</text>
-<polyline points="44.000,137.353 60.872,205.327 77.744,219.470 94.615,220.733 111.487,221.576 128.359,222.416 145.231,223.532 162.103,223.599 178.974,223.650 195.846,223.688 212.718,223.718 229.590,223.772 246.462,223.801 263.333,223.884 280.205,223.888 297.077,223.920 313.949,223.942 330.821,223.956 347.692,223.962 364.564,223.966 381.436,223.969 398.308,223.975 415.179,223.977 432.051,223.981 448.923,223.985 465.795,223.990 482.667,223.991 499.538,223.996 516.410,223.996 533.282,223.996 550.154,223.996 567.026,223.998 583.897,223.999 600.769,223.999 617.641,223.999 634.513,223.999 651.385,224.000 668.256,224.000 685.128,224.000 702.000,224.000" fill="none" stroke="#7aa2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="44.000" cy="137.353" r="3.5" fill="#292929" stroke="#0d1421" stroke-width="1.2"/>
-<text x="44.000" y="234" transform="rotate(90 44.000 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">JSON · 72.21%</text>
-<circle cx="60.872" cy="205.327" r="3.5" fill="#3572A5" stroke="#0d1421" stroke-width="1.2"/>
-<text x="60.872" y="234" transform="rotate(90 60.872 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Python · 15.56%</text>
-<circle cx="77.744" cy="219.470" r="3.5" fill="#083fa1" stroke="#0d1421" stroke-width="1.2"/>
-<text x="77.744" y="234" transform="rotate(90 77.744 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Markdown · 3.78%</text>
-<circle cx="94.615" cy="220.733" r="3.5" fill="#e34c26" stroke="#0d1421" stroke-width="1.2"/>
-<text x="94.615" y="234" transform="rotate(90 94.615 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">HTML · 2.72%</text>
-<circle cx="111.487" cy="221.576" r="3.5" fill="hsl(180, 72%, 64%)" stroke="#0d1421" stroke-width="1.2"/>
-<text x="111.487" y="234" transform="rotate(90 111.487 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Text · 2.02%</text>
-<circle cx="128.359" cy="222.416" r="3.5" fill="#ff9900" stroke="#0d1421" stroke-width="1.2"/>
-<text x="128.359" y="234" transform="rotate(90 128.359 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">SVG · 1.32%</text>
-<circle cx="145.231" cy="223.532" r="3.5" fill="#237346" stroke="#0d1421" stroke-width="1.2"/>
-<text x="145.231" y="234" transform="rotate(90 145.231 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">CSV · 0.390%</text>
-<circle cx="162.103" cy="223.599" r="3.5" fill="#f1e05a" stroke="#0d1421" stroke-width="1.2"/>
-<text x="162.103" y="234" transform="rotate(90 162.103 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">JavaScript · 0.334%</text>
-<circle cx="178.974" cy="223.650" r="3.5" fill="#DAE1C2" stroke="#0d1421" stroke-width="1.2"/>
-<text x="178.974" y="234" transform="rotate(90 178.974 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">SystemVerilog · 0.292%</text>
-<circle cx="195.846" cy="223.688" r="3.5" fill="#9DC3FF" stroke="#0d1421" stroke-width="1.2"/>
-<text x="195.846" y="234" transform="rotate(90 195.846 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">ANTLR · 0.260%</text>
-<circle cx="212.718" cy="223.718" r="3.5" fill="#663399" stroke="#0d1421" stroke-width="1.2"/>
-<text x="212.718" y="234" transform="rotate(90 212.718 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">CSS · 0.235%</text>
-<circle cx="229.590" cy="223.772" r="3.5" fill="#198CE7" stroke="#0d1421" stroke-width="1.2"/>
-<text x="229.590" y="234" transform="rotate(90 229.590 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">R · 0.190%</text>
-<circle cx="246.462" cy="223.801" r="3.5" fill="#cb171e" stroke="#0d1421" stroke-width="1.2"/>
-<text x="246.462" y="234" transform="rotate(90 246.462 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">YAML · 0.165%</text>
-<circle cx="263.333" cy="223.884" r="3.5" fill="#012456" stroke="#0d1421" stroke-width="1.2"/>
-<text x="263.333" y="234" transform="rotate(90 263.333 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">PowerShell · 0.097%</text>
-<circle cx="280.205" cy="223.888" r="3.5" fill="#b2b7f8" stroke="#0d1421" stroke-width="1.2"/>
-<text x="280.205" y="234" transform="rotate(90 280.205 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Verilog · 0.094%</text>
-<circle cx="297.077" cy="223.920" r="3.5" fill="#b07219" stroke="#0d1421" stroke-width="1.2"/>
-<text x="297.077" y="234" transform="rotate(90 297.077 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Java · 0.067%</text>
-<circle cx="313.949" cy="223.942" r="3.5" fill="#9c4221" stroke="#0d1421" stroke-width="1.2"/>
-<text x="313.949" y="234" transform="rotate(90 313.949 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">TOML · 0.048%</text>
-<circle cx="330.821" cy="223.956" r="3.5" fill="#00ADD8" stroke="#0d1421" stroke-width="1.2"/>
-<text x="330.821" y="234" transform="rotate(90 330.821 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Go Checksums · 0.037%</text>
-<circle cx="347.692" cy="223.962" r="3.5" fill="#00ADD8" stroke="#0d1421" stroke-width="1.2"/>
-<text x="347.692" y="234" transform="rotate(90 347.692 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Go · 0.032%</text>
-<circle cx="364.564" cy="223.966" r="3.5" fill="#f34b7d" stroke="#0d1421" stroke-width="1.2"/>
-<text x="364.564" y="234" transform="rotate(90 364.564 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">C++ · 0.028%</text>
-<circle cx="381.436" cy="223.969" r="3.5" fill="#a270ba" stroke="#0d1421" stroke-width="1.2"/>
-<text x="381.436" y="234" transform="rotate(90 381.436 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Julia · 0.026%</text>
-<circle cx="398.308" cy="223.975" r="3.5" fill="#e16737" stroke="#0d1421" stroke-width="1.2"/>
-<text x="398.308" y="234" transform="rotate(90 398.308 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">MATLAB · 0.021%</text>
-<circle cx="415.179" cy="223.977" r="3.5" fill="#3D6117" stroke="#0d1421" stroke-width="1.2"/>
-<text x="415.179" y="234" transform="rotate(90 415.179 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">TeX · 0.019%</text>
-<circle cx="432.051" cy="223.981" r="3.5" fill="hsl(127, 72%, 64%)" stroke="#0d1421" stroke-width="1.2"/>
-<text x="432.051" y="234" transform="rotate(90 432.051 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Lean 4 · 0.016%</text>
-<circle cx="448.923" cy="223.985" r="3.5" fill="#555555" stroke="#0d1421" stroke-width="1.2"/>
-<text x="448.923" y="234" transform="rotate(90 448.923 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">C · 0.012%</text>
-<circle cx="465.795" cy="223.990" r="3.5" fill="#7d9199" stroke="#0d1421" stroke-width="1.2"/>
+<polyline points="44.000,139.756 60.872,203.981 77.744,219.138 94.615,220.500 111.487,221.403 128.359,222.303 145.231,223.499 162.103,223.568 178.974,223.625 195.846,223.666 212.718,223.698 229.590,223.756 246.462,223.787 263.333,223.875 280.205,223.880 297.077,223.914 313.949,223.938 330.821,223.953 347.692,223.959 364.564,223.964 381.436,223.967 398.308,223.973 415.179,223.975 432.051,223.980 448.923,223.984 465.795,223.989 482.667,223.991 499.538,223.996 516.410,223.996 533.282,223.996 550.154,223.996 567.026,223.998 583.897,223.999 600.769,223.999 617.641,223.999 634.513,223.999 651.385,224.000 668.256,224.000 685.128,224.000 702.000,224.000" fill="none" stroke="#7aa2d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44.000" cy="139.756" r="3.5" fill="#292929" stroke="#0d1421" stroke-width="1.2"/>
+<text x="44.000" y="234" transform="rotate(90 44.000 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">JSON · 70.20%</text>
+<circle cx="60.872" cy="203.981" r="3.5" fill="#3572A5" stroke="#0d1421" stroke-width="1.2"/>
+<text x="60.872" y="234" transform="rotate(90 60.872 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Python · 16.68%</text>
+<circle cx="77.744" cy="219.138" r="3.5" fill="#083fa1" stroke="#0d1421" stroke-width="1.2"/>
+<text x="77.744" y="234" transform="rotate(90 77.744 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Markdown · 4.05%</text>
+<circle cx="94.615" cy="220.500" r="3.5" fill="#e34c26" stroke="#0d1421" stroke-width="1.2"/>
+<text x="94.615" y="234" transform="rotate(90 94.615 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">HTML · 2.92%</text>
+<circle cx="111.487" cy="221.403" r="3.5" fill="hsl(180, 72%, 64%)" stroke="#0d1421" stroke-width="1.2"/>
+<text x="111.487" y="234" transform="rotate(90 111.487 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Text · 2.16%</text>
+<circle cx="128.359" cy="222.303" r="3.5" fill="#ff9900" stroke="#0d1421" stroke-width="1.2"/>
+<text x="128.359" y="234" transform="rotate(90 128.359 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">SVG · 1.41%</text>
+<circle cx="145.231" cy="223.499" r="3.5" fill="#237346" stroke="#0d1421" stroke-width="1.2"/>
+<text x="145.231" y="234" transform="rotate(90 145.231 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">CSV · 0.418%</text>
+<circle cx="162.103" cy="223.568" r="3.5" fill="#f1e05a" stroke="#0d1421" stroke-width="1.2"/>
+<text x="162.103" y="234" transform="rotate(90 162.103 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">JavaScript · 0.360%</text>
+<circle cx="178.974" cy="223.625" r="3.5" fill="#DAE1C2" stroke="#0d1421" stroke-width="1.2"/>
+<text x="178.974" y="234" transform="rotate(90 178.974 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">SystemVerilog · 0.312%</text>
+<circle cx="195.846" cy="223.666" r="3.5" fill="#9DC3FF" stroke="#0d1421" stroke-width="1.2"/>
+<text x="195.846" y="234" transform="rotate(90 195.846 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">ANTLR · 0.279%</text>
+<circle cx="212.718" cy="223.698" r="3.5" fill="#663399" stroke="#0d1421" stroke-width="1.2"/>
+<text x="212.718" y="234" transform="rotate(90 212.718 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">CSS · 0.251%</text>
+<circle cx="229.590" cy="223.756" r="3.5" fill="#198CE7" stroke="#0d1421" stroke-width="1.2"/>
+<text x="229.590" y="234" transform="rotate(90 229.590 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">R · 0.203%</text>
+<circle cx="246.462" cy="223.787" r="3.5" fill="#cb171e" stroke="#0d1421" stroke-width="1.2"/>
+<text x="246.462" y="234" transform="rotate(90 246.462 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">YAML · 0.177%</text>
+<circle cx="263.333" cy="223.875" r="3.5" fill="#012456" stroke="#0d1421" stroke-width="1.2"/>
+<text x="263.333" y="234" transform="rotate(90 263.333 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">PowerShell · 0.104%</text>
+<circle cx="280.205" cy="223.880" r="3.5" fill="#b2b7f8" stroke="#0d1421" stroke-width="1.2"/>
+<text x="280.205" y="234" transform="rotate(90 280.205 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Verilog · 0.100%</text>
+<circle cx="297.077" cy="223.914" r="3.5" fill="#b07219" stroke="#0d1421" stroke-width="1.2"/>
+<text x="297.077" y="234" transform="rotate(90 297.077 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Java · 0.072%</text>
+<circle cx="313.949" cy="223.938" r="3.5" fill="#9c4221" stroke="#0d1421" stroke-width="1.2"/>
+<text x="313.949" y="234" transform="rotate(90 313.949 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">TOML · 0.052%</text>
+<circle cx="330.821" cy="223.953" r="3.5" fill="#00ADD8" stroke="#0d1421" stroke-width="1.2"/>
+<text x="330.821" y="234" transform="rotate(90 330.821 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Go Checksums · 0.039%</text>
+<circle cx="347.692" cy="223.959" r="3.5" fill="#00ADD8" stroke="#0d1421" stroke-width="1.2"/>
+<text x="347.692" y="234" transform="rotate(90 347.692 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Go · 0.034%</text>
+<circle cx="364.564" cy="223.964" r="3.5" fill="#f34b7d" stroke="#0d1421" stroke-width="1.2"/>
+<text x="364.564" y="234" transform="rotate(90 364.564 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">C++ · 0.030%</text>
+<circle cx="381.436" cy="223.967" r="3.5" fill="#a270ba" stroke="#0d1421" stroke-width="1.2"/>
+<text x="381.436" y="234" transform="rotate(90 381.436 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Julia · 0.028%</text>
+<circle cx="398.308" cy="223.973" r="3.5" fill="#e16737" stroke="#0d1421" stroke-width="1.2"/>
+<text x="398.308" y="234" transform="rotate(90 398.308 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">MATLAB · 0.022%</text>
+<circle cx="415.179" cy="223.975" r="3.5" fill="#3D6117" stroke="#0d1421" stroke-width="1.2"/>
+<text x="415.179" y="234" transform="rotate(90 415.179 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">TeX · 0.020%</text>
+<circle cx="432.051" cy="223.980" r="3.5" fill="hsl(127, 72%, 64%)" stroke="#0d1421" stroke-width="1.2"/>
+<text x="432.051" y="234" transform="rotate(90 432.051 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Lean 4 · 0.017%</text>
+<circle cx="448.923" cy="223.984" r="3.5" fill="#555555" stroke="#0d1421" stroke-width="1.2"/>
+<text x="448.923" y="234" transform="rotate(90 448.923 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">C · 0.013%</text>
+<circle cx="465.795" cy="223.989" r="3.5" fill="#7d9199" stroke="#0d1421" stroke-width="1.2"/>
 <text x="465.795" y="234" transform="rotate(90 465.795 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Rego · 0.009%</text>
 <circle cx="482.667" cy="223.991" r="3.5" fill="#00ADD8" stroke="#0d1421" stroke-width="1.2"/>
-<text x="482.667" y="234" transform="rotate(90 482.667 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Go Module · 0.007%</text>
+<text x="482.667" y="234" transform="rotate(90 482.667 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Go Module · 0.008%</text>
 <circle cx="499.538" cy="223.996" r="3.5" fill="#701516" stroke="#0d1421" stroke-width="1.2"/>
-<text x="499.538" y="234" transform="rotate(90 499.538 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Ruby · 0.003%</text>
+<text x="499.538" y="234" transform="rotate(90 499.538 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Ruby · 0.004%</text>
 <circle cx="516.410" cy="223.996" r="3.5" fill="#89e051" stroke="#0d1421" stroke-width="1.2"/>
-<text x="516.410" y="234" transform="rotate(90 516.410 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Shell · 0.003%</text>
+<text x="516.410" y="234" transform="rotate(90 516.410 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Shell · 0.004%</text>
 <circle cx="533.282" cy="223.996" r="3.5" fill="#0060ac" stroke="#0d1421" stroke-width="1.2"/>
 <text x="533.282" y="234" transform="rotate(90 533.282 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">XML · 0.003%</text>
 <circle cx="550.154" cy="223.996" r="3.5" fill="#DA3434" stroke="#0d1421" stroke-width="1.2"/>
@@ -87,7 +87,7 @@
 <circle cx="617.641" cy="223.999" r="3.5" fill="#d1dbe0" stroke="#0d1421" stroke-width="1.2"/>
 <text x="617.641" y="234" transform="rotate(90 617.641 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">INI · 0.001%</text>
 <circle cx="634.513" cy="223.999" r="3.5" fill="#438eff" stroke="#0d1421" stroke-width="1.2"/>
-<text x="634.513" y="234" transform="rotate(90 634.513 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Objective-C · 0.0005%</text>
+<text x="634.513" y="234" transform="rotate(90 634.513 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">Objective-C · 0.001%</text>
 <circle cx="651.385" cy="224.000" r="3.5" fill="#844FBA" stroke="#0d1421" stroke-width="1.2"/>
 <text x="651.385" y="234" transform="rotate(90 651.385 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">HCL · 0.0001%</text>
 <circle cx="668.256" cy="224.000" r="3.5" fill="#e4cc98" stroke="#0d1421" stroke-width="1.2"/>
@@ -97,5 +97,5 @@
 <circle cx="702.000" cy="224.000" r="3.5" fill="#2f4aab" stroke="#0d1421" stroke-width="1.2"/>
 <text x="702.000" y="234" transform="rotate(90 702.000 234)" text-anchor="start" fill="#d5dfeb" font-size="11" font-family="Segoe UI, Arial, sans-serif">KiCad Layout · 0.0001%</text>
 <text x="20" y="409" fill="#9aabc0" font-size="11" font-family="Segoe UI, Arial, sans-serif">Unclassified text: 53  ·  Non-language assets: 15</text>
-<text x="20" y="427" fill="#718198" font-size="10" font-family="Segoe UI, Arial, sans-serif">Tracked main source | input SHA256 0895b17d6562b1e4</text>
+<text x="20" y="427" fill="#718198" font-size="10" font-family="Segoe UI, Arial, sans-serif">Tracked main source | input SHA256 651fb448346bb0bd</text>
 </svg>
