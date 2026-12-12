@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "582b24a7efab2aafaa91bc011b1be815b03a745ad1d1f4e538a5485c584d8283",
+  "input_sha256": "36952b19adadfe7ed12a5bc877ab44f700db3d4a4e1cd8ee197af36ca9c1ec3c",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
   ],
-  "total_classified_bytes": 45230016,
+  "total_classified_bytes": 45232589,
   "total_classified_files": 1854,
   "language_count": 40,
   "languages": [
@@ -13,280 +13,280 @@
       "name": "JSON",
       "bytes": 32183064,
       "files": 716,
-      "percentage": 71.1542175886031,
+      "percentage": 71.15017006875286,
       "color": "#292929"
     },
     {
       "name": "Python",
-      "bytes": 6934003,
+      "bytes": 6935629,
       "files": 389,
-      "percentage": 15.330534041818602,
+      "percentage": 15.333256736641804,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "bytes": 1682497,
+      "bytes": 1682570,
       "files": 222,
-      "percentage": 3.7198682397105496,
+      "percentage": 3.719818027661428,
       "color": "#083fa1"
     },
     {
       "name": "SVG",
       "bytes": 1248803,
       "files": 79,
-      "percentage": 2.761004992790628,
+      "percentage": 2.760847936429197,
       "color": "#ff9900"
     },
     {
       "name": "HTML",
       "bytes": 1213561,
       "files": 11,
-      "percentage": 2.6830877088347704,
+      "percentage": 2.6829350847018727,
       "color": "#e34c26"
     },
     {
       "name": "Text",
       "bytes": 900348,
       "files": 172,
-      "percentage": 1.9905984556804048,
+      "percentage": 1.990485222944015,
       "color": "hsl(180, 72%, 64%)"
     },
     {
       "name": "CSV",
       "bytes": 173843,
       "files": 23,
-      "percentage": 0.38435316936434427,
+      "percentage": 0.3843313059086669,
       "color": "#237346"
     },
     {
       "name": "JavaScript",
       "bytes": 148902,
       "files": 13,
-      "percentage": 0.3292105844048342,
+      "percentage": 0.32919185766704623,
       "color": "#f1e05a"
     },
     {
       "name": "SystemVerilog",
       "bytes": 129964,
       "files": 24,
-      "percentage": 0.287340159242924,
+      "percentage": 0.2873238142525956,
       "color": "#DAE1C2"
     },
     {
       "name": "ANTLR",
       "bytes": 115913,
       "files": 2,
-      "percentage": 0.2562745058502743,
+      "percentage": 0.2562599279912985,
       "color": "#9DC3FF"
     },
     {
       "name": "CSS",
       "bytes": 104576,
       "files": 4,
-      "percentage": 0.23120929251937475,
+      "percentage": 0.2311961404641242,
       "color": "#663399"
     },
     {
       "name": "R",
-      "bytes": 84367,
+      "bytes": 84517,
       "files": 8,
-      "percentage": 0.18652878654741134,
+      "percentage": 0.18684979539862287,
       "color": "#198CE7"
     },
     {
       "name": "YAML",
-      "bytes": 73760,
+      "bytes": 74484,
       "files": 31,
-      "percentage": 0.1630775456723252,
+      "percentage": 0.16466888508194832,
       "color": "#cb171e"
     },
     {
       "name": "PowerShell",
       "bytes": 43269,
       "files": 3,
-      "percentage": 0.0956643482062885,
+      "percentage": 0.09565890645790803,
       "color": "#012456"
     },
     {
       "name": "Verilog",
       "bytes": 41682,
       "files": 6,
-      "percentage": 0.09215561630577358,
+      "percentage": 0.09215037414727686,
       "color": "#b2b7f8"
     },
     {
       "name": "Java",
       "bytes": 29786,
       "files": 2,
-      "percentage": 0.06585449803953197,
+      "percentage": 0.06585075198768746,
       "color": "#b07219"
     },
     {
       "name": "TOML",
       "bytes": 21439,
       "files": 7,
-      "percentage": 0.047399939013950385,
+      "percentage": 0.047397242726919746,
       "color": "#9c4221"
     },
     {
       "name": "Go Checksums",
       "bytes": 16405,
       "files": 1,
-      "percentage": 0.03627016183235487,
+      "percentage": 0.03626809864896303,
       "color": "#00ADD8"
     },
     {
       "name": "Go",
       "bytes": 14259,
       "files": 3,
-      "percentage": 0.031525524996497904,
+      "percentage": 0.03152373170591672,
       "color": "#00ADD8"
     },
     {
       "name": "C++",
       "bytes": 12444,
       "files": 2,
-      "percentage": 0.027512703068687836,
+      "percentage": 0.02751113804252947,
       "color": "#f34b7d"
     },
     {
       "name": "Julia",
       "bytes": 11606,
       "files": 7,
-      "percentage": 0.025659951126260933,
+      "percentage": 0.025658491491610175,
       "color": "#a270ba"
     },
     {
       "name": "MATLAB",
       "bytes": 9224,
       "files": 77,
-      "percentage": 0.020393536893730038,
+      "percentage": 0.020392376832553183,
       "color": "#e16737"
     },
     {
       "name": "TeX",
       "bytes": 8502,
       "files": 2,
-      "percentage": 0.0187972518072954,
+      "percentage": 0.018796182548825584,
       "color": "#3D6117"
     },
     {
       "name": "Lean 4",
       "bytes": 7085,
       "files": 2,
-      "percentage": 0.015664376506079502,
+      "percentage": 0.015663485457354652,
       "color": "hsl(127, 72%, 64%)"
     },
     {
       "name": "C",
       "bytes": 5397,
       "files": 22,
-      "percentage": 0.011932341567157527,
+      "percentage": 0.011931662810634165,
       "color": "#555555"
     },
     {
       "name": "Rego",
       "bytes": 3852,
       "files": 1,
-      "percentage": 0.008516468355881192,
+      "percentage": 0.008515983907089643,
       "color": "#7d9199"
     },
     {
       "name": "Go Module",
       "bytes": 3167,
       "files": 1,
-      "percentage": 0.007001987352823399,
+      "percentage": 0.0070015890534145635,
       "color": "#00ADD8"
     },
     {
       "name": "Ruby",
       "bytes": 1479,
       "files": 1,
-      "percentage": 0.003269952413901423,
+      "percentage": 0.0032697664066940763,
       "color": "#701516"
     },
     {
       "name": "Shell",
       "bytes": 1457,
       "files": 1,
-      "percentage": 0.003221312148109786,
+      "percentage": 0.0032211289077439275,
       "color": "#89e051"
     },
     {
       "name": "XML",
       "bytes": 1405,
       "files": 3,
-      "percentage": 0.0031063442471477346,
+      "percentage": 0.0031061675465890314,
       "color": "#0060ac"
     },
     {
       "name": "CMake",
       "bytes": 1326,
       "files": 1,
-      "percentage": 0.0029316814745323104,
+      "percentage": 0.0029315147094498614,
       "color": "#DA3434"
     },
     {
       "name": "Dockerfile",
       "bytes": 840,
       "files": 4,
-      "percentage": 0.0018571737847715994,
+      "percentage": 0.0018570681417329439,
       "color": "#384d54"
     },
     {
       "name": "Git Attributes",
       "bytes": 513,
       "files": 2,
-      "percentage": 0.001134202561414084,
+      "percentage": 0.0011341380437011907,
       "color": "#F44D27"
     },
     {
       "name": "Ignore List",
       "bytes": 449,
       "files": 2,
-      "percentage": 0.000992703606383867,
+      "percentage": 0.000992647137664395,
       "color": "#000000"
     },
     {
       "name": "INI",
       "bytes": 428,
       "files": 4,
-      "percentage": 0.0009462742617645769,
+      "percentage": 0.0009462204341210715,
       "color": "#d1dbe0"
     },
     {
       "name": "Objective-C",
       "bytes": 212,
       "files": 2,
-      "percentage": 0.00046871528853759413,
+      "percentage": 0.0004686886262468858,
       "color": "#438eff"
     },
     {
       "name": "HCL",
       "bytes": 57,
       "files": 1,
-      "percentage": 0.00012602250682378712,
+      "percentage": 0.00012601533818902119,
       "color": "#844FBA"
     },
     {
       "name": "Tcl",
       "bytes": 55,
       "files": 1,
-      "percentage": 0.00012160066447909282,
+      "percentage": 0.00012159374737537133,
       "color": "#e4cc98"
     },
     {
       "name": "Dotenv",
       "bytes": 46,
       "files": 1,
-      "percentage": 0.00010170237392796854,
+      "percentage": 0.00010169658871394693,
       "color": "#e5d559"
     },
     {
       "name": "KiCad Layout",
       "bytes": 31,
       "files": 1,
-      "percentage": 6.853855634276141e-05,
+      "percentage": 6.853465761157293e-05,
       "color": "#2f4aab"
     }
   ],
@@ -737,7 +737,7 @@
     },
     {
       "path": ".github/workflows/model-benchmark-analysis.yml",
-      "bytes": 2263,
+      "bytes": 2987,
       "language": "YAML",
       "classification": "language",
       "generated": false,
@@ -11213,7 +11213,7 @@
     },
     {
       "path": "research/R/model-benchmark/README.md",
-      "bytes": 784,
+      "bytes": 857,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -11222,7 +11222,7 @@
     },
     {
       "path": "research/R/model-benchmark/analyze.R",
-      "bytes": 34365,
+      "bytes": 34515,
       "language": "R",
       "classification": "language",
       "generated": false,
@@ -13094,7 +13094,7 @@
     },
     {
       "path": "src/vigil_fuse/reasoning/benchmark.py",
-      "bytes": 28764,
+      "bytes": 29593,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -17171,7 +17171,7 @@
     },
     {
       "path": "tests/test_model_benchmark.py",
-      "bytes": 22900,
+      "bytes": 23697,
       "language": "Python",
       "classification": "language",
       "generated": false,
