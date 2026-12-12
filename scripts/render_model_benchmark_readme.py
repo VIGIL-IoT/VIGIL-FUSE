@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+import html
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 
@@ -34,18 +36,31 @@ HUMAN_REVIEW_CLASSIFICATIONS = {
 
 
 def _code(value: object) -> str:
-    return "`" + str(value).replace("`", "&#96;") + "`"
+    text = " ".join(str(value).split())
+    text = html.escape(text, quote=False).replace("|", "&#124;").replace("`", "&#96;")
+    return "`" + text + "`"
+
+
+def _markdown_text(value: object) -> str:
+    """Render artifact text as inert, single-line Markdown content."""
+    text = " ".join(str(value).split())
+    text = html.escape(text, quote=False)
+    return re.sub(r"([\\`*_{}\[\]|!>#+])", r"\\\1", text)
 
 
 def _metric(metric: dict[str, Any]) -> str:
     numerator = metric.get("numerator")
     denominator = metric.get("denominator")
     value = metric.get("value")
-    count = "n/a" if numerator is None or denominator is None else f"{numerator}/{denominator}"
+    count = (
+        "n/a"
+        if numerator is None or denominator is None
+        else _markdown_text(f"{numerator}/{denominator}")
+    )
     percent = (
         "n/a"
         if denominator in (None, 0) or not isinstance(value, (int, float))
-        else f"{value * 100:.1f}%"
+        else _markdown_text(f"{value * 100:.1f}%")
     )
     return f"{count} ({percent})"
 
@@ -93,11 +108,11 @@ def render_summary(artifact: dict[str, Any]) -> str:
     lines = [
         "## Optional local model review benchmark",
         "",
-        f"The current controlled dataset has **{dataset.get('case_count', 0)} cases** (version {dataset.get('version', 'unknown')}, SHA-256 `{dataset.get('sha256', 'unknown')}`). These results evaluate the optional model review layer only, not detector performance or vulnerability-detection accuracy.",
+        f"The current controlled dataset has **{_markdown_text(dataset.get('case_count', 0))} cases** (version {_markdown_text(dataset.get('version', 'unknown'))}, SHA-256 {_code(dataset.get('sha256', 'unknown'))}). These results evaluate the optional model review layer only, not detector performance or vulnerability-detection accuracy.",
         "",
-        f"Artifact status: {_code(artifact.get('status', 'unknown'))}; {artifact.get('attempts_recorded', 0)}/{artifact.get('attempts_planned', 0)} inference attempts recorded. Benchmark date: {artifact.get('benchmark_date', 'unknown')}. FUSE commit: {_code(artifact.get('candidate_commit') or 'unavailable')}.",
+        f"Artifact status: {_code(artifact.get('status', 'unknown'))}; {_markdown_text(artifact.get('attempts_recorded', 0))}/{_markdown_text(artifact.get('attempts_planned', 0))} inference attempts recorded. Benchmark date: {_markdown_text(artifact.get('benchmark_date', 'unknown'))}. FUSE commit: {_code(artifact.get('candidate_commit') or 'unavailable')}.",
         "",
-        f"FUSE version: {_code(artifact.get('runtime', {}).get('fuse_version', 'unavailable'))}; Ollama: {_code(artifact.get('ollama_version') or 'unavailable')}; hardware: {artifact.get('hardware', {}).get('cpu') or 'CPU unavailable'} / {', '.join(gpu.get('name', 'GPU unavailable') for gpu in artifact.get('hardware', {}).get('gpus', [])) or 'GPU unavailable'}.",
+        f"FUSE version: {_code(artifact.get('runtime', {}).get('fuse_version', 'unavailable'))}; Ollama: {_code(artifact.get('ollama_version') or 'unavailable')}; hardware: {_markdown_text(artifact.get('hardware', {}).get('cpu') or 'CPU unavailable')} / {_markdown_text(', '.join(gpu.get('name', 'GPU unavailable') for gpu in artifact.get('hardware', {}).get('gpus', [])) or 'GPU unavailable')}.",
         "",
     ]
     models = artifact.get("model_summaries", [])

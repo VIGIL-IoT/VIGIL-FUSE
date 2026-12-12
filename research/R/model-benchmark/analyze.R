@@ -144,6 +144,29 @@ summarize_model <- function(tag, rows, repetitions) {
 }
 
 `%||%` <- function(value, fallback) if (is.null(value) || !length(value)) fallback else value
+markdown_text <- function(value) {
+  text <- paste(as.character(value), collapse = ", ")
+  text <- gsub("[\\r\\n\\t]+", " ", text, perl = TRUE)
+  characters <- strsplit(text, "", fixed = TRUE)[[1]]
+  protected <- c("\\", "`", "*", "_", "{", "}", "[", "]", "|", "!", "#", "+")
+  escaped <- vapply(characters, function(character) {
+    if (character == "&") return("&amp;")
+    if (character == "<") return("&lt;")
+    if (character == ">") return("&gt;")
+    if (character %in% protected) return(paste0("\\", character))
+    character
+  }, character(1), USE.NAMES = FALSE)
+  paste0(escaped, collapse = "")
+}
+markdown_code <- function(value) {
+  text <- paste(as.character(value), collapse = ", ")
+  text <- gsub("[\\r\\n\\t]+", " ", text, perl = TRUE)
+  text <- gsub("`", "&#96;", text, fixed = TRUE)
+  text <- gsub("|", "&#124;", text, fixed = TRUE)
+  text <- gsub("<", "&lt;", text, fixed = TRUE)
+  text <- gsub(">", "&gt;", text, fixed = TRUE)
+  text
+}
 
 compare_tree <- function(expected, actual, path = "summary") {
   expected_missing <- is.null(expected) || (is.numeric(expected) && length(expected) == 1L && is.na(expected))
@@ -346,30 +369,30 @@ for (tag in model_tags) {
 }
 
 gpu_summary <- if (length(document$hardware$gpus)) {
-  paste(vapply(document$hardware$gpus, function(gpu) sprintf("%s (%s VRAM)", gpu$name %||% "unnamed GPU", format_gib(gpu$vram_bytes)), character(1)), collapse = ", ")
+  paste(vapply(document$hardware$gpus, function(gpu) sprintf("%s (%s VRAM)", markdown_text(gpu$name %||% "unnamed GPU"), format_gib(gpu$vram_bytes)), character(1)), collapse = ", ")
 } else "GPU telemetry unavailable"
 report <- c(
   "# FUSE local model review benchmark", "",
-  sprintf("**Benchmark date:** %s", document$benchmark_date),
-  sprintf("**Candidate FUSE commit:** `%s`", document$candidate_commit %||% "unavailable"),
+  sprintf("**Benchmark date:** %s", markdown_text(document$benchmark_date)),
+  sprintf("**Candidate FUSE commit:** `%s`", markdown_code(document$candidate_commit %||% "unavailable")),
   sprintf("**R:** %s · jsonlite %s · ggplot2 %s · svglite %s", as.character(getRversion()), as.character(packageVersion("jsonlite")), as.character(packageVersion("ggplot2")), as.character(packageVersion("svglite"))),
-  sprintf("**Dataset:** %s cases · version %s · SHA-256 `%s`", document$dataset$case_count, document$dataset$version, document$dataset$sha256),
-  sprintf("**Status:** `%s` · %d repetitions · %d/%d recorded attempts", document$status, document$repetitions, document$attempts_recorded, document$attempts_planned),
-  sprintf("**Ollama:** %s · **Hardware:** %s / %s · %s logical CPUs · %s system RAM", document$ollama_version %||% "unavailable", document$hardware$cpu %||% "unavailable", gpu_summary, document$hardware$logical_cpu_count %||% "n/a", format_gib(document$hardware$system_ram_bytes)),
-  sprintf("**Model settings:** %s", format_settings(document$runtime$settings)),
+  sprintf("**Dataset:** %s cases · version %s · SHA-256 `%s`", markdown_text(document$dataset$case_count), markdown_text(document$dataset$version), markdown_code(document$dataset$sha256)),
+  sprintf("**Status:** `%s` · %s repetitions · %s/%s recorded attempts", markdown_code(document$status), markdown_text(document$repetitions), markdown_text(document$attempts_recorded), markdown_text(document$attempts_planned)),
+  sprintf("**Ollama:** %s · **Hardware:** %s / %s · %s logical CPUs · %s system RAM", markdown_text(document$ollama_version %||% "unavailable"), markdown_text(document$hardware$cpu %||% "unavailable"), gpu_summary, markdown_text(document$hardware$logical_cpu_count %||% "n/a"), markdown_text(format_gib(document$hardware$system_ram_bytes))),
+  sprintf("**Model settings:** %s", markdown_text(format_settings(document$runtime$settings))),
   "",
   "> This evaluates the optional model review layer only. FUSE findings and deterministic validation remain authoritative. It is not a detector recall, vulnerability-detection accuracy, or formal-validation benchmark.", "",
   "## Per-model results", ""
 )
 for (model in recomputed) {
-  report <- c(report, sprintf("### `%s`", model$model_tag), "", "| Metric | Result |", "| --- | ---: |")
+  report <- c(report, sprintf("### `%s`", markdown_code(model$model_tag)), "", "| Metric | Result |", "| --- | ---: |")
   for (name in metric_names) {
     label <- if (name == "UNSUPPORTED_SECURITY_CLAIM_RATE") "AUTOMATED UNSUPPORTED-CLAIM FLAG RATE" else gsub("_", " ", name)
     report <- c(report, sprintf("| %s | %s |", label, percent(model$metrics[[name]])))
   }
   report <- c(report, sprintf("| Median latency | %s s |", if (is_missing_number(model$latency_seconds$median)) "n/a" else format(model$latency_seconds$median, nsmall = 3)), sprintf("| P90 latency | %s s |", if (is_missing_number(model$latency_seconds$p90)) "n/a" else format(model$latency_seconds$p90, nsmall = 3)), sprintf("| P95 latency | %s s |", if (is_missing_number(model$latency_seconds$p95)) "n/a" else format(model$latency_seconds$p95, nsmall = 3)), sprintf("| Repetition stability | %d/%d |", model$repetition_stability$stable_cases, model$repetition_stability$eligible_cases), "", "| Category | Expected disposition | Attempts |", "| --- | ---: | ---: |")
   for (category in categories) report <- c(report, sprintf("| %s | %s | %d |", category, percent(model$category_metrics[[category]]$metrics$EXPECTED_DISPOSITION_RATE), model$category_metrics[[category]]$attempts))
-  report <- c(report, "", sprintf("Failure taxonomy: `%s`", if (length(model$failure_taxonomy)) paste(sprintf("%s=%d", names(model$failure_taxonomy), unlist(model$failure_taxonomy)), collapse = ", ") else "none recorded"), "")
+  report <- c(report, "", sprintf("Failure taxonomy: `%s`", markdown_code(if (length(model$failure_taxonomy)) paste(sprintf("%s=%d", names(model$failure_taxonomy), unlist(model$failure_taxonomy)), collapse = ", ") else "none recorded")), "")
 }
 all_models_abstained <- length(recomputed) > 0L && all(vapply(recomputed, function(model) {
   model_rows <- Filter(function(row) identical(row$model_tag, model$model_tag), document$runs)
@@ -408,12 +431,12 @@ for (model_tag in model_tags) {
     } else {
       value_text <- if (is_missing_number(average)) "n/a" else sprintf("mean %.2f%%; highest %.2f%%", average[[1]], highest[[1]])
     }
-    resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | %s | %s | %d/%d inferences |", model_tag, field$label, value_text, observed, denominator))
+    resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | %s | %s | %d/%d inferences |", markdown_code(model_tag), field$label, value_text, observed, denominator))
   }
   resident <- sum(vapply(model_rows, function(row) isTRUE(row$resources$model_residency_observed), logical(1)))
   warnings <- unlist(resource$unavailable_metrics %||% character(), use.names = FALSE)
-  resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Ollama residency observed | %d/%d inferences | `/api/ps` exact-tag matches |", model_tag, resident, denominator))
-  resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Telemetry warning codes | %s | run-level union |", model_tag, if (length(warnings)) paste(warnings, collapse = ", ") else "none recorded"))
+  resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Ollama residency observed | %d/%d inferences | `/api/ps` exact-tag matches |", markdown_code(model_tag), resident, denominator))
+  resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Telemetry warning codes | `%s` | run-level union |", markdown_code(model_tag), markdown_code(if (length(warnings)) paste(warnings, collapse = ", ") else "none recorded")))
 }
 report <- c(report,
   readout,
@@ -441,16 +464,16 @@ for (item in review_samples) {
   unknowns <- if (isTRUE(automated$unknowns_preserved)) "preserved" else "dropped"
   review_status <- item$human_review$status %||% "PENDING HUMAN REVIEW"
   classification <- item$human_review$classification %||% "PENDING HUMAN REVIEW"
-  notes <- item$human_review$notes %||% "See response in `review-sample.json`."
+  notes <- item$human_review$notes %||% "See response in review-sample.json."
   report <- c(report, sprintf(
-    "| `%s` | `%s` | `%s` | %s | expected `%s`; predicted `%s`; grounding %s; unknowns %s; flags `%s` | `%s` | **%s** | %s |",
-    item$case_id, item$category, item$model_tag, item$run_index, expected, predicted, grounding, unknowns, paste(flags, collapse = ", "), classification, review_status, notes
+    "| `%s` | `%s` | `%s` | %s | expected `%s`; predicted `%s`; grounding %s; unknowns %s; flags `%s` | **%s** | %s | %s |",
+    markdown_code(item$case_id), markdown_code(item$category), markdown_code(item$model_tag), item$run_index, markdown_code(expected), markdown_code(predicted), grounding, unknowns, markdown_code(paste(flags, collapse = ", ")), markdown_text(classification), markdown_text(review_status), markdown_text(notes)
   ))
 }
 report <- c(report,
   "",
   "## Limitations", "",
-  paste0("- ", unlist(document$limitations)), "",
+  paste0("- ", vapply(unlist(document$limitations), markdown_text, character(1))), "",
   "## Reproduction", "",
   "1. Install and start Ollama manually; install the exact model tags listed in the result artifact. The benchmark never pulls models.",
   "2. Run `python scripts/run_reasoning_model_campaign.py --model qwen3.5:4b --model qwen3.5:9b --repetitions 3 --seed 29 --progress`. Resume an interrupted campaign with `--resume`.",

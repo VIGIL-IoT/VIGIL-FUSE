@@ -131,3 +131,28 @@ def test_readme_keeps_human_review_pending_for_unrecognized_classification() -> 
 
     assert "PENDING HUMAN REVIEW" in summary
     assert "BOUNDED SAMPLE HUMAN REVIEW COMPLETED" not in summary
+
+
+def test_readme_escapes_untrusted_artifact_metadata() -> None:
+    attack = "Fixture CPU\n\n## Injected | [click](https://evil.example) <img src=x>"
+    summary = render_summary(
+        {
+            "status": "complete",
+            "benchmark_date": "2026-12-12",
+            "attempts_recorded": 1,
+            "attempts_planned": 1,
+            "candidate_commit": "a" * 40,
+            "dataset": {"case_count": 1, "version": "1.0.0", "sha256": "b" * 64},
+            "runtime": {"fuse_version": "0.7.0rc1"},
+            "ollama_version": "0.40.13",
+            "hardware": {"cpu": attack, "gpus": []},
+        }
+    )
+
+    assert (
+        "Fixture CPU \\#\\# Injected \\| \\[click\\](https://evil.example) &lt;img src=x&gt;"
+        in summary
+    )
+    assert "\n## Injected" not in summary
+    assert "| [click](https://evil.example)" not in summary
+    assert "<img" not in summary

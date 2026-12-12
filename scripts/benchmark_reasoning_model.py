@@ -20,7 +20,9 @@ from vigil_fuse import __version__ as FUSE_VERSION
 from vigil_fuse.reasoning.benchmark import (
     CATEGORIES,
     DATASET_PATH,
+    MAX_RESULT_BYTES,
     RESULT_SCHEMA,
+    _read_bounded_file,
     aggregate_model_runs,
     append_checkpoint,
     atomic_write_json,
@@ -43,6 +45,7 @@ from vigil_fuse.reasoning.context import (
 from vigil_fuse.reasoning.ollama import Ollama
 from vigil_fuse.reasoning.providers import OllamaReasoningProvider
 from vigil_fuse.reasoning.validation import strict_json, validate_response
+from vigil_fuse.path_safety import ensure_safe_directory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -390,9 +393,11 @@ def archive_snapshot(result: dict[str, Any], directory: Path) -> Path | None:
         benchmark_date = "unknown-date"
     stem = f"{benchmark_date}-{short_commit}-{run_digest[:12]}"
     destination = directory / f"{stem}.json"
-    directory.mkdir(parents=True, exist_ok=True)
+    ensure_safe_directory(directory)
     if destination.exists():
-        previous = json.loads(destination.read_text(encoding="utf-8"))
+        previous = json.loads(
+            _read_bounded_file(destination, MAX_RESULT_BYTES, "Benchmark snapshot")
+        )
         if hashlib_sha256({"runs": previous.get("runs", [])}) != run_digest:
             raise ValueError(f"Refusing to overwrite a different benchmark snapshot: {destination}")
     else:
@@ -641,7 +646,9 @@ def run_campaign(args: argparse.Namespace, *, multi_model: bool = False) -> int:
     snapshot_path = None
     if args.output.resolve() == DEFAULT_OUTPUT.resolve():
         if args.output.exists():
-            previous = json.loads(args.output.read_text(encoding="utf-8"))
+            previous = json.loads(
+                _read_bounded_file(args.output, MAX_RESULT_BYTES, "Previous benchmark result")
+            )
             archive_snapshot(previous, args.output.parent / "snapshots")
         snapshot_path = archive_snapshot(result, args.output.parent / "snapshots")
     atomic_write_json(args.output, result)

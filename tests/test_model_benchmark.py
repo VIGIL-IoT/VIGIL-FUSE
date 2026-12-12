@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ import pytest
 from vigil_fuse.reasoning.benchmark import (
     DATASET_PATH,
     CATEGORIES,
+    atomic_write_json,
     aggregate_model_runs,
     append_checkpoint,
     build_case_packet,
@@ -26,6 +28,7 @@ from vigil_fuse.reasoning.benchmark import (
     score_response,
     validate_dataset,
 )
+from vigil_fuse.reasoning import benchmark as benchmark_module
 from vigil_fuse.reasoning.review_protocol import (
     GroundingError,
     validate_review_response,
@@ -97,6 +100,17 @@ def test_dataset_rejects_gold_metadata_inside_model_input() -> None:
     dataset["cases"][0]["model_input"]["expected_disposition"] = "LIKELY_VALID"
     with pytest.raises(ValueError, match="Gold-only field"):
         validate_dataset(dataset)
+
+
+def test_dataset_size_limit_is_applied_before_reading_the_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "oversized-dataset.json"
+    source.write_bytes(b"x" * 9)
+    monkeypatch.setattr(benchmark_module, "MAX_DATASET_BYTES", 8)
+
+    with pytest.raises(ValueError, match="dataset exceeds 8 bytes"):
+        load_dataset(source)
 
 
 def test_review_structure_and_grounding_are_scored_separately() -> None:
@@ -236,6 +250,36 @@ def test_checkpoint_resume_and_bounded_deterministic_review_sample(tmp_path: Pat
     assert [item["run_id"] for item in sample["samples"]] == [
         item["run_id"] for item in deterministic_review_sample(rows)["samples"]
     ]
+
+
+def test_checkpoint_size_is_bounded_and_writers_reject_hard_link_aliases(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checkpoint = tmp_path / "oversized.jsonl"
+    checkpoint.write_bytes(b"x" * 9)
+    monkeypatch.setattr(benchmark_module, "MAX_CHECKPOINT_BYTES", 8)
+    with pytest.raises(ValueError, match="checkpoint exceeds 8 bytes"):
+        read_checkpoint(checkpoint)
+    with pytest.raises(ValueError, match="Append would exceed the 8-byte output limit"):
+        append_checkpoint(checkpoint, {"run_id": "test"})
+
+    sentinel = tmp_path / "outside.txt"
+    sentinel.write_text("preserve this file\n", encoding="utf-8")
+    output = tmp_path / "result.json"
+    checkpoint_alias = tmp_path / "runs.jsonl"
+    temp_alias = tmp_path / "result.json.tmp"
+    try:
+        os.link(sentinel, checkpoint_alias)
+        os.link(sentinel, temp_alias)
+    except OSError as error:
+        pytest.skip(f"hard links are unavailable on this filesystem: {error}")
+
+    with pytest.raises(OSError, match="hard-linked"):
+        append_checkpoint(checkpoint_alias, {"run_id": "test"})
+    atomic_write_json(output, {"safe": True})
+
+    assert sentinel.read_text(encoding="utf-8") == "preserve this file\n"
+    assert json.loads(output.read_text(encoding="utf-8")) == {"safe": True}
 
 
 def test_review_sample_stratifies_model_and_category_and_uses_first_repeat() -> None:
@@ -615,7 +659,7 @@ def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> N
         },
         "hardware": {
             "os": "Windows",
-            "cpu": "Parity fixture CPU",
+            "cpu": "Parity fixture CPU | [click](https://evil.example)\n## Injected <img src=x onerror=alert(1)>",
             "gpus": [{"name": "Parity fixture GPU", "vram_bytes": 1000}],
         },
         "model_summaries": [
@@ -634,10 +678,32 @@ def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> N
         "runs": rows,
         "manual_review": {
             "method": "synthetic parity test",
-            "human_adjudication": "PENDING HUMAN REVIEW",
+            "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
             "failure_count": 1,
             "pass_sample_count": 1,
-            "samples": [],
+            "failure_sample_count": 1,
+            "samples": [
+                {
+                    "run_id": rows[0]["run_id"],
+                    "case_id": "CASE-001",
+                    "category": "suspicious",
+                    "model_tag": "qwen3.5:4b",
+                    "run_index": 1,
+                    "expected_disposition": "LIKELY_VALID",
+                    "predicted_disposition": "LIKELY_VALID",
+                    "automated_result": {
+                        "risk_flags": [],
+                        "grounding_pass": True,
+                        "unknowns_preserved": True,
+                    },
+                    "response": None,
+                    "human_review": {
+                        "status": "REVIEWED",
+                        "classification": "MODEL RESPONSE ACCEPTABLE",
+                        "notes": "Reviewed | [click](https://evil.example)\n## Injected <img src=x onerror=alert(1)>",
+                    },
+                }
+            ],
         },
         "metric_definitions": {"EXPECTED_DISPOSITION_RATE": "fixture"},
         "limitations": ["Synthetic parity fixture only."],
@@ -679,3 +745,9 @@ def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> N
         == 4
     )
     assert (output_path / "charts" / "confusion-qwen3-5-4b.svg").is_file()
+    report = (output_path / "current.md").read_text(encoding="utf-8")
+    assert r"\| \[click\](https://evil.example)" in report
+    assert r"\#\# Injected &lt;img src=x onerror=alert(1)&gt;" in report
+    assert "[click](https://evil.example)" not in report
+    assert "<img" not in report
+    assert "\n## Injected" not in report

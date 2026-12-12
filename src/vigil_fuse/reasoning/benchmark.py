@@ -14,6 +14,7 @@ from typing import Any
 
 from .context import build_context, load_report, select_findings
 from .investigation import InvestigationBudget, REQUEST_TYPES
+from ..path_safety import assert_no_path_aliases, safe_append_bytes, safe_write_text
 from .review_protocol import (
     DISPOSITIONS,
     GroundingError,
@@ -75,6 +76,24 @@ GOLD_ONLY_KEYS = {
     "rationale",
 }
 MAX_DATASET_BYTES = 16 * 1024 * 1024
+MAX_TEMPLATE_REPORT_BYTES = 50 * 1024 * 1024
+MAX_CHECKPOINT_BYTES = 64 * 1024 * 1024
+MAX_CHECKPOINT_RECORD_BYTES = 128_000
+MAX_RESULT_BYTES = 128 * 1024 * 1024
+
+
+def _read_bounded_file(path: Path, limit: int, label: str) -> bytes:
+    """Read a regular, unaliased input with a hard byte ceiling."""
+    assert_no_path_aliases(path)
+    if not path.is_file():
+        raise ValueError(f"{label} must be a regular file")
+    if path.stat().st_size > limit:
+        raise ValueError(f"{label} exceeds {limit} bytes")
+    with path.open("rb") as source:
+        raw = source.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError(f"{label} exceeds {limit} bytes")
+    return raw
 
 
 def canonical_json(value: Any) -> str:
@@ -244,16 +263,17 @@ def validate_dataset(dataset: dict[str, Any]) -> None:
 
 
 def load_dataset(path: Path = DATASET_PATH) -> tuple[dict[str, Any], str]:
-    raw = path.read_bytes()
-    if len(raw) > MAX_DATASET_BYTES:
-        raise ValueError("Model benchmark dataset exceeds 16 MiB")
+    raw = _read_bounded_file(path, MAX_DATASET_BYTES, "Model benchmark dataset")
     dataset = strict_json(raw, MAX_DATASET_BYTES)
     validate_dataset(dataset)
     return dataset, dataset_fingerprint(dataset)
 
 
 def _base_report() -> dict[str, Any]:
-    parsed = json.loads(TEMPLATE_REPORT_PATH.read_text(encoding="utf-8"))
+    raw = _read_bounded_file(
+        TEMPLATE_REPORT_PATH, MAX_TEMPLATE_REPORT_BYTES, "Controlled benchmark report template"
+    )
+    parsed = strict_json(raw, MAX_TEMPLATE_REPORT_BYTES)
     if not isinstance(parsed, dict):
         raise ValueError("Controlled benchmark report template must be a JSON object")
     report: dict[str, Any] = {}
@@ -772,13 +792,15 @@ def deterministic_review_sample(
 
 
 def read_checkpoint(path: Path) -> list[dict[str, Any]]:
+    assert_no_path_aliases(path, allow_missing=True)
     if not path.exists():
         return []
     rows: list[dict[str, Any]] = []
-    lines = path.read_bytes().splitlines()
+    raw = _read_bounded_file(path, MAX_CHECKPOINT_BYTES, "Model benchmark checkpoint")
+    lines = raw.splitlines()
     for index, line in enumerate(lines):
         try:
-            item = strict_json(line, 128_000)
+            item = strict_json(line, MAX_CHECKPOINT_RECORD_BYTES)
         except ValueError as error:
             if index == len(lines) - 1:
                 break
@@ -788,19 +810,12 @@ def read_checkpoint(path: Path) -> list[dict[str, Any]]:
 
 
 def append_checkpoint(path: Path, row: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
     raw = (canonical_json(row) + "\n").encode("utf-8")
-    with path.open("ab") as destination:
-        destination.write(raw)
-        destination.flush()
-        import os
-
-        os.fsync(destination.fileno())
+    safe_append_bytes(path, raw, max_bytes=MAX_CHECKPOINT_BYTES)
 
 
 def atomic_write_json(path: Path, value: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n"
-    temporary.write_text(raw, encoding="utf-8", newline="\n")
-    temporary.replace(path)
+    if len(raw.encode("utf-8")) > MAX_RESULT_BYTES:
+        raise ValueError(f"Model benchmark result exceeds {MAX_RESULT_BYTES} bytes")
+    safe_write_text(path, raw)
