@@ -4,7 +4,8 @@ The analysis reads the versioned Python result artifact, independently recompute
 its run-level aggregates, and writes the statistical summary, Markdown report,
 and SVG charts under `reports/model-benchmark/`.
 
-The project uses `renv.lock` to pin R and package versions. From this directory,
+The project uses `renv.lock` to pin R and package versions, including `svglite`
+for text based SVG output with a fixed Arial family. From this directory,
 restore the library with `Rscript -e "renv::restore(prompt = FALSE)"`. Run
 `Rscript analyze.R` to regenerate outputs and `Rscript analyze.R --check` to
 check parity and generated files without changing the checked-in outputs.

@@ -413,6 +413,21 @@ def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> N
         rscript = str(local_rscript) if local_rscript.is_file() else None
     if not rscript:
         pytest.skip("Rscript is not installed")
+    dependencies = subprocess.run(
+        [
+            rscript,
+            "-e",
+            'quit(status=if (requireNamespace("jsonlite", quietly=TRUE) && '
+            'requireNamespace("ggplot2", quietly=TRUE) && '
+            'requireNamespace("svglite", quietly=TRUE)) 0 else 1)',
+        ],
+        check=False,
+        timeout=30,
+        capture_output=True,
+        text=True,
+    )
+    if dependencies.returncode != 0:
+        pytest.skip("Rscript is installed without the locked benchmark packages")
 
     dataset_sha = "a" * 64
     model_digest = "d" * 64

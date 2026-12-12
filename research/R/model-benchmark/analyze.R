@@ -3,6 +3,7 @@
 suppressPackageStartupMessages({
   library(jsonlite)
   library(ggplot2)
+  library(svglite)
 })
 
 categories <- c("suspicious", "benign_test", "needs_more_evidence", "formal_evidence", "incomplete_coverage", "cross_layer")
@@ -178,10 +179,10 @@ format_settings <- function(settings) {
   )
 }
 safe_slug <- function(value) gsub("[^a-zA-Z0-9_-]+", "-", value)
-chart_theme <- function() theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"), axis.title = element_text(color = "#44505c"), plot.background = element_rect(fill = "white", color = NA), panel.background = element_rect(fill = "white", color = NA))
+chart_theme <- function() theme_minimal(base_size = 11, base_family = "Arial") + theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"), axis.title = element_text(color = "#44505c"), plot.background = element_rect(fill = "white", color = NA), panel.background = element_rect(fill = "white", color = NA))
 save_svg <- function(plot, name, width = 10, height = 5) {
   path <- file.path(chart_dir, name)
-  ggsave(path, plot = plot, device = grDevices::svg, width = width, height = height, bg = "white")
+  ggsave(path, plot = plot, device = svglite::svglite, width = width, height = height, bg = "white")
 }
 
 document <- fromJSON(input_path, simplifyVector = FALSE)
@@ -202,7 +203,7 @@ dir.create(chart_dir, recursive = TRUE, showWarnings = FALSE)
 analysis <- list(
   schema_version = "fuse_model_benchmark_analysis_v1",
   source = list(candidate_commit = document$candidate_commit, dataset_sha256 = document$dataset$sha256, benchmark_date = document$benchmark_date, schema_version = document$schema_version),
-  runtime = list(r_version = as.character(getRversion()), packages = list(jsonlite = as.character(packageVersion("jsonlite")), ggplot2 = as.character(packageVersion("ggplot2")))),
+  runtime = list(r_version = as.character(getRversion()), packages = list(jsonlite = as.character(packageVersion("jsonlite")), ggplot2 = as.character(packageVersion("ggplot2")), svglite = as.character(packageVersion("svglite")))),
   method = list(confidence_interval = "Wilson score interval (95%); descriptive only; no significance claim", quantile = "R type 7 linear interpolation, matching Python's (n-1)p interpolation", parity = "R recomputes run aggregates and compares them with the Python artifact before writing"),
   models = lapply(recomputed, function(model) {
     z <- stats::qnorm(.975)
@@ -303,7 +304,7 @@ report <- c(
   "# FUSE local model review benchmark", "",
   sprintf("**Benchmark date:** %s", document$benchmark_date),
   sprintf("**Candidate FUSE commit:** `%s`", document$candidate_commit %||% "unavailable"),
-  sprintf("**R:** %s · jsonlite %s · ggplot2 %s", as.character(getRversion()), as.character(packageVersion("jsonlite")), as.character(packageVersion("ggplot2"))),
+  sprintf("**R:** %s · jsonlite %s · ggplot2 %s · svglite %s", as.character(getRversion()), as.character(packageVersion("jsonlite")), as.character(packageVersion("ggplot2")), as.character(packageVersion("svglite"))),
   sprintf("**Dataset:** %s cases · version %s · SHA-256 `%s`", document$dataset$case_count, document$dataset$version, document$dataset$sha256),
   sprintf("**Status:** `%s` · %d repetitions · %d/%d recorded attempts", document$status, document$repetitions, document$attempts_recorded, document$attempts_planned),
   sprintf("**Ollama:** %s · **Hardware:** %s / %s · %s logical CPUs · %s system RAM", document$ollama_version %||% "unavailable", document$hardware$cpu %||% "unavailable", gpu_summary, document$hardware$logical_cpu_count %||% "n/a", format_gib(document$hardware$system_ram_bytes)),
