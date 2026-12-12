@@ -2,7 +2,7 @@
 
 **Benchmark date:** 2026-12-12
 **Candidate FUSE commit:** `55203d1001ca0f86262f5788c7df095d756d5cce`
-**R:** 4.6.2 · jsonlite 2.0.0 · ggplot2 4.0.5
+**R:** 4.6.2 · jsonlite 2.0.0 · ggplot2 4.0.5 · svglite 2.3.0
 **Dataset:** 61 cases · version 1.0.0 · SHA-256 `16b028f4d29cac066e325a722c1d98730acf022b488a7087497ecd6ef0d2cdb8`
 **Status:** `complete` · 3 repetitions · 366/366 recorded attempts
 **Ollama:** 0.40.13 · **Hardware:** 13th Gen Intel(R) Core(TM) i7-13620H / NVIDIA GeForce RTX 5050 Laptop GPU (7.96 GiB VRAM) · 16 logical CPUs · 23.64 GiB system RAM

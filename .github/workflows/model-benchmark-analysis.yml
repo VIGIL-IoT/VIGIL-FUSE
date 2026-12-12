@@ -55,31 +55,6 @@ jobs:
         uses: r-lib/actions/setup-renv@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
           working-directory: research/R/model-benchmark
-      - name: Resolve and snapshot the deterministic SVG renderer
-        working-directory: research/R/model-benchmark
-        run: |
-          Rscript -e 'options(repos = c(CRAN = "https://cloud.r-project.org")); install.packages("svglite", lib = renv::paths$library(), type = "win.binary")'
-          Rscript -e 'stopifnot(as.character(packageVersion("svglite")) == "2.3.0"); renv::snapshot(prompt = FALSE)'
-      - name: Upload generated R lockfile for review
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: model-benchmark-renv-lock
-          path: research/R/model-benchmark/renv.lock
-          if-no-files-found: error
-          retention-days: 7
-      - name: Regenerate report and SVG charts for review
-        working-directory: research/R/model-benchmark
-        run: Rscript analyze.R
-      - name: Upload regenerated benchmark artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: model-benchmark-r-artifacts
-          path: |
-            reports/model-benchmark/analysis-summary.json
-            reports/model-benchmark/current.md
-            reports/model-benchmark/charts/*.svg
-          if-no-files-found: error
-          retention-days: 7
       - name: Check R/Python parity and generated outputs
         working-directory: research/R/model-benchmark
         run: Rscript analyze.R --check
