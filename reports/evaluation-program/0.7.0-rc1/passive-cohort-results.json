@@ -1,0 +1,121 @@
+{
+  "schema_version": "vigil-fuse-0.7-rc1-passive-cohort-summary-v1",
+  "created_at_utc": "2026-12-12T01:50:07Z",
+  "campaign": "VIGIL-FUSE 0.7.0rc1 bounded passive validation",
+  "scanner": {
+    "version": "0.7.0rc1",
+    "commit": "8b3db0418d2d0b1e561484baf5d0e6e2d106b0e4",
+    "source_tree_sha256": "ae5b9a41f422d69eece821209fb510f1149abe163aaafeef6e78f6a5c0c14ff6",
+    "source_tree_dirty": false
+  },
+  "execution": {
+    "mode": "PASSIVE_STATIC_SOURCE_AND_CONFIGURATION_ANALYSIS",
+    "network_during_scan": false,
+    "target_builds_executed": false,
+    "target_scripts_executed": false,
+    "target_runtimes_executed": false,
+    "active_validators_run": false
+  },
+  "summary": {
+    "repositories": 6,
+    "completed_scans": 6,
+    "files_scanned": 443,
+    "files_skipped": 0,
+    "source_bytes_read": 6999830,
+    "unadjudicated_candidate_count": 12
+  },
+  "repositories": [
+    {
+      "id": "pyyaml",
+      "repository": "yaml/pyyaml",
+      "revision": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "profile": "generic",
+      "scan_status": "completed",
+      "support_label": "basic",
+      "files_discovered": 57,
+      "files_selected": 57,
+      "files_scanned": 57,
+      "files_skipped": 0,
+      "source_bytes_read": 393725,
+      "report_schema_version": "1.19"
+    },
+    {
+      "id": "cjson",
+      "repository": "DaveGamble/cJSON",
+      "revision": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+      "profile": "generic",
+      "scan_status": "completed",
+      "support_label": "basic",
+      "files_discovered": 153,
+      "files_selected": 153,
+      "files_scanned": 153,
+      "files_skipped": 0,
+      "source_bytes_read": 974232,
+      "report_schema_version": "1.19"
+    },
+    {
+      "id": "fmt",
+      "repository": "fmtlib/fmt",
+      "revision": "eff23ba49edc3346823ceaecd4b1dde164371544",
+      "profile": "generic",
+      "scan_status": "completed",
+      "support_label": "basic",
+      "files_discovered": 101,
+      "files_selected": 101,
+      "files_scanned": 101,
+      "files_skipped": 0,
+      "source_bytes_read": 2828838,
+      "report_schema_version": "1.19"
+    },
+    {
+      "id": "littlefs",
+      "repository": "littlefs-project/littlefs",
+      "revision": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+      "profile": "generic",
+      "scan_status": "completed",
+      "support_label": "basic",
+      "files_discovered": 63,
+      "files_selected": 63,
+      "files_scanned": 63,
+      "files_skipped": 0,
+      "source_bytes_read": 1802046,
+      "report_schema_version": "1.19"
+    },
+    {
+      "id": "gorilla-mux",
+      "repository": "gorilla/mux",
+      "revision": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
+      "profile": "generic",
+      "scan_status": "completed",
+      "support_label": "basic",
+      "files_discovered": 22,
+      "files_selected": 22,
+      "files_scanned": 22,
+      "files_skipped": 0,
+      "source_bytes_read": 235615,
+      "report_schema_version": "1.19"
+    },
+    {
+      "id": "harden-runner",
+      "repository": "step-security/harden-runner",
+      "revision": "aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "profile": "generic",
+      "scan_status": "completed",
+      "support_label": "basic",
+      "files_discovered": 47,
+      "files_selected": 47,
+      "files_scanned": 47,
+      "files_skipped": 0,
+      "source_bytes_read": 765374,
+      "report_schema_version": "1.19"
+    }
+  ],
+  "claim_boundary": "Purposive static observations only. No independent adjudication, accuracy, prevalence, exploitability, or security claims.",
+  "limitations": [
+    "Purposive six-repository cohort selected for broad language and project-type coverage, not a representative sample.",
+    "Candidate counts are unadjudicated observations, not accuracy or prevalence measures.",
+    "Reports containing source evidence remain outside this repository; only coverage and aggregate counts are committed.",
+    "The passive generic profile does not establish selected-build inclusion or runtime behavior.",
+    "Optional producer tooling was not invoked by this cohort run."
+  ]
+}

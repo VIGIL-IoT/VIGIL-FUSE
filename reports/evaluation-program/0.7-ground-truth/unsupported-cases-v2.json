@@ -2,7 +2,7 @@
   "schema_version": "fuse_unsupported_cases_v1",
   "dataset_version": "0.7-ground-truth-v2",
   "baseline_main_sha": "835216d88fdf4bc50718b10cbfb99cfae9e532b0",
-  "source_evaluation_sha256": "ddd2489a968117eccc693c108e1c155376665a5e49878c5fcdf701627b698f91",
+  "source_evaluation_sha256": "f7a9ae52c70f07eb533cb46fb4dc22b935f5846c786b9a42df2b81dd3b02d747",
   "status": "separate_from_supported_synthetic_controls",
   "warning": "Unsupported or ambiguous cases are excluded from true-negative counts and accuracy calculations.",
   "cases": [
