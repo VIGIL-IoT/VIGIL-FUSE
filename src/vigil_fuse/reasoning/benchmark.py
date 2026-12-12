@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 from statistics import median
+import sys
 from typing import Any
 
 from .context import build_context, load_report, select_findings
@@ -22,7 +23,26 @@ from .review_protocol import (
 from .validation import strict_json
 
 
-ROOT = Path(__file__).resolve().parents[3]
+def _discover_repository_root(search_paths: list[Path] | None = None) -> Path:
+    """Find the checkout when this module was imported from an installed wheel."""
+    if search_paths is None:
+        search_paths = [Path.cwd(), *(Path(item) for item in sys.path if item)]
+        search_paths.append(Path(__file__).resolve().parents[3])
+    dataset_relative = Path("research") / "model-benchmark" / "dataset-v1.json"
+    for search_path in search_paths:
+        try:
+            resolved = search_path.resolve()
+        except OSError:
+            continue
+        for candidate in (resolved, *resolved.parents):
+            if (candidate / "pyproject.toml").is_file() and (
+                candidate / dataset_relative
+            ).is_file():
+                return candidate
+    return Path(__file__).resolve().parents[3]
+
+
+ROOT = _discover_repository_root()
 DATASET_PATH = ROOT / "research" / "model-benchmark" / "dataset-v1.json"
 TEMPLATE_REPORT_PATH = ROOT / "tests" / "fixtures" / "reasoning" / "uart.findings.json"
 DATASET_SCHEMA = "fuse_model_review_dataset_v1"

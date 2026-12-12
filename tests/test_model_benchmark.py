@@ -397,6 +397,15 @@ def test_dataset_path_is_repository_canonical() -> None:
     assert shutil.which("python")
 
 
+def test_repository_root_discovery_uses_checkout_on_import_path(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from vigil_fuse.reasoning.benchmark import _discover_repository_root
+
+    monkeypatch.chdir(tmp_path)
+    assert _discover_repository_root() == ROOT
+
+
 def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> None:
     rscript = shutil.which("Rscript")
     if not rscript:
