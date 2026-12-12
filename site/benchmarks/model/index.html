@@ -25,6 +25,7 @@
         <h1 id="page-title">Model review,<br><em>measured.</em></h1>
         <p class="benchmark-lede">This controlled benchmark measures how a selected local model reviews evidence already produced by FUSE. It reports agreement, grounding, uncertainty, failure modes, latency, and resource observations separately.</p>
         <div class="authority-banner" role="note"><strong>Scope boundary</strong><p>The model reviews FUSE evidence. It does not discover vulnerabilities independently, replace deterministic validation, modify canonical findings, or establish vulnerability-detection accuracy. Results apply only to the recorded dataset, exact model tag, configuration, and hardware.</p></div>
+        <div class="authority-banner evaluation-note" role="note"><strong>Current evaluation</strong><p id="evaluation-interpretation">No model is recommended from the current snapshot. Read the recorded metrics and pending human review before using model output.</p></div>
       </section>
 
       <section id="results" class="benchmark-section" aria-labelledby="results-title">
@@ -45,6 +46,7 @@
           <article class="dashboard-card dashboard-card-wide"><h3>Disposition confusion matrix</h3><p>Expected disposition by row, model disposition by column. Only canonical disposition names are shown.</p><div class="table-scroll matrix-scroll"><table id="confusion-table"><caption>Exact disposition confusion matrix</caption></table></div></article>
           <article class="dashboard-card"><h3>Repeated-run stability</h3><p>A case is stable only when every configured repetition returns the same canonical disposition.</p><p id="stability-value" class="stability-value"></p></article>
           <article class="dashboard-card"><h3>Automated failure taxonomy</h3><p>Lexical and protocol flags are audit markers; semantic human review remains required.</p><ul id="failure-list" class="failure-list"></ul></article>
+          <article class="dashboard-card dashboard-card-wide"><h3>System and model resources</h3><p>CPU, RAM, and GPU values are system-wide samples. Ollama residency requires an exact-tag `/api/ps` match; missing values stay unavailable.</p><div class="table-scroll"><table id="resource-table"><caption>Resource observations for the selected exact model tag</caption><thead><tr><th>Measure</th><th>Summary</th><th>Coverage / notes</th></tr></thead><tbody></tbody></table></div></article>
         </div>
         <section class="publication-charts" aria-labelledby="publication-title"><h3 id="publication-title">R analysis charts</h3><p>Generated from the same versioned run artifact. R independently checks aggregate parity with Python.</p><div id="r-chart-list" class="r-chart-list"></div></section>
       </section>

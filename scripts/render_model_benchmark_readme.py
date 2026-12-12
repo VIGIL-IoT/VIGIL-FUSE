@@ -66,6 +66,27 @@ def render_summary(artifact: dict[str, Any]) -> str:
                     f"| {_code(model.get('model_tag', 'unknown'))} | {label} | {_metric(metric)} |"
                 )
         lines.append("")
+        all_abstained = all(
+            (
+                model_runs := [
+                    run
+                    for run in artifact.get("runs", [])
+                    if run.get("model_tag") == model.get("model_tag")
+                ]
+            )
+            and all(
+                run.get("score", {}).get("predicted_disposition") == "UNABLE_TO_DETERMINE"
+                for run in model_runs
+            )
+            for model in models
+        )
+        if all_abstained:
+            lines.extend(
+                [
+                    "**Evaluation decision:** no model is recommended from this campaign. Every recorded attempt returned `UNABLE_TO_DETERMINE`; the weak disposition agreement and automated unsupported-claim flags leave the optional review feature experimental. Semantic human review remains pending.",
+                    "",
+                ]
+            )
     lines.extend(
         [
             "Human semantic review: **PENDING HUMAN REVIEW**. A deterministic review sample and full versioned results are available in the [benchmark report](reports/model-benchmark/current.md), and the [dashboard source](site/benchmarks/model/). Model output does not modify canonical findings or replace deterministic validation.",

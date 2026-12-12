@@ -57,3 +57,47 @@ export function formatCount(metric) {
 export function findModel(snapshot, modelTag) {
   return snapshot.model_summaries.find((model) => model.model_tag === modelTag) ?? null;
 }
+
+function resourceValue(value, unit) {
+  if (!Number.isFinite(value)) return "n/a";
+  return unit === "bytes" ? `${(value / (1024 ** 3)).toFixed(2)} GiB` : `${value.toFixed(2)}%`;
+}
+
+export function resourceSummaryRows(snapshot, model) {
+  const attempts = snapshot.runs.filter((run) => run.model_tag === model.model_tag);
+  const summary = model.resource_summary ?? {};
+  const measures = [
+    ["CPU utilization mean", "cpu_utilization_percent_mean", "percent"],
+    ["CPU peak per inference", "cpu_utilization_percent_max", "percent"],
+    ["System RAM peak per inference", "system_ram_used_bytes_max", "bytes"],
+    ["GPU utilization mean", "gpu_utilization_percent_mean", "percent"],
+    ["GPU peak per inference", "gpu_utilization_percent_max", "percent"],
+    ["System GPU memory peak", "gpu_memory_used_bytes_max", "bytes"],
+    ["Ollama model VRAM peak", "model_vram_bytes_max", "bytes"]
+  ];
+  const rows = measures.map(([label, key, unit]) => {
+    const measured = attempts.filter((run) => Number.isFinite(run.resources?.[key])).length;
+    const average = summary[key];
+    const highest = summary[`${key}_max`];
+    const value = Number.isFinite(average)
+      ? `mean ${resourceValue(average, unit)}; highest ${resourceValue(highest, unit)}`
+      : "n/a";
+    return { label, value, coverage: `${measured}/${attempts.length} inferences` };
+  });
+  const resident = attempts.filter((run) => run.resources?.model_residency_observed === true).length;
+  rows.push({
+    label: "Ollama residency observed",
+    value: `${resident}/${attempts.length} inferences`,
+    coverage: "exact-tag /api/ps matches"
+  });
+  const warnings = [...new Set([
+    ...(summary.unavailable_metrics ?? []),
+    ...attempts.flatMap((run) => run.resources?.unavailable_metrics ?? [])
+  ])].sort();
+  rows.push({
+    label: "Telemetry warning codes",
+    value: warnings.length ? warnings.join(", ") : "none recorded",
+    coverage: "run-level union"
+  });
+  return rows;
+}

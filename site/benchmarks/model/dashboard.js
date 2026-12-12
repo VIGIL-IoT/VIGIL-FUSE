@@ -17,6 +17,7 @@ import {
   findModel,
   formatCount,
   formatMetric,
+  resourceSummaryRows,
   validateIndex,
   validateSnapshot
 } from "./data.js";
@@ -110,6 +111,33 @@ function renderLatency(model) {
     const value = values[index]; appendCell(row, "td", value == null ? "n/a" : `${value.toFixed(3)} s`); body.append(row);
   });
 }
+function renderResources(snapshot, model) {
+  const body = document.querySelector("#resource-table tbody"); body.replaceChildren();
+  for (const item of resourceSummaryRows(snapshot, model)) {
+    const row = document.createElement("tr");
+    appendCell(row, "th", item.label, "row-heading");
+    appendCell(row, "td", item.value);
+    appendCell(row, "td", item.coverage);
+    body.append(row);
+  }
+}
+function renderEvaluationNote(snapshot) {
+  const note = document.querySelector("#evaluation-interpretation");
+  const allAbstained = snapshot.model_summaries.length > 0 && snapshot.model_summaries.every((model) => {
+    const runs = snapshot.runs.filter((run) => run.model_tag === model.model_tag);
+    return runs.length > 0 && runs.every((run) => run.score?.predicted_disposition === "UNABLE_TO_DETERMINE");
+  });
+  if (allAbstained) {
+    const details = snapshot.model_summaries.map((model) => {
+      const agreement = model.summary.metrics.EXPECTED_DISPOSITION_RATE;
+      const unsupported = model.summary.metrics.UNSUPPORTED_SECURITY_CLAIM_RATE;
+      return `${model.model_tag}: ${formatMetric(agreement)} expected disposition agreement (${formatCount(agreement)}); ${formatMetric(unsupported)} unsupported-claim flags (${formatCount(unsupported)})`;
+    });
+    note.textContent = `No model is recommended by this snapshot. Every recorded attempt returned UNABLE_TO_DETERMINE. ${details.join(". ")} Keep optional model review experimental while semantic human review is pending.`;
+  } else {
+    note.textContent = "No default model recommendation is encoded by this snapshot. Compare the category and safety measures, then complete the pending semantic human review before selecting a model.";
+  }
+}
 function renderConfusion(model) {
   const table = document.querySelector("#confusion-table");
   const caption = document.createElement("caption"); caption.textContent = "Expected disposition by model disposition";
@@ -181,7 +209,7 @@ function renderSnapshot(snapshot, modelTag) {
   const model = findModel(snapshot, modelTag);
   if (!model) { status.textContent = `No results recorded for exact model tag ${modelTag}.`; return; }
   renderMetricCards(model); renderQuality(model); renderCategories(model); renderLatency(model);
-  renderConfusion(model); renderStability(model); renderFailures(model); renderProvenance(snapshot, model); renderHumanSample(snapshot, modelTag); renderRCharts(snapshot);
+  renderConfusion(model); renderStability(model); renderFailures(model); renderResources(snapshot, model); renderProvenance(snapshot, model); renderHumanSample(snapshot, modelTag); renderRCharts(snapshot); renderEvaluationNote(snapshot);
   status.textContent = `${snapshot.status} · ${snapshot.attempts_recorded}/${snapshot.attempts_planned} attempts · human review ${snapshot.manual_review?.human_adjudication ?? "PENDING"}`;
 }
 async function loadSnapshot(path) {

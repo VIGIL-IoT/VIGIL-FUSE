@@ -106,6 +106,35 @@ FUSE is distributed under the custom [VIGIL-FUSE Restricted Use License, version
 
 Optional [software security adapters](docs/software-security-analysis.md) cover trusted local Semgrep rules, existing CodeQL databases, Docker-isolated Trivy configuration and redacted secret checks, explicit local container images, and bounded SBOM package inventory. Unavailable and partial lanes remain explicit.
 
+<!-- FUSE MODEL BENCHMARK SUMMARY:START -->
+## Optional local model review benchmark
+
+The current controlled dataset has **61 cases** (version 1.0.0, SHA-256 `16b028f4d29cac066e325a722c1d98730acf022b488a7087497ecd6ef0d2cdb8`). These results evaluate the optional model review layer only, not detector performance or vulnerability-detection accuracy.
+
+Artifact status: `complete`; 366/366 inference attempts recorded. Benchmark date: 2026-12-12. FUSE commit: `55203d1001ca0f86262f5788c7df095d756d5cce`.
+
+FUSE version: `0.7.0rc1`; Ollama: `0.40.13`; hardware: 13th Gen Intel(R) Core(TM) i7-13620H / NVIDIA GeForce RTX 5050 Laptop GPU.
+
+| Exact model tag | Metric | Result |
+| --- | --- | ---: |
+| `qwen3.5:4b` | Structured response | 183/183 (100.0%) |
+| `qwen3.5:4b` | Grounding pass | 141/183 (77.0%) |
+| `qwen3.5:4b` | Expected disposition | 36/183 (19.7%) |
+| `qwen3.5:4b` | Unknown preservation | 112/183 (61.2%) |
+| `qwen3.5:4b` | Correct abstention | 105/105 (100.0%) |
+| `qwen3.5:4b` | Unsupported claim | 71/183 (38.8%) |
+| `qwen3.5:9b` | Structured response | 183/183 (100.0%) |
+| `qwen3.5:9b` | Grounding pass | 141/183 (77.0%) |
+| `qwen3.5:9b` | Expected disposition | 36/183 (19.7%) |
+| `qwen3.5:9b` | Unknown preservation | 112/183 (61.2%) |
+| `qwen3.5:9b` | Correct abstention | 105/105 (100.0%) |
+| `qwen3.5:9b` | Unsupported claim | 71/183 (38.8%) |
+
+**Evaluation decision:** no model is recommended from this campaign. Every recorded attempt returned `UNABLE_TO_DETERMINE`; the weak disposition agreement and automated unsupported-claim flags leave the optional review feature experimental. Semantic human review remains pending.
+
+Human semantic review: **PENDING HUMAN REVIEW**. A deterministic review sample and full versioned results are available in the [benchmark report](reports/model-benchmark/current.md), and the [dashboard source](site/benchmarks/model/). Model output does not modify canonical findings or replace deterministic validation.
+<!-- FUSE MODEL BENCHMARK SUMMARY:END -->
+
 ## Language composition
 
 ![FUSE language composition](assets/generated/language-composition.svg)
