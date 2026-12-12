@@ -1,0 +1,104 @@
+{
+  "schema_version": "0.7-rc1-passive-cohort-1",
+  "campaign": "VIGIL-FUSE 0.7.0rc1 bounded passive validation",
+  "claim_boundary": "Purposive static observations only. No independent adjudication, accuracy, prevalence, exploitability, or security claims.",
+  "scan_mode": "PASSIVE_STATIC_SOURCE_AND_CONFIGURATION_ANALYSIS",
+  "network_during_scan": false,
+  "target_builds_executed": false,
+  "target_scripts_executed": false,
+  "target_runtimes_executed": false,
+  "repositories": [
+    {
+      "id": "pyyaml",
+      "name": "yaml/pyyaml",
+      "url": "https://github.com/yaml/pyyaml",
+      "commit": "29d7735966c3dbb9043bb3975a372d12f3e2fe75",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "pyyaml",
+          "scope": "Pinned source checkout",
+          "target_label": "yaml/pyyaml at pinned revision"
+        }
+      ]
+    },
+    {
+      "id": "cjson",
+      "name": "DaveGamble/cJSON",
+      "url": "https://github.com/DaveGamble/cJSON",
+      "commit": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "cjson",
+          "scope": "Pinned source checkout",
+          "target_label": "DaveGamble/cJSON at pinned revision"
+        }
+      ]
+    },
+    {
+      "id": "fmt",
+      "name": "fmtlib/fmt",
+      "url": "https://github.com/fmtlib/fmt",
+      "commit": "eff23ba49edc3346823ceaecd4b1dde164371544",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "fmt",
+          "scope": "Pinned source checkout",
+          "target_label": "fmtlib/fmt at pinned revision"
+        }
+      ]
+    },
+    {
+      "id": "littlefs",
+      "name": "littlefs-project/littlefs",
+      "url": "https://github.com/littlefs-project/littlefs",
+      "commit": "6cb4e86540eca0d9ba62500a298385c9d863c8be",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "littlefs",
+          "scope": "Pinned source checkout",
+          "target_label": "littlefs-project/littlefs at pinned revision"
+        }
+      ]
+    },
+    {
+      "id": "gorilla-mux",
+      "name": "gorilla/mux",
+      "url": "https://github.com/gorilla/mux",
+      "commit": "db9d1d0073d27a0a2d9a8c1bc52aa0af4374d265",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "gorilla-mux",
+          "scope": "Pinned source checkout",
+          "target_label": "gorilla/mux at pinned revision"
+        }
+      ]
+    },
+    {
+      "id": "harden-runner",
+      "name": "step-security/harden-runner",
+      "url": "https://github.com/step-security/harden-runner",
+      "commit": "aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "harden-runner",
+          "scope": "Pinned source checkout",
+          "target_label": "step-security/harden-runner at pinned revision"
+        }
+      ]
+    }
+  ],
+  "fuse": {
+    "version": "0.7.0rc1",
+    "commit": "8b3db0418d2d0b1e561484baf5d0e6e2d106b0e4",
+    "source_tree_sha256": "ae5b9a41f422d69eece821209fb510f1149abe163aaafeef6e78f6a5c0c14ff6",
+    "source_tree_dirty": false,
+    "source_tree_scope": "src/vigil_fuse Python and JSON files plus pyproject.toml",
+    "source_tree_hash_algorithm": "SHA-256 over sorted relative path, NUL, file bytes, NUL"
+  }
+}
