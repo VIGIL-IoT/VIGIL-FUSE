@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+from types import SimpleNamespace
 
 from vigil_fuse import cli
 
@@ -104,6 +105,81 @@ def test_default_backend_preserves_success_status_and_v1_sidecar(tmp_path, monke
     assert report["schema_version"] == "fuse-formal-validation-1"
     assert report["status"] == "UNSAT"
     assert "routing" not in report
+
+
+def test_custom_backend_passes_explicit_toolchain_root_to_solver_runner(
+    tmp_path, monkeypatch
+) -> None:
+    from vigil_fuse import formal_validation
+
+    source_directory = tmp_path / "source"
+    source_directory.mkdir()
+    source = source_directory / "candidate.sv"
+    source.write_text(SOURCE, encoding="utf-8")
+    toolchain_root = tmp_path / "oss-cad-suite"
+    (toolchain_root / "bin").mkdir(parents=True)
+    (toolchain_root / "lib").mkdir()
+    output = tmp_path / "formal.json"
+    calls = []
+
+    def custom_unsat(problem, *, backend, timeout_seconds, target, **kwargs):
+        calls.append(kwargs)
+        return formal_validation.SolverExecution(
+            backend=backend,
+            status="UNSAT",
+            version="test solver",
+            problem_fingerprint=problem.fingerprint,
+            elapsed_seconds=0.01,
+            timeout_seconds=timeout_seconds,
+        )
+
+    model = formal_validation.TransitionSystem(
+        target_signal="debug_enable",
+        guard_signal="auth_ok",
+        input_signals=("auth_ok", "debug_req", "rst_n"),
+        assignments=(
+            formal_validation.GuardedAssignment(
+                target_signal="debug_enable",
+                condition=formal_validation.BooleanExpression.signal("auth_ok"),
+                value=formal_validation.BooleanExpression.signal("debug_req"),
+                line=1,
+            ),
+        ),
+        initial_value=False,
+    )
+    module = SimpleNamespace(kind="module", name="candidate")
+    parsed_rtl = SimpleNamespace(directives=(), units=(module,))
+    monkeypatch.setattr(formal_validation, "run_formal_solver", custom_unsat)
+    monkeypatch.setattr(
+        "vigil_fuse.parsers.antlr.systemverilog.adapter.parse_systemverilog",
+        lambda *_args, **_kwargs: SimpleNamespace(status="full", value=parsed_rtl),
+    )
+    monkeypatch.setattr(
+        "vigil_fuse.rtl_formal.lower_rtl_transition", lambda *_args, **_kwargs: model
+    )
+    code = cli.main(
+        [
+            "formal-validate-rtl",
+            str(source),
+            "--target",
+            "debug_enable",
+            "--guard",
+            "auth_ok",
+            "--toolchain-root",
+            str(toolchain_root),
+            "--backend",
+            "custom-smt",
+            "--solver",
+            "z3",
+            "--output",
+            str(output),
+        ],
+        _show_banner=False,
+    )
+
+    assert code == 0
+    assert len(calls) == 1
+    assert all(call["toolchain_root"] == toolchain_root for call in calls)
 
 
 def test_explicit_symbiyosys_backend_does_not_fall_back_to_custom_solver(

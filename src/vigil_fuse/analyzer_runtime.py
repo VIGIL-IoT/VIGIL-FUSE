@@ -1535,14 +1535,32 @@ def _run_with_environment(
     )
 
 
-def _tool_version(executable: str) -> str | None:
-    timeout = (
-        SANDBOX_TOOL_VERSION_TIMEOUT_SECONDS
-        if analyzer_sandbox_active()
-        else TOOL_VERSION_TIMEOUT_SECONDS
-    )
+def _tool_version(
+    executable: str,
+    *,
+    environment_overrides: Mapping[str, str] | None = None,
+    timeout_seconds: int | None = None,
+) -> str | None:
+    if timeout_seconds is None:
+        timeout = (
+            SANDBOX_TOOL_VERSION_TIMEOUT_SECONDS
+            if analyzer_sandbox_active()
+            else TOOL_VERSION_TIMEOUT_SECONDS
+        )
+    else:
+        if (
+            isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, int)
+            or not 1 <= timeout_seconds <= SANDBOX_TOOL_VERSION_TIMEOUT_SECONDS
+        ):
+            raise ValueError("Tool version timeout must be between 1 and 30 seconds")
+        timeout = timeout_seconds
     try:
-        completed = _run([executable, "--version"], timeout=timeout)
+        completed = _run(
+            [executable, "--version"],
+            timeout=timeout,
+            environment_overrides=environment_overrides,
+        )
     except (OSError, subprocess.TimeoutExpired, AnalyzerOutputLimitError):
         return None
     if completed.returncode != 0:
@@ -1551,9 +1569,18 @@ def _tool_version(executable: str) -> str | None:
     return redact_sensitive_text(lines[0][:120], max_chars=120) if lines else None
 
 
-def inspect_tool_version(executable: str) -> str | None:
+def inspect_tool_version(
+    executable: str,
+    *,
+    environment_overrides: Mapping[str, str] | None = None,
+    timeout_seconds: int | None = None,
+) -> str | None:
     """Return one bounded version line for an optional external tool."""
-    return _tool_version(executable)
+    return _tool_version(
+        executable,
+        environment_overrides=environment_overrides,
+        timeout_seconds=timeout_seconds,
+    )
 
 
 def run_bounded_host_tool(

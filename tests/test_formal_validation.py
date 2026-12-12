@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from dataclasses import replace
+import inspect
 import importlib.metadata
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -197,6 +199,52 @@ def test_solver_adapter_uses_fixed_backend_arguments_and_returns_values(
     assert result.version == "solver 1.0"
     assert result.problem_fingerprint == problem.fingerprint
     assert result.values
+
+
+def test_solver_toolchain_root_adds_companion_library_directory_to_child_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    parameters = inspect.signature(run_formal_solver).parameters
+    assert "toolchain_root" in parameters, "custom solver must accept its configured toolchain root"
+    if "toolchain_root" not in parameters:
+        return
+
+    root = tmp_path / "oss-cad-suite"
+    binary_directory = root / "bin"
+    library_directory = root / "lib"
+    binary_directory.mkdir(parents=True)
+    library_directory.mkdir()
+    executable = binary_directory / "cvc5.exe"
+    executable.write_bytes(b"fixture executable marker")
+    observed: dict[str, object] = {}
+
+    def run_tool(command, **kwargs):
+        observed["environment_overrides"] = kwargs.get("environment_overrides")
+        return subprocess.CompletedProcess(command, 0, "unsat\n", "")
+
+    monkeypatch.setattr(
+        "vigil_fuse.analyzer_runtime.resolve_host_executable",
+        lambda *_args, **_kwargs: str(executable),
+    )
+    monkeypatch.setattr(
+        "vigil_fuse.analyzer_runtime.inspect_tool_version",
+        lambda _path, **_kwargs: "cvc5",
+    )
+    monkeypatch.setattr("vigil_fuse.analyzer_runtime.run_bounded_host_tool", run_tool)
+
+    result = run_formal_solver(
+        serialize_bounded_query(_latch_on_auth_model(), bound=1),
+        backend="cvc5",
+        search_path=str(binary_directory),
+        toolchain_root=root,
+    )
+
+    assert result.status == "UNSAT"
+    environment = observed["environment_overrides"]
+    assert isinstance(environment, dict)
+    path_entries = environment["PATH"].split(os.pathsep)
+    assert str(binary_directory.resolve()) in path_entries
+    assert str(library_directory.resolve()) in path_entries
 
 
 @pytest.mark.parametrize(
@@ -434,7 +482,7 @@ def test_formal_doctor_reports_yosys_sby_solver_and_live_stages_independently() 
     assert sby["summary_status"] == "PARTIAL"
 
 
-def test_formal_doctor_marks_an_invalid_isolated_toolchain_root_partial(
+def test_formal_doctor_marks_an_invalid_configured_toolchain_root_partial(
     tmp_path, monkeypatch
 ) -> None:
     monkeypatch.setattr(

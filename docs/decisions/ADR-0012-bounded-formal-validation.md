@@ -5,34 +5,40 @@
 
 ## Context
 
-FUSE already separates discovery, structured evidence, contextualization, validation, and final assessment. Selected candidates can benefit from reproducible solver questions, but translating arbitrary RTL into a full hardware model would require preprocessing, elaboration, clock/reset semantics, hierarchy, widths, and build selection that the current analyzer does not establish.
+FUSE separates candidate discovery, structural evidence, validation, and final assessment. Formal methods can strengthen selected RTL candidates, but a security result depends on the chosen source, build configuration, property, reset and clock semantics, and environmental assumptions. Parser success or a solver's native status is not enough to claim a design is secure.
 
-The implementation therefore starts with an explicit, narrow one-bit sequential RTL subset and a separate synthetic Promela model. Normal scans do not invoke a solver or change finding state.
+The prior custom route translates a narrow one-bit RTL subset to SMT-LIB. The assurance campaign adds one versioned debug authorization property, a bounded Yosys/SymbiYosys adapter, trace normalization, and evidence-graph import. It also measures a pinned external corpus without making claims about those projects' security.
 
 ## Decision
 
-- FUSE lowers the supported RTL subset from its own RTL IR into a small Boolean transition model. It does not expose ANTLR parser types to the formal layer.
-- FUSE serializes deterministic SMT-LIB 2 with generated symbols, a SHA-256 fingerprint, and a separate JSON sidecar. The sidecar records assumptions and provenance, but no original RTL or source expressions.
-- Z3 and cvc5 are independent optional CLI backends. Both receive the same query through fixed argument lists and the existing bounded host-tool runner. Disagreement is preserved rather than resolved by preference.
-- SAT and UNSAT are finite-bound outcomes for the encoded model. There is no proof artifact and no automatic security finding.
-- SPIN operates only on a FUSE-authored fixed Promela demonstration. Arbitrary RTL is not converted to Promela.
-- Solver, adapter, and live-validation readiness are reported separately, with a derived summary.
+- Keep the custom SMT route for small FUSE-owned Boolean transition models whose semantics can be stated exactly. It owns deterministic SMT-LIB serialization and sends identical query bytes to Z3 and cvc5.
+- Use the optional Yosys/SymbiYosys route for the RTL subset the adapter can prepare with a generated temporary harness. It runs bounded model checking only. The target source tree remains unchanged.
+- Keep SPIN for explicit protocol/FSM models. The current command checks only one FUSE-authored synthetic Promela example; it does not translate target RTL.
+- Keep Bitwuzla evaluation-only. It agrees on the measured property and small microbenchmarks, but those tiny queries show no reliable performance advantage and do not justify adding a product backend.
+- Preserve backend-native outcomes, method, bound, assumptions, version, and fingerprint in a normalized, versioned artifact. A bounded no-counterexample result is distinct from an unbounded proof. The current adapter emits no `PROPERTY_PROVEN` result.
+- The initial catalog contains `FUSE-PROP-RTL-DEBUG-AUTH@1`, a falsifiable bounded property with explicit target, guard, clock, and reset bindings plus a structural-evidence contract. The catalog is intentionally narrow; property names alone do not establish applicability.
+- Keep formal validation opt-in. `auto` uses only a route whose model is supported and required tools are available, preferring custom SMT when both routes qualify. Runtime errors do not trigger a silent fallback.
+- Attach validation artifacts to evidence graphs without modifying the source `Finding`. Imported traces are compact artifacts, not a node per clock cycle.
 
-## Solver abstraction evaluation
+## Tooling and differential evidence
 
-Direct SMT-LIB serialization was selected over PySMT as the core abstraction. The model language is deliberately small, and FUSE needs stable, reviewable solver input plus the ability to run two independent command-line solvers over identical bytes. This keeps the formula contract owned by FUSE and avoids making a solver binding part of the FUSE Python environment.
+The campaign used an isolated OSS CAD Suite release unpacked in the user environment after verifying its published digest. It did not change global `PATH`, make a base-package dependency, or add tool downloads to normal scans. The Windows cvc5 child process required the suite's `bin` and `lib` directories in its bounded environment; this is documented setup friction, not a new global requirement.
 
-PySMT 0.10.0 was installed only in the isolated Python 3.12.10 evaluation environment alongside `z3-solver` 5.5.0.0 and `cvc5` 1.5.0. `pysmt-install --check` recognized Z3 but its cvc5 check failed when PySMT called `cvc5.Solver()` without the constructor argument required by the installed cvc5 Python binding. Direct Z3 and cvc5 executables both accepted the generated SMT-LIB and agreed on both controlled fixtures. The Python bindings are therefore not project dependencies.
+The recorded versions were Z3 4.15.5, cvc5 1.0.1-dev with local modifications, Bitwuzla 0.9.1, Yosys 0.71+220, and SBY v0.71-7-gb21f778. The cvc5 build was a development build, not a clean release binary. The direct custom SMT safe query and guard-removed mutation produced identical SMT bytes, assumptions, bound, and fingerprints across Z3, cvc5, and Bitwuzla. All three agreed: the safe fixture was UNSAT and the mutation was SAT. SBY agreed on the same expected bounded outcomes using Z3 and cvc5. This is controlled fixture evidence, not a statement that every backend produces equivalent models for arbitrary RTL.
 
-## Alternatives and future tools
+On direct, fixed-shape modular-increment SMT microbenchmarks, all three solvers returned UNSAT at 8, 32, and 64 bits. Observed one-run times ranged from 0.080998 to 0.203 seconds. These queries do not measure FUSE RTL width coverage, and no memory benchmark was run. The state-transition example used FUSE's one-bit model and a four-transition bound. Results and digests are in the [evaluation report](../experiments/formal-hardware-assurance-2026-12-11.md) and its [machine-readable artifact](../../reports/experiments/formal-hardware-assurance-2026-12-11.json).
 
-- **PySMT:** not selected as the core abstraction because the required serializer and two CLI backends are small, the SMT-LIB file is the audit artifact, and the tested PySMT/cvc5 Python integration had an API mismatch.
-- **Bitwuzla:** defer a backend until a concrete bit-vector workload shows a useful independent comparison or performance need. It can be evaluated later against the same serialized SMT-LIB. See the [official Bitwuzla project](https://github.com/bitwuzla/bitwuzla).
-- **SymbiYosys:** prefer evaluating it for broader RTL properties when FUSE can establish the selected build, frontend/preprocessor settings, and supported synthesis semantics. It offers a hardware-oriented formal flow that is more suitable than extending this restricted lowerer into an incomplete project elaborator. See the [official SymbiYosys project](https://github.com/YosysHQ/sby).
-- **SPIN/Promela:** retained only as a synthetic finite-state/protocol demonstration. A future product adapter must define a separate source model and provenance contract before it can validate user evidence.
+## Interpretation and trust limits
 
-## Limitations
+- `COUNTEREXAMPLE_FOUND` means a trace violates the encoded property within the recorded model and bound. It is evidence against that modeled invariant, not confirmation of a practical exploit.
+- `BOUNDED_NO_COUNTEREXAMPLE` means only that none was found within the finite bound. It is not an unbounded proof.
+- `UNKNOWN`, `TIMEOUT`, `UNSUPPORTED`, `TOOL_ERROR`, `MODEL_INCOMPLETE`, and `VALIDATION_CONFLICT` remain inconclusive. Missing reset/clock information and unsupported RTL never turn into a favorable result.
+- The custom SMT model uses two-state Boolean values; SystemVerilog X/Z semantics are not represented. The SBY adapter also makes no four-state equivalence claim. The accepted initial property models one positive-edge clock and synchronous active-low reset. Asynchronous reset events, multi-clock behavior, hierarchy, preprocessing, resolved build selection, and physical interfaces remain outside the supported contract.
+- The evidence graph validates the report, selected finding, source identity, and property binding before adding evidence. Missing source-file hashes are recorded as limitations; they are not treated as a verified match.
+- The real-world corpus records exact pinned source snapshots and license texts. It measures parser compatibility and lexical assertion/assumption/cover macro presence only. No external corpus row was formally validated.
 
-The RTL adapter supports one module, scalar ANSI ports, one resettable `always_ff` target, a small Boolean expression grammar, and a finite bound from 1 to 10. It rejects signed declarations, inherited packed widths, and module items beyond simple signal declarations and the selected process rather than guessing their semantics. It does not model buses, arithmetic, multiple state variables, multiple writers, preprocessing, includes, hierarchy, generated RTL, full SystemVerilog elaboration, gate-level behavior, timing, or physical exposure. Asynchronous reset events are not modeled as independent mid-trace events; the reset is constrained at state zero and the recognized procedural transition is encoded under the documented subset.
+## Why not reuse one engine for every job?
 
-SPIN checks the fixed example only. Neither solver results nor the synthetic SPIN counterexample validate a vulnerability in a target repository. Details and exact observed outputs are in the [smoke evidence record](../experiments/formal-validation-smoke-2026-12-11.md).
+Direct SMT is useful when FUSE owns a small, explicit transition model and wants byte-identical independent solver checks. Yosys/SymbiYosys should own RTL preparation and broader supported hardware BMC rather than having FUSE grow an incomplete synthesis frontend. SPIN should handle an explicit protocol/state-machine model when one exists, not an inferred translation of arbitrary RTL. The product should add only the property binding, execution bounds, provenance, normalization, evidence graph, and conservative interpretation around those tools.
+
+The [official SymbiYosys documentation](https://yosyshq.readthedocs.io/projects/sby/en/stable/) describes bounded and unbounded safety checks, cover generation, and liveness flows. FUSE currently invokes only a bounded safety flow. The [Yosys installation guide](https://yosyshq.readthedocs.io/projects/yosys/en/stable/getting_started/installation.html) lists a prebuilt Windows 10/11 OSS CAD Suite target while recommending WSL for source builds on Windows. The evaluation used the prebuilt suite. Bitwuzla's [official build guide](https://bitwuzla.github.io/docs/install.html) describes a MinGW-w64 or MSYS2 route for Windows; the campaign used the suite-provided binary and did not validate a standalone build. Bitwuzla supports bit-vectors, floating point, arrays, and uninterpreted functions, but remains evaluation-only because these bounded measurements did not show a dependable runtime advantage.

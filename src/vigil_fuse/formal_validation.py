@@ -438,6 +438,7 @@ def run_formal_solver(
     timeout_seconds: int = DEFAULT_SOLVER_TIMEOUT_SECONDS,
     target: Path | None = None,
     search_path: str | None = None,
+    toolchain_root: Path | None = None,
 ) -> SolverExecution:
     """Run a locally installed solver with fixed arguments, timeout, and output cap."""
     if backend not in {"z3", "cvc5"}:
@@ -450,6 +451,7 @@ def run_formal_solver(
         resolve_host_executable,
         run_bounded_host_tool,
     )
+    from .formal_toolchain import formal_tool_environment
     from .path_safety import safe_write_text
 
     executable = resolve_host_executable(backend, search_path=search_path, target=target)
@@ -463,7 +465,29 @@ def run_formal_solver(
             timeout_seconds=timeout_seconds,
             diagnostic_code="solver-not-found",
         )
-    version = inspect_tool_version(executable)
+    environment_overrides = None
+    if toolchain_root is not None:
+        try:
+            environment_overrides = formal_tool_environment(
+                (executable,), toolchain_root=toolchain_root, target=target
+            )
+        except (OSError, RuntimeError, ValueError):
+            return SolverExecution(
+                backend=backend,
+                status="UNSUPPORTED",
+                version=None,
+                problem_fingerprint=problem.fingerprint,
+                elapsed_seconds=0.0,
+                timeout_seconds=timeout_seconds,
+                diagnostic_code="unsafe-toolchain-path",
+            )
+    version = (
+        inspect_tool_version(
+            executable, environment_overrides=environment_overrides, timeout_seconds=15
+        )
+        if environment_overrides is not None
+        else inspect_tool_version(executable)
+    )
     command_prefix = (
         [executable, "-smt2", "-model"]
         if backend == "z3"
@@ -478,6 +502,7 @@ def run_formal_solver(
                 [*command_prefix, str(query_path)],
                 timeout=timeout_seconds,
                 output_limit_bytes=MAX_SOLVER_OUTPUT_BYTES,
+                environment_overrides=environment_overrides,
             )
             status = _solver_status(first.stdout)
             elapsed = time.monotonic() - started
@@ -519,6 +544,7 @@ def run_formal_solver(
                     [*command_prefix, str(query_path)],
                     timeout=max(1, int(remaining_seconds)),
                     output_limit_bytes=MAX_SOLVER_OUTPUT_BYTES,
+                    environment_overrides=environment_overrides,
                 )
             except subprocess.TimeoutExpired:
                 return SolverExecution(

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "fusesoc-blinky",
+      "category": "small-verilog-design",
+      "repository": "fusesoc/blinky",
+      "revision": "496eae5e447151c1ca720f995d292e2e99349b22",
+      "source_path": "blinky.v",
+      "snapshot": "external/blinky.v",
+      "git_blob_sha1": "2a1c67d97d35133b768a4fbc8a749349b89bbcbd",
+      "license_spdx": "MIT",
+      "license_path": "licenses/fusesoc-blinky-LICENSE.txt",
+      "expected_formal_scope": "parser-only; no security property is inferred"
+    },
+    {
+      "id": "ibex-core",
+      "category": "risc-v-core",
+      "repository": "lowRISC/ibex",
+      "revision": "58bb9a30d47324e51f1cb228f87a19273088ee7d",
+      "source_path": "rtl/ibex_core.sv",
+      "snapshot": "external/ibex_core.sv",
+      "git_blob_sha1": "a8021c68b5ce6aeaca11843225076ff291385822",
+      "license_spdx": "Apache-2.0",
+      "license_path": "licenses/ibex-LICENSE.txt",
+      "expected_formal_scope": "parser and assertion inventory only"
+    },
+    {
+      "id": "secworks-aes-core",
+      "category": "crypto-block",
+      "repository": "secworks/aes",
+      "revision": "422caf0c7099b00fff748d903e5494812d4a1dde",
+      "source_path": "src/rtl/aes_core.v",
+      "snapshot": "external/aes_core.v",
+      "git_blob_sha1": "0fb912c10870c0aa6542efbd2d81167d69d13520",
+      "license_spdx": "BSD-2-Clause",
+      "license_path": "licenses/secworks-aes-LICENSE.txt",
+      "expected_formal_scope": "parser and assertion inventory only"
+    },
+    {
+      "id": "verilog-i2c-master",
+      "category": "fpga-peripheral",
+      "repository": "alexforencich/verilog-i2c",
+      "revision": "a65be4045e898a52e791c6ee71f8f79a7cd2e129",
+      "source_path": "rtl/i2c_master.v",
+      "snapshot": "external/i2c_master.v",
+      "git_blob_sha1": "9c69b48e235a98a32c5157b27584db4d65811127",
+      "license_spdx": "MIT",
+      "license_path": "licenses/verilog-i2c-COPYING.txt",
+      "expected_formal_scope": "parser and assertion inventory only"
+    },
+    {
+      "id": "opentitan-alert-handler",
+      "category": "security-controller",
+      "repository": "lowRISC/opentitan",
+      "revision": "2336a558b077a7a4ca0b6823bbbeeb41c02c57e7",
+      "source_path": "hw/top_earlgrey/ip_autogen/alert_handler/rtl/alert_handler.sv",
+      "snapshot": "external/opentitan_alert_handler.sv",
+      "git_blob_sha1": "3c27b78f3bf94b644b2d070ac2b72fbc13bd176c",
+      "license_spdx": "Apache-2.0",
+      "license_path": "licenses/opentitan-LICENSE.txt",
+      "expected_formal_scope": "parser and assertion inventory only"
+    }
+  ],
+  "formal_fixtures": [
+    {
+      "id": "debug-auth-safe",
+      "path": "tests/fixtures/formal/guard_clearing.sv",
+      "expected_custom_status": "UNSAT",
+      "expected_comparison": "AGREEMENT_BOUNDED_NO_COUNTEREXAMPLE"
+    },
+    {
+      "id": "debug-auth-guard-removed",
+      "path": "tests/fixtures/formal_hardware/debug_control_unguarded.sv",
+      "expected_custom_status": "SAT",
+      "expected_comparison": "AGREEMENT_COUNTEREXAMPLE"
+    },
+    {
+      "id": "debug-auth-latched",
+      "path": "tests/fixtures/formal/guard_latched.sv",
+      "expected_custom_status": "SAT",
+      "expected_comparison": "AGREEMENT_COUNTEREXAMPLE"
+    },
+    {
+      "id": "debug-auth-missing-reset",
+      "path": "tests/fixtures/formal_hardware/debug_control_no_reset.sv",
+      "expected_custom_status": "UNSUPPORTED",
+      "expected_comparison": "INCONCLUSIVE"
+    },
+    {
+      "id": "debug-auth-missing-clock",
+      "path": "tests/fixtures/formal_hardware/debug_control_no_clock.sv",
+      "expected_custom_status": "UNSUPPORTED",
+      "expected_comparison": "INCONCLUSIVE"
+    }
+  ]
+}
