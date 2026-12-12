@@ -382,7 +382,7 @@ report <- c(report,
     document$manual_review$failure_sample_count %||% 0,
     document$manual_review$pass_sample_count %||% 0,
     document$manual_review$failure_count %||% 0,
-    length(runs)
+    length(document$runs)
   ), "",
   "| Case | Category | Model | Repeat | Automated result | Human review | Notes |",
   "| --- | --- | --- | --- | --- | --- | --- |"
