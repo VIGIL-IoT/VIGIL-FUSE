@@ -59,7 +59,7 @@ jobs:
         working-directory: research/R/model-benchmark
         run: |
           Rscript -e 'options(repos = c(CRAN = "https://cloud.r-project.org")); install.packages("svglite", lib = renv::paths$library(), type = "win.binary")'
-          Rscript -e 'stopifnot(as.character(packageVersion("svglite")) == "2.2.2"); renv::snapshot(prompt = FALSE)'
+          Rscript -e 'stopifnot(as.character(packageVersion("svglite")) == "2.3.0"); renv::snapshot(prompt = FALSE)'
       - name: Upload generated R lockfile for review
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
