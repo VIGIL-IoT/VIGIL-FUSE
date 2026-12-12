@@ -18,7 +18,7 @@ license = "LicenseRef-VIGIL-FUSE-Restricted-Use-1.2"
 license-files = ["LICENSE"]
 keywords = ["embedded security", "firmware analysis", "IoT", "static analysis"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Environment :: Console",
   "Intended Audience :: Developers",
   "Intended Audience :: Information Technology",

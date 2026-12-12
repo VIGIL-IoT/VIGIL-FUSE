@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.0-rc1 - 2026-12-12
+
 ### Added
 
 - Added separate `authorize-target` and `validate` commands for inert planning and explicitly authorized TLS protocol observations with a digest-pinned local SSLyze container.

@@ -18,11 +18,13 @@ FUSE is a local analysis tool for embedded and IoT repositories. It collects bou
 
 **Canonical repository:** [VIGIL-IoT/VIGIL-FUSE](https://github.com/VIGIL-IoT/VIGIL-FUSE)
 
-**Source version:** `0.6.0`
+**Source version:** `0.7.0rc1`
 
 **Stable release:** `0.6.0`.
 
 See the [0.6.0 release notes](docs/releases/0.6.0.md) and [release audit](docs/releases/0.6-readiness.md) for scope, evidence, and limitations.
+
+This checkout is an untagged release-candidate source. The 0.7.0 release candidate has not been published; 0.6.0 remains the latest stable release.
 
 The standalone [ShivuXD/FUSE](https://github.com/ShivuXD/FUSE) repository was used for competition and integration work. The canonical repository now carries its adapted production and research features. See the [final migration report](docs/standalone-fuse-final-migration.md) and [machine-readable parity ledger](migration/full-parity-ledger.json) for branch accounting, exclusions, and verification evidence.
 
