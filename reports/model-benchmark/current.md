@@ -97,6 +97,7 @@ CPU and RAM values are system-wide samples taken during inference; GPU values ar
 | `qwen3.5:9b` | System GPU memory peak | mean 4.39 GiB; highest 4.43 GiB | 183/183 inferences |
 | `qwen3.5:9b` | Ollama model VRAM peak | n/a | 0/183 inferences |
 | `qwen3.5:9b` | Ollama residency observed | 0/183 inferences | `/api/ps` exact-tag matches |
+| `qwen3.5:9b` | Ollama residency telemetry coverage | INCOMPLETE | 0/183 exact-tag matches recorded; cause unresolved |
 | `qwen3.5:9b` | Telemetry warning codes | none recorded | run-level union |
 
 ## Metric definitions

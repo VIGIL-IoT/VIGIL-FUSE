@@ -434,6 +434,9 @@ for (model_tag in model_tags) {
     resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | %s | %s | %d/%d inferences |", markdown_code(model_tag), field$label, value_text, observed, denominator))
   }
   resident <- sum(vapply(model_rows, function(row) isTRUE(row$resources$model_residency_observed), logical(1)))
+  if (resident < denominator) {
+    resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Ollama residency telemetry coverage | INCOMPLETE | %d/%d exact-tag matches recorded; cause unresolved |", markdown_code(model_tag), resident, denominator))
+  }
   warnings <- unlist(resource$unavailable_metrics %||% character(), use.names = FALSE)
   resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Ollama residency observed | %d/%d inferences | `/api/ps` exact-tag matches |", markdown_code(model_tag), resident, denominator))
   resource_report_rows <- c(resource_report_rows, sprintf("| `%s` | Telemetry warning codes | `%s` | run-level union |", markdown_code(model_tag), markdown_code(if (length(warnings)) paste(warnings, collapse = ", ") else "none recorded")))

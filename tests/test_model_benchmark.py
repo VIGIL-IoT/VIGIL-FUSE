@@ -383,6 +383,34 @@ def test_archived_results_are_content_addressed_and_never_overwritten(tmp_path: 
     )
 
 
+@pytest.mark.parametrize(
+    ("models", "expected_residency"),
+    [
+        ([{"name": "qwen3.5:9b-alias", "model": "qwen3.5:9b"}], True),
+        ([{"name": "qwen3.5:9b-alias", "model": "qwen3.5:9b-alias"}], False),
+    ],
+)
+def test_resource_sampler_marks_exact_tag_residency_coverage(
+    models: list[dict[str, str]], expected_residency: bool
+) -> None:
+    from scripts.benchmark_reasoning_model import ResourceSampler
+
+    class FakeClient:
+        def running_models(self) -> list[dict[str, str]]:
+            return models
+
+    sampler = ResourceSampler(FakeClient(), "qwen3.5:9b")
+    sampler.psutil = None
+    with patch(
+        "scripts.benchmark_reasoning_model.subprocess.run",
+        return_value=subprocess.CompletedProcess(["nvidia-smi"], 1, stdout="", stderr=""),
+    ):
+        sampler._sample()
+
+    assert sampler.samples[0]["model_resident"] is expected_residency
+    assert ("OLLAMA_RESIDENCY_NOT_OBSERVED" in sampler.errors) is (not expected_residency)
+
+
 def test_multi_model_runner_records_failures_and_resumes_without_duplicates(tmp_path: Path) -> None:
     from scripts.benchmark_reasoning_model import build_parser, run_campaign
 
@@ -746,6 +774,10 @@ def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> N
     )
     assert (output_path / "charts" / "confusion-qwen3-5-4b.svg").is_file()
     report = (output_path / "current.md").read_text(encoding="utf-8")
+    assert (
+        "| `qwen3.5:4b` | Ollama residency telemetry coverage | INCOMPLETE | "
+        "0/4 exact-tag matches recorded; cause unresolved |"
+    ) in report
     assert r"\| \[click\](https://evil.example)" in report
     assert r"\#\# Injected &lt;img src=x onerror=alert(1)&gt;" in report
     assert "[click](https://evil.example)" not in report

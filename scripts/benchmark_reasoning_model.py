@@ -300,6 +300,7 @@ class ResourceSampler:
                 sample["model_resident"] = True
             else:
                 sample["model_resident"] = False
+                self.errors.add("OLLAMA_RESIDENCY_NOT_OBSERVED")
         except (OSError, ValueError, TypeError):
             self.errors.add("OLLAMA_RESIDENCY_UNAVAILABLE")
         self.samples.append(sample)
