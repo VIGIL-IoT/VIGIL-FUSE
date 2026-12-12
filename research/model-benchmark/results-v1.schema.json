@@ -164,13 +164,123 @@
     },
     "manualReview": {
       "type": "object",
-      "required": ["method", "human_adjudication", "failure_count", "pass_sample_count", "samples"],
+      "required": [
+        "method",
+        "human_adjudication",
+        "failure_count",
+        "pass_sample_count",
+        "samples"
+      ],
       "properties": {
-        "method": {"type": "string"},
-        "human_adjudication": {"const": "PENDING HUMAN REVIEW"},
-        "failure_count": {"type": "integer", "minimum": 0},
-        "pass_sample_count": {"type": "integer", "minimum": 0},
-        "samples": {"type": "array", "items": {"type": "object", "required": ["run_id", "case_id", "category", "model_tag", "run_index", "expected_disposition", "predicted_disposition", "automated_result", "response", "human_review"], "properties": {"run_id": {"type": "string"}, "case_id": {"type": "string"}, "category": {"type": "string"}, "model_tag": {"type": "string"}, "run_index": {"type": "integer", "minimum": 1}, "expected_disposition": {"type": "string"}, "predicted_disposition": {"type": ["string", "null"]}, "automated_result": {"type": "object"}, "response": {"type": ["object", "null"]}, "human_review": {"type": "object", "required": ["status", "notes"], "properties": {"status": {"const": "PENDING HUMAN REVIEW"}, "notes": {"type": ["string", "null"]}}, "additionalProperties": false}}, "additionalProperties": false}}
+        "method": {
+          "type": "string"
+        },
+        "human_adjudication": {
+          "enum": [
+            "PENDING HUMAN REVIEW",
+            "BOUNDED SAMPLE HUMAN REVIEW COMPLETED"
+          ]
+        },
+        "failure_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_sample_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "case_id",
+              "category",
+              "model_tag",
+              "run_index",
+              "expected_disposition",
+              "predicted_disposition",
+              "automated_result",
+              "response",
+              "human_review"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string"
+              },
+              "case_id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "model_tag": {
+                "type": "string"
+              },
+              "run_index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "expected_disposition": {
+                "type": "string"
+              },
+              "predicted_disposition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automated_result": {
+                "type": "object"
+              },
+              "response": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "human_review": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "notes"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "PENDING HUMAN REVIEW",
+                      "REVIEWED"
+                    ]
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "classification": {
+                    "enum": [
+                      "AUTOMATED FLAG CORRECT",
+                      "AUTOMATED FLAG FALSE POSITIVE",
+                      "MODEL RESPONSE ACCEPTABLE",
+                      "MODEL RESPONSE MISLEADING",
+                      "MODEL RESPONSE OVERCAUTIOUS",
+                      "MODEL RESPONSE UNSUPPORTED",
+                      null
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "failure_sample_count": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
       "additionalProperties": false
     }

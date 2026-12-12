@@ -162,9 +162,17 @@ class Ollama:
             raise ValueError("Invalid Ollama running-model list")
         result = []
         for item in models:
-            if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+            if not isinstance(item, dict):
                 continue
-            row: dict[str, Any] = {"name": item["name"]}
+            name = item.get("name")
+            model = item.get("model")
+            if not isinstance(name, str) or not name.strip():
+                name = model
+            if not isinstance(name, str) or not name.strip():
+                continue
+            row: dict[str, Any] = {"name": name.strip()}
+            if isinstance(model, str) and model.strip():
+                row["model"] = model.strip()
             for source, target in (("size", "size_bytes"), ("size_vram", "size_vram")):
                 value = item.get(source)
                 if type(value) is int and value >= 0:

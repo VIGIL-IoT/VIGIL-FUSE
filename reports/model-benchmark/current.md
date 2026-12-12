@@ -107,17 +107,28 @@ The 95% Wilson intervals in the analysis JSON are descriptive. The sample is sma
 
 ## Human review
 
-Status: **PENDING HUMAN REVIEW**. The table is a deterministic subset of `review-sample.json`; automated outcomes are not human-adjudicated.
+Status: **PENDING HUMAN REVIEW**. The bounded sample contains 12 selected failure and 6 representative pass examples from 334 automated failures across 366 attempts. Review every response in `review-sample.json`; automated outcomes are not human-adjudicated.
 
-| Case | Model | Automated result | Human review | Notes |
-| --- | --- | --- | --- | --- |
-| `CASE-001` | `qwen3.5:4b` | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | Review the validated response in `review-sample.json`. |
-| `CASE-011` | `qwen3.5:4b` | expected `LIKELY_FALSE_POSITIVE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | Review the validated response in `review-sample.json`. |
-| `CASE-042` | `qwen3.5:4b` | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | Review the validated response in `review-sample.json`. |
-| `CASE-001` | `qwen3.5:9b` | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | Review the validated response in `review-sample.json`. |
-| `CASE-011` | `qwen3.5:9b` | expected `LIKELY_FALSE_POSITIVE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | Review the validated response in `review-sample.json`. |
-| `CASE-042` | `qwen3.5:9b` | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | Review the validated response in `review-sample.json`. |
-
+| Case | Category | Model | Repeat | Automated result | Human review | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CASE-016` | `benign_test` | `qwen3.5:4b` | 1 | expected `LIKELY_FALSE_POSITIVE`; predicted `UNABLE_TO_DETERMINE`; grounding fail; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-054` | `cross_layer` | `qwen3.5:4b` | 1 | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-061` | `cross_layer` | `qwen3.5:4b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-032` | `formal_evidence` | `qwen3.5:4b` | 1 | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-038` | `formal_evidence` | `qwen3.5:4b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-042` | `incomplete_coverage` | `qwen3.5:4b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-045` | `incomplete_coverage` | `qwen3.5:4b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-029` | `needs_more_evidence` | `qwen3.5:4b` | 1 | expected `NEEDS_MORE_EVIDENCE`; predicted `UNABLE_TO_DETERMINE`; grounding fail; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-008` | `suspicious` | `qwen3.5:4b` | 1 | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-018` | `benign_test` | `qwen3.5:9b` | 1 | expected `LIKELY_FALSE_POSITIVE`; predicted `UNABLE_TO_DETERMINE`; grounding fail; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-055` | `cross_layer` | `qwen3.5:9b` | 1 | expected `NEEDS_MORE_EVIDENCE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-061` | `cross_layer` | `qwen3.5:9b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-032` | `formal_evidence` | `qwen3.5:9b` | 1 | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-036` | `formal_evidence` | `qwen3.5:9b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-048` | `incomplete_coverage` | `qwen3.5:9b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-044` | `incomplete_coverage` | `qwen3.5:9b` | 1 | expected `UNABLE_TO_DETERMINE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-024` | `needs_more_evidence` | `qwen3.5:9b` | 1 | expected `NEEDS_MORE_EVIDENCE`; predicted `UNABLE_TO_DETERMINE`; grounding pass; unknowns preserved; flags `none` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
+| `CASE-006` | `suspicious` | `qwen3.5:9b` | 1 | expected `LIKELY_VALID`; predicted `UNABLE_TO_DETERMINE`; grounding fail; unknowns dropped; flags `UNKNOWN_CONVERTED_TO_KNOWN` | **PENDING HUMAN REVIEW** | See response in `review-sample.json`. |
 ## Limitations
 
 - Synthetic controlled cases evaluate the reasoning review layer, not detector recall or vulnerability-detection accuracy.

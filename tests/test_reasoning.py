@@ -405,7 +405,7 @@ def test_ollama_inventory_keeps_exact_local_tags_and_digests() -> None:
             ]
         },
         {"version": "0.40.13"},
-        {"models": [{"name": "qwen3.5:4b", "size": 1024, "size_vram": 512}]},
+        {"models": [{"model": "qwen3.5:9b", "size": 2048, "size_vram": 1024}]},
     ]
     with patch.object(Ollama, "_request", side_effect=responses) as request:
         client = Ollama(ReasoningConfig())
@@ -416,7 +416,15 @@ def test_ollama_inventory_keeps_exact_local_tags_and_digests() -> None:
     assert models[0]["digest"] == "digest-4b"
     assert models[0]["quantization_level"] == "Q4_K_M"
     assert version == "0.40.13"
-    assert running == [{"name": "qwen3.5:4b", "size_bytes": 1024, "size_vram": 512}]
+    assert running == [
+        {
+            "name": "qwen3.5:9b",
+            "model": "qwen3.5:9b",
+            "size_bytes": 2048,
+            "size_vram": 1024,
+        }
+    ]
+    assert "qwen3.5:9b" in {running[0].get("name"), running[0].get("model")}
     assert [call.args[0] for call in request.call_args_list] == [
         "/api/tags",
         "/api/version",

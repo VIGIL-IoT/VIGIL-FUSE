@@ -4,7 +4,7 @@
 - `snapshots/*.json` preserves prior distinct result sets; the dashboard can select any archived snapshot.
 - `current.md` and `analysis-summary.json` are generated from `current.json` by the R analysis.
 - `charts/*.svg` are R-generated visualizations. They are checked with the analysis artifact.
-- `review-sample.json` contains all automated failures and up to ten deterministic SHA-256-ranked passes. Human semantic adjudication is explicitly `PENDING HUMAN REVIEW`.
+- `review-sample.json` is a bounded, deterministic sample: one lowest-index attempt per case/model, with up to one SHA-256-ranked example in each model/category/outcome group. `failure_count` covers the full run population; `failure_sample_count` and `pass_sample_count` describe selected examples. Human semantic adjudication remains `PENDING HUMAN REVIEW` until a reviewer classifies every sample entry.
 - `current.checkpoint.jsonl` is local resumable execution state and is not part of the public report set.
 
 Run an explicitly selected installed model campaign with `python scripts/benchmark_reasoning_model.py --model qwen3.5:4b --repetitions 3` or select multiple exact tags with `python scripts/run_reasoning_model_campaign.py`. The tools never pull model weights. Use `--resume` with the same checkpoint to continue an interrupted campaign.

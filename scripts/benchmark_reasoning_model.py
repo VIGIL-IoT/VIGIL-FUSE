@@ -278,7 +278,9 @@ class ResourceSampler:
             self.errors.add("GPU_TELEMETRY_UNAVAILABLE")
         try:
             running = self.client.running_models()
-            matched = [item for item in running if item.get("name") == self.model_tag]
+            matched = [
+                item for item in running if self.model_tag in {item.get("name"), item.get("model")}
+            ]
             if matched:
                 vram_values = [
                     item["size_vram"] for item in matched if type(item.get("size_vram")) is int

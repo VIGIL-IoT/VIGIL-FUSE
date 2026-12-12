@@ -679,24 +679,64 @@ def make_failed_score(
 
 
 def deterministic_review_sample(
-    rows: list[dict[str, Any]], *, max_passes: int = 10
+    rows: list[dict[str, Any]], *, max_per_stratum: int = 1
 ) -> dict[str, Any]:
-    failures = [
-        row
-        for row in rows
-        if row.get("status") != "completed"
-        or not row.get("score", {}).get("schema_valid")
-        or not row.get("score", {}).get("grounding_pass")
-        or not row.get("score", {}).get("expected_disposition_match")
-        or not row.get("score", {}).get("unknowns_preserved")
-        or row.get("score", {}).get("unsupported_security_claim")
-        or row.get("score", {}).get("forbidden_claim")
-    ]
-    passes = [row for row in rows if row not in failures]
-    passes.sort(key=lambda row: hashlib.sha256(row["run_id"].encode("ascii")).hexdigest())
-    selected = failures + passes[:max_passes]
+    """Select a bounded, deterministic sample across model/category/outcome strata.
+
+    Repeated attempts are reduced to the lowest run index per case and model so a
+    single case cannot occupy the review sample multiple times. Failure counts
+    still describe the complete run population.
+    """
+    if max_per_stratum < 0:
+        raise ValueError("max_per_stratum must be non-negative")
+
+    def is_failure(row: dict[str, Any]) -> bool:
+        score = row.get("score", {})
+        return (
+            row.get("status") != "completed"
+            or not score.get("schema_valid")
+            or not score.get("grounding_pass")
+            or not score.get("expected_disposition_match")
+            or not score.get("unknowns_preserved")
+            or score.get("unsupported_security_claim")
+            or score.get("forbidden_claim")
+        )
+
+    failures = [row for row in rows if is_failure(row)]
+    first_attempts: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows:
+        key = (str(row.get("model_tag", "")), str(row.get("case_id", "")))
+        current = first_attempts.get(key)
+        ordering = (row.get("run_index", 0), row.get("run_id", ""))
+        if current is None or ordering < (current.get("run_index", 0), current.get("run_id", "")):
+            first_attempts[key] = row
+
+    selected: list[dict[str, Any]] = []
+    for failed in (True, False):
+        strata: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        for row in first_attempts.values():
+            if is_failure(row) is failed:
+                strata.setdefault((row["model_tag"], row["category"]), []).append(row)
+        for stratum in sorted(strata):
+            candidates = sorted(
+                strata[stratum],
+                key=lambda row: hashlib.sha256(row["run_id"].encode("ascii")).hexdigest(),
+            )
+            selected.extend(candidates[:max_per_stratum])
+
+    selected_failures = sum(is_failure(row) for row in selected)
+    selected_passes = len(selected) - selected_failures
     samples = []
-    for row in selected:
+    for row in sorted(
+        selected,
+        key=lambda row: (
+            row["model_tag"],
+            row["category"],
+            0 if is_failure(row) else 1,
+            row["case_id"],
+            row["run_index"],
+        ),
+    ):
         samples.append(
             {
                 "run_id": row["run_id"],
@@ -708,14 +748,25 @@ def deterministic_review_sample(
                 "predicted_disposition": row.get("score", {}).get("predicted_disposition"),
                 "automated_result": row.get("score", {}),
                 "response": row.get("score", {}).get("response"),
-                "human_review": {"status": "PENDING HUMAN REVIEW", "notes": None},
+                "human_review": {
+                    "status": "PENDING HUMAN REVIEW",
+                    "classification": None,
+                    "notes": None,
+                },
             }
         )
+    example_word = "example" if max_per_stratum == 1 else "examples"
     return {
-        "method": "all automated failures plus up to 10 deterministic SHA256-ranked passes",
+        "method": (
+            "One lowest-index attempt per case/model; up to "
+            f"{max_per_stratum} deterministic SHA-256-ranked {example_word} in each "
+            "model/category/outcome group. "
+            "Failure count is over all recorded attempts."
+        ),
         "human_adjudication": "PENDING HUMAN REVIEW",
         "failure_count": len(failures),
-        "pass_sample_count": min(max_passes, len(passes)),
+        "failure_sample_count": selected_failures,
+        "pass_sample_count": selected_passes,
         "samples": samples,
     }
 

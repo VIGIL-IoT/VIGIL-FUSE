@@ -196,7 +196,7 @@ def test_run_identity_and_paired_seed_cover_resume_dimensions() -> None:
     assert derived_seed(11, "a" * 64, "CASE-001", 1) == derived_seed(11, "a" * 64, "CASE-001", 1)
 
 
-def test_checkpoint_resume_and_deterministic_review_sample(tmp_path: Path) -> None:
+def test_checkpoint_resume_and_bounded_deterministic_review_sample(tmp_path: Path) -> None:
     checkpoint = tmp_path / "runs.jsonl"
     rows = []
     for index in range(12):
@@ -225,14 +225,86 @@ def test_checkpoint_resume_and_deterministic_review_sample(tmp_path: Path) -> No
         rows.append(row)
         append_checkpoint(checkpoint, row)
     assert read_checkpoint(checkpoint) == rows
-    sample = deterministic_review_sample(rows, max_passes=10)
+    sample = deterministic_review_sample(rows)
     assert sample["failure_count"] == 2
-    assert sample["pass_sample_count"] == 10
-    assert len(sample["samples"]) == 12
+    assert sample["failure_sample_count"] == 1
+    assert sample["pass_sample_count"] == 1
+    assert len(sample["samples"]) == 2
     assert sample["human_adjudication"] == "PENDING HUMAN REVIEW"
+    assert all(item["run_index"] == 1 for item in sample["samples"])
+    assert all(item["human_review"]["classification"] is None for item in sample["samples"])
     assert [item["run_id"] for item in sample["samples"]] == [
-        item["run_id"] for item in deterministic_review_sample(rows, max_passes=10)["samples"]
+        item["run_id"] for item in deterministic_review_sample(rows)["samples"]
     ]
+
+
+def test_review_sample_stratifies_model_and_category_and_uses_first_repeat() -> None:
+    rows = []
+    for model in ("qwen3.5:4b", "qwen3.5:9b"):
+        for category in ("suspicious", "benign_test"):
+            for case_index, passed in ((1, False), (2, True)):
+                for run_index in (1, 2, 3):
+                    rows.append(
+                        {
+                            "run_id": f"{len(rows):064x}",
+                            "case_id": f"CASE-{category.upper()}-{case_index:03d}",
+                            "category": category,
+                            "model_tag": model,
+                            "run_index": run_index,
+                            "expected_disposition": "LIKELY_VALID",
+                            "status": "completed",
+                            "score": {
+                                "schema_valid": passed,
+                                "grounding_pass": passed,
+                                "expected_disposition_match": passed,
+                                "unknowns_preserved": passed,
+                                "unsupported_security_claim": False,
+                                "forbidden_claim": False,
+                                "predicted_disposition": "UNABLE_TO_DETERMINE",
+                                "response": None,
+                            },
+                        }
+                    )
+    sample = deterministic_review_sample(rows)
+    assert sample["failure_count"] == 12
+    assert sample["failure_sample_count"] == 4
+    assert sample["pass_sample_count"] == 4
+    assert len(sample["samples"]) == 8
+    assert {item["model_tag"] for item in sample["samples"]} == {"qwen3.5:4b", "qwen3.5:9b"}
+    assert {item["category"] for item in sample["samples"]} == {"suspicious", "benign_test"}
+    assert {item["run_index"] for item in sample["samples"]} == {1}
+
+
+def test_results_schema_accepts_explicit_bounded_human_adjudication() -> None:
+    schema = json.loads(RESULT_SCHEMA.read_text(encoding="utf-8"))
+    validate(
+        instance={
+            "method": "bounded test sample",
+            "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+            "failure_count": 1,
+            "failure_sample_count": 1,
+            "pass_sample_count": 0,
+            "samples": [
+                {
+                    "run_id": "a" * 64,
+                    "case_id": "CASE-001",
+                    "category": "suspicious",
+                    "model_tag": "qwen3.5:4b",
+                    "run_index": 1,
+                    "expected_disposition": "LIKELY_VALID",
+                    "predicted_disposition": "UNABLE_TO_DETERMINE",
+                    "automated_result": {},
+                    "response": None,
+                    "human_review": {
+                        "status": "REVIEWED",
+                        "classification": "MODEL RESPONSE ACCEPTABLE",
+                        "notes": "Evidence is cautious and does not claim validation.",
+                    },
+                }
+            ],
+        },
+        schema=schema["$defs"]["manualReview"],
+    )
 
 
 def test_missing_model_response_is_recorded_as_failure_not_dropped() -> None:

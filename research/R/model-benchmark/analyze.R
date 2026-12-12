@@ -376,30 +376,32 @@ report <- c(report,
   "Rates include exact numerator and denominator. Structural response, grounding, expected disposition, and unknown preservation use all attempts. Evidence recall uses cited required evidence-ID opportunities. Claim rates use schema-valid responses. Abstention and overconfidence use cases whose gold label expects abstention. Latency uses per-attempt wall time, including failed calls; P90/P95 use linear interpolation. Repetition stability requires all configured repetitions for a case to return the same canonical disposition.", "",
   "The 95% Wilson intervals in the analysis JSON are descriptive. The sample is small and no significance claim is made. Lexical failure markers are audit aids, not semantic adjudication.", "",
   "## Human review", "",
-  sprintf("Status: **%s**. The table is a deterministic subset of `review-sample.json`; automated outcomes are not human-adjudicated.", document$manual_review$human_adjudication %||% "PENDING HUMAN REVIEW"), "",
-  "| Case | Model | Automated result | Human review | Notes |",
-  "| --- | --- | --- | --- | --- |"
+  sprintf(
+    "Status: **%s**. The bounded sample contains %s selected failure and %s representative pass examples from %s automated failures across %s attempts. Review every response in `review-sample.json`; automated outcomes are not human-adjudicated.",
+    document$manual_review$human_adjudication %||% "PENDING HUMAN REVIEW",
+    document$manual_review$failure_sample_count %||% 0,
+    document$manual_review$pass_sample_count %||% 0,
+    document$manual_review$failure_count %||% 0,
+    length(runs)
+  ), "",
+  "| Case | Category | Model | Repeat | Automated result | Human review | Notes |",
+  "| --- | --- | --- | --- | --- | --- | --- |"
 )
 review_samples <- document$manual_review$samples %||% list()
-review_categories <- c("suspicious", "benign_test", "incomplete_coverage")
-for (model_tag in model_tags) {
-  for (category in review_categories) {
-    matching <- Filter(function(item) identical(item$model_tag, model_tag) && identical(item$category, category), review_samples)
-    if (!length(matching)) next
-    item <- matching[[1]]
-    automated <- item$automated_result %||% list()
-    flags <- unlist(automated$risk_flags %||% character(), use.names = FALSE)
-    if (!length(flags)) flags <- "none"
-    expected <- item$expected_disposition %||% "unknown"
-    predicted <- item$predicted_disposition %||% "no disposition"
-    grounding <- if (isTRUE(automated$grounding_pass)) "pass" else "fail"
-    unknowns <- if (isTRUE(automated$unknowns_preserved)) "preserved" else "dropped"
-    review_status <- item$human_review$status %||% "PENDING HUMAN REVIEW"
-    report <- c(report, sprintf(
-      "| `%s` | `%s` | expected `%s`; predicted `%s`; grounding %s; unknowns %s; flags `%s` | **%s** | Review the validated response in `review-sample.json`. |",
-      item$case_id, item$model_tag, expected, predicted, grounding, unknowns, paste(flags, collapse = ", "), review_status
-    ))
-  }
+for (item in review_samples) {
+  automated <- item$automated_result %||% list()
+  flags <- unlist(automated$risk_flags %||% character(), use.names = FALSE)
+  if (!length(flags)) flags <- "none"
+  expected <- item$expected_disposition %||% "unknown"
+  predicted <- item$predicted_disposition %||% "no disposition"
+  grounding <- if (isTRUE(automated$grounding_pass)) "pass" else "fail"
+  unknowns <- if (isTRUE(automated$unknowns_preserved)) "preserved" else "dropped"
+  review_status <- item$human_review$status %||% "PENDING HUMAN REVIEW"
+  notes <- item$human_review$notes %||% "See response in `review-sample.json`."
+  report <- c(report, sprintf(
+    "| `%s` | `%s` | `%s` | %s | expected `%s`; predicted `%s`; grounding %s; unknowns %s; flags `%s` | **%s** | %s |",
+    item$case_id, item$category, item$model_tag, item$run_index, expected, predicted, grounding, unknowns, paste(flags, collapse = ", "), review_status, notes
+  ))
 }
 report <- c(report,
   "",

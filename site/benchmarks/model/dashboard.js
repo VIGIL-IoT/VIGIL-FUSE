@@ -180,10 +180,19 @@ function renderProvenance(snapshot, model) {
 function renderHumanSample(snapshot, modelTag) {
   const sample = snapshot.manual_review ?? {};
   setText(document.querySelector("#human-review-status"), sample.human_adjudication ?? "PENDING HUMAN REVIEW");
+  const selectedCount = Array.isArray(sample.samples) ? sample.samples.length : 0;
+  const method = typeof sample.method === "string" ? sample.method : "Sample method not recorded";
+  const selectedFailures = Number.isInteger(sample.failure_sample_count) ? sample.failure_sample_count : "not recorded";
+  const selectedPasses = Number.isInteger(sample.pass_sample_count) ? sample.pass_sample_count : "not recorded";
+  setText(
+    document.querySelector("#review-sample-method"),
+    `${method} Selected entries: ${selectedFailures} failures and ${selectedPasses} passes (${selectedCount} total). Review every response; automated outcomes are not human adjudication.`
+  );
   const body = document.querySelector("#review-table tbody"); body.replaceChildren();
   for (const item of (sample.samples ?? []).filter((entry) => entry.model_tag === modelTag)) {
     const row = document.createElement("tr");
     appendCell(row, "th", `${item.case_id} · repeat ${item.run_index}`, "row-heading");
+    appendCell(row, "td", item.category ?? "unknown");
     appendCell(row, "td", item.model_tag);
     appendCell(row, "td", `${item.expected_disposition} → ${item.predicted_disposition ?? "no disposition"}; ${Array.isArray(item.automated_result?.risk_flags) ? item.automated_result.risk_flags.join(", ") : "no flags"}`);
     appendCell(row, "td", item.human_review?.status ?? "PENDING HUMAN REVIEW");
