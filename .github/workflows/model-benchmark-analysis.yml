@@ -67,6 +67,19 @@ jobs:
           path: research/R/model-benchmark/renv.lock
           if-no-files-found: error
           retention-days: 7
+      - name: Regenerate report and SVG charts for review
+        working-directory: research/R/model-benchmark
+        run: Rscript analyze.R
+      - name: Upload regenerated benchmark artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: model-benchmark-r-artifacts
+          path: |
+            reports/model-benchmark/analysis-summary.json
+            reports/model-benchmark/current.md
+            reports/model-benchmark/charts/*.svg
+          if-no-files-found: error
+          retention-days: 7
       - name: Check R/Python parity and generated outputs
         working-directory: research/R/model-benchmark
         run: Rscript analyze.R --check
