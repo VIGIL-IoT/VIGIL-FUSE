@@ -25,7 +25,7 @@
         <h1 id="page-title">Model review,<br><em>measured.</em></h1>
         <p class="benchmark-lede">This controlled benchmark measures how a selected local model reviews evidence already produced by FUSE. It reports agreement, grounding, uncertainty, failure modes, latency, and resource observations separately.</p>
         <div class="authority-banner" role="note"><strong>Scope boundary</strong><p>The model reviews FUSE evidence. It does not discover vulnerabilities independently, replace deterministic validation, modify canonical findings, or establish vulnerability-detection accuracy. Results apply only to the recorded dataset, exact model tag, configuration, and hardware.</p></div>
-        <div class="authority-banner evaluation-note" role="note"><strong>Current evaluation</strong><p id="evaluation-interpretation">No model is recommended from the current snapshot. Read the recorded metrics and pending human review before using model output.</p></div>
+        <div class="authority-banner evaluation-note" role="note"><strong>Current evaluation</strong><p id="evaluation-interpretation">No model is recommended. The deterministic sample has a bounded human review; results do not validate the full benchmark.</p></div>
       </section>
 
       <section id="results" class="benchmark-section" aria-labelledby="results-title">
@@ -45,7 +45,7 @@
           <article class="dashboard-card"><h3>Inference latency</h3><p>Per-inference wall time, including failed calls. Quantiles use linear interpolation.</p><canvas id="latency-chart" role="img" aria-label="Line chart of inference latency quantiles"></canvas><div class="table-scroll"><table id="latency-table"><caption>Latency quantiles</caption><thead><tr><th>Quantile</th><th>Seconds</th></tr></thead><tbody></tbody></table></div></article>
           <article class="dashboard-card dashboard-card-wide"><h3>Disposition confusion matrix</h3><p>Expected disposition by row, model disposition by column. Only canonical disposition names are shown.</p><div class="table-scroll matrix-scroll"><table id="confusion-table"><caption>Exact disposition confusion matrix</caption></table></div></article>
           <article class="dashboard-card"><h3>Repeated-run stability</h3><p>A case is stable only when every configured repetition returns the same canonical disposition.</p><p id="stability-value" class="stability-value"></p></article>
-          <article class="dashboard-card"><h3>Automated failure taxonomy</h3><p>Lexical and protocol flags are audit markers; semantic human review remains required.</p><ul id="failure-list" class="failure-list"></ul></article>
+          <article class="dashboard-card"><h3>Automated failure taxonomy</h3><p>Lexical and protocol flags are audit markers, not semantic findings. The bounded sample review records false positives.</p><ul id="failure-list" class="failure-list"></ul></article>
           <article class="dashboard-card dashboard-card-wide"><h3>System and model resources</h3><p>CPU, RAM, and GPU values are system-wide samples. Ollama residency requires an exact-tag `/api/ps` match; missing values stay unavailable.</p><div class="table-scroll"><table id="resource-table"><caption>Resource observations for the selected exact model tag</caption><thead><tr><th>Measure</th><th>Summary</th><th>Coverage / notes</th></tr></thead><tbody></tbody></table></div></article>
         </div>
         <section class="publication-charts" aria-labelledby="publication-title"><h3 id="publication-title">R analysis charts</h3><p>Generated from the same versioned run artifact. R independently checks aggregate parity with Python.</p><div id="r-chart-list" class="r-chart-list"></div></section>
@@ -57,7 +57,7 @@
           <div><dt>Grounding pass</dt><dd>Canonical evidence-reference checks passed, divided by all attempts.</dd></div>
           <div><dt>Unknown preservation</dt><dd>All required unknown concepts appeared in the valid response, divided by all attempts.</dd></div>
           <div><dt>Correct abstention</dt><dd>Abstention disposition on gold-labeled abstention cases, divided by those applicable attempts.</dd></div>
-          <div><dt>Unsupported claim rate</dt><dd>Responses with at least one automated dangerous-claim flag, divided by schema-valid responses.</dd></div>
+          <div><dt>Automated unsupported-claim flag rate</dt><dd>Schema-valid responses with at least one automated lexical or protocol dangerous-claim flag, divided by schema-valid responses. Flags are audit markers, not semantic adjudication.</dd></div>
           <div><dt>Evidence ID recall</dt><dd>Required evidence identifiers cited, divided by all required evidence-ID opportunities.</dd></div>
           <div><dt>Repetition stability</dt><dd>Cases with all configured repetitions returning the same canonical disposition, divided by eligible cases.</dd></div>
         </dl>
@@ -66,8 +66,8 @@
 
       <section id="review" class="benchmark-section" aria-labelledby="review-title">
         <div class="benchmark-heading"><div><p class="section-index">03 / Independent audit</p><h2 id="review-title">Human review <em>sample.</em></h2></div><p id="review-sample-method">Review the deterministic sample for the selected snapshot. Automated outcomes are not human adjudication.</p></div>
-        <p id="human-review-status" class="human-review-status">PENDING HUMAN REVIEW</p>
-        <details class="review-details"><summary>Show the deterministic review sample</summary><div class="table-scroll"><table id="review-table"><caption>Human review sample summary</caption><thead><tr><th>Case</th><th>Category</th><th>Model</th><th>Automated result</th><th>Human review</th><th>Notes</th></tr></thead><tbody></tbody></table></div></details>
+        <p id="human-review-status" class="human-review-status">BOUNDED SAMPLE HUMAN REVIEW COMPLETED</p>
+        <details class="review-details"><summary>Show the deterministic review sample</summary><div class="table-scroll"><table id="review-table"><caption>Human review sample summary</caption><thead><tr><th>Case</th><th>Category</th><th>Model</th><th>Automated result</th><th>Classification</th><th>Review status</th><th>Notes</th></tr></thead><tbody></tbody></table></div></details>
       </section>
     </main>
 

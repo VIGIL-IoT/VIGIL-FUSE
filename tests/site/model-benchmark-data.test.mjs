@@ -6,6 +6,7 @@ import {
   formatCount,
   formatMetric,
   resourceSummaryRows,
+  summarizeHumanReview,
   validateIndex,
   validateSnapshot
 } from "../../site/benchmarks/model/data.js";
@@ -40,6 +41,43 @@ test("history index accepts only local, versioned artifact paths", () => {
 test("selects the exact model tag without family normalization", () => {
   assert.equal(findModel(valid, "qwen3.5:4b"), valid.model_summaries[0]);
   assert.equal(findModel(valid, "qwen3.5:9b"), null);
+});
+
+test("summarizes a completed bounded human review only when every selected entry is reviewed", () => {
+  const review = {
+    human_adjudication: "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+    samples: [
+      { human_review: { status: "REVIEWED", classification: "AUTOMATED FLAG FALSE POSITIVE" } },
+      { human_review: { status: "REVIEWED", classification: "MODEL RESPONSE ACCEPTABLE" } }
+    ]
+  };
+  assert.deepEqual(summarizeHumanReview(review), {
+    completed: true,
+    status: "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+    sampleCount: 2,
+    reviewedCount: 2,
+    classificationCounts: {
+      "AUTOMATED FLAG FALSE POSITIVE": 1,
+      "MODEL RESPONSE ACCEPTABLE": 1
+    }
+  });
+  assert.equal(
+    summarizeHumanReview({
+      ...review,
+      samples: [...review.samples, { human_review: { status: "PENDING HUMAN REVIEW" } }]
+    }).completed,
+    false
+  );
+  assert.equal(
+    summarizeHumanReview({
+      ...review,
+      samples: [
+        ...review.samples,
+        { human_review: { status: "REVIEWED", classification: "UNRECOGNIZED" } }
+      ]
+    }).completed,
+    false
+  );
 });
 
 test("reports resource coverage and preserves unavailable model residency", () => {

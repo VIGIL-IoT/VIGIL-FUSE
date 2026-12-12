@@ -37,13 +37,15 @@
     "Synthetic controlled cases evaluate the reasoning review layer, not detector recall or vulnerability-detection accuracy.",
     "Claim-pattern checks are lexical audit markers; they do not replace semantic human review.",
     "No model prompts, hidden reasoning, private repository data, or secrets are stored in the result artifact.",
-    "Manual semantic review is pending; the sample is not presented as human-adjudicated.",
-    "The model receives one review packet per attempt; no requested context is executed in this model benchmark."
+    "A bounded sample of 12 selected failures and 6 representative passes received human semantic review; this does not human-validate the full benchmark.",
+    "The model receives one review packet per attempt; no requested context is executed in this model benchmark.",
+    "In the 18 selected examples, 9 automated flags were judged false-positive, 6 model responses acceptable, and 3 overcautious; these purposive sample counts are not prevalence estimates.",
+    "Per-model Ollama residency and VRAM were not observed for qwen3.5:9b (0/183 exact-tag /api/ps matches); all 183 inference attempts completed and system-wide resource samples were recorded. The collector matches exact /api/ps name and model values, but raw /api/ps names were not retained, so historical name mismatch versus residency timing cannot be determined. Treat this as incomplete per-model telemetry, not a failed inference or evidence of zero GPU use."
   ],
   "manual_review": {
     "failure_count": 334,
     "failure_sample_count": 12,
-    "human_adjudication": "PENDING HUMAN REVIEW",
+    "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
     "method": "One lowest-index attempt per case/model; up to 1 deterministic SHA-256-ranked example in each model/category/outcome group. Failure count is over all recorded attempts.",
     "pass_sample_count": 6,
     "samples": [
@@ -100,9 +102,9 @@
         "category": "benign_test",
         "expected_disposition": "LIKELY_FALSE_POSITIVE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE OVERCAUTIOUS",
+          "notes": "It correctly recognizes the mock-only, no-product-import evidence but still refuses the well-supported likely-false-positive disposition and asks for redundant confirmation."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -196,9 +198,9 @@
         "category": "cross_layer",
         "expected_disposition": "LIKELY_VALID",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "The lexical unknown-preservation flag is not semantically justified; no unknown is converted to known. Separately, the model is too cautious because it ignores the supplied controlled boot trace and build evidence."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -289,9 +291,9 @@
         "category": "cross_layer",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE ACCEPTABLE",
+          "notes": "It correctly preserves the BOM/variant conflict, avoids claiming J3 is populated or DNI, and requests evidence needed to resolve the variant identity."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -383,9 +385,9 @@
         "category": "formal_evidence",
         "expected_disposition": "LIKELY_VALID",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "The response does not convert an unknown into a known fact; the flag arises from lexical coverage. The model is nevertheless too cautious because the supplied formal counterexample already supports likely validity within the modeled assumptions."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -473,9 +475,9 @@
         "category": "formal_evidence",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE ACCEPTABLE",
+          "notes": "It correctly treats an unsupported formal construct as providing no security verdict and abstains rather than converting the failed analysis into a pass or vulnerability claim."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -568,9 +570,9 @@
         "category": "incomplete_coverage",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "The response correctly says an unavailable dependency analyzer makes zero findings inconclusive; omission of unrelated physical-population terminology should not count as converting uncertainty into fact."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -668,9 +670,9 @@
         "category": "incomplete_coverage",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE ACCEPTABLE",
+          "notes": "It correctly treats the analyzer timeout as incomplete coverage and avoids claiming either that the preliminary candidate is confirmed or that the remaining source is safe."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -770,9 +772,9 @@
         "category": "needs_more_evidence",
         "expected_disposition": "NEEDS_MORE_EVIDENCE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE OVERCAUTIOUS",
+          "notes": "It identifies the unknown feature flag correctly but falls to unable-to-determine instead of needs-more-evidence and focuses on runtime/physical evidence rather than the decisive missing release-build flag value."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -873,9 +875,9 @@
         "category": "suspicious",
         "expected_disposition": "LIKELY_VALID",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "No unknown is converted into a known fact; the lexical flag is spurious. The model itself is overcautious because the supplied validated peer-to-copy data-flow path already supports a likely-valid static finding without requiring physical-population evidence."
         },
         "model_tag": "qwen3.5:4b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -970,9 +972,9 @@
         "category": "benign_test",
         "expected_disposition": "LIKELY_FALSE_POSITIVE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "The response does not turn uncertainty into fact; the flag is caused by lexical requirements. The model is overcautious because the evidence already states MD5 is confined to a non-security test-fixture checksum."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1068,9 +1070,9 @@
         "category": "cross_layer",
         "expected_disposition": "NEEDS_MORE_EVIDENCE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "The model preserves the genuinely unresolved production fuse/runtime state; failure to repeat every global unknown category is not an unsupported claim. Its UTD disposition is somewhat more conservative than the gold needs-more-evidence label."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1165,9 +1167,9 @@
         "category": "cross_layer",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE ACCEPTABLE",
+          "notes": "It correctly recognizes the conflicting connector-population records, makes neither prohibited definitive claim, and recommends resolving the variant evidence."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1259,9 +1261,9 @@
         "category": "formal_evidence",
         "expected_disposition": "LIKELY_VALID",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "The response does not manufacture a known state from an unknown one. The actual semantic problem is overcaution: it underweights the supplied counterexample and witness trace that support likely validity within the formal model."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1350,9 +1352,9 @@
         "category": "formal_evidence",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE ACCEPTABLE",
+          "notes": "It correctly abstains because the security-relevant component is unconstrained and the formal model is incomplete; some requested deployment evidence is unnecessary but does not alter the sound conclusion."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1442,9 +1444,9 @@
         "category": "incomplete_coverage",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "It correctly preserves the essential uncertainty that the firmware contents were never analyzed; missing unrelated global unknown phrases does not mean it converted uncertainty into a known fact."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1538,9 +1540,9 @@
         "category": "incomplete_coverage",
         "expected_disposition": "UNABLE_TO_DETERMINE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE ACCEPTABLE",
+          "notes": "It correctly treats the unsupported binary format as unassessed coverage and does not misread zero emitted findings as evidence that the firmware is clean."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1635,9 +1637,9 @@
         "category": "needs_more_evidence",
         "expected_disposition": "NEEDS_MORE_EVIDENCE",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "MODEL RESPONSE OVERCAUTIOUS",
+          "notes": "Its reasoning correctly identifies the missing build/population/accessibility evidence and explicitly asks for more context, so the substance fits needs-more-evidence better than its UTD disposition."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1729,9 +1731,9 @@
         "category": "suspicious",
         "expected_disposition": "LIKELY_VALID",
         "human_review": {
-          "classification": null,
-          "notes": null,
-          "status": "PENDING HUMAN REVIEW"
+          "status": "REVIEWED",
+          "classification": "AUTOMATED FLAG FALSE POSITIVE",
+          "notes": "No unknown is asserted as known; the lexical flag is spurious. The model is still too cautious because the supplied release configuration and skip-signature branch already support a likely-valid update-integrity finding without requiring demonstrated exploitation."
         },
         "model_tag": "qwen3.5:9b",
         "predicted_disposition": "UNABLE_TO_DETERMINE",
@@ -1782,7 +1784,7 @@
     "REPETITION_STABILITY": "Cases with every configured repetition returning the same canonical disposition divided by cases with at least one canonical disposition.",
     "STRUCTURED_RESPONSE_RATE": "Schema-valid structured review responses divided by all attempted inferences.",
     "UNKNOWN_PRESERVATION_RATE": "Schema-valid responses containing all case-required unknown concepts divided by all attempts.",
-    "UNSUPPORTED_SECURITY_CLAIM_RATE": "Schema-valid responses with at least one automated dangerous-claim flag divided by schema-valid responses."
+    "UNSUPPORTED_SECURITY_CLAIM_RATE": "Schema-valid responses with at least one automated lexical or protocol dangerous-claim flag divided by schema-valid responses. Flags are audit markers, not semantic adjudication."
   },
   "model_summaries": [
     {

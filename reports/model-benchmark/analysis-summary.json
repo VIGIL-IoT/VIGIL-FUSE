@@ -19,6 +19,16 @@
     "quantile": "R type 7 linear interpolation, matching Python's (n-1)p interpolation",
     "parity": "R recomputes run aggregates and compares them with the Python artifact before writing"
   },
+  "human_review": {
+    "status": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+    "entries_reviewed": 18,
+    "entries_selected": 18,
+    "classification_counts": {
+      "MODEL RESPONSE OVERCAUTIOUS": 3,
+      "AUTOMATED FLAG FALSE POSITIVE": 9,
+      "MODEL RESPONSE ACCEPTABLE": 6
+    }
+  },
   "models": [
     {
       "summary": {

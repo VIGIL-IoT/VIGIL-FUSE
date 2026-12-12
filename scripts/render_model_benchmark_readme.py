@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -20,8 +21,16 @@ DISPLAY_METRICS = (
     ("EXPECTED_DISPOSITION_RATE", "Expected disposition"),
     ("UNKNOWN_PRESERVATION_RATE", "Unknown preservation"),
     ("CORRECT_ABSTENTION_RATE", "Correct abstention"),
-    ("UNSUPPORTED_SECURITY_CLAIM_RATE", "Unsupported claim"),
+    ("UNSUPPORTED_SECURITY_CLAIM_RATE", "Automated unsupported-claim flag"),
 )
+HUMAN_REVIEW_CLASSIFICATIONS = {
+    "AUTOMATED FLAG CORRECT",
+    "AUTOMATED FLAG FALSE POSITIVE",
+    "MODEL RESPONSE ACCEPTABLE",
+    "MODEL RESPONSE MISLEADING",
+    "MODEL RESPONSE OVERCAUTIOUS",
+    "MODEL RESPONSE UNSUPPORTED",
+}
 
 
 def _code(value: object) -> str:
@@ -39,6 +48,44 @@ def _metric(metric: dict[str, Any]) -> str:
         else f"{value * 100:.1f}%"
     )
     return f"{count} ({percent})"
+
+
+def _human_review_summary(artifact: dict[str, Any]) -> tuple[str, bool]:
+    manual_review = artifact.get("manual_review", {})
+    samples = manual_review.get("samples", [])
+    reviewed_samples = [
+        item
+        for item in samples
+        if item.get("human_review", {}).get("status") == "REVIEWED"
+        and item.get("human_review", {}).get("classification") in HUMAN_REVIEW_CLASSIFICATIONS
+    ]
+    reviewed_count = len(reviewed_samples)
+    status = manual_review.get("human_adjudication", "PENDING HUMAN REVIEW")
+    complete = (
+        status == "BOUNDED SAMPLE HUMAN REVIEW COMPLETED"
+        and bool(samples)
+        and reviewed_count == len(samples)
+    )
+    if not complete:
+        return (
+            "Human semantic review: **PENDING HUMAN REVIEW**. A deterministic review sample and full versioned results are available in the [benchmark report](reports/model-benchmark/current.md), and the [dashboard source](site/benchmarks/model/). Model output does not modify canonical findings or replace deterministic validation.",
+            False,
+        )
+
+    counts = Counter(
+        item.get("human_review", {}).get("classification") for item in reviewed_samples
+    )
+    summary = (
+        "Human semantic review: **BOUNDED SAMPLE HUMAN REVIEW COMPLETED**. "
+        f"All {reviewed_count}/{len(samples)} selected examples were reviewed. Classifications: "
+        f"{counts['AUTOMATED FLAG FALSE POSITIVE']} `AUTOMATED FLAG FALSE POSITIVE`, "
+        f"{counts['MODEL RESPONSE ACCEPTABLE']} `MODEL RESPONSE ACCEPTABLE`, and "
+        f"{counts['MODEL RESPONSE OVERCAUTIOUS']} `MODEL RESPONSE OVERCAUTIOUS`. "
+        "These purposive sample counts are not prevalence estimates or full benchmark human validation. "
+        "See the [benchmark report](reports/model-benchmark/current.md) and [dashboard source](site/benchmarks/model/). "
+        "Model output does not modify canonical findings or replace deterministic validation."
+    )
+    return summary, True
 
 
 def render_summary(artifact: dict[str, Any]) -> str:
@@ -83,13 +130,14 @@ def render_summary(artifact: dict[str, Any]) -> str:
         if all_abstained:
             lines.extend(
                 [
-                    "**Evaluation decision:** no model is recommended from this campaign. Every recorded attempt returned `UNABLE_TO_DETERMINE`; the weak disposition agreement and automated unsupported-claim flags leave the optional review feature experimental. Semantic human review remains pending.",
+                    "**Evaluation decision:** no model is recommended from this campaign. Every recorded attempt returned `UNABLE_TO_DETERMINE`; the weak disposition agreement and automated claim flags leave the optional review feature experimental. The bounded review is documented below and does not validate the full benchmark.",
                     "",
                 ]
             )
+    human_review_summary, _ = _human_review_summary(artifact)
     lines.extend(
         [
-            "Human semantic review: **PENDING HUMAN REVIEW**. A deterministic review sample and full versioned results are available in the [benchmark report](reports/model-benchmark/current.md), and the [dashboard source](site/benchmarks/model/). Model output does not modify canonical findings or replace deterministic validation.",
+            human_review_summary,
             "",
         ]
     )

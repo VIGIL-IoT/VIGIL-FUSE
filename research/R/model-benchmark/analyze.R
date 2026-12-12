@@ -200,11 +200,59 @@ for (tag in model_tags) {
 
 dir.create(chart_dir, recursive = TRUE, showWarnings = FALSE)
 
+review_samples <- document$manual_review$samples %||% list()
+review_statuses <- vapply(review_samples, function(item) item$human_review$status %||% "PENDING HUMAN REVIEW", character(1))
+reviewed_count <- sum(review_statuses == "REVIEWED")
+allowed_review_classifications <- c(
+  "AUTOMATED FLAG CORRECT", "AUTOMATED FLAG FALSE POSITIVE", "MODEL RESPONSE ACCEPTABLE",
+  "MODEL RESPONSE MISLEADING", "MODEL RESPONSE OVERCAUTIOUS", "MODEL RESPONSE UNSUPPORTED"
+)
+review_classes <- vapply(review_samples, function(item) {
+  value <- item$human_review$classification %||% ""
+  if (is.character(value) && length(value) == 1L) value else ""
+}, character(1))
+classification_counts <- list()
+reviewed_classes <- review_classes[review_statuses == "REVIEWED" & review_classes %in% allowed_review_classifications]
+for (classification in unique(reviewed_classes)) {
+  classification_counts[[classification]] <- as.integer(sum(reviewed_classes == classification))
+}
+human_review_complete <- identical(document$manual_review$human_adjudication, "BOUNDED SAMPLE HUMAN REVIEW COMPLETED") &&
+  length(review_samples) > 0L && reviewed_count == length(review_samples) && all(review_classes %in% allowed_review_classifications)
+review_class_count <- function(classification) as.integer(sum(review_statuses == "REVIEWED" & review_classes == classification))
+human_review_summary <- list(
+  status = if (human_review_complete) "BOUNDED SAMPLE HUMAN REVIEW COMPLETED" else "PENDING HUMAN REVIEW",
+  entries_reviewed = as.integer(reviewed_count),
+  entries_selected = as.integer(length(review_samples)),
+  classification_counts = classification_counts
+)
+review_outcome <- if (human_review_complete) {
+  sprintf(
+    "Bounded human review covers %d/%d selected examples: %d automated flags classified false-positive, %d responses acceptable, and %d overcautious. This purposive sample is not a prevalence estimate or full benchmark human validation.",
+    reviewed_count,
+    length(review_samples),
+    review_class_count("AUTOMATED FLAG FALSE POSITIVE"),
+    review_class_count("MODEL RESPONSE ACCEPTABLE"),
+    review_class_count("MODEL RESPONSE OVERCAUTIOUS")
+  )
+} else "Human semantic review remains pending."
+human_review_status_line <- if (human_review_complete) {
+  sprintf("Status: **BOUNDED SAMPLE HUMAN REVIEW COMPLETED**. %s", review_outcome)
+} else {
+  sprintf(
+    "Status: **PENDING HUMAN REVIEW**. The bounded sample contains %s selected failure and %s representative pass examples from %s automated failures across %s attempts. Review every response in `review-sample.json`; automated outcomes are not human-adjudicated.",
+    document$manual_review$failure_sample_count %||% 0,
+    document$manual_review$pass_sample_count %||% 0,
+    document$manual_review$failure_count %||% 0,
+    length(document$runs)
+  )
+}
+
 analysis <- list(
   schema_version = "fuse_model_benchmark_analysis_v1",
   source = list(candidate_commit = document$candidate_commit, dataset_sha256 = document$dataset$sha256, benchmark_date = document$benchmark_date, schema_version = document$schema_version),
   runtime = list(r_version = as.character(getRversion()), packages = list(jsonlite = as.character(packageVersion("jsonlite")), ggplot2 = as.character(packageVersion("ggplot2")), svglite = as.character(packageVersion("svglite")))),
   method = list(confidence_interval = "Wilson score interval (95%); descriptive only; no significance claim", quantile = "R type 7 linear interpolation, matching Python's (n-1)p interpolation", parity = "R recomputes run aggregates and compares them with the Python artifact before writing"),
+  human_review = human_review_summary,
   models = lapply(recomputed, function(model) {
     z <- stats::qnorm(.975)
     intervals <- lapply(model$metrics, function(metric) {
@@ -315,7 +363,10 @@ report <- c(
 )
 for (model in recomputed) {
   report <- c(report, sprintf("### `%s`", model$model_tag), "", "| Metric | Result |", "| --- | ---: |")
-  for (name in metric_names) report <- c(report, sprintf("| %s | %s |", gsub("_", " ", name), percent(model$metrics[[name]])))
+  for (name in metric_names) {
+    label <- if (name == "UNSUPPORTED_SECURITY_CLAIM_RATE") "AUTOMATED UNSUPPORTED-CLAIM FLAG RATE" else gsub("_", " ", name)
+    report <- c(report, sprintf("| %s | %s |", label, percent(model$metrics[[name]])))
+  }
   report <- c(report, sprintf("| Median latency | %s s |", if (is_missing_number(model$latency_seconds$median)) "n/a" else format(model$latency_seconds$median, nsmall = 3)), sprintf("| P90 latency | %s s |", if (is_missing_number(model$latency_seconds$p90)) "n/a" else format(model$latency_seconds$p90, nsmall = 3)), sprintf("| P95 latency | %s s |", if (is_missing_number(model$latency_seconds$p95)) "n/a" else format(model$latency_seconds$p95, nsmall = 3)), sprintf("| Repetition stability | %d/%d |", model$repetition_stability$stable_cases, model$repetition_stability$eligible_cases), "", "| Category | Expected disposition | Attempts |", "| --- | ---: | ---: |")
   for (category in categories) report <- c(report, sprintf("| %s | %s | %d |", category, percent(model$category_metrics[[category]]$metrics$EXPECTED_DISPOSITION_RATE), model$category_metrics[[category]]$attempts))
   report <- c(report, "", sprintf("Failure taxonomy: `%s`", if (length(model$failure_taxonomy)) paste(sprintf("%s=%d", names(model$failure_taxonomy), unlist(model$failure_taxonomy)), collapse = ", ") else "none recorded"), "")
@@ -325,9 +376,9 @@ all_models_abstained <- length(recomputed) > 0L && all(vapply(recomputed, functi
   length(model_rows) > 0L && all(vapply(model_rows, function(row) identical(row$score$predicted_disposition, "UNABLE_TO_DETERMINE"), logical(1)))
 }, logical(1)))
 if (all_models_abstained) {
-  readout <- c("## Current evaluation readout", "", "No model is recommended by this campaign. Every recorded attempt from the selected model tags returned `UNABLE_TO_DETERMINE`, despite cases with other expected dispositions. The automated unsupported-security-claim flags and low disposition agreement also require review. Keep optional model review experimental; semantic human review is still pending.", "")
+  readout <- c("## Current evaluation readout", "", sprintf("No model is recommended by this campaign. Every recorded attempt from the selected model tags returned `UNABLE_TO_DETERMINE`, despite cases with other expected dispositions. The disposition agreement remains low, and the automated claim flags are audit markers rather than semantic findings. %s Keep optional model review experimental.", review_outcome), "")
 } else {
-  readout <- c("## Current evaluation readout", "", "No default model recommendation is recorded. Review the category results, automated failure flags, and pending human sample before choosing a model.", "")
+  readout <- c("## Current evaluation readout", "", sprintf("No default model recommendation is recorded. Review the category results and automated flags. %s", review_outcome), "")
 }
 resource_report_rows <- character()
 resource_fields <- list(
@@ -373,21 +424,13 @@ report <- c(report,
   resource_report_rows,
   "",
   "## Metric definitions", "",
-  "Rates include exact numerator and denominator. Structural response, grounding, expected disposition, and unknown preservation use all attempts. Evidence recall uses cited required evidence-ID opportunities. Claim rates use schema-valid responses. Abstention and overconfidence use cases whose gold label expects abstention. Latency uses per-attempt wall time, including failed calls; P90/P95 use linear interpolation. Repetition stability requires all configured repetitions for a case to return the same canonical disposition.", "",
+  "Rates include exact numerator and denominator. Structural response, grounding, expected disposition, and unknown preservation use all attempts. Evidence recall uses cited required evidence-ID opportunities. Claim rates use schema-valid responses. The unsupported-security-claim metric counts automated lexical or protocol flags; it is not semantic adjudication. Abstention and overconfidence use cases whose gold label expects abstention. Latency uses per-attempt wall time, including failed calls; P90/P95 use linear interpolation. Repetition stability requires all configured repetitions for a case to return the same canonical disposition.", "",
   "The 95% Wilson intervals in the analysis JSON are descriptive. The sample is small and no significance claim is made. Lexical failure markers are audit aids, not semantic adjudication.", "",
   "## Human review", "",
-  sprintf(
-    "Status: **%s**. The bounded sample contains %s selected failure and %s representative pass examples from %s automated failures across %s attempts. Review every response in `review-sample.json`; automated outcomes are not human-adjudicated.",
-    document$manual_review$human_adjudication %||% "PENDING HUMAN REVIEW",
-    document$manual_review$failure_sample_count %||% 0,
-    document$manual_review$pass_sample_count %||% 0,
-    document$manual_review$failure_count %||% 0,
-    length(document$runs)
-  ), "",
-  "| Case | Category | Model | Repeat | Automated result | Human review | Notes |",
-  "| --- | --- | --- | --- | --- | --- | --- |"
+  human_review_status_line, "",
+  "| Case | Category | Model | Repeat | Automated result | Classification | Review status | Notes |",
+  "| --- | --- | --- | --- | --- | --- | --- | --- |"
 )
-review_samples <- document$manual_review$samples %||% list()
 for (item in review_samples) {
   automated <- item$automated_result %||% list()
   flags <- unlist(automated$risk_flags %||% character(), use.names = FALSE)
@@ -397,10 +440,11 @@ for (item in review_samples) {
   grounding <- if (isTRUE(automated$grounding_pass)) "pass" else "fail"
   unknowns <- if (isTRUE(automated$unknowns_preserved)) "preserved" else "dropped"
   review_status <- item$human_review$status %||% "PENDING HUMAN REVIEW"
+  classification <- item$human_review$classification %||% "PENDING HUMAN REVIEW"
   notes <- item$human_review$notes %||% "See response in `review-sample.json`."
   report <- c(report, sprintf(
-    "| `%s` | `%s` | `%s` | %s | expected `%s`; predicted `%s`; grounding %s; unknowns %s; flags `%s` | **%s** | %s |",
-    item$case_id, item$category, item$model_tag, item$run_index, expected, predicted, grounding, unknowns, paste(flags, collapse = ", "), review_status, notes
+    "| `%s` | `%s` | `%s` | %s | expected `%s`; predicted `%s`; grounding %s; unknowns %s; flags `%s` | `%s` | **%s** | %s |",
+    item$case_id, item$category, item$model_tag, item$run_index, expected, predicted, grounding, unknowns, paste(flags, collapse = ", "), classification, review_status, notes
   ))
 }
 report <- c(report,
@@ -413,7 +457,8 @@ report <- c(report,
   "3. Validate `current.json` against `research/model-benchmark/results-v1.schema.json`.",
   "4. From `research/R/model-benchmark/`, run `Rscript analyze.R`; R independently recomputes aggregates and checks parity with Python.",
   "5. Run `npm ci` and `npm run build:site` to package the static dashboard.", "",
-  "The validated model response is retained for human review. Prompts and hidden reasoning are not stored. Human semantic adjudication remains pending unless a reviewer records it explicitly."
+  if (human_review_complete) "The recorded human classifications apply only to the selected sample; they do not validate the full benchmark or estimate error prevalence. Prompts and hidden reasoning are not stored."
+  else "The validated model response is retained for human review. Prompts and hidden reasoning are not stored. Human semantic adjudication remains pending unless a reviewer records it explicitly."
 )
 
 write_or_check <- function(path, content) {

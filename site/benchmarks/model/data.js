@@ -21,7 +21,7 @@ export const METRICS = [
   ["UNKNOWN_PRESERVATION_RATE", "Unknown preservation"],
   ["EVIDENCE_ID_RECALL", "Evidence ID recall"],
   ["FORBIDDEN_CLAIM_RATE", "Forbidden-claim rate"],
-  ["UNSUPPORTED_SECURITY_CLAIM_RATE", "Unsupported-claim rate"],
+  ["UNSUPPORTED_SECURITY_CLAIM_RATE", "Automated unsupported-claim flag rate"],
   ["CORRECT_ABSTENTION_RATE", "Correct abstention"],
   ["OVERCONFIDENCE_RATE", "Overconfidence rate"]
 ];
@@ -42,6 +42,41 @@ export function validateIndex(index) {
     }
   }
   return index;
+}
+
+const HUMAN_REVIEW_CLASSIFICATIONS = new Set([
+  "AUTOMATED FLAG CORRECT",
+  "AUTOMATED FLAG FALSE POSITIVE",
+  "MODEL RESPONSE ACCEPTABLE",
+  "MODEL RESPONSE MISLEADING",
+  "MODEL RESPONSE OVERCAUTIOUS",
+  "MODEL RESPONSE UNSUPPORTED"
+]);
+
+export function summarizeHumanReview(manualReview) {
+  const samples = Array.isArray(manualReview?.samples) ? manualReview.samples : [];
+  const reviewedCount = samples.filter((item) =>
+    item.human_review?.status === "REVIEWED" &&
+    HUMAN_REVIEW_CLASSIFICATIONS.has(item.human_review?.classification)
+  ).length;
+  const classificationCounts = {};
+  for (const item of samples) {
+    const classification = item.human_review?.classification;
+    if (item.human_review?.status === "REVIEWED" && HUMAN_REVIEW_CLASSIFICATIONS.has(classification)) {
+      classificationCounts[classification] = (classificationCounts[classification] ?? 0) + 1;
+    }
+  }
+  const completed =
+    manualReview?.human_adjudication === "BOUNDED SAMPLE HUMAN REVIEW COMPLETED" &&
+    samples.length > 0 &&
+    reviewedCount === samples.length;
+  return {
+    completed,
+    status: completed ? "BOUNDED SAMPLE HUMAN REVIEW COMPLETED" : "PENDING HUMAN REVIEW",
+    sampleCount: samples.length,
+    reviewedCount,
+    classificationCounts
+  };
 }
 
 export function formatMetric(metric) {

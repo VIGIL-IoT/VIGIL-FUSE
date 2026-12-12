@@ -18,6 +18,7 @@ import {
   formatCount,
   formatMetric,
   resourceSummaryRows,
+  summarizeHumanReview,
   validateIndex,
   validateSnapshot
 } from "./data.js";
@@ -123,6 +124,11 @@ function renderResources(snapshot, model) {
 }
 function renderEvaluationNote(snapshot) {
   const note = document.querySelector("#evaluation-interpretation");
+  const review = summarizeHumanReview(snapshot.manual_review);
+  const classifications = review.classificationCounts;
+  const reviewText = review.completed
+    ? `Bounded sample review completed for ${review.reviewedCount}/${review.sampleCount} outputs: ${classifications["AUTOMATED FLAG FALSE POSITIVE"] ?? 0} automated flags judged false-positive, ${classifications["MODEL RESPONSE ACCEPTABLE"] ?? 0} responses acceptable, and ${classifications["MODEL RESPONSE OVERCAUTIOUS"] ?? 0} overcautious. This purposive sample is not full benchmark human validation.`
+    : "Semantic human review is pending.";
   const allAbstained = snapshot.model_summaries.length > 0 && snapshot.model_summaries.every((model) => {
     const runs = snapshot.runs.filter((run) => run.model_tag === model.model_tag);
     return runs.length > 0 && runs.every((run) => run.score?.predicted_disposition === "UNABLE_TO_DETERMINE");
@@ -131,11 +137,11 @@ function renderEvaluationNote(snapshot) {
     const details = snapshot.model_summaries.map((model) => {
       const agreement = model.summary.metrics.EXPECTED_DISPOSITION_RATE;
       const unsupported = model.summary.metrics.UNSUPPORTED_SECURITY_CLAIM_RATE;
-      return `${model.model_tag}: ${formatMetric(agreement)} expected disposition agreement (${formatCount(agreement)}); ${formatMetric(unsupported)} unsupported-claim flags (${formatCount(unsupported)})`;
+      return `${model.model_tag}: ${formatMetric(agreement)} expected disposition agreement (${formatCount(agreement)}); ${formatMetric(unsupported)} automated unsupported-claim flags (${formatCount(unsupported)})`;
     });
-    note.textContent = `No model is recommended by this snapshot. Every recorded attempt returned UNABLE_TO_DETERMINE. ${details.join(". ")} Keep optional model review experimental while semantic human review is pending.`;
+    note.textContent = `No model is recommended by this snapshot. Every recorded attempt returned UNABLE_TO_DETERMINE. ${details.join(". ")} ${reviewText} Keep optional model review experimental.`;
   } else {
-    note.textContent = "No default model recommendation is encoded by this snapshot. Compare the category and safety measures, then complete the pending semantic human review before selecting a model.";
+    note.textContent = `No default model recommendation is encoded by this snapshot. Compare the category and safety measures. ${reviewText}`;
   }
 }
 function renderConfusion(model) {
@@ -179,14 +185,15 @@ function renderProvenance(snapshot, model) {
 }
 function renderHumanSample(snapshot, modelTag) {
   const sample = snapshot.manual_review ?? {};
-  setText(document.querySelector("#human-review-status"), sample.human_adjudication ?? "PENDING HUMAN REVIEW");
+  const review = summarizeHumanReview(sample);
+  setText(document.querySelector("#human-review-status"), review.status);
   const selectedCount = Array.isArray(sample.samples) ? sample.samples.length : 0;
   const method = typeof sample.method === "string" ? sample.method : "Sample method not recorded";
   const selectedFailures = Number.isInteger(sample.failure_sample_count) ? sample.failure_sample_count : "not recorded";
   const selectedPasses = Number.isInteger(sample.pass_sample_count) ? sample.pass_sample_count : "not recorded";
   setText(
     document.querySelector("#review-sample-method"),
-    `${method} Selected entries: ${selectedFailures} failures and ${selectedPasses} passes (${selectedCount} total). Review every response; automated outcomes are not human adjudication.`
+    `${method} Selected entries: ${selectedFailures} failures and ${selectedPasses} passes (${selectedCount} total). ${review.completed ? `Human review recorded for ${review.reviewedCount}/${review.sampleCount}; these selected examples do not validate the full benchmark.` : "Review every response; automated outcomes are not human adjudication."}`
   );
   const body = document.querySelector("#review-table tbody"); body.replaceChildren();
   for (const item of (sample.samples ?? []).filter((entry) => entry.model_tag === modelTag)) {
@@ -195,6 +202,7 @@ function renderHumanSample(snapshot, modelTag) {
     appendCell(row, "td", item.category ?? "unknown");
     appendCell(row, "td", item.model_tag);
     appendCell(row, "td", `${item.expected_disposition} → ${item.predicted_disposition ?? "no disposition"}; ${Array.isArray(item.automated_result?.risk_flags) ? item.automated_result.risk_flags.join(", ") : "no flags"}`);
+    appendCell(row, "td", item.human_review?.classification ?? "PENDING HUMAN REVIEW");
     appendCell(row, "td", item.human_review?.status ?? "PENDING HUMAN REVIEW");
     appendCell(row, "td", item.human_review?.notes ?? ""); body.append(row);
   }
@@ -204,8 +212,9 @@ function renderRCharts(snapshot) {
   const known = ["quality-overview.svg", "dangerous-claims.svg", "category-performance.svg", "latency-quantiles.svg", "quality-vs-latency.svg", "repetition-stability.svg", "resources.svg"];
   for (const [index, file] of known.entries()) {
     const figure = document.createElement("figure"); const image = document.createElement("img"); const caption = document.createElement("figcaption");
-    image.src = `/data/model-benchmark/charts/${file}`; image.alt = file.replaceAll("-", " ").replace(".svg", ""); image.loading = index > 1 ? "lazy" : "eager";
-    caption.textContent = image.alt; figure.append(image, caption); container.append(figure);
+    const label = file === "dangerous-claims.svg" ? "Automated failure and safety flags" : file.replaceAll("-", " ").replace(".svg", "");
+    image.src = `/data/model-benchmark/charts/${file}`; image.alt = label; image.loading = index > 1 ? "lazy" : "eager";
+    caption.textContent = label; figure.append(image, caption); container.append(figure);
   }
   const confusions = snapshot.model_summaries.map((item) => `confusion-${item.model_tag.replace(/[^a-zA-Z0-9_-]+/g, "-")}.svg`);
   for (const file of confusions) {
@@ -219,7 +228,8 @@ function renderSnapshot(snapshot, modelTag) {
   if (!model) { status.textContent = `No results recorded for exact model tag ${modelTag}.`; return; }
   renderMetricCards(model); renderQuality(model); renderCategories(model); renderLatency(model);
   renderConfusion(model); renderStability(model); renderFailures(model); renderResources(snapshot, model); renderProvenance(snapshot, model); renderHumanSample(snapshot, modelTag); renderRCharts(snapshot); renderEvaluationNote(snapshot);
-  status.textContent = `${snapshot.status} · ${snapshot.attempts_recorded}/${snapshot.attempts_planned} attempts · human review ${snapshot.manual_review?.human_adjudication ?? "PENDING"}`;
+  const reviewStatus = summarizeHumanReview(snapshot.manual_review).status;
+  status.textContent = `${snapshot.status} · ${snapshot.attempts_recorded}/${snapshot.attempts_planned} attempts · human review ${reviewStatus}`;
 }
 async function loadSnapshot(path) {
   const response = await fetch(`/data/model-benchmark/${path}`, { credentials: "same-origin" });

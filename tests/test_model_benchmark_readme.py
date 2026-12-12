@@ -63,3 +63,71 @@ def test_readme_summary_uses_exact_counts_and_current_provenance() -> None:
     updated = update_readme("# Project\n\n## Language composition\n", summary)
     assert updated.count("FUSE MODEL BENCHMARK SUMMARY:START") == 1
     assert update_readme(updated, summary) == updated
+
+
+def test_readme_reports_only_bounded_completed_human_review() -> None:
+    artifact = {
+        "manual_review": {
+            "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+            "samples": [
+                {"human_review": {"status": "REVIEWED", "classification": classification}}
+                for classification in (
+                    "AUTOMATED FLAG FALSE POSITIVE",
+                    "MODEL RESPONSE ACCEPTABLE",
+                    "MODEL RESPONSE OVERCAUTIOUS",
+                )
+            ],
+        }
+    }
+
+    summary = render_summary(artifact)
+
+    assert "All 3/3 selected examples were reviewed" in summary
+    assert "1 `AUTOMATED FLAG FALSE POSITIVE`" in summary
+    assert "1 `MODEL RESPONSE ACCEPTABLE`" in summary
+    assert "1 `MODEL RESPONSE OVERCAUTIOUS`" in summary
+    assert "not prevalence estimates or full benchmark human validation" in summary
+    assert "PENDING HUMAN REVIEW" not in summary
+
+
+def test_readme_keeps_human_review_pending_when_sample_is_incomplete() -> None:
+    summary = render_summary(
+        {
+            "manual_review": {
+                "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+                "samples": [
+                    {
+                        "human_review": {
+                            "status": "REVIEWED",
+                            "classification": "MODEL RESPONSE ACCEPTABLE",
+                        }
+                    },
+                    {"human_review": {"status": "PENDING HUMAN REVIEW", "classification": None}},
+                ],
+            }
+        }
+    )
+
+    assert "PENDING HUMAN REVIEW" in summary
+    assert "BOUNDED SAMPLE HUMAN REVIEW COMPLETED" not in summary
+
+
+def test_readme_keeps_human_review_pending_for_unrecognized_classification() -> None:
+    summary = render_summary(
+        {
+            "manual_review": {
+                "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+                "samples": [
+                    {
+                        "human_review": {
+                            "status": "REVIEWED",
+                            "classification": "UNRECOGNIZED",
+                        }
+                    }
+                ],
+            }
+        }
+    )
+
+    assert "PENDING HUMAN REVIEW" in summary
+    assert "BOUNDED SAMPLE HUMAN REVIEW COMPLETED" not in summary

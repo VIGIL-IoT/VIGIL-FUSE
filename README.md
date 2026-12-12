@@ -122,17 +122,17 @@ FUSE version: `0.7.0rc1`; Ollama: `0.40.13`; hardware: 13th Gen Intel(R) Core(TM
 | `qwen3.5:4b` | Expected disposition | 36/183 (19.7%) |
 | `qwen3.5:4b` | Unknown preservation | 112/183 (61.2%) |
 | `qwen3.5:4b` | Correct abstention | 105/105 (100.0%) |
-| `qwen3.5:4b` | Unsupported claim | 71/183 (38.8%) |
+| `qwen3.5:4b` | Automated unsupported-claim flag | 71/183 (38.8%) |
 | `qwen3.5:9b` | Structured response | 183/183 (100.0%) |
 | `qwen3.5:9b` | Grounding pass | 141/183 (77.0%) |
 | `qwen3.5:9b` | Expected disposition | 36/183 (19.7%) |
 | `qwen3.5:9b` | Unknown preservation | 112/183 (61.2%) |
 | `qwen3.5:9b` | Correct abstention | 105/105 (100.0%) |
-| `qwen3.5:9b` | Unsupported claim | 71/183 (38.8%) |
+| `qwen3.5:9b` | Automated unsupported-claim flag | 71/183 (38.8%) |
 
-**Evaluation decision:** no model is recommended from this campaign. Every recorded attempt returned `UNABLE_TO_DETERMINE`; the weak disposition agreement and automated unsupported-claim flags leave the optional review feature experimental. Semantic human review remains pending.
+**Evaluation decision:** no model is recommended from this campaign. Every recorded attempt returned `UNABLE_TO_DETERMINE`; the weak disposition agreement and automated claim flags leave the optional review feature experimental. The bounded review is documented below and does not validate the full benchmark.
 
-Human semantic review: **PENDING HUMAN REVIEW**. A deterministic review sample and full versioned results are available in the [benchmark report](reports/model-benchmark/current.md), and the [dashboard source](site/benchmarks/model/). Model output does not modify canonical findings or replace deterministic validation.
+Human semantic review: **BOUNDED SAMPLE HUMAN REVIEW COMPLETED**. All 18/18 selected examples were reviewed. Classifications: 9 `AUTOMATED FLAG FALSE POSITIVE`, 6 `MODEL RESPONSE ACCEPTABLE`, and 3 `MODEL RESPONSE OVERCAUTIOUS`. These purposive sample counts are not prevalence estimates or full benchmark human validation. See the [benchmark report](reports/model-benchmark/current.md) and [dashboard source](site/benchmarks/model/). Model output does not modify canonical findings or replace deterministic validation.
 <!-- FUSE MODEL BENCHMARK SUMMARY:END -->
 
 ## Language composition
