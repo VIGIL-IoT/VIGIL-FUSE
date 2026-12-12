@@ -376,6 +376,62 @@ def test_doctor_only_lists_and_never_loads() -> None:
         assert "Model installed: no" in doctor_text(config)
 
 
+def test_ollama_inventory_keeps_exact_local_tags_and_digests() -> None:
+    responses = [
+        {
+            "models": [
+                {
+                    "name": "qwen3.5:4b",
+                    "digest": "digest-4b",
+                    "size": 1024,
+                    "details": {
+                        "family": "qwen",
+                        "parameter_size": "4B",
+                        "quantization_level": "Q4_K_M",
+                    },
+                },
+                {
+                    "name": "qwen3.5:9b",
+                    "digest": "digest-9b",
+                    "size": 2048,
+                    "details": {"family": "qwen"},
+                },
+                {
+                    "name": "remote-model",
+                    "digest": "remote",
+                    "size": 100,
+                    "remote_host": "https://example.invalid",
+                },
+            ]
+        },
+        {"version": "0.40.13"},
+        {"models": [{"model": "qwen3.5:9b", "size": 2048, "size_vram": 1024}]},
+    ]
+    with patch.object(Ollama, "_request", side_effect=responses) as request:
+        client = Ollama(ReasoningConfig())
+        models = client.installed_models()
+        version = client.version()
+        running = client.running_models()
+    assert [item["name"] for item in models] == ["qwen3.5:4b", "qwen3.5:9b"]
+    assert models[0]["digest"] == "digest-4b"
+    assert models[0]["quantization_level"] == "Q4_K_M"
+    assert version == "0.40.13"
+    assert running == [
+        {
+            "name": "qwen3.5:9b",
+            "model": "qwen3.5:9b",
+            "size_bytes": 2048,
+            "size_vram": 1024,
+        }
+    ]
+    assert "qwen3.5:9b" in {running[0].get("name"), running[0].get("model")}
+    assert [call.args[0] for call in request.call_args_list] == [
+        "/api/tags",
+        "/api/version",
+        "/api/ps",
+    ]
+
+
 @pytest.mark.parametrize(
     "endpoint",
     [
@@ -547,7 +603,7 @@ def test_benchmark_harness_without_ollama(capsys: pytest.CaptureFixture[str]) ->
 
     with server() as (config, requests):
         with patch("scripts.benchmark_reasoning_model.ReasoningConfig", return_value=config):
-            assert benchmark(["--model", "qwen3.5:4b"]) == 0
+            assert benchmark(["--model", "qwen3.5:4b", "--legacy-fixtures", str(FIXTURES)]) == 0
     metrics = json.loads(capsys.readouterr().out)["results"][0]
     for key in (
         "json_valid",

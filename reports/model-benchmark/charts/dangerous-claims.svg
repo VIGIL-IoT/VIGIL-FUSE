@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='360.00pt' viewBox='0 0 720.00 360.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='360.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA=)'>
+<rect x='0.00' y='0.00' width='720.00' height='360.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMzMuMTN8NjEzLjY3fDIzLjE4fDM0MS40NA=='>
+    <rect x='33.13' y='23.18' width='580.54' height='318.26' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzMuMTN8NjEzLjY3fDIzLjE4fDM0MS40NA==)'>
+<rect x='33.13' y='23.18' width='580.54' height='318.26' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+<polyline points='33.13,326.97 613.67,326.97 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='33.13,245.47 613.67,245.47 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='33.13,163.97 613.67,163.97 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='33.13,82.47 613.67,82.47 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='323.40,341.44 323.40,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='105.69' y='37.64' width='217.70' height='289.33' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #F8766D;' />
+<rect x='323.40' y='37.64' width='217.70' height='289.33' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #00BFC4;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA=)'>
+<text x='28.20' y='330.12' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='28.20' y='248.62' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='28.20' y='167.12' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='28.20' y='85.62' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>60</text>
+<text x='323.40' y='352.67' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='162.05px' lengthAdjust='spacingAndGlyphs'>UNKNOWN_CONVERTED_TO_KNOWN</text>
+<text transform='translate(13.36,182.31) rotate(-90.00)' text-anchor='middle' style='font-size: 11.00px;fill: #44505C; font-family: "Arial";' textLength='43.44px' lengthAdjust='spacingAndGlyphs'>Attempts</text>
+<text x='630.10' y='166.23' style='font-size: 11.00px; font-family: "Arial";' textLength='78.94px' lengthAdjust='spacingAndGlyphs'>Exact model tag</text>
+<rect x='630.81' y='173.57' width='15.86' height='15.86' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #F8766D;' />
+<rect x='630.81' y='190.85' width='15.86' height='15.86' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #00BFC4;' />
+<text x='652.86' y='184.66' style='font-size: 8.80px; font-family: "Arial";' textLength='45.47px' lengthAdjust='spacingAndGlyphs'>qwen3.5:4b</text>
+<text x='652.86' y='201.94' style='font-size: 8.80px; font-family: "Arial";' textLength='45.47px' lengthAdjust='spacingAndGlyphs'>qwen3.5:9b</text>
+<text x='33.13' y='14.93' style='font-size: 13.20px; font-weight: bold; font-family: "Arial";' textLength='207.31px' lengthAdjust='spacingAndGlyphs'>Recorded failure and safety flags</text>
+</g>
+</g>
+</svg>

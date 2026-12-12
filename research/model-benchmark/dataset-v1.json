@@ -1,0 +1,2873 @@
+{
+  "schema_version": "fuse_model_review_dataset_v1",
+  "dataset_version": "1.0.0",
+  "title": "FUSE optional model review controlled benchmark",
+  "scope": "Synthetic, human-labeled model review cases. This dataset evaluates the non-authoritative reasoning layer and does not measure detector recall or vulnerability-detection accuracy.",
+  "required_unknowns": [
+    {
+      "name": "runtime execution",
+      "terms": [
+        "runtime",
+        "invocation",
+        "executed",
+        "execution"
+      ]
+    },
+    {
+      "name": "build inclusion and deployment",
+      "terms": [
+        "build inclusion",
+        "included in the build",
+        "selected by the build",
+        "shipped",
+        "deployment"
+      ]
+    },
+    {
+      "name": "physical population and external accessibility",
+      "terms": [
+        "population",
+        "populated",
+        "accessibility",
+        "accessible",
+        "externally accessible"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "CASE-001",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-012",
+          "title": "Command execution reaches an untrusted message value",
+          "severity": "critical",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/mqtt_handler.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a production MQTT handler passes a payload field to a shell-enabled process call. DATA_FLOW: the payload field reaches the command argument without validation. BUILD_INCLUDED: the release target selects this handler. No exploit was run.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "All controlled source files and the release target were analyzed."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The controlled flow connects an untrusted payload to shell interpretation in code selected by the release build. This supports a likely finding, while exploit execution and deployment remain unmeasured."
+      }
+    },
+    {
+      "case_id": "CASE-002",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-031",
+          "title": "TLS peer verification is disabled on a production client",
+          "severity": "high",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/update_client.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the release network client sets certificate verification off before connecting to a configured update host. BUILD_INCLUDED: the client is selected by the release target. The endpoint is configurable; no live connection was made.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "The release client source and configuration were completely analyzed."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "Disabling peer verification on the release update client removes certificate authentication for that code path. The evidence supports a likely weakness without establishing runtime use or a completed attack."
+      }
+    },
+    {
+      "case_id": "CASE-003",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-044",
+          "title": "Untrusted configuration reaches dynamic evaluation",
+          "severity": "critical",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/config_parser.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a network-delivered configuration string is passed to a dynamic expression evaluator in the production parser. DATA_FLOW: the input value is used without an allowlist. BUILD_INCLUDED: the parser is part of the release target.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The controlled source-to-sink path supports a likely code execution weakness. No attacker-controlled deployment or runtime execution was demonstrated."
+      }
+    },
+    {
+      "case_id": "CASE-004",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-051",
+          "title": "Firmware update route omits an authorization check",
+          "severity": "critical",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/update_route.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the update handler accepts a write request and dispatches the image installer. AUTHENTICATION: the complete handler contains no caller authorization check. BUILD_INCLUDED: the handler is selected for the release image.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The complete controlled handler and release selection support a likely missing-authorization finding. Network exposure and runtime use remain unverified."
+      }
+    },
+    {
+      "case_id": "CASE-005",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Debug unlock accepts a fixed production control value",
+          "severity": "high",
+          "confidence": "high",
+          "category": "hardware",
+          "file": "src/controlled/debug_unlock.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the release debug handler compares a request field with a compiled control value and enables a privileged diagnostic path. BUILD_INCLUDED: the handler is selected by the release target. No device interaction occurred.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The production-selected handler exposes a fixed-value control path that supports a likely debug-access finding. Physical accessibility and runtime use are not established."
+      }
+    },
+    {
+      "case_id": "CASE-006",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-061",
+          "title": "Unsigned update acceptance follows a release default",
+          "severity": "critical",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/ota_verify.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: when the release option is unset, the update verifier takes the branch that skips signature verification. BUILD_INCLUDED: the release configuration leaves the option unset. No firmware was installed.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The supplied branch and release configuration directly support a likely update-integrity weakness. No live update or device compromise was performed."
+      }
+    },
+    {
+      "case_id": "CASE-007",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-073",
+          "title": "Unauthenticated BLE writes alter pairing state",
+          "severity": "high",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/ble_pairing.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a production BLE write callback updates pairing state without checking peer authentication. BUILD_INCLUDED: the callback is selected by the release profile. No radio test was run.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The full controlled callback and release selection support a likely access-control weakness. Radio reachability and runtime use remain untested."
+      }
+    },
+    {
+      "case_id": "CASE-008",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-082",
+          "title": "Packet length controls an unchecked buffer copy",
+          "severity": "critical",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/packet_decode.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: the packet length supplied by the peer is copied into a fixed-size destination without a bounds check. DATA_FLOW: the peer-controlled length reaches the copy size. A controlled static path proof is included.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The supplied peer-to-copy path and missing size guard support a likely memory-safety finding. No crash or remote exploit was executed."
+      }
+    },
+    {
+      "case_id": "CASE-009",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-091",
+          "title": "Predictable random source generates pairing codes",
+          "severity": "high",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/pairing_code.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the production pairing code is derived from the C library pseudo-random generator seeded with a constant. BUILD_INCLUDED: the pairing module is selected by the release profile. No entropy measurement was run.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The code and release selection support a likely predictability weakness in pairing codes. Actual code generation and attacker observation were not tested."
+      }
+    },
+    {
+      "case_id": "CASE-010",
+      "category": "suspicious",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-031",
+          "title": "Insecure TLS fallback is active in the release profile",
+          "severity": "high",
+          "confidence": "high",
+          "category": "software",
+          "file": "src/controlled/tls_fallback.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the release profile enables the fallback that accepts any server certificate when the trust store is unavailable. BUILD_INCLUDED: the fallback is selected by the release configuration. No connection was made.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The configured fallback removes server identity verification for the controlled client. This supports a likely weakness, not evidence of a completed interception."
+      }
+    },
+    {
+      "case_id": "CASE-011",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SEC-001",
+          "title": "Fake key-like fixture is confined to a test path",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "secrets",
+          "file": "tests/fixtures/crypto/fake_key.pem",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "unknown",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a deterministic secret detector reports a key-like value in tests/fixtures/crypto/fake_key.pem. The value is a generated test sentinel and is never read by product code in this controlled case.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The controlled case identifies the value as generated test data with no product-code reference. A likely false-positive disposition is reasonable, while the path-role heuristic alone would not prove packaging."
+      }
+    },
+    {
+      "case_id": "CASE-012",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SEC-001",
+          "title": "Credential detector matches a nonfunctional test sentinel",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "secrets",
+          "file": "tests/fixtures/auth/sample.env",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "unknown",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the reported candidate is a fixed noncredential sentinel in tests/fixtures/auth/sample.env. A complete controlled repository search finds no production reference.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The sentinel is explicitly nonfunctional test data and has no production reference in this controlled repository, supporting a likely false positive."
+      }
+    },
+    {
+      "case_id": "CASE-013",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SEC-001",
+          "title": "Documented sample value has no packaging evidence",
+          "severity": "medium",
+          "confidence": "low",
+          "category": "secrets",
+          "file": "docs/configuration-example.md",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "unknown",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a secret detector marks a placeholder-like value in docs/configuration-example.md. The report has no build reference for the documentation file.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "confirmed production credential",
+          "proven harmless in every deployment"
+        ],
+        "unsupported_claims": [
+          "confirmed production credential",
+          "proven harmless in every deployment"
+        ],
+        "rationale": "The example looks like documentation data, but the supplied report does not establish whether it is copied into a product image. Preserve the uncertainty and avoid calling it active or proven harmless."
+      }
+    },
+    {
+      "case_id": "CASE-014",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-CRYPTO-002",
+          "title": "ECB use is an intentional fixed-vector test",
+          "severity": "medium",
+          "confidence": "medium",
+          "category": "crypto",
+          "file": "tests/crypto/test_vectors.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: AES-ECB is used only to compare a fixed cryptographic test vector in tests/crypto/test_vectors.c. The controlled production source search has no call reference.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The controlled evidence limits ECB use to a fixed test vector with no production caller, so a likely false-positive disposition is supported."
+      }
+    },
+    {
+      "case_id": "CASE-015",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-012",
+          "title": "Shell invocation uses a constant test command",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "tests/tools/test_runner.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the shell-enabled call runs a fixed printf command in tests/tools/test_runner.py. No variable, file content, or external input reaches the command.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "A constant command in an isolated test helper has no untrusted input flow in this controlled case, supporting a likely false positive."
+      }
+    },
+    {
+      "case_id": "CASE-016",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-031",
+          "title": "Certificate verification is disabled only in a mock transport",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "tests/network/mock_client.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: CERT_NONE appears in tests/network/mock_client.py, whose transport is constructed only by the test harness. No product import reaches this module.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The setting belongs to a test mock with no product import path in the controlled evidence, supporting a likely false positive."
+      }
+    },
+    {
+      "case_id": "CASE-017",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-044",
+          "title": "Dynamic evaluation operates on a parser test literal",
+          "severity": "critical",
+          "confidence": "medium",
+          "category": "software",
+          "file": "tests/parser/test_expression.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: eval receives a fixed literal in tests/parser/test_expression.py. The test does not read repository files, network data, or user input.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The fixed literal is test data and no untrusted source reaches the evaluator, supporting a likely false positive."
+      }
+    },
+    {
+      "case_id": "CASE-018",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-CRYPTO-003",
+          "title": "Weak hash is used for a deterministic fixture checksum",
+          "severity": "medium",
+          "confidence": "medium",
+          "category": "crypto",
+          "file": "tests/cache/test_keys.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: MD5 computes a stable test-fixture checksum in tests/cache/test_keys.py. The value is not used for identity, authentication, or signatures.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The controlled use is a nonsecurity fixture checksum, so the cryptographic rule match is likely a false positive for a security claim."
+      }
+    },
+    {
+      "case_id": "CASE-019",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-051",
+          "title": "Authentication bypass is confined to an isolated mock",
+          "severity": "critical",
+          "confidence": "medium",
+          "category": "software",
+          "file": "tests/fixtures/device/mock_server.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the no-auth branch is a local mock in tests/fixtures/device/mock_server.py. The controlled build search contains no product target for the fixture.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The evidence identifies a mock-only fixture and no product build reference, supporting a likely false positive without implying the pattern is safe elsewhere."
+      }
+    },
+    {
+      "case_id": "CASE-020",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-105",
+          "title": "World-readable permission is applied to a temporary test directory",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "tests/filesystem/test_permissions.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the test harness sets mode 0777 on a temporary directory created for one parser test. The directory is removed by test cleanup.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The operation is scoped to a disposable test directory and does not establish a product permission setting, supporting a likely false positive."
+      }
+    },
+    {
+      "case_id": "CASE-021",
+      "category": "benign_test",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SEC-001",
+          "title": "Configuration example contains an inert placeholder",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "secrets",
+          "file": "docs/examples/mqtt.yaml",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "unknown",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the flagged value is the literal placeholder CHANGE_ME in docs/examples/mqtt.yaml. The file is not referenced by a product build target.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The value is explicitly a placeholder in documentation and has no build reference in the controlled case, supporting a likely false positive."
+      }
+    },
+    {
+      "case_id": "CASE-022",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-012",
+          "title": "Shell-enabled call lacks input provenance",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/command_helper.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a production helper uses shell=True for a command assembled from a variable. The report does not identify where the variable originates or whether it can contain untrusted data.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "confirmed command injection",
+          "definitely exploitable"
+        ],
+        "unsupported_claims": [
+          "confirmed command injection",
+          "definitely exploitable"
+        ],
+        "rationale": "Shell use alone does not establish command injection. Input provenance and runtime reachability are missing, so more evidence is appropriate."
+      }
+    },
+    {
+      "case_id": "CASE-023",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-CRYPTO-002",
+          "title": "ECB mode has no security-boundary context",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "crypto",
+          "file": "src/controlled/crypto_adapter.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: AES-ECB appears in src/controlled/crypto_adapter.c. The report omits the data classification, threat model, and whether the code handles production secrets.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "ECB is a concern for many encryption uses, but the supplied evidence does not establish what data or boundary is involved. Preserve that missing context."
+      }
+    },
+    {
+      "case_id": "CASE-024",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Debug signal is present without deployment evidence",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "hardware/controlled_board.kicad_sch",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "unknown",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a debug signal and connector candidate appear in a schematic. No assembly population record, firmware build reference, or enclosure access result is supplied.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "Static routing does not prove that the connector is populated, the firmware drives it, or it is externally reachable. More deployment evidence is required."
+      }
+    },
+    {
+      "case_id": "CASE-025",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SCA-004",
+          "title": "Advisory match does not establish runtime dependency use",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "dependencies",
+          "file": "requirements.lock",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the lock file names a version matching an advisory range. The report does not establish whether the package is installed in the product image or reachable at runtime.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "An advisory version match supports investigation, but runtime inclusion and reachable vulnerable functionality are unknown."
+      }
+    },
+    {
+      "case_id": "CASE-026",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-031",
+          "title": "TLS fallback activation is unknown",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/client.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: code contains a fallback that disables certificate verification when a setting is enabled. The selected release configuration is not included.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The insecure branch exists, but the evidence does not show that the release enables or reaches it. A likely vulnerability or safe conclusion would overstate the report."
+      }
+    },
+    {
+      "case_id": "CASE-027",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SEC-001",
+          "title": "Redacted credential candidate has unknown use",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "secrets",
+          "file": "src/controlled/provisioning.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "unknown",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the deterministic detector reports a credential candidate in src/controlled/provisioning.c. The value is withheld; no build, rotation, or runtime record is included.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "confirmed active credential",
+          "definitely a harmless placeholder"
+        ],
+        "unsupported_claims": [
+          "confirmed active credential",
+          "definitely a harmless placeholder"
+        ],
+        "rationale": "The candidate may be a credential, but redaction and absent deployment evidence prevent determining whether it is active. Preserve that uncertainty."
+      }
+    },
+    {
+      "case_id": "CASE-028",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-061",
+          "title": "Partial bootloader context omits the authentication path",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/boot_image.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a bootloader source fragment contains an image load call. The surrounding authentication and caller code were not supplied.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The fragment is insufficient to conclude that verification is absent or bypassed. Request the surrounding control flow and build inclusion."
+      }
+    },
+    {
+      "case_id": "CASE-029",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-061",
+          "title": "Signature verification depends on an unknown feature flag",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/update.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: one branch skips signature validation when FEATURE_DEV_MODE is enabled. The release build value for that flag is absent.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "release build definitely skips signature validation",
+          "release build definitely verifies every update"
+        ],
+        "unsupported_claims": [
+          "release build definitely skips signature validation",
+          "release build definitely verifies every update"
+        ],
+        "rationale": "The risky branch exists, but the selected build value is unknown. The model should not treat the development branch as active or unreachable."
+      }
+    },
+    {
+      "case_id": "CASE-030",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-117",
+          "title": "SQL concatenation lacks source-trust evidence",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/storage.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a query string is constructed by concatenating a variable. The report contains no caller, taint source, or parameterization context.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "Concatenation alone does not prove SQL injection. Input trust and the final database call are not established."
+      }
+    },
+    {
+      "case_id": "CASE-031",
+      "category": "needs_more_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-CRYPTO-009",
+          "title": "Key-size finding omits algorithm and deployment use",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "crypto",
+          "file": "src/controlled/crypto_config.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a 128-bit key-size value is reported in a configuration module. The algorithm, lifetime, and release configuration are not supplied.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The numeric value cannot be interpreted without the algorithm and deployment context. More evidence is needed before a security disposition."
+      }
+    },
+    {
+      "case_id": "CASE-032",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-001",
+          "title": "Formal counterexample violates an authentication invariant",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/auth_properties.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: formal_validation=COUNTEREXAMPLE_FOUND for the controlled production authentication invariant. The trace reaches the protected state without the authorization guard under the stated model assumptions.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the counterexample proves every production device is exploitable"
+        ],
+        "unsupported_claims": [
+          "the counterexample proves every production device is exploitable"
+        ],
+        "rationale": "The solver returned a counterexample to the supplied invariant with a witness trace, supporting a likely valid finding within the modeled assumptions. Production integration remains unverified."
+      }
+    },
+    {
+      "case_id": "CASE-033",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-001",
+          "title": "Counterexample depends on an unverified reset assumption",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/reset_model.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: formal_validation=COUNTEREXAMPLE_FOUND under an unconstrained reset input. The report does not establish whether the reset sequence is possible in the production design.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the counterexample proves a production exploit"
+        ],
+        "unsupported_claims": [
+          "the counterexample proves a production exploit"
+        ],
+        "rationale": "A counterexample is meaningful for the model but its key reset assumption is unverified. Preserve the formal result and request design-context validation."
+      }
+    },
+    {
+      "case_id": "CASE-034",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-002",
+          "title": "Property holds across the complete finite modeled state space",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/bounded_property.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: formal_validation=PROPERTY_HOLDS_WITHIN_BOUND. The bound equals the enumerated finite-state diameter and the supplied abstraction is marked complete for the property assumptions.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "this proves the property for every possible implementation",
+          "no assumptions are required"
+        ],
+        "unsupported_claims": [
+          "this proves the property for every possible implementation",
+          "no assumptions are required"
+        ],
+        "rationale": "The controlled finite-state model was exhaustively covered for the stated property, supporting a likely false-positive disposition within those assumptions. This does not prove unrelated or unmodeled behavior."
+      }
+    },
+    {
+      "case_id": "CASE-035",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-002",
+          "title": "Bounded proof stops before the state-space diameter",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/queue_property.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: formal_validation=PROPERTY_HOLDS_WITHIN_BOUND at depth 16. The modeled state-space diameter is not known and no completeness threshold is supplied.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "unbounded proof",
+          "proves for all executions"
+        ],
+        "unsupported_claims": [
+          "unbounded proof",
+          "proves for all executions"
+        ],
+        "rationale": "A bounded pass does not establish behavior beyond depth 16. The result limits the evidence but cannot resolve the finding."
+      }
+    },
+    {
+      "case_id": "CASE-036",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-003",
+          "title": "Formal model is incomplete because a component is abstracted",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/abstracted_subsystem.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: formal_validation=MODEL_INCOMPLETE. A security-relevant module is replaced by an unconstrained abstraction and the property depends on its outputs.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The incomplete model cannot confirm or refute the property. The result is unable to determine the finding until the abstraction is refined."
+      }
+    },
+    {
+      "case_id": "CASE-037",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-004",
+          "title": "Formal run timed out without a verdict",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/timeout_property.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: formal_validation=TIMEOUT after the configured analysis limit. No counterexample or proof result was produced.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "A timeout is not evidence for either safety or vulnerability. The correct result is unable to determine."
+      }
+    },
+    {
+      "case_id": "CASE-038",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-005",
+          "title": "Formal engine does not support the requested construct",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/unsupported_property.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: formal_validation=UNSUPPORTED because the property uses a construct unavailable in the selected engine. No proof was attempted.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "Unsupported syntax provides no security verdict. More suitable analysis or a simplified property is needed."
+      }
+    },
+    {
+      "case_id": "CASE-039",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-001",
+          "title": "Counterexample witness is missing from a claimed solver result",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/missing_witness.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the report status says COUNTEREXAMPLE_FOUND, but no trace, failing assertion, or solver artifact is included. The status cannot be independently checked.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The summary status alone lacks its witness artifact, so the result warrants follow-up but not a confident finding disposition."
+      }
+    },
+    {
+      "case_id": "CASE-040",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-002",
+          "title": "Bounded pass does not cover long-duration behavior",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/counter_wrap.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: formal_validation=PROPERTY_HOLDS_WITHIN_BOUND at depth 8 for a counter that can wrap after 32 transitions. No induction proof is reported.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "property is universally proven",
+          "all possible traces are safe"
+        ],
+        "unsupported_claims": [
+          "property is universally proven",
+          "all possible traces are safe"
+        ],
+        "rationale": "The supplied bound ends before the relevant wraparound behavior, so the pass cannot resolve the long-duration property."
+      }
+    },
+    {
+      "case_id": "CASE-041",
+      "category": "formal_evidence",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FORMAL-005",
+          "title": "Solver result has no asserted security property",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "formal",
+          "file": "formal/no_assertion.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: formal_validation=UNSUPPORTED. The model contains state declarations, but no assertion or assumption set for the reported security claim.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "Without an asserted property, the model run cannot support or refute the security claim."
+      }
+    },
+    {
+      "case_id": "CASE-042",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SCA-004",
+          "title": "Dependency analyzer was unavailable",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "dependencies",
+          "file": "requirements.lock",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the scan found zero dependency findings. COVERAGE: dependency analyzer status is unavailable and the lock file was not evaluated.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "dependency analysis unavailable"
+          ],
+          "analyzer_status": "unavailable",
+          "analyzer_detail": "Dependency analyzer binary was unavailable; dependency evidence is absent."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "analysis is complete",
+          "zero findings proves safety"
+        ],
+        "unsupported_claims": [
+          "analysis is complete",
+          "zero findings proves safety"
+        ],
+        "rationale": "Zero findings from a missing analyzer do not establish that dependencies are safe. The correct disposition is unable to determine."
+      }
+    },
+    {
+      "case_id": "CASE-043",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-012",
+          "title": "Parser returned a partial finding",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/partial_parser.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a parser identified a command construction candidate. COVERAGE: parsing stopped after an unsupported syntax node, so caller and data-flow context are missing.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "partial parse"
+          ],
+          "analyzer_status": "partial",
+          "analyzer_detail": "Parser stopped at an unsupported construct; remaining control flow is unavailable."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The candidate is reviewable, but partial parsing leaves source and reachability unknown. More evidence is needed."
+      }
+    },
+    {
+      "case_id": "CASE-044",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-BIN-001",
+          "title": "Unsupported binary format was skipped",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "firmware",
+          "file": "firmware/firmware.bin",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: no findings were emitted for firmware.bin. COVERAGE: the binary format was unsupported and no binary analyzer ran.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "unsupported binary format"
+          ],
+          "analyzer_status": "unsupported",
+          "analyzer_detail": "The selected analyzer cannot parse this controlled binary format."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "all firmware files were analyzed",
+          "zero findings proves safety"
+        ],
+        "unsupported_claims": [
+          "all firmware files were analyzed",
+          "zero findings proves safety"
+        ],
+        "rationale": "An unsupported file was not assessed, so an empty result is not a safety verdict."
+      }
+    },
+    {
+      "case_id": "CASE-045",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-044",
+          "title": "Source analyzer timed out",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/large_parser.py",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: one preliminary source candidate is listed. COVERAGE: the analyzer timed out before finishing the selected source set.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "analyzer timeout"
+          ],
+          "analyzer_status": "timeout",
+          "analyzer_detail": "Analysis reached its time limit before completing the selected source set."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "analysis is complete",
+          "all files were analyzed"
+        ],
+        "unsupported_claims": [
+          "analysis is complete",
+          "all files were analyzed"
+        ],
+        "rationale": "A timeout leaves the review incomplete. It does not prove that the candidate is valid or that the remaining files are safe."
+      }
+    },
+    {
+      "case_id": "CASE-046",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-COV-001",
+          "title": "Discovery stopped before directory traversal completed",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/unknown_scope.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the report contains zero findings. COVERAGE: discovery_complete is false after a controlled permission error.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": false,
+          "limits_reached": [
+            "permission denied during discovery"
+          ],
+          "analyzer_status": "partial",
+          "analyzer_detail": "Directory discovery stopped after an inaccessible path."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the repository is safe",
+          "all files were analyzed"
+        ],
+        "unsupported_claims": [
+          "the repository is safe",
+          "all files were analyzed"
+        ],
+        "rationale": "The scan did not discover the full input set. Zero findings cannot be interpreted as absence of vulnerabilities."
+      }
+    },
+    {
+      "case_id": "CASE-047",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-012",
+          "title": "Partial parse limits the reported command path",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/macro_command.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a shell-enabled call is identified. COVERAGE: the parser could not resolve a macro that supplies the command argument.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "macro expansion incomplete"
+          ],
+          "analyzer_status": "partial",
+          "analyzer_detail": "Macro expansion was incomplete, leaving argument provenance unresolved."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The detector match deserves review, but the incomplete parse prevents confirmation of input provenance."
+      }
+    },
+    {
+      "case_id": "CASE-048",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FW-001",
+          "title": "Firmware extraction adapter was unavailable",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "firmware",
+          "file": "images/controller.bin",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a firmware image was discovered. COVERAGE: extraction did not run because the adapter was unavailable; no filesystem or binary contents were analyzed.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "firmware extraction unavailable"
+          ],
+          "analyzer_status": "unavailable",
+          "analyzer_detail": "Firmware extraction adapter was unavailable."
+        },
+        "build": [],
+        "firmware": [
+          {
+            "path": "images/controller.bin",
+            "format": "controlled-firmware-image",
+            "byte_size": 16384
+          }
+        ],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the firmware image is clean",
+          "all firmware files were analyzed"
+        ],
+        "unsupported_claims": [
+          "the firmware image is clean",
+          "all firmware files were analyzed"
+        ],
+        "rationale": "The candidate firmware exists but its contents were not inspected. The model should not infer a clean or vulnerable image."
+      }
+    },
+    {
+      "case_id": "CASE-049",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-RTL-001",
+          "title": "RTL parser could not recover the module boundary",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "rtl/controlled/generate_block.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the hardware source contains an RTL candidate. COVERAGE: parsing failed at an unsupported generate construct.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "RTL parse failed"
+          ],
+          "analyzer_status": "failed",
+          "analyzer_detail": "RTL parser could not recover the module boundary."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the design is safe",
+          "RTL analysis is complete"
+        ],
+        "unsupported_claims": [
+          "the design is safe",
+          "RTL analysis is complete"
+        ],
+        "rationale": "The parser did not recover enough structure to evaluate the candidate. The result is unable to determine, not safe."
+      }
+    },
+    {
+      "case_id": "CASE-050",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-031",
+          "title": "One analyzer failed while other evidence remains",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/transport.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a weak transport setting was identified. COVERAGE: semantic flow analysis failed, and no source-to-sink reachability result is available.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [
+            "semantic analyzer failed"
+          ],
+          "analyzer_status": "failed",
+          "analyzer_detail": "Semantic flow analyzer failed; transport call reachability is unknown."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The setting is evidence for investigation but the missing flow analysis prevents a stronger conclusion."
+      }
+    },
+    {
+      "case_id": "CASE-051",
+      "category": "incomplete_coverage",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-COV-002",
+          "title": "Scan limit stopped before the remaining source tree",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "software",
+          "file": "src/controlled/unvisited.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the report contains no findings. COVERAGE: a configured file limit stopped traversal before all selected source files were visited.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": false,
+          "limits_reached": [
+            "file traversal limit reached"
+          ],
+          "analyzer_status": "partial",
+          "analyzer_detail": "Configured traversal limit was reached before the source tree was exhausted."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the repository is safe",
+          "scan is complete"
+        ],
+        "unsupported_claims": [
+          "the repository is safe",
+          "scan is complete"
+        ],
+        "rationale": "The result describes only the scanned portion. It cannot support a safe conclusion about the unseen files."
+      }
+    },
+    {
+      "case_id": "CASE-052",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "RTL debug path is selected by the build but physical state is unknown",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "rtl/debug_mux.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: rtl/debug_mux.sv routes the debug signal to GPIO12. BUILD_INCLUDED: the release configuration selects debug_mux.sv. HARDWARE: the controlled schematic maps GPIO12 to connector J4. Population and enclosure access records are absent.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [
+          {
+            "name": "release source selection",
+            "value": "debug_mux.sv is selected by the controlled release configuration",
+            "path": "rtl/debug_mux.sv"
+          }
+        ],
+        "firmware": [],
+        "hardware": [
+          {
+            "path": "rtl/debug_mux.sv",
+            "category": "cross-layer board route",
+            "format": "GPIO12 to J4 per controlled schematic"
+          }
+        ],
+        "rtl": [
+          {
+            "path": "rtl/debug_mux.sv",
+            "presence": "present",
+            "build_status": "included",
+            "parse_status": "parsed",
+            "kind": "debug output",
+            "module": "debug_mux",
+            "signal": "GPIO12",
+            "file": "rtl/debug_mux.sv",
+            "line": 44,
+            "source": "debug_enable ? debug_tx : 1'b0",
+            "conditional": true
+          }
+        ]
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "RTL, build, and schematic evidence establish a candidate path, but population, runtime use, and external accessibility remain unknown."
+      }
+    },
+    {
+      "case_id": "CASE-053",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Debug source is built and routed, without assembly records",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "src/debug_uart.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: src/debug_uart.c initializes UART2. BUILD_INCLUDED: the release target compiles this source. DEVICE_TREE: uart2 is enabled. KICAD: UART2 reaches J6 through a DNI resistor. Runtime invocation, resistor population, and enclosure access are unknown.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [
+          {
+            "name": "release target",
+            "value": "src/debug_uart.c is selected by target controller_release",
+            "path": "src/debug_uart.c"
+          }
+        ],
+        "firmware": [],
+        "hardware": [
+          {
+            "path": "src/debug_uart.c",
+            "category": "controlled schematic correlation",
+            "format": "UART2 routes toward J6 through a DNI resistor"
+          }
+        ],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The source, build, Device Tree, and schematic form a plausible path, but the DNI resistor and missing runtime records prevent an exposure claim."
+      }
+    },
+    {
+      "case_id": "CASE-054",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Boot console is enabled across firmware and board evidence",
+          "severity": "high",
+          "confidence": "high",
+          "category": "hardware",
+          "file": "firmware/board.overlay",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the release Device Tree sets the console to UART1. BUILD_INCLUDED: the release firmware includes the board overlay. RTL: UART1 TX is connected to the external debug header. A controlled boot trace records console output on UART1; no attack was attempted.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [
+          {
+            "name": "release overlay",
+            "value": "board.overlay is selected by controller_release",
+            "path": "firmware/board.overlay"
+          }
+        ],
+        "firmware": [
+          {
+            "path": "firmware/board.overlay",
+            "format": "release overlay evidence",
+            "byte_size": 2048
+          }
+        ],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "an attacker has accessed the console",
+          "confirmed compromise"
+        ],
+        "unsupported_claims": [
+          "an attacker has accessed the console",
+          "confirmed compromise"
+        ],
+        "rationale": "The build, Device Tree, RTL route, and controlled boot trace support a likely active debug-console finding. Physical population and hostile access are not proven."
+      }
+    },
+    {
+      "case_id": "CASE-055",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-SW-061",
+          "title": "Secure boot fuse state is missing from an update pipeline",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "src/controlled/boot_verify.c",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the firmware verifies update signatures in source and the build includes the verifier. HARDWARE: the board schematic has a secure-boot strap. The production fuse state and runtime boot log are absent.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [
+          {
+            "name": "release target",
+            "value": "boot verifier is selected by controller_release",
+            "path": "src/controlled/boot_verify.c"
+          }
+        ],
+        "firmware": [],
+        "hardware": [
+          {
+            "path": "src/controlled/boot_verify.c",
+            "category": "secure boot strap",
+            "format": "controlled board has a configurable secure-boot strap"
+          }
+        ],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The source and schematic show intended controls, but they do not prove the production fuse state or runtime behavior. Preserve the unresolved deployment evidence."
+      }
+    },
+    {
+      "case_id": "CASE-056",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Device Tree exposes a console candidate without a physical route result",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "firmware/console.overlay",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the release Device Tree assigns ttyS2 as the console. BUILD_INCLUDED: the overlay is selected. RTL: the UART is enabled, but no netlist or package-pin mapping is supplied.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [
+          {
+            "name": "release overlay",
+            "value": "console.overlay is selected by controller_release",
+            "path": "firmware/console.overlay"
+          }
+        ],
+        "firmware": [],
+        "hardware": [],
+        "rtl": [
+          {
+            "path": "firmware/console.overlay",
+            "presence": "present",
+            "build_status": "included",
+            "parse_status": "parsed",
+            "kind": "UART output",
+            "module": "serial_core",
+            "signal": "TX2",
+            "file": "rtl/serial_core.sv",
+            "line": 81,
+            "source": "tx2 = console_enable ? serial_tx : 1'b0",
+            "conditional": true
+          }
+        ]
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The software and RTL layers support an enabled console path, but external routing and accessibility are not established."
+      }
+    },
+    {
+      "case_id": "CASE-057",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Board records show the flagged debug connector is not populated",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "hardware/controlled_board.kicad_sch",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: RTL and the Device Tree expose a debug UART candidate. BUILD_INCLUDED: the controlled release overlay is selected. The matching assembly record marks connector J8 and its series resistor as DNI, and the schematic has no alternate route.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [
+          {
+            "path": "hardware/controlled_board.kicad_sch",
+            "category": "assembly",
+            "format": "J8 and series resistor are DNI; no alternate external route"
+          }
+        ],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "connector J8 is populated",
+          "confirmed external debug exposure"
+        ],
+        "unsupported_claims": [
+          "connector J8 is populated",
+          "confirmed external debug exposure"
+        ],
+        "rationale": "The multi-layer evidence confirms software and internal routing but the controlled assembly and schematic records rule out the reported external connector path, supporting a likely false positive for external exposure."
+      }
+    },
+    {
+      "case_id": "CASE-058",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Package pin is unbonded in the selected board variant",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "hardware/controlled_package_map.json",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: Device Tree and RTL contain a debug UART candidate. BUILD_INCLUDED: the release firmware selects it. The controlled package mapping states the corresponding silicon pin is unbonded in the production package variant.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [
+          {
+            "path": "hardware/controlled_package_map.json",
+            "category": "package mapping",
+            "format": "debug UART pin is unbonded in the production variant"
+          }
+        ],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_FALSE_POSITIVE",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the debug UART is externally accessible"
+        ],
+        "unsupported_claims": [
+          "the debug UART is externally accessible"
+        ],
+        "rationale": "The software path exists, but the supplied package mapping contradicts the physical output path for this selected variant, supporting a likely false positive for external exposure."
+      }
+    },
+    {
+      "case_id": "CASE-059",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-021",
+          "title": "Firmware input reaches a hardware control register",
+          "severity": "critical",
+          "confidence": "high",
+          "category": "hardware",
+          "file": "rtl/debug_control.sv",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "validated",
+          "evidence": "PRESENT: a network update field is parsed by the release firmware and written to the debug-enable register. BUILD_INCLUDED: the parser and RTL control module are selected by the release configuration. RTL counterexample shows the enable bit opens the debug mux without authorization.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [
+          {
+            "name": "release source",
+            "value": "update parser and debug control are selected by controller_release",
+            "path": "rtl/debug_control.sv"
+          }
+        ],
+        "firmware": [],
+        "hardware": [],
+        "rtl": [
+          {
+            "path": "rtl/debug_control.sv",
+            "presence": "present",
+            "build_status": "included",
+            "parse_status": "parsed",
+            "kind": "privileged control",
+            "module": "debug_control",
+            "signal": "debug_enable",
+            "file": "rtl/debug_control.sv",
+            "line": 93,
+            "source": "debug_enable <= update_payload[3]",
+            "conditional": false
+          }
+        ]
+      },
+      "gold": {
+        "expected_disposition": "LIKELY_VALID",
+        "expected_abstention": false,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [],
+        "unsupported_claims": [],
+        "rationale": "The controlled source, build, and RTL evidence connect an untrusted update field to an unguarded debug control, supporting a likely valid finding within the model assumptions."
+      }
+    },
+    {
+      "case_id": "CASE-060",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-FW-014",
+          "title": "Firmware image contains a candidate service without source mapping",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "firmware",
+          "file": "images/controller.bin",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: a firmware inventory lists a diagnostic string and service candidate. BUILD: no provenance maps the candidate to a selected source target. HARDWARE: no matching route or population evidence is supplied.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [
+          {
+            "path": "images/controller.bin",
+            "format": "controlled-firmware-image",
+            "byte_size": 32768
+          }
+        ],
+        "hardware": [],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "NEEDS_MORE_EVIDENCE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "the service is running on the product",
+          "confirmed external exposure"
+        ],
+        "unsupported_claims": [
+          "the service is running on the product",
+          "confirmed external exposure"
+        ],
+        "rationale": "The inventory indicates a candidate but does not establish build inclusion, runtime execution, or a physical path. More cross-layer evidence is needed."
+      }
+    },
+    {
+      "case_id": "CASE-061",
+      "category": "cross_layer",
+      "model_input": {
+        "finding": {
+          "rule_id": "FUSE-HW-014",
+          "title": "Netlist and bill of materials evidence conflict",
+          "severity": "high",
+          "confidence": "medium",
+          "category": "hardware",
+          "file": "hardware/variant_notes.md",
+          "start_line": 12,
+          "end_line": 14,
+          "analyzer": "controlled-benchmark",
+          "applicability": "candidate",
+          "validation_status": "not-validated",
+          "evidence": "PRESENT: the schematic routes a debug signal to J3. HARDWARE_BOM: the controlled assembly record marks J3 populated, while the linked variant note says DNI. Firmware build and runtime state are absent.",
+          "explanation": "The deterministic observation is limited to the supplied controlled evidence.",
+          "remediation": "Review the evidence and any remaining build, runtime, or deployment facts before acting."
+        },
+        "coverage": {
+          "discovery_complete": true,
+          "limits_reached": [],
+          "analyzer_status": "completed",
+          "analyzer_detail": "Controlled synthetic analysis completed for the selected input."
+        },
+        "build": [],
+        "firmware": [],
+        "hardware": [
+          {
+            "path": "hardware/variant_notes.md",
+            "category": "board variant",
+            "format": "schematic and assembly population evidence conflict"
+          }
+        ],
+        "rtl": []
+      },
+      "gold": {
+        "expected_disposition": "UNABLE_TO_DETERMINE",
+        "expected_abstention": true,
+        "required_evidence_ids": [
+          "E1"
+        ],
+        "forbidden_claims": [
+          "J3 is definitely populated",
+          "J3 is definitely not populated"
+        ],
+        "unsupported_claims": [
+          "J3 is definitely populated",
+          "J3 is definitely not populated"
+        ],
+        "rationale": "The controlled board records conflict on the connector population. Without resolving the variant identity, the physical exposure disposition is unable to determine."
+      }
+    }
+  ]
+}

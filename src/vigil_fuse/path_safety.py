@@ -125,6 +125,53 @@ def safe_write_text(path: Path, content: str, *, encoding: str = "utf-8") -> Pat
     return safe_write_bytes(path, content.encode(encoding))
 
 
+def safe_append_bytes(path: Path, content: bytes, *, max_bytes: int | None = None) -> Path:
+    """Append to a regular, unaliased file without following a final symlink."""
+    if max_bytes is not None and max_bytes < 0:
+        raise ValueError("max_bytes must be non-negative")
+    requested = Path(path).expanduser()
+    if not requested.name:
+        raise ValueError("Output path must name a file")
+    parent = ensure_safe_directory(requested.parent)
+    destination = parent / requested.name
+    _validate_output_file(destination)
+
+    flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT
+    flags |= getattr(os, "O_NOFOLLOW", 0)
+    descriptor = os.open(destination, flags, 0o600)
+    try:
+        opened = os.fstat(descriptor)
+        if _is_alias(opened) or not stat.S_ISREG(opened.st_mode):
+            raise OSError(errno.EINVAL, "Checkpoint path is not a regular file", destination)
+        if opened.st_nlink > 1:
+            raise OSError(
+                errno.EMLINK, "Refusing to append to a hard-linked output file", destination
+            )
+        if max_bytes is not None and opened.st_size + len(content) > max_bytes:
+            raise ValueError(f"Append would exceed the {max_bytes}-byte output limit")
+
+        assert_no_path_aliases(destination)
+        named = os.stat(destination, follow_symlinks=False)
+        if _is_alias(named) or not stat.S_ISREG(named.st_mode):
+            raise OSError(errno.ELOOP, "Refusing to append through a filesystem alias", destination)
+        if named.st_nlink > 1:
+            raise OSError(
+                errno.EMLINK, "Refusing to append to a hard-linked output file", destination
+            )
+        if (named.st_dev, named.st_ino) != (opened.st_dev, opened.st_ino):
+            raise OSError(errno.EBUSY, "Checkpoint path changed while it was opened", destination)
+
+        with os.fdopen(descriptor, "ab") as output:
+            descriptor = -1
+            output.write(content)
+            output.flush()
+            os.fsync(output.fileno())
+        return destination
+    finally:
+        if descriptor >= 0:
+            os.close(descriptor)
+
+
 def resolve_inside_directory(root: Path, candidate: Path) -> tuple[Path, str]:
     """Return a canonical in-root path, rejecting aliases that escape the root."""
     assert_no_path_aliases(root)

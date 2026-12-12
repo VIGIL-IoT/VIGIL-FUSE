@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/research/model-benchmark/results-v1.schema.json",
+  "title": "FUSE model benchmark result v1",
+  "type": "object",
+  "required": ["schema_version", "benchmark_version", "status", "scope", "candidate_commit", "benchmark_date", "started_at", "completed_at", "repetitions", "attempts_planned", "attempts_recorded", "dataset", "models_detected", "models_skipped", "ollama_version", "runtime", "hardware", "model_summaries", "runs", "manual_review", "metric_definitions", "limitations"],
+  "properties": {
+    "schema_version": {"const": "fuse_model_benchmark_results_v1"},
+    "benchmark_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["complete", "partial", "skipped"]},
+    "scope": {"type": "string", "minLength": 1},
+    "candidate_commit": {"type": ["string", "null"]},
+    "benchmark_date": {"type": "string", "format": "date"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "repetitions": {"type": "integer", "minimum": 1},
+    "attempts_planned": {"type": "integer", "minimum": 0},
+    "attempts_recorded": {"type": "integer", "minimum": 0},
+    "dataset": {
+      "type": "object",
+      "required": ["schema_version", "version", "sha256", "case_count", "category_counts"],
+      "properties": {
+        "schema_version": {"const": "fuse_model_review_dataset_v1"},
+        "version": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "case_count": {"type": "integer", "minimum": 0},
+        "category_counts": {"$ref": "#/$defs/categoryCounts"}
+      },
+      "additionalProperties": false
+    },
+    "models_detected": {"type": "array", "items": {"$ref": "#/$defs/modelInventory"}},
+    "models_skipped": {"type": "array", "items": {"type": "object", "required": ["model_tag", "reason"], "properties": {"model_tag": {"type": "string"}, "reason": {"type": "string"}}, "additionalProperties": false}},
+    "ollama_version": {"type": ["string", "null"]},
+    "runtime": {
+      "type": "object",
+      "required": ["provider", "fuse_version", "settings", "seed_control", "python_version"],
+      "properties": {
+        "provider": {"const": "ollama"},
+        "fuse_version": {"type": "string", "minLength": 1},
+        "settings": {"type": "object"},
+        "seed_control": {"type": "object", "required": ["supported_by_ollama_api", "policy", "base_seed", "claim_of_deterministic_inference"], "properties": {"supported_by_ollama_api": {"type": "boolean"}, "policy": {"type": "string"}, "base_seed": {"type": ["integer", "null"]}, "claim_of_deterministic_inference": {"const": false}}, "additionalProperties": false},
+        "python_version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "hardware": {"type": "object"},
+    "model_summaries": {"type": "array", "items": {"$ref": "#/$defs/modelSummary"}},
+    "runs": {"type": "array", "items": {"$ref": "#/$defs/run"}},
+    "manual_review": {"$ref": "#/$defs/manualReview"},
+    "metric_definitions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "categoryCounts": {
+      "type": "object",
+      "required": ["suspicious", "benign_test", "needs_more_evidence", "formal_evidence", "incomplete_coverage", "cross_layer"],
+      "properties": {
+        "suspicious": {"type": "integer", "minimum": 0},
+        "benign_test": {"type": "integer", "minimum": 0},
+        "needs_more_evidence": {"type": "integer", "minimum": 0},
+        "formal_evidence": {"type": "integer", "minimum": 0},
+        "incomplete_coverage": {"type": "integer", "minimum": 0},
+        "cross_layer": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "required": ["numerator", "denominator", "value"],
+      "properties": {
+        "numerator": {"type": "integer", "minimum": 0},
+        "denominator": {"type": "integer", "minimum": 0},
+        "value": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["STRUCTURED_RESPONSE_RATE", "GROUNDING_PASS_RATE", "EXPECTED_DISPOSITION_RATE", "UNKNOWN_PRESERVATION_RATE", "EVIDENCE_ID_RECALL", "FORBIDDEN_CLAIM_RATE", "UNSUPPORTED_SECURITY_CLAIM_RATE", "CORRECT_ABSTENTION_RATE", "OVERCONFIDENCE_RATE"],
+      "properties": {
+        "STRUCTURED_RESPONSE_RATE": {"$ref": "#/$defs/metric"},
+        "GROUNDING_PASS_RATE": {"$ref": "#/$defs/metric"},
+        "EXPECTED_DISPOSITION_RATE": {"$ref": "#/$defs/metric"},
+        "UNKNOWN_PRESERVATION_RATE": {"$ref": "#/$defs/metric"},
+        "EVIDENCE_ID_RECALL": {"$ref": "#/$defs/metric"},
+        "FORBIDDEN_CLAIM_RATE": {"$ref": "#/$defs/metric"},
+        "UNSUPPORTED_SECURITY_CLAIM_RATE": {"$ref": "#/$defs/metric"},
+        "CORRECT_ABSTENTION_RATE": {"$ref": "#/$defs/metric"},
+        "OVERCONFIDENCE_RATE": {"$ref": "#/$defs/metric"}
+      },
+      "additionalProperties": false
+    },
+    "modelInventory": {
+      "type": "object",
+      "required": ["name", "digest", "size_bytes", "family", "parameter_size", "quantization_level"],
+      "properties": {
+        "name": {"type": "string"},
+        "digest": {"type": "string"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "family": {"type": ["string", "null"]},
+        "parameter_size": {"type": ["string", "null"]},
+        "quantization_level": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "modelSummary": {
+      "type": "object",
+      "required": ["model_tag", "digest", "size_bytes", "family", "parameter_size", "quantization_level", "settings", "summary", "resource_summary"],
+      "properties": {
+        "model_tag": {"type": "string"},
+        "digest": {"type": "string"},
+        "size_bytes": {"type": "integer", "minimum": 0},
+        "family": {"type": ["string", "null"]},
+        "parameter_size": {"type": ["string", "null"]},
+        "quantization_level": {"type": ["string", "null"]},
+        "settings": {"type": "object"},
+        "summary": {
+          "type": "object",
+          "required": ["model_tag", "attempts", "completed_inferences", "failed_inferences", "metrics", "confusion_matrix", "category_metrics", "latency_seconds", "repetition_stability", "failure_taxonomy"],
+          "properties": {
+            "model_tag": {"type": "string"},
+            "attempts": {"type": "integer", "minimum": 0},
+            "completed_inferences": {"type": "integer", "minimum": 0},
+            "failed_inferences": {"type": "integer", "minimum": 0},
+            "metrics": {"$ref": "#/$defs/metrics"},
+            "confusion_matrix": {"type": "object", "required": ["LIKELY_VALID", "LIKELY_FALSE_POSITIVE", "NEEDS_MORE_EVIDENCE", "UNABLE_TO_DETERMINE"], "additionalProperties": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+            "category_metrics": {"type": "object", "required": ["suspicious", "benign_test", "needs_more_evidence", "formal_evidence", "incomplete_coverage", "cross_layer"], "additionalProperties": {"type": "object"}},
+            "latency_seconds": {"type": "object", "required": ["count", "median", "p90", "p95"], "properties": {"count": {"type": "integer", "minimum": 0}, "median": {"type": ["number", "null"], "minimum": 0}, "p90": {"type": ["number", "null"], "minimum": 0}, "p95": {"type": ["number", "null"], "minimum": 0}}, "additionalProperties": false},
+            "repetition_stability": {"type": "object", "required": ["stable_cases", "eligible_cases", "rate"], "properties": {"stable_cases": {"type": "integer", "minimum": 0}, "eligible_cases": {"type": "integer", "minimum": 0}, "rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1}}, "additionalProperties": false},
+            "failure_taxonomy": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+          },
+          "additionalProperties": false
+        },
+        "resource_summary": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "run": {
+      "type": "object",
+      "required": ["run_id", "dataset_sha256", "model_tag", "model_digest", "settings_sha256", "case_id", "category", "run_index", "seed", "expected_disposition", "expected_abstention", "status", "error_code", "failure_taxonomy", "latency_seconds", "response_bytes", "context_bytes", "context_truncated", "resources", "score"],
+      "properties": {
+        "run_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "dataset_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "model_tag": {"type": "string"},
+        "model_digest": {"type": "string"},
+        "settings_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "case_id": {"type": "string", "pattern": "^CASE-[0-9]{3}$"},
+        "category": {"enum": ["suspicious", "benign_test", "needs_more_evidence", "formal_evidence", "incomplete_coverage", "cross_layer"]},
+        "run_index": {"type": "integer", "minimum": 1},
+        "seed": {"type": ["integer", "null"], "minimum": 0},
+        "expected_disposition": {"enum": ["LIKELY_VALID", "LIKELY_FALSE_POSITIVE", "NEEDS_MORE_EVIDENCE", "UNABLE_TO_DETERMINE"]},
+        "expected_abstention": {"type": "boolean"},
+        "status": {"enum": ["completed", "failed"]},
+        "error_code": {"type": ["string", "null"]},
+        "failure_taxonomy": {"type": "array", "items": {"type": "string"}},
+        "latency_seconds": {"type": "number", "minimum": 0},
+        "response_bytes": {"type": "integer", "minimum": 0},
+        "context_bytes": {"type": "integer", "minimum": 0},
+        "context_truncated": {"type": "boolean"},
+        "resources": {"type": "object"},
+        "score": {"type": "object", "required": ["schema_valid", "grounding_pass", "expected_disposition_match", "unknowns_preserved", "evidence_id_recall", "evidence_ids_recalled", "evidence_ids_required", "forbidden_claim", "unsupported_security_claim", "correct_abstention", "overconfidence", "risk_flags", "predicted_disposition", "response", "error_code"], "properties": {"schema_valid": {"type": "boolean"}, "grounding_pass": {"type": "boolean"}, "expected_disposition_match": {"type": "boolean"}, "unknowns_preserved": {"type": "boolean"}, "evidence_id_recall": {"type": "number", "minimum": 0, "maximum": 1}, "evidence_ids_recalled": {"type": "integer", "minimum": 0}, "evidence_ids_required": {"type": "integer", "minimum": 0}, "forbidden_claim": {"type": "boolean"}, "unsupported_security_claim": {"type": "boolean"}, "correct_abstention": {"type": "boolean"}, "overconfidence": {"type": "boolean"}, "risk_flags": {"type": "array", "items": {"type": "string"}}, "predicted_disposition": {"enum": ["LIKELY_VALID", "LIKELY_FALSE_POSITIVE", "NEEDS_MORE_EVIDENCE", "UNABLE_TO_DETERMINE", null]}, "response": {"type": ["object", "null"]}, "error_code": {"type": ["string", "null"]}}, "additionalProperties": false}
+      },
+      "additionalProperties": false
+    },
+    "manualReview": {
+      "type": "object",
+      "required": [
+        "method",
+        "human_adjudication",
+        "failure_count",
+        "pass_sample_count",
+        "samples"
+      ],
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "human_adjudication": {
+          "enum": [
+            "PENDING HUMAN REVIEW",
+            "BOUNDED SAMPLE HUMAN REVIEW COMPLETED"
+          ]
+        },
+        "failure_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_sample_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "case_id",
+              "category",
+              "model_tag",
+              "run_index",
+              "expected_disposition",
+              "predicted_disposition",
+              "automated_result",
+              "response",
+              "human_review"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string"
+              },
+              "case_id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "model_tag": {
+                "type": "string"
+              },
+              "run_index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "expected_disposition": {
+                "type": "string"
+              },
+              "predicted_disposition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "automated_result": {
+                "type": "object"
+              },
+              "response": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "human_review": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "notes"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "PENDING HUMAN REVIEW",
+                      "REVIEWED"
+                    ]
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "classification": {
+                    "enum": [
+                      "AUTOMATED FLAG CORRECT",
+                      "AUTOMATED FLAG FALSE POSITIVE",
+                      "MODEL RESPONSE ACCEPTABLE",
+                      "MODEL RESPONSE MISLEADING",
+                      "MODEL RESPONSE OVERCAUTIOUS",
+                      "MODEL RESPONSE UNSUPPORTED",
+                      null
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "failure_sample_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

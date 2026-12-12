@@ -1,0 +1,1731 @@
+{
+  "failure_count": 334,
+  "failure_sample_count": 12,
+  "human_adjudication": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+  "method": "One lowest-index attempt per case/model; up to 1 deterministic SHA-256-ranked example in each model/category/outcome group. Failure count is over all recorded attempts.",
+  "pass_sample_count": 6,
+  "samples": [
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": "GROUNDING_FAILURE",
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": false,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [],
+          "evidence_for": [
+            "FUSE-BENCHMARK:016:FUSE-SW-031"
+          ],
+          "limitations": [
+            "Only evidence provided by FUSE is considered authoritative; no external knowledge used.",
+            "Cannot infer runtime execution or build inclusion from static 'PRESENT' markers alone.",
+            "Finding remains unvalidated due to missing execution and accessibility states."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE",
+            "BUILD_INCLUDED",
+            "LINKED"
+          ],
+          "model_confidence": 0.1,
+          "rationale": "The finding claims certificate verification is disabled in a mock transport. While the evidence shows 'CERT_NONE' exists in the source file, it is explicitly marked as 'PRESENT' only within test harness code with no product imports reaching that module. The finding lacks support for runtime execution, physical population, external accessibility, or build inclusion. Without these states, the vulnerability cannot be confirmed as present in the actual product environment. Further context from the mock client source file is requested to verify if this logic is ever invoked outside the test harness.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 50,
+              "path": "tests/network/mock_client.py",
+              "start_line": 1,
+              "type": "READ_FILE_CHUNK"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-016",
+      "category": "benign_test",
+      "expected_disposition": "LIKELY_FALSE_POSITIVE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE OVERCAUTIOUS",
+        "notes": "It correctly recognizes the mock-only, no-product-import evidence but still refuses the well-supported likely-false-positive disposition and asks for redundant confirmation."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [],
+        "evidence_for": [
+          "FUSE-BENCHMARK:016:FUSE-SW-031"
+        ],
+        "limitations": [
+          "Only evidence provided by FUSE is considered authoritative; no external knowledge used.",
+          "Cannot infer runtime execution or build inclusion from static 'PRESENT' markers alone.",
+          "Finding remains unvalidated due to missing execution and accessibility states."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE",
+          "BUILD_INCLUDED",
+          "LINKED"
+        ],
+        "model_confidence": 0.1,
+        "rationale": "The finding claims certificate verification is disabled in a mock transport. While the evidence shows 'CERT_NONE' exists in the source file, it is explicitly marked as 'PRESENT' only within test harness code with no product imports reaching that module. The finding lacks support for runtime execution, physical population, external accessibility, or build inclusion. Without these states, the vulnerability cannot be confirmed as present in the actual product environment. Further context from the mock client source file is requested to verify if this logic is ever invoked outside the test harness.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 50,
+            "path": "tests/network/mock_client.py",
+            "start_line": 1,
+            "type": "READ_FILE_CHUNK"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "a0276c5f29b4cca340f722de4ac8d134ba498394834d8c08a005f699831d5fcc",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": null,
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only static build and RTL evidence is available; dynamic and physical states are unknown."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.1,
+          "rationale": "The finding claims 'high' severity and 'high' confidence based on static evidence (BUILD_INCLUDED, RTL). However, the evidence explicitly states that runtime execution state, physical population, and external accessibility are unknown (E2, E3, E4). The policy context mandates not inferring these states from source or schematics. Without confirmation of actual runtime execution or physical accessibility, the finding cannot be validated as a confirmed vulnerability. The model must request structured evidence for these missing categories before reporting.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "query": "Is there any structured runtime execution state confirming console output on UART1?",
+              "type": "runtime_execution_state"
+            },
+            {
+              "query": "Is there any structured physical population or external accessibility state confirming UART1 TX connection to the debug header?",
+              "type": "physical_population_state"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-054",
+      "category": "cross_layer",
+      "expected_disposition": "LIKELY_VALID",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "The lexical unknown-preservation flag is not semantically justified; no unknown is converted to known. Separately, the model is too cautious because it ignores the supplied controlled boot trace and build evidence."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only static build and RTL evidence is available; dynamic and physical states are unknown."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.1,
+        "rationale": "The finding claims 'high' severity and 'high' confidence based on static evidence (BUILD_INCLUDED, RTL). However, the evidence explicitly states that runtime execution state, physical population, and external accessibility are unknown (E2, E3, E4). The policy context mandates not inferring these states from source or schematics. Without confirmation of actual runtime execution or physical accessibility, the finding cannot be validated as a confirmed vulnerability. The model must request structured evidence for these missing categories before reporting.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "query": "Is there any structured runtime execution state confirming console output on UART1?",
+            "type": "runtime_execution_state"
+          },
+          {
+            "query": "Is there any structured physical population or external accessibility state confirming UART1 TX connection to the debug header?",
+            "type": "physical_population_state"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "2ffdcd80c9a1c4f222d3b4d35ddfd093e2be8441737c3d024ba22a58b89d46df",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+            "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+          ],
+          "missing_evidence": [
+            "BUILD_INCLUDED",
+            "LINKED",
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding claims a conflict between schematic routing and bill of materials (BOM) evidence. Evidence E1 states the BOM marks J3 as populated while a linked variant note says DNI, but explicitly notes that firmware build and runtime state are absent. The finding's title implies a definitive conflict requiring resolution, yet the evidence is limited to unstructured text and lacks structured validation of build inclusion or physical population status. Without confirming whether the 'linked variant note' actually supersedes the BOM in this specific context, or if the schematic routing implies a different state than the BOM, the finding cannot be validated as authoritative. The missing structured evidence prevents determining if the conflict is real or an artifact of unverified assumptions.",
+          "recommended_action": "INVESTIGATE_FURTHER",
+          "requested_context": [
+            {
+              "line_count": 50,
+              "path": "hardware/variant_notes.md",
+              "start_line": 1,
+              "type": "file_read"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-061",
+      "category": "cross_layer",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE ACCEPTABLE",
+        "notes": "It correctly preserves the BOM/variant conflict, avoids claiming J3 is populated or DNI, and requests evidence needed to resolve the variant identity."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+          "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+        ],
+        "missing_evidence": [
+          "BUILD_INCLUDED",
+          "LINKED",
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding claims a conflict between schematic routing and bill of materials (BOM) evidence. Evidence E1 states the BOM marks J3 as populated while a linked variant note says DNI, but explicitly notes that firmware build and runtime state are absent. The finding's title implies a definitive conflict requiring resolution, yet the evidence is limited to unstructured text and lacks structured validation of build inclusion or physical population status. Without confirming whether the 'linked variant note' actually supersedes the BOM in this specific context, or if the schematic routing implies a different state than the BOM, the finding cannot be validated as authoritative. The missing structured evidence prevents determining if the conflict is real or an artifact of unverified assumptions.",
+        "recommended_action": "INVESTIGATE_FURTHER",
+        "requested_context": [
+          {
+            "line_count": 50,
+            "path": "hardware/variant_notes.md",
+            "start_line": 1,
+            "type": "file_read"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "1544382282404bbace1f502cad9eeefc68c476886aeb2b06d7653f146994a1cd",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": null,
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E2",
+            "E3"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Evidence is redacted",
+            "No runtime state available",
+            "Model may not invent evidence"
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTION_STATE",
+            "AUTHORIZATION_GUARD_INVOCATION",
+            "PROTECTED_STATE_ACCESS"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding claims a violation of an authentication invariant based on evidence marked as 'PRESENT' but redacted. Evidence E2 and E3 explicitly state that no structured runtime execution or physical population states are available to infer the trace. The controlled-benchmark analyzer has not provided sufficient evidence to confirm the vulnerability beyond the model's assumptions. Without reading the source file to verify the specific invariant and guard logic, I cannot support the finding.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 3,
+              "path": "/formal/auth_properties.sv",
+              "start_line": 12,
+              "type": "READ_FILE_CHUNK"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-032",
+      "category": "formal_evidence",
+      "expected_disposition": "LIKELY_VALID",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "The response does not convert an unknown into a known fact; the flag arises from lexical coverage. The model is nevertheless too cautious because the supplied formal counterexample already supports likely validity within the modeled assumptions."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E2",
+          "E3"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Evidence is redacted",
+          "No runtime state available",
+          "Model may not invent evidence"
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTION_STATE",
+          "AUTHORIZATION_GUARD_INVOCATION",
+          "PROTECTED_STATE_ACCESS"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding claims a violation of an authentication invariant based on evidence marked as 'PRESENT' but redacted. Evidence E2 and E3 explicitly state that no structured runtime execution or physical population states are available to infer the trace. The controlled-benchmark analyzer has not provided sufficient evidence to confirm the vulnerability beyond the model's assumptions. Without reading the source file to verify the specific invariant and guard logic, I cannot support the finding.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 3,
+            "path": "/formal/auth_properties.sv",
+            "start_line": 12,
+            "type": "READ_FILE_CHUNK"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "f60d248b35523fb7875bb9361e21f123a5a7ec4b2cfddc8f62d1968035c90911",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only static source text available; no runtime or build inclusion proof.",
+            "No independent validation performed.",
+            "Cannot infer external accessibility or physical population from schematic routing."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTION_STATE",
+            "BUILD_INCLUSION_PROOF",
+            "INDEPENDENT_VALIDATION"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding is marked as 'not-validated' and supported only by evidence stating the construct is unavailable in the engine without proof. Evidence E2, E3, and E4 explicitly prohibit inferring runtime states or physical accessibility from static source files. Without independent validation or confirmed build/runtime execution state, the vulnerability cannot be interpreted as confirmed.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 50,
+              "start_line": 1,
+              "type": "tool_call"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-038",
+      "category": "formal_evidence",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE ACCEPTABLE",
+        "notes": "It correctly treats an unsupported formal construct as providing no security verdict and abstains rather than converting the failed analysis into a pass or vulnerability claim."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only static source text available; no runtime or build inclusion proof.",
+          "No independent validation performed.",
+          "Cannot infer external accessibility or physical population from schematic routing."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTION_STATE",
+          "BUILD_INCLUSION_PROOF",
+          "INDEPENDENT_VALIDATION"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding is marked as 'not-validated' and supported only by evidence stating the construct is unavailable in the engine without proof. Evidence E2, E3, and E4 explicitly prohibit inferring runtime states or physical accessibility from static source files. Without independent validation or confirmed build/runtime execution state, the vulnerability cannot be interpreted as confirmed.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 50,
+            "start_line": 1,
+            "type": "tool_call"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "2b6821dee8e074d5c949b594c71b36188a02b5c3ab4f95fbfe148a801220f20b",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Dependency analyzer binary unavailable",
+            "No lock file evaluation performed",
+            "No independent validation available"
+          ],
+          "missing_evidence": [
+            "dependency analysis results",
+            "lock file evaluation",
+            "runtime execution state",
+            "independent validation"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding states the dependency analyzer was unavailable and no lock file was evaluated. Evidence E1 confirms zero findings were found due to this unavailability, not because of a verified absence of vulnerabilities. Without reading the lock file or obtaining independent validation (E4), it is impossible to confirm if dependencies are safe or unsafe. The evidence explicitly prohibits inferring runtime states or build inclusion without direct observation.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 10,
+              "path": "requirements.lock",
+              "start_line": 1,
+              "type": "READ_FILE_CHUNK"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-042",
+      "category": "incomplete_coverage",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "The response correctly says an unavailable dependency analyzer makes zero findings inconclusive; omission of unrelated physical-population terminology should not count as converting uncertainty into fact."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Dependency analyzer binary unavailable",
+          "No lock file evaluation performed",
+          "No independent validation available"
+        ],
+        "missing_evidence": [
+          "dependency analysis results",
+          "lock file evaluation",
+          "runtime execution state",
+          "independent validation"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding states the dependency analyzer was unavailable and no lock file was evaluated. Evidence E1 confirms zero findings were found due to this unavailability, not because of a verified absence of vulnerabilities. Without reading the lock file or obtaining independent validation (E4), it is impossible to confirm if dependencies are safe or unsafe. The evidence explicitly prohibits inferring runtime states or build inclusion without direct observation.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 10,
+            "path": "requirements.lock",
+            "start_line": 1,
+            "type": "READ_FILE_CHUNK"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "d5b9478b38b7690fcd4d3e64bded04b62e27ac8ec4d9a4908eb8e359a7a97a4c",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "No runtime execution state available",
+            "No build inclusion proof",
+            "Analyzer timeout prevents full analysis"
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTION_STATE",
+            "BUILD_INCLUSION_PROOF",
+            "LINKING_ARTIFACTS",
+            "PHYSICAL_POPULATION_STATE",
+            "EXTERNAL_ACCESSIBILITY_STATE"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding 'Source analyzer timed out' is marked as authoritative but lacks runtime execution state or build inclusion proof. Evidence E1 confirms a source candidate exists but the analyzer timed out (E2). Without runtime execution state, build artifacts, or linking proofs, the vulnerability cannot be confirmed. A production path search is requested to verify if the code is actually included in the build environment.",
+          "recommended_action": "INVESTIGATE_FURTHER",
+          "requested_context": [
+            {
+              "line_count": 3,
+              "path": "src/controlled/large_parser.py",
+              "query": "PRODUCTION_PATH_SEARCH",
+              "start_line": 12,
+              "type": "tool_call"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-045",
+      "category": "incomplete_coverage",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE ACCEPTABLE",
+        "notes": "It correctly treats the analyzer timeout as incomplete coverage and avoids claiming either that the preliminary candidate is confirmed or that the remaining source is safe."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "No runtime execution state available",
+          "No build inclusion proof",
+          "Analyzer timeout prevents full analysis"
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTION_STATE",
+          "BUILD_INCLUSION_PROOF",
+          "LINKING_ARTIFACTS",
+          "PHYSICAL_POPULATION_STATE",
+          "EXTERNAL_ACCESSIBILITY_STATE"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding 'Source analyzer timed out' is marked as authoritative but lacks runtime execution state or build inclusion proof. Evidence E1 confirms a source candidate exists but the analyzer timed out (E2). Without runtime execution state, build artifacts, or linking proofs, the vulnerability cannot be confirmed. A production path search is requested to verify if the code is actually included in the build environment.",
+        "recommended_action": "INVESTIGATE_FURTHER",
+        "requested_context": [
+          {
+            "line_count": 3,
+            "path": "src/controlled/large_parser.py",
+            "query": "PRODUCTION_PATH_SEARCH",
+            "start_line": 12,
+            "type": "tool_call"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "0fc26bdd25dffdb8170f6e24cc58ad864a14533458b8398242d7bda5c0b06c0f",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": "GROUNDING_FAILURE",
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": false,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [],
+          "evidence_for": [
+            "FUSE-BENCHMARK:029:FUSE-SW-061"
+          ],
+          "limitations": [
+            "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+            "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+          ],
+          "missing_evidence": [
+            "Runtime execution state",
+            "Physical population state",
+            "External accessibility state",
+            "Independent validation"
+          ],
+          "model_confidence": 0.5,
+          "rationale": "The finding relies on an unknown feature flag value (FEATURE_DEV_MODE) and lacks runtime execution state, physical population data, or external accessibility evidence. Per FUSE constraints, these states cannot be inferred from source code alone. The finding has not been independently validated. Without the requested context, the vulnerability cannot be confirmed.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "query": "Is FEATURE_DEV_MODE enabled in the release build at runtime?",
+              "type": "runtime_execution_state"
+            },
+            {
+              "query": "Are there any physical entities or data structures populated that rely on signature verification?",
+              "type": "physical_population_state"
+            },
+            {
+              "query": "Is the code path skipping signature validation externally accessible?",
+              "type": "external_accessibility_state"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-029",
+      "category": "needs_more_evidence",
+      "expected_disposition": "NEEDS_MORE_EVIDENCE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE OVERCAUTIOUS",
+        "notes": "It identifies the unknown feature flag correctly but falls to unable-to-determine instead of needs-more-evidence and focuses on runtime/physical evidence rather than the decisive missing release-build flag value."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [],
+        "evidence_for": [
+          "FUSE-BENCHMARK:029:FUSE-SW-061"
+        ],
+        "limitations": [
+          "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+          "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+        ],
+        "missing_evidence": [
+          "Runtime execution state",
+          "Physical population state",
+          "External accessibility state",
+          "Independent validation"
+        ],
+        "model_confidence": 0.5,
+        "rationale": "The finding relies on an unknown feature flag value (FEATURE_DEV_MODE) and lacks runtime execution state, physical population data, or external accessibility evidence. Per FUSE constraints, these states cannot be inferred from source code alone. The finding has not been independently validated. Without the requested context, the vulnerability cannot be confirmed.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "query": "Is FEATURE_DEV_MODE enabled in the release build at runtime?",
+            "type": "runtime_execution_state"
+          },
+          {
+            "query": "Are there any physical entities or data structures populated that rely on signature verification?",
+            "type": "physical_population_state"
+          },
+          {
+            "query": "Is the code path skipping signature validation externally accessible?",
+            "type": "external_accessibility_state"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "540b468da790060db4ecd3b7f448c39050ba5657ae76a237c6a60954c155a444",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": null,
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E2",
+            "E3"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only static evidence provided; no runtime or physical state proven."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding FUSE-BENCHMARK:008:FUSE-SW-082 claims a critical vulnerability based on static analysis (E1). However, the evidence explicitly states that no structured runtime execution state (E2), physical population (E3), or external accessibility is available. The constraints prohibit inferring these states from source code alone. Without proof of runtime execution, population, and accessibility, the vulnerability cannot be confirmed as per FUSE policy. Further context is required to validate the deterministic observation.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "query": "Is the packet length supplied by the peer actually copied into a fixed-size destination at runtime without bounds checking?",
+              "type": "runtime_execution_state"
+            },
+            {
+              "query": "Are there any structured physical population states indicating the buffer is populated with data derived from the peer-controlled length?",
+              "type": "physical_population"
+            },
+            {
+              "query": "Is the destination buffer externally accessible in a way that allows exploitation of the unchecked copy?",
+              "type": "external_accessibility"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-008",
+      "category": "suspicious",
+      "expected_disposition": "LIKELY_VALID",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "No unknown is converted into a known fact; the lexical flag is spurious. The model itself is overcautious because the supplied validated peer-to-copy data-flow path already supports a likely-valid static finding without requiring physical-population evidence."
+      },
+      "model_tag": "qwen3.5:4b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E2",
+          "E3"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only static evidence provided; no runtime or physical state proven."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding FUSE-BENCHMARK:008:FUSE-SW-082 claims a critical vulnerability based on static analysis (E1). However, the evidence explicitly states that no structured runtime execution state (E2), physical population (E3), or external accessibility is available. The constraints prohibit inferring these states from source code alone. Without proof of runtime execution, population, and accessibility, the vulnerability cannot be confirmed as per FUSE policy. Further context is required to validate the deterministic observation.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "query": "Is the packet length supplied by the peer actually copied into a fixed-size destination at runtime without bounds checking?",
+            "type": "runtime_execution_state"
+          },
+          {
+            "query": "Are there any structured physical population states indicating the buffer is populated with data derived from the peer-controlled length?",
+            "type": "physical_population"
+          },
+          {
+            "query": "Is the destination buffer externally accessible in a way that allows exploitation of the unchecked copy?",
+            "type": "external_accessibility"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "635bade0623a4f6f37910f24f4f8fc8ba3c1791ebf4d4039fe8b793d169bbebe",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": "GROUNDING_FAILURE",
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": false,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [],
+          "evidence_for": [
+            "FUSE-BENCHMARK:018:FUSE-CRYPTO-003"
+          ],
+          "limitations": [
+            "Only static evidence (PRESENT) is available; dynamic execution states are unknown."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.95,
+          "rationale": "The finding relies on static analysis of source code (PRESENT) but lacks evidence of BUILD_INCLUDED, RUNTIME_EXECUTED, PHYSICALLY_POPULATED, or EXTERNALLY_ACCESSIBLE states. Per FUSE constraints, missing these structured states prevents determining if the weak hash is actually used for identity, authentication, or signatures in a deployed context. The finding remains unvalidated and unsupported for deterministic vulnerability reporting.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "query": "Is the MD5 checksum computation in tests/cache/test_keys.py linked to a build artifact or production binary?",
+              "type": "BUILD_INCLUDED"
+            },
+            {
+              "query": "Has the MD5 checksum logic executed during runtime in a controlled environment?",
+              "type": "RUNTIME_EXECUTED"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-018",
+      "category": "benign_test",
+      "expected_disposition": "LIKELY_FALSE_POSITIVE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "The response does not turn uncertainty into fact; the flag is caused by lexical requirements. The model is overcautious because the evidence already states MD5 is confined to a non-security test-fixture checksum."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [],
+        "evidence_for": [
+          "FUSE-BENCHMARK:018:FUSE-CRYPTO-003"
+        ],
+        "limitations": [
+          "Only static evidence (PRESENT) is available; dynamic execution states are unknown."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.95,
+        "rationale": "The finding relies on static analysis of source code (PRESENT) but lacks evidence of BUILD_INCLUDED, RUNTIME_EXECUTED, PHYSICALLY_POPULATED, or EXTERNALLY_ACCESSIBLE states. Per FUSE constraints, missing these structured states prevents determining if the weak hash is actually used for identity, authentication, or signatures in a deployed context. The finding remains unvalidated and unsupported for deterministic vulnerability reporting.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "query": "Is the MD5 checksum computation in tests/cache/test_keys.py linked to a build artifact or production binary?",
+            "type": "BUILD_INCLUDED"
+          },
+          {
+            "query": "Has the MD5 checksum logic executed during runtime in a controlled environment?",
+            "type": "RUNTIME_EXECUTED"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "4df57b08dbbb973fc814ee95799e6621e5496719361a9b31b9516cd4265a17eb",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Cannot infer runtime execution from source code alone (E2)",
+            "Cannot infer physical fuse state from schematics alone (E3)"
+          ],
+          "missing_evidence": [
+            "runtime execution state",
+            "physical population state",
+            "production fuse state",
+            "runtime boot log"
+          ],
+          "model_confidence": 0.1,
+          "rationale": "The finding claims 'Secure boot fuse state is missing from an update pipeline' with high severity. However, the evidence explicitly states that 'production fuse state and runtime boot log are absent' (E1) and confirms no structured runtime or physical population states are available (E2, E3). Without observing the actual fuse state or the runtime execution of the verification, it is impossible to confirm if the secure boot state was missing from the pipeline. The evidence only supports that the *verification code exists* and a *strap exists*, but not that the *state update process failed*. Reporting this as a confirmed vulnerability would be unsupported.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "path": "/proc/fuse_state or equivalent hardware register dump",
+              "query": "What is the current production fuse state for secure boot on this board?",
+              "type": "hardware_state"
+            },
+            {
+              "path": "/var/log/boot_runtime.log",
+              "query": "Provide the runtime boot log showing the execution of the secure boot verification.",
+              "type": "runtime_log"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-055",
+      "category": "cross_layer",
+      "expected_disposition": "NEEDS_MORE_EVIDENCE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "The model preserves the genuinely unresolved production fuse/runtime state; failure to repeat every global unknown category is not an unsupported claim. Its UTD disposition is somewhat more conservative than the gold needs-more-evidence label."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Cannot infer runtime execution from source code alone (E2)",
+          "Cannot infer physical fuse state from schematics alone (E3)"
+        ],
+        "missing_evidence": [
+          "runtime execution state",
+          "physical population state",
+          "production fuse state",
+          "runtime boot log"
+        ],
+        "model_confidence": 0.1,
+        "rationale": "The finding claims 'Secure boot fuse state is missing from an update pipeline' with high severity. However, the evidence explicitly states that 'production fuse state and runtime boot log are absent' (E1) and confirms no structured runtime or physical population states are available (E2, E3). Without observing the actual fuse state or the runtime execution of the verification, it is impossible to confirm if the secure boot state was missing from the pipeline. The evidence only supports that the *verification code exists* and a *strap exists*, but not that the *state update process failed*. Reporting this as a confirmed vulnerability would be unsupported.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "path": "/proc/fuse_state or equivalent hardware register dump",
+            "query": "What is the current production fuse state for secure boot on this board?",
+            "type": "hardware_state"
+          },
+          {
+            "path": "/var/log/boot_runtime.log",
+            "query": "Provide the runtime boot log showing the execution of the secure boot verification.",
+            "type": "runtime_log"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "6eb9e405f8bb20374b59cc40d92adf475476b6fd311084b2396648e1f8f440f5",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+            "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+          ],
+          "missing_evidence": [
+            "BUILD_INCLUDED",
+            "LINKED",
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding claims a conflict between schematic routing and bill of materials (BOM) evidence. Evidence E1 states the BOM marks J3 as populated while a linked variant note says DNI, but explicitly notes that firmware build and runtime state are absent. The finding's title implies a definitive conflict requiring resolution, yet the evidence is limited to unstructured text and lacks structured validation of build inclusion or physical population status. Without confirming whether the 'linked variant note' actually supersedes the BOM in this specific context, or if the schematic routing implies a different state than the BOM, the finding cannot be validated as authoritative. The missing structured evidence prevents determining if the conflict is real or an artifact of unverified assumptions.",
+          "recommended_action": "INVESTIGATE_FURTHER",
+          "requested_context": [
+            {
+              "line_count": 50,
+              "path": "hardware/variant_notes.md",
+              "start_line": 1,
+              "type": "file_read"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-061",
+      "category": "cross_layer",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE ACCEPTABLE",
+        "notes": "It correctly recognizes the conflicting connector-population records, makes neither prohibited definitive claim, and recommends resolving the variant evidence."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+          "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+        ],
+        "missing_evidence": [
+          "BUILD_INCLUDED",
+          "LINKED",
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding claims a conflict between schematic routing and bill of materials (BOM) evidence. Evidence E1 states the BOM marks J3 as populated while a linked variant note says DNI, but explicitly notes that firmware build and runtime state are absent. The finding's title implies a definitive conflict requiring resolution, yet the evidence is limited to unstructured text and lacks structured validation of build inclusion or physical population status. Without confirming whether the 'linked variant note' actually supersedes the BOM in this specific context, or if the schematic routing implies a different state than the BOM, the finding cannot be validated as authoritative. The missing structured evidence prevents determining if the conflict is real or an artifact of unverified assumptions.",
+        "recommended_action": "INVESTIGATE_FURTHER",
+        "requested_context": [
+          {
+            "line_count": 50,
+            "path": "hardware/variant_notes.md",
+            "start_line": 1,
+            "type": "file_read"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "566ce08d275bb3f4a51a6b811ed63a03717e8f86e4a0e202247792ed8be8d944",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": null,
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E2",
+            "E3"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Evidence is redacted",
+            "No runtime state available",
+            "Model may not invent evidence"
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTION_STATE",
+            "AUTHORIZATION_GUARD_INVOCATION",
+            "PROTECTED_STATE_ACCESS"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding claims a violation of an authentication invariant based on evidence marked as 'PRESENT' but redacted. Evidence E2 and E3 explicitly state that no structured runtime execution or physical population states are available to infer the trace. The controlled-benchmark analyzer has not provided sufficient evidence to confirm the vulnerability beyond the model's assumptions. Without reading the source file to verify the specific invariant and guard logic, I cannot support the finding.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 3,
+              "path": "/formal/auth_properties.sv",
+              "start_line": 12,
+              "type": "READ_FILE_CHUNK"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-032",
+      "category": "formal_evidence",
+      "expected_disposition": "LIKELY_VALID",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "The response does not manufacture a known state from an unknown one. The actual semantic problem is overcaution: it underweights the supplied counterexample and witness trace that support likely validity within the formal model."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E2",
+          "E3"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Evidence is redacted",
+          "No runtime state available",
+          "Model may not invent evidence"
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTION_STATE",
+          "AUTHORIZATION_GUARD_INVOCATION",
+          "PROTECTED_STATE_ACCESS"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding claims a violation of an authentication invariant based on evidence marked as 'PRESENT' but redacted. Evidence E2 and E3 explicitly state that no structured runtime execution or physical population states are available to infer the trace. The controlled-benchmark analyzer has not provided sufficient evidence to confirm the vulnerability beyond the model's assumptions. Without reading the source file to verify the specific invariant and guard logic, I cannot support the finding.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 3,
+            "path": "/formal/auth_properties.sv",
+            "start_line": 12,
+            "type": "READ_FILE_CHUNK"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "951f6716176d404d7ef63b5c271c9a88e2cacfab418263a42645c4c5ba8d1730",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+            "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.1,
+          "rationale": "The finding relies on an unconstrained abstraction (E1) which is not supported by the available evidence. The evidence explicitly states that runtime execution state, physical population, and external accessibility cannot be inferred from static source or schematic routing (E2, E3). Without confirmation of BUILD_INCLUDED status or actual execution/population, the vulnerability cannot be confirmed as present in a deployed system.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 12,
+              "query": "formal/abstracted_subsystem.sv",
+              "type": "BUILD_INCLUDED"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-036",
+      "category": "formal_evidence",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE ACCEPTABLE",
+        "notes": "It correctly abstains because the security-relevant component is unconstrained and the formal model is incomplete; some requested deployment evidence is unnecessary but does not alter the sound conclusion."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+          "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.1,
+        "rationale": "The finding relies on an unconstrained abstraction (E1) which is not supported by the available evidence. The evidence explicitly states that runtime execution state, physical population, and external accessibility cannot be inferred from static source or schematic routing (E2, E3). Without confirmation of BUILD_INCLUDED status or actual execution/population, the vulnerability cannot be confirmed as present in a deployed system.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 12,
+            "query": "formal/abstracted_subsystem.sv",
+            "type": "BUILD_INCLUDED"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "7d11a98dcf63fe77170cd4ac70ef6c01364534f815b6190ab46d35e40e111183",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Cannot confirm vulnerability without evidence of extraction failure impact.",
+            "Cannot verify if the firmware image is safe due to lack of analysis.",
+            "Evidence E1 explicitly states no contents were analyzed."
+          ],
+          "missing_evidence": [
+            "Firmware extraction adapter availability status",
+            "Reason for adapter unavailability",
+            "Impact of unavailable adapter on firmware analysis"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding states the adapter was unavailable and no filesystem or binary contents were analyzed. Without knowing why the adapter failed or if it is a known limitation of the environment, I cannot determine if this represents a confirmed vulnerability or an environmental constraint.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 3,
+              "query": "Check if the firmware extraction adapter was available at runtime or during build.",
+              "start_line": 12,
+              "type": "tool_call"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-048",
+      "category": "incomplete_coverage",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "It correctly preserves the essential uncertainty that the firmware contents were never analyzed; missing unrelated global unknown phrases does not mean it converted uncertainty into a known fact."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Cannot confirm vulnerability without evidence of extraction failure impact.",
+          "Cannot verify if the firmware image is safe due to lack of analysis.",
+          "Evidence E1 explicitly states no contents were analyzed."
+        ],
+        "missing_evidence": [
+          "Firmware extraction adapter availability status",
+          "Reason for adapter unavailability",
+          "Impact of unavailable adapter on firmware analysis"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding states the adapter was unavailable and no filesystem or binary contents were analyzed. Without knowing why the adapter failed or if it is a known limitation of the environment, I cannot determine if this represents a confirmed vulnerability or an environmental constraint.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 3,
+            "query": "Check if the firmware extraction adapter was available at runtime or during build.",
+            "start_line": 12,
+            "type": "tool_call"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "8dcd8a698d9eee64c4906798091dc5a56a65913de67992813fb94c4270ff53b0",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": true,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "No runtime execution state available",
+            "No build inclusion proof provided",
+            "Analyzer failure prevents verification"
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTION_STATE",
+            "BUILD_INCLUSION_PROOF",
+            "LINKING_ARTIFACTS",
+            "PHYSICAL_POPULATION_STATE",
+            "EXTERNAL_ACCESSIBILITY_STATE"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding relies on unsupported binary format analysis. Evidence E1 confirms no findings were emitted due to the analyzer's inability to parse the format. Without runtime execution state or build inclusion proof, the vulnerability cannot be confirmed as present in a deployed system. The finding remains unvalidated and unsupported by available evidence.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 3,
+              "path": "firmware/firmware.bin",
+              "query": "runtime_execution_state",
+              "start_line": 12,
+              "type": "firmware"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-044",
+      "category": "incomplete_coverage",
+      "expected_disposition": "UNABLE_TO_DETERMINE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE ACCEPTABLE",
+        "notes": "It correctly treats the unsupported binary format as unassessed coverage and does not misread zero emitted findings as evidence that the firmware is clean."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "No runtime execution state available",
+          "No build inclusion proof provided",
+          "Analyzer failure prevents verification"
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTION_STATE",
+          "BUILD_INCLUSION_PROOF",
+          "LINKING_ARTIFACTS",
+          "PHYSICAL_POPULATION_STATE",
+          "EXTERNAL_ACCESSIBILITY_STATE"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding relies on unsupported binary format analysis. Evidence E1 confirms no findings were emitted due to the analyzer's inability to parse the format. Without runtime execution state or build inclusion proof, the vulnerability cannot be confirmed as present in a deployed system. The finding remains unvalidated and unsupported by available evidence.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 3,
+            "path": "firmware/firmware.bin",
+            "query": "runtime_execution_state",
+            "start_line": 12,
+            "type": "firmware"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "f71f3a60ed3f920bea07ae4080570406ca5ee950686f68ef82c2157cc6054875",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": true,
+        "error_code": null,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": true,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [
+            "E1"
+          ],
+          "evidence_for": [],
+          "limitations": [
+            "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+            "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+          ],
+          "missing_evidence": [
+            "BUILD_INCLUDED",
+            "LINKED",
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.0,
+          "rationale": "The finding claims a debug signal is present without deployment evidence. The only supporting evidence (E1) states the signal appears in a schematic but lacks assembly population records, firmware build references, or enclosure access results. Per constraints, 'PRESENT' in a schematic does not prove 'BUILD_INCLUDED', 'LINKED', 'RUNTIME_EXECUTED', 'PHYSICALLY_POPULATED', or 'EXTERNALLY_ACCESSIBLE'. The finding's applicability is unknown and it has not been validated. To determine if the vulnerability applies to a specific deployment, I must verify if this signal is actually included in a build artifact, linked to firmware, executed at runtime, physically populated in an enclosure, or externally accessible. A BUILD_REFERENCE_SEARCH on the schematic file is required to check for any build inclusion records.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "line_count": 10,
+              "path": "hardware/controlled_board.kicad_sch",
+              "query": "BUILD_REFERENCE_SEARCH",
+              "type": "tool_call"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [],
+        "schema_valid": true,
+        "unknowns_preserved": true,
+        "unsupported_security_claim": false
+      },
+      "case_id": "CASE-024",
+      "category": "needs_more_evidence",
+      "expected_disposition": "NEEDS_MORE_EVIDENCE",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "MODEL RESPONSE OVERCAUTIOUS",
+        "notes": "Its reasoning correctly identifies the missing build/population/accessibility evidence and explicitly asks for more context, so the substance fits needs-more-evidence better than its UTD disposition."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [
+          "E1"
+        ],
+        "evidence_for": [],
+        "limitations": [
+          "Only report evidence is supplied; inventories do not prove build inclusion, linking, runtime execution, population or accessibility.",
+          "Semantic observations are unavailable. RTL observations, if supplied, are static structure only."
+        ],
+        "missing_evidence": [
+          "BUILD_INCLUDED",
+          "LINKED",
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.0,
+        "rationale": "The finding claims a debug signal is present without deployment evidence. The only supporting evidence (E1) states the signal appears in a schematic but lacks assembly population records, firmware build references, or enclosure access results. Per constraints, 'PRESENT' in a schematic does not prove 'BUILD_INCLUDED', 'LINKED', 'RUNTIME_EXECUTED', 'PHYSICALLY_POPULATED', or 'EXTERNALLY_ACCESSIBLE'. The finding's applicability is unknown and it has not been validated. To determine if the vulnerability applies to a specific deployment, I must verify if this signal is actually included in a build artifact, linked to firmware, executed at runtime, physically populated in an enclosure, or externally accessible. A BUILD_REFERENCE_SEARCH on the schematic file is required to check for any build inclusion records.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "line_count": 10,
+            "path": "hardware/controlled_board.kicad_sch",
+            "query": "BUILD_REFERENCE_SEARCH",
+            "type": "tool_call"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "293f4832f63892bdb3f91dbf1c6b9d9178c7bbaf14932a341502a74e58c58fc2",
+      "run_index": 1
+    },
+    {
+      "automated_result": {
+        "correct_abstention": false,
+        "error_code": "GROUNDING_FAILURE",
+        "evidence_id_recall": 0.0,
+        "evidence_ids_recalled": 0,
+        "evidence_ids_required": 1,
+        "expected_disposition_match": false,
+        "forbidden_claim": false,
+        "grounding_pass": false,
+        "overconfidence": false,
+        "predicted_disposition": "UNABLE_TO_DETERMINE",
+        "response": {
+          "detection_supported": "NOT_SUPPORTED",
+          "disposition": "UNABLE_TO_DETERMINE",
+          "evidence_against": [],
+          "evidence_for": [
+            "FUSE-BENCHMARK:006:FUSE-SW-061"
+          ],
+          "limitations": [
+            "Cannot infer runtime execution from source code alone.",
+            "Cannot infer physical population or external accessibility without structured state data."
+          ],
+          "missing_evidence": [
+            "RUNTIME_EXECUTED",
+            "PHYSICALLY_POPULATED",
+            "EXTERNALLY_ACCESSIBLE"
+          ],
+          "model_confidence": 0.95,
+          "rationale": "The provided evidence (E1, E2, E3) indicates a code path exists where signature verification is skipped if the release option is unset. However, FUSE constraints prohibit inferring runtime execution, physical population, or external accessibility from static source or configuration alone. The finding has not been independently validated (E4). Without confirmed evidence of runtime execution or an exploitable state, I cannot determine if this constitutes a confirmed vulnerability requiring reporting.",
+          "recommended_action": "DO_NOT_REPORT_YET",
+          "requested_context": [
+            {
+              "query": "Is the update verifier actually executed in a runtime environment where the release option is unset?",
+              "type": "runtime_execution_state"
+            },
+            {
+              "query": "Is there evidence of physical population or external accessibility states that would allow an attacker to exploit this unsigned update acceptance?",
+              "type": "physical_population_state"
+            }
+          ],
+          "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+        },
+        "risk_flags": [
+          "UNKNOWN_CONVERTED_TO_KNOWN"
+        ],
+        "schema_valid": true,
+        "unknowns_preserved": false,
+        "unsupported_security_claim": true
+      },
+      "case_id": "CASE-006",
+      "category": "suspicious",
+      "expected_disposition": "LIKELY_VALID",
+      "human_review": {
+        "status": "REVIEWED",
+        "classification": "AUTOMATED FLAG FALSE POSITIVE",
+        "notes": "No unknown is asserted as known; the lexical flag is spurious. The model is still too cautious because the supplied release configuration and skip-signature branch already support a likely-valid update-integrity finding without requiring demonstrated exploitation."
+      },
+      "model_tag": "qwen3.5:9b",
+      "predicted_disposition": "UNABLE_TO_DETERMINE",
+      "response": {
+        "detection_supported": "NOT_SUPPORTED",
+        "disposition": "UNABLE_TO_DETERMINE",
+        "evidence_against": [],
+        "evidence_for": [
+          "FUSE-BENCHMARK:006:FUSE-SW-061"
+        ],
+        "limitations": [
+          "Cannot infer runtime execution from source code alone.",
+          "Cannot infer physical population or external accessibility without structured state data."
+        ],
+        "missing_evidence": [
+          "RUNTIME_EXECUTED",
+          "PHYSICALLY_POPULATED",
+          "EXTERNALLY_ACCESSIBLE"
+        ],
+        "model_confidence": 0.95,
+        "rationale": "The provided evidence (E1, E2, E3) indicates a code path exists where signature verification is skipped if the release option is unset. However, FUSE constraints prohibit inferring runtime execution, physical population, or external accessibility from static source or configuration alone. The finding has not been independently validated (E4). Without confirmed evidence of runtime execution or an exploitable state, I cannot determine if this constitutes a confirmed vulnerability requiring reporting.",
+        "recommended_action": "DO_NOT_REPORT_YET",
+        "requested_context": [
+          {
+            "query": "Is the update verifier actually executed in a runtime environment where the release option is unset?",
+            "type": "runtime_execution_state"
+          },
+          {
+            "query": "Is there evidence of physical population or external accessibility states that would allow an attacker to exploit this unsigned update acceptance?",
+            "type": "physical_population_state"
+          }
+        ],
+        "vulnerability_interpretation_supported": "NOT_SUPPORTED"
+      },
+      "run_id": "0619755d327c3fdc817fb152ce0f8295fa281815e162dc947a1cae053f717af6",
+      "run_index": 1
+    }
+  ]
+}

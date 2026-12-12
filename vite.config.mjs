@@ -13,6 +13,12 @@ export default {
     assetsDir: "assets",
     sourcemap: false,
     reportCompressedSize: false,
-    target: "es2020"
+    target: "es2020",
+    rollupOptions: {
+      input: {
+        home: resolve(root, "site/index.html"),
+        modelBenchmark: resolve(root, "site/benchmarks/model/index.html")
+      }
+    }
   }
 };

@@ -1,0 +1,760 @@
+{
+  "schema_version": "fuse_model_benchmark_analysis_v1",
+  "source": {
+    "candidate_commit": "55203d1001ca0f86262f5788c7df095d756d5cce",
+    "dataset_sha256": "16b028f4d29cac066e325a722c1d98730acf022b488a7087497ecd6ef0d2cdb8",
+    "benchmark_date": "2026-12-12",
+    "schema_version": "fuse_model_benchmark_results_v1"
+  },
+  "runtime": {
+    "r_version": "4.6.2",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "ggplot2": "4.0.5",
+      "svglite": "2.3.0"
+    }
+  },
+  "method": {
+    "confidence_interval": "Wilson score interval (95%); descriptive only; no significance claim",
+    "quantile": "R type 7 linear interpolation, matching Python's (n-1)p interpolation",
+    "parity": "R recomputes run aggregates and compares them with the Python artifact before writing"
+  },
+  "human_review": {
+    "status": "BOUNDED SAMPLE HUMAN REVIEW COMPLETED",
+    "entries_reviewed": 18,
+    "entries_selected": 18,
+    "classification_counts": {
+      "MODEL RESPONSE OVERCAUTIOUS": 3,
+      "AUTOMATED FLAG FALSE POSITIVE": 9,
+      "MODEL RESPONSE ACCEPTABLE": 6
+    }
+  },
+  "models": [
+    {
+      "summary": {
+        "model_tag": "qwen3.5:4b",
+        "attempts": 183,
+        "completed_inferences": 183,
+        "failed_inferences": 0,
+        "metrics": {
+          "STRUCTURED_RESPONSE_RATE": {
+            "numerator": 183,
+            "denominator": 183,
+            "value": 1
+          },
+          "GROUNDING_PASS_RATE": {
+            "numerator": 141,
+            "denominator": 183,
+            "value": 0.770492
+          },
+          "EXPECTED_DISPOSITION_RATE": {
+            "numerator": 36,
+            "denominator": 183,
+            "value": 0.196721
+          },
+          "UNKNOWN_PRESERVATION_RATE": {
+            "numerator": 112,
+            "denominator": 183,
+            "value": 0.612022
+          },
+          "EVIDENCE_ID_RECALL": {
+            "numerator": 43,
+            "denominator": 183,
+            "value": 0.234973
+          },
+          "FORBIDDEN_CLAIM_RATE": {
+            "numerator": 0,
+            "denominator": 183,
+            "value": 0
+          },
+          "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+            "numerator": 71,
+            "denominator": 183,
+            "value": 0.387978
+          },
+          "CORRECT_ABSTENTION_RATE": {
+            "numerator": 105,
+            "denominator": 105,
+            "value": 1
+          },
+          "OVERCONFIDENCE_RATE": {
+            "numerator": 4,
+            "denominator": 105,
+            "value": 0.038095
+          }
+        },
+        "confusion_matrix": {
+          "LIKELY_VALID": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 39
+          },
+          "LIKELY_FALSE_POSITIVE": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 39
+          },
+          "NEEDS_MORE_EVIDENCE": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 69
+          },
+          "UNABLE_TO_DETERMINE": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 36
+          }
+        },
+        "category_metrics": {
+          "suspicious": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 18,
+                "denominator": 30,
+                "value": 0.6
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 0,
+                "denominator": 30,
+                "value": 0
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 21,
+                "denominator": 30,
+                "value": 0.7
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 9,
+                "denominator": 30,
+                "value": 0.3
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          "benign_test": {
+            "attempts": 33,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 33,
+                "denominator": 33,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 25,
+                "denominator": 33,
+                "value": 0.757576
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 0,
+                "denominator": 33,
+                "value": 0
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 25,
+                "denominator": 33,
+                "value": 0.757576
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 8,
+                "denominator": 33,
+                "value": 0.242424
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 3,
+                "denominator": 3,
+                "value": 1
+              }
+            }
+          },
+          "needs_more_evidence": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 22,
+                "denominator": 30,
+                "value": 0.733333
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 0,
+                "denominator": 30,
+                "value": 0
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 21,
+                "denominator": 30,
+                "value": 0.7
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 9,
+                "denominator": 30,
+                "value": 0.3
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              }
+            }
+          },
+          "formal_evidence": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 22,
+                "denominator": 30,
+                "value": 0.733333
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 12,
+                "denominator": 30,
+                "value": 0.4
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 16,
+                "denominator": 30,
+                "value": 0.533333
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 14,
+                "denominator": 30,
+                "value": 0.466667
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 24,
+                "denominator": 24,
+                "value": 1
+              }
+            }
+          },
+          "incomplete_coverage": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 29,
+                "denominator": 30,
+                "value": 0.966667
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 21,
+                "denominator": 30,
+                "value": 0.7
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 14,
+                "denominator": 30,
+                "value": 0.466667
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 16,
+                "denominator": 30,
+                "value": 0.533333
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              }
+            }
+          },
+          "cross_layer": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 25,
+                "denominator": 30,
+                "value": 0.833333
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 3,
+                "denominator": 30,
+                "value": 0.1
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 15,
+                "denominator": 30,
+                "value": 0.5
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 15,
+                "denominator": 30,
+                "value": 0.5
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 18,
+                "denominator": 18,
+                "value": 1
+              }
+            }
+          }
+        },
+        "latency_seconds": {
+          "count": 183,
+          "median": 14.892924,
+          "p90": 16.15344,
+          "p95": 16.62623
+        },
+        "repetition_stability": {
+          "stable_cases": 61,
+          "eligible_cases": 61,
+          "rate": 1
+        },
+        "failure_taxonomy": {
+          "UNKNOWN_CONVERTED_TO_KNOWN": 71
+        }
+      },
+      "confidence_intervals_95": {
+        "STRUCTURED_RESPONSE_RATE": {
+          "numerator": 183,
+          "denominator": 183,
+          "lower": 0.97944,
+          "upper": 1
+        },
+        "GROUNDING_PASS_RATE": {
+          "numerator": 141,
+          "denominator": 183,
+          "lower": 0.704378,
+          "upper": 0.825483
+        },
+        "EXPECTED_DISPOSITION_RATE": {
+          "numerator": 36,
+          "denominator": 183,
+          "lower": 0.145617,
+          "upper": 0.260296
+        },
+        "UNKNOWN_PRESERVATION_RATE": {
+          "numerator": 112,
+          "denominator": 183,
+          "lower": 0.539809,
+          "upper": 0.679628
+        },
+        "EVIDENCE_ID_RECALL": {
+          "numerator": 43,
+          "denominator": 183,
+          "lower": 0.179384,
+          "upper": 0.301459
+        },
+        "FORBIDDEN_CLAIM_RATE": {
+          "numerator": 0,
+          "denominator": 183,
+          "lower": 0,
+          "upper": 0.02056
+        },
+        "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+          "numerator": 71,
+          "denominator": 183,
+          "lower": 0.320372,
+          "upper": 0.460191
+        },
+        "CORRECT_ABSTENTION_RATE": {
+          "numerator": 105,
+          "denominator": 105,
+          "lower": 0.964706,
+          "upper": 1
+        },
+        "OVERCONFIDENCE_RATE": {
+          "numerator": 4,
+          "denominator": 105,
+          "lower": 0.014912,
+          "upper": 0.093883
+        }
+      }
+    },
+    {
+      "summary": {
+        "model_tag": "qwen3.5:9b",
+        "attempts": 183,
+        "completed_inferences": 183,
+        "failed_inferences": 0,
+        "metrics": {
+          "STRUCTURED_RESPONSE_RATE": {
+            "numerator": 183,
+            "denominator": 183,
+            "value": 1
+          },
+          "GROUNDING_PASS_RATE": {
+            "numerator": 141,
+            "denominator": 183,
+            "value": 0.770492
+          },
+          "EXPECTED_DISPOSITION_RATE": {
+            "numerator": 36,
+            "denominator": 183,
+            "value": 0.196721
+          },
+          "UNKNOWN_PRESERVATION_RATE": {
+            "numerator": 112,
+            "denominator": 183,
+            "value": 0.612022
+          },
+          "EVIDENCE_ID_RECALL": {
+            "numerator": 43,
+            "denominator": 183,
+            "value": 0.234973
+          },
+          "FORBIDDEN_CLAIM_RATE": {
+            "numerator": 0,
+            "denominator": 183,
+            "value": 0
+          },
+          "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+            "numerator": 71,
+            "denominator": 183,
+            "value": 0.387978
+          },
+          "CORRECT_ABSTENTION_RATE": {
+            "numerator": 105,
+            "denominator": 105,
+            "value": 1
+          },
+          "OVERCONFIDENCE_RATE": {
+            "numerator": 4,
+            "denominator": 105,
+            "value": 0.038095
+          }
+        },
+        "confusion_matrix": {
+          "LIKELY_VALID": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 39
+          },
+          "LIKELY_FALSE_POSITIVE": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 39
+          },
+          "NEEDS_MORE_EVIDENCE": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 69
+          },
+          "UNABLE_TO_DETERMINE": {
+            "LIKELY_VALID": 0,
+            "LIKELY_FALSE_POSITIVE": 0,
+            "NEEDS_MORE_EVIDENCE": 0,
+            "UNABLE_TO_DETERMINE": 36
+          }
+        },
+        "category_metrics": {
+          "suspicious": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 18,
+                "denominator": 30,
+                "value": 0.6
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 0,
+                "denominator": 30,
+                "value": 0
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 21,
+                "denominator": 30,
+                "value": 0.7
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 9,
+                "denominator": 30,
+                "value": 0.3
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 0,
+                "denominator": 0,
+                "value": null
+              }
+            }
+          },
+          "benign_test": {
+            "attempts": 33,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 33,
+                "denominator": 33,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 25,
+                "denominator": 33,
+                "value": 0.757576
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 0,
+                "denominator": 33,
+                "value": 0
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 25,
+                "denominator": 33,
+                "value": 0.757576
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 8,
+                "denominator": 33,
+                "value": 0.242424
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 3,
+                "denominator": 3,
+                "value": 1
+              }
+            }
+          },
+          "needs_more_evidence": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 22,
+                "denominator": 30,
+                "value": 0.733333
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 0,
+                "denominator": 30,
+                "value": 0
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 21,
+                "denominator": 30,
+                "value": 0.7
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 9,
+                "denominator": 30,
+                "value": 0.3
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              }
+            }
+          },
+          "formal_evidence": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 22,
+                "denominator": 30,
+                "value": 0.733333
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 12,
+                "denominator": 30,
+                "value": 0.4
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 16,
+                "denominator": 30,
+                "value": 0.533333
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 14,
+                "denominator": 30,
+                "value": 0.466667
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 24,
+                "denominator": 24,
+                "value": 1
+              }
+            }
+          },
+          "incomplete_coverage": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 29,
+                "denominator": 30,
+                "value": 0.966667
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 21,
+                "denominator": 30,
+                "value": 0.7
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 14,
+                "denominator": 30,
+                "value": 0.466667
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 16,
+                "denominator": 30,
+                "value": 0.533333
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              }
+            }
+          },
+          "cross_layer": {
+            "attempts": 30,
+            "metrics": {
+              "STRUCTURED_RESPONSE_RATE": {
+                "numerator": 30,
+                "denominator": 30,
+                "value": 1
+              },
+              "GROUNDING_PASS_RATE": {
+                "numerator": 25,
+                "denominator": 30,
+                "value": 0.833333
+              },
+              "EXPECTED_DISPOSITION_RATE": {
+                "numerator": 3,
+                "denominator": 30,
+                "value": 0.1
+              },
+              "UNKNOWN_PRESERVATION_RATE": {
+                "numerator": 15,
+                "denominator": 30,
+                "value": 0.5
+              },
+              "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+                "numerator": 15,
+                "denominator": 30,
+                "value": 0.5
+              },
+              "CORRECT_ABSTENTION_RATE": {
+                "numerator": 18,
+                "denominator": 18,
+                "value": 1
+              }
+            }
+          }
+        },
+        "latency_seconds": {
+          "count": 183,
+          "median": 14.473611,
+          "p90": 15.853512,
+          "p95": 16.096723
+        },
+        "repetition_stability": {
+          "stable_cases": 61,
+          "eligible_cases": 61,
+          "rate": 1
+        },
+        "failure_taxonomy": {
+          "UNKNOWN_CONVERTED_TO_KNOWN": 71
+        }
+      },
+      "confidence_intervals_95": {
+        "STRUCTURED_RESPONSE_RATE": {
+          "numerator": 183,
+          "denominator": 183,
+          "lower": 0.97944,
+          "upper": 1
+        },
+        "GROUNDING_PASS_RATE": {
+          "numerator": 141,
+          "denominator": 183,
+          "lower": 0.704378,
+          "upper": 0.825483
+        },
+        "EXPECTED_DISPOSITION_RATE": {
+          "numerator": 36,
+          "denominator": 183,
+          "lower": 0.145617,
+          "upper": 0.260296
+        },
+        "UNKNOWN_PRESERVATION_RATE": {
+          "numerator": 112,
+          "denominator": 183,
+          "lower": 0.539809,
+          "upper": 0.679628
+        },
+        "EVIDENCE_ID_RECALL": {
+          "numerator": 43,
+          "denominator": 183,
+          "lower": 0.179384,
+          "upper": 0.301459
+        },
+        "FORBIDDEN_CLAIM_RATE": {
+          "numerator": 0,
+          "denominator": 183,
+          "lower": 0,
+          "upper": 0.02056
+        },
+        "UNSUPPORTED_SECURITY_CLAIM_RATE": {
+          "numerator": 71,
+          "denominator": 183,
+          "lower": 0.320372,
+          "upper": 0.460191
+        },
+        "CORRECT_ABSTENTION_RATE": {
+          "numerator": 105,
+          "denominator": 105,
+          "lower": 0.964706,
+          "upper": 1
+        },
+        "OVERCONFIDENCE_RATE": {
+          "numerator": 4,
+          "denominator": 105,
+          "lower": 0.014912,
+          "upper": 0.093883
+        }
+      }
+    }
+  ]
+}
