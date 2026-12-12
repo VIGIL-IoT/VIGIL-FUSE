@@ -2154,6 +2154,14 @@ def _doctor(
     ghidra_launcher = getattr(ghidra, "launcher", None)
     ghidra_java_executable = getattr(ghidra, "java_executable", None)
     ghidra_java_version = getattr(ghidra, "java_version", None)
+    ghidra_java_check_performed = bool(getattr(ghidra, "java_check_performed", False))
+    ghidra_java_executable_status = (
+        "PRESENT"
+        if ghidra_java_executable is not None
+        else "NOT_FOUND"
+        if ghidra_java_check_performed
+        else "NOT_PROBED"
+    )
     ghidra_version_compatibility = (
         "COMPATIBLE"
         if ghidra_version == GHIDRA_SUPPORTED_VERSION
@@ -2273,9 +2281,7 @@ def _doctor(
                 "version_compatibility": ghidra_version_compatibility,
                 "headless_analyzer": "PRESENT" if ghidra_launcher is not None else "NOT_FOUND",
                 "java": {
-                    "executable_status": "PRESENT"
-                    if ghidra_java_executable is not None
-                    else "NOT_FOUND",
+                    "executable_status": ghidra_java_executable_status,
                     "executable": str(ghidra_java_executable) if ghidra_java_executable else None,
                     "version": ghidra_java_version,
                     "compatibility": ghidra_java_compatibility,
@@ -2376,13 +2382,15 @@ def _doctor(
         "  Headless Analyzer: " + ("PRESENT" if ghidra_launcher is not None else "NOT FOUND")
     )
     _safe_print(
-        "  Java: "
+        "  Ghidra Java runtime: "
         + (
             f"{ghidra_java_version} [{ghidra_java_executable}] [{ghidra_java_compatibility}]"
             if ghidra_java_version and ghidra_java_executable
             else "EXECUTABLE PRESENT; VERSION NOT CONFIRMED"
             if ghidra_java_executable
             else "NOT FOUND"
+            if ghidra_java_check_performed
+            else "NOT PROBED"
         )
     )
     _safe_print("  Ghidra adapter: ADAPTER AVAILABLE; live validation NOT RUN")
