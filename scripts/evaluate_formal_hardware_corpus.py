@@ -102,7 +102,8 @@ def _safe_file(root: Path, relative: str, *, maximum_bytes: int) -> tuple[Path, 
         raise ValueError(f"Corpus path escapes its root: {relative}") from error
     if not resolved.is_file():
         raise ValueError(f"Corpus path is not a regular file: {relative}")
-    data = resolved.read_bytes()
+    with resolved.open("rb") as source:
+        data = source.read(maximum_bytes + 1)
     if len(data) > maximum_bytes:
         raise ValueError(f"Corpus file exceeds the {maximum_bytes}-byte limit: {relative}")
     return resolved, data
@@ -297,6 +298,9 @@ def _run_formal_fixture(case: dict[str, Any], toolchain_root: Path) -> dict[str,
                 "exit_code": exit_code,
                 "status": "ERROR",
                 "comparison": "INCONCLUSIVE",
+                "expected_custom_status": case["expected_custom_status"],
+                "expected_comparison": case["expected_comparison"],
+                "expectation_match": False,
                 "diagnostic": "formal CLI did not write a validation report",
             }
         report = json.loads(output_path.read_text(encoding="utf-8"))

@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
+import sys
+
+import scripts.evaluate_formal_hardware_corpus as evaluator
+import pytest
 
 from scripts.evaluate_formal_hardware_corpus import (
     CORPUS_ROOT,
@@ -8,6 +13,7 @@ from scripts.evaluate_formal_hardware_corpus import (
     _git_blob_sha1,
     _load_manifest,
     _parse_row,
+    _safe_file,
     _width_query,
     stable_digest,
 )
@@ -110,3 +116,59 @@ def test_local_formal_fixture_paths_remain_inside_repository() -> None:
         path = Path(case["path"])
         assert not path.is_absolute()
         assert ".." not in path.parts
+
+
+def test_missing_formal_report_makes_corpus_evaluation_fail(tmp_path, monkeypatch, capsys) -> None:
+    fixture = {
+        "id": "missing-report",
+        "path": "tests/fixtures/formal_hardware/debug_control.sv",
+        "expected_custom_status": "UNSAT",
+        "expected_comparison": "AGREEMENT_BOUNDED_NO_COUNTEREXAMPLE",
+    }
+    monkeypatch.setattr(
+        evaluator, "_load_manifest", lambda: {"cases": [], "formal_fixtures": [fixture]}
+    )
+    monkeypatch.setattr(evaluator, "fuse_main", lambda *_args, **_kwargs: 0)
+    monkeypatch.setattr(evaluator, "_differential_rows", lambda *_args, **_kwargs: [])
+    monkeypatch.setattr(evaluator, "_benchmark", lambda *_args, **_kwargs: {})
+    monkeypatch.setattr(
+        sys, "argv", ["evaluate_formal_hardware_corpus", "--toolchain-root", str(tmp_path)]
+    )
+
+    exit_code = evaluator.main()
+    report = json.loads(capsys.readouterr().out)
+
+    assert exit_code == 1
+    assert report["formal_fixtures"][0]["expectation_match"] is False
+    assert report["summary"]["expectation_failures"] == ["missing-report"]
+
+
+def test_safe_file_reads_at_most_one_byte_over_limit(tmp_path, monkeypatch) -> None:
+    large_file = tmp_path / "large.rtl"
+    large_file.write_bytes(b"x" * 128)
+    read_sizes: list[int] = []
+    resolved_file = large_file.resolve()
+    original_open = Path.open
+
+    class ReadProbe:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args) -> None:
+            return None
+
+        def read(self, size: int = -1) -> bytes:
+            read_sizes.append(size)
+            return b"x" * (size if size >= 0 else 128)
+
+    def tracked_open(path: Path, mode: str = "r", *args, **kwargs):
+        if path == resolved_file:
+            return ReadProbe()
+        return original_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", tracked_open)
+
+    with pytest.raises(ValueError, match="exceeds the 8-byte limit"):
+        _safe_file(tmp_path, "large.rtl", maximum_bytes=8)
+
+    assert read_sizes == [9]
