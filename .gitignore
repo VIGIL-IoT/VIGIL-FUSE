@@ -12,6 +12,7 @@ coverage.xml
 .ruff_cache/
 .fuse-results/
 fuse-results/
+reports/model-benchmark/current.checkpoint.jsonl
 .taste-skill/
 .vercel/
 .archify/

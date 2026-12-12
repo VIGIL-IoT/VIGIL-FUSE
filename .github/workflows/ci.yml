@@ -56,10 +56,12 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
         run: |
           npm ci
+          npm run test:site
           npm run update:site-csp
           git diff --exit-code -- vercel.json
           npm run build:site
           python -m pytest -q tests/test_site_build.py tests/test_site_security_headers.py
+          python scripts/render_model_benchmark_readme.py --check
       - name: Run test suite
         run: python -m pytest -q
       - name: Check native rule fixture benchmark labels

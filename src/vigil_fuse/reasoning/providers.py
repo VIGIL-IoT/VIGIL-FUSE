@@ -38,23 +38,35 @@ class ReasoningProvider(Protocol):
 class OllamaReasoningProvider:
     """Loopback-only provider adapter. It never downloads or loads a model explicitly."""
 
-    def __init__(self, config: ReasoningConfig, client: Ollama | None = None) -> None:
+    def __init__(
+        self,
+        config: ReasoningConfig,
+        client: Ollama | None = None,
+        *,
+        seed: int | None = None,
+    ) -> None:
+        if seed is not None and (type(seed) is not int or not 0 <= seed <= 2**31 - 1):
+            raise ValueError("seed must be an integer in 0..2147483647")
         self.config = config
         self._client = client or Ollama(config)
+        self.seed = seed
 
     @property
     def metadata(self) -> ProviderMetadata:
+        configuration: dict[str, Any] = {
+            "context_tokens": self.config.context_tokens,
+            "temperature": self.config.temperature,
+            "keep_alive": self.config.keep_alive,
+            "connection_timeout": self.config.connection_timeout,
+            "generation_timeout": self.config.generation_timeout,
+        }
+        if self.seed is not None:
+            configuration["seed"] = self.seed
         return ProviderMetadata(
             provider="ollama",
             model=self.config.model,
             model_digest=None,
-            configuration={
-                "context_tokens": self.config.context_tokens,
-                "temperature": self.config.temperature,
-                "keep_alive": self.config.keep_alive,
-                "connection_timeout": self.config.connection_timeout,
-                "generation_timeout": self.config.generation_timeout,
-            },
+            configuration=configuration,
         )
 
     def review(self, packet: dict[str, Any]) -> bytes:
@@ -62,6 +74,7 @@ class OllamaReasoningProvider:
             packet,
             system=REVIEW_SYSTEM,
             schema=REVIEW_SCHEMA,
+            seed=self.seed,
         )
 
 

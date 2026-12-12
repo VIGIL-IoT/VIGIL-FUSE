@@ -103,6 +103,75 @@ class Ollama:
         except ValueError:
             return {"available": False, "installed": False}
 
+    def installed_models(self) -> list[dict[str, Any]]:
+        """Return local Ollama tags and immutable digests without loading or pulling models."""
+        tags = self._request("/api/tags")
+        models = tags.get("models")
+        if not isinstance(models, list):
+            raise ValueError("Invalid Ollama model list")
+        result = []
+        for item in models:
+            if not isinstance(item, dict) or item.get("remote_host") or item.get("remote_model"):
+                continue
+            name = item.get("name")
+            digest = item.get("digest")
+            size = item.get("size")
+            if (
+                not isinstance(name, str)
+                or not name
+                or not isinstance(digest, str)
+                or not digest
+                or type(size) is not int
+                or size < 0
+            ):
+                continue
+            details = item.get("details")
+            details = details if isinstance(details, dict) else {}
+            result.append(
+                {
+                    "name": name,
+                    "digest": digest,
+                    "size_bytes": size,
+                    "family": details.get("family")
+                    if isinstance(details.get("family"), str)
+                    else None,
+                    "parameter_size": details.get("parameter_size")
+                    if isinstance(details.get("parameter_size"), str)
+                    else None,
+                    "quantization_level": details.get("quantization_level")
+                    if isinstance(details.get("quantization_level"), str)
+                    else None,
+                }
+            )
+        return sorted(result, key=lambda model: model["name"])
+
+    def version(self) -> str | None:
+        """Read the connected server version without invoking the Ollama CLI."""
+        try:
+            response = self._request("/api/version")
+        except ValueError:
+            return None
+        value = response.get("version")
+        return value if isinstance(value, str) and value else None
+
+    def running_models(self) -> list[dict[str, Any]]:
+        """Return loaded local model names and memory sizes for benchmark telemetry."""
+        response = self._request("/api/ps")
+        models = response.get("models")
+        if not isinstance(models, list):
+            raise ValueError("Invalid Ollama running-model list")
+        result = []
+        for item in models:
+            if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+                continue
+            row: dict[str, Any] = {"name": item["name"]}
+            for source, target in (("size", "size_bytes"), ("size_vram", "size_vram")):
+                value = item.get(source)
+                if type(value) is int and value >= 0:
+                    row[target] = value
+            result.append(row)
+        return result
+
     def generate(self, context: dict[str, Any]) -> bytes:
         return self.generate_structured(context, system=SYSTEM, schema=OUTPUT_SCHEMA)
 
@@ -112,20 +181,22 @@ class Ollama:
         *,
         system: str,
         schema: dict[str, Any],
+        seed: int | None = None,
     ) -> bytes:
         """Send bounded JSON to the loopback model with native tool calls disabled."""
         packet = encode_context(packet_data).decode("utf-8")
+        options: dict[str, int | float] = {
+            "temperature": self.config.temperature,
+            "num_ctx": self.config.context_tokens,
+            "num_predict": 1200,
+        }
         payload = {
             "model": self.config.model,
             "stream": False,
             "think": False,
             "format": schema,
             "keep_alive": self.config.keep_alive,
-            "options": {
-                "temperature": self.config.temperature,
-                "num_ctx": self.config.context_tokens,
-                "num_predict": 1200,
-            },
+            "options": options,
             "messages": [
                 {"role": "system", "content": system},
                 {
@@ -136,6 +207,10 @@ class Ollama:
                 },
             ],
         }
+        if seed is not None:
+            if type(seed) is not int or not 0 <= seed <= 2**31 - 1:
+                raise ValueError("Ollama seed must be an integer in 0..2147483647")
+            options["seed"] = seed
         completed = False
         try:
             reply = self._request("/api/chat", payload, generation=True)

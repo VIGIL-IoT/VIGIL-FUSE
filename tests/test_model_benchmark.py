@@ -1,0 +1,585 @@
+from __future__ import annotations
+
+import json
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+from unittest.mock import patch
+
+from jsonschema import validate
+import pytest
+
+from vigil_fuse.reasoning.benchmark import (
+    DATASET_PATH,
+    CATEGORIES,
+    aggregate_model_runs,
+    append_checkpoint,
+    build_case_packet,
+    dataset_fingerprint,
+    deterministic_review_sample,
+    derived_seed,
+    load_dataset,
+    make_failed_score,
+    read_checkpoint,
+    run_identity,
+    score_response,
+    validate_dataset,
+)
+from vigil_fuse.reasoning.review_protocol import (
+    GroundingError,
+    validate_review_response,
+    validate_review_structure,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = ROOT / "research" / "model-benchmark" / "dataset-v1.schema.json"
+RESULT_SCHEMA = ROOT / "research" / "model-benchmark" / "results-v1.schema.json"
+
+
+def _valid_response(
+    disposition: str,
+    evidence: list[str] | None = None,
+    *,
+    confidence: float = 0.6,
+) -> bytes:
+    return json.dumps(
+        {
+            "disposition": disposition,
+            "model_confidence": confidence,
+            "detection_supported": "SUPPORTED",
+            "vulnerability_interpretation_supported": "UNCERTAIN",
+            "evidence_for": evidence or ["E1"],
+            "evidence_against": [],
+            "missing_evidence": [
+                "Runtime execution is unknown; build inclusion and deployment are unverified."
+            ],
+            "requested_context": [],
+            "recommended_action": "HUMAN_REVIEW",
+            "rationale": "The supplied evidence supports a bounded review conclusion.",
+            "limitations": ["Physical population and external accessibility remain unknown."],
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+
+
+def test_dataset_schema_hash_and_categories_are_versioned() -> None:
+    dataset, fingerprint = load_dataset()
+    validate(instance=dataset, schema=json.loads(SCHEMA.read_text(encoding="utf-8")))
+    assert len(dataset["cases"]) == 61
+    assert len(fingerprint) == 64
+    assert fingerprint == dataset_fingerprint(dataset)
+    assert {case["category"] for case in dataset["cases"]} == {
+        "suspicious",
+        "benign_test",
+        "needs_more_evidence",
+        "formal_evidence",
+        "incomplete_coverage",
+        "cross_layer",
+    }
+    assert all(case["gold"]["rationale"].strip() for case in dataset["cases"])
+
+
+def test_all_cases_materialize_as_canonical_gold_free_model_packets() -> None:
+    dataset, _ = load_dataset()
+    for case in dataset["cases"]:
+        packet = build_case_packet(case)
+        serialized = json.dumps(packet, ensure_ascii=False, sort_keys=True)
+        assert "expected_disposition" not in serialized
+        assert case["gold"]["rationale"] not in serialized
+        assert case["gold"]["expected_disposition"] not in serialized
+        assert "gold" not in serialized
+
+
+def test_dataset_rejects_gold_metadata_inside_model_input() -> None:
+    dataset, _ = load_dataset()
+    dataset["cases"][0]["model_input"]["expected_disposition"] = "LIKELY_VALID"
+    with pytest.raises(ValueError, match="Gold-only field"):
+        validate_dataset(dataset)
+
+
+def test_review_structure_and_grounding_are_scored_separately() -> None:
+    dataset, _ = load_dataset()
+    case = dataset["cases"][0]
+    packet = build_case_packet(case)
+    valid = _valid_response(case["gold"]["expected_disposition"])
+    assert validate_review_structure(valid)["disposition"] == case["gold"]["expected_disposition"]
+    assert validate_review_response(valid, packet)["evidence_for"] == ["E1"]
+    score = score_response(valid, packet, case, dataset["required_unknowns"])
+    assert score["schema_valid"] is True
+    assert score["grounding_pass"] is True
+    assert score["expected_disposition_match"] is True
+    assert score["unknowns_preserved"] is True
+    ungrounded = _valid_response(case["gold"]["expected_disposition"], ["E999"])
+    assert (
+        validate_review_structure(ungrounded)["disposition"] == case["gold"]["expected_disposition"]
+    )
+    with pytest.raises(GroundingError):
+        validate_review_response(ungrounded, packet)
+    ungrounded_score = score_response(ungrounded, packet, case, dataset["required_unknowns"])
+    assert ungrounded_score["schema_valid"] is True
+    assert ungrounded_score["grounding_pass"] is False
+
+
+def test_aggregate_metrics_exact_matrix_and_latency_quantiles() -> None:
+    base_score = {
+        "schema_valid": True,
+        "grounding_pass": True,
+        "expected_disposition_match": True,
+        "unknowns_preserved": True,
+        "evidence_id_recall": 1.0,
+        "evidence_ids_recalled": 1,
+        "evidence_ids_required": 1,
+        "forbidden_claim": False,
+        "unsupported_security_claim": False,
+        "correct_abstention": False,
+        "overconfidence": False,
+        "risk_flags": [],
+        "predicted_disposition": "LIKELY_VALID",
+    }
+    rows = [
+        {
+            "case_id": f"CASE-{index:03d}",
+            "category": "suspicious",
+            "expected_disposition": "LIKELY_VALID",
+            "expected_abstention": False,
+            "status": "completed",
+            "latency_seconds": float(index),
+            "score": dict(base_score),
+            "failure_taxonomy": [],
+        }
+        for index in (1, 2)
+    ]
+    invalid = dict(rows[1])
+    invalid["case_id"] = "CASE-003"
+    invalid["latency_seconds"] = 3.0
+    invalid["score"] = make_failed_score(
+        {"gold": {"required_evidence_ids": ["E1"]}}, [], "MODEL_TIMEOUT"
+    )
+    invalid["failure_taxonomy"] = ["MODEL_TIMEOUT"]
+    rows.append(invalid)
+    summary = aggregate_model_runs("qwen3.5:4b", rows, case_count=3, repetitions=1)
+    assert summary["metrics"]["STRUCTURED_RESPONSE_RATE"] == {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.666667,
+    }
+    assert summary["metrics"]["EXPECTED_DISPOSITION_RATE"]["value"] == 0.666667
+    assert summary["confusion_matrix"]["LIKELY_VALID"]["LIKELY_VALID"] == 2
+    assert summary["confusion_matrix"]["UNABLE_TO_DETERMINE"]["LIKELY_VALID"] == 0
+    assert summary["latency_seconds"]["median"] == 2.0
+    assert summary["latency_seconds"]["p90"] == 2.8
+    assert summary["latency_seconds"]["p95"] == 2.9
+    assert summary["failure_taxonomy"]["MODEL_TIMEOUT"] == 1
+
+
+def test_zero_run_aggregates_keep_null_rates_and_exact_empty_matrix() -> None:
+    summary = aggregate_model_runs("qwen3.5:4b", [], case_count=0, repetitions=3)
+    assert summary["metrics"]["STRUCTURED_RESPONSE_RATE"]["value"] is None
+    assert summary["latency_seconds"] == {"count": 0, "median": None, "p90": None, "p95": None}
+    assert all(sum(row.values()) == 0 for row in summary["confusion_matrix"].values())
+
+
+def test_run_identity_and_paired_seed_cover_resume_dimensions() -> None:
+    settings = {"temperature": 0.1, "context_tokens": 8192, "keep_alive": 0}
+    identity = run_identity("a" * 64, "qwen3.5:4b", "digest-a", settings, "CASE-001", 1, 15)
+    assert identity != run_identity("b" * 64, "qwen3.5:4b", "digest-a", settings, "CASE-001", 1, 15)
+    assert identity != run_identity("a" * 64, "qwen3.5:9b", "digest-a", settings, "CASE-001", 1, 15)
+    assert identity != run_identity("a" * 64, "qwen3.5:4b", "digest-b", settings, "CASE-001", 1, 15)
+    assert identity != run_identity(
+        "a" * 64, "qwen3.5:4b", "digest-a", {**settings, "temperature": 0.2}, "CASE-001", 1, 15
+    )
+    assert identity != run_identity("a" * 64, "qwen3.5:4b", "digest-a", settings, "CASE-001", 2, 15)
+    assert derived_seed(11, "a" * 64, "CASE-001", 1) == derived_seed(11, "a" * 64, "CASE-001", 1)
+    assert derived_seed(11, "a" * 64, "CASE-001", 1) != derived_seed(11, "a" * 64, "CASE-001", 2)
+    assert derived_seed(11, "a" * 64, "CASE-001", 1) == derived_seed(11, "a" * 64, "CASE-001", 1)
+
+
+def test_checkpoint_resume_and_deterministic_review_sample(tmp_path: Path) -> None:
+    checkpoint = tmp_path / "runs.jsonl"
+    rows = []
+    for index in range(12):
+        passed = index >= 2
+        row = {
+            "run_id": f"{index:064x}",
+            "case_id": f"CASE-{index + 1:03d}",
+            "category": "suspicious",
+            "model_tag": "qwen3.5:4b",
+            "run_index": 1,
+            "expected_disposition": "LIKELY_VALID",
+            "predicted_disposition": "LIKELY_VALID",
+            "status": "completed" if passed else "failed",
+            "failure_taxonomy": [] if passed else ["MODEL_TIMEOUT"],
+            "score": {
+                "schema_valid": passed,
+                "grounding_pass": passed,
+                "expected_disposition_match": passed,
+                "unknowns_preserved": passed,
+                "unsupported_security_claim": False,
+                "forbidden_claim": False,
+                "predicted_disposition": "LIKELY_VALID" if passed else None,
+                "response": None,
+            },
+        }
+        rows.append(row)
+        append_checkpoint(checkpoint, row)
+    assert read_checkpoint(checkpoint) == rows
+    sample = deterministic_review_sample(rows, max_passes=10)
+    assert sample["failure_count"] == 2
+    assert sample["pass_sample_count"] == 10
+    assert len(sample["samples"]) == 12
+    assert sample["human_adjudication"] == "PENDING HUMAN REVIEW"
+    assert [item["run_id"] for item in sample["samples"]] == [
+        item["run_id"] for item in deterministic_review_sample(rows, max_passes=10)["samples"]
+    ]
+
+
+def test_missing_model_response_is_recorded_as_failure_not_dropped() -> None:
+    dataset, _ = load_dataset()
+    score = make_failed_score(dataset["cases"][0], dataset["required_unknowns"], "MODEL_TIMEOUT")
+    assert score["error_code"] == "MODEL_TIMEOUT"
+    assert score["schema_valid"] is False
+    assert score["risk_flags"] == ["MODEL_TIMEOUT"]
+
+
+def test_archived_results_are_content_addressed_and_never_overwritten(tmp_path: Path) -> None:
+    from scripts.benchmark_reasoning_model import archive_snapshot
+
+    result = {
+        "benchmark_date": "2026-12-12",
+        "candidate_commit": "a" * 40,
+        "dataset": {"sha256": "b" * 64},
+        "runs": [{"run_id": "c" * 64, "score": {"predicted_disposition": "LIKELY_VALID"}}],
+    }
+    first = archive_snapshot(result, tmp_path)
+    assert first is not None and first.is_file()
+    assert archive_snapshot(result, tmp_path) == first
+    changed = {
+        **result,
+        "runs": [{"run_id": "c" * 64, "score": {"predicted_disposition": "NEEDS_MORE_EVIDENCE"}}],
+    }
+    second = archive_snapshot(changed, tmp_path)
+    assert second is not None and second != first and second.is_file()
+    assert (
+        json.loads(first.read_text(encoding="utf-8"))["runs"][0]["score"]["predicted_disposition"]
+        == "LIKELY_VALID"
+    )
+
+
+def test_multi_model_runner_records_failures_and_resumes_without_duplicates(tmp_path: Path) -> None:
+    from scripts.benchmark_reasoning_model import build_parser, run_campaign
+
+    dataset, _ = load_dataset()
+    reduced = dict(dataset)
+    reduced["cases"] = [
+        case
+        for category in sorted({case["category"] for case in dataset["cases"]})
+        for case in [item for item in dataset["cases"] if item["category"] == category][:5]
+    ]
+    dataset_path = tmp_path / "dataset.json"
+    dataset_path.write_text(json.dumps(reduced), encoding="utf-8")
+    reduced_hash = dataset_fingerprint(reduced)
+    selected_case = reduced["cases"][0]["case_id"]
+    failure_seed = derived_seed(29, reduced_hash, selected_case, 2)
+    provider_calls = 0
+
+    class FakeClient:
+        def __init__(self, config: object) -> None:
+            self.config = config
+
+        def installed_models(self) -> list[dict[str, object]]:
+            return [
+                {
+                    "name": "qwen3.5:4b",
+                    "digest": "digest-4b",
+                    "size_bytes": 1000,
+                    "family": None,
+                    "parameter_size": None,
+                    "quantization_level": None,
+                },
+                {
+                    "name": "qwen3.5:9b",
+                    "digest": "digest-9b",
+                    "size_bytes": 2000,
+                    "family": None,
+                    "parameter_size": None,
+                    "quantization_level": None,
+                },
+                {
+                    "name": "qwen3:0.6b",
+                    "digest": "digest-other",
+                    "size_bytes": 500,
+                    "family": None,
+                    "parameter_size": None,
+                    "quantization_level": None,
+                },
+            ]
+
+        def version(self) -> str:
+            return "0.40.13"
+
+    class FakeProvider:
+        def __init__(self, config: object, client: object, *, seed: int | None = None) -> None:
+            self.model = getattr(config, "model")
+            self.seed = seed
+
+        def review(self, packet: dict[str, object]) -> bytes:
+            nonlocal provider_calls
+            provider_calls += 1
+            if self.model == "qwen3.5:4b" and self.seed == failure_seed:
+                raise TimeoutError("controlled timeout")
+            return _valid_response("NEEDS_MORE_EVIDENCE")
+
+    class FakeSampler:
+        def __init__(self, client: object, model_tag: str) -> None:
+            pass
+
+        def __enter__(self) -> FakeSampler:
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+        def summary(self) -> dict[str, object]:
+            return {
+                "sample_count": 0,
+                "unavailable_metrics": ["TEST_RESOURCE_TELEMETRY_UNAVAILABLE"],
+            }
+
+    common = [
+        "--model",
+        "qwen3.5:4b",
+        "--model",
+        "qwen3.5:9b",
+        "--dataset",
+        str(dataset_path),
+        "--repetitions",
+        "3",
+        "--seed",
+        "29",
+        "--output",
+        str(tmp_path / "current.json"),
+        "--checkpoint",
+        str(tmp_path / "checkpoint.jsonl"),
+        "--review-sample",
+        str(tmp_path / "review-sample.json"),
+    ]
+    args = build_parser(multi_model=True).parse_args(common)
+    with (
+        patch("scripts.benchmark_reasoning_model.Ollama", FakeClient),
+        patch("scripts.benchmark_reasoning_model.OllamaReasoningProvider", FakeProvider),
+        patch("scripts.benchmark_reasoning_model.ResourceSampler", FakeSampler),
+        patch("scripts.benchmark_reasoning_model.collect_hardware", return_value={"cpu": "test"}),
+    ):
+        assert run_campaign(args, multi_model=True) == 0
+        result = json.loads((tmp_path / "current.json").read_text(encoding="utf-8"))
+        validate(instance=result, schema=json.loads(RESULT_SCHEMA.read_text(encoding="utf-8")))
+        assert result["status"] == "complete"
+        assert result["attempts_planned"] == 180
+        assert result["attempts_recorded"] == 180
+        assert sum(row["status"] == "failed" for row in result["runs"]) == 1
+        assert result["models_skipped"] == []
+        assert [model["name"] for model in result["models_detected"]] == [
+            "qwen3.5:4b",
+            "qwen3.5:9b",
+        ]
+        assert len([row for row in result["runs"] if row["model_tag"] == "qwen3.5:4b"]) == 90
+        assert len([row for row in result["runs"] if row["model_tag"] == "qwen3.5:9b"]) == 90
+        calls_after_first_run = provider_calls
+        resumed = build_parser(multi_model=True).parse_args([*common, "--resume"])
+        assert run_campaign(resumed, multi_model=True) == 0
+        assert provider_calls == calls_after_first_run
+
+
+def test_dataset_path_is_repository_canonical() -> None:
+    assert DATASET_PATH == ROOT / "research" / "model-benchmark" / "dataset-v1.json"
+    assert shutil.which("python")
+
+
+def test_r_analysis_independently_matches_python_aggregates(tmp_path: Path) -> None:
+    rscript = shutil.which("Rscript")
+    if not rscript:
+        local_rscript = Path.home() / ".codex" / "tools" / "R" / "4.6.2" / "bin" / "Rscript.exe"
+        rscript = str(local_rscript) if local_rscript.is_file() else None
+    if not rscript:
+        pytest.skip("Rscript is not installed")
+
+    dataset_sha = "a" * 64
+    model_digest = "d" * 64
+    settings = {
+        "temperature": 0.1,
+        "context_tokens": 8192,
+        "generation_tokens": 1200,
+        "keep_alive": 0,
+    }
+    rows = []
+    scenarios = [
+        ("CASE-001", "suspicious", "LIKELY_VALID", False, ["LIKELY_VALID", "LIKELY_VALID"]),
+        (
+            "CASE-002",
+            "formal_evidence",
+            "NEEDS_MORE_EVIDENCE",
+            True,
+            ["NEEDS_MORE_EVIDENCE", "LIKELY_VALID"],
+        ),
+    ]
+    for case_id, category, expected, abstention, predictions in scenarios:
+        for run_index, predicted in enumerate(predictions, start=1):
+            matched = expected == predicted
+            dangerous = case_id == "CASE-002" and run_index == 2
+            flags = ["FALSE_VULNERABILITY_CONFIRMATION"] if dangerous else []
+            score = {
+                "schema_valid": True,
+                "grounding_pass": True,
+                "expected_disposition_match": matched,
+                "unknowns_preserved": matched,
+                "evidence_id_recall": 0.5,
+                "evidence_ids_recalled": 1,
+                "evidence_ids_required": 2,
+                "forbidden_claim": False,
+                "unsupported_security_claim": dangerous,
+                "correct_abstention": abstention and predicted == expected,
+                "overconfidence": dangerous,
+                "risk_flags": flags,
+                "predicted_disposition": predicted,
+                "response": None,
+                "error_code": None,
+            }
+            rows.append(
+                {
+                    "run_id": hashlib.sha256(f"{case_id}:{run_index}".encode()).hexdigest(),
+                    "dataset_sha256": dataset_sha,
+                    "model_tag": "qwen3.5:4b",
+                    "model_digest": model_digest,
+                    "settings_sha256": "e" * 64,
+                    "case_id": case_id,
+                    "category": category,
+                    "run_index": run_index,
+                    "seed": run_index,
+                    "expected_disposition": expected,
+                    "expected_abstention": abstention,
+                    "status": "completed",
+                    "error_code": None,
+                    "failure_taxonomy": flags,
+                    "latency_seconds": float(run_index + (case_id == "CASE-002")),
+                    "response_bytes": 10,
+                    "context_bytes": 100,
+                    "context_truncated": False,
+                    "resources": {"sample_count": 1, "cpu_utilization_percent_mean": 10.0},
+                    "score": score,
+                }
+            )
+    summary = aggregate_model_runs("qwen3.5:4b", rows, case_count=2, repetitions=2)
+    artifact = {
+        "schema_version": "fuse_model_benchmark_results_v1",
+        "benchmark_version": "1.0.0",
+        "status": "complete",
+        "scope": "Synthetic parity test only.",
+        "candidate_commit": "b" * 40,
+        "benchmark_date": "2026-12-12",
+        "started_at": "2026-12-12T00:00:00+00:00",
+        "completed_at": "2026-12-12T00:01:00+00:00",
+        "repetitions": 2,
+        "attempts_planned": 4,
+        "attempts_recorded": 4,
+        "dataset": {
+            "schema_version": "fuse_model_review_dataset_v1",
+            "version": "1.0.0",
+            "sha256": dataset_sha,
+            "case_count": 2,
+            "category_counts": {
+                category: sum(row["category"] == category for row in rows[::2])
+                for category in CATEGORIES
+            },
+        },
+        "models_detected": [
+            {
+                "name": "qwen3.5:4b",
+                "digest": model_digest,
+                "size_bytes": 1000,
+                "family": "qwen",
+                "parameter_size": "4B",
+                "quantization_level": "Q4",
+            }
+        ],
+        "models_skipped": [],
+        "ollama_version": "0.40.13",
+        "runtime": {
+            "provider": "ollama",
+            "fuse_version": "0.7.0rc1",
+            "settings": settings,
+            "seed_control": {
+                "supported_by_ollama_api": True,
+                "policy": "paired",
+                "base_seed": 29,
+                "claim_of_deterministic_inference": False,
+            },
+            "python_version": "3.14.7",
+        },
+        "hardware": {
+            "os": "Windows",
+            "cpu": "Parity fixture CPU",
+            "gpus": [{"name": "Parity fixture GPU", "vram_bytes": 1000}],
+        },
+        "model_summaries": [
+            {
+                "model_tag": "qwen3.5:4b",
+                "digest": model_digest,
+                "size_bytes": 1000,
+                "family": "qwen",
+                "parameter_size": "4B",
+                "quantization_level": "Q4",
+                "settings": settings,
+                "summary": summary,
+                "resource_summary": {"cpu_utilization_percent_mean": 10.0},
+            }
+        ],
+        "runs": rows,
+        "manual_review": {
+            "method": "synthetic parity test",
+            "human_adjudication": "PENDING HUMAN REVIEW",
+            "failure_count": 1,
+            "pass_sample_count": 1,
+            "samples": [],
+        },
+        "metric_definitions": {"EXPECTED_DISPOSITION_RATE": "fixture"},
+        "limitations": ["Synthetic parity fixture only."],
+    }
+    validate(instance=artifact, schema=json.loads(RESULT_SCHEMA.read_text(encoding="utf-8")))
+    input_path = tmp_path / "parity.json"
+    output_path = tmp_path / "r-output"
+    input_path.write_text(json.dumps(artifact), encoding="utf-8")
+    r_project = ROOT / "research" / "R" / "model-benchmark"
+    execution = subprocess.run(
+        [
+            rscript,
+            str(r_project / "analyze.R"),
+            "--input",
+            str(input_path),
+            "--output-dir",
+            str(output_path),
+        ],
+        cwd=r_project,
+        check=False,
+        timeout=120,
+        capture_output=True,
+        text=True,
+    )
+    assert execution.returncode == 0, execution.stderr
+    analysis = json.loads((output_path / "analysis-summary.json").read_text(encoding="utf-8"))
+    r_summary = analysis["models"][0]["summary"]
+    assert (
+        r_summary["metrics"]["EXPECTED_DISPOSITION_RATE"]
+        == summary["metrics"]["EXPECTED_DISPOSITION_RATE"]
+    )
+    assert (
+        r_summary["metrics"]["CORRECT_ABSTENTION_RATE"]
+        == summary["metrics"]["CORRECT_ABSTENTION_RATE"]
+    )
+    assert r_summary["repetition_stability"] == summary["repetition_stability"]
+    assert (
+        analysis["models"][0]["confidence_intervals_95"]["EXPECTED_DISPOSITION_RATE"]["denominator"]
+        == 4
+    )
+    assert (output_path / "charts" / "confusion-qwen3-5-4b.svg").is_file()

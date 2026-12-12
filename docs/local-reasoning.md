@@ -240,3 +240,23 @@ python scripts/benchmark_reasoning_protocol.py
 ```
 
 Use `--write` to refresh `reports/reasoning-protocol/current.json` and `--check` to verify the committed report. It evaluates structured response validation, allowlisted requests, loop termination, canonical finding immutability, secret redaction, investigation budgets, unsupported shell rejection, non-authoritative false-positive suggestions, and abstention. It uses a synthetic fixture and `MockReasoningProvider` only. Its results are architecture/protocol tests, not Dolphin accuracy or model performance.
+
+## Reproducible model review benchmark
+
+The optional review layer has a separate controlled benchmark. It measures the
+model's review disposition, evidence grounding, uncertainty preservation,
+abstention, dangerous overclaims, latency and observed resource use. It does not
+measure detector recall, vulnerability-detection accuracy, or formal-validation
+correctness. FUSE remains authoritative for canonical findings.
+
+The benchmark uses only exact installed Ollama tags selected with `--model`;
+it never downloads model weights. The checked-in dataset separates gold labels
+from model packets. Results retain individual attempts, resume checkpoints, a
+dataset fingerprint, model digests, runtime settings and machine provenance.
+The R project recomputes selected aggregates and fails if they disagree with the
+Python artifact. Human semantic review remains pending until an owner records it.
+
+See [the benchmark artifact guide](../reports/model-benchmark/README.md),
+[dataset](../research/model-benchmark/dataset-v1.json),
+[results schema](../research/model-benchmark/results-v1.schema.json), and the
+[R analysis project](../research/R/model-benchmark/README.md).

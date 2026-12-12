@@ -84,7 +84,8 @@ def _string_list(value: object, label: str, limit: int = MAX_ITEMS) -> list[str]
     return result
 
 
-def validate_review_response(raw: bytes, packet: dict[str, Any]) -> dict[str, Any]:
+def validate_review_structure(raw: bytes) -> dict[str, Any]:
+    """Validate response shape without checking evidence references against a packet."""
     value = strict_json(raw, MAX_RESPONSE_BYTES)
     if set(value) != set(REVIEW_SCHEMA["properties"]):
         raise ValueError("Response fields do not match reasoning_review_v1")
@@ -106,29 +107,8 @@ def validate_review_response(raw: bytes, packet: dict[str, Any]) -> dict[str, An
     _string_list(value["missing_evidence"], "missing evidence")
     _string_list(value["limitations"], "limitations")
 
-    evidence_ids: set[str] = set()
-    fuse = packet.get("fuse_evidence")
-    if isinstance(fuse, dict):
-        evidence = fuse.get("evidence")
-        if isinstance(evidence, dict):
-            for group in evidence.values():
-                if isinstance(group, list):
-                    evidence_ids.update(
-                        item["id"]
-                        for item in group
-                        if isinstance(item, dict) and isinstance(item.get("id"), str)
-                    )
-    repository_items = packet.get("repository_evidence")
-    if isinstance(repository_items, list):
-        evidence_ids.update(
-            item["id"]
-            for item in repository_items
-            if isinstance(item, dict) and isinstance(item.get("id"), str)
-        )
-    for key in ("evidence_for", "evidence_against"):
-        refs = _string_list(value[key], key, MAX_ITEMS)
-        if not set(refs) <= evidence_ids:
-            raise GroundingError(f"Ungrounded {key} reference")
+    _string_list(value["evidence_for"], "evidence_for", MAX_ITEMS)
+    _string_list(value["evidence_against"], "evidence_against", MAX_ITEMS)
     requests = value["requested_context"]
     if not isinstance(requests, list) or len(requests) > 4:
         raise ValueError("Invalid context requests")
@@ -149,4 +129,31 @@ def validate_review_response(raw: bytes, packet: dict[str, Any]) -> dict[str, An
         for key in ("start_line", "line_count"):
             if key in request and (type(request[key]) is not int or request[key] < 1):
                 raise ValueError(f"Invalid context request {key}")
+    return value
+
+
+def validate_review_response(raw: bytes, packet: dict[str, Any]) -> dict[str, Any]:
+    value = validate_review_structure(raw)
+    evidence_ids: set[str] = set()
+    fuse = packet.get("fuse_evidence")
+    if isinstance(fuse, dict):
+        evidence = fuse.get("evidence")
+        if isinstance(evidence, dict):
+            for group in evidence.values():
+                if isinstance(group, list):
+                    evidence_ids.update(
+                        item["id"]
+                        for item in group
+                        if isinstance(item, dict) and isinstance(item.get("id"), str)
+                    )
+    repository_items = packet.get("repository_evidence")
+    if isinstance(repository_items, list):
+        evidence_ids.update(
+            item["id"]
+            for item in repository_items
+            if isinstance(item, dict) and isinstance(item.get("id"), str)
+        )
+    for key in ("evidence_for", "evidence_against"):
+        if not set(value[key]) <= evidence_ids:
+            raise GroundingError(f"Ungrounded {key} reference")
     return value
