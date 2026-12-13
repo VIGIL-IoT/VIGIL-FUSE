@@ -175,7 +175,9 @@ def compare_case_result(
         return failures, observed
 
     raw_findings = report.get("findings", [])
-    if not isinstance(raw_findings, list) or any(not isinstance(item, dict) for item in raw_findings):
+    if not isinstance(raw_findings, list) or any(
+        not isinstance(item, dict) for item in raw_findings
+    ):
         failures.append("report findings must be an array of objects")
         raw_findings = []
     findings = sorted((_normalize_finding(item) for item in raw_findings), key=_finding_sort_key)
@@ -233,8 +235,13 @@ def compare_case_result(
             )
         observed["discovery_complete"] = None
         observed["input_inventory_complete"] = None
-        if expected["discovery_complete"] is not None or expected["input_inventory_complete"] is not None:
-            failures.append("frontier command expectations must leave scan completeness fields null")
+        if (
+            expected["discovery_complete"] is not None
+            or expected["input_inventory_complete"] is not None
+        ):
+            failures.append(
+                "frontier command expectations must leave scan completeness fields null"
+            )
 
     analyzer_statuses = _analyzer_statuses(report)
     observed["analyzer_statuses"] = analyzer_statuses
@@ -250,8 +257,7 @@ def compare_case_result(
         observed_fields[dotted_path] = value if found else None
         if not found or value != expected_value:
             failures.append(
-                f"report field {dotted_path} expected {expected_value!r}, "
-                f"observed {value!r}"
+                f"report field {dotted_path} expected {expected_value!r}, observed {value!r}"
             )
     observed["report_fields"] = observed_fields
 
@@ -263,13 +269,13 @@ def compare_case_result(
     return failures, observed
 
 
-def _command_for_case(
-    case: dict[str, Any], fixture_root: Path, output_dir: Path
-) -> list[str]:
+def _command_for_case(case: dict[str, Any], fixture_root: Path, output_dir: Path) -> list[str]:
     invocation = case["invocation"]
     command = invocation["command"]
     target_value = case["target"]
-    target = fixture_root if target_value == "." else fixture_root.joinpath(*target_value.split("/"))
+    target = (
+        fixture_root if target_value == "." else fixture_root.joinpath(*target_value.split("/"))
+    )
     if command == "scan":
         arguments = [*invocation["args"]]
         if "--format" not in arguments:
@@ -331,7 +337,10 @@ def run_case(
             env=_subprocess_environment(installed_package=installed_package),
         )
         result["exit_code"] = process.returncode
-        if len(process.stdout.encode("utf-8")) + len(process.stderr.encode("utf-8")) > MAX_PROCESS_OUTPUT_BYTES:
+        if (
+            len(process.stdout.encode("utf-8")) + len(process.stderr.encode("utf-8"))
+            > MAX_PROCESS_OUTPUT_BYTES
+        ):
             result["failures"].append("process output exceeded the 10 MiB limit")
         command_kind = case["invocation"]["command"]
         report: dict[str, Any] | None = None
@@ -462,8 +471,12 @@ def _write_outputs(output_dir: Path, report: dict[str, Any], *, snapshot: bool) 
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Validate current FUSE against the protected synthetic corpus.")
-    parser.add_argument("--corpus-path", type=Path, help="existing local corpus checkout; avoids fetching")
+    parser = argparse.ArgumentParser(
+        description="Validate current FUSE against the protected synthetic corpus."
+    )
+    parser.add_argument(
+        "--corpus-path", type=Path, help="existing local corpus checkout; avoids fetching"
+    )
     parser.add_argument("--corpus-branch", default=DEFAULT_CORPUS_BRANCH)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "reports" / "vulnerable-corpus")
     parser.add_argument("--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS)
@@ -472,8 +485,12 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="run scans and inventory checks against the installed vigil-fuse package",
     )
-    parser.add_argument("--case", action="append", dest="case_ids", help="run one case ID; repeatable")
-    parser.add_argument("--snapshot", action="store_true", help="preserve an immutable report snapshot")
+    parser.add_argument(
+        "--case", action="append", dest="case_ids", help="run one case ID; repeatable"
+    )
+    parser.add_argument(
+        "--snapshot", action="store_true", help="preserve an immutable report snapshot"
+    )
     return parser.parse_args()
 
 
@@ -534,17 +551,16 @@ def main() -> int:
             failed = len(results) - passed
             optional_unavailable = sum(
                 item["status"] == "PASS"
-                and any(status == "unavailable" for status in item.get("observed", {}).get("analyzer_statuses", {}).values())
+                and any(
+                    status == "unavailable"
+                    for status in item.get("observed", {}).get("analyzer_statuses", {}).values()
+                )
                 for item in results
             )
             report: dict[str, Any] = {
                 "schema_version": "1.0",
                 "status": (
-                    "FAIL"
-                    if failed
-                    else "PASS"
-                    if len(results) == len(all_cases)
-                    else "PARTIAL"
+                    "FAIL" if failed else "PASS" if len(results) == len(all_cases) else "PARTIAL"
                 ),
                 "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
                 "fuse_version": __version__,
@@ -568,21 +584,32 @@ def main() -> int:
                 "cases": results,
             }
             if args.snapshot and report["status"] != "PASS":
-                raise ValueError("Only a complete passing corpus run can be preserved as a snapshot")
+                raise ValueError(
+                    "Only a complete passing corpus run can be preserved as a snapshot"
+                )
             _write_outputs(args.output_dir, report, snapshot=args.snapshot)
             print(
                 f"{report['status']}: {passed}/{len(results)} selected cases passed; "
                 f"{len(all_cases) - len(results)} skipped; {optional_unavailable} cases include "
                 "expected unavailable optional stages."
             )
-            print(f"FUSE {__version__}; corpus {manifest['corpus_version']} at {snapshot.commit or 'unknown'}")
+            print(
+                f"FUSE {__version__}; corpus {manifest['corpus_version']} at {snapshot.commit or 'unknown'}"
+            )
             print(f"Manifest SHA-256: {manifest_sha}")
             print(f"Reports: {args.output_dir / 'current.json'} and current.md")
             for result in results:
                 if result["status"] != "PASS":
                     print(f"FAIL {result['case_id']}: {'; '.join(result['failures'])}")
             return 0 if report["status"] != "FAIL" else 1
-    except (ImportError, OSError, RuntimeError, ValueError, json.JSONDecodeError, subprocess.SubprocessError) as error:
+    except (
+        ImportError,
+        OSError,
+        RuntimeError,
+        ValueError,
+        json.JSONDecodeError,
+        subprocess.SubprocessError,
+    ) as error:
         print(f"Corpus validation could not run: {type(error).__name__}: {error}", file=sys.stderr)
         return 2
 

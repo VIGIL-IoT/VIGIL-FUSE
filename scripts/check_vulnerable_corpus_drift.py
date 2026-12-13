@@ -26,14 +26,18 @@ def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Compare the live FUSE rule and capability inventory with the protected corpus."
     )
-    parser.add_argument("--corpus-path", type=Path, help="existing corpus checkout; avoids fetching")
+    parser.add_argument(
+        "--corpus-path", type=Path, help="existing corpus checkout; avoids fetching"
+    )
     parser.add_argument("--corpus-branch", default=DEFAULT_CORPUS_BRANCH)
     parser.add_argument("--output", type=Path, help="write the JSON drift report to this path")
     parser.add_argument("--json", action="store_true", help="print machine-readable JSON")
     return parser.parse_args()
 
 
-def _report(manifest: dict[str, Any], manifest_sha: str, corpus_commit: str | None) -> dict[str, Any]:
+def _report(
+    manifest: dict[str, Any], manifest_sha: str, corpus_commit: str | None
+) -> dict[str, Any]:
     inventory = current_inventory()
     drift = compare_inventory(manifest, inventory)
     return {
