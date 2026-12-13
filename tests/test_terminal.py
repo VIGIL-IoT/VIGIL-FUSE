@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from vigil_fuse import user_state
+from vigil_fuse.branding import CLI_FOOTER_TEXT, REPORT_FOOTER_TEXT
 from vigil_fuse.cli import main
 from vigil_fuse.terminal import read_command, show_banner, show_first_run_welcome
 from vigil_fuse.text_safety import safe_terminal_text
@@ -73,6 +74,8 @@ class TerminalBannerTests(unittest.TestCase):
         self.assertIn("███████", plain)
         self.assertIn("Firmware & Unified Security Engine", plain)
         self.assertIn("VIGIL", plain)
+        self.assertIn(CLI_FOOTER_TEXT, plain)
+        self.assertNotIn(REPORT_FOOTER_TEXT, plain)
         self.assertIn("\x1b[38;2;", banner)
         self.assertNotIn("\x1b[48;", banner)
 
