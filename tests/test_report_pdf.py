@@ -4,7 +4,15 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from vigil_fuse.branding import ASCII_MARK, TAGLINE, get_version
+from vigil_fuse.branding import (
+    ASCII_MARK,
+    CLI_FOOTER_TEXT,
+    REPORT_FOOTER_TEXT,
+    TAGLINE,
+    UNICODE_MARK,
+    get_version,
+    letter_spaced_mark,
+)
 from vigil_fuse.model import AnalyzerStatus
 from vigil_fuse.report_pdf import _render_report, write_pdf_report
 from vigil_fuse.report_semantics import analyzer_presentation_detail
@@ -57,14 +65,18 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn(r"\%", report)
         self.assertIn("source byte limit", report)
         self.assertIn(r"\setmainfont{Times New Roman}", report)
-        self.assertIn(ASCII_MARK[0].replace(" ", r"\ "), report)
+        self.assertLess(
+            report.index(r"\IfFontExistsTF{Consolas}"),
+            report.index(r"\IfFontExistsTF{DejaVu Sans Mono}"),
+        )
+        for line in letter_spaced_mark(UNICODE_MARK, gap=2):
+            self.assertIn(line.replace(" ", r"\ "), report)
+        self.assertIn(r"\fontsize{13}{14}", report)
         self.assertIn("by VIGIL", report)
         self.assertIn(TAGLINE, report)
-        # FOOTER_TEXT gets LaTeX-escaped with line breaks
-        self.assertIn("LOCAL ANALYSIS", report)
-        self.assertIn("Type", report)
-        self.assertIn("help", report)
-        self.assertIn("begin", report)
+        expected_footer = REPORT_FOOTER_TEXT.replace("/", r"/\allowbreak{}")
+        self.assertIn(expected_footer, report)
+        self.assertNotIn(CLI_FOOTER_TEXT, report)
         self.assertIn(f"v{get_version()}", report)
 
     def test_zero_finding_message_with_incomplete_analyzers(self) -> None:
@@ -169,9 +181,11 @@ class PDFReportTests(unittest.TestCase):
         def compile_xelatex(arguments: list[str], **options: object) -> SimpleNamespace:
             self.assertEqual(Path(arguments[0]).name, "xelatex")
             self.assertIn("-disable-installer", arguments)
+            self.assertIn("-no-shell-escape", arguments)
             build_dir = Path(str(options["cwd"]))
             self.assertIn(
-                r"\setmainfont{Times New Roman}", (build_dir / "fuse-report.tex").read_text()
+                r"\setmainfont{Times New Roman}",
+                (build_dir / "fuse-report.tex").read_text(encoding="utf-8"),
             )
             (build_dir / "fuse-report.pdf").write_bytes(b"%PDF-1.4 test")
             return SimpleNamespace(returncode=0)
@@ -194,6 +208,11 @@ class PDFReportTests(unittest.TestCase):
 
         self.assertIn(r"\usepackage{mathptmx}", report)
         self.assertNotIn(r"\usepackage{fontspec}", report)
+        for line in ASCII_MARK:
+            self.assertIn(line.replace(" ", r"\ "), report)
+        expected_footer = REPORT_FOOTER_TEXT.replace("/", r"/\allowbreak{}")
+        self.assertIn(expected_footer, report)
+        self.assertNotIn(CLI_FOOTER_TEXT, report)
 
     def test_missing_latex_keeps_source_without_claiming_pdf_exists(self) -> None:
         with (
@@ -216,15 +235,12 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("Firmware", report)
         self.assertIn("Unified Security Engine", report)
         self.assertIn(TAGLINE, report)
-        # FOOTER_TEXT gets LaTeX-escaped with line breaks
-        self.assertIn("LOCAL ANALYSIS", report)
-        self.assertIn("Type", report)
-        self.assertIn("help", report)
-        self.assertIn("begin", report)
+        expected_footer = REPORT_FOOTER_TEXT.replace("/", r"/\allowbreak{}")
+        self.assertIn(expected_footer, report)
+        self.assertNotIn(CLI_FOOTER_TEXT, report)
         self.assertIn(f"v{get_version()}", report)
 
-        # Check ASCII artwork is used
-        for line in ASCII_MARK:
+        for line in letter_spaced_mark(UNICODE_MARK, gap=2):
             self.assertIn(line.replace(" ", r"\ "), report)
 
 
