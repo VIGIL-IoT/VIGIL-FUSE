@@ -8,6 +8,7 @@
 
 - Require the exact verified SSLyze 7.0.1 image digest before authorized TLS validation can run.
 - Keep Ghidra Java readiness at `NOT_PROBED` until the requirement has actually been checked.
+- Start the ANTLR per-file parse budget after generated parser initialization while retaining the scan-wide deadline.
 - Keep generated controlled-evaluation JSON line endings stable on Windows.
 
 This refreshed candidate follows pre-release qualification of the unpublished RC1 snapshot. It does not represent public RC1 user feedback.
