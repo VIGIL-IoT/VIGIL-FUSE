@@ -57,6 +57,20 @@ def check_keys(value: Any, expected: set[str], label: str) -> dict[str, Any]:
     return value
 
 
+def check_local_schema_references(value: Any) -> None:
+    if isinstance(value, dict):
+        reference = value.get("$ref")
+        if reference is not None and (
+            not isinstance(reference, str) or not reference.startswith("#")
+        ):
+            fail("Manifest schema may only use local JSON references")
+        for child in value.values():
+            check_local_schema_references(child)
+    elif isinstance(value, list):
+        for child in value:
+            check_local_schema_references(child)
+
+
 def safe_path(value: str) -> Path:
     if not isinstance(value, str) or not value or "\\" in value:
         fail("Fixture paths must be non-empty POSIX relative paths")
@@ -209,6 +223,7 @@ def validate() -> tuple[int, int, int]:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema" or schema.get("additionalProperties") is not False:
         fail("Manifest schema is not strict JSON Schema Draft 2020-12")
+    check_local_schema_references(schema)
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     try:
         import jsonschema
