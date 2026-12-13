@@ -17,7 +17,9 @@ export default {
     rollupOptions: {
       input: {
         home: resolve(root, "site/index.html"),
-        modelBenchmark: resolve(root, "site/benchmarks/model/index.html")
+        modelBenchmark: resolve(root, "site/benchmarks/model/index.html"),
+        benchmarks: resolve(root, "site/benchmarks/index.html"),
+        fuseBenchmark: resolve(root, "site/benchmarks/fuse/index.html")
       }
     }
   }

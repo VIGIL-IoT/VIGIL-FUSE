@@ -95,6 +95,18 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
         "diagrams/fuse-finding-model.html",
         "regression/index.html",
         "fresh-validation/index.html",
+        "benchmarks/index.html",
+        "benchmarks/fuse/index.html",
+        "benchmarks/model/index.html",
+        "data/project-benchmark/current.json",
+        "data/project-benchmark/analysis-summary.json",
+        "data/project-benchmark/controlled-coverage.json",
+        "data/project-benchmark/current.md",
+        "data/project-benchmark/charts/scan-throughput.svg",
+        "data/project-benchmark/charts/scan-time-vs-size.svg",
+        "data/project-benchmark/charts/memory-by-repository.svg",
+        "data/project-benchmark/charts/controlled-coverage.svg",
+        "data/project-benchmark/charts/rtl-parser-comparison.svg",
     ]
     for route in routes:
         assert (DIST / route).is_file(), route
@@ -107,6 +119,18 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
         ),
         (SITE / "diagrams" / "fuse-scan.html", DIST / "diagrams" / "fuse-scan.html"),
         (SITE / "styles.css", DIST / "styles.css"),
+        (
+            ROOT / "reports" / "project-benchmark" / "current.json",
+            DIST / "data" / "project-benchmark" / "current.json",
+        ),
+        (
+            ROOT / "reports" / "project-benchmark" / "analysis-summary.json",
+            DIST / "data" / "project-benchmark" / "analysis-summary.json",
+        ),
+        (
+            ROOT / "reports" / "project-benchmark" / "current.md",
+            DIST / "data" / "project-benchmark" / "current.md",
+        ),
         (
             ROOT / "docs" / "figures" / "fuse-finding-model.svg",
             DIST / "assets" / "figures" / "fuse-finding-model.svg",

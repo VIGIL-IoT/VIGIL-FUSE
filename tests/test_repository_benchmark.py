@@ -397,6 +397,18 @@ class RepositoryBenchmarkTests(unittest.TestCase):
         self.assertIn("--include", command)
         self.assertIn("src/**", command)
 
+    def test_scan_command_uses_selected_python_executable(self) -> None:
+        command = _scan_command(
+            Path("target"),
+            "generic",
+            {"id": "example", "includes": ["src/**"]},
+            Path("temporary-report"),
+            python_executable="C:/benchmark/python.exe",
+        )
+
+        self.assertEqual("C:/benchmark/python.exe", command[0])
+        self.assertEqual(["-m", "vigil_fuse", "scan"], command[1:4])
+
     def test_scan_command_rejects_non_string_include_patterns(self) -> None:
         with self.assertRaises(RepositoryBenchmarkError):
             _scan_command(Path("target"), "generic", {"id": "x", "includes": [None]}, Path("out"))

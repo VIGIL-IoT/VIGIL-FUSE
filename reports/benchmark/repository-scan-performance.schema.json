@@ -26,7 +26,8 @@
       "required": ["name", "version"],
       "properties": {
         "name": { "const": "FUSE" },
-        "version": { "type": "string", "minLength": 1 }
+        "version": { "type": "string", "minLength": 1 },
+        "distribution_mode": { "enum": ["source_tree", "installed"] }
       }
     },
     "source_revision": {

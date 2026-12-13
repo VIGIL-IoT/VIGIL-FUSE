@@ -285,6 +285,11 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .provenance-grid dt { margin-bottom: 6px; color: var(--muted); font: .58rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
 .provenance-grid dd { overflow-wrap: anywhere; margin: 0; font-size: .75rem; line-height: 1.5; }
 .benchmark-empty { margin: 18px 0; padding: 18px; border: 1px solid var(--line); color: var(--muted); }
+.benchmark-error { border-color: var(--signal); color: var(--signal-pale); }
+.project-benchmark-downloads { display: flex; flex-wrap: wrap; gap: 8px 14px; color: var(--muted); font: .7rem var(--mono); }
+.project-benchmark-downloads a { color: var(--signal-pale); }
+#limitation-list ul { margin: 0; padding-left: 1.2rem; }
+#limitation-list li + li { margin-top: 7px; }
 .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 20px; }
 .metric-card { min-height: 126px; padding: 17px; border: 1px solid var(--line); background: var(--ink-raised); }
 .metric-card h3 { margin: 0 0 17px; color: var(--muted); font: .65rem var(--mono); text-transform: uppercase; letter-spacing: .05em; }

@@ -112,9 +112,11 @@ def _scan_command(
     profile: str,
     scan: dict[str, Any],
     output: Path,
+    *,
+    python_executable: str = sys.executable,
 ) -> list[str]:
     command = [
-        sys.executable,
+        python_executable,
         "-m",
         "vigil_fuse",
         "scan",
@@ -282,6 +284,7 @@ def _scope_measurement(
     timeout_seconds: int,
     sample_interval_ms: int,
     environment: dict[str, str],
+    python_executable: str,
     temporary_root: Path,
     psutil: Any,
     report_root: Path | None = None,
@@ -296,7 +299,13 @@ def _scope_measurement(
     scan_id = scan["id"]
     for index in range(warmups + repetitions):
         output = temporary_root / repository["id"] / scan_id / f"run-{index:02d}"
-        command = _scan_command(checkout, repository["profile"], scan, output)
+        command = _scan_command(
+            checkout,
+            repository["profile"],
+            scan,
+            output,
+            python_executable=python_executable,
+        )
         observation = _run_once(
             command,
             timeout_seconds=timeout_seconds,
@@ -385,6 +394,8 @@ def run_benchmark(
     timeout_seconds: int = RUN_TIMEOUT_SECONDS,
     sample_interval_ms: int = 20,
     report_root: Path | None = None,
+    python_executable: str | Path | None = None,
+    use_installed_package: bool = False,
 ) -> dict[str, Any]:
     if not 0 <= warmups <= 10:
         raise ValueError("warmups must be between 0 and 10")
@@ -415,10 +426,15 @@ def run_benchmark(
         raise RepositoryBenchmarkError("manifest must contain a non-empty repositories list")
 
     environment = os.environ.copy()
-    existing_pythonpath = environment.get("PYTHONPATH")
-    environment["PYTHONPATH"] = os.pathsep.join(
-        item for item in (str(SOURCE_ROOT), existing_pythonpath) if item
-    )
+    if use_installed_package:
+        environment.pop("PYTHONPATH", None)
+        environment.pop("PYTHONHOME", None)
+    else:
+        existing_pythonpath = environment.get("PYTHONPATH")
+        environment["PYTHONPATH"] = os.pathsep.join(
+            item for item in (str(SOURCE_ROOT), existing_pythonpath) if item
+        )
+    selected_python = os.fspath(python_executable or sys.executable)
     measurements: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="fuse-repository-benchmark-") as temporary:
         temporary_root = Path(temporary)
@@ -458,6 +474,7 @@ def run_benchmark(
                         timeout_seconds=timeout_seconds,
                         sample_interval_ms=sample_interval_ms,
                         environment=environment,
+                        python_executable=selected_python,
                         temporary_root=temporary_root,
                         psutil=psutil,
                         report_root=report_root,
@@ -465,17 +482,52 @@ def run_benchmark(
                 )
 
     try:
-        from vigil_fuse import __version__
-    except ImportError as error:
-        raise RepositoryBenchmarkError("install FUSE or set PYTHONPATH to src") from error
+        version_result = subprocess.run(
+            [
+                selected_python,
+                "-c",
+                "import vigil_fuse; print(vigil_fuse.__version__)",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=environment,
+            cwd=tempfile.gettempdir(),
+            timeout=30,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        raise RepositoryBenchmarkError(
+            "the selected Python could not import the intended FUSE distribution"
+        ) from error
+    tool_version = version_result.stdout.strip()
+    if not tool_version:
+        raise RepositoryBenchmarkError("the selected FUSE distribution reported no version")
+    try:
+        python_result = subprocess.run(
+            [selected_python, "-c", "import sys; print(sys.version.split()[0])"],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=environment,
+            cwd=tempfile.gettempdir(),
+            timeout=30,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        raise RepositoryBenchmarkError("could not read the selected Python version") from error
     return {
         "schema_version": "1.1",
         "benchmark": "fuse-pinned-repository-scan",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "tool": {"name": "FUSE", "version": __version__},
+        "tool": {
+            "name": "FUSE",
+            "version": tool_version,
+            "distribution_mode": "installed" if use_installed_package else "source_tree",
+        },
         "source_revision": _fuse_revision(),
         "environment": {
-            "python_version": platform.python_version(),
+            "python_version": python_result.stdout.strip(),
             "operating_system": platform.system(),
             "os_release": platform.release(),
             "machine": platform.machine(),
@@ -530,6 +582,15 @@ def main() -> int:
     parser.add_argument(
         "--report-root", type=Path, help="retain immutable per-run reports in a new directory"
     )
+    parser.add_argument(
+        "--python-executable",
+        help="Python executable that runs FUSE; defaults to the current interpreter",
+    )
+    parser.add_argument(
+        "--use-installed-package",
+        action="store_true",
+        help="run FUSE from the selected interpreter's installed site-packages",
+    )
     args = parser.parse_args()
     try:
         result = run_benchmark(
@@ -540,6 +601,8 @@ def main() -> int:
             timeout_seconds=args.timeout_seconds,
             sample_interval_ms=args.sample_interval_ms,
             report_root=args.report_root,
+            python_executable=args.python_executable,
+            use_installed_package=args.use_installed_package,
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError, RepositoryBenchmarkError) as error:
         print(f"repository benchmark failed: {error}", file=sys.stderr)

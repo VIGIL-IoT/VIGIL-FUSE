@@ -67,4 +67,27 @@ try {
 snapshotEntries.sort((left, right) => right.label.localeCompare(left.label));
 await writeFile(resolve(benchmarkOutput, "index.json"), `${JSON.stringify({ snapshots: snapshotEntries }, null, 2)}\n`, "utf8");
 
+const projectBenchmarkSource = resolve(root, "reports", "project-benchmark");
+const projectBenchmarkOutput = resolve(output, "data", "project-benchmark");
+await mkdir(resolve(projectBenchmarkOutput, "charts"), { recursive: true });
+for (const name of ["current.json", "analysis-summary.json", "controlled-coverage.json", "current.md"]) {
+  try {
+    await cp(resolve(projectBenchmarkSource, name), resolve(projectBenchmarkOutput, name));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+}
+try {
+  for (const name of await readdir(resolve(projectBenchmarkSource, "charts"))) {
+    if (name.endsWith(".svg")) {
+      await cp(
+        resolve(projectBenchmarkSource, "charts", name),
+        resolve(projectBenchmarkOutput, "charts", name)
+      );
+    }
+  }
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+
 console.log("Built the Vite site and copied its static benchmark, report, diagram, and archive routes to dist/.");
