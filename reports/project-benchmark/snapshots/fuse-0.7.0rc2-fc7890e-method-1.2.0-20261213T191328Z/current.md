@@ -181,7 +181,7 @@ The small real RTL sources are pinned snapshots whose Git blob hashes are checke
 
 ## Formal validation
 
-Evidence: [`docs/releases/0.7-formal-validation.md`](../../docs/releases/0.7-formal-validation.md), SHA-256 `8f9403ae71f7f9c4a1867ff234b6e56bf50af5ff078473c0c3911b9690c8b407`; tested FUSE SHA `fc7890eb297a7fa39d343c10c67659cbde544f97`.
+Evidence: [`docs/releases/0.7-formal-validation.md`](https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/f3d870f038c5763d2570ee89ae529ea63b6f221d/docs/releases/0.7-formal-validation.md), SHA-256 `8f9403ae71f7f9c4a1867ff234b6e56bf50af5ff078473c0c3911b9690c8b407` at harness SHA `f3d870f038c5763d2570ee89ae529ea63b6f221d`; tested FUSE SHA `fc7890eb297a7fa39d343c10c67659cbde544f97`.
 Selected regression: 9 modules; 173 passed, 0 failed, 0 skipped in 13.99 s. Bound: 4 transitions.
 Solver agreement: 3/3 comparable cases; 2 inconclusive cases are excluded from agreement counts.
 Bounded outcomes apply only to the recorded one-bit transition models, assumptions, synchronous reset, and four-transition bound. Bounded no-counterexample is not an unbounded proof or a statement about released hardware. Per-case solver runtime and trace artifact sizes were not reported in the exact-RC2 evidence and remain null.

@@ -136,7 +136,7 @@ The comparable 0.6.0 and 0.7.0rc2 core runs covered 6 identical scopes. Summed m
 
 Candidate observations are unadjudicated scan telemetry, not confirmed vulnerabilities. The hosted platform matrix is not a cross-platform performance benchmark. Dedicated clean optional-extra install, doctor-state, zero-finding semantics, malformed-input, and cancellation cohorts were not run. The model benchmark remains separate.
 
-See the [canonical machine-readable report](reports/project-benchmark/current.json), [generated report and charts](reports/project-benchmark/current.md), [methodology and reproduction guide](research/project-benchmark/README.md), and [interactive FUSE dashboard](/benchmarks/fuse/).
+See the [canonical machine-readable report](reports/project-benchmark/current.json), [generated report and charts](reports/project-benchmark/current.md), [methodology and reproduction guide](research/project-benchmark/README.md), and [interactive FUSE dashboard](https://vigil-fuse.vercel.app/benchmarks/fuse/).
 <!-- FUSE PROJECT BENCHMARK SUMMARY:END -->
 
 <!-- FUSE MODEL BENCHMARK SUMMARY:START -->

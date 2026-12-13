@@ -136,7 +136,7 @@ def render_summary(report: dict[str, Any], analysis_artifact: dict[str, Any]) ->
             "",
             "Candidate observations are unadjudicated scan telemetry, not confirmed vulnerabilities. The hosted platform matrix is not a cross-platform performance benchmark. Dedicated clean optional-extra install, doctor-state, zero-finding semantics, malformed-input, and cancellation cohorts were not run. The model benchmark remains separate.",
             "",
-            "See the [canonical machine-readable report](reports/project-benchmark/current.json), [generated report and charts](reports/project-benchmark/current.md), [methodology and reproduction guide](research/project-benchmark/README.md), and [interactive FUSE dashboard](/benchmarks/fuse/).",
+            "See the [canonical machine-readable report](reports/project-benchmark/current.json), [generated report and charts](reports/project-benchmark/current.md), [methodology and reproduction guide](research/project-benchmark/README.md), and [interactive FUSE dashboard](https://vigil-fuse.vercel.app/benchmarks/fuse/).",
             "",
         ]
     )

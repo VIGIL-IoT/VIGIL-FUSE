@@ -244,6 +244,15 @@ safe_relative_link <- function(value) {
   value
 }
 
+safe_github_blob_link <- function(revision, path) {
+  revision <- as.character(revision)
+  if (length(revision) != 1L || is.na(revision) ||
+      !grepl("^[0-9a-f]{40}$", revision)) return("")
+  path <- safe_relative_link(path)
+  if (!nzchar(path)) return("")
+  sprintf("https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/%s/%s", revision, path)
+}
+
 safe_github_job <- function(value) {
   value <- as.character(value)
   if (grepl("^https://github\\.com/VIGIL-IoT/VIGIL-FUSE/actions/runs/[0-9]+/job/[0-9]+$", value)) value else ""
@@ -486,12 +495,14 @@ render_markdown <- function() {
   )
   if (identical(payload$formal$status, "MEASURED")) {
     evidence_path <- safe_relative_link(payload$formal$evidence)
-    evidence_line <- if (nzchar(evidence_path)) {
-      sprintf("Evidence: [`%s`](../../%s), SHA-256 `%s`; tested FUSE SHA `%s`.",
-        safe_cell(payload$formal$evidence), evidence_path,
-        safe_cell(payload$formal$evidence_sha256), safe_cell(payload$formal$fuse_sha))
+    evidence_url <- safe_github_blob_link(payload$benchmark$harness_sha, evidence_path)
+    evidence_line <- if (nzchar(evidence_url)) {
+      sprintf("Evidence: [`%s`](%s), SHA-256 `%s` at harness SHA `%s`; tested FUSE SHA `%s`.",
+        safe_cell(payload$formal$evidence), evidence_url,
+        safe_cell(payload$formal$evidence_sha256), safe_cell(payload$benchmark$harness_sha),
+        safe_cell(payload$formal$fuse_sha))
     } else {
-      sprintf("Evidence path unavailable: `%s`; SHA-256 `%s`; tested FUSE SHA `%s`.",
+      sprintf("Evidence link unavailable: `%s`; SHA-256 `%s`; tested FUSE SHA `%s`.",
         safe_cell(payload$formal$evidence), safe_cell(payload$formal$evidence_sha256),
         safe_cell(payload$formal$fuse_sha))
     }

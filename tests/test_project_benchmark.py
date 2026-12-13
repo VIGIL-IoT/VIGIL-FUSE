@@ -510,6 +510,11 @@ def test_committed_project_benchmark_and_r_outputs_match_canonical_sources() -> 
     )
     markdown = (ROOT / "reports" / "project-benchmark" / "current.md").read_text(encoding="utf-8")
     assert markdown.endswith("\n") and not markdown.endswith("\n\n")
+    evidence_url = (
+        "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/"
+        f"{report['benchmark']['harness_sha']}/{report['formal']['evidence']}"
+    )
+    assert f"]({evidence_url})" in markdown
     markdown_lines = markdown.splitlines()
     platform_header = "| Platform | Tests | Wheel install | Core scan | Doctor | pip check |"
     assert platform_header in markdown_lines
@@ -982,11 +987,29 @@ def test_r_markdown_sanitizes_untrusted_metadata_and_rejects_unsafe_links(
     assert "<script>" not in markdown
     assert "![x]" not in markdown
     assert "](https://attacker.invalid/" not in markdown
-    assert "Evidence path unavailable" in markdown
+    assert "Evidence link unavailable" in markdown
     assert all(
         "<script>" not in path.read_text(encoding="utf-8")
         for path in (output_dir / "charts").glob("*.svg")
     )
+
+    report["formal"]["evidence"] = "docs/releases/0.7-formal-validation.md"
+    report["benchmark"]["harness_sha"] = "invalid-revision"
+    report["analysis_summary"] = project_analysis_summary(report)
+    input_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    invalid_revision_dir = tmp_path / "invalid-revision"
+    completed = _run_r_analysis(
+        rscript,
+        r_project,
+        Path("untrusted.json"),
+        Path("invalid-revision"),
+        timeout_seconds=120,
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    markdown = (invalid_revision_dir / "current.md").read_text(encoding="utf-8")
+    assert "Evidence link unavailable" in markdown
+    assert "blob/invalid-revision/" not in markdown
 
 
 def test_release_artifact_provenance_matches_installed_wheel_bytes(

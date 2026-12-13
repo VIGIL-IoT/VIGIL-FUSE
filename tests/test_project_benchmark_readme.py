@@ -88,6 +88,7 @@ def test_summary_uses_canonical_metrics_and_discloses_comparison_limits() -> Non
     assert "fixture \\| repository" in summary
     assert "not confirmed vulnerabilities" in summary
     assert "optional [model review benchmark]" in summary
+    assert "[interactive FUSE dashboard](https://vigil-fuse.vercel.app/benchmarks/fuse/)" in summary
 
 
 def test_summary_rejects_r_metrics_that_do_not_match_canonical_json() -> None:
