@@ -39,6 +39,7 @@ def _text_sha256_line_ending_variants(data: bytes) -> tuple[str, ...]:
     digests = {hashlib.sha256(normalized).hexdigest(), hashlib.sha256(crlf).hexdigest()}
     return tuple(sorted(digests))
 
+
 ALLOWED_SCAN_FLAGS = {
     "--no-network",
     "--no-sbom",
@@ -247,7 +248,9 @@ def _json_file(path: Path, *, maximum: int) -> tuple[dict[str, Any], bytes]:
 def _local_schema_references(value: Any) -> None:
     if isinstance(value, dict):
         reference = value.get("$ref")
-        if reference is not None and (not isinstance(reference, str) or not reference.startswith("#")):
+        if reference is not None and (
+            not isinstance(reference, str) or not reference.startswith("#")
+        ):
             raise ValueError("Corpus manifest schema may only use local JSON references")
         for child in value.values():
             _local_schema_references(child)
@@ -316,7 +319,9 @@ def _validate_invocation(
     invocation = case["invocation"]
     command = invocation["command"]
     arguments = invocation["args"]
-    if not isinstance(arguments, list) or any(not isinstance(item, str) or not item for item in arguments):
+    if not isinstance(arguments, list) or any(
+        not isinstance(item, str) or not item for item in arguments
+    ):
         raise ValueError(f"Invalid argument list in {case['case_id']}")
     if command == "scan":
         if invocation["profile"] not in {"generic", "esp-idf", "zephyr", "embedded-linux", "rtl"}:
@@ -365,9 +370,7 @@ def _validate_invocation(
             if option == "--provenance":
                 target = scan_target
                 if target is None:
-                    target = _relative_file(
-                        fixture_root, case["target"], allow_dot=True
-                    )
+                    target = _relative_file(fixture_root, case["target"], allow_dot=True)
                 base = target.parent if target.is_file() else target
                 relative = base.joinpath(*PurePosixPath(value).parts).relative_to(
                     fixture_root.resolve()
@@ -438,7 +441,9 @@ def load_corpus(root: Path) -> tuple[dict[str, Any], str]:
     try:
         import jsonschema
     except ImportError as error:
-        raise RuntimeError("Install the FUSE test extra to validate the corpus JSON Schema") from error
+        raise RuntimeError(
+            "Install the FUSE test extra to validate the corpus JSON Schema"
+        ) from error
     jsonschema.Draft202012Validator.check_schema(schema)
     errors = sorted(
         jsonschema.Draft202012Validator(schema).iter_errors(manifest),
@@ -456,7 +461,9 @@ def load_corpus(root: Path) -> tuple[dict[str, Any], str]:
         raise ValueError("Origin capability count does not match the manifest")
     if len({item["rule_id"] for item in manifest["native_rules"]}) != len(manifest["native_rules"]):
         raise ValueError("Duplicate native rule ID in corpus manifest")
-    if len({item["capability_id"] for item in manifest["capabilities"]}) != len(manifest["capabilities"]):
+    if len({item["capability_id"] for item in manifest["capabilities"]}) != len(
+        manifest["capabilities"]
+    ):
         raise ValueError("Duplicate capability ID in corpus manifest")
 
     rules = {item["rule_id"] for item in manifest["native_rules"]}
@@ -498,10 +505,19 @@ def load_corpus(root: Path) -> tuple[dict[str, Any], str]:
         expected = case["expected"]
         for variant in expected.get("variants", []):
             for tool, state in variant["when_tools"].items():
-                if not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", tool) or state not in {"available", "unavailable"}:
+                if not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", tool) or state not in {
+                    "available",
+                    "unavailable",
+                }:
                     raise ValueError(f"Invalid optional-tool condition in {case_id}")
             if not set(variant["overrides"]).issubset(
-                {"exit_code", "capability_status", "analyzer_statuses", "report_fields", "artifacts_present"}
+                {
+                    "exit_code",
+                    "capability_status",
+                    "analyzer_statuses",
+                    "report_fields",
+                    "artifacts_present",
+                }
             ):
                 raise ValueError(f"Unsafe optional-tool expectation override in {case_id}")
 
@@ -536,7 +552,9 @@ def current_inventory(*, prefer_installed: bool = False) -> dict[str, Any]:
     from vigil_fuse.support import support_matrix
 
     if prefer_installed:
-        matrix_bytes = importlib.resources.files("vigil_fuse").joinpath("support-matrix.json").read_bytes()
+        matrix_bytes = (
+            importlib.resources.files("vigil_fuse").joinpath("support-matrix.json").read_bytes()
+        )
     else:
         matrix_path = REPOSITORY_ROOT / "src" / "vigil_fuse" / "support-matrix.json"
         matrix_bytes = matrix_path.read_bytes()
@@ -547,10 +565,7 @@ def current_inventory(*, prefer_installed: bool = False) -> dict[str, Any]:
             "support_label": row["label"],
             "execution_classes": sorted(row["execution_classes"]),
         }
-    rules = {
-        rule.id: {"rule_version": rule.version, "category": rule.category}
-        for rule in RULES
-    }
+    rules = {rule.id: {"rule_version": rule.version, "category": rule.category} for rule in RULES}
     matrix_hashes = _text_sha256_line_ending_variants(matrix_bytes)
     return {
         "rules": rules,
@@ -590,7 +605,9 @@ def compare_inventory(manifest: dict[str, Any], inventory: dict[str, Any]) -> di
     for capability_id in sorted(set(current_capabilities) - set(declared_capabilities)):
         update.append(f"CORPUS UPDATE REQUIRED: new scanner capability {capability_id}")
     for capability_id in sorted(set(declared_capabilities) - set(current_capabilities)):
-        review.append(f"ORPHANED CORPUS CAPABILITY: {capability_id} is absent from support-matrix.json")
+        review.append(
+            f"ORPHANED CORPUS CAPABILITY: {capability_id} is absent from support-matrix.json"
+        )
     for capability_id in sorted(set(current_capabilities) & set(declared_capabilities)):
         recorded = declared_capabilities[capability_id]
         live = current_capabilities[capability_id]
@@ -618,7 +635,9 @@ def compare_inventory(manifest: dict[str, Any], inventory: dict[str, Any]) -> di
         inventory.get("support_matrix_sha256_variants", (inventory["support_matrix_sha256"],))
     )
     if recorded_support_hash not in current_support_hashes:
-        review.append("CORPUS REVIEW REQUIRED: support-matrix.json changed since the recorded snapshot")
+        review.append(
+            "CORPUS REVIEW REQUIRED: support-matrix.json changed since the recorded snapshot"
+        )
 
     status = (
         "CORPUS_UPDATE_REQUIRED"

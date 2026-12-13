@@ -56,7 +56,11 @@ def test_case_comparison_checks_full_normalized_finding_and_report_fields() -> N
     report = {
         "findings": [
             {
-                **{key: value for key, value in expected_finding.items() if key not in {"file", "start_line", "evidence_nonempty"}},
+                **{
+                    key: value
+                    for key, value in expected_finding.items()
+                    if key not in {"file", "start_line", "evidence_nonempty"}
+                },
                 "location": {"file": "src/main.c", "start_line": 4, "end_line": 4},
                 "evidence": "synthetic evidence",
             }
@@ -126,7 +130,9 @@ def test_provenance_path_is_resolved_from_firmware_target_directory(tmp_path: Pa
 def test_runner_subprocess_imports_current_source_checkout() -> None:
     environment = corpus_runner._subprocess_environment()
 
-    assert environment["PYTHONPATH"].split(corpus_runner.os.pathsep)[0] == str(corpus_runner.ROOT / "src")
+    assert environment["PYTHONPATH"].split(corpus_runner.os.pathsep)[0] == str(
+        corpus_runner.ROOT / "src"
+    )
 
 
 def test_runner_installed_package_mode_removes_source_checkout_from_pythonpath(
@@ -173,7 +179,9 @@ def test_runner_loads_package_version_after_selecting_inventory(
     assert version == "selected-source-version"
 
 
-def test_optional_tool_variant_applies_only_when_condition_matches(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_optional_tool_variant_applies_only_when_condition_matches(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.setattr(corpus_runner, "optional_tool_availability", lambda tool: "available")
     case = {
         "expected": {
@@ -361,7 +369,11 @@ def test_external_schema_references_are_rejected() -> None:
 def test_manifest_invocation_rejects_unlisted_command_options(tmp_path: Path) -> None:
     case = {
         "case_id": "unsafe-invocation",
-        "invocation": {"command": "scan", "profile": "generic", "args": ["--no-network", "--output", "report.json"]},
+        "invocation": {
+            "command": "scan",
+            "profile": "generic",
+            "args": ["--no-network", "--output", "report.json"],
+        },
     }
 
     with pytest.raises(ValueError, match="Unsafe or unsupported option"):
