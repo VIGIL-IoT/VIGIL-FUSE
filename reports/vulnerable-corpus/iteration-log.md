@@ -90,3 +90,16 @@ The frozen acceptance suite is the protected `validation/vulnerable-corpus` head
 - Regressions fixed: the hosted format-gate failure.
 - Remaining failure categories: hosted checks for the latest PR head are pending.
 - Next hypothesis: push the formatted head and verify all protected checks complete successfully.
+
+## Iteration 8: Format every new Python runner
+
+- Change: formatted the new drift and corpus runner scripts after the repository-wide Ruff check identified them.
+- Root cause: the prior formatting check covered only the support module and test file; CI checks the complete repository and found two additional unformatted task files.
+- Targeted result: corpus tool tests passed 17/17; repository Ruff lint passed; Ruff format check passed for all 614 Python files; mypy found no issues in 185 source files.
+- Full corpus result after the formatting commit: source checkout and installed wheel each passed 55/55; drift reports `CORPUS_CURRENT` with 14/14 rules and 56/56 capabilities.
+- Full repository result: 1,791 passed, 22 skipped, 334 subtests passed.
+- Pass/total and score: corpus 55/55 per mode; 100% case completion, with 0 failed, 0 skipped, and 2 expected unavailable optional stages per mode.
+- Regressions introduced: none observed; formatting only.
+- Regressions fixed: the remaining repository-wide Python formatting failures.
+- Remaining failure categories: hosted checks for the latest PR head are pending.
+- Next hypothesis: push this complete formatting pass and verify the hosted matrix.

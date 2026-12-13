@@ -3707,15 +3707,15 @@
   "corpus_dirty_paths": [],
   "corpus_version": "1.0.0",
   "corpus_worktree_clean": true,
-  "fuse_commit": "9c917b0475873797b00779fdb4f09fceda7655ed",
+  "fuse_commit": "8e70ab69aaf8fdbc6812ffe56647b87257a77cab",
   "fuse_package_mode": "installed",
   "fuse_version": "0.7.0rc2",
-  "generated_at": "2026-12-13T16:03:40.046857Z",
+  "generated_at": "2026-12-13T16:15:13.714131Z",
   "manifest_sha256": "6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0",
   "native_rules_discovered": 14,
   "native_rules_represented": 14,
   "optional_unavailable": 2,
   "schema_version": "1.0",
-  "snapshot_path": "snapshots/0.7.0rc2-9c917b047587.json",
+  "snapshot_path": "snapshots/0.7.0rc2-8e70ab69aaf8.json",
   "status": "PASS"
 }

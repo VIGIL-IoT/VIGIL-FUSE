@@ -4,7 +4,7 @@ Status: **PASS**
 
 FUSE version: `0.7.0rc2`
 FUSE package mode: `source-checkout`
-FUSE commit: `9c917b0475873797b00779fdb4f09fceda7655ed`
+FUSE commit: `8e70ab69aaf8fdbc6812ffe56647b87257a77cab`
 Corpus version: `1.0.0`
 Corpus commit: `cae7474da8bdfc0416c7137ec4c83f2465ad41c6`
 Manifest SHA-256: `6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0`
