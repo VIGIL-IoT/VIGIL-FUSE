@@ -64,3 +64,16 @@ The frozen acceptance suite is the protected `validation/vulnerable-corpus` head
 - Regressions fixed: no benchmark cases or expectations were changed.
 - Remaining failure categories: none in local checks. Protected GitHub CI for the integration PR remains the external final check.
 - Next hypothesis: none. Hold the branches for review and verify the required PR checks; do not merge.
+
+## Iteration 6: Canonicalize provenance hashes across platforms
+
+- Change: normalize text manifest hashes to LF and compare support-matrix provenance against both LF and CRLF byte forms while reporting the canonical LF digest.
+- Root cause: the first hosted Linux drift check failed because Windows working-tree line endings changed the raw hashes. `git show` confirmed the corpus manifest Git blob hash is `6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0` and the support-matrix Git blob hash is `1eb1b4fcf5763bf1a85e410e42c24d038ae6ea1b1033f69f57a67d946d278d9f`; the Windows raw-byte hashes differed although the JSON content and inventory were unchanged.
+- Targeted result: corpus tool tests passed 17/17; local drift now reports `CORPUS_CURRENT` with canonical hashes matching the Linux GitHub artifact.
+- Full corpus result: source checkout and installed wheel each passed 55/55 against protected corpus commit `cae7474da8bdfc0416c7137ec4c83f2465ad41c6`.
+- Full repository result: 1,791 passed, 22 skipped, 334 subtests passed.
+- Pass/total and score: corpus 55/55 per mode; 100% case completion, with 0 failed, 0 skipped, and 2 expected unavailable optional stages per mode.
+- Regressions introduced: none observed; no corpus cases, expected findings, or thresholds changed.
+- Regressions fixed: false corpus review caused solely by LF/CRLF differences.
+- Remaining failure categories: hosted checks for the updated pull request head are pending.
+- Next hypothesis: verify the hosted drift and regression jobs pass with the canonical hash fix.

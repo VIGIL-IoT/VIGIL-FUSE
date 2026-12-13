@@ -4,10 +4,10 @@ Status: **PASS**
 
 FUSE version: `0.7.0rc2`
 FUSE package mode: `source-checkout`
-FUSE commit: `757e7970a3f8d7d490105d0e11c9c7c216795630`
+FUSE commit: `4b5c65f7114918382a2c2ede9b8cbbf509d95f5b`
 Corpus version: `1.0.0`
 Corpus commit: `cae7474da8bdfc0416c7137ec4c83f2465ad41c6`
-Manifest SHA-256: `e450c24c8f89142def88825e45d7e3ed285e12fd7fc8fee47727cbd915a6133b`
+Manifest SHA-256: `6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0`
 Corpus working tree clean: `True`
 
 This is a controlled regression result. It is not a field precision or recall measurement.
