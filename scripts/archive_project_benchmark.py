@@ -16,7 +16,7 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from scripts.run_project_benchmark import ROOT, validate_project_report
+from scripts.run_project_benchmark import ROOT, validate_project_report  # noqa: E402
 
 
 INDEX_SCHEMA_VERSION = "fuse_project_benchmark_index_v1"
@@ -49,11 +49,15 @@ def _assert_regular_tree(root: Path) -> None:
                 reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
                 file_attributes = getattr(metadata, "st_file_attributes", 0)
                 if stat.S_ISLNK(mode) or (reparse_flag and file_attributes & reparse_flag):
-                    raise ValueError("project benchmark artifacts cannot contain symbolic links or reparse points")
+                    raise ValueError(
+                        "project benchmark artifacts cannot contain symbolic links or reparse points"
+                    )
                 if stat.S_ISDIR(mode):
                     pending.append(child)
                 elif not stat.S_ISREG(mode):
-                    raise ValueError("project benchmark artifacts must be regular files and directories")
+                    raise ValueError(
+                        "project benchmark artifacts must be regular files and directories"
+                    )
     except OSError as error:
         raise ValueError("could not inspect project benchmark artifact tree") from error
 
@@ -101,7 +105,9 @@ def _is_compatible(snapshot: dict[str, Any], current: dict[str, Any]) -> tuple[b
     return False, "Incompatible " + ", ".join(differences) + "; direct comparison is disabled."
 
 
-def _snapshot_entry(identity: dict[str, Any], *, current: bool, compatible_to: dict[str, Any]) -> dict[str, Any]:
+def _snapshot_entry(
+    identity: dict[str, Any], *, current: bool, compatible_to: dict[str, Any]
+) -> dict[str, Any]:
     compatible, reason = _is_compatible(identity, compatible_to)
     snapshot_id = identity["snapshot_id"]
     prefix = "" if current else f"snapshots/{snapshot_id}/"
@@ -168,7 +174,9 @@ def validate_project_benchmark_index(output_dir: Path = DEFAULT_REPORTS) -> dict
     entries = index.get("snapshots")
     if not isinstance(entries, list) or not entries:
         raise ValueError("project benchmark history index has no snapshots")
-    current_entries = [entry for entry in entries if isinstance(entry, dict) and entry.get("current") is True]
+    current_entries = [
+        entry for entry in entries if isinstance(entry, dict) and entry.get("current") is True
+    ]
     if len(current_entries) != 1 or current_entries[0].get("id") != current_identity["snapshot_id"]:
         raise ValueError("project benchmark history does not identify exactly one current snapshot")
 
@@ -183,7 +191,9 @@ def validate_project_benchmark_index(output_dir: Path = DEFAULT_REPORTS) -> dict
             or snapshot_id in {".", ".."}
             or snapshot_id in entry_ids
         ):
-            raise ValueError("project benchmark history has an unsafe, missing, or duplicate snapshot ID")
+            raise ValueError(
+                "project benchmark history has an unsafe, missing, or duplicate snapshot ID"
+            )
         entry_ids.add(snapshot_id)
         is_current = entry.get("current") is True
         if is_current:
@@ -198,20 +208,31 @@ def validate_project_benchmark_index(output_dir: Path = DEFAULT_REPORTS) -> dict
             raise ValueError(f"snapshot analysis path is invalid: {snapshot_id}")
         if entry.get("markdown_path") != f"{expected_prefix}current.md":
             raise ValueError(f"snapshot Markdown path is invalid: {snapshot_id}")
-        snapshot_report = current_report if is_current else _read_object(source_dir / "current.json", "archived benchmark")
+        snapshot_report = (
+            current_report
+            if is_current
+            else _read_object(source_dir / "current.json", "archived benchmark")
+        )
         benchmark = snapshot_report.get("benchmark", {})
         corpus = benchmark.get("corpus", {})
         identity_fields = {
             "fuse_version": str(benchmark.get("fuse_version", "unknown")),
             "fuse_sha": benchmark.get("fuse_sha") or benchmark.get("candidate_commit"),
             "schema_version": snapshot_report.get("schema_version", "unknown"),
-            "method_version": str(benchmark.get("method_version") or benchmark.get("method", {}).get("version", "")),
+            "method_version": str(
+                benchmark.get("method_version") or benchmark.get("method", {}).get("version", "")
+            ),
             "corpus_sha256": corpus.get("sha256", ""),
         }
         for field, value in identity_fields.items():
             if entry.get(field) != value:
-                raise ValueError(f"snapshot metadata does not match its report: {snapshot_id}/{field}")
-        if not (source_dir / "analysis-summary.json").is_file() or not (source_dir / "current.md").is_file():
+                raise ValueError(
+                    f"snapshot metadata does not match its report: {snapshot_id}/{field}"
+                )
+        if (
+            not (source_dir / "analysis-summary.json").is_file()
+            or not (source_dir / "current.md").is_file()
+        ):
             raise ValueError(f"snapshot is missing a generated report: {snapshot_id}")
         if not (source_dir / "charts").is_dir() or not list((source_dir / "charts").glob("*.svg")):
             raise ValueError(f"snapshot is missing generated charts: {snapshot_id}")
@@ -222,7 +243,8 @@ def validate_project_benchmark_index(output_dir: Path = DEFAULT_REPORTS) -> dict
     expected_history_ids = {
         directory.name
         for directory in (output_dir / "snapshots").iterdir()
-        if directory.is_dir() and (directory / "current.json").is_file()
+        if directory.is_dir()
+        and (directory / "current.json").is_file()
         and directory.name != current_identity["snapshot_id"]
     }
     if entry_ids - {current_identity["snapshot_id"]} != expected_history_ids:
@@ -261,7 +283,10 @@ def archive_project_benchmark(
         if not refresh_existing:
             raise FileExistsError(f"benchmark snapshot already exists: {snapshot_dir.name}")
         archived_report = snapshot_dir / "current.json"
-        if not archived_report.is_file() or archived_report.read_bytes() != report_path.read_bytes():
+        if (
+            not archived_report.is_file()
+            or archived_report.read_bytes() != report_path.read_bytes()
+        ):
             raise FileExistsError("an existing snapshot with this ID has different benchmark data")
         for name in ("analysis-summary.json", "current.md"):
             shutil.copy2(output_dir / name, snapshot_dir / name)
@@ -275,7 +300,9 @@ def archive_project_benchmark(
             shutil.copy2(chart, archived_charts / chart.name)
         _write_json(snapshot_dir / "snapshot.json", identity)
     else:
-        with tempfile.TemporaryDirectory(prefix=".project-benchmark-archive-", dir=snapshots_dir) as temporary:
+        with tempfile.TemporaryDirectory(
+            prefix=".project-benchmark-archive-", dir=snapshots_dir
+        ) as temporary:
             staged = Path(temporary) / identity["snapshot_id"]
             staged.mkdir()
             for name in ("current.json", "analysis-summary.json", "current.md"):
@@ -289,7 +316,9 @@ def archive_project_benchmark(
     entries = [_snapshot_entry(identity, current=True, compatible_to=identity)]
     entries.extend(
         _snapshot_entry(item, current=False, compatible_to=identity)
-        for item in sorted(identities, key=lambda item: item.get("generated_at_utc", ""), reverse=True)
+        for item in sorted(
+            identities, key=lambda item: item.get("generated_at_utc", ""), reverse=True
+        )
     )
     index = {
         "schema_version": INDEX_SCHEMA_VERSION,
@@ -304,13 +333,21 @@ def archive_project_benchmark(
     temporary_index = output_dir / ".index.json.tmp"
     _write_json(temporary_index, index)
     temporary_index.replace(output_dir / "index.json")
-    return {"snapshot_id": identity["snapshot_id"], "index": str(output_dir / "index.json"), "snapshots": len(entries)}
+    return {
+        "snapshot_id": identity["snapshot_id"],
+        "index": str(output_dir / "index.json"),
+        "snapshots": len(entries),
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_REPORTS)
-    parser.add_argument("--check", action="store_true", help="validate the committed index and archived artifacts without changing them")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="validate the committed index and archived artifacts without changing them",
+    )
     parser.add_argument(
         "--refresh-existing",
         action="store_true",
@@ -321,9 +358,15 @@ def main() -> int:
         parser.error("--check cannot be combined with --refresh-existing")
     if arguments.check:
         index = validate_project_benchmark_index(arguments.output_dir)
-        result = {"status": "PASS", "index": str(arguments.output_dir / "index.json"), "snapshots": len(index["snapshots"])}
+        result = {
+            "status": "PASS",
+            "index": str(arguments.output_dir / "index.json"),
+            "snapshots": len(index["snapshots"]),
+        }
     else:
-        result = archive_project_benchmark(arguments.output_dir, refresh_existing=arguments.refresh_existing)
+        result = archive_project_benchmark(
+            arguments.output_dir, refresh_existing=arguments.refresh_existing
+        )
     print(json.dumps(result, indent=2))
     return 0
 

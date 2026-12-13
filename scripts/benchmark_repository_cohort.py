@@ -97,7 +97,9 @@ def summarize_process_tree_rss(
 
     samples = [value if count > 0 else None for value, count in zip(peak_samples, sample_counts)]
     measured = [value for value in samples if value is not None]
-    sampling_complete = all(count > 0 for count in sample_counts) and inaccessible_process_samples == 0
+    sampling_complete = (
+        all(count > 0 for count in sample_counts) and inaccessible_process_samples == 0
+    )
     status = "NOT_MEASURED" if not measured else "MEASURED" if sampling_complete else "PARTIAL"
     return {
         "status": status,

@@ -90,7 +90,9 @@ def render_summary(report: dict[str, Any], analysis_artifact: dict[str, Any]) ->
     ]
     for scope in engine.get("scopes", []):
         rss = scope.get("process_tree_rss_bytes", {})
-        rss_mib = rss.get("maximum") / 1048576 if isinstance(rss.get("maximum"), (int, float)) else None
+        rss_mib = (
+            rss.get("maximum") / 1048576 if isinstance(rss.get("maximum"), (int, float)) else None
+        )
         lines.append(
             "| {} | {} | {} | {} | {} | {} | {} | {} |".format(
                 _text(scope.get("repository", scope.get("repository_id", "unknown"))),

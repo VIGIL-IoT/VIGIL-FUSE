@@ -223,16 +223,12 @@ def _fuse_source_identity(
         try:
             release_commit = _git_output("rev-parse", f"{tag}^{{commit}}")
             release_tree_oid = _git_output("rev-parse", f"{release_commit}:src")
-            version_source = _git_output(
-                "show", f"{release_commit}:src/vigil_fuse/__init__.py"
-            )
+            version_source = _git_output("show", f"{release_commit}:src/vigil_fuse/__init__.py")
         except (OSError, subprocess.CalledProcessError) as error:
             raise ProjectBenchmarkError(
                 f"could not resolve installed FUSE {fuse_version} to release tag {tag}"
             ) from error
-        version_match = re.search(
-            r"(?m)^__version__\s*=\s*['\"]([^'\"]+)['\"]", version_source
-        )
+        version_match = re.search(r"(?m)^__version__\s*=\s*['\"]([^'\"]+)['\"]", version_source)
         if version_match is None or version_match.group(1) != fuse_version:
             raise ProjectBenchmarkError(
                 f"release tag {tag} does not declare installed FUSE version {fuse_version}"
@@ -316,16 +312,16 @@ def project_analysis_summary(report: dict[str, Any]) -> dict[str, Any]:
                 if median_seconds > 0
                 else None
             ),
-                "median_scope_files_per_second": (
-                    round(statistics.median(scope_file_rates), 3)
-                    if all(isinstance(value, (int, float)) for value in scope_file_rates)
-                    else None
-                ),
-                "median_scope_mebibytes_per_second": (
-                    round(statistics.median(scope_mib_rates), 6)
-                    if all(isinstance(value, (int, float)) for value in scope_mib_rates)
-                    else None
-                ),
+            "median_scope_files_per_second": (
+                round(statistics.median(scope_file_rates), 3)
+                if all(isinstance(value, (int, float)) for value in scope_file_rates)
+                else None
+            ),
+            "median_scope_mebibytes_per_second": (
+                round(statistics.median(scope_mib_rates), 6)
+                if all(isinstance(value, (int, float)) for value in scope_mib_rates)
+                else None
+            ),
         },
         "controlled_coverage": {
             "case_count": coverage["case_count"],
@@ -409,9 +405,11 @@ def _validate_project_corpus(manifest: dict[str, Any]) -> None:
     if manifest.get("schema_version") != "fuse_project_benchmark_corpus_v1":
         return
     try:
-        from jsonschema import Draft202012Validator, FormatChecker  # type: ignore[import-untyped]
+        from jsonschema import Draft202012Validator, FormatChecker
     except ImportError as error:
-        raise ProjectBenchmarkError("jsonschema is required to validate the project corpus") from error
+        raise ProjectBenchmarkError(
+            "jsonschema is required to validate the project corpus"
+        ) from error
     schema = _load_json(CORPUS_SCHEMA_PATH, "project benchmark corpus schema")
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(manifest)
 
@@ -532,8 +530,7 @@ def _controlled_coverage() -> dict[str, Any]:
         "passed_cases": outcomes.get("pass", 0),
         "failed_cases": outcomes.get("fail", 0),
         "outcome_counts": [
-            {"outcome": outcome, "case_count": outcomes[outcome]}
-            for outcome in sorted(outcomes)
+            {"outcome": outcome, "case_count": outcomes[outcome]} for outcome in sorted(outcomes)
         ],
         "expected_signal_matches": matches,
         "expected_signal_match_eligible": len(eligible),
@@ -875,9 +872,7 @@ def _rtl_benchmark(source_sha: str | None) -> dict[str, Any]:
             "license_path": case["license_path"],
         }
         group_id = (
-            "opentitan_bounded"
-            if case["id"] == "opentitan-alert-handler"
-            else "small_real_rtl"
+            "opentitan_bounded" if case["id"] == "opentitan-alert-handler" else "small_real_rtl"
         )
         groups[group_id].append({"source": source, "path": path})
 
@@ -942,10 +937,7 @@ def _rtl_benchmark(source_sha: str | None) -> dict[str, Any]:
         + real_result["omitted_files"]
         + opentitan_result["omitted_files"]
     )
-    summary = {
-        parser: _rtl_summary(rows, parser, omitted_files)
-        for parser in ("native", "antlr")
-    }
+    summary = {parser: _rtl_summary(rows, parser, omitted_files) for parser in ("native", "antlr")}
     corpus_payload = {
         "schema_version": source_manifest["schema_version"],
         "external_corpus_sha256": _sha256_text_file(RTL_SOURCE_MANIFEST),
@@ -1205,8 +1197,7 @@ def _package_benchmark(
             )
         contents = _distribution_contents(artifact_file, sdist_file)
         version_match = (
-            contents["wheel_version"] == fuse_version
-            and contents["sdist_version"] == fuse_version
+            contents["wheel_version"] == fuse_version and contents["sdist_version"] == fuse_version
         )
         install = _installed_smoke(artifact_file)
         host_platform = {"darwin": "macos"}.get(
@@ -1234,7 +1225,9 @@ def _package_benchmark(
             "install_matrix": {
                 host_platform: {
                     "tests": "NOT_RUN",
-                    "wheel_install": install.get("wheel_install", install.get("status", "NOT_TESTED")),
+                    "wheel_install": install.get(
+                        "wheel_install", install.get("status", "NOT_TESTED")
+                    ),
                     "core_scan": install.get("core_scan", "NOT_TESTED"),
                     "doctor": install.get("doctor", "NOT_TESTED"),
                     "pip_check": install.get("pip_check", "NOT_TESTED"),
@@ -1318,7 +1311,9 @@ def _package_benchmark(
                 "version": contents["sdist_version"],
             },
             "install_matrix": {
-                {"darwin": "macos"}.get(platform.system().casefold(), platform.system().casefold()): {
+                {"darwin": "macos"}.get(
+                    platform.system().casefold(), platform.system().casefold()
+                ): {
                     "tests": "NOT_RUN",
                     "wheel_install": install.get("status", "NOT_TESTED"),
                     "core_scan": install.get("core_scan", "NOT_TESTED"),
@@ -1375,8 +1370,16 @@ def _baseline_artifact_provenance(
         )
         installed = json.loads(completed.stdout)
         direct_url = json.loads(installed["direct_url"])
-    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, KeyError, json.JSONDecodeError) as error:
-        raise ProjectBenchmarkError("baseline installed wheel provenance could not be verified") from error
+    except (
+        OSError,
+        subprocess.CalledProcessError,
+        subprocess.TimeoutExpired,
+        KeyError,
+        json.JSONDecodeError,
+    ) as error:
+        raise ProjectBenchmarkError(
+            "baseline installed wheel provenance could not be verified"
+        ) from error
     archive_info = direct_url.get("archive_info", {})
     hashes = archive_info.get("hashes", {})
     installed_sha256 = hashes.get("sha256") if isinstance(hashes, dict) else None
@@ -1434,9 +1437,15 @@ def _release_comparison(
             "limitations": ["No cross-release performance claim is available."],
         }
 
-    if candidate_engine["environment"]["python_version"] != baseline_engine["environment"]["python_version"]:
+    if (
+        candidate_engine["environment"]["python_version"]
+        != baseline_engine["environment"]["python_version"]
+    ):
         raise ProjectBenchmarkError("release comparison Python versions do not match exactly")
-    if candidate_engine["environment"]["operating_system"] != baseline_engine["environment"]["operating_system"]:
+    if (
+        candidate_engine["environment"]["operating_system"]
+        != baseline_engine["environment"]["operating_system"]
+    ):
         raise ProjectBenchmarkError("release comparison operating systems do not match")
     baseline_by_key = {
         (item["repository_id"], item["scan_id"]): item for item in baseline_engine["scopes"]
@@ -1463,7 +1472,9 @@ def _release_comparison(
         candidate_seconds = candidate["wall_time_seconds"]["median"]
         baseline_seconds = baseline["wall_time_seconds"]["median"]
         comparable = input_parity
-        ratio = baseline_seconds / candidate_seconds if comparable and candidate_seconds > 0 else None
+        ratio = (
+            baseline_seconds / candidate_seconds if comparable and candidate_seconds > 0 else None
+        )
         comparisons.append(
             {
                 "repository_id": key[0],
@@ -1570,7 +1581,9 @@ def _installed_cli_script() -> Path | None:
     return next((path for path in candidates if path.is_file()), None)
 
 
-def _measure_cli_startup(script: Path, arguments: tuple[str, ...], fuse_version: str) -> dict[str, Any]:
+def _measure_cli_startup(
+    script: Path, arguments: tuple[str, ...], fuse_version: str
+) -> dict[str, Any]:
     command = [str(script), *arguments]
     warmups = 1
     repetitions = 5
@@ -1684,7 +1697,7 @@ def _platform_results(
                 rows[name][field], local_row.get(field, "NOT_TESTED")
             )
 
-    hosted = {
+    hosted: dict[str, Any] = {
         "schema_version": "fuse_project_benchmark_platform_evidence_v1",
         "source_commit": None,
         "source_tree_oid": None,
@@ -1708,13 +1721,19 @@ def _platform_results(
     if not isinstance(source_tree_oid, str) or not re.fullmatch(r"[0-9a-f]{40}", source_tree_oid):
         raise ProjectBenchmarkError("hosted platform evidence has no source tree ID")
     if measured_source_tree_oid is None or source_tree_oid != measured_source_tree_oid:
-        raise ProjectBenchmarkError("hosted platform evidence does not match the measured FUSE source tree")
+        raise ProjectBenchmarkError(
+            "hosted platform evidence does not match the measured FUSE source tree"
+        )
     try:
         commit_tree_oid = _git_output("rev-parse", f"{source_commit}:src")
     except (OSError, subprocess.CalledProcessError) as error:
-        raise ProjectBenchmarkError("hosted platform source commit is unavailable locally") from error
+        raise ProjectBenchmarkError(
+            "hosted platform source commit is unavailable locally"
+        ) from error
     if commit_tree_oid != source_tree_oid:
-        raise ProjectBenchmarkError("hosted platform source commit has a different FUSE source tree")
+        raise ProjectBenchmarkError(
+            "hosted platform source commit has a different FUSE source tree"
+        )
     run_match = re.fullmatch(
         r"https://github\.com/VIGIL-IoT/VIGIL-FUSE/actions/runs/(\d+)",
         run_url if isinstance(run_url, str) else "",
@@ -1736,52 +1755,75 @@ def _platform_results(
     for item in checks:
         if not isinstance(item, dict):
             raise ProjectBenchmarkError("hosted platform evidence contains an invalid check")
-        name = item.get("platform")
+        check_platform = item.get("platform")
         version = item.get("python_version")
         kind = item.get("kind")
         status = item.get("status")
         job_name = item.get("job_name")
-        url = item.get("url")
-        if name not in platforms or version not in {"3.11", "3.12", "3.13", "3.14"}:
-            raise ProjectBenchmarkError("hosted platform evidence has an unsupported OS or Python version")
+        check_url = item.get("url")
+        if (
+            not isinstance(check_platform, str)
+            or check_platform not in platforms
+            or not isinstance(version, str)
+            or version not in {"3.11", "3.12", "3.13", "3.14"}
+        ):
+            raise ProjectBenchmarkError(
+                "hosted platform evidence has an unsupported OS or Python version"
+            )
         if kind not in {"tests", "wheel_smoke"} or status not in {"PASS", "FAIL"}:
             raise ProjectBenchmarkError("hosted platform evidence check kind or status is invalid")
-        if not isinstance(job_name, str) or os_names[name] not in job_name or f"Python {version}" not in job_name:
-            raise ProjectBenchmarkError("hosted platform evidence job name does not match its matrix row")
+        if (
+            not isinstance(job_name, str)
+            or os_names[check_platform] not in job_name
+            or f"Python {version}" not in job_name
+        ):
+            raise ProjectBenchmarkError(
+                "hosted platform evidence job name does not match its matrix row"
+            )
         expected_prefix = "Tests on " if kind == "tests" else "Wheel install on "
         if not job_name.startswith(expected_prefix):
-            raise ProjectBenchmarkError("hosted platform evidence job name does not match its check kind")
+            raise ProjectBenchmarkError(
+                "hosted platform evidence job name does not match its check kind"
+            )
+        if not isinstance(check_url, str):
+            raise ProjectBenchmarkError("hosted platform check URL is invalid")
         job_match = re.fullmatch(
             r"https://github\.com/VIGIL-IoT/VIGIL-FUSE/actions/runs/(\d+)/job/\d+",
-            url if isinstance(url, str) else "",
+            check_url,
         )
         if job_match is None or job_match.group(1) != run_match.group(1):
-            raise ProjectBenchmarkError("hosted platform check URL is outside its recorded workflow run")
-        key = (name, version, kind)
+            raise ProjectBenchmarkError(
+                "hosted platform check URL is outside its recorded workflow run"
+            )
+        key = (check_platform, version, kind)
         if key in seen:
             raise ProjectBenchmarkError("hosted platform evidence repeats a matrix check")
         seen.add(key)
         normalized_checks.append(
             {
-                "platform": name,
+                "platform": check_platform,
                 "python_version": version,
                 "kind": kind,
                 "status": status,
                 "job_name": job_name,
-                "url": url,
+                "url": check_url,
             }
         )
         covered_fields = ("tests",) if kind == "tests" else fields
         for field in covered_fields:
-            rows[name][field] = _combine_check_status(rows[name][field], status)
+            rows[check_platform][field] = _combine_check_status(rows[check_platform][field], status)
 
-    normalized_checks.sort(key=lambda item: (item["platform"], item["python_version"], item["kind"]))
+    normalized_checks.sort(
+        key=lambda item: (item["platform"], item["python_version"], item["kind"])
+    )
     hosted.update(
         {
             "source_commit": source_commit,
             "source_tree_oid": source_tree_oid,
             "workflow_run_url": run_url,
-            "checked_at_utc": checked_datetime.astimezone(timezone.utc).isoformat(timespec="seconds"),
+            "checked_at_utc": checked_datetime.astimezone(timezone.utc).isoformat(
+                timespec="seconds"
+            ),
             "checks": normalized_checks,
         }
     )
@@ -1994,9 +2036,7 @@ def run_project_benchmark(
                 "distribution_mode": distribution_mode,
             },
             "corpus": {
-                "schema_version": manifest.get(
-                    "schema_version", "pinned_repository_manifest_v1"
-                ),
+                "schema_version": manifest.get("schema_version", "pinned_repository_manifest_v1"),
                 "version": f"{manifest_path.name}@{engine['cohort']['manifest_sha256']}",
                 "corpus_version": manifest.get("version"),
                 "sha256": engine["cohort"]["manifest_sha256"],

@@ -9,11 +9,15 @@ import subprocess
 import tarfile
 import zipfile
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 from jsonschema import Draft202012Validator
 
-from scripts.archive_project_benchmark import archive_project_benchmark, validate_project_benchmark_index
+from scripts.archive_project_benchmark import (
+    archive_project_benchmark,
+    validate_project_benchmark_index,
+)
 from scripts.run_project_benchmark import (
     ROOT,
     _active_validation_policy,
@@ -205,7 +209,11 @@ def _fixture_report() -> dict[str, object]:
                     "source_sha256": "6" * 64,
                     "selected_files": 2,
                     "omitted_files": 0,
-                    "limits": {"max_file_bytes": 2 * 1024 * 1024, "max_files": 200, "timeout_seconds": 8.0},
+                    "limits": {
+                        "max_file_bytes": 2 * 1024 * 1024,
+                        "max_files": 200,
+                        "timeout_seconds": 8.0,
+                    },
                     "summary": {"native": _rtl_summary(2.0), "antlr": _rtl_summary(3.0)},
                     "sources": [],
                 },
@@ -217,7 +225,11 @@ def _fixture_report() -> dict[str, object]:
                     "source_sha256": "7" * 64,
                     "selected_files": 1,
                     "omitted_files": 0,
-                    "limits": {"max_file_bytes": 2 * 1024 * 1024, "max_files": 200, "timeout_seconds": 8.0},
+                    "limits": {
+                        "max_file_bytes": 2 * 1024 * 1024,
+                        "max_files": 200,
+                        "timeout_seconds": 8.0,
+                    },
                     "summary": {"native": _rtl_summary(1.0), "antlr": _rtl_summary(2.0)},
                     "sources": [],
                 },
@@ -229,7 +241,11 @@ def _fixture_report() -> dict[str, object]:
                     "source_sha256": "9" * 64,
                     "selected_files": 1,
                     "omitted_files": 0,
-                    "limits": {"max_file_bytes": 2 * 1024 * 1024, "max_files": 200, "timeout_seconds": 8.0},
+                    "limits": {
+                        "max_file_bytes": 2 * 1024 * 1024,
+                        "max_files": 200,
+                        "timeout_seconds": 8.0,
+                    },
                     "summary": {"native": _rtl_summary(1.0), "antlr": _rtl_summary(2.0)},
                     "sources": [
                         {
@@ -414,13 +430,14 @@ def test_committed_project_benchmark_and_r_outputs_match_canonical_sources() -> 
         for case in source["cases"]
     ]
     assert report["controlled_coverage"]["outcome_counts"] == [
-        {"outcome": outcome, "case_count": sum(case.get("outcome") == outcome for case in source["cases"])}
+        {
+            "outcome": outcome,
+            "case_count": sum(case.get("outcome") == outcome for case in source["cases"]),
+        }
         for outcome in sorted({case.get("outcome") for case in source["cases"]})
     ]
     current_capabilities = _capability_coverage()
-    assert report["capability_coverage"]["source_sha256"] == current_capabilities[
-        "source_sha256"
-    ]
+    assert report["capability_coverage"]["source_sha256"] == current_capabilities["source_sha256"]
     assert report["capability_coverage"]["capabilities"] == current_capabilities["capabilities"]
     assert report["capability_coverage"]["source_artifact"] in {
         "src/vigil_fuse/support-matrix.json",
@@ -487,16 +504,20 @@ def test_committed_project_benchmark_and_r_outputs_match_canonical_sources() -> 
             for cohort in rtl_report["corpora"]
         ],
     }
-    assert hashlib.sha256(_canonical_json(rtl_corpus_payload).encode("utf-8")).hexdigest() == rtl_report[
-        "corpus_sha256"
-    ]
+    assert (
+        hashlib.sha256(_canonical_json(rtl_corpus_payload).encode("utf-8")).hexdigest()
+        == rtl_report["corpus_sha256"]
+    )
     markdown = (ROOT / "reports" / "project-benchmark" / "current.md").read_text(encoding="utf-8")
     assert markdown.endswith("\n") and not markdown.endswith("\n\n")
     markdown_lines = markdown.splitlines()
     platform_header = "| Platform | Tests | Wheel install | Core scan | Doctor | pip check |"
     assert platform_header in markdown_lines
     platform_header_index = markdown_lines.index(platform_header)
-    assert all(line.count("|") == 7 for line in markdown_lines[platform_header_index + 2:platform_header_index + 5])
+    assert all(
+        line.count("|") == 7
+        for line in markdown_lines[platform_header_index + 2 : platform_header_index + 5]
+    )
     for scope in report["engine"]["scopes"]:
         assert f"| {scope['repository_id']} |" in markdown
     assert report["controlled_coverage"]["interpretation"] in markdown
@@ -504,33 +525,42 @@ def test_committed_project_benchmark_and_r_outputs_match_canonical_sources() -> 
     assert "![Platform and Python checks](charts/platform-matrix.svg)" in markdown
 
 
-def test_project_benchmark_archive_is_versioned_and_marks_old_schema_incompatible(tmp_path: Path) -> None:
+def test_project_benchmark_archive_is_versioned_and_marks_old_schema_incompatible(
+    tmp_path: Path,
+) -> None:
     output_dir = tmp_path / "reports" / "project-benchmark"
     output_dir.mkdir(parents=True)
     (output_dir / "charts").mkdir()
     report = _fixture_report()
     (output_dir / "current.json").write_text(json.dumps(report), encoding="utf-8")
     (output_dir / "analysis-summary.json").write_text(
-        json.dumps({
-            "analysis": report["analysis_summary"],
-            "r": {"version": "R fixture", "packages": {"jsonlite": "2.0.0"}},
-        }),
+        json.dumps(
+            {
+                "analysis": report["analysis_summary"],
+                "r": {"version": "R fixture", "packages": {"jsonlite": "2.0.0"}},
+            }
+        ),
         encoding="utf-8",
     )
     (output_dir / "current.md").write_text("# Fixture benchmark\n", encoding="utf-8")
     (output_dir / "charts" / "scan-throughput.svg").write_text("<svg/>", encoding="utf-8")
     legacy = output_dir / "snapshots" / "legacy-v1"
     (legacy / "charts").mkdir(parents=True)
-    (legacy / "current.json").write_text(json.dumps({
-        "schema_version": "fuse_project_benchmark_v1",
-        "benchmark": {
-            "fuse_version": "0.6.0",
-            "fuse_sha": "3" * 40,
-            "method_version": "1.0.0",
-            "generated_at_utc": "2026-01-01T00:00:00Z",
-            "corpus": {"sha256": "4" * 64},
-        },
-    }), encoding="utf-8")
+    (legacy / "current.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "fuse_project_benchmark_v1",
+                "benchmark": {
+                    "fuse_version": "0.6.0",
+                    "fuse_sha": "3" * 40,
+                    "method_version": "1.0.0",
+                    "generated_at_utc": "2026-01-01T00:00:00Z",
+                    "corpus": {"sha256": "4" * 64},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
     (legacy / "analysis-summary.json").write_text("{}\n", encoding="utf-8")
     (legacy / "current.md").write_text("# Legacy\n", encoding="utf-8")
     (legacy / "charts" / "legacy.svg").write_text("<svg/>", encoding="utf-8")
@@ -709,7 +739,9 @@ def test_hosted_platform_evidence_is_source_bound_and_versioned(tmp_path: Path) 
         encoding="utf-8",
     )
 
-    matrix, evidence = _platform_results({}, evidence_path, measured_source_tree_oid=source_tree_oid)
+    matrix, evidence = _platform_results(
+        {}, evidence_path, measured_source_tree_oid=source_tree_oid
+    )
 
     assert matrix["windows"]["tests"] == "PASS"
     assert matrix["windows"]["wheel_install"] == "NOT_TESTED"
@@ -808,8 +840,18 @@ def test_fuse_and_harness_revisions_are_recorded_separately() -> None:
 def test_package_build_timeout_is_recorded_without_discarding_artifact(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    def timeout_build(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
-        raise subprocess.TimeoutExpired("python -m build", timeout=900)
+    original_run = subprocess.run
+
+    def timeout_build(*args: Any, **kwargs: Any) -> subprocess.CompletedProcess[Any]:
+        command = args[0] if args else kwargs.get("args")
+        if (
+            isinstance(command, (list, tuple))
+            and len(command) >= 3
+            and command[1] == "-m"
+            and command[2] == "build"
+        ):
+            raise subprocess.TimeoutExpired("python -m build", timeout=900)
+        return original_run(*args, **kwargs)
 
     monkeypatch.setattr("scripts.run_project_benchmark.subprocess.run", timeout_build)
     result = _package_benchmark("0.7.0rc1")
@@ -941,7 +983,10 @@ def test_r_markdown_sanitizes_untrusted_metadata_and_rejects_unsafe_links(
     assert "![x]" not in markdown
     assert "](https://attacker.invalid/" not in markdown
     assert "Evidence path unavailable" in markdown
-    assert all("<script>" not in path.read_text(encoding="utf-8") for path in (output_dir / "charts").glob("*.svg"))
+    assert all(
+        "<script>" not in path.read_text(encoding="utf-8")
+        for path in (output_dir / "charts").glob("*.svg")
+    )
 
 
 def test_release_artifact_provenance_matches_installed_wheel_bytes(

@@ -115,9 +115,7 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
 
     project_report_root = ROOT / "reports" / "project-benchmark"
     project_dist_root = DIST / "data" / "project-benchmark"
-    snapshot_index = json.loads(
-        (project_report_root / "index.json").read_text(encoding="utf-8")
-    )
+    snapshot_index = json.loads((project_report_root / "index.json").read_text(encoding="utf-8"))
     for snapshot in snapshot_index["snapshots"]:
         for field in ("benchmark_path", "analysis_path", "markdown_path"):
             artifact_path = Path(*snapshot[field].split("/"))

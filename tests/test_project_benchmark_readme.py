@@ -9,7 +9,10 @@ from scripts.render_project_benchmark_readme import render_summary, update_readm
 
 def fixture() -> tuple[dict[str, object], dict[str, object]]:
     analysis = {
-        "engine": {"median_scope_files_per_second": 12.5, "median_scope_mebibytes_per_second": 1.25},
+        "engine": {
+            "median_scope_files_per_second": 12.5,
+            "median_scope_mebibytes_per_second": 1.25,
+        },
         "release_comparison": {
             "aggregate": {
                 "baseline_summed_median_seconds": 8.0,
@@ -54,10 +57,19 @@ def fixture() -> tuple[dict[str, object], dict[str, object]]:
         },
         "rtl": {"selected_files": 23},
         "formal": {"status": "MEASURED", "model_incomplete_fixture": "NOT_REPRESENTED"},
-        "active_validation": {"policy_cases_passed": 5, "policy_case_count": 5, "live_target_runs": 0},
+        "active_validation": {
+            "policy_cases_passed": 5,
+            "policy_case_count": 5,
+            "live_target_runs": 0,
+        },
         "packaging": {"wheel": {"size_bytes": 1000}, "sdist": {"size_bytes": 2000}},
         "cross_platform": {
-            platform: {"tests": "PASS", "wheel_install": "PASS", "core_scan": "PASS", "doctor": "PASS"}
+            platform: {
+                "tests": "PASS",
+                "wheel_install": "PASS",
+                "core_scan": "PASS",
+                "doctor": "PASS",
+            }
             for platform in ("windows", "linux", "macos")
         },
         "release_comparison": {"status": "MEASURED", "comparable_scope_count": 1},
