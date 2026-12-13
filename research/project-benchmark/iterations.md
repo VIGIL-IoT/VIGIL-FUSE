@@ -130,5 +130,18 @@ coverage artifact remain unchanged. This task has no approved composite score.
 - Score: not applicable. No composite score is defined.
 - Regressions introduced: the first hosted CI runs failed with three grouped causes: line-ending-sensitive source hash assertions across Linux/macOS test and wheel jobs; missing locked R packages on Windows test and wheel jobs; and one Ruff format failure. The dedicated R workflow passed.
 - Regressions fixed: text provenance hashes are line-ending invariant; the optional R fixture test distinguishes missing packages from an R parity failure; the test file is formatted. No benchmark case, fixture, threshold, grader, or expected security result changed.
-- Remaining failure categories: hosted CI needs a clean rerun on the fix commit. The original full benchmark remains unchanged; formal and compatible-release comparisons are still unmeasured, and Linux/macOS cohort performance remains untested.
+- Remaining failure categories: the frozen `sql_injection_c_known_gap` case remains `PARTIAL`/`UNSUPPORTED`, as declared by its source artifact; formal and compatible-release comparisons remain unmeasured, and Linux/macOS cohort performance remains untested. GUI visual inspection remains unavailable in this environment.
 - Next hypothesis: commit the portability fix, let the PR workflows rerun, and inspect every remaining hosted failure before keeping further changes.
+
+## Iteration 10: hosted CI closure and frozen known-gap review
+
+- Change made: no implementation change. Recorded the completed hosted run and clarified the PR validation summary after inspecting every visible check on `d6fbaaf`.
+- Root cause addressed: the three portability/CI issues from iteration 9 were fixed in `d6fbaaf`; all 39 visible PR checks now report success, with no pending or failed checks.
+- Targeted test result: the post-fix local focused checks passed (project/site Python 12/12, Node dashboard 11/11, R parity across five charts, Ruff, Mypy, and site build); the full local suite passed 1,783, skipped 22, failed 0, with 334 subtests.
+- Full benchmark result: unchanged from iteration 7. The four pinned repositories and scopes retain their original measurements, determinism results, and partial statuses.
+- Pass/total: 39/39 visible hosted checks; full local pytest 1,783 passed, 22 skipped, 0 failed. The controlled fixture remains 58/59 eligible expected-signal matches, not a score.
+- Score: not applicable. No composite score is defined.
+- Regressions introduced: none observed after the portability fix.
+- Regressions fixed: line-ending-sensitive text hashes, the generic Windows R-package assumption, and the Ruff formatting issue. Frozen fixtures, expected values, thresholds, and benchmark criteria remain unchanged.
+- Remaining failure categories: `sql_injection_c_known_gap` is retained as the source artifact declares it: `PARTIAL` with observed signal `UNSUPPORTED`. Formal and compatible-release comparisons remain unmeasured; Linux/macOS cohort performance remains untested; GUI visual review remains unavailable.
+- Next hypothesis: no further implementation change is justified by the declared known-gap fixture. Keep draft PR #83 open for review and resume the separate RC2 lane only when its owner releases that worktree.
