@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import random
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -31,12 +32,22 @@ endmodule
 """
 
 
-def _parse(source: str, *, path: str = "rtl/access_ctrl.sv") -> ParseResult[RTLFileIR]:
-    return adapter.parse_systemverilog(source, path, deadline=adapter.time.monotonic() + 10)
+def _parse(
+    source: str,
+    *,
+    path: str = "rtl/access_ctrl.sv",
+    per_file_timeout_seconds: float | None = None,
+) -> ParseResult[RTLFileIR]:
+    return adapter.parse_systemverilog(
+        source,
+        path,
+        deadline=adapter.time.monotonic() + 30,
+        per_file_timeout_seconds=per_file_timeout_seconds,
+    )
 
 
 def test_acceptance_module_has_unit_spans_tokens_and_locations() -> None:
-    result = _parse(ACCEPTANCE_MODULE)
+    result = _parse(ACCEPTANCE_MODULE, per_file_timeout_seconds=30)
 
     assert result.status == "full"
     assert result.value is not None
@@ -47,6 +58,56 @@ def test_acceptance_module_has_unit_spans_tokens_and_locations() -> None:
     assert unit.location.line == 1
     assert {token.text for token in unit.header} >= {"input", "output", "clk", "auth_ok"}
     assert {token.text for token in unit.body} >= {"assign", "always_ff", "if", "state"}
+
+
+def test_generated_parser_initialization_does_not_consume_per_file_budget(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clock = [0.0]
+    load_runtime = adapter._load_runtime
+
+    def slow_runtime_initialization() -> tuple[object, ...]:
+        clock[0] = 10.0
+        return load_runtime()
+
+    monkeypatch.setattr(adapter, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(adapter, "_load_runtime", slow_runtime_initialization)
+
+    result = adapter.parse_systemverilog(
+        "module cold_start; endmodule\n",
+        "rtl/cold_start.sv",
+        deadline=100.0,
+        per_file_timeout_seconds=5.0,
+    )
+
+    assert result.status == "full"
+    assert result.value is not None
+    assert len(result.value.units) == 1
+
+
+def test_scan_deadline_expired_during_runtime_initialization_returns_partial(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clock = [0.0]
+    load_runtime = adapter._load_runtime
+
+    def late_runtime_initialization() -> tuple[object, ...]:
+        clock[0] = 101.0
+        return load_runtime()
+
+    monkeypatch.setattr(adapter, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(adapter, "_load_runtime", late_runtime_initialization)
+
+    result = adapter.parse_systemverilog(
+        "module late_start; endmodule\n",
+        "rtl/late_start.sv",
+        deadline=100.0,
+        per_file_timeout_seconds=30.0,
+    )
+
+    assert result.status == "partial"
+    assert result.value is None
+    assert result.diagnostics[0].reason == "resource-limit"
 
 
 def test_based_integer_literal_is_a_single_numeric_token() -> None:
