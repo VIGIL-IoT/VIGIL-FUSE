@@ -1,0 +1,5 @@
+{
+  "target": "esp32",
+  "project_name": "synthetic-lock-fixture",
+  "project_version": "1.0.0"
+}

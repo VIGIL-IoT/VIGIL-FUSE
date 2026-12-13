@@ -1,0 +1,22 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "subject": [
+    {
+      "name": "build/synthetic-firmware.bin",
+      "digest": {
+        "sha256": "9a8bb80e2a6d1d729890fd537c802881a3786a77afdc2c32bebf4f82deabc0ad"
+      }
+    }
+  ],
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://example.invalid/synthetic-build"
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://example.invalid/synthetic-builder"
+      }
+    }
+  }
+}

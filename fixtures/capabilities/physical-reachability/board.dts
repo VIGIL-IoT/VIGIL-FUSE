@@ -1,0 +1,2 @@
+/dts-v1/;
+/ { #address-cells = <1>; #size-cells = <1>; soc { #address-cells = <1>; #size-cells = <1>; uart2: serial@40004400 { compatible = "vendor,uart"; reg = <0x40004400 0x400>; status = "okay"; }; }; };

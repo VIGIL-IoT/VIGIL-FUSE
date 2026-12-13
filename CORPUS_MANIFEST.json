@@ -1,0 +1,4129 @@
+{
+  "schema_version": "1.0",
+  "corpus_version": "1.0.0",
+  "origin": {
+    "fuse_version": "0.7.0rc2",
+    "main_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "native_rule_count": 14,
+    "capability_count": 56,
+    "support_matrix_sha256": "47bddd6bafa4007e79d36a8e71d0ff626acdf09bfbaf003716bd28c0bbc435f3",
+    "external_analyzers": [
+      "binwalk",
+      "gitleaks",
+      "osv-scanner",
+      "semgrep",
+      "syft",
+      "trivy"
+    ],
+    "producer_capabilities": [
+      "binary.callgraph",
+      "binary.metadata",
+      "container.image",
+      "dependency.advisory",
+      "dependency.inventory",
+      "firmware.deep",
+      "firmware.rootfs",
+      "firmware.signature",
+      "iac.configuration",
+      "secret.current-tree",
+      "secret.git-history",
+      "source.pattern",
+      "source.semantic-flow",
+      "tls.endpoint-validation"
+    ]
+  },
+  "native_rules": [
+    {
+      "rule_id": "FUSE001",
+      "rule_version": "1.9.0",
+      "category": "secrets",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE001-positive",
+      "negative_case": "FUSE001-negative",
+      "reviewed_against_rule_version": "1.9.0"
+    },
+    {
+      "rule_id": "FUSE002",
+      "rule_version": "1.1.0",
+      "category": "secrets",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE002-positive",
+      "negative_case": "FUSE002-negative",
+      "reviewed_against_rule_version": "1.1.0"
+    },
+    {
+      "rule_id": "FUSE003",
+      "rule_version": "1.4.0",
+      "category": "transport-security",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE003-positive",
+      "negative_case": "FUSE003-negative",
+      "reviewed_against_rule_version": "1.4.0"
+    },
+    {
+      "rule_id": "FUSE004",
+      "rule_version": "1.2.0",
+      "category": "transport-security",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE004-positive",
+      "negative_case": "FUSE004-negative",
+      "reviewed_against_rule_version": "1.2.0"
+    },
+    {
+      "rule_id": "FUSE005",
+      "rule_version": "1.1.0",
+      "category": "transport-security",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE005-positive",
+      "negative_case": "FUSE005-negative",
+      "reviewed_against_rule_version": "1.1.0"
+    },
+    {
+      "rule_id": "FUSE006",
+      "rule_version": "1.2.0",
+      "category": "boot-integrity",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE006-positive",
+      "negative_case": "FUSE006-negative",
+      "reviewed_against_rule_version": "1.2.0"
+    },
+    {
+      "rule_id": "FUSE007",
+      "rule_version": "1.2.0",
+      "category": "boot-integrity",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE007-positive",
+      "negative_case": "FUSE007-negative",
+      "reviewed_against_rule_version": "1.2.0"
+    },
+    {
+      "rule_id": "FUSE-SW001",
+      "rule_version": "1.0.0",
+      "category": "software-process-execution",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-SW001-positive",
+      "negative_case": "FUSE-SW001-negative",
+      "reviewed_against_rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW002",
+      "rule_version": "1.0.0",
+      "category": "container-configuration",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-SW002-positive",
+      "negative_case": "FUSE-SW002-negative",
+      "reviewed_against_rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW003",
+      "rule_version": "1.1.0",
+      "category": "software-deserialization",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-SW003-positive",
+      "negative_case": "FUSE-SW003-negative",
+      "reviewed_against_rule_version": "1.1.0"
+    },
+    {
+      "rule_id": "FUSE-SW004",
+      "rule_version": "1.0.0",
+      "category": "software-dynamic-evaluation",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-SW004-positive",
+      "negative_case": "FUSE-SW004-negative",
+      "reviewed_against_rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-SW005",
+      "rule_version": "1.0.0",
+      "category": "sql-injection-candidate",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-SW005-positive",
+      "negative_case": "FUSE-SW005-negative",
+      "reviewed_against_rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-MAT-001",
+      "rule_version": "1.0.0",
+      "category": "software-process-execution",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-MAT-001-positive",
+      "negative_case": "FUSE-MAT-001-negative",
+      "reviewed_against_rule_version": "1.0.0"
+    },
+    {
+      "rule_id": "FUSE-MAT-002",
+      "rule_version": "1.0.0",
+      "category": "software-dynamic-evaluation",
+      "scanner": "fuse-native",
+      "positive_case": "FUSE-MAT-002-positive",
+      "negative_case": "FUSE-MAT-002-negative",
+      "reviewed_against_rule_version": "1.0.0"
+    }
+  ],
+  "capabilities": [
+    {
+      "capability_id": "crypto.exposure",
+      "classification": "ACTIVE_VALIDATOR",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE",
+        "ACTIVE_VALIDATION"
+      ],
+      "disposition": "NOT_RUN_ACTIVE",
+      "reason": "The passive corpus starts no service and has no authorized live target; active validation stays separate.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "source.clang-semantic",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "EXPERIMENTAL_NO_CORPUS_YET",
+      "reason": "This capability is inventoried, but this corpus version has no capability-specific end-to-end expected-result case.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "source.generic",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Reviewed synthetic CLI cases exercise the declared scope. Results remain limited to the fixtures and stated analysis boundaries.",
+      "case_ids": [
+        "FUSE-MAT-001-negative",
+        "FUSE-MAT-001-positive",
+        "FUSE-MAT-002-negative",
+        "FUSE-MAT-002-positive",
+        "FUSE-SW001-negative",
+        "FUSE-SW001-positive",
+        "FUSE-SW002-negative",
+        "FUSE-SW002-positive",
+        "FUSE-SW003-negative",
+        "FUSE-SW003-positive",
+        "FUSE-SW004-negative",
+        "FUSE-SW004-positive",
+        "FUSE-SW005-negative",
+        "FUSE-SW005-positive",
+        "FUSE001-negative",
+        "FUSE001-positive",
+        "FUSE002-negative",
+        "FUSE002-positive",
+        "FUSE003-negative",
+        "FUSE003-positive",
+        "FUSE004-negative",
+        "FUSE004-positive",
+        "FUSE005-negative",
+        "FUSE005-positive",
+        "FUSE006-negative",
+        "FUSE006-positive",
+        "FUSE007-negative",
+        "FUSE007-positive",
+        "compilation-database-index",
+        "firmware-candidate-inventory",
+        "github-actions-negative",
+        "github-actions-positive",
+        "hardware-exposure",
+        "hardware-safe-control",
+        "platformio-context",
+        "product-vex-import"
+      ]
+    },
+    {
+      "capability_id": "source.matlab",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Reviewed synthetic CLI cases exercise the declared scope. Results remain limited to the fixtures and stated analysis boundaries.",
+      "case_ids": [
+        "FUSE-MAT-001-negative",
+        "FUSE-MAT-001-positive",
+        "FUSE-MAT-002-negative",
+        "FUSE-MAT-002-positive"
+      ]
+    },
+    {
+      "capability_id": "source.esp-idf",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Reviewed synthetic CLI cases exercise the declared scope. Results remain limited to the fixtures and stated analysis boundaries.",
+      "case_ids": [
+        "FUSE006-negative",
+        "FUSE006-positive",
+        "FUSE007-negative",
+        "FUSE007-positive",
+        "esp-idf-build-negative",
+        "esp-idf-build-positive",
+        "esp-idf-lock-context"
+      ]
+    },
+    {
+      "capability_id": "source.zephyr",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "zephyr-hardenconfig-negative",
+        "zephyr-hardenconfig-positive",
+        "zephyr-source-negative",
+        "zephyr-source-positive"
+      ]
+    },
+    {
+      "capability_id": "build-context.esp-idf",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "esp-idf-build-negative",
+        "esp-idf-build-positive"
+      ]
+    },
+    {
+      "capability_id": "build-context.zephyr",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "zephyr-hardenconfig-negative",
+        "zephyr-hardenconfig-positive"
+      ]
+    },
+    {
+      "capability_id": "build-context.platformio",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "platformio-context"
+      ]
+    },
+    {
+      "capability_id": "inventory.firmware-candidates",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "detected",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "firmware-candidate-inventory"
+      ]
+    },
+    {
+      "capability_id": "ci.github-actions-static",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "github-actions-negative",
+        "github-actions-positive"
+      ]
+    },
+    {
+      "capability_id": "hardware.kicad-netlist-debug-candidates",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "hardware-exposure",
+        "hardware-safe-control"
+      ]
+    },
+    {
+      "capability_id": "hardware.bom-advisory-review",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "hardware-exposure",
+        "hardware-safe-control"
+      ]
+    },
+    {
+      "capability_id": "hardware.external-memory-bus-candidates",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "hardware-exposure",
+        "hardware-safe-control"
+      ]
+    },
+    {
+      "capability_id": "inventory.compilation-database",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "detected",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "compilation-database-index"
+      ]
+    },
+    {
+      "capability_id": "inventory.esp-idf-lock",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "esp-idf-lock-context"
+      ]
+    },
+    {
+      "capability_id": "source.embedded-linux",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "embedded-linux-source-negative",
+        "embedded-linux-source-positive"
+      ]
+    },
+    {
+      "capability_id": "source.rtl",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "rtl-antlr-negative",
+        "rtl-antlr-positive",
+        "rtl-native-negative",
+        "rtl-native-positive"
+      ]
+    },
+    {
+      "capability_id": "inventory.sbom-detected",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "detected",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "sbom-input-recognition"
+      ]
+    },
+    {
+      "capability_id": "inventory.sbom-advisories",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "EXPERIMENTAL_NO_CORPUS_YET",
+      "reason": "This capability is inventoried, but this corpus version has no capability-specific end-to-end expected-result case.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "firmware.signature-identification",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "firmware-provenance-subject-match"
+      ]
+    },
+    {
+      "capability_id": "firmware.compiled-binary-analysis",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "EXPERIMENTAL_NO_CORPUS_YET",
+      "reason": "This capability is inventoried, but this corpus version has no capability-specific end-to-end expected-result case.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "history.git-secrets",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "EXPERIMENTAL_NO_CORPUS_YET",
+      "reason": "This capability is inventoried, but this corpus version has no capability-specific end-to-end expected-result case.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "hardware.presence-inventory",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "detected",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "hardware-exposure",
+        "hardware-safe-control"
+      ]
+    },
+    {
+      "capability_id": "hardware.rtl-security-analysis",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "rtl-antlr-negative",
+        "rtl-antlr-positive",
+        "rtl-native-negative",
+        "rtl-native-positive"
+      ]
+    },
+    {
+      "capability_id": "formal.bounded-rtl-validation",
+      "classification": "FORMAL_VALIDATOR",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "SOLVER_FIXTURE_NOT_RUN",
+      "reason": "Solver-backed validation is separate from passive repository scanning and is not required by this corpus.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "formal.promela-synthetic-demo",
+      "classification": "FORMAL_VALIDATOR",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "SOLVER_FIXTURE_NOT_RUN",
+      "reason": "Solver-backed validation is separate from passive repository scanning and is not required by this corpus.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "hardware.hbom-import",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "hardware-exposure",
+        "hardware-safe-control"
+      ]
+    },
+    {
+      "capability_id": "product.vex-context",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "product-vex-import"
+      ]
+    },
+    {
+      "capability_id": "supply-chain.provenance-subject",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "firmware-provenance-subject-match"
+      ]
+    },
+    {
+      "capability_id": "cyber-physical.reachability",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "physical-reachability-candidate"
+      ]
+    },
+    {
+      "capability_id": "flight.cfe-bus",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "flight-software-bus"
+      ]
+    },
+    {
+      "capability_id": "flight.radiation-indicators",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "flight-seu-indicators"
+      ]
+    },
+    {
+      "capability_id": "hardware.digital-twin",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Passive synthetic CLI cases record the observed scope and limitation for this capability; they do not establish deployment or physical behavior.",
+      "case_ids": [
+        "digital-twin-svd-import"
+      ]
+    },
+    {
+      "capability_id": "policy.rego",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "EXPERIMENTAL_NO_CORPUS_YET",
+      "reason": "This capability is inventoried, but this corpus version has no capability-specific end-to-end expected-result case.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "runtime.lab-validation",
+      "classification": "REPORT_ONLY",
+      "support_label": "planned",
+      "execution_classes": [
+        "PLANNED"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "The current support matrix marks this capability planned and not implemented.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "project.identity",
+      "classification": "REPORT_ONLY",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "This capability reports or correlates evidence and is not an independent vulnerability detector.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "evidence.graph-v1",
+      "classification": "REPORT_ONLY",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "This capability reports or correlates evidence and is not an independent vulnerability detector.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "source.semantic-flow",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "dependency.function-reachability",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "binary.deep-intelligence",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "firmware.rootfs-intelligence",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "runtime.evidence",
+      "classification": "REPORT_ONLY",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "This capability reports or correlates evidence and is not an independent vulnerability detector.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "correlation.cross-layer",
+      "classification": "REPORT_ONLY",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "This capability reports or correlates evidence and is not an independent vulnerability detector.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "attack-paths.graph-query",
+      "classification": "REPORT_ONLY",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "This capability reports or correlates evidence and is not an independent vulnerability detector.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "benchmark.independent",
+      "classification": "REPORT_ONLY",
+      "support_label": "experimental",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "NOT_APPLICABLE",
+      "reason": "This capability reports or correlates evidence and is not an independent vulnerability detector.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "producer.federation",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.native",
+      "classification": "STRUCTURAL_ANALYZER",
+      "support_label": "basic",
+      "execution_classes": [
+        "NATIVE"
+      ],
+      "disposition": "CORPUS_CASES",
+      "reason": "Reviewed synthetic CLI cases exercise the declared scope. Results remain limited to the fixtures and stated analysis boundaries.",
+      "case_ids": [
+        "FUSE-SW001-negative",
+        "FUSE-SW001-positive",
+        "FUSE-SW002-negative",
+        "FUSE-SW002-positive",
+        "FUSE-SW003-negative",
+        "FUSE-SW003-positive",
+        "FUSE-SW004-negative",
+        "FUSE-SW004-positive",
+        "FUSE-SW005-negative",
+        "FUSE-SW005-positive",
+        "FUSE001-negative",
+        "FUSE001-positive",
+        "FUSE002-negative",
+        "FUSE002-positive",
+        "FUSE003-negative",
+        "FUSE003-positive",
+        "FUSE004-negative",
+        "FUSE004-positive",
+        "FUSE005-negative",
+        "FUSE005-positive",
+        "FUSE006-negative",
+        "FUSE006-positive",
+        "FUSE007-negative",
+        "FUSE007-positive"
+      ]
+    },
+    {
+      "capability_id": "software.semgrep",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.codeql",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.dependencies",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "partial",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.secrets",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "partial",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.iac",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.container",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "experimental",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "software.cicd",
+      "classification": "EXTERNAL_PRODUCER",
+      "support_label": "basic",
+      "execution_classes": [
+        "PASSIVE_EXTERNAL"
+      ],
+      "disposition": "OPTIONAL_EXTERNAL_NOT_RUN",
+      "reason": "This capability requires an explicitly selected tool or local database; ordinary corpus scans neither install tools nor access the network.",
+      "case_ids": []
+    },
+    {
+      "capability_id": "tls.endpoint-validation",
+      "classification": "ACTIVE_VALIDATOR",
+      "support_label": "experimental",
+      "execution_classes": [
+        "ACTIVE_VALIDATION"
+      ],
+      "disposition": "NOT_RUN_ACTIVE",
+      "reason": "The passive corpus starts no service and has no authorized live target; active validation stays separate.",
+      "case_ids": []
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "FUSE001-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE001",
+      "rule_version": "1.9.0",
+      "fixture": "fixtures/source/FUSE001/positive",
+      "fixture_files": [
+        {
+          "path": "src/config.yaml",
+          "sha256": "4156b49a88fe47f578e28c866c8a8a0d8d2f50f9f1dc50f6a3c5a90177f39e97"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample assigns non-placeholder literals to credential-like names.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE001": 2
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE001",
+            "rule_version": "1.9.0",
+            "analyzer": "fuse-native",
+            "category": "secrets",
+            "file": "src/config.yaml",
+            "start_line": 2,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE001",
+            "rule_version": "1.9.0",
+            "analyzer": "fuse-native",
+            "category": "secrets",
+            "file": "src/config.yaml",
+            "start_line": 3,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE001-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE001",
+      "rule_version": "1.9.0",
+      "fixture": "fixtures/source/FUSE001/negative",
+      "fixture_files": [
+        {
+          "path": "src/config.yaml",
+          "sha256": "3a536864adcba32dd69b65c82edee0558457da7de347b6659e8cb8328a390400"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The value is an environment placeholder rather than an embedded credential.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE002-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE002",
+      "rule_version": "1.1.0",
+      "fixture": "fixtures/source/FUSE002/positive",
+      "fixture_files": [
+        {
+          "path": "src/private_key.pem",
+          "sha256": "594020dea4051d02c2473479095723caff2ad745ef86e41ead883221325a098d"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample contains a private-key PEM boundary marker and material.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE002": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE002",
+            "rule_version": "1.1.0",
+            "analyzer": "fuse-native",
+            "category": "secrets",
+            "file": "src/private_key.pem",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE002": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE002-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE002",
+      "rule_version": "1.1.0",
+      "fixture": "fixtures/source/FUSE002/negative",
+      "fixture_files": [
+        {
+          "path": "src/private_key.pem",
+          "sha256": "12dbd4c18d59bd10da4c859a58987e73f2b0c5085e9b456f7ba9c42efa431b35"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The sample contains a certificate marker, not a private-key marker.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE002": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE003-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE003",
+      "rule_version": "1.4.0",
+      "fixture": "fixtures/source/FUSE003/positive",
+      "fixture_files": [
+        {
+          "path": "src/client.py",
+          "sha256": "9c16d69dafbcfc3469df7eac64e448b62eb3228ee268840a9d133cc2e2c67e06"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample disables certificate verification on an HTTPS request.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE003": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE003",
+            "rule_version": "1.4.0",
+            "analyzer": "fuse-native",
+            "category": "transport-security",
+            "file": "src/client.py",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE003": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE003-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE003",
+      "rule_version": "1.4.0",
+      "fixture": "fixtures/source/FUSE003/negative",
+      "fixture_files": [
+        {
+          "path": "src/client.py",
+          "sha256": "87f6bd757f2673b11fa955e37d01f9877c12332dcf9c5197004e382f8001a79b"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The sample explicitly keeps TLS verification enabled.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE003": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE004-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE004",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/source/FUSE004/positive",
+      "fixture_files": [
+        {
+          "path": "src/network.cpp",
+          "sha256": "ad9a06cd457451541a04d4bc8c7c492d1e145f9e5043b5b30b650f755ccf1859"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample configures non-loopback plaintext HTTP endpoints.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE004": 2
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE004",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "transport-security",
+            "file": "src/network.cpp",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE004",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "transport-security",
+            "file": "src/network.cpp",
+            "start_line": 2,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE004": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE004-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE004",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/source/FUSE004/negative",
+      "fixture_files": [
+        {
+          "path": "src/network.cpp",
+          "sha256": "27c7e58e9b00f6b8be173bcf040668d1e7d4ff27ddcd4868ae9378f79de2194e"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The sample uses HTTPS or loopback-only HTTP endpoints.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE004": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE005-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE005",
+      "rule_version": "1.1.0",
+      "fixture": "fixtures/source/FUSE005/positive",
+      "fixture_files": [
+        {
+          "path": "src/mqtt.cpp",
+          "sha256": "f26d68b848f656a46938c5b7e49ab5a8d40e8b70d0258071b9cf6c4596686ef7"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample configures a non-loopback broker with the plaintext MQTT scheme.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE005": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE005",
+            "rule_version": "1.1.0",
+            "analyzer": "fuse-native",
+            "category": "transport-security",
+            "file": "src/mqtt.cpp",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE005": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE005-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE005",
+      "rule_version": "1.1.0",
+      "fixture": "fixtures/source/FUSE005/negative",
+      "fixture_files": [
+        {
+          "path": "src/mqtt.cpp",
+          "sha256": "e66f848dff95888611c44201321cfe82e68674a7811722bd6cc69e0af296a066"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The sample uses the TLS-protected MQTT scheme.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE005": "skipped",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE006-positive",
+      "capability": "source.esp-idf",
+      "rule_id": "FUSE006",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/source/FUSE006/positive",
+      "fixture_files": [
+        {
+          "path": "sdkconfig.defaults",
+          "sha256": "239994ca36a029c8901381a1b0e08988e57f190fcc61f7e6c3de565a0394b237"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample enables the ESP-IDF setting that skips normal image validation.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE006": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE006",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "boot-integrity",
+            "file": "sdkconfig.defaults",
+            "start_line": 1,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE006": "completed",
+          "firmware-candidate-inventory": "completed",
+          "native-rule:FUSE007": "completed"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE006-negative",
+      "capability": "source.esp-idf",
+      "rule_id": "FUSE006",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/source/FUSE006/negative",
+      "fixture_files": [
+        {
+          "path": "sdkconfig.defaults",
+          "sha256": "74b4dead550d1f3f396f349c146b98e053280f821e0d5312853ec06f2204a4a2"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The risky setting is commented as unset.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE006": "completed",
+          "firmware-candidate-inventory": "completed",
+          "native-rule:FUSE007": "completed"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE007-positive",
+      "capability": "source.esp-idf",
+      "rule_id": "FUSE007",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/source/FUSE007/positive",
+      "fixture_files": [
+        {
+          "path": "sdkconfig.defaults",
+          "sha256": "8d368183c4a5dfb359932fa1142382fbd79deb6dde737a1983e32960a5346c2a"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The sample enables the deep-sleep image-validation skip setting.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE007": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE007",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "boot-integrity",
+            "file": "sdkconfig.defaults",
+            "start_line": 1,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE007": "completed",
+          "firmware-candidate-inventory": "completed",
+          "native-rule:FUSE006": "completed"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE007-negative",
+      "capability": "source.esp-idf",
+      "rule_id": "FUSE007",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/source/FUSE007/negative",
+      "fixture_files": [
+        {
+          "path": "sdkconfig.defaults",
+          "sha256": "8a255bff2f58f8da67bdc7416a95e17d853a24559ce3b8634c1b60f7c7c6f353"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The risky setting is commented as unset.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE007": "completed",
+          "firmware-candidate-inventory": "completed",
+          "native-rule:FUSE006": "completed"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW001-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW001",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW001/positive",
+      "fixture_files": [
+        {
+          "path": "src/runner.py",
+          "sha256": "f34115dac4460e19ec78460b08a6611e1644d292b11ea92b21d1a34652ad4b66"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The Python call passes a literal shell=True to an imported subprocess function; no data-flow claim is made.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-SW001": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-SW001",
+            "rule_version": "1.0.0",
+            "analyzer": "fuse-native",
+            "category": "software-process-execution",
+            "file": "src/runner.py",
+            "start_line": 2,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW001-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW001",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW001/negative",
+      "fixture_files": [
+        {
+          "path": "src/runner.py",
+          "sha256": "ffd63a04a361000498bfdccfde7ab465a05757de87b0ab7edbb4f691ae2f5663"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The subprocess call explicitly keeps shell execution disabled.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW002-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW002",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW002/positive",
+      "fixture_files": [
+        {
+          "path": "Dockerfile",
+          "sha256": "b3c988fcc3e00e7bfc8aba69216db89a325c0efc4aff6f427ba633796a7de565"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The Dockerfile selects a mutable latest tag.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-SW002": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-SW002",
+            "rule_version": "1.0.0",
+            "analyzer": "fuse-native",
+            "category": "container-configuration",
+            "file": "Dockerfile",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW002": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW002-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW002",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW002/negative",
+      "fixture_files": [
+        {
+          "path": "Dockerfile",
+          "sha256": "6dc0b86514953f936d5bff5fc937602d12943f65865627cd47f04f9e07006394"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The Dockerfile uses an explicit version tag rather than latest.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW002": "skipped",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW003-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW003",
+      "rule_version": "1.1.0",
+      "fixture": "fixtures/source/FUSE-SW003/positive",
+      "fixture_files": [
+        {
+          "path": "src/loader.py",
+          "sha256": "fbae5f634dae1f8a8bad26ef605156103ba9f8a06165331d42fa518ad4690fdc"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The Python source imports PyYAML and calls unsafe_load.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-SW003": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-SW003",
+            "rule_version": "1.1.0",
+            "analyzer": "fuse-native",
+            "category": "software-deserialization",
+            "file": "src/loader.py",
+            "start_line": 2,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW003": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW003-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW003",
+      "rule_version": "1.1.0",
+      "fixture": "fixtures/source/FUSE-SW003/negative",
+      "fixture_files": [
+        {
+          "path": "src/loader.py",
+          "sha256": "84844959da2190e2835e66a88f88f93a0cdcf2c9ac61d886f2766dd82b7017fc"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The Python source imports PyYAML and calls safe_load.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW003": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW004-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW004",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW004/positive",
+      "fixture_files": [
+        {
+          "path": "src/parser.py",
+          "sha256": "60aa7de1c09908ecf3d7edff1b2cb624235e4fb2d215fd4cb96534be7a671590"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The Python source aliases builtins and calls the imported eval function.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-SW004": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-SW004",
+            "rule_version": "1.0.0",
+            "analyzer": "fuse-native",
+            "category": "software-dynamic-evaluation",
+            "file": "src/parser.py",
+            "start_line": 4,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW004": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW004-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW004",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW004/negative",
+      "fixture_files": [
+        {
+          "path": "src/parser.py",
+          "sha256": "50dc68953b0636d399662294fd0e625312ae60b9a2c2171cb3b7662bffb3caab"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The Python source uses ast.literal_eval rather than builtins dynamic evaluation.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW004": "skipped",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW005-positive",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW005",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW005/positive",
+      "fixture_files": [
+        {
+          "path": "src/user_store.py",
+          "sha256": "c358b917be0be16200fcb8f6f899477777f22b0798735c46f4d32ebbb4b64c66"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "A local AST path connects Flask request data to SQL query text passed to execute.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-SW005": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-SW005",
+            "rule_version": "1.0.0",
+            "analyzer": "fuse-native",
+            "category": "sql-injection-candidate",
+            "file": "src/user_store.py",
+            "start_line": 7,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW005": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-SW005-negative",
+      "capability": "software.native",
+      "rule_id": "FUSE-SW005",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-SW005/negative",
+      "fixture_files": [
+        {
+          "path": "src/user_store.py",
+          "sha256": "deb938abf2cc2e6de124f3b8874298b33d4974c21ae05d60d4a15aef24b1e8a1"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "Request data is passed separately to a placeholder-based parameterized query.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-SW005": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-MAT-001-positive",
+      "capability": "source.matlab",
+      "rule_id": "FUSE-MAT-001",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-MAT-001/positive",
+      "fixture_files": [
+        {
+          "path": "src/host.m",
+          "sha256": "8d25f5e19b83c7034520c8052f1992fda99edf291b4ece2f30a39b5ef99aa62d"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The MATLAB input value flows directly into a supported operating-system command sink.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-MAT-001": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-MAT-001",
+            "rule_version": "1.0.0",
+            "analyzer": "fuse-native",
+            "category": "software-process-execution",
+            "file": "src/host.m",
+            "start_line": 3,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-MAT-001-negative",
+      "capability": "source.matlab",
+      "rule_id": "FUSE-MAT-001",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-MAT-001/negative",
+      "fixture_files": [
+        {
+          "path": "src/host.m",
+          "sha256": "73f29d61b0d86497f0d0c3398a71d78b6672be5a7b759851c271e0d53ea6c0a9"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The operating-system command is a constant literal with no modeled external input.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-MAT-002-positive",
+      "capability": "source.matlab",
+      "rule_id": "FUSE-MAT-002",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-MAT-002/positive",
+      "fixture_files": [
+        {
+          "path": "src/expression.m",
+          "sha256": "c27c8b69935f63cdc9dc99b9a8a1d331ae884ed26d7d7c57555e3035fc7c8577"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The MATLAB input value flows into the expression argument of eval. FUSE-MAT-001 is disabled for these cases because its supported flow does not include MATLAB dynamic evaluation; the case isolates the FUSE-MAT-002 contract.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--disable-rule",
+          "FUSE-MAT-001"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-MAT-002": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-MAT-002",
+            "rule_version": "1.0.0",
+            "analyzer": "fuse-native",
+            "category": "software-dynamic-evaluation",
+            "file": "src/expression.m",
+            "start_line": 3,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-002": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "FUSE-MAT-002-negative",
+      "capability": "source.matlab",
+      "rule_id": "FUSE-MAT-002",
+      "rule_version": "1.0.0",
+      "fixture": "fixtures/source/FUSE-MAT-002/negative",
+      "fixture_files": [
+        {
+          "path": "src/expression.m",
+          "sha256": "440bb9ffa93d9e33c31efa6896b7eb07e39d3df193a95260fd91d686679e79c0"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "negative-control",
+      "notes": "The evaluated MATLAB expression is a constant literal, not an externally supplied value. FUSE-MAT-001 is disabled for these cases because its supported flow does not include MATLAB dynamic evaluation; the case isolates the FUSE-MAT-002 contract.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--disable-rule",
+          "FUSE-MAT-001"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-002": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "github-actions-positive",
+      "capability": "ci.github-actions-static",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/github-actions-positive",
+      "fixture_files": [
+        {
+          "path": ".github/workflows/validation.yml",
+          "sha256": "14214cf8a661d3783081f9b94b071fba41e1116737da5b149fe328d42b5e4dac"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "Static YAML inspection only. It does not execute a workflow or contact a remote action.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-GHA-001": 1,
+          "FUSE-GHA-003": 1,
+          "FUSE-GHA-004": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-GHA-001",
+            "rule_version": "1.1.0",
+            "analyzer": "github-actions-static",
+            "category": "ci-workflow-security",
+            "file": ".github/workflows/validation.yml",
+            "start_line": 4,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE-GHA-003",
+            "rule_version": "1.0.0",
+            "analyzer": "github-actions-static",
+            "category": "ci-workflow-security",
+            "file": ".github/workflows/validation.yml",
+            "start_line": 11,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE-GHA-004",
+            "rule_version": "1.0.0",
+            "analyzer": "github-actions-static",
+            "category": "ci-workflow-security",
+            "file": ".github/workflows/validation.yml",
+            "start_line": 12,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "github-actions-static": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "github_actions.status": "completed",
+          "github_actions.workflow_count": 1,
+          "github_actions.finding_count": 3,
+          "github_actions.non_sha_action_reference_count": 1,
+          "github_actions.floating_branch_reference_count": 0
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "github-actions-negative",
+      "capability": "ci.github-actions-static",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/github-actions-negative",
+      "fixture_files": [
+        {
+          "path": ".github/workflows/validation.yml",
+          "sha256": "839c962b342ab83ecfccd9287d5734f6a7be332b5cbbac285c62b660ee0f3920"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Static YAML inspection only. It does not execute a workflow or contact a remote action.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "github-actions-static": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "github_actions.status": "completed",
+          "github_actions.workflow_count": 1,
+          "github_actions.finding_count": 0,
+          "github_actions.non_sha_action_reference_count": 0,
+          "github_actions.floating_branch_reference_count": 0
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "zephyr-source-positive",
+      "capability": "source.zephyr",
+      "rule_id": "FUSE001",
+      "rule_version": "1.9.0",
+      "fixture": "fixtures/capabilities/zephyr-source-positive",
+      "fixture_files": [
+        {
+          "path": "prj.conf",
+          "sha256": "f3b8c1ba745cf5c4b7e907a17200b915a3a345c8340fd7c3fd09f2ff5753849f"
+        },
+        {
+          "path": "src/main.c",
+          "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "capability-evidence",
+      "notes": "Synthetic Zephyr configuration contains a credential-shaped literal; no secret value is valid.",
+      "invocation": {
+        "command": "scan",
+        "profile": "zephyr",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE001": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE001",
+            "rule_version": "1.9.0",
+            "analyzer": "fuse-native",
+            "category": "secrets",
+            "file": "prj.conf",
+            "start_line": 2,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "zephyr-source-negative",
+      "capability": "source.zephyr",
+      "rule_id": "FUSE001",
+      "rule_version": "1.9.0",
+      "fixture": "fixtures/capabilities/zephyr-source-negative",
+      "fixture_files": [
+        {
+          "path": "prj.conf",
+          "sha256": "07fb387ac9bc92cb8290dcd40e5bc3d0d05a012d36914fddcd303b09563bd49c"
+        },
+        {
+          "path": "src/main.c",
+          "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Synthetic passive fixture for zephyr-source-negative; it is never executed or deployed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "zephyr",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE001": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "embedded-linux-source-positive",
+      "capability": "source.embedded-linux",
+      "rule_id": "FUSE004",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/capabilities/linux-source-positive",
+      "fixture_files": [
+        {
+          "path": "recipes/device.bb",
+          "sha256": "efab976f784e6f21d332e9660d0ed59664244cab23e4d557abc50a791637b34b"
+        },
+        {
+          "path": "src/net.c",
+          "sha256": "fe6d5666c6a54508a1f825e5a3f658afa9ef193b30f68c3b7783f3844d69adfa"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "capability-evidence",
+      "notes": "Synthetic passive fixture for embedded-linux-source-positive; it is never executed or deployed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "embedded-linux",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE004": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE004",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "transport-security",
+            "file": "src/net.c",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE004": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.embedded-linux",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "embedded-linux-source-negative",
+      "capability": "source.embedded-linux",
+      "rule_id": "FUSE004",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/capabilities/linux-source-negative",
+      "fixture_files": [
+        {
+          "path": "recipes/device.bb",
+          "sha256": "efab976f784e6f21d332e9660d0ed59664244cab23e4d557abc50a791637b34b"
+        },
+        {
+          "path": "src/net.c",
+          "sha256": "1cf181aea284b027c474a1b78268162045c3bac64ce7e25f0b3cf9386d38e0dd"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Synthetic passive fixture for embedded-linux-source-negative; it is never executed or deployed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "embedded-linux",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed",
+          "native-rule:FUSE004": "skipped"
+        },
+        "capability_id": "source.embedded-linux",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "platformio-context",
+      "capability": "build-context.platformio",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/platformio",
+      "fixture_files": [
+        {
+          "path": "platformio.ini",
+          "sha256": "d416fc414d5af09cb63806d393b457b8ba3ee5aac7008b3433ea2ed0f2316fc4"
+        },
+        {
+          "path": "src/main.c",
+          "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+        }
+      ],
+      "case_type": "capability",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Reads the synthetic PlatformIO configuration without invoking the PlatformIO build tool.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--platformio-config",
+          "platformio.ini",
+          "--platformio-env",
+          "synthetic"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "build_context.platformio.status": "parsed",
+          "build_context.platformio.selection_source": "explicit",
+          "build_context.platformio.selected_environments": [
+            "synthetic"
+          ]
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "esp-idf-build-positive",
+      "capability": "build-context.esp-idf",
+      "rule_id": "FUSE006",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/capabilities/esp-idf-build-positive",
+      "fixture_files": [
+        {
+          "path": "build/config/sdkconfig.h",
+          "sha256": "199d7e752e3d4595d28fb164c96c0f587dcffe426edff499c21138c60cf37b72"
+        },
+        {
+          "path": "build/project_description.json",
+          "sha256": "b91d63761ce1f821e9daba63605e28848ab01f0f0837e688c42b4f674880478f"
+        },
+        {
+          "path": "CMakeLists.txt",
+          "sha256": "a0512d36f8db12694d95a3be74619cf711ea46f91f5866b6232f6f00ee6f63c1"
+        },
+        {
+          "path": "src/main.c",
+          "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "Inspects only synthetic generated configuration metadata. No firmware is built.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE006": 1,
+          "FUSE007": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE006",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "boot-integrity",
+            "file": "build/config/sdkconfig.h",
+            "start_line": 2,
+            "applicability": "candidate",
+            "validation_method": "generated-config",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE007",
+            "rule_version": "1.2.0",
+            "analyzer": "fuse-native",
+            "category": "boot-integrity",
+            "file": "build/config/sdkconfig.h",
+            "start_line": 3,
+            "applicability": "candidate",
+            "validation_method": "generated-config",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed",
+          "platform-build-context": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "esp-idf-build-negative",
+      "capability": "build-context.esp-idf",
+      "rule_id": "FUSE006",
+      "rule_version": "1.2.0",
+      "fixture": "fixtures/capabilities/esp-idf-build-negative",
+      "fixture_files": [
+        {
+          "path": "build/config/sdkconfig.h",
+          "sha256": "5ce02d31aa6353041909d9d5a58111cff18829a82d336413cfeab8928dee1eb9"
+        },
+        {
+          "path": "build/project_description.json",
+          "sha256": "b91d63761ce1f821e9daba63605e28848ab01f0f0837e688c42b4f674880478f"
+        },
+        {
+          "path": "CMakeLists.txt",
+          "sha256": "a0512d36f8db12694d95a3be74619cf711ea46f91f5866b6232f6f00ee6f63c1"
+        },
+        {
+          "path": "src/main.c",
+          "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Inspects only synthetic generated configuration metadata. No firmware is built.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed",
+          "platform-build-context": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {},
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "zephyr-hardenconfig-positive",
+      "capability": "build-context.zephyr",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/zephyr-build-positive",
+      "fixture_files": [
+        {
+          "path": "build/hardenconfig.json",
+          "sha256": "79fdb06ad849636f2f21d1c6048e180f08887f6e252ce0ff9a7948a96e4db9e6"
+        },
+        {
+          "path": "build/zephyr/.config",
+          "sha256": "0b41276abf8a538c0841847c5efb29b42932fc959a8abff530b49314458d1f53"
+        },
+        {
+          "path": "CMakeLists.txt",
+          "sha256": "4118eb359379061bef5f5d7d5a64085a091e86a8c8619c75171a0861919945cc"
+        },
+        {
+          "path": "prj.conf",
+          "sha256": "6421dcdb42ac3a255beddb897b3e1af028140a10fbfb7ba507fd36cf4d69b828"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "Imports a synthetic hardenconfig report; FUSE does not run Zephyr or its build system.",
+      "invocation": {
+        "command": "scan",
+        "profile": "zephyr",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build",
+          "--zephyr-hardening-report",
+          "build/hardenconfig.json"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "ZEPHYR-HARDENCONFIG": 1
+        },
+        "findings": [
+          {
+            "rule_id": "ZEPHYR-HARDENCONFIG",
+            "rule_version": "1.0.0",
+            "analyzer": "zephyr-hardenconfig",
+            "category": "hardening-configuration",
+            "file": "build/hardenconfig.json",
+            "start_line": null,
+            "applicability": "candidate",
+            "validation_method": "external-tool",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "zephyr-hardenconfig": "completed",
+          "platform-build-context": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "project_context.status": "generated-config-found"
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "zephyr-hardenconfig-negative",
+      "capability": "build-context.zephyr",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/zephyr-build-negative",
+      "fixture_files": [
+        {
+          "path": "build/hardenconfig.json",
+          "sha256": "0bb8a45389350a463e048a41ce24bfb28bd225505cbba60a0536bd345cf0be31"
+        },
+        {
+          "path": "build/zephyr/.config",
+          "sha256": "0b41276abf8a538c0841847c5efb29b42932fc959a8abff530b49314458d1f53"
+        },
+        {
+          "path": "CMakeLists.txt",
+          "sha256": "4118eb359379061bef5f5d7d5a64085a091e86a8c8619c75171a0861919945cc"
+        },
+        {
+          "path": "prj.conf",
+          "sha256": "6421dcdb42ac3a255beddb897b3e1af028140a10fbfb7ba507fd36cf4d69b828"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Imports a synthetic hardenconfig report; FUSE does not run Zephyr or its build system.",
+      "invocation": {
+        "command": "scan",
+        "profile": "zephyr",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build",
+          "--zephyr-hardening-report",
+          "build/hardenconfig.json"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "zephyr-hardenconfig": "completed",
+          "platform-build-context": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "project_context.status": "generated-config-found"
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "compilation-database-index",
+      "capability": "inventory.compilation-database",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/compilation-database",
+      "fixture_files": [
+        {
+          "path": "build/.keep",
+          "sha256": "d695f01a0fef3dd0a0afcdfabdb6776122bd933e96ec2342aa40659b5da282f1"
+        },
+        {
+          "path": "compile_commands.json",
+          "sha256": "8ab823e4c4cfa4725702d8290f91d687ae52dbdddc92f97a2c23fdca5f22782a"
+        },
+        {
+          "path": "src/main.c",
+          "sha256": "2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949"
+        }
+      ],
+      "case_type": "capability",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Indexes a one-entry synthetic compilation database; compiler commands are never run.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--compile-commands",
+          "compile_commands.json"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "build_context.compilation_database.status": "indexed",
+          "build_context.compilation_database.selection_source": "explicit",
+          "build_context.compilation_database.entry_count": 1,
+          "build_context.compilation_database.unique_translation_units": 1,
+          "build_context.compilation_database.source_membership_complete": true,
+          "build_context.compilation_database.sources.0.path": "src/main.c"
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "firmware-candidate-inventory",
+      "capability": "inventory.firmware-candidates",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/firmware-candidates",
+      "fixture_files": [
+        {
+          "path": "build/synthetic-firmware.bin",
+          "sha256": "9a8bb80e2a6d1d729890fd537c802881a3786a77afdc2c32bebf4f82deabc0ad"
+        }
+      ],
+      "case_type": "capability",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Inventories a small synthetic binary-shaped file without parsing or executing it.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 2,
+        "report_fields": {
+          "firmware_candidates.status": "complete",
+          "firmware_candidates.candidate_count": 1,
+          "firmware_candidates.extension_counts": {
+            ".bin": 1
+          },
+          "summary.analysis_performed": false
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "sbom-input-recognition",
+      "capability": "inventory.sbom-detected",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/sbom",
+      "fixture_files": [
+        {
+          "path": "synthetic-device.cdx.json",
+          "sha256": "d48935933c0f767cdd2a0e1873848c2461f05b598c7532bec3b7ef4eed278f89"
+        }
+      ],
+      "case_type": "capability",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Recognizes a synthetic CycloneDX document. It does not perform advisory matching.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed"
+        },
+        "capability_id": "inventory.sbom-detected",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 2,
+        "report_fields": {
+          "scan.target_kind": "sbom",
+          "summary.analysis_performed": false
+        },
+        "artifacts_present": []
+      },
+      "target": "synthetic-device.cdx.json"
+    },
+    {
+      "case_id": "hardware-exposure",
+      "capability": "hardware.presence-inventory",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/hardware-exposure",
+      "fixture_files": [
+        {
+          "path": "hardware/board.net",
+          "sha256": "109a4d48287492630475e062ce5e7751c5af620f9482739d47cdde17bba3cc36"
+        },
+        {
+          "path": "hardware/bom.csv",
+          "sha256": "4b4c38f450e67156db3834a9edfcb652452c253dfcbcc8c7e14ba6eae065b223"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "The synthetic netlist and BOM support design-level candidates only; PCB routing, physical access, device configuration, and exploitability are not established.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--hardware-netlist",
+          "hardware/board.net",
+          "--hardware-bom",
+          "hardware/bom.csv"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-HW-001": 1,
+          "FUSE-HW-ADV-001": 1,
+          "FUSE-HW-BUS-001": 1,
+          "FUSE-HW-MEM-001": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-HW-001",
+            "rule_version": "1.0.0",
+            "analyzer": "kicad-netlist-static",
+            "category": "hardware-debug-interface",
+            "file": "hardware/board.net",
+            "start_line": null,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE-HW-BUS-001",
+            "rule_version": "1.0.0",
+            "analyzer": "external-memory-static",
+            "category": "hardware-bus-exposure",
+            "file": "hardware/board.net",
+            "start_line": null,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE-HW-ADV-001",
+            "rule_version": "1.0.0",
+            "analyzer": "hardware-advisory-catalog",
+            "category": "hardware-silicon",
+            "file": "hardware/bom.csv",
+            "start_line": null,
+            "applicability": "candidate",
+            "validation_method": "advisory-match",
+            "evidence_nonempty": true
+          },
+          {
+            "rule_id": "FUSE-HW-MEM-001",
+            "rule_version": "1.0.0",
+            "analyzer": "external-memory-static",
+            "category": "hardware-bus-exposure",
+            "file": "hardware/bom.csv",
+            "start_line": null,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "kicad-netlist-static": "completed",
+          "hardware-bom-advisory-static": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "hardware_netlist.status": "parsed",
+          "hardware_netlist.debug_net_candidates": [
+            "/SWDIO connects to J1.1"
+          ],
+          "hardware_bom.status": "imported",
+          "hardware_bom.component_count": 2,
+          "hardware_inventory.category_counts": {
+            "bill-of-materials": 1,
+            "netlist": 1
+          }
+        },
+        "artifacts_present": [
+          "hardware-bom.cdx.json",
+          "hardware-sparta-mapping.json"
+        ]
+      },
+      "target": "."
+    },
+    {
+      "case_id": "hardware-safe-control",
+      "capability": "hardware.presence-inventory",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/hardware-safe",
+      "fixture_files": [
+        {
+          "path": "hardware/board.net",
+          "sha256": "757c1d867a0add50ed16c7610a9936370ab60ef41343036b48936cb421b772a9"
+        },
+        {
+          "path": "hardware/bom.csv",
+          "sha256": "6ac5e6a356deb9d506d5c854e2f077db80f5a8413be19deaf9961a0983a7c135"
+        }
+      ],
+      "case_type": "partial",
+      "expected_signal": "partial",
+      "security_interpretation": "safe-control",
+      "notes": "Safe debug control: the netlist has no debug connector candidate. The BOM still identifies external memory, so the expected memory candidate remains.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--hardware-netlist",
+          "hardware/board.net",
+          "--hardware-bom",
+          "hardware/bom.csv"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-HW-MEM-001": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-HW-MEM-001",
+            "rule_version": "1.0.0",
+            "analyzer": "external-memory-static",
+            "category": "hardware-bus-exposure",
+            "file": "hardware/bom.csv",
+            "start_line": null,
+            "applicability": "candidate",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "kicad-netlist-static": "completed",
+          "hardware-bom-advisory-static": "completed"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "hardware_netlist.status": "parsed",
+          "hardware_netlist.debug_net_candidates": [],
+          "hardware_bom.status": "imported",
+          "hardware_bom.component_count": 2,
+          "hardware_inventory.category_counts": {
+            "bill-of-materials": 1,
+            "netlist": 1
+          }
+        },
+        "artifacts_present": [
+          "hardware-bom.cdx.json"
+        ]
+      },
+      "target": "."
+    },
+    {
+      "case_id": "rtl-native-positive",
+      "capability": "source.rtl",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/rtl-positive",
+      "fixture_files": [
+        {
+          "path": "rtl/debug_access.sv",
+          "sha256": "8ae49aaef65088d10a21c3f68b9f6e3d445b5c5c176d6a10dd27c1bbda5f5922"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "Static RTL structure only. No compilation, simulation, formal proof, or physical implementation is performed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "rtl",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "native"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-RTL-002": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-RTL-002",
+            "rule_version": "1.0",
+            "analyzer": "fuse-rtl-structural",
+            "category": "rtl-security",
+            "file": "rtl/debug_access.sv",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed",
+          "rtl-security-analysis": "partial"
+        },
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "partial",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.status": "partial",
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "structural-fallback",
+          "hardware_inventory.rtl_analysis.module_count": 1
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "rtl-native-negative",
+      "capability": "source.rtl",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/rtl-negative",
+      "fixture_files": [
+        {
+          "path": "rtl/secure_access.sv",
+          "sha256": "248dc0ca7525a19ec27063bd8408b63fa0693945fc2239c4177e8df6d9209f30"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Static RTL structure only. No compilation, simulation, formal proof, or physical implementation is performed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "rtl",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "native"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed",
+          "rtl-security-analysis": "partial"
+        },
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "partial",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.status": "partial",
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "structural-fallback",
+          "hardware_inventory.rtl_analysis.module_count": 1
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "rtl-antlr-positive",
+      "capability": "source.rtl",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/rtl-positive",
+      "fixture_files": [
+        {
+          "path": "rtl/debug_access.sv",
+          "sha256": "8ae49aaef65088d10a21c3f68b9f6e3d445b5c5c176d6a10dd27c1bbda5f5922"
+        }
+      ],
+      "case_type": "positive",
+      "expected_signal": "finding",
+      "security_interpretation": "controlled-positive",
+      "notes": "Static RTL structure only. No compilation, simulation, formal proof, or physical implementation is performed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "rtl",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "antlr"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {
+          "FUSE-RTL-002": 1
+        },
+        "findings": [
+          {
+            "rule_id": "FUSE-RTL-002",
+            "rule_version": "1.0",
+            "analyzer": "fuse-rtl-structural",
+            "category": "rtl-security",
+            "file": "rtl/debug_access.sv",
+            "start_line": 1,
+            "applicability": "unknown",
+            "validation_method": "static",
+            "evidence_nonempty": true
+          }
+        ],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed",
+          "rtl-security-analysis": "completed"
+        },
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.status": "completed",
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "antlr",
+          "hardware_inventory.rtl_analysis.module_count": 1
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "rtl-antlr-negative",
+      "capability": "source.rtl",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/rtl-negative",
+      "fixture_files": [
+        {
+          "path": "rtl/secure_access.sv",
+          "sha256": "248dc0ca7525a19ec27063bd8408b63fa0693945fc2239c4177e8df6d9209f30"
+        }
+      ],
+      "case_type": "negative",
+      "expected_signal": "no_finding",
+      "security_interpretation": "safe-control",
+      "notes": "Static RTL structure only. No compilation, simulation, formal proof, or physical implementation is performed.",
+      "invocation": {
+        "command": "scan",
+        "profile": "rtl",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "antlr"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed",
+          "rtl-security-analysis": "completed"
+        },
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 0,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.status": "completed",
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "antlr",
+          "hardware_inventory.rtl_analysis.module_count": 1
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "product-vex-import",
+      "capability": "product.vex-context",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/product-vex",
+      "fixture_files": [
+        {
+          "path": "README.txt",
+          "sha256": "6c0b00a6d1fb1b253f7ee23e33575ad6c1486a308153257532653f51f0ff0ccf"
+        },
+        {
+          "path": "review.vex.json",
+          "sha256": "ac41771996254c9ce88352af54634ceb5b8fbc8a20618a64dfc4cc2867660c01"
+        }
+      ],
+      "case_type": "optional",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Imports one synthetic VEX review record. No network lookup occurs and the record does not authenticate or suppress findings.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--vulnerabilities",
+          "--product-purl",
+          "pkg:generic/fuse-corpus-device@1.0",
+          "--vex",
+          "review.vex.json"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "fuse-native": "completed",
+          "firmware-candidate-inventory": "completed",
+          "syft": "unavailable",
+          "osv-scanner": "unavailable"
+        },
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 2,
+        "report_fields": {
+          "product_context.product_purl": "pkg:generic/fuse-corpus-device@1.0",
+          "product_context.vex_import.status": "imported",
+          "product_context.vex_import.record_count": 1,
+          "product_context.vex_import.matched_findings": 0,
+          "product_context.vex_import.unmatched_records": 0
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "firmware-provenance-subject-match",
+      "capability": "supply-chain.provenance-subject",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/firmware-provenance",
+      "fixture_files": [
+        {
+          "path": "build/provenance.intoto.json",
+          "sha256": "4881d541095909dbf06acbbaa7dbbc1adfcf3dcb552c2c45e531ea968ba31c16"
+        },
+        {
+          "path": "build/synthetic-firmware.bin",
+          "sha256": "9a8bb80e2a6d1d729890fd537c802881a3786a77afdc2c32bebf4f82deabc0ad"
+        }
+      ],
+      "case_type": "optional",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Checks the synthetic provenance subject digest only. It does not authenticate signatures, builders, policy, or released firmware.",
+      "invocation": {
+        "command": "scan",
+        "profile": "generic",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--firmware",
+          "--provenance",
+          "provenance.intoto.json"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "binwalk": "unavailable"
+        },
+        "capability_id": "firmware.signature-identification",
+        "capability_status": "unavailable",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 2,
+        "report_fields": {
+          "provenance.status": "subject-match",
+          "provenance.subject_name": "synthetic-firmware.bin",
+          "provenance.signature_verified": false
+        },
+        "artifacts_present": []
+      },
+      "target": "build/synthetic-firmware.bin"
+    },
+    {
+      "case_id": "esp-idf-lock-context",
+      "capability": "inventory.esp-idf-lock",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/esp-idf-lock",
+      "fixture_files": [
+        {
+          "path": "build/project_description.json",
+          "sha256": "70b1a458774804ff267fb66a34c575dfb3229b3acbc97483137c659397ce6f03"
+        },
+        {
+          "path": "dependencies.lock",
+          "sha256": "57ce6e2b11d9decdf5799b38390f0948a8099be60dccb95b7e1ad32b3e592ee9"
+        }
+      ],
+      "case_type": "capability",
+      "expected_signal": "capability_evidence",
+      "security_interpretation": "capability-evidence",
+      "notes": "Parses a synthetic ESP-IDF lockfile with a matching target. It does not prove that the dependency was built or released.",
+      "invocation": {
+        "command": "scan",
+        "profile": "esp-idf",
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {
+          "esp-idf-dependencies": "completed",
+          "firmware-candidate-inventory": "completed",
+          "platform-build-context": "partial"
+        },
+        "capability_id": "source.esp-idf",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "input_inventory_complete": true,
+        "exit_code": 2,
+        "report_fields": {
+          "project_context.component_lock.status": "target-matches",
+          "project_context.component_lock.target": "esp32",
+          "project_context.component_lock.selected_target_match": true,
+          "project_context.component_lock.direct_dependencies": [
+            "synthetic-driver"
+          ]
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "flight-software-bus",
+      "capability": "flight.cfe-bus",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/flight-bus",
+      "fixture_files": [
+        {
+          "path": "policy/flight.toml",
+          "sha256": "604bc75be89c78e1b317dfb99e27e7740234ed251128af2305dccd83db10b17d"
+        },
+        {
+          "path": "src/adcs.c",
+          "sha256": "6567947868772c599c29cffd1f980572adc2859e23e0a4b71590ec54f80ecf13"
+        },
+        {
+          "path": "src/payload.c",
+          "sha256": "5b90efd5dd11b8e19ae41cb96ebd94c47abfcc6597ec09078debab407ec25d6b"
+        }
+      ],
+      "case_type": "partial",
+      "expected_signal": "partial",
+      "security_interpretation": "design-evidence-only",
+      "notes": "Static cFS naming and policy candidates only; application ownership and runtime routing are not verified.",
+      "invocation": {
+        "command": "flight-bus",
+        "profile": null,
+        "args": [
+          "--source",
+          "PAYLOAD=src/payload.c",
+          "--source",
+          "ADCS=src/adcs.c",
+          "--policy",
+          "policy/flight.toml"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {},
+        "capability_id": "flight.cfe-bus",
+        "capability_status": "partial",
+        "discovery_complete": null,
+        "input_inventory_complete": null,
+        "exit_code": 1,
+        "report_fields": {
+          "status": "partial",
+          "observations.0.rule_id": "FUSE-FSW-001",
+          "observations.0.message_expression": "ADCS_CMD_MID",
+          "observations.0.count": 2,
+          "policy_observations.0.rule_id": "FUSE-FSW-002",
+          "policy_observations.0.application": "PAYLOAD"
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "flight-seu-indicators",
+      "capability": "flight.radiation-indicators",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/seu",
+      "fixture_files": [
+        {
+          "path": "src/flight_state.c",
+          "sha256": "cd3a1c4a96d29d02ba8533572e52fd1ce7b5e24ac928bffc81b88820d8401638"
+        }
+      ],
+      "case_type": "partial",
+      "expected_signal": "partial",
+      "security_interpretation": "design-evidence-only",
+      "notes": "Static indicator inventory only; no control-flow, hardware, or radiation-safety proof is performed.",
+      "invocation": {
+        "command": "seu",
+        "profile": null,
+        "args": [
+          "--source",
+          "src/flight_state.c"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {},
+        "capability_id": "flight.radiation-indicators",
+        "capability_status": "partial",
+        "discovery_complete": null,
+        "input_inventory_complete": null,
+        "exit_code": 1,
+        "report_fields": {
+          "status": "partial",
+          "states.0.name": "armed",
+          "states.0.status": "NO_PROTECTION_OBSERVED",
+          "states.1.name": "mission_timer",
+          "states.1.status": "PROTECTION_OBSERVED"
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "physical-reachability-candidate",
+      "capability": "cyber-physical.reachability",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/physical-reachability",
+      "fixture_files": [
+        {
+          "path": "board.dts",
+          "sha256": "14783ebf72dc0bea38d3bb1e76cf60457da75adcd631584d7caac64252d10b17"
+        },
+        {
+          "path": "hardware/board.net",
+          "sha256": "8d7d3e1a6338ebc9f1427e7dbd626b7a01d376711316df2fe76d1c61543d09d1"
+        }
+      ],
+      "case_type": "partial",
+      "expected_signal": "partial",
+      "security_interpretation": "design-evidence-only",
+      "notes": "Caller-supplied mapping over synthetic DTS and netlist data. Physical exposure remains unverified.",
+      "invocation": {
+        "command": "physical-reachability",
+        "profile": null,
+        "args": [
+          "--dts",
+          "board.dts",
+          "--netlist",
+          "hardware/board.net",
+          "--finding",
+          "FUSE-HW-001",
+          "--resource",
+          "UART2_TX",
+          "--compatible",
+          "vendor,uart",
+          "--component",
+          "U1",
+          "--pin",
+          "42",
+          "--mapping-evidence",
+          "synthetic KiCad netlist mapping"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {},
+        "capability_id": "cyber-physical.reachability",
+        "capability_status": "PHYSICALLY_EXPOSED",
+        "discovery_complete": null,
+        "input_inventory_complete": null,
+        "exit_code": 1,
+        "report_fields": {
+          "status": "PHYSICALLY_EXPOSED",
+          "evidence.confidence": "low",
+          "evidence.physical_status": "PHYSICALLY_EXPOSED",
+          "evidence.connections.0.endpoint": "J3",
+          "evidence.connections.0.endpoint_pin": "2",
+          "evidence.connections.0.mcu_pin": "42",
+          "evidence.connections.0.net": "UART2_TX",
+          "resource_candidates.status": "PARTIAL"
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    },
+    {
+      "case_id": "digital-twin-svd-import",
+      "capability": "hardware.digital-twin",
+      "rule_id": null,
+      "rule_version": null,
+      "fixture": "fixtures/capabilities/digital-twin",
+      "fixture_files": [
+        {
+          "path": "device.svd",
+          "sha256": "844d00dfeebe306289242da6ca7a429e8a8e4fe3a63d1dc92cbd9f8bfbec9712"
+        }
+      ],
+      "case_type": "partial",
+      "expected_signal": "partial",
+      "security_interpretation": "design-evidence-only",
+      "notes": "Imports synthetic SVD metadata only; no synthetic or measured device behavior is generated.",
+      "invocation": {
+        "command": "digital-twin",
+        "profile": null,
+        "args": [
+          "--svd",
+          "device.svd",
+          "--format",
+          "json"
+        ]
+      },
+      "expected": {
+        "findings_by_rule": {},
+        "findings": [],
+        "analyzer_statuses": {},
+        "capability_id": "hardware.digital-twin",
+        "capability_status": "partial",
+        "discovery_complete": null,
+        "input_inventory_complete": null,
+        "exit_code": 1,
+        "report_fields": {
+          "status": "partial",
+          "device": "SYNTH-CHIP",
+          "peripherals.0.name": "UART2",
+          "peripherals.0.base_address": 1073759232,
+          "peripherals.0.registers.0.name": "STATUS",
+          "peripherals.0.registers.0.offset": 0,
+          "peripherals.0.registers.0.reset_value": 192
+        },
+        "artifacts_present": []
+      },
+      "target": "."
+    }
+  ]
+}

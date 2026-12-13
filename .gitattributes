@@ -1,0 +1,3 @@
+# Keep text fixtures byte-stable across Windows and Linux while preserving binary firmware.
+fixtures/** text eol=lf
+fixtures/**/*.bin -text

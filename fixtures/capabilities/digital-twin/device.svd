@@ -1,0 +1,1 @@
+<?xml version="1.0"?><device><name>SYNTH-CHIP</name><peripherals><peripheral><name>UART2</name><baseAddress>0x40004400</baseAddress><registers><register><name>STATUS</name><addressOffset>0</addressOffset><resetValue>0xC0</resetValue></register></registers></peripheral></peripherals></device>

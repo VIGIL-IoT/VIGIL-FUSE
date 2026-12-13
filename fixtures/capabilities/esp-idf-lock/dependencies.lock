@@ -1,0 +1,11 @@
+version: 1
+target: esp32
+manifest_hash: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+direct_dependencies:
+  - synthetic-driver
+dependencies:
+  synthetic-driver:
+    version: 1.2.3
+    source: service_manager
+    targets: [esp32]
+    dependencies: {}

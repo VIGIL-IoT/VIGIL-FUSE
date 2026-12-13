@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/validation/vulnerable-corpus/schemas/corpus-manifest-1.0.schema.json",
+  "title": "VIGIL-FUSE vulnerable corpus manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "corpus_version",
+    "origin",
+    "native_rules",
+    "capabilities",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "corpus_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "origin": {
+      "$ref": "#/$defs/origin"
+    },
+    "native_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/nativeRule"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fuse_version",
+        "main_sha",
+        "native_rule_count",
+        "capability_count",
+        "external_analyzers",
+        "producer_capabilities",
+        "support_matrix_sha256"
+      ],
+      "properties": {
+        "fuse_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "main_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "native_rule_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capability_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "external_analyzers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "producer_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "support_matrix_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "nativeRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "rule_version",
+        "category",
+        "scanner",
+        "positive_case",
+        "negative_case",
+        "reviewed_against_rule_version"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scanner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "positive_case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "negative_case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_against_rule_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "classification",
+        "support_label",
+        "execution_classes",
+        "disposition",
+        "reason",
+        "case_ids"
+      ],
+      "properties": {
+        "capability_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classification": {
+          "enum": [
+            "NATIVE_DETECTOR",
+            "STRUCTURAL_ANALYZER",
+            "EXTERNAL_PRODUCER",
+            "FORMAL_VALIDATOR",
+            "ACTIVE_VALIDATOR",
+            "REPORT_ONLY",
+            "INFRASTRUCTURE"
+          ]
+        },
+        "support_label": {
+          "enum": [
+            "detected",
+            "basic",
+            "supported",
+            "partial",
+            "experimental",
+            "planned",
+            "unsupported"
+          ]
+        },
+        "execution_classes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "disposition": {
+          "enum": [
+            "CORPUS_CASES",
+            "NOT_RUN_ACTIVE",
+            "NOT_APPLICABLE",
+            "OPTIONAL_EXTERNAL_NOT_RUN",
+            "SOLVER_FIXTURE_NOT_RUN",
+            "EXPERIMENTAL_NO_CORPUS_YET"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fixtureFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "rule_version",
+        "analyzer",
+        "category",
+        "file",
+        "start_line",
+        "applicability",
+        "validation_method",
+        "evidence_nonempty"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "rule_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "analyzer": {
+          "type": "string"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "file": {
+          "type": "string"
+        },
+        "start_line": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applicability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validation_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_nonempty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "capability",
+        "rule_id",
+        "rule_version",
+        "fixture",
+        "fixture_files",
+        "case_type",
+        "expected_signal",
+        "security_interpretation",
+        "notes",
+        "invocation",
+        "expected",
+        "target"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fixture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixture_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/fixtureFile"
+          }
+        },
+        "case_type": {
+          "enum": [
+            "positive",
+            "negative",
+            "abstention",
+            "partial",
+            "optional",
+            "capability"
+          ]
+        },
+        "expected_signal": {
+          "enum": [
+            "finding",
+            "no_finding",
+            "abstain",
+            "partial",
+            "unavailable",
+            "capability_evidence"
+          ]
+        },
+        "security_interpretation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "invocation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command",
+            "profile",
+            "args"
+          ],
+          "properties": {
+            "command": {
+              "enum": [
+                "scan",
+                "physical-reachability",
+                "flight-bus",
+                "seu",
+                "digital-twin"
+              ]
+            },
+            "profile": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "generic",
+                    "esp-idf",
+                    "zephyr",
+                    "embedded-linux",
+                    "rtl"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "findings_by_rule",
+            "findings",
+            "analyzer_statuses",
+            "capability_id",
+            "capability_status",
+            "discovery_complete",
+            "input_inventory_complete",
+            "exit_code",
+            "report_fields",
+            "artifacts_present"
+          ],
+          "properties": {
+            "findings_by_rule": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "findings": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/finding"
+              }
+            },
+            "analyzer_statuses": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "completed",
+                  "partial",
+                  "unavailable",
+                  "incompatible",
+                  "timeout",
+                  "unsupported",
+                  "skipped",
+                  "failed"
+                ]
+              }
+            },
+            "capability_id": {
+              "type": "string"
+            },
+            "capability_status": {
+              "enum": [
+                "completed",
+                "partial",
+                "unavailable",
+                "incompatible",
+                "timeout",
+                "unsupported",
+                "skipped",
+                "failed",
+                "detected",
+                "PHYSICALLY_EXPOSED"
+              ]
+            },
+            "discovery_complete": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "input_inventory_complete": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "exit_code": {
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "report_fields": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^[a-zA-Z0-9_]+(?:\\.[a-zA-Z0-9_]+)*$"
+              },
+              "additionalProperties": {}
+            },
+            "artifacts_present": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              }
+            },
+            "variants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["when_tools", "overrides"],
+                "properties": {
+                  "when_tools": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {"pattern": "^[A-Za-z0-9_.-]{1,64}$"},
+                    "additionalProperties": {"enum": ["available", "unavailable"]}
+                  },
+                  "overrides": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "exit_code": {"enum": [0, 1, 2]},
+                      "capability_status": {
+                        "enum": ["completed", "partial", "unavailable", "incompatible", "timeout", "unsupported", "skipped", "failed", "detected"]
+                      },
+                      "analyzer_statuses": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "enum": ["completed", "partial", "unavailable", "incompatible", "timeout", "unsupported", "skipped", "failed"]
+                        }
+                      },
+                      "report_fields": {
+                        "type": "object",
+                        "propertyNames": {"pattern": "^[a-zA-Z0-9_]+(?:\\.[a-zA-Z0-9_]+)*$"},
+                        "additionalProperties": {}
+                      },
+                      "artifacts_present": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

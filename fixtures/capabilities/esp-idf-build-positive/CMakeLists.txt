@@ -1,0 +1,1 @@
+project(synthetic_device)

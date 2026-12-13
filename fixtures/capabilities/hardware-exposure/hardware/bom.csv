@@ -1,0 +1,3 @@
+Ref,Value,Qty,Manufacturer,MPN,Revision
+U1,ESP32,1,Espressif,ESP32,v3.0
+U2,SPI flash,1,Synthetic,SYNTH-FLASH-001,unknown

@@ -1,0 +1,7 @@
+[flight_software.components.PAYLOAD]
+criticality = "medium"
+trust = "low"
+[flight_software.components.ADCS]
+criticality = "critical"
+[flight_software.messages.ADCS_CMD_MID]
+allowed_subscribers = ["ADCS"]

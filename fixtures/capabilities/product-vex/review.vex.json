@@ -1,0 +1,25 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "synthetic-device",
+      "purl": "pkg:generic/fuse-corpus-device@1.0"
+    }
+  },
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-1000",
+      "analysis": {
+        "state": "in_triage",
+        "detail": "Synthetic review record only."
+      },
+      "affects": [
+        {
+          "ref": "pkg:npm/synthetic-component@1.0.0"
+        }
+      ]
+    }
+  ]
+}
