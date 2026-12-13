@@ -13,10 +13,12 @@ from jsonschema import Draft202012Validator
 from scripts.run_project_benchmark import (
     ROOT,
     _controlled_coverage,
+    _corpus_digest,
     _fuse_source_identity,
     _manifest_matches_engine,
     _package_benchmark,
     _run_r_analysis,
+    _sha256_text_file,
     project_analysis_summary,
     validate_project_report,
 )
@@ -255,10 +257,7 @@ def test_committed_project_benchmark_and_r_outputs_match_canonical_sources() -> 
 
     source_path = ROOT / "reports" / "security-coverage" / "current.json"
     source = json.loads(source_path.read_text(encoding="utf-8"))
-    assert (
-        report["controlled_coverage"]["source_sha256"]
-        == hashlib.sha256(source_path.read_bytes()).hexdigest()
-    )
+    assert report["controlled_coverage"]["source_sha256"] == _sha256_text_file(source_path)
     assert report["controlled_coverage"]["case_count"] == len(source["cases"])
     assert report["controlled_coverage"]["cases"] == [
         {
@@ -289,9 +288,8 @@ def test_committed_project_benchmark_and_r_outputs_match_canonical_sources() -> 
     chart_dir = ROOT / "reports" / "project-benchmark" / "charts"
     assert {path.name for path in chart_dir.glob("*.svg")} == expected_charts
     assert all((chart_dir / name).stat().st_size > 0 for name in expected_charts)
-    markdown = (ROOT / "reports" / "project-benchmark" / "current.md").read_text(
-        encoding="utf-8"
-    )
+    assert report["rtl"]["corpus_sha256"] == _corpus_digest(ROOT / "tests" / "fixtures" / "rtl")
+    markdown = (ROOT / "reports" / "project-benchmark" / "current.md").read_text(encoding="utf-8")
     assert markdown.endswith("\n") and not markdown.endswith("\n\n")
     for scope in report["engine"]["scopes"]:
         assert f"| {scope['repository_id']} |" in markdown
@@ -303,11 +301,8 @@ def test_controlled_coverage_is_derived_from_the_frozen_artifact() -> None:
     coverage = _controlled_coverage()
 
     assert coverage["case_count"] == len(source["cases"])
-    assert (
-        coverage["source_sha256"]
-        == hashlib.sha256(
-            (ROOT / "reports/security-coverage/current.json").read_bytes()
-        ).hexdigest()
+    assert coverage["source_sha256"] == _sha256_text_file(
+        ROOT / "reports/security-coverage/current.json"
     )
     assert coverage["cases"] == [
         {
@@ -328,6 +323,22 @@ def test_manifest_determinism_uses_normalized_line_endings(tmp_path: Path) -> No
     assert _manifest_matches_engine(
         manifest_path, hashlib.sha256(b'{"repositories": []}\n').hexdigest()
     )
+
+
+def test_text_hash_and_rtl_corpus_digest_normalize_line_endings(tmp_path: Path) -> None:
+    line_feed = tmp_path / "lf.txt"
+    carriage_return_line_feed = tmp_path / "crlf.txt"
+    line_feed.write_bytes(b"module top;\nendmodule\n")
+    carriage_return_line_feed.write_bytes(b"module top;\r\nendmodule\r\n")
+    assert _sha256_text_file(line_feed) == _sha256_text_file(carriage_return_line_feed)
+
+    lf_corpus = tmp_path / "lf-corpus"
+    crlf_corpus = tmp_path / "crlf-corpus"
+    lf_corpus.mkdir()
+    crlf_corpus.mkdir()
+    (lf_corpus / "top.sv").write_bytes(line_feed.read_bytes())
+    (crlf_corpus / "top.sv").write_bytes(carriage_return_line_feed.read_bytes())
+    assert _corpus_digest(lf_corpus) == _corpus_digest(crlf_corpus)
 
 
 def test_fuse_and_harness_revisions_are_recorded_separately() -> None:
@@ -360,11 +371,26 @@ def test_r_analysis_matches_python_for_a_controlled_fixture(
     rscript = os.environ.get("FUSE_RSCRIPT") or shutil.which("Rscript")
     if not rscript:
         pytest.skip("Rscript is not installed on PATH")
+    r_project = ROOT / "research" / "R" / "project-benchmark"
+    package_probe = subprocess.run(
+        [
+            rscript,
+            "-e",
+            "required <- c('jsonlite', 'ggplot2', 'svglite'); "
+            "missing <- required[!vapply(required, requireNamespace, logical(1), quietly=TRUE)]; "
+            "if (length(missing)) quit(status=1)",
+        ],
+        cwd=r_project,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    if package_probe.returncode != 0 and not os.environ.get("FUSE_RSCRIPT"):
+        pytest.skip("locked R packages are not restored; the project R workflow validates them")
     report = _fixture_report()
     input_path = tmp_path / "current.json"
     input_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     output_dir = tmp_path / "analysis"
-    r_project = ROOT / "research" / "R" / "project-benchmark"
     monkeypatch.chdir(tmp_path)
 
     completed = _run_r_analysis(

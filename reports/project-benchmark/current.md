@@ -27,7 +27,7 @@ Controlled deterministic fixture outcomes describe exercised signals and abstent
 
 ## RTL parser comparison
 
-Corpus: `tests/fixtures/rtl@efecbb081fabf79330cc80217f925e4fd9db136bdcd563c458b67f46a2cbddf4`; files: 18.
+Corpus: `tests/fixtures/rtl@4b3c38086f4d2acdbb8fc9f19389fad45989bca1b6fcdafbe829ab7de840faba`; files: 18.
 Native parser: 30.802 ms. ANTLR parser: 6278.853 ms.
 Statuses, diagnostics, and extracted module, port, signal, assignment, process, and instance counts are preserved in the canonical JSON.
 

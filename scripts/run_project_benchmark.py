@@ -69,6 +69,11 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _sha256_text_file(path: Path) -> str:
+    """Hash text content after normalizing checkout CRLF endings to LF."""
+    return _sha256_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
+
+
 def _git_output(*arguments: str) -> str:
     return subprocess.run(
         ["git", *arguments],
@@ -280,7 +285,7 @@ def _controlled_coverage() -> dict[str, Any]:
         raise ProjectBenchmarkError("controlled security coverage contains an invalid case")
     return {
         "source_artifact": "reports/security-coverage/current.json",
-        "source_sha256": _sha256_file(COVERAGE_PATH),
+        "source_sha256": _sha256_text_file(COVERAGE_PATH),
         "dataset_id": source.get("dataset_id"),
         "dataset_sha256": source.get("dataset_sha256"),
         "case_count": len(cases),
@@ -308,7 +313,7 @@ def _corpus_digest(root: Path) -> str:
         relative = path.relative_to(root).as_posix().encode("utf-8")
         digest.update(len(relative).to_bytes(4, "big"))
         digest.update(relative)
-        digest.update(bytes.fromhex(_sha256_file(path)))
+        digest.update(bytes.fromhex(_sha256_text_file(path)))
     return digest.hexdigest()
 
 

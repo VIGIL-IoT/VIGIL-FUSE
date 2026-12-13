@@ -1,7 +1,7 @@
 {
   "analysis": {
     "schema_version": "fuse_project_benchmark_analysis_v1",
-    "benchmark_sha256": "fac6e5e9ff1ad8d342da4c19b3f47f7b6b583cad6b0451f8e7a064ca71cb2d0b",
+    "benchmark_sha256": "38695e824c216532598ae7062ffa35911535f8c43312776efba7b547912e3a26",
     "engine": {
       "repository_count": 4,
       "scope_count": 4,

@@ -48,6 +48,10 @@ repository commit hashes, per-scope measures, controlled coverage cases,
 parser results, determinism checks, report-generation validation, package
 sizes, and platform checks.
 
+SHA-256 values for tracked text inputs normalize CRLF checkout endings to LF,
+so the same repository content has the same source and RTL corpus hashes on
+Windows, Linux, and macOS. Built wheel and sdist hashes cover their raw bytes.
+
 Aggregate throughput is total scanned files divided by the sum of per-scope
 median runtimes. Per-repository throughput and memory values remain visible.
 RSS is sampled and may miss short peaks. Findings are scan observations, not
