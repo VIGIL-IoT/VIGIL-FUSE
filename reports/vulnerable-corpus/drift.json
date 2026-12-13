@@ -1,0 +1,17 @@
+{
+  "capabilities_discovered": 56,
+  "capabilities_dispositioned": 56,
+  "corpus_commit": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
+  "corpus_version": "1.0.0",
+  "external_analyzers_discovered": 6,
+  "generated_at": "2026-12-13T15:24:37.874549Z",
+  "manifest_sha256": "e450c24c8f89142def88825e45d7e3ed285e12fd7fc8fee47727cbd915a6133b",
+  "producer_capabilities_discovered": 14,
+  "reviews": [],
+  "rules_discovered": 14,
+  "rules_represented": 14,
+  "schema_version": "1.0",
+  "status": "CORPUS_CURRENT",
+  "support_matrix_sha256": "47bddd6bafa4007e79d36a8e71d0ff626acdf09bfbaf003716bd28c0bbc435f3",
+  "updates": []
+}
