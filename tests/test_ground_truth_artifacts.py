@@ -112,3 +112,11 @@ def test_ground_truth_source_digests_are_stable_across_checkout_line_endings(
 
     assert lf_output["source_dataset_sha256"] == crlf_output["source_dataset_sha256"]
     assert lf_output["source_evaluation_sha256"] == crlf_output["source_evaluation_sha256"]
+
+
+def test_exported_ground_truth_artifacts_use_lf_line_endings(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(exporter, "OUTPUT_DIR", tmp_path)
+
+    assert exporter.main() == 0
+    for path in tmp_path.glob("*.json"):
+        assert b"\r" not in path.read_bytes()

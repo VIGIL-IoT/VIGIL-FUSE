@@ -121,10 +121,14 @@ def main() -> int:
     supported, unsupported = build_outputs()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUTPUT_DIR / "synthetic-cases-v2.json").write_text(
-        json.dumps(supported, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(supported, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     (OUTPUT_DIR / "unsupported-cases-v2.json").write_text(
-        json.dumps(unsupported, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(unsupported, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print(
         json.dumps(
