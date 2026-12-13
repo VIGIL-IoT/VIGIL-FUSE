@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import sys
 import tarfile
@@ -16,6 +17,8 @@ from validate_vulnerable_corpus import compare_case_result  # noqa: E402
 from vulnerable_corpus_support import (  # noqa: E402
     _extract_archive,
     _local_schema_references,
+    _stable_text_sha256,
+    _text_sha256_line_ending_variants,
     _validate_invocation,
     compare_inventory,
 )
@@ -271,6 +274,42 @@ def test_inventory_drift_requires_an_explicit_update_for_new_entries() -> None:
     assert any("source.new" in item for item in result["updates"])
     assert any("trivy" in item for item in result["updates"])
     assert any("container.image" in item for item in result["updates"])
+
+
+def test_json_text_hashes_are_stable_across_line_endings() -> None:
+    lf_content = b'{"capabilities": []}\n'
+    crlf_content = lf_content.replace(b"\n", b"\r\n")
+
+    assert _stable_text_sha256(lf_content) == _stable_text_sha256(crlf_content)
+    assert hashlib.sha256(crlf_content).hexdigest() in _text_sha256_line_ending_variants(lf_content)
+
+
+def test_inventory_drift_accepts_recorded_crlf_support_matrix_hash() -> None:
+    lf_content = b'{"capabilities": []}\n'
+    lf_hash = _stable_text_sha256(lf_content)
+    crlf_hash = hashlib.sha256(lf_content.replace(b"\n", b"\r\n")).hexdigest()
+    manifest = {
+        "native_rules": [],
+        "capabilities": [],
+        "origin": {
+            "external_analyzers": [],
+            "producer_capabilities": [],
+            "support_matrix_sha256": crlf_hash,
+        },
+    }
+    inventory = {
+        "rules": {},
+        "capabilities": {},
+        "external_analyzers": [],
+        "producer_capabilities": [],
+        "support_matrix_sha256": lf_hash,
+        "support_matrix_sha256_variants": _text_sha256_line_ending_variants(lf_content),
+    }
+
+    result = compare_inventory(manifest, inventory)
+
+    assert result["status"] == "CORPUS_CURRENT"
+    assert result["reviews"] == []
 
 
 def test_rule_version_change_requires_review_without_overwriting_the_baseline() -> None:

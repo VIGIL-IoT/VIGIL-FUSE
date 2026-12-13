@@ -24,6 +24,21 @@ MAX_FIXTURE_BYTES = 5 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 DEFAULT_CORPUS_BRANCH = "validation/vulnerable-corpus"
 
+
+def _normalized_text_bytes(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _stable_text_sha256(data: bytes) -> str:
+    return hashlib.sha256(_normalized_text_bytes(data)).hexdigest()
+
+
+def _text_sha256_line_ending_variants(data: bytes) -> tuple[str, ...]:
+    normalized = _normalized_text_bytes(data)
+    crlf = normalized.replace(b"\n", b"\r\n")
+    digests = {hashlib.sha256(normalized).hexdigest(), hashlib.sha256(crlf).hexdigest()}
+    return tuple(sorted(digests))
+
 ALLOWED_SCAN_FLAGS = {
     "--no-network",
     "--no-sbom",
@@ -490,7 +505,7 @@ def load_corpus(root: Path) -> tuple[dict[str, Any], str]:
             ):
                 raise ValueError(f"Unsafe optional-tool expectation override in {case_id}")
 
-    manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest_digest = _stable_text_sha256(manifest_bytes)
     if not schema_bytes:
         raise ValueError("Corpus schema is empty")
     return manifest, manifest_digest
@@ -536,12 +551,14 @@ def current_inventory(*, prefer_installed: bool = False) -> dict[str, Any]:
         rule.id: {"rule_version": rule.version, "category": rule.category}
         for rule in RULES
     }
+    matrix_hashes = _text_sha256_line_ending_variants(matrix_bytes)
     return {
         "rules": rules,
         "capabilities": capabilities,
         "external_analyzers": sorted(SUPPORTED_ANALYZERS),
         "producer_capabilities": sorted(PRODUCER_CAPABILITIES),
-        "support_matrix_sha256": hashlib.sha256(matrix_bytes).hexdigest(),
+        "support_matrix_sha256": _stable_text_sha256(matrix_bytes),
+        "support_matrix_sha256_variants": matrix_hashes,
     }
 
 
@@ -596,7 +613,11 @@ def compare_inventory(manifest: dict[str, Any], inventory: dict[str, Any]) -> di
     for capability_id in sorted(declared_producers - live_producers):
         review.append(f"ORPHANED PRODUCER CAPABILITY: {capability_id} is no longer registered")
 
-    if origin["support_matrix_sha256"] != inventory["support_matrix_sha256"]:
+    recorded_support_hash = origin["support_matrix_sha256"]
+    current_support_hashes = set(
+        inventory.get("support_matrix_sha256_variants", (inventory["support_matrix_sha256"],))
+    )
+    if recorded_support_hash not in current_support_hashes:
         review.append("CORPUS REVIEW REQUIRED: support-matrix.json changed since the recorded snapshot")
 
     status = (
