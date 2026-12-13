@@ -536,8 +536,7 @@ def parse_systemverilog(
         )
     if len(source_bytes) > _MAX_FILE_BYTES:
         return _failure(path, "resource-limit", "source exceeds the 2 MiB parser limit")
-    parse_deadline = min(deadline, time.monotonic() + timeout_seconds)
-    if time.monotonic() >= parse_deadline:
+    if time.monotonic() >= deadline:
         return _failure(path, "resource-limit", "parser deadline expired before parsing")
     if _max_delimiter_depth(source, _MAX_NESTING):
         return _failure(path, "resource-limit", "source nesting exceeds the parser limit")
@@ -557,6 +556,12 @@ def parse_systemverilog(
             "ANTLR runtime or generated parser package is unavailable",
             status="unsupported",
         )
+
+    # Generated parser import is fixed one-time initialization, not per-file parsing work.
+    # Re-check the scan-wide deadline afterward before starting file work.
+    parse_deadline = min(deadline, time.monotonic() + timeout_seconds)
+    if time.monotonic() >= parse_deadline:
+        return _failure(path, "resource-limit", "parser deadline expired before parsing")
 
     lexer = lexer_type(antlr4.InputStream(source))
     lexer_errors = _BoundedErrorListener(path, "lexer")
