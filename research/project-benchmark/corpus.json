@@ -1,0 +1,190 @@
+{
+  "repositories": [
+    {
+      "checkout_scope": [
+        "Mynewt kernel and system code",
+        "hardware and target definitions",
+        "networking and NimBLE components"
+      ],
+      "commit": "73c201517aae919ce521f73177d8a91099f6a539",
+      "id": "mynewt-core",
+      "license_path": "LICENSE",
+      "license_spdx": "Apache-2.0",
+      "name": "apache/mynewt-core",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "mynewt-core",
+          "includes": [
+            "apps/**",
+            "kernel/**",
+            "nimble/**",
+            "sys/**",
+            "hw/**",
+            "targets/**",
+            "Kconfig",
+            "Makefile"
+          ],
+          "scope": "Mynewt kernel, system, hardware, targets, networking, and NimBLE source",
+          "target_label": "apache/mynewt-core, selected embedded source"
+        }
+      ],
+      "url": "https://github.com/apache/mynewt-core"
+    },
+    {
+      "checkout_scope": [
+        "TLS and cryptographic library source",
+        "public headers and configuration",
+        "programs and examples"
+      ],
+      "commit": "03e1438089654fb884ac48e0f3cd0049cfe2c102",
+      "id": "mbedtls",
+      "license_path": "LICENSE",
+      "license_spdx": "NOASSERTION",
+      "name": "Mbed-TLS/mbedtls",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "mbedtls",
+          "includes": [
+            "library/**",
+            "include/**",
+            "programs/**",
+            "configs/**",
+            "CMakeLists.txt",
+            "Makefile"
+          ],
+          "scope": "Mbed TLS library, public headers, configuration, programs, and examples",
+          "target_label": "Mbed-TLS/mbedtls, selected source and configuration"
+        }
+      ],
+      "url": "https://github.com/Mbed-TLS/mbedtls"
+    },
+    {
+      "checkout_scope": [
+        "OpenThread protocol implementation",
+        "platform and example code",
+        "public headers and build configuration"
+      ],
+      "commit": "1f6c3ad43306f037dda60cd3e39998772016be10",
+      "id": "openthread",
+      "license_path": "LICENSE",
+      "license_spdx": "BSD-3-Clause",
+      "name": "openthread/openthread",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "openthread",
+          "includes": [
+            "src/**",
+            "examples/**",
+            "include/**",
+            "CMakeLists.txt",
+            "Makefile"
+          ],
+          "scope": "OpenThread source, examples, public headers, and root build configuration",
+          "target_label": "openthread/openthread, selected embedded source"
+        }
+      ],
+      "url": "https://github.com/openthread/openthread"
+    },
+    {
+      "checkout_scope": [
+        "ESP-IDF components and examples",
+        "project configuration and component manifests",
+        "board and peripheral integration code"
+      ],
+      "commit": "35b831cfa84d132d66cb88f7b6f131632ed4f726",
+      "id": "esp-iot-solution",
+      "license_path": "LICENSE",
+      "license_spdx": "Apache-2.0",
+      "name": "espressif/esp-iot-solution",
+      "profile": "esp-idf",
+      "scans": [
+        {
+          "id": "esp-iot-solution",
+          "includes": [
+            "components/**",
+            "examples/**",
+            "CMakeLists.txt",
+            "idf_component.yml",
+            "sdkconfig.defaults*"
+          ],
+          "scope": "ESP-IoT-Solution components, examples, sdkconfig defaults, and component manifests",
+          "target_label": "espressif/esp-iot-solution, selected ESP-IDF source"
+        }
+      ],
+      "url": "https://github.com/espressif/esp-iot-solution"
+    },
+    {
+      "checkout_scope": [
+        "Home Assistant core runtime and MQTT integration",
+        "Python dependency metadata",
+        "GitHub Actions workflows"
+      ],
+      "commit": "90965000d71f655ebe5c3338da39760627fd3aac",
+      "id": "home-assistant-core",
+      "license_path": "LICENSE.md",
+      "license_spdx": "Apache-2.0",
+      "name": "home-assistant/core",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "home-assistant-core",
+          "includes": [
+            "homeassistant/core/**",
+            "homeassistant/components/mqtt/**",
+            "pyproject.toml",
+            "requirements_test.txt",
+            ".github/workflows/**"
+          ],
+          "scope": "Core runtime, MQTT integration, dependency metadata, and CI workflows",
+          "target_label": "home-assistant/core, selected IoT runtime source"
+        }
+      ],
+      "url": "https://github.com/home-assistant/core"
+    },
+    {
+      "checkout_scope": [
+        "C++ simulator implementation and internal headers",
+        "SystemVerilog regression inputs",
+        "GitHub Actions workflows"
+      ],
+      "commit": "2fdcf27f4e83d4978cdb2a2ea3aa934f4d011f4a",
+      "id": "verilator",
+      "license_path": "LICENSE",
+      "license_spdx": "NOASSERTION",
+      "name": "verilator/verilator",
+      "profile": "generic",
+      "scans": [
+        {
+          "id": "verilator",
+          "includes": [
+            "src/**",
+            "include/**",
+            "test_regress/t/**",
+            ".github/workflows/**",
+            "Makefile"
+          ],
+          "scope": "Verilator C++ implementation, headers, SystemVerilog tests, and CI workflows",
+          "target_label": "verilator/verilator, selected simulator source"
+        }
+      ],
+      "url": "https://github.com/verilator/verilator"
+    }
+  ],
+  "schema_version": "fuse_project_benchmark_corpus_v1",
+  "selected_at_utc": "2026-12-13T17:44:15Z",
+  "selection_protocol": {
+    "interpretation": "Purposive engineering cohort, not a representative population or security-accuracy dataset. Candidate counts are unadjudicated observations.",
+    "purpose": "Measure FUSE engineering behavior across IoT, embedded, cryptographic, Python, C++, CI, and RTL source scopes.",
+    "rule_tuning_during_selection": false,
+    "selection_basis": [
+      "Four previously pinned public IoT/embedded projects preserve continuity with the initial engine cohort.",
+      "Home Assistant Core adds Python runtime, dependency metadata, and CI coverage.",
+      "Verilator adds a C++ simulator and SystemVerilog regression source.",
+      "Repository scopes and commits were fixed before running the expanded product benchmark."
+    ]
+  },
+  "version": "1.0.0"
+}

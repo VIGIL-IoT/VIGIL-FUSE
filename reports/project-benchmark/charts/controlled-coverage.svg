@@ -29,38 +29,39 @@
 <rect x='0.000000000000064' y='0.00' width='720.00' height='360.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
 </g>
 <defs>
-  <clipPath id='cpOTguOTF8NzE0LjUyfDIzLjE4fDMyOC41MA=='>
-    <rect x='98.91' y='23.18' width='615.61' height='305.33' />
+  <clipPath id='cpODYuMTl8NjIwLjk1fDM4Ljg1fDMyOC41MA=='>
+    <rect x='86.19' y='38.85' width='534.76' height='289.65' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpOTguOTF8NzE0LjUyfDIzLjE4fDMyOC41MA==)'>
-<polyline points='98.91,293.27 714.52,293.27 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='98.91,234.56 714.52,234.56 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='98.91,175.84 714.52,175.84 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='98.91,117.12 714.52,117.12 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='98.91,58.41 714.52,58.41 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='126.89,328.50 126.89,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='319.87,328.50 319.87,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='512.86,328.50 512.86,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='705.84,328.50 705.84,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<rect x='126.89' y='149.42' width='192.98' height='52.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #B56B3C;' />
-<rect x='126.89' y='90.70' width='540.35' height='52.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #B56B3C;' />
-<rect x='126.89' y='208.13' width='164.03' height='52.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #B56B3C;' />
-<rect x='126.89' y='266.85' width='9.65' height='52.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #B56B3C;' />
-<rect x='126.89' y='31.98' width='559.65' height='52.84' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #B56B3C;' />
+<g clip-path='url(#cpODYuMTl8NjIwLjk1fDM4Ljg1fDMyOC41MA==)'>
+<polyline points='86.19,183.68 620.95,183.68 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='110.50,328.50 110.50,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='238.43,328.50 238.43,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='366.37,328.50 366.37,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='494.30,328.50 494.30,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='487.90' y='105.23' width='108.74' height='156.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #F8766D;' />
+<rect x='116.90' y='105.23' width='371.01' height='156.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #00BA38;' />
+<rect x='110.50' y='105.23' width='6.40' height='156.89' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #619CFF;' />
+<text x='542.27' y='186.73' text-anchor='middle' style='font-size: 8.54px;fill: #FFFFFF; font-family: "Arial";' textLength='41.77px' lengthAdjust='spacingAndGlyphs'>17 (22.4%)</text>
+<text x='302.40' y='186.73' text-anchor='middle' style='font-size: 8.54px;fill: #FFFFFF; font-family: "Arial";' textLength='41.77px' lengthAdjust='spacingAndGlyphs'>58 (76.3%)</text>
+<text x='113.70' y='186.73' text-anchor='middle' style='font-size: 8.54px;fill: #FFFFFF; font-family: "Arial";' textLength='32.27px' lengthAdjust='spacingAndGlyphs'>1 (1.3%)</text>
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA=)'>
-<text x='93.98' y='296.42' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='50.36px' lengthAdjust='spacingAndGlyphs'>Unsupported</text>
-<text x='93.98' y='237.71' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='79.70px' lengthAdjust='spacingAndGlyphs'>Expected abstention</text>
-<text x='93.98' y='178.99' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='40.58px' lengthAdjust='spacingAndGlyphs'>Supported</text>
-<text x='93.98' y='120.27' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='24.92px' lengthAdjust='spacingAndGlyphs'>Partial</text>
-<text x='93.98' y='61.56' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='88.50px' lengthAdjust='spacingAndGlyphs'>Expected signal match</text>
-<text x='126.89' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='319.87' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>20</text>
-<text x='512.86' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>40</text>
-<text x='705.84' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>60</text>
-<text x='406.72' y='352.20' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='55.69px' lengthAdjust='spacingAndGlyphs'>Case count</text>
-<text x='98.91' y='14.93' style='font-size: 13.20px; font-family: "Arial";' textLength='167.05px' lengthAdjust='spacingAndGlyphs'>Controlled security coverage</text>
+<text x='81.26' y='186.83' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='75.78px' lengthAdjust='spacingAndGlyphs'>All controlled cases</text>
+<text x='110.50' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='238.43' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='366.37' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>40</text>
+<text x='494.30' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>60</text>
+<text x='353.57' y='352.20' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='55.69px' lengthAdjust='spacingAndGlyphs'>Case count</text>
+<text x='637.39' y='158.96' style='font-size: 11.00px; font-family: "Arial";' textLength='44.66px' lengthAdjust='spacingAndGlyphs'>Outcome</text>
+<rect x='638.10' y='166.30' width='15.86' height='15.86' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #F8766D;' />
+<rect x='638.10' y='183.58' width='15.86' height='15.86' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #00BA38;' />
+<rect x='638.10' y='200.86' width='15.86' height='15.86' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #619CFF;' />
+<text x='660.15' y='177.39' style='font-size: 8.80px; font-family: "Arial";' textLength='38.14px' lengthAdjust='spacingAndGlyphs'>abstained</text>
+<text x='660.15' y='194.67' style='font-size: 8.80px; font-family: "Arial";' textLength='18.59px' lengthAdjust='spacingAndGlyphs'>pass</text>
+<text x='660.15' y='211.95' style='font-size: 8.80px; font-family: "Arial";' textLength='48.89px' lengthAdjust='spacingAndGlyphs'>unsupported</text>
+<text x='86.19' y='31.05' style='font-size: 11.00px; font-family: "Arial";' textLength='207.47px' lengthAdjust='spacingAndGlyphs'>Counts and shares of the frozen fixture set</text>
+<text x='86.19' y='14.93' style='font-size: 13.20px; font-family: "Arial";' textLength='160.44px' lengthAdjust='spacingAndGlyphs'>Controlled fixture outcomes</text>
 </g>
 </g>
 </svg>

@@ -1,0 +1,87 @@
+{
+  "schema_version": "fuse_project_formal_evidence_v1",
+  "campaign": "published-0.7.0rc2-formal-validation",
+  "source_document": "docs/releases/0.7-formal-validation.md",
+  "source_document_sha256": "8f9403ae71f7f9c4a1867ff234b6e56bf50af5ff078473c0c3911b9690c8b407",
+  "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+  "source_hash_note": "source_sha256 values retain the recorded Windows run-input hashes; source_git_blob_sha256 values bind each LF-normalized fixture in the exact release Git tree.",
+  "bound_transitions": 4,
+  "regression": {
+    "module_count": 9,
+    "passed": 173,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 13.99
+  },
+  "tool_versions": {
+    "z3": "4.15.5",
+    "cvc5": "1.0.1-dev.2.77d0bec48 (reports local modifications)",
+    "yosys": "0.71+220",
+    "symbiyosys": "v0.71-7-gb21f778",
+    "spin": "NOT_AVAILABLE"
+  },
+  "cases": [
+    {
+      "fixture": "tests/fixtures/formal_hardware/debug_control.sv",
+      "source_sha256": "dd50f19e81c3c2a1cecca38d91f8659f8dde7cafe64fd8f65ca8f145850ca977",
+      "source_git_blob_sha256": "59b4b72d57a5bb6e53ebb4ce067336baf0da4e7ba9559da84ea356759393dfd9",
+      "outcome": "AGREEMENT_BOUNDED_NO_COUNTEREXAMPLE",
+      "backend_results": [
+        { "backend": "custom_smt_z3", "result": "UNSAT", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "custom_smt_cvc5", "result": "UNSAT", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_z3", "result": "BOUNDED_NO_COUNTEREXAMPLE", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_cvc5", "result": "BOUNDED_NO_COUNTEREXAMPLE", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null }
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/formal_hardware/debug_control_unguarded.sv",
+      "source_sha256": "a1d6c29be6c2052101c6462ea81829e9392211a0c78bf69f559afec2366e9d40",
+      "source_git_blob_sha256": "97f1605df1ae2f95a46b311416697422cee4e5840c5914d7302a24025222cd48",
+      "outcome": "AGREEMENT_COUNTEREXAMPLE",
+      "backend_results": [
+        { "backend": "custom_smt_z3", "result": "SAT", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "custom_smt_cvc5", "result": "SAT", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_z3", "result": "COUNTEREXAMPLE_FOUND", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_cvc5", "result": "COUNTEREXAMPLE_FOUND", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null }
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/formal/guard_latched.sv",
+      "source_sha256": "d1378cf26946d003906f0244ab14dc72d9c7d1ec2c08bd74b07ffc548c043a6d",
+      "source_git_blob_sha256": "f2823f30acab1e75b638915b21fc9a662b6e0cc886c9aab281333a08394d68b4",
+      "outcome": "AGREEMENT_COUNTEREXAMPLE",
+      "backend_results": [
+        { "backend": "custom_smt_z3", "result": "SAT", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "custom_smt_cvc5", "result": "SAT", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_z3", "result": "COUNTEREXAMPLE_FOUND", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_cvc5", "result": "COUNTEREXAMPLE_FOUND", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null }
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/formal_hardware/debug_control_no_reset.sv",
+      "source_sha256": "8a4e6e20dd91db888a82dd7c81e05d0d4818c7ad21ce683cfd54191b2fcdb7b9",
+      "source_git_blob_sha256": "b296ad3a68e920978a59628fa62741c6ced7fb9cfa701adf10552130aea07dee",
+      "outcome": "INCONCLUSIVE",
+      "backend_results": [
+        { "backend": "custom_smt_z3", "result": "UNSUPPORTED", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "custom_smt_cvc5", "result": "UNSUPPORTED", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_z3", "result": "NOT_RUN", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_cvc5", "result": "NOT_RUN", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null }
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/formal_hardware/debug_control_no_clock.sv",
+      "source_sha256": "f75b75606a78bb8de6a928f47a541fa893981486dba8bf2893f5754d94dae2ac",
+      "source_git_blob_sha256": "43a3fee998aef640e8f45b69b02ceb2dd7fe9ec5a915f3f1ddf6e4929c0850b1",
+      "outcome": "INCONCLUSIVE",
+      "backend_results": [
+        { "backend": "custom_smt_z3", "result": "UNSUPPORTED", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "custom_smt_cvc5", "result": "UNSUPPORTED", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_z3", "result": "NOT_RUN", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null },
+        { "backend": "symbiyosys_cvc5", "result": "NOT_RUN", "runtime_seconds": null, "trace_produced": null, "artifact_size_bytes": null }
+      ]
+    }
+  ],
+  "model_incomplete_fixture": "NOT_REPRESENTED",
+  "limitation": "Bounded outcomes apply only to the recorded one-bit transition models, assumptions, synchronous reset, and four-transition bound. Bounded no-counterexample is not an unbounded proof or a statement about released hardware. Per-case solver runtime and trace artifact sizes were not reported in the exact-RC2 evidence and remain null."
+}

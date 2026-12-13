@@ -80,6 +80,36 @@ def _median_absolute_deviation(values: list[float]) -> float:
     return statistics.median(abs(value - center) for value in values)
 
 
+def summarize_process_tree_rss(
+    peak_samples: list[int],
+    sample_counts: list[int],
+    inaccessible_process_samples: int,
+) -> dict[str, Any]:
+    """Summarize sampled RSS without treating a missing sample as zero memory."""
+    if len(peak_samples) != len(sample_counts) or not peak_samples:
+        raise ValueError("RSS samples and per-run counts must have matching non-empty lengths")
+    if any(type(value) is not int or value < 0 for value in peak_samples):
+        raise ValueError("RSS observations must be nonnegative integers")
+    if any(type(value) is not int or value < 0 for value in sample_counts):
+        raise ValueError("RSS sample counts must be nonnegative integers")
+    if type(inaccessible_process_samples) is not int or inaccessible_process_samples < 0:
+        raise ValueError("inaccessible process count must be a nonnegative integer")
+
+    samples = [value if count > 0 else None for value, count in zip(peak_samples, sample_counts)]
+    measured = [value for value in samples if value is not None]
+    sampling_complete = all(count > 0 for count in sample_counts) and inaccessible_process_samples == 0
+    status = "NOT_MEASURED" if not measured else "MEASURED" if sampling_complete else "PARTIAL"
+    return {
+        "status": status,
+        "samples": samples,
+        "maximum": max(measured) if measured else None,
+        "process_samples_per_run": sample_counts,
+        "inaccessible_process_samples": inaccessible_process_samples,
+        "sampling_complete": sampling_complete,
+        "measurement_method": "psutil sampled RSS summed across the benchmark process and visible descendants",
+    }
+
+
 def summarize_samples(
     samples: list[float], *, files_scanned: int, source_bytes_read: int
 ) -> dict[str, Any]:
@@ -373,14 +403,9 @@ def _scope_measurement(
         "warmup_count": warmups,
         "warmup_seconds": [round(value, 6) for value in warmup_timings],
         "repetition_count": repetitions,
-        "process_tree_rss_bytes": {
-            "samples": rss_peak_samples,
-            "maximum": max(rss_peak_samples),
-            "process_samples_per_run": rss_sample_counts,
-            "inaccessible_process_samples": inaccessible_process_samples,
-            "sampling_complete": all(count > 0 for count in rss_sample_counts)
-            and inaccessible_process_samples == 0,
-        },
+        "process_tree_rss_bytes": summarize_process_tree_rss(
+            rss_peak_samples, rss_sample_counts, inaccessible_process_samples
+        ),
         **measured,
     }
 
@@ -617,10 +642,16 @@ def main() -> int:
         print(f"Measured {len(result['scopes'])} pinned repository scopes on {platform.system()}.")
         for scope in result["scopes"]:
             times = scope["wall_time_seconds"]
+            maximum_rss = scope["process_tree_rss_bytes"]["maximum"]
+            rss_label = (
+                f"peak RSS {maximum_rss / (1024 * 1024):.1f} MiB, "
+                if maximum_rss is not None
+                else "peak RSS NOT_MEASURED, "
+            )
             print(
                 f"{scope['repository_id']}/{scope['scan_id']}: "
                 f"{scope['files_scanned']} files, median {times['median']:.3f}s, "
-                f"peak RSS {scope['process_tree_rss_bytes']['maximum'] / (1024 * 1024):.1f} MiB, "
+                f"{rss_label}"
                 f"{scope['finding_count']} signals, discovery_complete={scope['discovery_complete']}"
             )
         print(f"JSON report written to {output}")

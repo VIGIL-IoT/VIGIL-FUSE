@@ -29,37 +29,42 @@
 <rect x='0.00' y='0.00' width='720.00' height='360.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
 </g>
 <defs>
-  <clipPath id='cpNzAuMDR8NzE0LjUyfDIzLjE4fDMyOC41MA=='>
-    <rect x='70.04' y='23.18' width='644.48' height='305.33' />
+  <clipPath id='cpOTAuMDh8NzE0LjUyfDM4Ljg1fDMyOC41MA=='>
+    <rect x='90.08' y='38.85' width='624.44' height='289.65' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpNzAuMDR8NzE0LjUyfDIzLjE4fDMyOC41MA==)'>
-<polyline points='70.04,284.89 714.52,284.89 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='70.04,212.19 714.52,212.19 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='70.04,139.49 714.52,139.49 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='70.04,66.80 714.52,66.80 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='99.33,328.50 99.33,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='241.70,328.50 241.70,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='384.07,328.50 384.07,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='526.44,328.50 526.44,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<polyline points='668.81,328.50 668.81,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
-<rect x='99.33' y='106.78' width='437.41' height='65.43' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
-<rect x='99.33' y='252.17' width='98.86' height='65.43' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
-<rect x='99.33' y='179.48' width='319.90' height='65.43' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
-<rect x='99.33' y='34.08' width='585.90' height='65.43' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
+<g clip-path='url(#cpOTAuMDh8NzE0LjUyfDM4Ljg1fDMyOC41MA==)'>
+<polyline points='90.08,300.47 714.52,300.47 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='90.08,253.75 714.52,253.75 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='90.08,207.04 714.52,207.04 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='90.08,160.32 714.52,160.32 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='90.08,113.60 714.52,113.60 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='90.08,66.88 714.52,66.88 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='118.47,328.50 118.47,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='283.80,328.50 283.80,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='449.13,328.50 449.13,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='614.46,328.50 614.46,38.85 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='118.47' y='139.30' width='280.01' height='42.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
+<rect x='118.47' y='232.73' width='61.66' height='42.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
+<rect x='118.47' y='186.01' width='206.13' height='42.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
+<rect x='118.47' y='92.58' width='385.43' height='42.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
+<rect x='118.47' y='279.45' width='45.22' height='42.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
+<rect x='118.47' y='45.86' width='567.67' height='42.05' style='stroke-width: 1.07; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #187782;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHwzNjAuMDA=)'>
-<text x='65.10' y='288.04' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='30.80px' lengthAdjust='spacingAndGlyphs'>mbedtls</text>
-<text x='65.10' y='215.34' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='44.48px' lengthAdjust='spacingAndGlyphs'>openthread</text>
-<text x='65.10' y='142.64' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='50.34px' lengthAdjust='spacingAndGlyphs'>mynewt-core</text>
-<text x='65.10' y='69.95' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='59.62px' lengthAdjust='spacingAndGlyphs'>esp-iot-solution</text>
-<text x='99.33' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='241.70' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='9.78px' lengthAdjust='spacingAndGlyphs'>50</text>
-<text x='384.07' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>100</text>
-<text x='526.44' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>150</text>
-<text x='668.81' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>200</text>
-<text x='392.28' y='352.20' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='164.59px' lengthAdjust='spacingAndGlyphs'>Files per second at scope median</text>
-<text x='70.04' y='14.93' style='font-size: 13.20px; font-family: "Arial";' textLength='133.34px' lengthAdjust='spacingAndGlyphs'>FUSE scan throughput</text>
+<text x='85.15' y='303.62' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='79.67px' lengthAdjust='spacingAndGlyphs'>home-assistant-core</text>
+<text x='85.15' y='256.90' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='30.80px' lengthAdjust='spacingAndGlyphs'>mbedtls</text>
+<text x='85.15' y='210.19' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='44.48px' lengthAdjust='spacingAndGlyphs'>openthread</text>
+<text x='85.15' y='163.47' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='50.34px' lengthAdjust='spacingAndGlyphs'>mynewt-core</text>
+<text x='85.15' y='116.75' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='59.62px' lengthAdjust='spacingAndGlyphs'>esp-iot-solution</text>
+<text x='85.15' y='70.03' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='31.27px' lengthAdjust='spacingAndGlyphs'>verilator</text>
+<text x='118.47' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='283.80' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='449.13' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>200</text>
+<text x='614.46' y='339.74' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>300</text>
+<text x='402.30' y='352.20' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='80.75px' lengthAdjust='spacingAndGlyphs'>Files per second</text>
+<text x='90.08' y='31.05' style='font-size: 11.00px; font-family: "Arial";' textLength='146.19px' lengthAdjust='spacingAndGlyphs'>Per-repository scope medians</text>
+<text x='90.08' y='14.93' style='font-size: 13.20px; font-family: "Arial";' textLength='133.34px' lengthAdjust='spacingAndGlyphs'>FUSE scan throughput</text>
 </g>
 </g>
 </svg>

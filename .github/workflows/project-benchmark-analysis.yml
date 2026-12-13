@@ -4,9 +4,12 @@ on:
   push:
     paths:
       - "reports/project-benchmark/**"
+      - "README.md"
       - "research/project-benchmark/**"
       - "research/R/project-benchmark/**"
       - "scripts/run_project_benchmark.py"
+      - "scripts/archive_project_benchmark.py"
+      - "scripts/render_project_benchmark_readme.py"
       - "scripts/benchmark_repository_cohort.py"
       - "scripts/compare_rtl_parsers.py"
       - "site/benchmarks/**"
@@ -14,6 +17,7 @@ on:
       - "scripts/build-site.mjs"
       - "vite.config.mjs"
       - "tests/test_project_benchmark.py"
+      - "tests/test_project_benchmark_readme.py"
       - "tests/test_site_build.py"
       - "tests/site/fuse-project-benchmark.test.mjs"
       - "package-lock.json"
@@ -21,9 +25,12 @@ on:
   pull_request:
     paths:
       - "reports/project-benchmark/**"
+      - "README.md"
       - "research/project-benchmark/**"
       - "research/R/project-benchmark/**"
       - "scripts/run_project_benchmark.py"
+      - "scripts/archive_project_benchmark.py"
+      - "scripts/render_project_benchmark_readme.py"
       - "scripts/benchmark_repository_cohort.py"
       - "scripts/compare_rtl_parsers.py"
       - "site/benchmarks/**"
@@ -31,6 +38,7 @@ on:
       - "scripts/build-site.mjs"
       - "vite.config.mjs"
       - "tests/test_project_benchmark.py"
+      - "tests/test_project_benchmark_readme.py"
       - "tests/test_site_build.py"
       - "tests/site/fuse-project-benchmark.test.mjs"
       - "package-lock.json"
@@ -70,7 +78,11 @@ jobs:
         with:
           working-directory: research/R/project-benchmark
       - name: Validate benchmark schema and R/Python parity
-        run: python -m pytest -q tests/test_project_benchmark.py
+        run: python -m pytest -q tests/test_project_benchmark.py tests/test_project_benchmark_readme.py
+      - name: Validate archived snapshot index and generated README summary
+        run: |
+          python scripts/archive_project_benchmark.py --check
+          python scripts/render_project_benchmark_readme.py --check
       - name: Recompute and check generated R outputs
         working-directory: research/R/project-benchmark
         run: Rscript analyze.R --check

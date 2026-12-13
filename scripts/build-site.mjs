@@ -1,7 +1,8 @@
-import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { build } from "vite";
+import { assertRegularTree } from "./site_build_safety.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const site = resolve(root, "site");
@@ -69,8 +70,19 @@ await writeFile(resolve(benchmarkOutput, "index.json"), `${JSON.stringify({ snap
 
 const projectBenchmarkSource = resolve(root, "reports", "project-benchmark");
 const projectBenchmarkOutput = resolve(output, "data", "project-benchmark");
+let projectBenchmarkSourceExists = true;
+try {
+  await lstat(projectBenchmarkSource);
+} catch (error) {
+  if (error.code === "ENOENT") projectBenchmarkSourceExists = false;
+  else throw error;
+}
+if (projectBenchmarkSourceExists) {
+  await assertRegularTree(projectBenchmarkSource);
+}
 await mkdir(resolve(projectBenchmarkOutput, "charts"), { recursive: true });
-for (const name of ["current.json", "analysis-summary.json", "controlled-coverage.json", "current.md"]) {
+await mkdir(resolve(projectBenchmarkOutput, "snapshots"), { recursive: true });
+for (const name of ["current.json", "analysis-summary.json", "controlled-coverage.json", "current.md", "index.json"]) {
   try {
     await cp(resolve(projectBenchmarkSource, name), resolve(projectBenchmarkOutput, name));
   } catch (error) {
@@ -86,6 +98,15 @@ try {
       );
     }
   }
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+try {
+  await cp(
+    resolve(projectBenchmarkSource, "snapshots"),
+    resolve(projectBenchmarkOutput, "snapshots"),
+    { recursive: true }
+  );
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
 }

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -102,6 +103,7 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
         "data/project-benchmark/analysis-summary.json",
         "data/project-benchmark/controlled-coverage.json",
         "data/project-benchmark/current.md",
+        "data/project-benchmark/index.json",
         "data/project-benchmark/charts/scan-throughput.svg",
         "data/project-benchmark/charts/scan-time-vs-size.svg",
         "data/project-benchmark/charts/memory-by-repository.svg",
@@ -110,6 +112,20 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
     ]
     for route in routes:
         assert (DIST / route).is_file(), route
+
+    project_report_root = ROOT / "reports" / "project-benchmark"
+    project_dist_root = DIST / "data" / "project-benchmark"
+    snapshot_index = json.loads(
+        (project_report_root / "index.json").read_text(encoding="utf-8")
+    )
+    for snapshot in snapshot_index["snapshots"]:
+        for field in ("benchmark_path", "analysis_path", "markdown_path"):
+            artifact_path = Path(*snapshot[field].split("/"))
+            source = project_report_root / artifact_path
+            output = project_dist_root / artifact_path
+            assert source.is_file(), source
+            assert output.is_file(), output.relative_to(DIST)
+            assert output.read_bytes() == source.read_bytes(), output.relative_to(DIST)
 
     preserved = [
         (SITE / "data" / "support-matrix.json", DIST / "data" / "support-matrix.json"),
@@ -130,6 +146,10 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
         (
             ROOT / "reports" / "project-benchmark" / "current.md",
             DIST / "data" / "project-benchmark" / "current.md",
+        ),
+        (
+            ROOT / "reports" / "project-benchmark" / "index.json",
+            DIST / "data" / "project-benchmark" / "index.json",
         ),
         (
             ROOT / "docs" / "figures" / "fuse-finding-model.svg",

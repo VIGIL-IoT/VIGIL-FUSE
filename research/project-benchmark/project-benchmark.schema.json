@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/research/project-benchmark/project-benchmark.schema.json",
-  "title": "FUSE project benchmark",
+  "title": "FUSE project benchmark v2",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -9,18 +9,21 @@
     "benchmark",
     "engine",
     "controlled_coverage",
+    "capability_coverage",
     "rtl",
     "formal",
     "active_validation",
+    "startup_overhead",
     "determinism",
     "report_generation",
     "packaging",
     "cross_platform",
+    "platform_evidence",
     "release_comparison",
     "analysis_summary"
   ],
   "properties": {
-    "schema_version": { "const": "fuse_project_benchmark_v1" },
+    "schema_version": { "const": "fuse_project_benchmark_v2" },
     "benchmark": {
       "type": "object",
       "required": [
@@ -28,6 +31,8 @@
         "method_version",
         "generated_at_utc",
         "fuse_version",
+        "distribution_mode",
+        "release_artifact",
         "fuse_sha",
         "fuse_source_tree_oid",
         "fuse_source_working_tree_dirty",
@@ -42,6 +47,24 @@
         "method_version": { "type": "string", "minLength": 1 },
         "generated_at_utc": { "type": "string", "format": "date-time" },
         "fuse_version": { "type": "string", "minLength": 1 },
+        "distribution_mode": { "enum": ["source_tree", "installed"] },
+        "release_artifact": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "source_url", "file_name", "size_bytes", "sha256"],
+              "properties": {
+                "source": { "enum": ["pypi", "github"] },
+                "source_url": { "type": "string", "format": "uri" },
+                "file_name": { "type": "string", "minLength": 1 },
+                "size_bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" }
+              }
+            }
+          ]
+        },
         "fuse_sha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
         "fuse_source_tree_oid": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
         "fuse_source_working_tree_dirty": { "type": ["boolean", "null"] },
@@ -55,6 +78,8 @@
             "architecture",
             "processor",
             "logical_cpu_count",
+            "physical_cpu_count",
+            "memory_bytes",
             "python_version"
           ],
           "properties": {
@@ -63,6 +88,8 @@
             "architecture": { "type": "string" },
             "processor": { "type": "string" },
             "logical_cpu_count": { "type": ["integer", "null"], "minimum": 1 },
+            "physical_cpu_count": { "type": ["integer", "null"], "minimum": 1 },
+            "memory_bytes": { "type": ["integer", "null"], "minimum": 1 },
             "python_version": { "type": "string" }
           }
         },
@@ -74,7 +101,8 @@
             "rss_sample_interval_ms",
             "timeout_seconds",
             "network_enabled",
-            "optional_external_analyzers_enabled"
+            "optional_external_analyzers_enabled",
+            "distribution_mode"
           ],
           "properties": {
             "warmups": { "type": "integer", "minimum": 0 },
@@ -82,7 +110,8 @@
             "rss_sample_interval_ms": { "type": "integer", "minimum": 1 },
             "timeout_seconds": { "type": "integer", "minimum": 1 },
             "network_enabled": { "const": false },
-            "optional_external_analyzers_enabled": { "const": false }
+            "optional_external_analyzers_enabled": { "const": false },
+            "distribution_mode": { "enum": ["source_tree", "installed"] }
           }
         },
         "corpus": {
@@ -97,11 +126,14 @@
               "minItems": 1,
               "items": {
                 "type": "object",
-                "required": ["id", "name", "commit"],
+                "required": ["id", "name", "commit", "purpose", "license_spdx", "license_path"],
                 "properties": {
                   "id": { "type": "string" },
                   "name": { "type": "string" },
-                  "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+                  "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                  "purpose": { "type": "string", "minLength": 1 },
+                  "license_spdx": { "type": "string", "minLength": 1 },
+                  "license_path": { "type": "string", "minLength": 1 }
                 }
               }
             }
@@ -146,8 +178,10 @@
         "unsupported_cases",
         "passed_cases",
         "failed_cases",
+        "outcome_counts",
         "expected_signal_matches",
         "expected_signal_match_eligible",
+        "maturity_distribution",
         "cases",
         "interpretation"
       ],
@@ -163,17 +197,40 @@
         "unsupported_cases": { "type": "integer", "minimum": 0 },
         "passed_cases": { "type": "integer", "minimum": 0 },
         "failed_cases": { "type": "integer", "minimum": 0 },
+        "outcome_counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["outcome", "case_count"],
+            "properties": {
+              "outcome": { "type": "string", "minLength": 1 },
+              "case_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
         "expected_signal_matches": { "type": "integer", "minimum": 0 },
         "expected_signal_match_eligible": { "type": "integer", "minimum": 0 },
+        "maturity_distribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["level", "case_count"],
+            "properties": {
+              "level": { "type": "integer", "minimum": 0, "maximum": 5 },
+              "case_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
         "cases": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["case_id", "coverage_status", "expected_signal", "observed_signal", "outcome"],
+            "required": ["case_id", "coverage_status", "maturity_level", "expected_signal", "observed_signal", "outcome"],
             "properties": {
               "case_id": { "type": "string" },
               "coverage_status": { "enum": ["SUPPORTED", "PARTIAL", "UNSUPPORTED"] },
+              "maturity_level": { "type": "integer", "minimum": 0, "maximum": 5 },
               "expected_signal": { "type": ["string", "null"] },
               "observed_signal": { "type": ["string", "null"] },
               "outcome": { "type": ["string", "null"] }
@@ -183,13 +240,49 @@
         "interpretation": { "type": "string" }
       }
     },
+    "capability_coverage": {
+      "type": "object",
+      "required": ["source_artifact", "source_sha256", "schema_version", "capability_count", "label_counts", "capabilities", "interpretation"],
+      "properties": {
+        "source_artifact": { "type": "string" },
+        "source_sha256": { "$ref": "#/$defs/sha256" },
+        "schema_version": { "type": "string" },
+        "capability_count": { "type": "integer", "minimum": 1 },
+        "label_counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "capability_count"],
+            "properties": {
+              "label": { "type": "string" },
+              "capability_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "execution_classes"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "execution_classes": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "interpretation": { "type": "string" }
+      }
+    },
     "rtl": {
       "type": "object",
-      "required": ["corpus_version", "corpus_sha256", "selected_files", "summary", "files"],
+      "required": ["schema_version", "corpus_version", "corpus_sha256", "selected_files", "omitted_files", "summary", "corpora", "files", "interpretation"],
       "properties": {
+        "schema_version": { "const": "fuse_project_rtl_benchmark_v2" },
         "corpus_version": { "type": "string" },
         "corpus_sha256": { "$ref": "#/$defs/sha256" },
         "selected_files": { "type": "integer", "minimum": 0 },
+        "omitted_files": { "type": "integer", "minimum": 0 },
         "summary": {
           "type": "object",
           "required": ["native", "antlr"],
@@ -198,7 +291,52 @@
             "antlr": { "$ref": "#/$defs/rtlSummary" }
           }
         },
-        "files": { "type": "array", "items": { "type": "object" } }
+        "corpora": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "repository", "revision", "source_sha256", "selected_files", "omitted_files", "limits", "summary", "sources"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "repository": { "type": "string" },
+              "revision": { "type": ["string", "null"] },
+              "source_sha256": { "$ref": "#/$defs/sha256" },
+              "selected_files": { "type": "integer", "minimum": 0 },
+              "omitted_files": { "type": "integer", "minimum": 0 },
+              "limits": { "type": "object" },
+              "summary": {
+                "type": "object",
+                "required": ["native", "antlr"],
+                "properties": {
+                  "native": { "$ref": "#/$defs/rtlSummary" },
+                  "antlr": { "$ref": "#/$defs/rtlSummary" }
+                }
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "repository", "revision", "source_path", "snapshot", "git_blob_sha1", "sha256", "license_spdx", "license_path"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "repository": { "type": "string" },
+                    "revision": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                    "source_path": { "type": "string" },
+                    "snapshot": { "type": "string" },
+                    "git_blob_sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+                    "sha256": { "$ref": "#/$defs/sha256" },
+                    "license_spdx": { "type": "string" },
+                    "license_path": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "files": { "type": "array", "items": { "type": "object" } },
+        "interpretation": { "type": "string" }
       }
     },
     "formal": {
@@ -208,7 +346,18 @@
         "status": { "enum": ["MEASURED", "NOT_MEASURED"] },
         "reason": { "type": "string" },
         "evidence": { "type": ["string", "null"] },
-        "outcomes": { "type": "object" }
+        "evidence_sha256": { "$ref": "#/$defs/sha256" },
+        "evidence_artifact": { "type": "string" },
+        "evidence_artifact_sha256": { "$ref": "#/$defs/sha256" },
+        "fuse_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "bound_transitions": { "type": "integer", "minimum": 1 },
+        "regression": { "type": "object" },
+        "tool_versions": { "type": "object" },
+        "cases": { "type": "array", "items": { "type": "object" } },
+        "solver_agreement": { "type": "object" },
+        "model_incomplete_fixture": { "type": "string" },
+        "limitation": { "type": "string" },
+        "historical_evidence": { "type": "string" }
       }
     },
     "active_validation": {
@@ -217,8 +366,72 @@
       "properties": {
         "status": { "enum": ["NOT_RUN", "PASS", "FAIL"] },
         "network_enabled": { "type": "boolean" },
+        "live_target_runs": { "type": "integer", "minimum": 0 },
+        "policy_case_count": { "type": "integer", "minimum": 0 },
+        "policy_cases_passed": { "type": "integer", "minimum": 0 },
+        "policy_cases_failed": { "type": "integer", "minimum": 0 },
+        "policy_cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["case_id", "expected", "observed", "status"],
+            "properties": {
+              "case_id": { "type": "string" },
+              "expected": { "type": "string" },
+              "observed": { "type": "string" },
+              "status": { "enum": ["PASS", "FAIL"] }
+            }
+          }
+        },
+        "tls_lab": {
+          "type": "object",
+          "required": ["status", "run_date", "target_class", "authorization_state", "image_digest_verification", "image_digest", "protocol_observations", "runtime_seconds", "source_document", "source_document_sha256", "reason"],
+          "properties": {
+            "status": { "enum": ["DOCUMENTED_INCOMPLETE", "NOT_RECORDED"] },
+            "run_date": { "type": ["string", "null"] },
+            "target_class": { "type": ["string", "null"] },
+            "authorization_state": { "type": ["string", "null"] },
+            "image_digest_verification": { "type": ["string", "null"] },
+            "image_digest": { "type": ["string", "null"], "pattern": "^([0-9a-f]{64})?$" },
+            "protocol_observations": { "type": ["array", "null"], "items": { "type": "object" } },
+            "runtime_seconds": { "type": ["number", "null"], "minimum": 0 },
+            "source_document": { "type": ["string", "null"] },
+            "source_document_sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+            "reason": { "type": "string" }
+          }
+        },
         "optional_validators_invoked": { "type": "array", "items": { "type": "string" } },
         "policy_note": { "type": "string" }
+      }
+    },
+    "startup_overhead": {
+      "type": "object",
+      "required": ["status", "reason", "commands"],
+      "properties": {
+        "status": { "enum": ["PASS", "FAIL", "NOT_TESTED"] },
+        "reason": { "type": "string" },
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["status", "command", "measurement"],
+            "properties": {
+              "status": { "enum": ["PASS", "FAIL", "NOT_TESTED"] },
+              "command": { "type": "string" },
+              "measurement": { "type": "string" },
+              "warmups": { "type": "integer", "minimum": 0 },
+              "measured_repetitions": { "type": "integer", "minimum": 0 },
+              "samples_seconds": { "type": "array", "items": { "type": "number", "minimum": 0 } },
+              "median_seconds": { "type": ["number", "null"], "minimum": 0 },
+              "minimum_seconds": { "type": ["number", "null"], "minimum": 0 },
+              "maximum_seconds": { "type": ["number", "null"], "minimum": 0 },
+              "median_absolute_deviation_seconds": { "type": ["number", "null"], "minimum": 0 },
+              "return_codes": { "type": "array", "items": { "type": "integer" } },
+              "output_valid": { "type": "array", "items": { "type": "boolean" } },
+              "reason": { "type": "string" }
+            }
+          }
+        }
       }
     },
     "determinism": {
@@ -286,7 +499,11 @@
       "required": ["status", "build_seconds", "install_matrix"],
       "properties": {
         "status": { "enum": ["PASS", "FAIL", "NOT_TESTED"] },
-        "build_seconds": { "type": "number", "minimum": 0 },
+        "build_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "build_status": { "enum": ["PASS", "FAIL", "NOT_MEASURED"] },
+        "build_reason": { "type": "string" },
+        "artifact_source": { "enum": ["pypi", "github", "local_build"] },
+        "version_match": { "type": "boolean" },
         "reason": { "type": "string" },
         "wheel": { "$ref": "#/$defs/packageArtifact" },
         "sdist": { "$ref": "#/$defs/packageArtifact" },
@@ -303,25 +520,96 @@
         "macos": { "$ref": "#/$defs/platformRow" }
       }
     },
+    "platform_evidence": { "$ref": "#/$defs/platformEvidence" },
     "release_comparison": {
       "type": "object",
-      "required": ["status", "reason", "required_comparison"],
+      "required": ["status", "reason", "required_comparison", "scopes", "comparable_scope_count", "baseline_artifact", "aggregate", "limitations"],
       "properties": {
         "status": { "enum": ["MEASURED", "NOT_MEASURED"] },
         "reason": { "type": "string" },
-        "required_comparison": { "type": "object" },
-        "results": { "type": "array", "items": { "type": "object" } }
+        "required_comparison": {
+          "type": "object",
+          "required": ["baseline_version", "candidate_version", "same_machine_python_repository_commit_configuration", "optional_tools_disabled", "measurement"],
+          "properties": {
+            "baseline_version": { "type": "string" },
+            "candidate_version": { "type": "string" },
+            "same_machine_python_repository_commit_configuration": { "type": "boolean" },
+            "optional_tools_disabled": { "type": "boolean" },
+            "measurement": { "type": "string" }
+          }
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["repository_id", "scan_id", "comparable", "candidate_median_seconds", "baseline_median_seconds", "candidate_files_scanned", "baseline_files_scanned", "candidate_source_bytes_read", "baseline_source_bytes_read", "candidate_coverage_status", "baseline_coverage_status", "speedup_baseline_over_candidate", "candidate_samples_seconds", "baseline_samples_seconds"],
+            "properties": {
+              "repository_id": { "type": "string" },
+              "scan_id": { "type": "string" },
+              "comparable": { "type": "boolean" },
+              "candidate_median_seconds": { "type": "number", "minimum": 0 },
+              "baseline_median_seconds": { "type": "number", "minimum": 0 },
+              "candidate_files_scanned": { "type": "integer", "minimum": 0 },
+              "baseline_files_scanned": { "type": "integer", "minimum": 0 },
+              "candidate_source_bytes_read": { "type": "integer", "minimum": 0 },
+              "baseline_source_bytes_read": { "type": "integer", "minimum": 0 },
+              "candidate_coverage_status": { "type": "string" },
+              "baseline_coverage_status": { "type": "string" },
+              "speedup_baseline_over_candidate": { "type": ["number", "null"], "minimum": 0 },
+              "candidate_samples_seconds": { "type": "array", "items": { "type": "number", "minimum": 0 } },
+              "baseline_samples_seconds": { "type": "array", "items": { "type": "number", "minimum": 0 } }
+            }
+          }
+        },
+        "comparable_scope_count": { "type": "integer", "minimum": 0 },
+        "baseline_artifact": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["version", "source", "source_url", "file_name", "size_bytes", "sha256"],
+              "properties": {
+                "version": { "type": "string" },
+                "source": { "enum": ["pypi", "github"] },
+                "source_url": { "type": "string", "format": "uri" },
+                "file_name": { "type": "string" },
+                "size_bytes": { "type": "integer", "minimum": 1 },
+                "sha256": { "$ref": "#/$defs/sha256" }
+              }
+            }
+          ]
+        },
+        "aggregate": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["comparable_scopes", "candidate_summed_median_seconds", "baseline_summed_median_seconds", "speedup_baseline_over_candidate", "median_per_scope_speedup", "minimum_per_scope_speedup", "maximum_per_scope_speedup"],
+              "properties": {
+                "comparable_scopes": { "type": "integer", "minimum": 1 },
+                "candidate_summed_median_seconds": { "type": "number", "minimum": 0 },
+                "baseline_summed_median_seconds": { "type": "number", "minimum": 0 },
+                "speedup_baseline_over_candidate": { "type": "number", "minimum": 0 },
+                "median_per_scope_speedup": { "type": "number", "minimum": 0 },
+                "minimum_per_scope_speedup": { "type": "number", "minimum": 0 },
+                "maximum_per_scope_speedup": { "type": "number", "minimum": 0 }
+              }
+            }
+          ]
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } }
       }
     },
     "analysis_summary": {
       "type": "object",
-      "required": ["schema_version", "benchmark_sha256", "engine", "controlled_coverage", "rtl", "formal_status", "release_comparison_status"],
+      "required": ["schema_version", "benchmark_sha256", "release_artifact_size_bytes", "engine", "controlled_coverage", "capability_coverage", "rtl", "startup_overhead", "formal", "formal_status", "cross_platform", "platform_evidence_count", "release_comparison_status", "release_comparison"],
       "properties": {
-        "schema_version": { "const": "fuse_project_benchmark_analysis_v1" },
+        "schema_version": { "const": "fuse_project_benchmark_analysis_v2" },
         "benchmark_sha256": { "$ref": "#/$defs/sha256" },
+        "release_artifact_size_bytes": { "type": ["integer", "null"], "minimum": 1 },
         "engine": {
           "type": "object",
-          "required": ["repository_count", "scope_count", "total_files", "total_bytes", "aggregate_median_seconds", "aggregate_files_per_second", "aggregate_mebibytes_per_second"],
+          "required": ["repository_count", "scope_count", "total_files", "total_bytes", "aggregate_median_seconds", "aggregate_files_per_second", "aggregate_mebibytes_per_second", "median_scope_files_per_second", "median_scope_mebibytes_per_second"],
           "properties": {
             "repository_count": { "type": "integer", "minimum": 1 },
             "scope_count": { "type": "integer", "minimum": 1 },
@@ -329,13 +617,21 @@
             "total_bytes": { "type": "integer", "minimum": 0 },
             "aggregate_median_seconds": { "type": "number", "minimum": 0 },
             "aggregate_files_per_second": { "type": ["number", "null"], "minimum": 0 },
-            "aggregate_mebibytes_per_second": { "type": ["number", "null"], "minimum": 0 }
+            "aggregate_mebibytes_per_second": { "type": ["number", "null"], "minimum": 0 },
+            "median_scope_files_per_second": { "type": ["number", "null"], "minimum": 0 },
+            "median_scope_mebibytes_per_second": { "type": ["number", "null"], "minimum": 0 }
           }
         },
         "controlled_coverage": { "type": "object" },
+        "capability_coverage": { "type": "object" },
         "rtl": { "type": "object" },
+        "startup_overhead": { "type": "object" },
+        "formal": { "type": "object" },
         "formal_status": { "enum": ["MEASURED", "NOT_MEASURED"] },
-        "release_comparison_status": { "enum": ["MEASURED", "NOT_MEASURED"] }
+        "cross_platform": { "type": "object" },
+        "platform_evidence_count": { "type": "integer", "minimum": 0 },
+        "release_comparison_status": { "enum": ["MEASURED", "NOT_MEASURED"] },
+        "release_comparison": { "type": "object" }
       }
     }
   },
@@ -374,13 +670,15 @@
         "repetition_count": { "type": "integer", "minimum": 1 },
         "process_tree_rss_bytes": {
           "type": "object",
-          "required": ["samples", "maximum", "process_samples_per_run", "inaccessible_process_samples", "sampling_complete"],
+            "required": ["status", "samples", "maximum", "process_samples_per_run", "inaccessible_process_samples", "sampling_complete", "measurement_method"],
           "properties": {
-            "samples": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } },
-            "maximum": { "type": "integer", "minimum": 0 },
+              "status": { "enum": ["MEASURED", "PARTIAL", "NOT_MEASURED"] },
+              "samples": { "type": "array", "minItems": 1, "items": { "type": ["integer", "null"], "minimum": 0 } },
+              "maximum": { "type": ["integer", "null"], "minimum": 0 },
             "process_samples_per_run": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
             "inaccessible_process_samples": { "type": "integer", "minimum": 0 },
-            "sampling_complete": { "type": "boolean" }
+              "sampling_complete": { "type": "boolean" },
+              "measurement_method": { "type": "string", "minLength": 1 }
           }
         },
         "wall_time_seconds": {
@@ -440,6 +738,38 @@
         "core_scan": { "enum": ["PASS", "FAIL", "NOT_TESTED", "NOT_APPLICABLE"] },
         "doctor": { "enum": ["PASS", "FAIL", "NOT_TESTED", "NOT_APPLICABLE"] },
         "pip_check": { "enum": ["PASS", "FAIL", "NOT_TESTED", "NOT_APPLICABLE"] }
+      }
+    },
+    "platformEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "source_commit", "source_tree_oid", "workflow_run_url", "checked_at_utc", "checks"],
+      "properties": {
+        "schema_version": { "const": "fuse_project_benchmark_platform_evidence_v1" },
+        "source_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "source_tree_oid": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "workflow_run_url": { "type": ["string", "null"], "format": "uri" },
+        "checked_at_utc": { "type": ["string", "null"], "format": "date-time" },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["platform", "python_version", "kind", "status", "job_name", "url"],
+            "properties": {
+              "platform": { "enum": ["windows", "linux", "macos"] },
+              "python_version": { "enum": ["3.11", "3.12", "3.13", "3.14"] },
+              "kind": { "enum": ["tests", "wheel_smoke"] },
+              "status": { "enum": ["PASS", "FAIL"] },
+              "job_name": { "type": "string", "minLength": 1 },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://github\\.com/VIGIL-IoT/VIGIL-FUSE/actions/runs/"
+              }
+            }
+          }
+        }
       }
     }
   }

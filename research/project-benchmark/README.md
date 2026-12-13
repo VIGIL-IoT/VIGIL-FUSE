@@ -1,87 +1,161 @@
 # FUSE project benchmark
 
-This benchmark measures FUSE itself. It is separate from the optional model
-review benchmark at `/benchmarks/model/`.
+This benchmark measures FUSE as a scanner, analysis engine, RTL parser, bounded
+validation tool, report generator, and installable package. It is independent of
+the optional model review benchmark at `/benchmarks/model/`. It defines no
+composite FUSE score and makes no vulnerability-accuracy claim.
 
-## Reproduce a run
+## Frozen corpus and candidate
 
-Prepare clean checkouts from the pinned manifest. The preparation script uses
-the manifest's repository URLs and exact commits:
+The purposive six-repository cohort is pinned in [`corpus.json`](corpus.json)
+(corpus 1.0.0, SHA-256
+`a5d859d42a26ddd49dca2dbc266d088c00bc4f9b70dfa511393faa1eb876435e`). The
+selection covers Mynewt, Mbed TLS, OpenThread, ESP-IoT-Solution, Home Assistant
+Core, and Verilator. It is an engineering sample, not a representative
+population or a security-accuracy dataset. Repository commits, license metadata,
+selected paths, and selection rationale are recorded in the manifest and the
+canonical result.
+
+The measured scanner was the published FUSE 0.7.0rc2 wheel from PyPI, SHA-256
+`418603921ca1d7a4b1fa888dc32051dea1e50fe7247ea387f421b37e57bd28ac`. The
+paired 0.6.0 baseline wheel was also installed from PyPI. Both ran on Windows 11
+with Python 3.14.7 and the same six repository commits, common scan settings,
+and offline core-only configuration. The 0.7.0rc2 run used one warmup and three
+measured repetitions. Network access and optional external analyzers were
+disabled during scans. The current result records all machine, artifact,
+configuration, timing, and coverage provenance.
+
+## Reproduce on Windows
+
+Run these commands from the repository root. They prepare the exact pinned
+checkouts and install the published artifacts into isolated Python 3.14
+environments. Repository checkout preparation uses Git network access; the
+scanner measurements themselves run with network access disabled.
 
 ```powershell
-python scripts/prepare_repository_benchmark_cohort.py `
-  --manifest reports/repository-scans/fresh-validation-next/manifest.json `
+New-Item -ItemType Directory -Force ..\artifacts | Out-Null
+py -3.14 scripts\prepare_repository_benchmark_cohort.py `
+  --manifest research\project-benchmark\corpus.json `
   --checkouts ..\fuse-project-benchmark-checkouts
-```
 
-Then run the project benchmark with one warmup and three measured repetitions:
+py -3.14 -m pip download --no-deps --dest ..\artifacts vigil-fuse==0.7.0rc2
+py -3.14 -m pip download --no-deps --no-binary :all: --dest ..\artifacts vigil-fuse==0.7.0rc2
+py -3.14 -m pip download --no-deps --dest ..\artifacts vigil-fuse==0.6.0
 
-```powershell
-python scripts/run_project_benchmark.py `
-  --manifest reports/repository-scans/fresh-validation-next/manifest.json `
+py -3.14 -m venv ..\fuse-project-benchmark-env
+py -3.14 -m venv ..\fuse-project-benchmark-0.6-py3147-env
+$benchmarkPython = (Resolve-Path ..\fuse-project-benchmark-env\Scripts\python.exe).Path
+$baselinePython = (Resolve-Path ..\fuse-project-benchmark-0.6-py3147-env\Scripts\python.exe).Path
+$wheel = (Resolve-Path ..\artifacts\vigil_fuse-0.7.0rc2-py3-none-any.whl).Path
+$baselineWheel = (Resolve-Path ..\artifacts\vigil_fuse-0.6.0-py3-none-any.whl).Path
+$sdist = (Resolve-Path ..\artifacts\vigil_fuse-0.7.0rc2.tar.gz).Path
+$rscriptCommand = Get-Command Rscript -ErrorAction SilentlyContinue
+$rscript = $rscriptCommand.Source
+if (-not $rscript) {
+  foreach ($rRoot in @("$env:LOCALAPPDATA\Programs\R", "$env:ProgramFiles\R")) {
+    if (Test-Path $rRoot) {
+      $rscript = Get-ChildItem $rRoot -Filter Rscript.exe -Recurse -ErrorAction SilentlyContinue |
+        Select-Object -First 1 -ExpandProperty FullName
+      if ($rscript) { break }
+    }
+  }
+}
+if (-not $rscript) { throw "Install R 4.6.1 and set the Rscript.exe path in `$rscript." }
+
+& $benchmarkPython -m pip install --upgrade pip
+& $benchmarkPython -m pip install --no-deps $wheel
+& $benchmarkPython -m pip install jsonschema psutil antlr4-python3-runtime==4.13.2
+& $baselinePython -m pip install --upgrade pip
+& $baselinePython -m pip install --no-deps $baselineWheel
+
+Set-Location research\R\project-benchmark
+& $rscript -e "renv::restore()"
+Set-Location ..\..\..
+
+& $benchmarkPython scripts\run_project_benchmark.py `
+  --manifest research\project-benchmark\corpus.json `
   --checkouts ..\fuse-project-benchmark-checkouts `
-  --output-dir reports/project-benchmark `
+  --output-dir reports\project-benchmark `
   --warmups 1 `
   --repetitions 3 `
-  --rscript Rscript
+  --timeout-seconds 900 `
+  --sample-interval-ms 20 `
+  --rscript $rscript `
+  --distribution-mode installed `
+  --artifact-file $wheel `
+  --sdist-file $sdist `
+  --artifact-source pypi `
+  --hosted-platform-evidence ..\artifacts\fuse-project-platform-evidence.json `
+  --baseline-python $baselinePython `
+  --baseline-wheel $baselineWheel `
+  --baseline-artifact-source pypi
+
+py -3.14 scripts\archive_project_benchmark.py
+py -3.14 scripts\render_project_benchmark_readme.py
+npm run test:site
+npm run build:site
+py -3.14 -m pytest tests\test_site_build.py -q
 ```
 
-Install the locked R dependencies first from
-`research/R/project-benchmark` with `renv::restore()`. If `Rscript` is already
-on `PATH`, omit `--rscript`. The runner does not fetch source repositories; it
-expects clean local checkouts whose commit IDs match the manifest.
+The runner checks the installed distribution against the supplied wheel, exact
+Python-version parity for the release comparison, pinned checkout commits,
+corpus and RTL hashes, scan coverage, and platform evidence source identity. It
+records partial coverage as partial and unavailable telemetry as not measured.
+Do not replace pinned commit IDs with a moving branch or use a source-tree run
+as evidence about a published wheel. For a local harness-only run, the
+`source_tree` distribution mode is available but is a different measurement.
 
-The runner uses FUSE's existing pinned cohort harness. It disables network
-access and optional external analyzers, checks scan coverage, captures wall
-time samples and sampled process-tree RSS, compares normalized report contents
-across repetitions, measures JSON/TXT/SARIF/PDF generation from one additional
-canonical scan result, builds wheel and source distributions, and performs an
-offline wheel install smoke check. It compares native and ANTLR RTL parsing on
-the bounded maintained fixture corpus. The additional report-generation scan
-is not included in engine throughput totals.
+To validate generated outputs without rewriting them, run
+`Rscript analyze.R --check` from `research/R/project-benchmark`, then run
+`py -3.14 scripts/archive_project_benchmark.py --check` and
+`py -3.14 scripts/render_project_benchmark_readme.py --check` from the repository
+root. Install the locked R packages with `renv::restore()` before the first R
+run.
 
-## Interpretation
+## Results and interpretation
 
-The canonical JSON is `reports/project-benchmark/current.json`. It records the
-FUSE version and source revision, machine and Python details, manifest and
-repository commit hashes, per-scope measures, controlled coverage cases,
-parser results, determinism checks, report-generation validation, package
-sizes, and platform checks.
+The canonical result is [`reports/project-benchmark/current.json`](../../reports/project-benchmark/current.json).
+R produces [`current.md`](../../reports/project-benchmark/current.md),
+`analysis-summary.json`, and static SVG charts from that JSON. The report and
+dashboard keep engine throughput, memory, controlled fixtures, RTL extraction,
+formal outcomes, authorization policy, packaging, and platform evidence as
+separate measurements. Candidate counts are unadjudicated scan observations,
+not vulnerabilities.
 
-SHA-256 values for tracked text inputs normalize CRLF checkout endings to LF,
-so the same repository content has the same source and RTL corpus hashes on
-Windows, Linux, and macOS. Built wheel and sdist hashes cover their raw bytes.
+The latest run covered six scopes, 18,005 scanned files, and 114,514,690 source
+bytes (109.210 MiB). Its summed per-scope medians were 78.523 seconds for
+0.7.0rc2 and 67.556 seconds for 0.6.0; the candidate was 16.2% slower on this
+single Windows host. All six paired scopes had the same selected files, bytes,
+and skip counts. This is an engineering runtime comparison, not a security
+quality comparison or cross-platform performance result.
 
-Aggregate throughput is total scanned files divided by the sum of per-scope
-median runtimes. Per-repository throughput and memory values remain visible.
-RSS is sampled and may miss short peaks. Findings are scan observations, not
-accuracy measurements.
+Controlled coverage contains 76 existing fixtures: 20 supported, 56 partial,
+17 expected abstentions, and 1 unsupported. Expected-signal matches were 58
+of 59 eligible cases. These fixture results are not field precision, recall,
+or vulnerability accuracy. The RTL comparison covered 23 files across three
+cohorts. Native and ANTLR results are reported separately; their structural
+differences do not imply parser equivalence. Formal evidence has five cases,
+three comparable cases with agreement, and two not comparable. Runtime, trace,
+and artifact-size telemetry for each formal case was not reported. Authorization
+policy checks passed 5/5, with zero live target runs. Three repeated normalized
+reports were deterministic.
 
-Controlled coverage is copied from the existing security-coverage artifact.
-Supported, partial, expected abstention, unsupported, and expected signal
-match counts describe controlled fixtures. They are not vulnerability
-accuracy or field precision. Formal measurements remain `NOT_MEASURED` unless
-an actual tool-backed evidence artifact is supplied. Active validation is not
-run by this benchmark. The 0.6.0 comparison remains `NOT_MEASURED` until a
-same-host, same-Python, same-repository, common-core run is available.
+The published wheel is 1,055,641 bytes and the source distribution is 1,234,913
+bytes. Hosted platform evidence includes 12 Windows, Linux, and macOS job
+records; those checks are not performance measurements. The local package
+install smoke checks passed, but package test-suite execution was not part of
+that install check. A clean optional-extra install matrix, dedicated doctor
+state cases, failure/zero-finding semantics, malformed-input cases, and
+cancellation/limit cases were not run. The private TLS lab record is incomplete
+and excluded from measured TLS results.
 
-Cross-platform rows use `PASS`, `FAIL`, `NOT_TESTED`, or `NOT_APPLICABLE` for
-each check. A local run records only checks performed on that host. Windows,
-Linux, and macOS results are never inferred from a different operating system.
+## History and dashboard
 
-## R report and site
-
-R reads the canonical JSON and verifies that its aggregates match the Python
-summary. It writes `analysis-summary.json`, `current.md`, and SVG charts into
-`reports/project-benchmark/`. Recompute and verify those files with:
-
-```powershell
-Set-Location research/R/project-benchmark
-Rscript analyze.R --check
-```
-
-The Vite build copies the canonical artifact and R outputs into the static
-site. `/benchmarks/` links this engine benchmark and the separate model review
-benchmark. `/benchmarks/fuse/` renders the engine data from the same JSON.
-Normal CI validates the committed data, R parity, generated outputs, dashboard
-loader, and site build. It does not rescan the real repositories.
+[`reports/project-benchmark/index.json`](../../reports/project-benchmark/index.json)
+indexes versioned snapshots. A snapshot is directly selectable only when its
+schema, method version, and corpus hash match the current compatibility basis.
+Older snapshots remain archived and visibly non-comparable. The dashboard is
+available at `/benchmarks/fuse/`; the main `/benchmarks/` page keeps the FUSE
+product benchmark separate from the model review benchmark. The site build
+copies the index and archived artifacts into static routes under
+`dist/data/project-benchmark/`.
