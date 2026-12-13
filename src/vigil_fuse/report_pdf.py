@@ -6,11 +6,14 @@ from pathlib import Path
 
 from .analyzer_runtime import resolve_host_executable
 from .branding import (
+    BRAND_FRAME_COLOR,
     ASCII_MARK,
-    FOOTER_TEXT,
     PRODUCT_FULL_NAME,
+    REPORT_FOOTER_TEXT,
     TAGLINE,
+    UNICODE_MARK,
     get_version,
+    letter_spaced_mark,
 )
 from .model import ScanResult
 from .report_semantics import (
@@ -61,6 +64,24 @@ def _latex_text(value: object, *, limit: int = 1600) -> str:
             rendered.append(r"\allowbreak{}")
             unbroken_length = 0
     return "".join(rendered)
+
+
+def _latex_brand_mark(mark: tuple[str, ...], *, font: str) -> str:
+    lines = []
+    for line in mark:
+        lines.append(
+            r"\makebox[\linewidth][c]{"
+            + r"\textcolor{frame}{"
+            + font
+            + r"\fontsize{13}{14}\selectfont "
+            + line.replace(" ", r"\ ")
+            + "}}"
+        )
+    return r"\par ".join(lines)
+
+
+def _latex_rgb(color: str) -> str:
+    return ",".join(f"{int(color[index : index + 2], 16) / 255:.4f}" for index in (1, 3, 5))
 
 
 def _get_zero_finding_message(result: ScanResult) -> str:
@@ -171,10 +192,27 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         )
         or "No findings"
     )
-    cli_logo = r"\par ".join(
-        r"\makebox[\linewidth][c]{\ttfamily " + line.replace(" ", r"\ ") + "}"
-        for line in ASCII_MARK
-    )
+    unicode_logo = _latex_brand_mark(letter_spaced_mark(UNICODE_MARK, gap=2), font=r"\fusemarkfont")
+    ascii_logo = _latex_brand_mark(ASCII_MARK, font=r"\ttfamily")
+    if xelatex:
+        mark_font_setup = (
+            r"""\newif\iffusemarkunicode
+\IfFontExistsTF{Consolas}{\newfontfamily\fusemarkfont{Consolas}\fusemarkunicodetrue}{
+\IfFontExistsTF{DejaVu Sans Mono}{\newfontfamily\fusemarkfont{DejaVu Sans Mono}\fusemarkunicodetrue}{
+\IfFontExistsTF{Menlo}{\newfontfamily\fusemarkfont{Menlo}\fusemarkunicodetrue}{
+\IfFontExistsTF{Cascadia Mono}{\newfontfamily\fusemarkfont{Cascadia Mono}\fusemarkunicodetrue}{
+\newcommand{\fusemarkfont}{\ttfamily}\fusemarkunicodefalse}}}}
+\newcommand{\fusebrandlogo}{\begingroup\setlength{\parskip}{0pt}\iffusemarkunicode
+"""
+            + unicode_logo
+            + r"\else "
+            + ascii_logo
+            + r"\fi\endgroup}"
+        )
+        brand_logo = r"\fusebrandlogo"
+    else:
+        mark_font_setup = ""
+        brand_logo = ascii_logo
     font_setup = (
         r"\usepackage{fontspec}"
         "\n"
@@ -192,15 +230,17 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
     # Pre-escape branding text for LaTeX
     product_full_name_escaped = _latex_text(PRODUCT_FULL_NAME)
     tagline_escaped = _latex_text(TAGLINE)
-    footer_text_escaped = _latex_text(FOOTER_TEXT)
+    footer_text_escaped = _latex_text(REPORT_FOOTER_TEXT)
     version_escaped = _latex_text(get_version())
+    frame_rgb = _latex_rgb(BRAND_FRAME_COLOR)
 
     return rf"""\documentclass[10pt,a4paper]{{article}}
 {font_setup}
+{mark_font_setup}
 \usepackage{{color}}
 \usepackage{{needspace}}
 \definecolor{{signal}}{{rgb}}{{0.851,0.169,0.129}}
-\definecolor{{frame}}{{rgb}}{{0.376,0.396,0.851}}
+\definecolor{{frame}}{{rgb}}{{{frame_rgb}}}
 \setlength{{\oddsidemargin}}{{-15.6pt}}
 \setlength{{\textwidth}}{{481pt}}
 \setlength{{\topmargin}}{{-15.6pt}}
@@ -211,11 +251,11 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
 \setlength{{\parskip}}{{5pt}}
 \begin{{document}}
 \begin{{center}}
-{{\setlength{{\fboxsep}}{{8pt}}\setlength{{\fboxrule}}{{0.8pt}}\color{{frame}}
+{{\setlength{{\fboxsep}}{{6pt}}\setlength{{\fboxrule}}{{0.8pt}}\color{{frame}}
 \fbox{{\begin{{minipage}}{{0.86\linewidth}}
 \color{{black}}\centering
-{{\small\color{{signal}}
-{cli_logo}
+{{\setlength{{\parskip}}{{0pt}}
+{brand_logo}
 \par}}
 {{\large {product_full_name_escaped}\par}}
 {{\small by VIGIL \textbullet{{}} v{version_escaped}\par}}

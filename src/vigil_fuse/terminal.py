@@ -7,28 +7,22 @@ import textwrap
 
 from .branding import (
     ASCII_MARK,
-    FOOTER_TEXT,
+    BRAND_FRAME_COLOR,
+    BRAND_GRADIENT_STOPS,
+    CLI_FOOTER_TEXT,
     PRODUCT_FULL_NAME,
     PRODUCT_NAME,
     TAGLINE,
     UNICODE_MARK,
     get_version,
+    letter_spaced_mark,
 )
 
-_STOPS = ((220, 38, 38), (251, 113, 133), (167, 139, 250), (96, 165, 250), (55, 48, 255))
+_STOPS = tuple(
+    tuple(int(color[index : index + 2], 16) for index in (1, 3, 5))
+    for color in BRAND_GRADIENT_STOPS
+)
 _RESET = "\033[0m"
-
-
-def _letter_spaced_mark(mark: tuple[str, ...], gap: int) -> tuple[str, ...]:
-    """Add breathing room between F / U / S / E without changing the glyphs."""
-    result = []
-    for row, line in enumerate(mark):
-        skew = len(mark) - row - 1
-        glyphs = line[skew:]
-        # Fixed-width segments from the original 33-column FUSE block artwork.
-        letters = (glyphs[:8], glyphs[8:17], glyphs[17:25], glyphs[25:])
-        result.append(" " * skew + (" " * gap).join(letters))
-    return tuple(result)
 
 
 def supports_color() -> bool:
@@ -94,7 +88,7 @@ def show_banner() -> None:
     # Keep the original italic pixel font, but separate the four letters.
     # On narrower terminals, use a one-cell gap so the logo still fits.
     if unicode_ok:
-        mark = _letter_spaced_mark(mark, gap=2 if columns >= 50 else 1)
+        mark = letter_spaced_mark(mark, gap=2 if columns >= 50 else 1)
 
     color = supports_color()
     if columns < 40:
@@ -109,7 +103,7 @@ def show_banner() -> None:
     # A clean, modern terminal frame. Width is bounded so the screen does not
     # become a full-width dashboard on large displays.
     inner = min(columns - 4, 68)
-    frame_color = "#6065D9"
+    frame_color = BRAND_FRAME_COLOR
     rule = "─" if unicode_ok else "-"
     top_left, top_right, bottom_left, bottom_right, side = (
         ("╭", "╮", "╰", "╯", "│") if unicode_ok else ("+", "+", "+", "+", "|")
@@ -161,7 +155,7 @@ def show_banner() -> None:
             frame(TAGLINE, tint="#94A3B8"),
             frame(),
             _paint(bottom_left + rule * inner + bottom_right, frame_color, color),
-            _paint(f"  {FOOTER_TEXT}", "#60A5FA", color),
+            _paint(f"  {CLI_FOOTER_TEXT}", "#60A5FA", color),
             "",
         ]
     )
