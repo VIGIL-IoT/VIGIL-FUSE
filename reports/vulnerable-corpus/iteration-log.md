@@ -77,3 +77,16 @@ The frozen acceptance suite is the protected `validation/vulnerable-corpus` head
 - Regressions fixed: false corpus review caused solely by LF/CRLF differences.
 - Remaining failure categories: hosted checks for the updated pull request head are pending.
 - Next hypothesis: verify the hosted drift and regression jobs pass with the canonical hash fix.
+
+## Iteration 7: Satisfy the hosted Python format gate
+
+- Change: applied Ruff formatting to the two newly added Python files; behavior, tests, corpus cases, and expected results are unchanged.
+- Root cause: the hosted `Check Python formatting` step failed, and local `ruff format --check` reproduced the failure on the same files.
+- Targeted result: corpus tool tests passed 17/17; formatting check, Ruff lint, and mypy passed.
+- Full corpus result after the formatting commit: source checkout and installed wheel each passed 55/55; drift reports `CORPUS_CURRENT`.
+- Full repository result: 1,791 passed, 22 skipped, 334 subtests passed.
+- Pass/total and score: corpus 55/55 per mode; 100% case completion, with 0 failed, 0 skipped, and 2 expected unavailable optional stages per mode.
+- Regressions introduced: none observed; formatting only.
+- Regressions fixed: the hosted format-gate failure.
+- Remaining failure categories: hosted checks for the latest PR head are pending.
+- Next hypothesis: push the formatted head and verify all protected checks complete successfully.
