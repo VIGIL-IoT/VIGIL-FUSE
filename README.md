@@ -88,6 +88,10 @@ FUSE separates native electronics and embedded analysis, passive external produc
 
 The migration record preserves a deterministic scan of `NVIDIA/edk2-nvidia` at commit `cb638768ec174bb2041f87569409c53e4af4292e` (`uefi-202609.1`): 1,223 files selected and scanned, none skipped, discovery complete, and one `FUSE001` review candidate with medium severity, high confidence, unknown applicability, and no validation. It is not a confirmed NVIDIA vulnerability, and the rules were not tuned to reproduce it. See the [full migration record](docs/standalone-fuse-final-migration.md).
 
+## Controlled validation corpus
+
+The protected [`validation/vulnerable-corpus` branch](https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/validation/vulnerable-corpus) holds an isolated set of synthetic positive, negative, abstention, and partial controls. CI scans its fixtures with the current FUSE source and checks the declared rule and capability inventory. This corpus is a regression check, not a field accuracy estimate. See the [corpus validation guide](docs/vulnerable-corpus.md) and [release gate](docs/release-process.md#controlled-validation-corpus-gate).
+
 ## Development and boundaries
 
 ```powershell

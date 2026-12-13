@@ -51,3 +51,21 @@ PyPI's [Terms of Service](https://policies.python.org/pypi.org/Terms-of-Service/
 ## Current release status
 
 The 0.4.0 acceptance record above is historical. The RC1, RC2, and RC3 tags and PyPI distributions remain prerelease evidence. Stable 0.6.0 uses the annotated `v0.6.0` tag and the package version `0.6.0`; the trusted-publishing workflow validates those filenames before upload. The [0.6.0 release audit](releases/0.6-readiness.md) records the stable release gates and their evidence.
+
+## Controlled validation corpus gate
+
+Before cutting any FUSE release candidate or stable release, compare the current rule and capability inventory with the protected [`validation/vulnerable-corpus` branch](https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/validation/vulnerable-corpus). New or materially changed scanners require an explicit corpus review. Resolve drift findings through a pull request to the corpus branch before treating the gate as current.
+
+- [ ] The protected vulnerable corpus is current for this FUSE rule and capability inventory.
+- [ ] The full corpus passes against the release artifact.
+
+Run the checks from a clean FUSE checkout:
+
+```powershell
+python scripts/check_vulnerable_corpus_drift.py
+python -m pip install ".[test,matlab,antlr]"
+python scripts/validate_vulnerable_corpus.py --output-dir reports/vulnerable-corpus
+python scripts/validate_vulnerable_corpus.py --installed-package --output-dir reports/vulnerable-corpus/installed
+```
+
+Release evidence records the FUSE SHA and version, corpus branch SHA and independent corpus version, manifest SHA-256, native rule coverage, and positive, negative, abstention, partial, skipped, and optional-unavailable case counts. Review the machine-readable `current.json` and Markdown `current.md`; do not summarize the corpus as a single accuracy percentage. A passing corpus run demonstrates controlled regression behavior only. It does not establish field precision or recall. Relevant pull requests, main branch updates, and version tags run the [corpus CI gate](../.github/workflows/fuse-vulnerable-corpus.yml).

@@ -1,0 +1,107 @@
+name: FUSE vulnerable corpus
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "scripts/validate_vulnerable_corpus.py"
+      - "scripts/vulnerable_corpus_support.py"
+      - "scripts/check_vulnerable_corpus_drift.py"
+      - "tests/test_vulnerable_corpus_tools.py"
+      - "pyproject.toml"
+      - "schemas/**"
+      - "README.md"
+      - "docs/vulnerable-corpus.md"
+      - "docs/release-process.md"
+      - ".github/workflows/**"
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - "src/**"
+      - "scripts/validate_vulnerable_corpus.py"
+      - "scripts/vulnerable_corpus_support.py"
+      - "scripts/check_vulnerable_corpus_drift.py"
+      - "tests/test_vulnerable_corpus_tools.py"
+      - "pyproject.toml"
+      - "schemas/**"
+      - "README.md"
+      - "docs/vulnerable-corpus.md"
+      - "docs/release-process.md"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Check corpus drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out FUSE
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install FUSE and corpus dependencies
+        run: python -m pip install ".[test,matlab,antlr]"
+      - name: Compare scanner inventory with corpus
+        run: python scripts/check_vulnerable_corpus_drift.py --output "${{ runner.temp }}/fuse-corpus-drift.json"
+      - name: Upload inventory report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuse-corpus-drift
+          path: ${{ runner.temp }}/fuse-corpus-drift.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  regression:
+    name: FUSE vulnerable corpus regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out FUSE
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install FUSE and corpus dependencies
+        run: python -m pip install ".[test,matlab,antlr]"
+      - name: Run every frozen corpus case
+        run: >-
+          python scripts/validate_vulnerable_corpus.py
+          --output-dir "${{ runner.temp }}/fuse-vulnerable-corpus/source"
+      - name: Validate every case from the installed package
+        run: >-
+          python scripts/validate_vulnerable_corpus.py
+          --installed-package
+          --output-dir "${{ runner.temp }}/fuse-vulnerable-corpus/installed"
+      - name: Upload corpus reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuse-vulnerable-corpus
+          path: |
+            ${{ runner.temp }}/fuse-vulnerable-corpus/source/current.json
+            ${{ runner.temp }}/fuse-vulnerable-corpus/source/current.md
+            ${{ runner.temp }}/fuse-vulnerable-corpus/installed/current.json
+            ${{ runner.temp }}/fuse-vulnerable-corpus/installed/current.md
+          if-no-files-found: warn
+          retention-days: 30

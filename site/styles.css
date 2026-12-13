@@ -214,6 +214,8 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .workflow-notes p { display: grid; grid-template-columns: minmax(115px, .5fr) 1fr; gap: 16px; margin: 0; padding-top: 13px; border-top: 1px solid var(--line); font-size: .76rem; line-height: 1.5; }
 .workflow-notes b { color: var(--signal-pale); }
 .workflow-notes span { color: var(--muted); }
+.corpus-summary b { color: var(--signal-dark); }
+.corpus-summary span { color: var(--muted-dark); }
 .attribution { margin: 27px 0 0; color: var(--muted); font-size: .67rem; }
 .attribution a { color: var(--text); }
 
