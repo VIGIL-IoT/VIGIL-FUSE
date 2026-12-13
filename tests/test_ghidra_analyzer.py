@@ -234,6 +234,7 @@ class GhidraDiscoveryTests(unittest.TestCase):
     def test_missing_installation_is_unavailable(self) -> None:
         probe = ghidra_analyzer.inspect_ghidra(environ={}, which=lambda _: None)
         self.assertEqual("unavailable", probe.status)
+        self.assertFalse(probe.java_check_performed)
 
     def test_invalid_explicit_installation_does_not_fall_back_to_environment(self) -> None:
         probe = ghidra_analyzer.inspect_ghidra(
@@ -279,6 +280,7 @@ class GhidraDiscoveryTests(unittest.TestCase):
         self.assertEqual("available", probe.status)
         self.assertEqual("12.2", probe.version)
         self.assertEqual("25", probe.java_version)
+        self.assertTrue(probe.java_check_performed)
         self.assertIsNotNone(probe.launcher)
         self.assertIn("JAVA_TOOL_OPTIONS", run.call_args.kwargs["environment_exclude"])
 
@@ -426,6 +428,8 @@ class GhidraDiscoveryTests(unittest.TestCase):
                 )
         self.assertEqual("unavailable", missing.status)
         self.assertEqual("incompatible", incompatible.status)
+        self.assertTrue(missing.java_check_performed)
+        self.assertTrue(incompatible.java_check_performed)
 
 
 class GhidraAdapterTests(unittest.TestCase):

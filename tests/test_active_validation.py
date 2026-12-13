@@ -13,6 +13,7 @@ import vigil_fuse.active_validation as active_validation
 from vigil_fuse.evidence_graph import EvidenceGraph, import_active_validation
 
 from vigil_fuse.active_validation import (
+    SSLYZE_IMAGE_DIGEST,
     SSLYZE_VERSION,
     active_validation_plan,
     build_active_validation_artifact,
@@ -31,6 +32,10 @@ from vigil_fuse.scanner_contracts import (
     TargetScope,
     default_scanner_registry,
 )
+
+
+def _sslyze_image() -> str:
+    return f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:{SSLYZE_IMAGE_DIGEST}"
 
 
 def _active_manifest() -> AdapterManifest:
@@ -285,7 +290,7 @@ def test_sslyze_partial_run_does_not_become_clean_or_complete() -> None:
 
 def test_sslyze_docker_command_is_fixed_digest_pinned_and_non_exploitative() -> None:
     scope = TargetScope.from_url("https://lab.example:8443")
-    image = f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "a" * 64
+    image = _sslyze_image()
 
     command = build_sslyze_command(scope, image)
 
@@ -310,6 +315,7 @@ def test_sslyze_docker_command_is_fixed_digest_pinned_and_non_exploitative() -> 
         "nablac0d3/sslyze:latest@sha256:" + "a" * 64,
         f"nablac0d3/sslyze:{SSLYZE_VERSION}",
         f"other/sslyze:{SSLYZE_VERSION}@sha256:" + "a" * 64,
+        f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "a" * 64,
     ),
 )
 def test_sslyze_rejects_unpinned_or_unexpected_images(image: str) -> None:
@@ -405,7 +411,7 @@ def test_active_tls_registry_remains_blocked_by_network_deny(tmp_path: Path) -> 
 
 def test_plan_is_inert_and_requires_no_docker_or_authorization() -> None:
     scope = TargetScope.from_url("https://lab.example")
-    image = f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "b" * 64
+    image = _sslyze_image()
 
     plan = active_validation_plan(scope, "FUSE-123", image)
 
@@ -430,7 +436,7 @@ def test_validate_plan_cli_does_not_invoke_active_execution(
         "execute_active_validation",
         lambda **_: pytest.fail("plan mode must not execute a producer"),
     )
-    image = f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "b" * 64
+    image = _sslyze_image()
 
     assert (
         cli.main(
@@ -506,7 +512,7 @@ def _active_artifact_fixture(status: str) -> dict[str, object]:
         source_finding_id="FUSE-123",
         scope=scope,
         authorization=authorization,
-        image=f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "c" * 64,
+        image=_sslyze_image(),
         started_at=now,
         completed_at=now,
         status=status,
@@ -541,6 +547,24 @@ def test_active_artifact_passes_schema_and_graph_import_keeps_source_finding_unc
         for edge in graph.edges.values()
     )
     assert EvidenceGraph.from_dict(graph.to_dict()).to_dict() == graph.to_dict()
+
+
+def test_active_artifact_rejects_an_altered_container_digest() -> None:
+    artifact = _active_artifact_fixture("partial")
+    altered_digest = "a" * 64
+    artifact["producer"]["container_image"] = (
+        f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:{altered_digest}"
+    )
+    artifact["producer"]["container_digest"] = altered_digest
+    schema_path = (
+        Path(__file__).parents[1] / "src/vigil_fuse/schemas/active-validation-1.0.schema.json"
+    )
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(artifact)
+    with pytest.raises(ValueError, match="verified official"):
+        active_validation.validate_active_validation_artifact(artifact)
 
 
 def test_completed_active_artifact_requires_full_protocol_coverage() -> None:
@@ -620,7 +644,7 @@ def test_timeout_is_recorded_without_raw_tool_output(monkeypatch: pytest.MonkeyP
     document = create_authorization_document("https://lab.example", "lab owner")
     authorization = parse_authorization_document(document, expected_scope=scope)
     source_report = json.dumps({"findings": [{"id": "FUSE-123", "fingerprint": "f" * 64}]}).encode()
-    image = f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "f" * 64
+    image = _sslyze_image()
     monkeypatch.setattr(active_validation, "resolve_analyzer_executable", lambda _: "docker")
 
     def timeout(*args: object, **kwargs: object) -> subprocess.CompletedProcess[str]:
@@ -659,7 +683,7 @@ def test_missing_local_image_stops_before_container_execution(
             granted_operations=("subprocess", "network", "tls_endpoint_validation"),
             network_access="allow",
         ),
-        adapter_settings={"image": f"nablac0d3/sslyze:{SSLYZE_VERSION}@sha256:" + "a" * 64},
+        adapter_settings={"image": _sslyze_image()},
     )
     calls: list[list[str]] = []
 

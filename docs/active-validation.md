@@ -23,7 +23,7 @@ Planning validates the source report, finding identifier, target origin, and pin
 vigil-fuse validate findings.json `
   --finding FUSE-FINDING-ID `
   --target https://lab.example `
-  --image nablac0d3/sslyze:7.0.1@sha256:<64-lowercase-hex-digest> `
+  --image nablac0d3/sslyze:7.0.1@sha256:1cda563b57148b73d16d2e3ca30cc966be91fe5b9430215747096b6d3f555d19 `
   --plan
 ```
 
@@ -33,7 +33,7 @@ Execution requires a matching, unexpired authorization file and the official dig
 vigil-fuse validate findings.json `
   --finding FUSE-FINDING-ID `
   --target https://lab.example `
-  --image nablac0d3/sslyze:7.0.1@sha256:<64-lowercase-hex-digest> `
+  --image nablac0d3/sslyze:7.0.1@sha256:1cda563b57148b73d16d2e3ca30cc966be91fe5b9430215747096b6d3f555d19 `
   --authorization-file .fuse-results/lab-authorization.json `
   --output .fuse-results/active-validation.json
 ```
@@ -50,6 +50,6 @@ The versioned `fuse-active-validation/1.0` sidecar binds the source report hash,
 
 A static candidate such as `shell=True`, a credential-like test literal, an AES-ECB reference, or a TLS verification bypass remains an observation even if SSLyze reports protocol support at a supplied endpoint. The endpoint may not belong to the build or code path represented by the finding. The synthetic regression in `tests/test_active_validation.py` keeps correlation unresolved and checks that graph import leaves the original finding byte-for-byte unchanged. It makes no vulnerability claim about OpenTitan or any other project.
 
-`TLS 1.2 supported` is an observed protocol fact, not automatically a vulnerability. This producer does not test certificate policy, cipher suites, application behavior, authentication, exploitation, or target writes. A completed local fixture test is not live validation. No live endpoint has been used. The Docker CLI is present, but its daemon was unreachable on the Windows host on 2026-12-10; no SSLyze image digest was verified in the local image store. Nmap, ZAP, and Nuclei active producers are not included.
+`TLS 1.2 supported` is an observed protocol fact, not automatically a vulnerability. This producer does not test certificate policy, cipher suites, application behavior, authentication, exploitation, or target writes. On 2026-12-13, the authorized route completed against a private, unexposed Docker-bridge TLS fixture using the verified SSLyze 7.0.1 image digest above. That local result does not validate a public endpoint or establish correlation to a code finding. Nmap, ZAP, and Nuclei active producers are not included.
 
 For evaluation, keep detection coverage and precision separate from validation coverage and security-validation precision. Also report active run success, failure, timeout and partial rates, plus false escalation, false dismissal and abstention rates. Do not publish accuracy or precision values without a labeled, independent evaluation set and explicit denominators.

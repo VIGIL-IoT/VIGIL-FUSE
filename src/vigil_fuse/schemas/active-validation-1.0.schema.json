@@ -58,9 +58,11 @@
         "execution_mode": { "const": "docker" },
         "container_image": {
           "type": "string",
-          "pattern": "^nablac0d3/sslyze:7\\.0\\.1@sha256:[0-9a-f]{64}$"
+          "const": "nablac0d3/sslyze:7.0.1@sha256:1cda563b57148b73d16d2e3ca30cc966be91fe5b9430215747096b6d3f555d19"
         },
-        "container_digest": { "$ref": "#/$defs/sha256" }
+        "container_digest": {
+          "const": "1cda563b57148b73d16d2e3ca30cc966be91fe5b9430215747096b6d3f555d19"
+        }
       }
     },
     "run": {

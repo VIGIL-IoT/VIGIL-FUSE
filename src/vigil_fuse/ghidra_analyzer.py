@@ -71,6 +71,7 @@ class GhidraProbe:
     java_executable: Path | None = None
     java_version: str | None = None
     detail: str = ""
+    java_check_performed: bool = False
 
 
 @dataclass(frozen=True)
@@ -193,6 +194,7 @@ def inspect_ghidra(
             version=version,
             launcher=launcher,
             detail=f"Ghidra {version} is installed, but a Java {GHIDRA_MINIMUM_JAVA}+ JDK was not found.",
+            java_check_performed=True,
         )
     try:
         java_result = _run(
@@ -209,6 +211,7 @@ def inspect_ghidra(
             launcher=launcher,
             java_executable=java_executable,
             detail="Java was found but its version could not be read.",
+            java_check_performed=True,
         )
     java_output = java_result.stdout + "\n" + java_result.stderr
     java_version = _parse_java_version(java_output)
@@ -220,6 +223,7 @@ def inspect_ghidra(
             launcher=launcher,
             java_executable=java_executable,
             detail="Java was found but did not report a recognized version.",
+            java_check_performed=True,
         )
     minimum_version = _positive_int(properties.get("application.java.min"))
     maximum_version = _positive_int(properties.get("application.java.max"))
@@ -232,6 +236,7 @@ def inspect_ghidra(
             java_executable=java_executable,
             java_version=java_version,
             detail="Ghidra Java compatibility metadata is missing or invalid.",
+            java_check_performed=True,
         )
     java_major = int(java_version.split(".", maxsplit=1)[0])
     if java_major < minimum_version or (maximum_version and java_major > maximum_version):
@@ -248,6 +253,7 @@ def inspect_ghidra(
             java_executable=java_executable,
             java_version=java_version,
             detail=f"Ghidra {version} requires {requirement}; Java {java_version} was detected.",
+            java_check_performed=True,
         )
     return GhidraProbe(
         status="available",
@@ -257,6 +263,7 @@ def inspect_ghidra(
         java_executable=java_executable,
         java_version=java_version,
         detail=f"Ghidra {version} Headless Analyzer and Java {java_version} are available.",
+        java_check_performed=True,
     )
 
 

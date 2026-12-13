@@ -33,6 +33,7 @@ MAX_SSLYZE_OUTPUT_BYTES = 8 * 1024 * 1024
 MAX_SOURCE_REPORT_BYTES = 16 * 1024 * 1024
 MAX_APPROVAL_SECONDS = 24 * 60 * 60
 DEFAULT_TIMEOUT_SECONDS = 180
+SSLYZE_IMAGE_DIGEST = "1cda563b57148b73d16d2e3ca30cc966be91fe5b9430215747096b6d3f555d19"
 _IMAGE_REFERENCE = re.compile(
     rf"nablac0d3/sslyze:{re.escape(SSLYZE_VERSION)}@sha256:([0-9a-f]{{64}})\Z"
 )
@@ -102,9 +103,9 @@ def _canonical_json(value: object) -> bytes:
 
 def _pinned_image_digest(image: str) -> str:
     match = _IMAGE_REFERENCE.fullmatch(image) if isinstance(image, str) else None
-    if match is None:
+    if match is None or match.group(1) != SSLYZE_IMAGE_DIGEST:
         raise ValueError(
-            f"SSLyze image must use the official {SSLYZE_VERSION} image with a sha256 digest"
+            f"SSLyze image must use the verified official {SSLYZE_VERSION} image digest"
         )
     return match.group(1)
 
@@ -906,6 +907,7 @@ __all__ = [
     "MAX_AUTHORIZATION_BYTES",
     "MAX_SOURCE_REPORT_BYTES",
     "SSLYZE_VERSION",
+    "SSLYZE_IMAGE_DIGEST",
     "active_validation_plan",
     "build_active_validation_artifact",
     "build_sslyze_command",
