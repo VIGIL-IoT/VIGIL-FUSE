@@ -12,7 +12,7 @@ import {
   validateCase,
   validateIndex
 } from "../../site/fuse-in-action/data.js";
-import { escapeHtml, writeStaticCasePages } from "../../scripts/export_fuse_in_action.mjs";
+import { corpusManifestSha256, escapeHtml, writeStaticCasePages } from "../../scripts/export_fuse_in_action.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
 const dataRoot = join(root, "site/data/fuse-in-action");
@@ -93,6 +93,15 @@ test("optional case fields may be absent without weakening required report data"
   delete copy.expected_rule_id;
   delete copy.provenance.rule_version;
   assert.equal(validateCase(copy), copy);
+});
+
+test("pinned corpus manifest provenance is stable across checkout line endings", async () => {
+  const manifest = await readFile(join(root, "reports/fuse-in-action/corpus-manifest.json"));
+  const lf = Buffer.from(manifest.toString("utf8").replace(/\r\n?/g, "\n"), "utf8");
+  const crlf = Buffer.from(lf.toString("utf8").replace(/\n/g, "\r\n"), "utf8");
+  const digest = corpusManifestSha256(lf);
+  assert.equal(corpusManifestSha256(crlf), digest);
+  assert.equal(index.provenance.corpus_manifest_sha256, digest);
 });
 
 test("long source paths and evidence remain valid text", () => {

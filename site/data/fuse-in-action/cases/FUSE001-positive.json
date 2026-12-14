@@ -1469,7 +1469,7 @@
     "corpus_branch": "validation/vulnerable-corpus",
     "corpus_version": "1.0.0",
     "corpus_sha": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
-    "corpus_manifest_sha256": "e450c24c8f89142def88825e45d7e3ed285e12fd7fc8fee47727cbd915a6133b",
+    "corpus_manifest_sha256": "6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0",
     "case_id": "FUSE001-positive",
     "rule_version": "1.9.0",
     "result_sha256": "33b3b211462da2375331412f59af982c08bde3cdc296cf1dcc301ea90ae4573c",

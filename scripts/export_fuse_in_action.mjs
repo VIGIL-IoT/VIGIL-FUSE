@@ -17,6 +17,10 @@ const TOUR_IDS = ["FUSE001-positive", "github-actions-positive", "rtl-native-pos
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
+export function corpusManifestSha256(bytes) {
+  const canonicalBytes = Buffer.from(bytes.toString("utf8").replace(/\r\n?/g, "\n"), "utf8");
+  return sha256(canonicalBytes);
+}
 const canonicalJson = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const unique = (values) => [...new Set(values.filter((value) => typeof value === "string" && value))];
 
@@ -125,7 +129,7 @@ async function readSnapshot() {
     readJson(join(SNAPSHOT_ROOT, "curation.json"))
   ]);
   if (provenance.schema_version !== "fuse_in_action_snapshot_v1") throw new Error("Unsupported recorded snapshot schema.");
-  if (provenance.corpus_manifest_sha256 !== sha256(manifestBytes)) {
+  if (provenance.corpus_manifest_sha256 !== corpusManifestSha256(manifestBytes)) {
     throw new Error("FUSE IN ACTION DATA REFRESH REQUIRED: pinned manifest digest differs from the recorded provenance.");
   }
   if (provenance.corpus_sha !== manifest.origin?.corpus_sha && manifest.origin?.corpus_sha) {

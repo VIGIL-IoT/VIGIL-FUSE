@@ -1416,7 +1416,7 @@
     "corpus_branch": "validation/vulnerable-corpus",
     "corpus_version": "1.0.0",
     "corpus_sha": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
-    "corpus_manifest_sha256": "e450c24c8f89142def88825e45d7e3ed285e12fd7fc8fee47727cbd915a6133b",
+    "corpus_manifest_sha256": "6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0",
     "case_id": "product-vex-import",
     "rule_version": null,
     "result_sha256": "ff076c45f96f5ad6d65587ea3bf241048f72b5746025ee21dd3a2d26d7a6cbda",

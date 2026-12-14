@@ -50,12 +50,24 @@ Scope: static FUSE in Action showcase and its generated evidence. The site has n
 
 ## Iteration 5: Pin hosted verification inputs and remove the current-tree path trigger
 
-- Baseline: PR #94 hosted checks showed the data-verification job and the Python 3.11 site step failing because the workflow checked out the moving corpus branch, while the quality job flagged the sanitizer test's literal Windows path. Local baseline passed 16 of 16 site tests, 8 of 8 Python site tests, and the exporter check for 15 cases against the 55-case snapshot.
+- Baseline: detailed PR #94 logs showed the data-verification job and the Python 3.11 static-route test failing in `readSnapshot`; the quality job flagged the sanitizer test's literal Windows path and its exact historical blob. Local baseline passed 16 of 16 site tests, 8 of 8 Python site tests, and the exporter check for 15 cases against the 55-case snapshot.
 - Change: read both `fuse_sha` and `corpus_sha` from recorded provenance and check out those exact revisions; assemble the synthetic Windows path in the sanitizer test at runtime; add a workflow regression test; allowlist the exact prior test blob as a historical synthetic path fixture.
-- Root cause addressed: the hosted replay no longer follows a moving corpus ref, and the current tracked test no longer embeds a path that looks like a developer machine path. The exact historical blob exception keeps the existing all-object guard intact for current content.
+- Root cause addressed: the workflow now uses pinned revisions, and the current tracked test no longer embeds a path that looks like a developer machine path. The exact historical blob exception keeps the existing all-object guard intact for current content.
 - Targeted result: the focused FUSE in Action tests passed 11 of 11; the complete Node site suite passed 17 of 17; Python build/security tests passed 8 of 8 after the site build completed; exporter validation passed for 15 of 55 cases; workflow YAML parsed; Ruff checks and `git diff --check` passed; site build passed and emitted a valid PNG banner; the tracked-file path scan is clean.
 - Full benchmark: none exists. Score: not applicable.
 - Regressions introduced: one Python site check ran concurrently with `dist/` being rebuilt and observed a transient missing route; rerunning after the build completed passed 8 of 8. No code regression remained.
 - Regressions fixed: pinned corpus checkout and current-tree personal-path false-positive trigger.
-- Remaining failure categories: the full local Git-object path audit sees unrelated pre-existing blobs in this shared worktree object store, so the clean hosted runner remains authoritative for the exact historical blob allowlist; hosted rerun and Vercel preview are still pending; no explicit abstention or formal-analysis records are available in this pinned corpus snapshot.
-- Next hypothesis: a new PR commit will trigger clean hosted verification against both pinned SHAs and retry the Vercel preview deployment.
+- Remaining failure categories: hosted logs showed a separate cross-platform manifest-digest mismatch (recorded CRLF digest `e450c24c...` versus Git LF content `6b81cdb4...`), addressed in Iteration 6; the clean hosted rerun and Vercel preview remain pending; no explicit abstention or formal-analysis records are available in this pinned corpus snapshot.
+- Next hypothesis: canonicalizing the manifest digest and committing the generated provenance update will resolve Linux snapshot validation without changing any measured scanner outputs.
+
+## Iteration 6: Make snapshot integrity independent of line endings
+
+- Baseline: the pinned manifest blob has 4,129 LF endings on GitHub while this Windows checkout presents 4,129 CRLF endings. The provenance digest was computed over the CRLF checkout, so the Linux `readSnapshot` digest check failed before corpus-commit validation.
+- Change: hash canonical LF text for the pinned manifest, update its recorded digest to the verified LF digest, regenerate the index and 15 case records, and test equivalent LF/CRLF inputs.
+- Root cause addressed: manifest provenance now identifies the same text content across Git checkout platforms; the scanner result artifacts remain byte-identical.
+- Targeted result: focused FUSE in Action tests passed 12 of 12; the complete Node site suite passed 18 of 18; Python build/security tests passed 8 of 8 after the build; `npm run check:fuse-in-action` validated 15 cases against the 55-case snapshot; Vite build passed; workflow YAML, Ruff, and diff checks passed; `vercel.json` stayed unchanged after the CSP generator check. A structural diff check confirmed the 17 generated JSON changes contain only the canonical manifest digest update.
+- Full benchmark: none exists. Score: not applicable.
+- Regressions introduced: none observed.
+- Regressions fixed: Linux manifest verification mismatch.
+- Remaining failure categories: hosted rerun and Vercel preview; no explicit abstention or formal-result scan outputs exist in this corpus snapshot.
+- Next hypothesis: after push, the Linux exporter and static-route checks should use the same canonical manifest digest as the Windows build.
