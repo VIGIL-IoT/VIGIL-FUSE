@@ -51,7 +51,7 @@ function cardFor(item) {
   const top = element("div", "action-card-top");
   top.append(element("span", "", item.category), stateTag(item.outcome, item.outcome_label));
   card.append(top, element("h3", "", item.title));
-  card.append(element("p", "", `${item.language} · ${item.rule_ids.join(", ") || "No finding rule emitted"}`));
+  card.append(element("p", "", `${item.language} · Rule context: ${item.rule_ids.join(", ") || "none recorded"}`));
   card.append(element("p", "", item.finding_count ? `${item.finding_count} recorded finding${item.finding_count === 1 ? "" : "s"}.` : "No finding was emitted for the selected evaluation."));
   const meta = element("div", "action-card-meta");
   meta.append(element("span", "", item.analyzers[0] ?? "Analyzer not recorded"));
@@ -152,7 +152,7 @@ function renderAllCases(index) {
       caseCell.append(link(`/fuse-in-action/${encodeURIComponent(item.case_id)}`, item.title));
       caseCell.append(element("div", "table-case-id", item.case_id));
       row.append(caseCell);
-      row.append(element("td", "", item.rule_ids.join(", ") || "None emitted"));
+      row.append(element("td", "", item.rule_ids.join(", ") || "None recorded"));
       row.append(element("td", "", item.category));
       row.append(element("td", "", item.analyzers.join(", ") || "Not recorded"));
       const outcomeCell = element("td");

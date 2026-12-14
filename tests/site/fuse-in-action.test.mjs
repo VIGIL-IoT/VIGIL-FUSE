@@ -172,6 +172,8 @@ test("static case pages include fallback evidence, and all Vercel routes resolve
     for (const item of cases) {
       const page = await readFile(join(output, "fuse-in-action/cases", `${item.case_id}.html`), "utf8");
       assert.ok(page.includes(`<title>${escapeHtml(item.title)} | FUSE in Action</title>`));
+      assert.ok(page.includes("<dt>Rule context</dt>"));
+      assert.ok(page.includes("This list can include a case's expected rule and rules from its paired signal. The canonical report below lists findings emitted by this run."));
       assert.ok(page.includes(escapeHtml(item.outcome_label)));
       assert.ok(page.includes(escapeHtml(item.finding_summary)));
       assert.ok(page.includes(escapeHtml(item.condition)));
@@ -181,9 +183,13 @@ test("static case pages include fallback evidence, and all Vercel routes resolve
       assert.ok(page.includes(escapeHtml(item.limitations.join(" · "))));
       assert.ok(page.includes("/fuse-in-action/action.js"));
     }
-    const all = await readFile(join(output, "fuse-in-action/all/index.html"), "utf8");
+    const generatedAll = await readFile(join(output, "fuse-in-action/all/index.html"), "utf8");
+    const all = await readFile(join(root, "site/fuse-in-action/all/index.html"), "utf8");
     const methodology = await readFile(join(output, "fuse-in-action/methodology/index.html"), "utf8");
-    assert.ok(all.includes("/fuse-in-action/action.css"));
+    assert.ok(all.includes("<label>Rule context<select id=\"filter-rule\"><option value=\"\">All rules</option></select></label>"));
+    assert.ok(all.includes("Rule context can include a case's expected rule and rules from its paired signal; the finding count and report show what this run emitted."));
+    assert.ok(all.includes("<th scope=\"col\">Rule context</th>"));
+    assert.ok(generatedAll.includes("/fuse-in-action/action.css"));
     assert.ok(methodology.includes("/fuse-in-action/action.js"));
     const vercel = JSON.parse(await readFile(join(root, "vercel.json"), "utf8"));
     assert.ok(vercel.rewrites.some((entry) => entry.source === "/fuse-in-action/all"));

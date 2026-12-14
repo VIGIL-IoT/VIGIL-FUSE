@@ -15,13 +15,13 @@
     <main id="main" class="action-list-main page-wrap">
       <p class="eyebrow"><span class="signal-mark" aria-hidden="true"></span> Recorded case index <span class="eyebrow-rule"></span> Pinned outputs</p>
       <h1 class="action-page-title">All recorded<br><em>scenarios.</em></h1>
-      <p class="action-page-lede">Browse the selected cases in this public snapshot. The corpus contains additional cases that are not yet included in this recorded demo set.</p>
+      <p class="action-page-lede">Browse the selected cases in this public snapshot. The corpus contains additional cases that are not yet included in this recorded demo set. Rule context can include a case's expected rule and rules from its paired signal; the finding count and report show what this run emitted.</p>
       <section class="case-filters" aria-label="Filter recorded scenarios">
-        <label class="case-search">Search<input id="case-search" type="search" autocomplete="off" placeholder="Rule, title, category"></label>
+        <label class="case-search">Search<input id="case-search" type="search" autocomplete="off" placeholder="Rule context, title, category"></label>
         <label>Language<select id="filter-language"><option value="">All languages</option></select></label>
         <label>Category<select id="filter-category"><option value="">All categories</option></select></label>
         <label>Analyzer<select id="filter-analyzer"><option value="">All analyzers</option></select></label>
-        <label>Rule<select id="filter-rule"><option value="">All rules</option></select></label>
+        <label>Rule context<select id="filter-rule"><option value="">All rules</option></select></label>
         <label>Artifact<select id="filter-artifact"><option value="">All artifacts</option></select></label>
         <label>Outcome<select id="filter-outcome"><option value="">All outcomes</option></select></label>
         <label>Validation<select id="filter-validation"><option value="">All states</option></select></label>
@@ -30,7 +30,7 @@
       <div class="table-scroll action-table-scroll">
         <table class="action-case-table">
           <caption>Recorded controlled scenarios and their FUSE output</caption>
-          <thead><tr><th scope="col">Case</th><th scope="col">Rule</th><th scope="col">Category</th><th scope="col">Analyzer</th><th scope="col">Outcome</th><th scope="col">Coverage</th><th scope="col">Validation</th><th scope="col">FUSE</th></tr></thead>
+          <thead><tr><th scope="col">Case</th><th scope="col">Rule context</th><th scope="col">Category</th><th scope="col">Analyzer</th><th scope="col">Outcome</th><th scope="col">Coverage</th><th scope="col">Validation</th><th scope="col">FUSE</th></tr></thead>
           <tbody id="case-table-body"><tr><td colspan="8">Loading recorded cases…</td></tr></tbody>
         </table>
       </div>

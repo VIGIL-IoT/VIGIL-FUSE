@@ -107,3 +107,16 @@ Scope: static FUSE in Action showcase and its generated evidence. The site has n
 - Regressions fixed: the partial-control comparison now reflects the canonical recorded findings and avoids implying that the remaining candidate came from a different rule.
 - Remaining failure categories: production deployment and route-level browser verification are pending merge; this pinned corpus has no abstention outcome or formal-result case.
 - Next hypothesis: after the protected merge and Vercel production deployment, route, paired-control, responsive-layout, and browser-console checks will confirm the published static evidence.
+
+## Iteration 10: Distinguish rule context from emitted findings
+
+- Baseline: on `cc31045`, mobile review of `hardware-safe-control` showed four rule IDs in a field labeled “Recorded rule,” while its canonical JSON report contained one emitted finding, `FUSE-HW-MEM-001`. The exporter intentionally includes a case's expected rule and paired signal rules in `rule_ids`; the field was case context, not the run's finding list.
+- Change: label the field and case index as “Rule context,” explain that paired signal rules may be included, and state that the canonical report lists findings emitted by this run. Added regression assertions for case fallback metadata and the case index labels. No corpus cases, scanner outputs, benchmark definitions, thresholds, or expected results changed.
+- Root cause addressed: a broad case-context list was presented using a singular label that implied every listed rule had emitted a finding in the current run.
+- Targeted result: the new static-page assertions passed; `node --test tests/site/fuse-in-action.test.mjs` passed 12/12. The first assertion attempt read the test's intentionally blank generated page rather than the source index; the assertion was corrected to inspect the source page and retained the same requirement.
+- Full relevant regression: `npm run test:site` passed 18/18; `npm run check:fuse-in-action` validated 15 recorded cases against 55 corpus cases; `python -m pytest tests/test_site_build.py tests/test_site_security_headers.py -q` passed 8/8; `npm run build:site` passed; Ruff format passed for 611 Python files; targeted Ruff lint and `git diff --check` passed.
+- Full benchmark: not applicable; no scored behavior benchmark exists for this static showcase. Score: not applicable. The frozen corpus and acceptance criteria were unchanged.
+- Regressions introduced: none retained. The build continues to report the existing 535.84 KB `hero-scene` chunk warning; Python emitted the existing AnyIO/pytest deprecation warning.
+- Regressions fixed: the page now distinguishes case rule context from findings actually emitted by the selected run.
+- Remaining failure categories: exact-head hosted CI and the updated Vercel preview are pending; production deployment remains gated on merge approval. The pinned corpus still has no abstention outcome or formal-result case.
+- Next hypothesis: after the updated preview and required checks pass, mark PR #94 ready; merge only when GitHub's required approval is present, then verify main and production.
