@@ -464,7 +464,7 @@ async function renderControlComparison(root, item, button) {
     ? `Measured rule-count differences: ${changed.map((entry) => `${entry.rule_id} ${entry.primary_count} → ${entry.control_count}`).join(" · ")}.`
     : "The paired runs have the same recorded rule counts."));
   if (second.case_type === "partial" && second.finding_count) {
-    pairedPanel.append(element("p", "", "The paired case still emits a candidate under a different rule. The comparison is scoped to the changed rule counts."));
+    pairedPanel.append(element("p", "", "The paired case still emits candidates. Its analysis is partial, so compare only the recorded rule counts shown."));
   }
   root.replaceChildren(pairedPanel);
   button.setAttribute("aria-expanded", "true");

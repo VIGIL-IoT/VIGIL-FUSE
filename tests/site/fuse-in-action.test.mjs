@@ -203,6 +203,8 @@ test("static interpolation and interactive rendering do not parse scenario data 
   assert.doesNotMatch(action, /\.innerHTML\s*=/);
   assert.match(action, /aria-expanded/);
   assert.match(action, /renderControlComparison/);
+  assert.match(action, /The paired case still emits candidates\. Its analysis is partial, so compare only the recorded rule counts shown\./);
+  assert.doesNotMatch(action, /candidate under a different rule/);
   assert.match(action, /SECURITY-RELEVANT CANDIDATE/);
   assert.match(action, /NOT A CONFIRMED VULNERABILITY/);
   assert.match(action, /item\.fuse_scan\.exit_code !== 0/);
