@@ -5,7 +5,7 @@ from collections import Counter
 
 from . import __version__
 from .attribution import REPORT_SCHEMA_VERSION, generated_by_metadata
-from .branding import PRODUCT_FULL_NAME, REPOSITORY_URL
+from .branding import ORGANIZATION, PRODUCT_FULL_NAME, PRODUCT_NAME, REPOSITORY_URL
 from .model import ScanResult
 from .producer_federation import SCHEMA_VERSION as PRODUCER_SCHEMA_VERSION
 from .report_semantics import (
@@ -38,7 +38,7 @@ def to_json(result: ScanResult, *, include_evidence_graph: bool = False) -> str:
     federation_plan_only = result.producer_federation_plan_only and not result.producer_runs
     report = {
         "schema_version": REPORT_SCHEMA_VERSION,
-        "tool": {"name": "FUSE", "version": __version__},
+        "tool": {"name": PRODUCT_NAME, "version": __version__},
         "generated_by": generated_by_metadata(),
         "producer_federation": {
             "schema_version": PRODUCER_SCHEMA_VERSION,
@@ -392,11 +392,11 @@ def _to_text(result: ScanResult) -> str:
     federation_plan_only = result.producer_federation_plan_only and not result.producer_runs
     support = capability_for_scan(result)
     lines = [
-        f"FUSE - {PRODUCT_FULL_NAME}",
-        "A VIGIL Project",
+        f"{PRODUCT_NAME} - {PRODUCT_FULL_NAME}",
+        f"A {ORGANIZATION} Project",
         REPOSITORY_URL,
         "",
-        f"FUSE scan: {result.target}",
+        f"{PRODUCT_NAME} scan: {result.target}",
         f"Target kind: {result.target_kind}",
         f"Profile: {result.profile}",
         f"Project identity: {result.project_identity.primary_type}"
@@ -507,7 +507,9 @@ def _to_text(result: ScanResult) -> str:
             f"Files not selected by the source profile: {sum(result.unsupported_file_types.values())}"
         )
     if result.unsupported_file_types:
-        lines.append("Other FUSE inventory lanes may still recognize these file types.")
+        lines.append(
+            f"Other {PRODUCT_NAME} inventory lanes may still recognize these file types."
+        )
         lines.extend(
             f"  {file_type}: {count}" for file_type, count in result.unsupported_file_types.items()
         )

@@ -9,7 +9,15 @@ import unittest
 from unittest.mock import patch
 
 from vigil_fuse import user_state
-from vigil_fuse.branding import CLI_FOOTER_TEXT, REPORT_FOOTER_TEXT
+from vigil_fuse.branding import (
+    CLI_FOOTER_TEXT,
+    ORGANIZATION,
+    PRODUCT_FULL_NAME,
+    PRODUCT_NAME,
+    REPORT_FOOTER_TEXT,
+    TAGLINE,
+    get_version,
+)
 from vigil_fuse.cli import main
 from vigil_fuse.terminal import read_command, show_banner, show_first_run_welcome
 from vigil_fuse.text_safety import safe_terminal_text
@@ -72,8 +80,10 @@ class TerminalBannerTests(unittest.TestCase):
         banner = self.render()
         plain = re.sub(r"\x1b\[[0-9;]*m", "", banner)
         self.assertIn("███████", plain)
-        self.assertIn("Firmware & Unified Security Engine", plain)
-        self.assertIn("VIGIL", plain)
+        self.assertIn(PRODUCT_FULL_NAME, plain)
+        self.assertIn(ORGANIZATION, plain)
+        self.assertIn(f"v{get_version()}", plain)
+        self.assertIn(TAGLINE, plain)
         self.assertIn(CLI_FOOTER_TEXT, plain)
         self.assertNotIn(REPORT_FOOTER_TEXT, plain)
         self.assertIn("\x1b[38;2;", banner)
@@ -81,7 +91,7 @@ class TerminalBannerTests(unittest.TestCase):
 
     def test_banner_contents_are_centered(self):
         banner = self.render(width=80, no_color=True)
-        for label in ("Firmware & Unified Security Engine", "by VIGIL", "Static evidence."):
+        for label in (PRODUCT_FULL_NAME, f"by {ORGANIZATION}", TAGLINE):
             line = next(line for line in banner.splitlines() if label in line)
             content = line[1:-1]
             self.assertLessEqual(
@@ -90,6 +100,13 @@ class TerminalBannerTests(unittest.TestCase):
             )
         logo = next(line for line in banner.splitlines() if "███████" in line)
         self.assertGreater(len(logo) - len(logo.lstrip("│ ")), 10)
+
+    def test_wide_terminal_keeps_the_banner_bounded(self):
+        banner = self.render(width=120, no_color=True)
+
+        self.assertIn("███████", banner)
+        self.assertIn(PRODUCT_FULL_NAME, banner)
+        self.assertLessEqual(max(map(len, banner.splitlines())), 70)
 
     def test_no_color_and_legacy_encoding(self):
         for encoding in ("utf-8", "cp1252", "ascii"):
@@ -101,15 +118,15 @@ class TerminalBannerTests(unittest.TestCase):
 
     def test_narrow_identity_fits(self):
         banner = self.render(width=25, no_color=True)
-        self.assertTrue(banner.startswith("FUSE by VIGIL\n"))
+        self.assertTrue(banner.startswith(f"{PRODUCT_NAME} by {ORGANIZATION}\n"))
         self.assertTrue(all(len(line) <= 25 for line in banner.splitlines()))
 
     def test_welcome_content_color_ascii_and_narrow_layout(self):
         welcome = self.render_welcome(no_color=True)
         plain = re.sub(r"\x1b\[[0-9;]*m", "", welcome)
         for phrase in (
-            "Thank you for getting FUSE",
-            "Firmware & Unified Security Engine",
+            f"Thank you for getting {PRODUCT_NAME}",
+            PRODUCT_FULL_NAME,
             "QUICK START",
             "/target",
             "/plan",
@@ -152,10 +169,10 @@ class TerminalBannerTests(unittest.TestCase):
             first = re.sub(r"\x1b\[[0-9;]*m", "", launches[0][1])
             second = re.sub(r"\x1b\[[0-9;]*m", "", launches[1][1])
             self.assertIn("███████", first)
-            self.assertIn("Thank you for getting FUSE", first)
+            self.assertIn(f"Thank you for getting {PRODUCT_NAME}", first)
             self.assertIn("Current target:", launches[0][0])
             self.assertIn("███████", second)
-            self.assertNotIn("Thank you for getting FUSE", second)
+            self.assertNotIn(f"Thank you for getting {PRODUCT_NAME}", second)
             self.assertTrue(state_path.exists())
 
     def test_ci_tty_does_not_start_first_run_onboarding(self):
@@ -173,7 +190,7 @@ class TerminalBannerTests(unittest.TestCase):
                         redirect_stderr(stderr),
                     ):
                         self.assertEqual(0, main([]))
-                    self.assertNotIn("Thank you for getting FUSE", stderr.getvalue())
+                    self.assertNotIn(f"Thank you for getting {PRODUCT_NAME}", stderr.getvalue())
             self.assertFalse(state_path.exists())
 
     def test_replay_command_renders_and_returns_without_starting_shell(self):
@@ -194,7 +211,7 @@ class TerminalBannerTests(unittest.TestCase):
                 scan.assert_not_called()
         plain = re.sub(r"\x1b\[[0-9;]*m", "", stderr.getvalue())
         self.assertIn("███████", plain)
-        self.assertIn("Thank you for getting FUSE", plain)
+        self.assertIn(f"Thank you for getting {PRODUCT_NAME}", plain)
 
         with redirect_stdout(StringIO()), redirect_stderr(StringIO()) as redirected:
             self.assertEqual(0, main(["welcome"]))
@@ -210,7 +227,7 @@ class TerminalBannerTests(unittest.TestCase):
                 self.assertRaises(SystemExit),
             ):
                 main(list(argv))
-            self.assertNotIn("Thank you for getting FUSE", stderr.getvalue())
+            self.assertNotIn(f"Thank you for getting {PRODUCT_NAME}", stderr.getvalue())
 
         stdout, stderr = TTYBuffer(), TTYBuffer()
         with (
@@ -219,12 +236,14 @@ class TerminalBannerTests(unittest.TestCase):
             patch("vigil_fuse.cli._doctor", return_value=0),
         ):
             self.assertEqual(0, main(["doctor"]))
-        self.assertNotIn("Thank you for getting FUSE", stderr.getvalue())
+        self.assertNotIn(f"Thank you for getting {PRODUCT_NAME}", stderr.getvalue())
 
         stdout, stderr = StringIO(), StringIO()
         with patch("sys.stdin", StringIO()), redirect_stdout(stdout), redirect_stderr(stderr):
             self.assertEqual(0, main([]))
-        self.assertNotIn("Thank you for getting FUSE", stdout.getvalue() + stderr.getvalue())
+        self.assertNotIn(
+            f"Thank you for getting {PRODUCT_NAME}", stdout.getvalue() + stderr.getvalue()
+        )
 
     def test_redirected_either_stream_is_silent(self):
         for stdout, stderr in ((StringIO(), TTYBuffer()), (TTYBuffer(), StringIO())):
@@ -248,7 +267,9 @@ class TerminalBannerTests(unittest.TestCase):
                 self.assertEqual(0, code)
                 self.assertNotIn("\x1b[", out.getvalue() + err.getvalue())
                 self.assertNotIn("████", out.getvalue() + err.getvalue())
-                self.assertNotIn("Thank you for getting FUSE", out.getvalue() + err.getvalue())
+                self.assertNotIn(
+                    f"Thank you for getting {PRODUCT_NAME}", out.getvalue() + err.getvalue()
+                )
                 json.loads(out.getvalue())
                 self.assertIn("running | Discovery and source inventory", err.getvalue())
 

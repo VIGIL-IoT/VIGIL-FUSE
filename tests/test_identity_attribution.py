@@ -10,7 +10,12 @@ from pathlib import Path
 
 from vigil_fuse import __version__
 from vigil_fuse.attribution import generated_by_metadata
-from vigil_fuse.branding import REPOSITORY_URL
+from vigil_fuse.branding import (
+    ORGANIZATION,
+    PRODUCT_FULL_NAME,
+    PRODUCT_NAME,
+    REPOSITORY_URL,
+)
 from vigil_fuse.cli import _default_output_dir, main
 from vigil_fuse.reporting import to_json, to_text
 from vigil_fuse.sarif import to_sarif
@@ -30,20 +35,24 @@ class IdentityAttributionTests(unittest.TestCase):
         report = json.loads(to_json(result))
         self.assertEqual("1.19", report["schema_version"])
         self.assertEqual(generated_by_metadata(), report["generated_by"])
+        self.assertEqual(PRODUCT_NAME, report["tool"]["name"])
+        self.assertEqual(PRODUCT_NAME, report["generated_by"]["name"])
+        self.assertEqual(PRODUCT_FULL_NAME, report["generated_by"]["full_name"])
+        self.assertEqual(ORGANIZATION, report["generated_by"]["project"])
         self.assertEqual("team/sample", report["scan"]["target_label"])
         self.assertEqual("software", report["project_identity"]["primary_type"])
         self.assertTrue(report["project_identity"]["analysis_recommendations"]["advisory_only"])
 
         text = to_text(result)
-        self.assertTrue(
-            text.startswith("FUSE - Firmware & Unified Security Engine\nA VIGIL Project\n")
-        )
+        self.assertTrue(text.startswith(f"{PRODUCT_NAME} - {PRODUCT_FULL_NAME}\n"))
+        self.assertIn(f"A {ORGANIZATION} Project", text)
         self.assertIn(REPOSITORY_URL, text)
         self.assertIn("Project identity: software", text)
         self.assertIn("Advisory analysis recommendations (no tools auto-enabled):", text)
 
         sarif = json.loads(to_sarif(result))
         driver = sarif["runs"][0]["tool"]["driver"]
+        self.assertEqual(PRODUCT_NAME, driver["name"])
         self.assertEqual(__version__, driver["version"])
         self.assertEqual(REPOSITORY_URL, driver["informationUri"])
         self.assertEqual(generated_by_metadata(), sarif["runs"][0]["properties"]["generatedBy"])

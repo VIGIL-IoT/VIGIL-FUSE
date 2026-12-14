@@ -8,7 +8,7 @@ from importlib.resources import files
 from typing import Mapping
 
 from . import __version__
-from .branding import PRODUCT_FULL_NAME, PRODUCT_NAME, REPOSITORY_URL
+from .branding import ORGANIZATION, PRODUCT_FULL_NAME, PRODUCT_NAME, REPOSITORY_URL
 from .model import ScanResult
 
 REPORT_SCHEMA_VERSION = "1.19"
@@ -18,7 +18,7 @@ def generated_by_metadata() -> dict[str, str]:
     return {
         "name": PRODUCT_NAME,
         "full_name": PRODUCT_FULL_NAME,
-        "project": "VIGIL",
+        "project": ORGANIZATION,
         "repository": REPOSITORY_URL,
         "version": __version__,
     }

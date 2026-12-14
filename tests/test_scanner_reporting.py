@@ -15,6 +15,7 @@ from vigil_fuse.cli import main
 from vigil_fuse.config import load_config
 from vigil_fuse.model import AnalysisArtifact, AnalyzerStatus, Finding, SourceFile
 from vigil_fuse.parse_resilience import ParseDiagnostic, ParseResult
+from vigil_fuse.report_pdf import _render_report
 from vigil_fuse.reporting import to_json, to_text
 from vigil_fuse.rule_execution import RuleExecutionResult
 from vigil_fuse.rules.base import RuleInputError
@@ -622,6 +623,44 @@ class ScannerAndReporterTests(unittest.TestCase):
         partial_report = to_text(partial)
         self.assertIn("No findings from completed analyzers.", partial_report)
         self.assertIn("Analysis incomplete: semgrep", partial_report)
+
+    def test_text_and_pdf_reports_preserve_zero_finding_coverage_states(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "app.py").write_text("value = 1\n", encoding="utf-8")
+            base = scan(root)
+
+        cases = (
+            ("complete", (), False),
+            ("skipped", (AnalyzerStatus("semgrep", "skipped"),), False),
+            ("completed", (AnalyzerStatus("semgrep", "completed"),), False),
+            ("unsupported", (AnalyzerStatus("semgrep", "unsupported"),), False),
+            ("partial", (AnalyzerStatus("semgrep", "partial"),), True),
+            ("unavailable", (AnalyzerStatus("semgrep", "unavailable"),), True),
+            ("timeout", (AnalyzerStatus("semgrep", "timeout"),), True),
+            ("failed", (AnalyzerStatus("semgrep", "failed"),), True),
+        )
+        for label, analyzers, incomplete in cases:
+            with self.subTest(status=label):
+                result = replace(
+                    base,
+                    findings=(),
+                    analyzers=analyzers,
+                    discovery_complete=True,
+                    limits_reached=(),
+                )
+                text_report = to_text(result)
+                pdf_source = _render_report(result)
+                self.assertIn("No findings", text_report)
+                self.assertIn("No findings", pdf_source)
+                self.assertEqual(incomplete, "Analysis incomplete" in text_report)
+                self.assertEqual(incomplete, "Analysis incomplete" in pdf_source)
+                self.assertNotIn("0 vulnerabilities", text_report.casefold())
+                self.assertNotIn("0 vulnerabilities", pdf_source.casefold())
+                for analyzer in analyzers:
+                    label_in_report = f"{analyzer.name}: {analyzer.status}"
+                    self.assertIn(label_in_report, text_report)
+                    self.assertIn(label_in_report, pdf_source)
 
     def test_text_and_json_reports_distinguish_advisory_not_run_from_completed_zero(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
