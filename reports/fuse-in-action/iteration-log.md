@@ -95,3 +95,15 @@ Scope: static FUSE in Action showcase and its generated evidence. The site has n
 - Regressions fixed: the prior hosted path-check, manifest line-ending digest, and Python formatting failures were resolved in earlier iterations.
 - Remaining failure categories: Vercel Deployment Protection sends the preview to an authenticator verification step, so live hosted visual inspection is pending user sign-in. The pinned corpus contains no explicit abstention/unsupported scan outcome and no formal-result case; this is a real evidence gap, not a site failure.
 - Next hypothesis: after the user authenticates to the protected preview, route-level visual checks can finish without altering the scanner or corpus.
+
+## Iteration 9: Clarify the partial hardware control comparison
+
+- Baseline: at PR head `aafd1f9`, the paired hardware control still emitted `FUSE-HW-MEM-001`, the same rule present in the exposure case. The UI called it a candidate under a different rule, which did not match the recorded reports. Before the correction, the site suite passed 18 of 18, the exporter validated 15 cases against 55 corpus cases, and the site build passed.
+- Change: describe the paired control as a partial analysis and limit the comparison to the recorded rule counts; add regression assertions for the wording. No cases, findings, expected outputs, benchmark definitions, or thresholds changed.
+- Root cause addressed: UI wording overstated the difference between the exposure and partial-control outputs.
+- Targeted result: `npm run test:site` passed 18 of 18; `npm run check:fuse-in-action` validated 15 of 55; the Python site build and security tests passed 8 of 8; `npm run build:site` passed with the existing 535.84 KB `hero-scene` chunk warning; Ruff format check passed for 611 files and the targeted Ruff lint passed.
+- Full benchmark: no scored behavior benchmark exists for this static showcase. Score: not applicable. The frozen corpus and acceptance criteria were not changed.
+- Regressions introduced: none observed. Initial duplicate hosted runs had macOS jobs cancelled before runner assignment; the exact commit later passed the required macOS test and the macOS wheel-install check. The evaluation PDF and Pages workflow passed on retry.
+- Regressions fixed: the partial-control comparison now reflects the canonical recorded findings and avoids implying that the remaining candidate came from a different rule.
+- Remaining failure categories: production deployment and route-level browser verification are pending merge; this pinned corpus has no abstention outcome or formal-result case.
+- Next hypothesis: after the protected merge and Vercel production deployment, route, paired-control, responsive-layout, and browser-console checks will confirm the published static evidence.
