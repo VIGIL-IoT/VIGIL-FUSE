@@ -39,11 +39,13 @@ jobs:
       - name: Check out the site and recorded evidence
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Read the pinned FUSE commit
+      - name: Read the pinned FUSE and corpus commits
         id: provenance
         run: |
           fuse_sha="$(node -p 'require("./reports/fuse-in-action/provenance.json").fuse_sha')"
+          corpus_sha="$(node -p 'require("./reports/fuse-in-action/provenance.json").corpus_sha')"
           echo "fuse_sha=$fuse_sha" >> "$GITHUB_OUTPUT"
+          echo "corpus_sha=$corpus_sha" >> "$GITHUB_OUTPUT"
 
       - name: Check out the pinned FUSE source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,11 +54,11 @@ jobs:
           ref: ${{ steps.provenance.outputs.fuse_sha }}
           path: fuse-source
 
-      - name: Check out the protected corpus branch
+      - name: Check out the pinned corpus snapshot
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: VIGIL-IoT/VIGIL-FUSE
-          ref: validation/vulnerable-corpus
+          ref: ${{ steps.provenance.outputs.corpus_sha }}
           path: vulnerable-corpus
 
       - name: Set up Python

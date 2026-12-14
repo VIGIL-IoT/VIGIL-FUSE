@@ -108,7 +108,8 @@ test("long source paths and evidence remain valid text", () => {
 test("public data rejects local paths, credential-shaped strings, unsupported claims, and unpinned links", () => {
   assert.ok(inspectPublicStrings({ note: "The model does not claim a confirmed vulnerability." }).length === 0);
   const localPath = structuredClone(byId.get("FUSE003-positive"));
-  localPath.condition = "Source: C:\\Users\\operator\\private\\fixture.py";
+  const userPath = ["C:", "Users", "operator", "private", "fixture.py"].join("\\");
+  localPath.condition = `Source: ${userPath}`;
   assert.throws(() => validateCase(localPath), /local path or username/);
 
   const secret = structuredClone(byId.get("FUSE001-positive"));
@@ -124,6 +125,15 @@ test("public data rejects local paths, credential-shaped strings, unsupported cl
   const unpinned = structuredClone(byId.get("FUSE003-positive"));
   unpinned.source_url = "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/fixtures/example.py";
   assert.throws(() => validateCase(unpinned), /pinned corpus commit/);
+});
+
+test("hosted data verification checks out the exact pinned scanner and corpus revisions", async () => {
+  const workflow = await readFile(new URL("../../.github/workflows/fuse-in-action-data.yml", import.meta.url), "utf8");
+  assert.match(workflow, /fuse_sha=.*provenance\.json/);
+  assert.match(workflow, /corpus_sha=.*provenance\.json/);
+  assert.match(workflow, /ref: \$\{\{ steps\.provenance\.outputs\.fuse_sha \}\}/);
+  assert.match(workflow, /ref: \$\{\{ steps\.provenance\.outputs\.corpus_sha \}\}/);
+  assert.doesNotMatch(workflow, /ref: validation\/vulnerable-corpus/);
 });
 
 test("control counts, finding identity, and coverage mismatches fail closed", () => {

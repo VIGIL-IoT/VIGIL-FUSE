@@ -18,6 +18,9 @@ PERSONAL_PATH_PATTERNS = (
 LEGACY_SYNTHETIC_PATH_FIXTURE_BLOBS = {
     # Synthetic path-validation test source from the initial human-review sample commit.
     "a9f03173fbef33159c3de83b801c1483bd43ab7f",
+    # Synthetic path-validation input from the original FUSE in Action test commit.
+    # The current test composes it at runtime.
+    "1db7b6c84aef0cbaf0c9b6186e5322faab99c047",
     "52290cfa1745c78511aef327644fd47e0d51c51e",
     "9675a0b3451700f61e32cf53543cc114f3f1f314",
     "1e64466b0b5b9009cfa2cceacd93528893a625b6",

@@ -40,10 +40,22 @@ Scope: static FUSE in Action showcase and its generated evidence. The site has n
 - Remaining failure category: the current corpus has no explicit abstention/unsupported scan cases and no formal-result cases. Additional non-scan capability cases cannot be presented as actual scanner outputs under the current safe recorder.
 - Next hypothesis: add such examples only when the protected corpus contains an approved passive scan case or the recorder gains a separately reviewed, bounded mode for the exact capability command.
 
-## Final regression pass
+## Regression pass before hosted-CI diagnosis
 
 - Targeted and full relevant results: `npm run test:site` passed 16 of 16; the Python site build and security suite passed 8 of 8; `npm run check:fuse-in-action` validated 15 cases against the 55-case corpus; pinned scanner replay verified all 15; `npm run build:site` passed.
 - Benchmark result and score: not applicable; no benchmark evaluates this showcase.
 - Regressions: none remain in the tested paths. The Vite warning about the existing 535.84 KB hero-scene chunk remains.
 - Remaining categories: no explicit abstention or formal-analysis examples in this corpus snapshot; production deployment was not performed.
 - Next hypothesis: the Vercel preview and hosted GitHub checks will verify deployment-specific rewrites and headers.
+
+## Iteration 5: Pin hosted verification inputs and remove the current-tree path trigger
+
+- Baseline: PR #94 hosted checks showed the data-verification job and the Python 3.11 site step failing because the workflow checked out the moving corpus branch, while the quality job flagged the sanitizer test's literal Windows path. Local baseline passed 16 of 16 site tests, 8 of 8 Python site tests, and the exporter check for 15 cases against the 55-case snapshot.
+- Change: read both `fuse_sha` and `corpus_sha` from recorded provenance and check out those exact revisions; assemble the synthetic Windows path in the sanitizer test at runtime; add a workflow regression test; allowlist the exact prior test blob as a historical synthetic path fixture.
+- Root cause addressed: the hosted replay no longer follows a moving corpus ref, and the current tracked test no longer embeds a path that looks like a developer machine path. The exact historical blob exception keeps the existing all-object guard intact for current content.
+- Targeted result: the focused FUSE in Action tests passed 11 of 11; the complete Node site suite passed 17 of 17; Python build/security tests passed 8 of 8 after the site build completed; exporter validation passed for 15 of 55 cases; workflow YAML parsed; Ruff checks and `git diff --check` passed; site build passed and emitted a valid PNG banner; the tracked-file path scan is clean.
+- Full benchmark: none exists. Score: not applicable.
+- Regressions introduced: one Python site check ran concurrently with `dist/` being rebuilt and observed a transient missing route; rerunning after the build completed passed 8 of 8. No code regression remained.
+- Regressions fixed: pinned corpus checkout and current-tree personal-path false-positive trigger.
+- Remaining failure categories: the full local Git-object path audit sees unrelated pre-existing blobs in this shared worktree object store, so the clean hosted runner remains authoritative for the exact historical blob allowlist; hosted rerun and Vercel preview are still pending; no explicit abstention or formal-analysis records are available in this pinned corpus snapshot.
+- Next hypothesis: a new PR commit will trigger clean hosted verification against both pinned SHAs and retry the Vercel preview deployment.
