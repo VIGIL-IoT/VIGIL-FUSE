@@ -1,10 +1,10 @@
 # FUSE 0.6.0 field-candidate source review
 
-**Review date:** 2026-12-14  
-**Method:** AI-assisted preliminary review of pinned source; human ratification is still required  
-**Queue:** [`human-review-sample-v1.json`](human-review-sample-v1.json)  
-**Queue SHA-256:** `b4c580c882c205255db476c6fdbddff7210d17e6e0f8651fc9986d0a2e9dea23`  
-**Review artifact:** [`field-adjudication-v1.json`](field-adjudication-v1.json)
+- **Review date:** 2026-12-14
+- **Method:** AI-assisted preliminary review of pinned source; human ratification is still required
+- **Queue:** [`human-review-sample-v1.json`](human-review-sample-v1.json)
+- **Queue SHA-256:** `b4c580c882c205255db476c6fdbddff7210d17e6e0f8651fc9986d0a2e9dea23`
+- **Review artifact:** [`field-adjudication-v1.json`](field-adjudication-v1.json)
 
 ## Decision
 
