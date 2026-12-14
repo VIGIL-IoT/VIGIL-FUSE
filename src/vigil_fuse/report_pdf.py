@@ -8,6 +8,8 @@ from .analyzer_runtime import resolve_host_executable
 from .branding import (
     BRAND_FRAME_COLOR,
     ASCII_MARK,
+    ORGANIZATION,
+    PRODUCT_NAME,
     PRODUCT_FULL_NAME,
     REPORT_FOOTER_TEXT,
     TAGLINE,
@@ -66,14 +68,16 @@ def _latex_text(value: object, *, limit: int = 1600) -> str:
     return "".join(rendered)
 
 
-def _latex_brand_mark(mark: tuple[str, ...], *, font: str) -> str:
+def _latex_brand_mark(
+    mark: tuple[str, ...], *, font: str, size: tuple[int, int] = (13, 14)
+) -> str:
     lines = []
     for line in mark:
         lines.append(
             r"\makebox[\linewidth][c]{"
             + r"\textcolor{frame}{"
             + font
-            + r"\fontsize{13}{14}\selectfont "
+            + rf"\fontsize{{{size[0]}}}{{{size[1]}}}\selectfont "
             + line.replace(" ", r"\ ")
             + "}}"
         )
@@ -117,7 +121,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         if finding.start_line is not None:
             location += f" : {finding.start_line}"
         findings.append(
-            "\\Needspace{4\\baselineskip}\n"
+            "\\Needspace{8\\baselineskip}\n"
             "\\subsection*{\\textcolor{signal}{"
             + _latex_text(finding.severity.upper())
             + "} \\textbar{} "
@@ -192,8 +196,10 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
         )
         or "No findings"
     )
-    unicode_logo = _latex_brand_mark(letter_spaced_mark(UNICODE_MARK, gap=2), font=r"\fusemarkfont")
-    ascii_logo = _latex_brand_mark(ASCII_MARK, font=r"\ttfamily")
+    unicode_logo = _latex_brand_mark(
+        letter_spaced_mark(UNICODE_MARK, gap=2), font=r"\fusemarkfont", size=(13, 14)
+    )
+    ascii_logo = _latex_brand_mark(ASCII_MARK, font=r"\ttfamily", size=(18, 19))
     if xelatex:
         mark_font_setup = (
             r"""\newif\iffusemarkunicode
@@ -249,6 +255,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
 \setlength{{\textheight}}{{720pt}}
 \setlength{{\parindent}}{{0pt}}
 \setlength{{\parskip}}{{5pt}}
+\emergencystretch=2em
 \begin{{document}}
 \begin{{center}}
 {{\setlength{{\fboxsep}}{{6pt}}\setlength{{\fboxrule}}{{0.8pt}}\color{{frame}}
@@ -258,7 +265,7 @@ def _render_report(result: ScanResult, *, xelatex: bool = True) -> str:
 {brand_logo}
 \par}}
 {{\large {product_full_name_escaped}\par}}
-{{\small by VIGIL \textbullet{{}} v{version_escaped}\par}}
+{{\small by {_latex_text(ORGANIZATION)} \textbullet{{}} v{version_escaped}\par}}
 {{\small {tagline_escaped}\par}}
 {{\small\texttt{{{footer_text_escaped}}}}}
 \end{{minipage}}}}}}
@@ -288,7 +295,7 @@ Files scanned & Findings & Files skipped
 {finding_section}
 
 \vfill
-{{\footnotesize FUSE reports static review leads and analysis coverage. A finding is not a confirmed vulnerability. Severity describes potential impact; confidence describes evidence strength. Review the evidence and limits before making deployment decisions.\par}}
+{{\footnotesize {PRODUCT_NAME} reports static review leads and analysis coverage. A finding is not a confirmed vulnerability. Severity describes potential impact; confidence describes evidence strength. Review the evidence and limits before making deployment decisions.\par}}
 \end{{document}}
 """
 

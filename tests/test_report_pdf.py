@@ -7,6 +7,9 @@ from unittest.mock import patch
 from vigil_fuse.branding import (
     ASCII_MARK,
     CLI_FOOTER_TEXT,
+    ORGANIZATION,
+    PRODUCT_FULL_NAME,
+    PRODUCT_NAME,
     REPORT_FOOTER_TEXT,
     TAGLINE,
     UNICODE_MARK,
@@ -173,8 +176,9 @@ class PDFReportTests(unittest.TestCase):
         self.assertIn("Files filtered by path policy: 2", report)
         self.assertIn("Other FUSE inventory lanes may still recognize these file types", report)
         self.assertIn(r"\usepackage{needspace}", report)
-        self.assertIn(r"\Needspace{4\baselineskip}", report)
+        self.assertIn(r"\Needspace{8\baselineskip}", report)
         self.assertIn(r"\allowbreak{}", report)
+        self.assertIn(r"\emergencystretch=2em", report)
         self.assertEqual(canonical_path, finding.file)
 
     def test_writer_prefers_xelatex_for_times_new_roman_pdf(self) -> None:
@@ -208,6 +212,7 @@ class PDFReportTests(unittest.TestCase):
 
         self.assertIn(r"\usepackage{mathptmx}", report)
         self.assertNotIn(r"\usepackage{fontspec}", report)
+        self.assertIn(r"\fontsize{18}{19}\selectfont", report)
         for line in ASCII_MARK:
             self.assertIn(line.replace(" ", r"\ "), report)
         expected_footer = REPORT_FOOTER_TEXT.replace("/", r"/\allowbreak{}")
@@ -233,7 +238,9 @@ class PDFReportTests(unittest.TestCase):
         # Check that all branding text from the shared module is present
         # Note: These are LaTeX-escaped in the output
         self.assertIn("Firmware", report)
-        self.assertIn("Unified Security Engine", report)
+        self.assertIn(PRODUCT_FULL_NAME.replace("&", r"\&"), report)
+        self.assertIn(f"by {ORGANIZATION}", report)
+        self.assertIn(f"{PRODUCT_NAME} reports static review leads", report)
         self.assertIn(TAGLINE, report)
         expected_footer = REPORT_FOOTER_TEXT.replace("/", r"/\allowbreak{}")
         self.assertIn(expected_footer, report)
@@ -242,6 +249,18 @@ class PDFReportTests(unittest.TestCase):
 
         for line in letter_spaced_mark(UNICODE_MARK, gap=2):
             self.assertIn(line.replace(" ", r"\ "), report)
+
+        document = report[report.index(r"\begin{document}") :]
+        logo_position = document.index(r"\fusebrandlogo")
+        full_name_position = document.index(PRODUCT_FULL_NAME.replace("&", r"\&"))
+        title_position = document.index(r"\Large\bfseries Scan report")
+        target_position = document.index(r"\textbf{Target:}")
+        self.assertIn(r"\fbox{\begin{minipage}{0.86\linewidth}", document)
+        self.assertIn(r"\fboxsep}{6pt}", document)
+        self.assertIn(r"\fontsize{13}{14}\selectfont", report)
+        self.assertLess(logo_position, full_name_position)
+        self.assertLess(full_name_position, title_position)
+        self.assertLess(title_position, target_position)
 
 
 if __name__ == "__main__":
