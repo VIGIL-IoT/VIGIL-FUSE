@@ -1,0 +1,3721 @@
+{
+  "case_counts": {
+    "capability": 5,
+    "negative": 21,
+    "optional": 2,
+    "partial": 5,
+    "positive": 22
+  },
+  "cases": [
+    {
+      "capability": "software.native",
+      "case_id": "FUSE001-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "completed",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "secrets",
+            "evidence_nonempty": true,
+            "file": "src/config.yaml",
+            "rule_id": "FUSE001",
+            "rule_version": "1.9.0",
+            "start_line": 2,
+            "validation_method": "static"
+          },
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "secrets",
+            "evidence_nonempty": true,
+            "file": "src/config.yaml",
+            "rule_id": "FUSE001",
+            "rule_version": "1.9.0",
+            "start_line": 3,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE001": 2
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE001-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "completed",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE002-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "completed",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "secrets",
+            "evidence_nonempty": true,
+            "file": "src/private_key.pem",
+            "rule_id": "FUSE002",
+            "rule_version": "1.1.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE002": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE002-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "completed",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE003-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "completed",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "transport-security",
+            "evidence_nonempty": true,
+            "file": "src/client.py",
+            "rule_id": "FUSE003",
+            "rule_version": "1.4.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE003": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE003-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "completed",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE004-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "completed",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "transport-security",
+            "evidence_nonempty": true,
+            "file": "src/network.cpp",
+            "rule_id": "FUSE004",
+            "rule_version": "1.2.0",
+            "start_line": 1,
+            "validation_method": "static"
+          },
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "transport-security",
+            "evidence_nonempty": true,
+            "file": "src/network.cpp",
+            "rule_id": "FUSE004",
+            "rule_version": "1.2.0",
+            "start_line": 2,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE004": 2
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE004-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "completed",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE005-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "completed",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "transport-security",
+            "evidence_nonempty": true,
+            "file": "src/mqtt.cpp",
+            "rule_id": "FUSE005",
+            "rule_version": "1.1.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE005": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE005-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.esp-idf",
+      "case_id": "FUSE006-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "candidate",
+            "category": "boot-integrity",
+            "evidence_nonempty": true,
+            "file": "sdkconfig.defaults",
+            "rule_id": "FUSE006",
+            "rule_version": "1.2.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE006": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.esp-idf",
+      "case_id": "FUSE006-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.esp-idf",
+      "case_id": "FUSE007-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "candidate",
+            "category": "boot-integrity",
+            "evidence_nonempty": true,
+            "file": "sdkconfig.defaults",
+            "rule_id": "FUSE007",
+            "rule_version": "1.2.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE007": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.esp-idf",
+      "case_id": "FUSE007-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW001-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "completed",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "software-process-execution",
+            "evidence_nonempty": true,
+            "file": "src/runner.py",
+            "rule_id": "FUSE-SW001",
+            "rule_version": "1.0.0",
+            "start_line": 2,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-SW001": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW001-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "completed",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW002-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "completed",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "container-configuration",
+            "evidence_nonempty": true,
+            "file": "Dockerfile",
+            "rule_id": "FUSE-SW002",
+            "rule_version": "1.0.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-SW002": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW002-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW003-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "completed",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "software-deserialization",
+            "evidence_nonempty": true,
+            "file": "src/loader.py",
+            "rule_id": "FUSE-SW003",
+            "rule_version": "1.1.0",
+            "start_line": 2,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-SW003": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW003-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "completed",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW004-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "completed",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "software-dynamic-evaluation",
+            "evidence_nonempty": true,
+            "file": "src/parser.py",
+            "rule_id": "FUSE-SW004",
+            "rule_version": "1.0.0",
+            "start_line": 4,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-SW004": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW004-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW005-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "completed",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "sql-injection-candidate",
+            "evidence_nonempty": true,
+            "file": "src/user_store.py",
+            "rule_id": "FUSE-SW005",
+            "rule_version": "1.0.0",
+            "start_line": 7,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-SW005": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "software.native",
+      "case_id": "FUSE-SW005-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "completed",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.matlab",
+      "case_id": "FUSE-MAT-001-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "completed",
+          "native-rule:FUSE-MAT-002": "completed",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "software-process-execution",
+            "evidence_nonempty": true,
+            "file": "src/host.m",
+            "rule_id": "FUSE-MAT-001",
+            "rule_version": "1.0.0",
+            "start_line": 3,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-MAT-001": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.matlab",
+      "case_id": "FUSE-MAT-001-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "completed",
+          "native-rule:FUSE-MAT-002": "completed",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.matlab",
+      "case_id": "FUSE-MAT-002-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--disable-rule",
+          "FUSE-MAT-001"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-002": "completed",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "software-dynamic-evaluation",
+            "evidence_nonempty": true,
+            "file": "src/expression.m",
+            "rule_id": "FUSE-MAT-002",
+            "rule_version": "1.0.0",
+            "start_line": 3,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-MAT-002": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.matlab",
+      "case_id": "FUSE-MAT-002-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--disable-rule",
+          "FUSE-MAT-001"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-002": "completed",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "ci.github-actions-static",
+      "case_id": "github-actions-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "github-actions-static": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "github-actions-static",
+            "applicability": "candidate",
+            "category": "ci-workflow-security",
+            "evidence_nonempty": true,
+            "file": ".github/workflows/validation.yml",
+            "rule_id": "FUSE-GHA-001",
+            "rule_version": "1.1.0",
+            "start_line": 4,
+            "validation_method": "static"
+          },
+          {
+            "analyzer": "github-actions-static",
+            "applicability": "candidate",
+            "category": "ci-workflow-security",
+            "evidence_nonempty": true,
+            "file": ".github/workflows/validation.yml",
+            "rule_id": "FUSE-GHA-003",
+            "rule_version": "1.0.0",
+            "start_line": 11,
+            "validation_method": "static"
+          },
+          {
+            "analyzer": "github-actions-static",
+            "applicability": "candidate",
+            "category": "ci-workflow-security",
+            "evidence_nonempty": true,
+            "file": ".github/workflows/validation.yml",
+            "rule_id": "FUSE-GHA-004",
+            "rule_version": "1.0.0",
+            "start_line": 12,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-GHA-001": 1,
+          "FUSE-GHA-003": 1,
+          "FUSE-GHA-004": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {
+          "github_actions.finding_count": 3,
+          "github_actions.floating_branch_reference_count": 0,
+          "github_actions.non_sha_action_reference_count": 1,
+          "github_actions.status": "completed",
+          "github_actions.workflow_count": 1
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "ci.github-actions-static",
+      "case_id": "github-actions-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "github-actions-static": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "github_actions.finding_count": 0,
+          "github_actions.floating_branch_reference_count": 0,
+          "github_actions.non_sha_action_reference_count": 0,
+          "github_actions.status": "completed",
+          "github_actions.workflow_count": 1
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.zephyr",
+      "case_id": "zephyr-source-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "zephyr",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "completed",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "secrets",
+            "evidence_nonempty": true,
+            "file": "prj.conf",
+            "rule_id": "FUSE001",
+            "rule_version": "1.9.0",
+            "start_line": 2,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE001": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.zephyr",
+      "case_id": "zephyr-source-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "zephyr",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "completed",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.embedded-linux",
+      "case_id": "embedded-linux-source-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "embedded-linux",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "completed",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.embedded-linux",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "unknown",
+            "category": "transport-security",
+            "evidence_nonempty": true,
+            "file": "src/net.c",
+            "rule_id": "FUSE004",
+            "rule_version": "1.2.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE004": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.embedded-linux",
+      "case_id": "embedded-linux-source-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history"
+        ],
+        "command": "scan",
+        "profile": "embedded-linux",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.embedded-linux",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "build-context.platformio",
+      "case_id": "platformio-context",
+      "case_type": "capability",
+      "exit_code": 0,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--platformio-config",
+          "platformio.ini",
+          "--platformio-env",
+          "synthetic"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "build_context.platformio.selected_environments": [
+            "synthetic"
+          ],
+          "build_context.platformio.selection_source": "explicit",
+          "build_context.platformio.status": "parsed"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "build-context.esp-idf",
+      "case_id": "esp-idf-build-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed",
+          "platform-build-context": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-native",
+            "applicability": "candidate",
+            "category": "boot-integrity",
+            "evidence_nonempty": true,
+            "file": "build/config/sdkconfig.h",
+            "rule_id": "FUSE006",
+            "rule_version": "1.2.0",
+            "start_line": 2,
+            "validation_method": "generated-config"
+          },
+          {
+            "analyzer": "fuse-native",
+            "applicability": "candidate",
+            "category": "boot-integrity",
+            "evidence_nonempty": true,
+            "file": "build/config/sdkconfig.h",
+            "rule_id": "FUSE007",
+            "rule_version": "1.2.0",
+            "start_line": 3,
+            "validation_method": "generated-config"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE006": 1,
+          "FUSE007": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "build-context.esp-idf",
+      "case_id": "esp-idf-build-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "completed",
+          "native-rule:FUSE007": "completed",
+          "platform-build-context": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {}
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "build-context.zephyr",
+      "case_id": "zephyr-hardenconfig-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build",
+          "--zephyr-hardening-report",
+          "build/hardenconfig.json"
+        ],
+        "command": "scan",
+        "profile": "zephyr",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "platform-build-context": "completed",
+          "zephyr-hardenconfig": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "zephyr-hardenconfig",
+            "applicability": "candidate",
+            "category": "hardening-configuration",
+            "evidence_nonempty": true,
+            "file": "build/hardenconfig.json",
+            "rule_id": "ZEPHYR-HARDENCONFIG",
+            "rule_version": "1.0.0",
+            "start_line": null,
+            "validation_method": "external-tool"
+          }
+        ],
+        "findings_by_rule": {
+          "ZEPHYR-HARDENCONFIG": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {
+          "project_context.status": "generated-config-found"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "build-context.zephyr",
+      "case_id": "zephyr-hardenconfig-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build",
+          "--zephyr-hardening-report",
+          "build/hardenconfig.json"
+        ],
+        "command": "scan",
+        "profile": "zephyr",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "platform-build-context": "completed",
+          "zephyr-hardenconfig": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.zephyr",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "project_context.status": "generated-config-found"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "inventory.compilation-database",
+      "case_id": "compilation-database-index",
+      "case_type": "capability",
+      "exit_code": 0,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--compile-commands",
+          "compile_commands.json"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "build_context.compilation_database.entry_count": 1,
+          "build_context.compilation_database.selection_source": "explicit",
+          "build_context.compilation_database.source_membership_complete": true,
+          "build_context.compilation_database.sources.0.path": "src/main.c",
+          "build_context.compilation_database.status": "indexed",
+          "build_context.compilation_database.unique_translation_units": 1
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "inventory.firmware-candidates",
+      "case_id": "firmware-candidate-inventory",
+      "case_type": "capability",
+      "exit_code": 2,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "skipped",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "exit_code": 2,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "firmware_candidates.candidate_count": 1,
+          "firmware_candidates.extension_counts": {
+            ".bin": 1
+          },
+          "firmware_candidates.status": "complete",
+          "summary.analysis_performed": false
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "inventory.sbom-detected",
+      "case_id": "sbom-input-recognition",
+      "case_type": "capability",
+      "exit_code": 2,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "synthetic-device.cdx.json"
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "skipped",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "inventory.sbom-detected",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "exit_code": 2,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "scan.target_kind": "sbom",
+          "summary.analysis_performed": false
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "hardware.presence-inventory",
+      "case_id": "hardware-exposure",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--hardware-netlist",
+          "hardware/board.net",
+          "--hardware-bom",
+          "hardware/bom.csv"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "skipped",
+          "hardware-bom-advisory-static": "completed",
+          "kicad-netlist-static": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt",
+          "hardware-bom.cdx.json",
+          "hardware-sparta-mapping.json"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "kicad-netlist-static",
+            "applicability": "candidate",
+            "category": "hardware-debug-interface",
+            "evidence_nonempty": true,
+            "file": "hardware/board.net",
+            "rule_id": "FUSE-HW-001",
+            "rule_version": "1.0.0",
+            "start_line": null,
+            "validation_method": "static"
+          },
+          {
+            "analyzer": "hardware-advisory-catalog",
+            "applicability": "candidate",
+            "category": "hardware-silicon",
+            "evidence_nonempty": true,
+            "file": "hardware/bom.csv",
+            "rule_id": "FUSE-HW-ADV-001",
+            "rule_version": "1.0.0",
+            "start_line": null,
+            "validation_method": "advisory-match"
+          },
+          {
+            "analyzer": "external-memory-static",
+            "applicability": "candidate",
+            "category": "hardware-bus-exposure",
+            "evidence_nonempty": true,
+            "file": "hardware/board.net",
+            "rule_id": "FUSE-HW-BUS-001",
+            "rule_version": "1.0.0",
+            "start_line": null,
+            "validation_method": "static"
+          },
+          {
+            "analyzer": "external-memory-static",
+            "applicability": "candidate",
+            "category": "hardware-bus-exposure",
+            "evidence_nonempty": true,
+            "file": "hardware/bom.csv",
+            "rule_id": "FUSE-HW-MEM-001",
+            "rule_version": "1.0.0",
+            "start_line": null,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-HW-001": 1,
+          "FUSE-HW-ADV-001": 1,
+          "FUSE-HW-BUS-001": 1,
+          "FUSE-HW-MEM-001": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {
+          "hardware_bom.component_count": 2,
+          "hardware_bom.status": "imported",
+          "hardware_inventory.category_counts": {
+            "bill-of-materials": 1,
+            "netlist": 1
+          },
+          "hardware_netlist.debug_net_candidates": [
+            "/SWDIO connects to J1.1"
+          ],
+          "hardware_netlist.status": "parsed"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "hardware.presence-inventory",
+      "case_id": "hardware-safe-control",
+      "case_type": "partial",
+      "exit_code": 0,
+      "expected_signal": "partial",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--hardware-netlist",
+          "hardware/board.net",
+          "--hardware-bom",
+          "hardware/bom.csv"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "skipped",
+          "hardware-bom-advisory-static": "completed",
+          "kicad-netlist-static": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt",
+          "hardware-bom.cdx.json"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "external-memory-static",
+            "applicability": "candidate",
+            "category": "hardware-bus-exposure",
+            "evidence_nonempty": true,
+            "file": "hardware/bom.csv",
+            "rule_id": "FUSE-HW-MEM-001",
+            "rule_version": "1.0.0",
+            "start_line": null,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-HW-MEM-001": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {
+          "hardware_bom.component_count": 2,
+          "hardware_bom.status": "imported",
+          "hardware_inventory.category_counts": {
+            "bill-of-materials": 1,
+            "netlist": 1
+          },
+          "hardware_netlist.debug_net_candidates": [],
+          "hardware_netlist.status": "parsed"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.rtl",
+      "case_id": "rtl-native-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "native"
+        ],
+        "command": "scan",
+        "profile": "rtl",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "rtl-security-analysis": "partial"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "partial",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-rtl-structural",
+            "applicability": "unknown",
+            "category": "rtl-security",
+            "evidence_nonempty": true,
+            "file": "rtl/debug_access.sv",
+            "rule_id": "FUSE-RTL-002",
+            "rule_version": "1.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-RTL-002": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "structural-fallback",
+          "hardware_inventory.rtl_analysis.module_count": 1,
+          "hardware_inventory.rtl_analysis.status": "partial"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.rtl",
+      "case_id": "rtl-native-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "native"
+        ],
+        "command": "scan",
+        "profile": "rtl",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "rtl-security-analysis": "partial"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "partial",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "structural-fallback",
+          "hardware_inventory.rtl_analysis.module_count": 1,
+          "hardware_inventory.rtl_analysis.status": "partial"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.rtl",
+      "case_id": "rtl-antlr-positive",
+      "case_type": "positive",
+      "exit_code": 0,
+      "expected_signal": "finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "antlr"
+        ],
+        "command": "scan",
+        "profile": "rtl",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "rtl-security-analysis": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [
+          {
+            "analyzer": "fuse-rtl-structural",
+            "applicability": "unknown",
+            "category": "rtl-security",
+            "evidence_nonempty": true,
+            "file": "rtl/debug_access.sv",
+            "rule_id": "FUSE-RTL-002",
+            "rule_version": "1.0",
+            "start_line": 1,
+            "validation_method": "static"
+          }
+        ],
+        "findings_by_rule": {
+          "FUSE-RTL-002": 1
+        },
+        "input_inventory_complete": true,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "antlr",
+          "hardware_inventory.rtl_analysis.module_count": 1,
+          "hardware_inventory.rtl_analysis.status": "completed"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "source.rtl",
+      "case_id": "rtl-antlr-negative",
+      "case_type": "negative",
+      "exit_code": 0,
+      "expected_signal": "no_finding",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--rtl-parser",
+          "antlr"
+        ],
+        "command": "scan",
+        "profile": "rtl",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "rtl-security-analysis": "completed"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "hardware.rtl-security-analysis",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 0,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "hardware_inventory.rtl_analysis.files.0.parse_status": "antlr",
+          "hardware_inventory.rtl_analysis.module_count": 1,
+          "hardware_inventory.rtl_analysis.status": "completed"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "product.vex-context",
+      "case_id": "product-vex-import",
+      "case_type": "optional",
+      "exit_code": 2,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--vulnerabilities",
+          "--product-purl",
+          "pkg:generic/fuse-corpus-device@1.0",
+          "--vex",
+          "review.vex.json"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "completed",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "osv-scanner": "unavailable",
+          "syft": "unavailable"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.generic",
+        "capability_status": "completed",
+        "discovery_complete": true,
+        "exit_code": 2,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "product_context.product_purl": "pkg:generic/fuse-corpus-device@1.0",
+          "product_context.vex_import.matched_findings": 0,
+          "product_context.vex_import.record_count": 1,
+          "product_context.vex_import.status": "imported",
+          "product_context.vex_import.unmatched_records": 0
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "supply-chain.provenance-subject",
+      "case_id": "firmware-provenance-subject-match",
+      "case_type": "optional",
+      "exit_code": 2,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--firmware",
+          "--provenance",
+          "provenance.intoto.json"
+        ],
+        "command": "scan",
+        "profile": "generic",
+        "target": "build/synthetic-firmware.bin"
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "binwalk": "unavailable",
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "skipped",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "firmware.signature-identification",
+        "capability_status": "unavailable",
+        "discovery_complete": true,
+        "exit_code": 2,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "provenance.signature_verified": false,
+          "provenance.status": "subject-match",
+          "provenance.subject_name": "synthetic-firmware.bin"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "inventory.esp-idf-lock",
+      "case_id": "esp-idf-lock-context",
+      "case_type": "capability",
+      "exit_code": 2,
+      "expected_signal": "capability_evidence",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--no-network",
+          "--no-sbom",
+          "--no-vulnerabilities",
+          "--no-firmware",
+          "--no-ghidra",
+          "--no-git-history",
+          "--build-dir",
+          "build"
+        ],
+        "command": "scan",
+        "profile": "esp-idf",
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {
+          "esp-idf-dependencies": "completed",
+          "firmware-candidate-inventory": "completed",
+          "fuse-native": "skipped",
+          "native-rule:FUSE-MAT-001": "skipped",
+          "native-rule:FUSE-MAT-002": "skipped",
+          "native-rule:FUSE-SW001": "skipped",
+          "native-rule:FUSE-SW002": "skipped",
+          "native-rule:FUSE-SW003": "skipped",
+          "native-rule:FUSE-SW004": "skipped",
+          "native-rule:FUSE-SW005": "skipped",
+          "native-rule:FUSE001": "skipped",
+          "native-rule:FUSE002": "skipped",
+          "native-rule:FUSE003": "skipped",
+          "native-rule:FUSE004": "skipped",
+          "native-rule:FUSE005": "skipped",
+          "native-rule:FUSE006": "skipped",
+          "native-rule:FUSE007": "skipped",
+          "platform-build-context": "partial"
+        },
+        "artifacts_present": [
+          "CITATION.cff",
+          "FUSE_SCAN_PROVENANCE.json",
+          "findings.json",
+          "findings.sarif",
+          "findings.txt"
+        ],
+        "capability_id": "source.esp-idf",
+        "capability_status": "detected",
+        "discovery_complete": true,
+        "exit_code": 2,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": true,
+        "report_fields": {
+          "project_context.component_lock.direct_dependencies": [
+            "synthetic-driver"
+          ],
+          "project_context.component_lock.selected_target_match": true,
+          "project_context.component_lock.status": "target-matches",
+          "project_context.component_lock.target": "esp32"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "flight.cfe-bus",
+      "case_id": "flight-software-bus",
+      "case_type": "partial",
+      "exit_code": 1,
+      "expected_signal": "partial",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--source",
+          "PAYLOAD=src/payload.c",
+          "--source",
+          "ADCS=src/adcs.c",
+          "--policy",
+          "policy/flight.toml"
+        ],
+        "command": "flight-bus",
+        "profile": null,
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {},
+        "artifacts_present": [],
+        "capability_status": "partial",
+        "discovery_complete": null,
+        "exit_code": 1,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": null,
+        "report_fields": {
+          "observations.0.count": 2,
+          "observations.0.message_expression": "ADCS_CMD_MID",
+          "observations.0.rule_id": "FUSE-FSW-001",
+          "policy_observations.0.application": "PAYLOAD",
+          "policy_observations.0.rule_id": "FUSE-FSW-002",
+          "status": "partial"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "flight.radiation-indicators",
+      "case_id": "flight-seu-indicators",
+      "case_type": "partial",
+      "exit_code": 1,
+      "expected_signal": "partial",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--source",
+          "src/flight_state.c"
+        ],
+        "command": "seu",
+        "profile": null,
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {},
+        "artifacts_present": [],
+        "capability_status": "partial",
+        "discovery_complete": null,
+        "exit_code": 1,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": null,
+        "report_fields": {
+          "states.0.name": "armed",
+          "states.0.status": "NO_PROTECTION_OBSERVED",
+          "states.1.name": "mission_timer",
+          "states.1.status": "PROTECTION_OBSERVED",
+          "status": "partial"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "cyber-physical.reachability",
+      "case_id": "physical-reachability-candidate",
+      "case_type": "partial",
+      "exit_code": 1,
+      "expected_signal": "partial",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--dts",
+          "board.dts",
+          "--netlist",
+          "hardware/board.net",
+          "--finding",
+          "FUSE-HW-001",
+          "--resource",
+          "UART2_TX",
+          "--compatible",
+          "vendor,uart",
+          "--component",
+          "U1",
+          "--pin",
+          "42",
+          "--mapping-evidence",
+          "synthetic KiCad netlist mapping"
+        ],
+        "command": "physical-reachability",
+        "profile": null,
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {},
+        "artifacts_present": [],
+        "capability_status": "PHYSICALLY_EXPOSED",
+        "discovery_complete": null,
+        "exit_code": 1,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": null,
+        "report_fields": {
+          "evidence.confidence": "low",
+          "evidence.connections.0.endpoint": "J3",
+          "evidence.connections.0.endpoint_pin": "2",
+          "evidence.connections.0.mcu_pin": "42",
+          "evidence.connections.0.net": "UART2_TX",
+          "evidence.physical_status": "PHYSICALLY_EXPOSED",
+          "resource_candidates.status": "PARTIAL",
+          "status": "PHYSICALLY_EXPOSED"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    },
+    {
+      "capability": "hardware.digital-twin",
+      "case_id": "digital-twin-svd-import",
+      "case_type": "partial",
+      "exit_code": 1,
+      "expected_signal": "partial",
+      "failures": [],
+      "invocation": {
+        "args": [
+          "--svd",
+          "device.svd",
+          "--format",
+          "json"
+        ],
+        "command": "digital-twin",
+        "profile": null,
+        "target": "."
+      },
+      "observed": {
+        "analyzer_statuses": {},
+        "artifacts_present": [],
+        "capability_status": "partial",
+        "discovery_complete": null,
+        "exit_code": 1,
+        "findings": [],
+        "findings_by_rule": {},
+        "input_inventory_complete": null,
+        "report_fields": {
+          "device": "SYNTH-CHIP",
+          "peripherals.0.base_address": 1073759232,
+          "peripherals.0.name": "UART2",
+          "peripherals.0.registers.0.name": "STATUS",
+          "peripherals.0.registers.0.offset": 0,
+          "peripherals.0.registers.0.reset_value": 192,
+          "status": "partial"
+        }
+      },
+      "status": "PASS",
+      "tool_availability": {}
+    }
+  ],
+  "cases_failed": 0,
+  "cases_passed": 55,
+  "cases_run": 55,
+  "cases_skipped": 0,
+  "cases_total": 55,
+  "corpus_branch": "validation/vulnerable-corpus",
+  "corpus_commit": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
+  "corpus_dirty_paths": [],
+  "corpus_version": "1.0.0",
+  "corpus_worktree_clean": true,
+  "fuse_commit": "8e70ab69aaf8fdbc6812ffe56647b87257a77cab",
+  "fuse_package_mode": "installed",
+  "fuse_version": "0.7.0rc2",
+  "generated_at": "2026-12-13T16:15:13.714131Z",
+  "manifest_sha256": "6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0",
+  "native_rules_discovered": 14,
+  "native_rules_represented": 14,
+  "optional_unavailable": 2,
+  "schema_version": "1.0",
+  "snapshot_path": "snapshots/0.7.0rc2-8e70ab69aaf8.json",
+  "status": "PASS"
+}
