@@ -68,9 +68,7 @@ def _latex_text(value: object, *, limit: int = 1600) -> str:
     return "".join(rendered)
 
 
-def _latex_brand_mark(
-    mark: tuple[str, ...], *, font: str, size: tuple[int, int] = (13, 14)
-) -> str:
+def _latex_brand_mark(mark: tuple[str, ...], *, font: str, size: tuple[int, int] = (13, 14)) -> str:
     lines = []
     for line in mark:
         lines.append(

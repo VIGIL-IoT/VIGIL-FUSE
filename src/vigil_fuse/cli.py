@@ -659,9 +659,7 @@ def _parser() -> argparse.ArgumentParser:
         prog="vigil-fuse",
         description=f"{PRODUCT_NAME}, the {PRODUCT_FULL_NAME}. A {ORGANIZATION} Project.",
     )
-    parser.add_argument(
-        "--version", action="version", version=f"{PRODUCT_NAME} {__version__}"
-    )
+    parser.add_argument("--version", action="version", version=f"{PRODUCT_NAME} {__version__}")
     commands = parser.add_subparsers(dest="command")
     register_frontier_commands(commands)
     register_crypto_commands(commands)

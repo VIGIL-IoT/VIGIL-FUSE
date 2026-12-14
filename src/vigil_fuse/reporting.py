@@ -507,9 +507,7 @@ def _to_text(result: ScanResult) -> str:
             f"Files not selected by the source profile: {sum(result.unsupported_file_types.values())}"
         )
     if result.unsupported_file_types:
-        lines.append(
-            f"Other {PRODUCT_NAME} inventory lanes may still recognize these file types."
-        )
+        lines.append(f"Other {PRODUCT_NAME} inventory lanes may still recognize these file types.")
         lines.extend(
             f"  {file_type}: {count}" for file_type, count in result.unsupported_file_types.items()
         )
