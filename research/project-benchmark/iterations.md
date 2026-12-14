@@ -145,3 +145,16 @@ coverage artifact remain unchanged. This task has no approved composite score.
 - Regressions fixed: line-ending-sensitive text hashes, the generic Windows R-package assumption, and the Ruff formatting issue. Frozen fixtures, expected values, thresholds, and benchmark criteria remain unchanged.
 - Remaining failure categories: `sql_injection_c_known_gap` is retained as the source artifact declares it: `PARTIAL` with observed signal `UNSUPPORTED`. Formal and compatible-release comparisons remain unmeasured; Linux/macOS cohort performance remains untested; GUI visual review remains unavailable.
 - Next hypothesis: no further implementation change is justified by the declared known-gap fixture. Keep draft PR #83 open for review and resume the separate RC2 lane only when its owner releases that worktree.
+
+## Iteration 11: benchmark dashboard presentation and load integration
+
+- Change made: matched the FUSE dashboard chart cards to Bklit's roomier spacing and chart treatment; set chart colors, labels, grids, legends, and tooltips from dashboard theme tokens; passed the selected snapshot index and snapshot metadata into the dashboard renderer.
+- Root cause addressed: local browser review found the dashboard loader passed only the benchmark and analysis objects to a renderer that also reads `index.snapshots` and `snapshot`, so it stopped after displaying the summary metrics. The chart cards also had tight gaps and low-contrast plot labels against the dark background.
+- Targeted test result: `npm run test:site` passed 17/17; `npm run build:site` passed. A local Edge production-preview smoke check loaded the canonical report, selected snapshot, and charts after the integration fix.
+- Full benchmark result: not rerun because this iteration changes dashboard presentation and load wiring only. Canonical report data, benchmark inputs, thresholds, and expected outcomes are unchanged.
+- Pass/total: site tests 17/17; production site build passed; local desktop dashboard smoke check passed. No composite score applies.
+- Score: not applicable. No composite benchmark score is defined.
+- Regressions introduced: the first local browser capture exposed the existing renderer argument mismatch; it was fixed before publication. No remaining regression was observed in the desktop smoke check.
+- Regressions fixed: the snapshot controls and chart rendering now complete after the report loads; chart cards have more internal padding and separation, with improved plot contrast.
+- Remaining failure categories: hosted Vercel preview confirmation is pending; the build still reports its pre-existing large hero-scene chunk warning.
+- Next hypothesis: push this iteration to the draft PR branch and confirm the resulting Vercel deployment serves the loaded dashboard.

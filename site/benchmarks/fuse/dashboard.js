@@ -13,7 +13,33 @@ import { loadProjectBenchmark, projectBenchmarkMetrics } from "./data.js";
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Legend, PointElement, ScatterController, Tooltip);
 
-const colors = { teal: "#187782", blue: "#345a89", plum: "#69599a", rust: "#b56b3c", green: "#4e8e6f", red: "#c2514a" };
+const chartTheme = getComputedStyle(document.querySelector(".fuse-benchmark-page") ?? document.documentElement);
+const chartToken = (name, fallback) => chartTheme.getPropertyValue(name).trim() || fallback;
+const colors = {
+  teal: chartToken("--chart-1", "#78c9bc"),
+  blue: chartToken("--chart-2", "#93b7e0"),
+  plum: chartToken("--chart-3", "#baaadf"),
+  rust: chartToken("--chart-4", "#e4ad80"),
+  green: chartToken("--chart-5", "#8fc7a4"),
+  red: chartToken("--chart-6", "#e0756d")
+};
+Chart.defaults.color = chartToken("--chart-label", "#aeb5b0");
+Chart.defaults.borderColor = chartToken("--chart-grid", "rgba(174, 181, 176, 0.14)");
+Chart.defaults.font.family = chartToken("--mono", "ui-monospace, monospace");
+Chart.defaults.font.size = 11;
+Chart.defaults.elements.bar.borderRadius = 4;
+Chart.defaults.elements.bar.borderSkipped = false;
+Chart.defaults.scale.grid.color = chartToken("--chart-grid", "rgba(174, 181, 176, 0.14)");
+Chart.defaults.scale.border.display = false;
+Chart.defaults.scale.ticks.color = chartToken("--chart-label", "#aeb5b0");
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.boxWidth = 8;
+Chart.defaults.plugins.tooltip.backgroundColor = chartToken("--ink-raised", "#191e1c");
+Chart.defaults.plugins.tooltip.titleColor = chartToken("--text", "#f0f2ed");
+Chart.defaults.plugins.tooltip.bodyColor = chartToken("--text", "#f0f2ed");
+Chart.defaults.plugins.tooltip.borderColor = chartToken("--line", "#343a36");
+Chart.defaults.plugins.tooltip.borderWidth = 1;
+Chart.defaults.plugins.tooltip.padding = 11;
 const charts = new Map();
 const text = (id, value) => {
   const element = document.getElementById(id);
@@ -438,7 +464,7 @@ function render(report, analysis, index, snapshot) {
 
 const status = document.getElementById("benchmark-load-status");
 loadProjectBenchmark()
-  .then(({ benchmark, analysis }) => render(benchmark, analysis))
+  .then(({ benchmark, analysis, index, snapshot }) => render(benchmark, analysis, index, snapshot))
   .catch((error) => {
     status.textContent = `Benchmark unavailable: ${error.message}`;
     status.classList.add("benchmark-error");
