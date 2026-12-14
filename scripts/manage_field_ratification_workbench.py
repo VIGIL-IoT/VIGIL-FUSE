@@ -978,6 +978,17 @@ def build_workbench(root: Path = ROOT) -> dict[str, Any]:
     return index
 
 
+def _validate_reviewer(reviewer: Any) -> str:
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        raise ValueError("A reviewer name or handle is required")
+    reviewer = reviewer.strip()
+    if len(reviewer) > 100 or _privacy_findings(reviewer):
+        raise ValueError("Reviewer must be a short name or handle without private contact data")
+    if re.search(r"\b(?:ai|codex|openai|assistant|agent|bot)\b", reviewer, re.IGNORECASE):
+        raise ValueError("Automated agents cannot be recorded as human reviewers")
+    return reviewer
+
+
 def _validate_human_packet(packet: dict[str, Any]) -> None:
     decision = packet["human_decision"]
     values = [packet[field] for field in HUMAN_FIELDS]
@@ -989,7 +1000,8 @@ def _validate_human_packet(packet: dict[str, Any]) -> None:
         raise ValueError(f"Invalid human decision for {packet['packet_id']}: {decision}")
     if packet["human_confidence"] not in CONFIDENCES:
         raise ValueError(f"Invalid human confidence for {packet['packet_id']}")
-    if not packet["reviewer"] or not packet["reviewed_at"]:
+    _validate_reviewer(packet["reviewer"])
+    if not packet["reviewed_at"]:
         raise ValueError(f"Human reviewer and time are required for {packet['packet_id']}")
     if decision.startswith("RATIFY_"):
         suffix = decision.removeprefix("RATIFY_")
@@ -1162,13 +1174,7 @@ def record_decision(
         raise ValueError(f"Decision must be one of: {', '.join(DECISIONS)}")
     if confidence not in CONFIDENCES:
         raise ValueError(f"Confidence must be one of: {', '.join(CONFIDENCES)}")
-    if not reviewer or not reviewer.strip():
-        raise ValueError("A reviewer name or handle is required")
-    reviewer = reviewer.strip()
-    if len(reviewer) > 100 or _privacy_findings(reviewer):
-        raise ValueError("Reviewer must be a short name or handle without private contact data")
-    if re.search(r"\b(?:ai|codex|openai|assistant|agent|bot)\b", reviewer, re.IGNORECASE):
-        raise ValueError("Automated agents cannot be recorded as human reviewers")
+    reviewer = _validate_reviewer(reviewer)
     notes = _validate_notes(notes)
     if reviewed_at is None:
         reviewed_at = datetime.now(timezone.utc).isoformat(timespec="seconds")

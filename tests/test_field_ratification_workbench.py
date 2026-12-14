@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 
 from scripts.manage_field_ratification_workbench import (
+    _render_outputs,
+    _summarize,
     build_workbench,
     record_decision,
     validate_workbench,
@@ -280,3 +282,23 @@ def test_record_tool_rejects_an_agent_reviewer(isolated_inputs: Path) -> None:
             reviewed_at="2026-12-14T12:00:00+00:00",
         )
     assert validate_workbench(isolated_inputs)["human_review"]["human_reviewed"] == 0
+
+
+def test_validator_rejects_an_agent_reviewer_in_the_serialized_index(
+    isolated_inputs: Path,
+) -> None:
+    index = build_workbench(isolated_inputs)
+    packet = _packet(index, "LIKELY_FALSE_POSITIVE")
+    packet.update(
+        {
+            "human_decision": "RATIFY_LIKELY_FALSE_POSITIVE",
+            "human_confidence": "HIGH",
+            "reviewer": "Codex",
+            "reviewed_at": "2026-12-14T12:00:00+00:00",
+        }
+    )
+    index["human_review"] = _summarize(index)
+    _render_outputs(index, isolated_inputs / GROUND_TRUTH / "ratification")
+
+    with pytest.raises(ValueError, match="Automated agents"):
+        validate_workbench(isolated_inputs)
