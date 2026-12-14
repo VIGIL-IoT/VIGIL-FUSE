@@ -73,7 +73,9 @@ class RecordingError(RuntimeError):
 
 
 def canonical_json(value: Any) -> bytes:
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    return (
+        json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+    ).encode("utf-8")
 
 
 def sha256(data: bytes) -> str:
@@ -143,7 +145,9 @@ def safe_fixture_file(fixture_root: Path, relative: str) -> Path | None:
     return resolved
 
 
-def fixture_paths(case: dict[str, Any], fixture_root: Path, findings: list[dict[str, Any]]) -> list[tuple[str, set[int]]]:
+def fixture_paths(
+    case: dict[str, Any], fixture_root: Path, findings: list[dict[str, Any]]
+) -> list[tuple[str, set[int]]]:
     selected: dict[str, set[int]] = {}
     for finding in findings:
         location = finding.get("location") or {}
@@ -242,10 +246,7 @@ def stable_projection(report: dict[str, Any]) -> dict[str, Any]:
             },
         },
         "analyzers": [
-            {
-                key: analyzer.get(key)
-                for key in ("name", "status", "version", "findings", "detail")
-            }
+            {key: analyzer.get(key) for key in ("name", "status", "version", "findings", "detail")}
             for analyzer in analyzers
             if isinstance(analyzer, dict)
         ],
@@ -356,7 +357,12 @@ def run_case(
         "source_sha256": sha256(canonical_json(source)),
         "artifacts": {
             name: sha256((report_directory / name).read_bytes())
-            for name in ("findings.json", "findings.sarif", "findings.txt", "FUSE_SCAN_PROVENANCE.json")
+            for name in (
+                "findings.json",
+                "findings.sarif",
+                "findings.txt",
+                "FUSE_SCAN_PROVENANCE.json",
+            )
             if (report_directory / name).is_file()
         },
     }
@@ -391,9 +397,15 @@ def main() -> int:
         if corpus_commit != manifest["origin"].get("corpus_sha", corpus_commit):
             declared_sha = manifest["origin"].get("corpus_sha")
             if declared_sha and corpus_commit != declared_sha:
-                raise RecordingError("Checked-out corpus commit does not match its manifest provenance.")
+                raise RecordingError(
+                    "Checked-out corpus commit does not match its manifest provenance."
+                )
         expected_scanner_sha = manifest["origin"].get("main_sha")
-        if options.mode == "record" and expected_scanner_sha and fuse_commit != expected_scanner_sha:
+        if (
+            options.mode == "record"
+            and expected_scanner_sha
+            and fuse_commit != expected_scanner_sha
+        ):
             raise RecordingError(
                 f"Recording requires the pinned FUSE commit {expected_scanner_sha}; got {fuse_commit}."
             )
@@ -416,7 +428,9 @@ def main() -> int:
             else:
                 with tempfile.TemporaryDirectory(prefix="fuse-in-action-check-") as temporary:
                     out_dir = Path(temporary)
-                    _, observed = run_case(case, manifest, corpus_root, out_dir, options.python, env)
+                    _, observed = run_case(
+                        case, manifest, corpus_root, out_dir, options.python, env
+                    )
                     expected_path = RECORDS_PATH / case_id / "record.json"
                     expected = load_json(expected_path)
                     if observed["semantic_sha256"] != expected.get("semantic_sha256"):
@@ -424,21 +438,31 @@ def main() -> int:
                             f"{case_id}: recorded semantic result differs from the current FUSE scan."
                         )
                     if observed["findings_by_rule"] != expected.get("findings_by_rule"):
-                        failures.append(f"{case_id}: recorded rule counts differ from the current FUSE scan.")
+                        failures.append(
+                            f"{case_id}: recorded rule counts differ from the current FUSE scan."
+                        )
                 if failures and failures[-1].startswith(case_id + ":"):
                     continue
                 print(f"verified {case_id}")
                 continue
 
             report, observed = run_case(case, manifest, corpus_root, out_dir, options.python, env)
-            source = capture_source(case, (corpus_root / case["fixture"]).resolve(strict=True), report.get("findings") or [])
+            source = capture_source(
+                case,
+                (corpus_root / case["fixture"]).resolve(strict=True),
+                report.get("findings") or [],
+            )
             (out_dir / "source.json").write_bytes(canonical_json(source))
             record = {
                 "schema_version": "fuse_in_action_record_v1",
                 "case_id": case_id,
                 "fuse_version": report.get("scan", {}).get("fuse_version")
                 or next(
-                    (item.get("version") for item in (report.get("coverage", {}).get("analyzers") or []) if item.get("name") == "fuse-native"),
+                    (
+                        item.get("version")
+                        for item in (report.get("coverage", {}).get("analyzers") or [])
+                        if item.get("name") == "fuse-native"
+                    ),
                     manifest["origin"].get("fuse_version"),
                 ),
                 "fuse_sha": fuse_commit,
@@ -447,14 +471,16 @@ def main() -> int:
                 **observed,
             }
             (out_dir / "record.json").write_bytes(canonical_json(record))
-            print(f"recorded {case_id}: exit={record['exit_code']} rules={record['findings_by_rule']}")
+            print(
+                f"recorded {case_id}: exit={record['exit_code']} rules={record['findings_by_rule']}"
+            )
 
         if failures:
-            raise RecordingError(
-                "FUSE IN ACTION DATA REFRESH REQUIRED: " + " ".join(failures)
-            )
+            raise RecordingError("FUSE IN ACTION DATA REFRESH REQUIRED: " + " ".join(failures))
         if options.mode == "record":
-            records = [load_json(RECORDS_PATH / case_id / "record.json") for case_id in selected_ids]
+            records = [
+                load_json(RECORDS_PATH / case_id / "record.json") for case_id in selected_ids
+            ]
             versions = {item.get("fuse_version") for item in records}
             commits = {item.get("fuse_sha") for item in records}
             if len(versions) != 1 or len(commits) != 1:
@@ -464,7 +490,9 @@ def main() -> int:
                 "corpus_branch": "validation/vulnerable-corpus",
                 "corpus_version": manifest.get("corpus_version"),
                 "corpus_sha": corpus_commit,
-                "corpus_manifest_sha256": sha256((corpus_root / "CORPUS_MANIFEST.json").read_bytes()),
+                "corpus_manifest_sha256": sha256(
+                    (corpus_root / "CORPUS_MANIFEST.json").read_bytes()
+                ),
                 "fuse_version": next(iter(versions)),
                 "fuse_sha": next(iter(commits)),
                 "recorded_case_ids": selected_ids,

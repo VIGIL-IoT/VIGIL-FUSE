@@ -71,3 +71,15 @@ Scope: static FUSE in Action showcase and its generated evidence. The site has n
 - Regressions fixed: Linux manifest verification mismatch.
 - Remaining failure categories: hosted rerun and Vercel preview; no explicit abstention or formal-result scan outputs exist in this corpus snapshot.
 - Next hypothesis: after push, the Linux exporter and static-route checks should use the same canonical manifest digest as the Windows build.
+
+## Iteration 7: Satisfy the repository-wide Python formatter
+
+- Baseline: after the integrity and privacy checks passed on the hosted run, `Check Python formatting` failed. The local full-repository Ruff formatter identified only `scripts/run_fuse_in_action.py` as unformatted.
+- Change: applied Ruff formatting to that recorder script without changing its logic or any recorded scan result.
+- Root cause addressed: the full-repository quality job formats every Python file, not only the new path-check helper.
+- Targeted result: `python -m ruff format --check .` passed for all 611 Python files; Ruff lint for the recorder and `git diff --check` passed. The FUSE in Action tests (18/18), exporter validation (15/55), build and Python site tests (8/8) had passed immediately before this formatting-only edit; hosted replay is being rerun.
+- Full benchmark: none exists. Score: not applicable.
+- Regressions introduced: none expected from formatting-only changes.
+- Regressions fixed: repository-wide format gate failure.
+- Remaining failure categories: the latest hosted run and preview browser verification are pending; the preview is deployed but currently redirects through Vercel authentication; no explicit abstention or formal-result scan outputs exist in this corpus snapshot.
+- Next hypothesis: the formatting-only commit will clear the last local quality failure while hosted matrix jobs complete.
