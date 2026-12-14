@@ -1,0 +1,158 @@
+{
+  "schema_version": "fuse_field_ratification_summary_v1",
+  "input_hashes": {
+    "queue_file": "reports/evaluation-program/0.7-ground-truth/human-review-sample-v1.json",
+    "queue_sha256": "b4c580c882c205255db476c6fdbddff7210d17e6e0f8651fc9986d0a2e9dea23",
+    "preliminary_file": "reports/evaluation-program/0.7-ground-truth/field-adjudication-v1.json",
+    "preliminary_sha256": "ad830ea41e9c873b78c362c58f47973e087931c6489a15cce4c2d7daa974e7b5"
+  },
+  "audit": {
+    "packet_count": 150,
+    "unique_packet_id_count": 150,
+    "duplicate_audit": {
+      "duplicate_finding_id_groups": [],
+      "duplicate_exact_location_rule_groups": [],
+      "repeated_repository_path_rule_group_count": 12,
+      "repeated_repository_path_rule_extra_rows": 22,
+      "repeated_repository_path_rule_groups": [
+        [
+          "FUSE-REVIEW-070",
+          "FUSE-REVIEW-071"
+        ],
+        [
+          "FUSE-REVIEW-072",
+          "FUSE-REVIEW-073"
+        ],
+        [
+          "FUSE-REVIEW-138",
+          "FUSE-REVIEW-139"
+        ],
+        [
+          "FUSE-REVIEW-049",
+          "FUSE-REVIEW-050"
+        ],
+        [
+          "FUSE-REVIEW-045",
+          "FUSE-REVIEW-046"
+        ],
+        [
+          "FUSE-REVIEW-100",
+          "FUSE-REVIEW-101"
+        ],
+        [
+          "FUSE-REVIEW-149",
+          "FUSE-REVIEW-150"
+        ],
+        [
+          "FUSE-REVIEW-104",
+          "FUSE-REVIEW-105",
+          "FUSE-REVIEW-106"
+        ],
+        [
+          "FUSE-REVIEW-032",
+          "FUSE-REVIEW-033"
+        ],
+        [
+          "FUSE-REVIEW-055",
+          "FUSE-REVIEW-056"
+        ],
+        [
+          "FUSE-REVIEW-129",
+          "FUSE-REVIEW-130",
+          "FUSE-REVIEW-131"
+        ],
+        [
+          "FUSE-REVIEW-022",
+          "FUSE-REVIEW-023",
+          "FUSE-REVIEW-024",
+          "FUSE-REVIEW-025",
+          "FUSE-REVIEW-026",
+          "FUSE-REVIEW-027",
+          "FUSE-REVIEW-028",
+          "FUSE-REVIEW-029",
+          "FUSE-REVIEW-030",
+          "FUSE-REVIEW-031"
+        ]
+      ]
+    },
+    "preliminary_disposition_counts": {
+      "LIKELY_VALID": 28,
+      "LIKELY_FALSE_POSITIVE": 81,
+      "NEEDS_MORE_EVIDENCE": 41,
+      "UNABLE_TO_DETERMINE": 0
+    },
+    "raw_record_status_counts": {
+      "RAW_RECORD_MATCHED": 62,
+      "SOURCE_CONTEXT_ONLY": 88,
+      "RAW_RECORD_UNAVAILABLE": 0
+    },
+    "detector_triage_counts": {
+      "NO_DEFECT_ESTABLISHED": 88,
+      "UNASSESSED": 41,
+      "P2_SUSPECTED": 21
+    },
+    "p0_confirmed": 0,
+    "p1_confirmed": 0,
+    "p2_suspected_occurrences": 21,
+    "p2_suspected_root_cause_count": 2,
+    "p2_suspected_root_causes": {
+      "PROTOCOL_CONDITIONAL_TLS_SKIP": {
+        "occurrences": 1,
+        "packet_ids": [
+          "FUSE-REVIEW-044"
+        ],
+        "source_categories": [
+          "TLS verification bypass reported on an HTTP-only branch"
+        ]
+      },
+      "TEST_ROLE_RECOGNITION_GAP": {
+        "occurrences": 20,
+        "packet_ids": [
+          "FUSE-REVIEW-070",
+          "FUSE-REVIEW-071",
+          "FUSE-REVIEW-072",
+          "FUSE-REVIEW-073",
+          "FUSE-REVIEW-078",
+          "FUSE-REVIEW-079",
+          "FUSE-REVIEW-080",
+          "FUSE-REVIEW-081",
+          "FUSE-REVIEW-082",
+          "FUSE-REVIEW-083",
+          "FUSE-REVIEW-084",
+          "FUSE-REVIEW-087",
+          "FUSE-REVIEW-088",
+          "FUSE-REVIEW-089",
+          "FUSE-REVIEW-090",
+          "FUSE-REVIEW-091",
+          "FUSE-REVIEW-092",
+          "FUSE-REVIEW-093",
+          "FUSE-REVIEW-094",
+          "FUSE-REVIEW-095"
+        ],
+        "source_categories": [
+          "test path naming or inline test context missed by static path role checks"
+        ]
+      }
+    },
+    "automated_consistency_heuristic_flags": []
+  },
+  "human_review": {
+    "status": "0_150_NOT_STARTED",
+    "total": 150,
+    "human_reviewed": 0,
+    "human_unreviewed": 150,
+    "ratified_unchanged": 0,
+    "revised": 0,
+    "human_outcomes": {
+      "LIKELY_VALID": 0,
+      "LIKELY_FALSE_POSITIVE": 0,
+      "NEEDS_MORE_EVIDENCE": 0,
+      "UNABLE_TO_RATIFY": 0
+    },
+    "human_confidence": {
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    }
+  }
+}
