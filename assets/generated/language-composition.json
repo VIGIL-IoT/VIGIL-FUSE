@@ -1,292 +1,292 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "f7588d16077dd03c4cc4ea7aa90d478c3ac44346cd1e00515bce75c6115e5c5a",
+  "input_sha256": "80a726778a3e0d24671e7f2b75f356192bca89d1517c0c76592a4129969175fb",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
   ],
-  "total_classified_bytes": 41758567,
-  "total_classified_files": 1861,
+  "total_classified_bytes": 43270832,
+  "total_classified_files": 1886,
   "language_count": 40,
   "languages": [
     {
       "name": "JSON",
-      "bytes": 29220476,
-      "files": 716,
-      "percentage": 69.9748054093906,
+      "bytes": 30147300,
+      "files": 720,
+      "percentage": 69.67118173276631,
       "color": "#292929"
     },
     {
       "name": "Python",
-      "bytes": 6963026,
-      "files": 390,
-      "percentage": 16.674485022438628,
+      "bytes": 7030290,
+      "files": 393,
+      "percentage": 16.247180086576567,
       "color": "#3572A5"
     },
     {
       "name": "Markdown",
-      "bytes": 1796007,
-      "files": 228,
-      "percentage": 4.300930632988436,
+      "bytes": 2167764,
+      "files": 245,
+      "percentage": 5.009758074446085,
       "color": "#083fa1"
     },
     {
       "name": "HTML",
       "bytes": 1213705,
       "files": 11,
-      "percentage": 2.9064814412812585,
+      "percentage": 2.8049033122358265,
       "color": "#e34c26"
     },
     {
       "name": "Text",
       "bytes": 900348,
       "files": 172,
-      "percentage": 2.156079733291614,
+      "percentage": 2.080727266811047,
       "color": "hsl(180, 72%, 64%)"
     },
     {
       "name": "SVG",
       "bytes": 588394,
       "files": 79,
-      "percentage": 1.409037814923103,
+      "percentage": 1.3597935902873326,
       "color": "#ff9900"
     },
     {
       "name": "CSV",
-      "bytes": 173843,
-      "files": 23,
-      "percentage": 0.41630499437396884,
+      "bytes": 320263,
+      "files": 24,
+      "percentage": 0.740135988140926,
       "color": "#237346"
     },
     {
       "name": "JavaScript",
       "bytes": 152974,
       "files": 13,
-      "percentage": 0.36632962045847983,
+      "percentage": 0.3535268284187371,
       "color": "#f1e05a"
     },
     {
       "name": "SystemVerilog",
       "bytes": 129964,
       "files": 24,
-      "percentage": 0.3112271548973412,
+      "percentage": 0.3003501296208032,
       "color": "#DAE1C2"
     },
     {
       "name": "ANTLR",
       "bytes": 115913,
       "files": 2,
-      "percentage": 0.27757896960400963,
+      "percentage": 0.26787790907279063,
       "color": "#9DC3FF"
     },
     {
       "name": "CSS",
       "bytes": 104576,
       "files": 4,
-      "percentage": 0.25043004947942776,
+      "percentage": 0.24167781197273952,
       "color": "#663399"
     },
     {
       "name": "R",
       "bytes": 89166,
       "files": 8,
-      "percentage": 0.2135274421653406,
+      "percentage": 0.20606490764956864,
       "color": "#198CE7"
     },
     {
       "name": "YAML",
       "bytes": 73760,
       "files": 31,
-      "percentage": 0.176634413724015,
+      "percentage": 0.17046124742875293,
       "color": "#cb171e"
     },
     {
       "name": "PowerShell",
       "bytes": 43269,
       "files": 3,
-      "percentage": 0.10361706138048271,
+      "percentage": 0.09999576620112134,
       "color": "#012456"
     },
     {
       "name": "Verilog",
       "bytes": 41682,
       "files": 6,
-      "percentage": 0.09981664361231553,
+      "percentage": 0.09632816859172016,
       "color": "#b2b7f8"
     },
     {
       "name": "Java",
       "bytes": 29786,
       "files": 2,
-      "percentage": 0.07132907601929922,
+      "percentage": 0.06883620818753844,
       "color": "#b07219"
     },
     {
       "name": "TOML",
       "bytes": 21439,
       "files": 7,
-      "percentage": 0.051340363284017865,
+      "percentage": 0.049546077597953285,
       "color": "#9c4221"
     },
     {
       "name": "Go Checksums",
       "bytes": 16405,
       "files": 1,
-      "percentage": 0.03928535191353669,
+      "percentage": 0.03791237478401155,
       "color": "#00ADD8"
     },
     {
       "name": "Go",
       "bytes": 14259,
       "files": 3,
-      "percentage": 0.03414628667693506,
+      "percentage": 0.03295291387047977,
       "color": "#00ADD8"
     },
     {
       "name": "C++",
       "bytes": 12444,
       "files": 2,
-      "percentage": 0.02979987316135633,
+      "percentage": 0.028758402426835705,
       "color": "#f34b7d"
     },
     {
       "name": "Julia",
       "bytes": 11606,
       "files": 7,
-      "percentage": 0.027793099317799864,
+      "percentage": 0.026821762983434198,
       "color": "#a270ba"
     },
     {
       "name": "MATLAB",
       "bytes": 9224,
       "files": 77,
-      "percentage": 0.02208888058826348,
+      "percentage": 0.021316900030949253,
       "color": "#e16737"
     },
     {
       "name": "TeX",
       "bytes": 8502,
       "files": 2,
-      "percentage": 0.020359894054793593,
+      "percentage": 0.019648339555846765,
       "color": "#3D6117"
     },
     {
       "name": "Lean 4",
       "bytes": 7085,
       "files": 2,
-      "percentage": 0.01696657837899466,
+      "percentage": 0.01637361629653897,
       "color": "hsl(127, 72%, 64%)"
     },
     {
       "name": "C",
       "bytes": 5397,
       "files": 22,
-      "percentage": 0.012924294073596921,
+      "percentage": 0.012472605102670547,
       "color": "#555555"
     },
     {
       "name": "Rego",
       "bytes": 3852,
       "files": 1,
-      "percentage": 0.009224454469426597,
+      "percentage": 0.008902070567998323,
       "color": "#7d9199"
     },
     {
       "name": "Go Module",
       "bytes": 3167,
       "files": 1,
-      "percentage": 0.0075840725090015665,
+      "percentage": 0.007319018039680864,
       "color": "#00ADD8"
     },
     {
       "name": "Ruby",
       "bytes": 1479,
       "files": 1,
-      "percentage": 0.0035417882036038258,
+      "percentage": 0.00341800684581244,
       "color": "#701516"
     },
     {
       "name": "Shell",
       "bytes": 1457,
       "files": 1,
-      "percentage": 0.0034891044034149926,
+      "percentage": 0.0033671642828591785,
       "color": "#89e051"
     },
     {
       "name": "XML",
       "bytes": 1405,
       "files": 3,
-      "percentage": 0.0033645790575141145,
+      "percentage": 0.003246990952242379,
       "color": "#0060ac"
     },
     {
       "name": "CMake",
       "bytes": 1326,
       "files": 1,
-      "percentage": 0.0031753963204723956,
+      "percentage": 0.0030644199307283946,
       "color": "#DA3434"
     },
     {
       "name": "Dockerfile",
       "bytes": 840,
       "files": 4,
-      "percentage": 0.002011563279937264,
+      "percentage": 0.0019412614945790736,
       "color": "#384d54"
     },
     {
       "name": "Git Attributes",
       "bytes": 513,
       "files": 2,
-      "percentage": 0.001228490431675972,
+      "percentage": 0.0011855561270465056,
       "color": "#F44D27"
     },
     {
       "name": "Ignore List",
       "bytes": 449,
       "files": 2,
-      "percentage": 0.0010752284674902758,
+      "percentage": 0.0010376504893642904,
       "color": "#000000"
     },
     {
       "name": "INI",
       "bytes": 428,
       "files": 4,
-      "percentage": 0.001024939385491844,
+      "percentage": 0.0009891189519998136,
       "color": "#d1dbe0"
     },
     {
       "name": "Objective-C",
       "bytes": 212,
       "files": 2,
-      "percentage": 0.0005076802563651191,
+      "percentage": 0.0004899374248223376,
       "color": "#438eff"
     },
     {
       "name": "HCL",
       "bytes": 57,
       "files": 1,
-      "percentage": 0.00013649893685288578,
+      "percentage": 0.00013172845856072285,
       "color": "#844FBA"
     },
     {
       "name": "Tcl",
       "bytes": 55,
       "files": 1,
-      "percentage": 0.00013170950047208276,
+      "percentage": 0.00012710640738315362,
       "color": "#e4cc98"
     },
     {
       "name": "Dotenv",
       "bytes": 46,
       "files": 1,
-      "percentage": 0.00011015703675846923,
+      "percentage": 0.00010630717708409212,
       "color": "#e5d559"
     },
     {
       "name": "KiCad Layout",
       "bytes": 31,
       "files": 1,
-      "percentage": 7.423626390244665e-05,
+      "percentage": 7.164179325232295e-05,
       "color": "#2f4aab"
     }
   ],
@@ -2149,8 +2149,26 @@
       "mime_type": "text/markdown"
     },
     {
+      "path": "docs/releases/0.7-rc2-external-test.md",
+      "bytes": 4000,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "docs/releases/0.7-rc2-external-tester-invitation.md",
+      "bytes": 1161,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
       "path": "docs/releases/0.7-readiness.md",
-      "bytes": 20525,
+      "bytes": 20833,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2159,7 +2177,7 @@
     },
     {
       "path": "docs/releases/0.7-stable-qualification.md",
-      "bytes": 19928,
+      "bytes": 22893,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -2177,7 +2195,7 @@
     },
     {
       "path": "docs/releases/0.7.0-rc2.md",
-      "bytes": 18986,
+      "bytes": 19297,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -3113,7 +3131,25 @@
     },
     {
       "path": "reports/evaluation-program/0.7-ground-truth/README.md",
-      "bytes": 5284,
+      "bytes": 5859,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/field-adjudication-v1.json",
+      "bytes": 447872,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/field-adjudication-v1.md",
+      "bytes": 144442,
       "language": "Markdown",
       "classification": "language",
       "generated": false,
@@ -3164,6 +3200,168 @@
       "generated": false,
       "vendored": false,
       "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/README.md",
+      "bytes": 4743,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-01.md",
+      "bytes": 20881,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-02.md",
+      "bytes": 20912,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-03.md",
+      "bytes": 20938,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-04.md",
+      "bytes": 20329,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-05.md",
+      "bytes": 18429,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-06.md",
+      "bytes": 18280,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-07.md",
+      "bytes": 19457,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-08.md",
+      "bytes": 19423,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-09.md",
+      "bytes": 18447,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/batches/batch-10.md",
+      "bytes": 18921,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/consistency-audit.md",
+      "bytes": 1054,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/iteration-log.md",
+      "bytes": 9732,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/p2-detector-triage.md",
+      "bytes": 6449,
+      "language": "Markdown",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/markdown"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/ratification-index.json",
+      "bytes": 458726,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/ratification-index.schema.json",
+      "bytes": 16058,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/ratification-sheet.csv",
+      "bytes": 146420,
+      "language": "CSV",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "text/csv"
+    },
+    {
+      "path": "reports/evaluation-program/0.7-ground-truth/ratification/ratification-summary.json",
+      "bytes": 4168,
+      "language": "JSON",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/json"
     },
     {
       "path": "reports/evaluation-program/0.7-ground-truth/synthetic-cases-v1.json",
@@ -11824,6 +12022,15 @@
       "mime_type": "application/x-ruby"
     },
     {
+      "path": "scripts/manage_field_ratification_workbench.py",
+      "bytes": 55787,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
       "path": "scripts/prepare_evaluation_program.py",
       "bytes": 18930,
       "language": "Python",
@@ -11844,6 +12051,15 @@
     {
       "path": "scripts/prepare_repository_benchmark_cohort.py",
       "bytes": 11825,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "scripts/record_field_ratification.py",
+      "bytes": 184,
       "language": "Python",
       "classification": "language",
       "generated": false,
@@ -16956,6 +17172,15 @@
     {
       "path": "tests/test_federation_scanner_bridge.py",
       "bytes": 4524,
+      "language": "Python",
+      "classification": "language",
+      "generated": false,
+      "vendored": false,
+      "mime_type": "application/x-python"
+    },
+    {
+      "path": "tests/test_field_ratification_workbench.py",
+      "bytes": 11293,
       "language": "Python",
       "classification": "language",
       "generated": false,
