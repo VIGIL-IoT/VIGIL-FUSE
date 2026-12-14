@@ -156,5 +156,5 @@ coverage artifact remain unchanged. This task has no approved composite score.
 - Score: not applicable. No composite benchmark score is defined.
 - Regressions introduced: the first local browser capture exposed the existing renderer argument mismatch; it was fixed before publication. No remaining regression was observed in the desktop smoke check.
 - Regressions fixed: the snapshot controls and chart rendering now complete after the report loads; chart cards have more internal padding and separation, with improved plot contrast.
-- Remaining failure categories: hosted Vercel preview confirmation is pending; the build still reports its pre-existing large hero-scene chunk warning.
-- Next hypothesis: push this iteration to the draft PR branch and confirm the resulting Vercel deployment serves the loaded dashboard.
+- Remaining failure categories: Vercel's deployment check passed for implementation commit `c8ff1a4`; anonymous page inspection redirected to Vercel login because the preview is protected. The build still reports its pre-existing large hero-scene chunk warning.
+- Next hypothesis: no further dashboard code change is justified. The protected preview is ready for inspection in an authenticated Vercel session.
