@@ -83,3 +83,15 @@ Scope: static FUSE in Action showcase and its generated evidence. The site has n
 - Regressions fixed: repository-wide format gate failure.
 - Remaining failure categories: the latest hosted run and preview browser verification are pending; the preview is deployed but currently redirects through Vercel authentication; no explicit abstention or formal-result scan outputs exist in this corpus snapshot.
 - Next hypothesis: the formatting-only commit will clear the last local quality failure while hosted matrix jobs complete.
+
+## Iteration 8: Confirm the latest hosted candidate and record the preview access gate
+
+- Baseline: candidate commit `83f49131b2c1ae961d6b7eab3563abf7d40b37b8` was pushed to the Shantanu-authored draft PR #94. Local worktree was clean.
+- Change: no implementation changes. Reconciled the prior pending status against completed hosted runs and the live Vercel identity prompt.
+- Root cause addressed: the remaining uncertainty was whether the final formatting commit passed the full hosted gates and whether the preview was publicly viewable.
+- Targeted result: the PR's `FUSE in Action data verification`, `FUSE CI`, `FUSE CodeQL`, model benchmark analysis, and Vercel preview checks all completed successfully on this exact SHA. The pinned data job checked out FUSE and corpus at the recorded SHAs, revalidated all 15 exports, and replayed all 15 passive scans. Local site tests were 18/18; Python build/security tests were 8/8; exporter validation covered 15 of 55 manifest cases; the build passed. Full-repository Ruff formatting passed for 611 Python files.
+- Full benchmark: none exists for the showcase. Score: not applicable. No benchmark definitions, fixtures, expected outputs, or thresholds were changed.
+- Regressions introduced: none observed. The hosted static build and checks passed on the candidate SHA.
+- Regressions fixed: the prior hosted path-check, manifest line-ending digest, and Python formatting failures were resolved in earlier iterations.
+- Remaining failure categories: Vercel Deployment Protection sends the preview to an authenticator verification step, so live hosted visual inspection is pending user sign-in. The pinned corpus contains no explicit abstention/unsupported scan outcome and no formal-result case; this is a real evidence gap, not a site failure.
+- Next hypothesis: after the user authenticates to the protected preview, route-level visual checks can finish without altering the scanner or corpus.
