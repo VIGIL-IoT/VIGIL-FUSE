@@ -1,0 +1,1 @@
+[{"highlighted_lines":[],"language":"JSON","lines":[{"line":1,"text":"{\"profile\":\"strict\",\"fail_count\":0,\"options\":[{\"name\":\"SHELL\",\"recommended\":\"n\",\"rationale\":\"Synthetic hardening control.\",\"result\":\"PASS\",\"current\":\"n\"}]}"}],"path":"build/hardenconfig.json"}]

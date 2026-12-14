@@ -1,0 +1,84 @@
+FUSE - Firmware & Unified Security Engine
+A VIGIL Project
+https://github.com/VIGIL-IoT/VIGIL-FUSE
+
+FUSE scan: VIGIL-FUSE controlled corpus github-actions-positive
+Target kind: directory
+Profile: generic
+Project identity: unknown / unknown confidence / evidence score 0.000
+Project identity domain scores: software=0.000, firmware=0.000, embedded=0.000, hardware=0.000, rtl=0.000
+Support: basic / completed
+Network policy: no-network
+Scanned manifest SHA-256: 55e4e4b1138078b1ab80971778f4c7c065d051eb7b2916efd968170f5e486b42
+Files discovered/selected: 1/1
+Files filtered by path policy: 0
+Files scanned: 1
+Source bytes read: 296
+Files skipped: 0
+Files decoded with ISO-8859-1 fallback: 0
+Discovery complete: yes
+Findings: 3
+Hardware artifacts: 0
+Project identity limitation: No sufficiently independent project markers were observed.
+Files not selected by the source profile: 0
+Hardware inventory: no recognized hardware artifacts in target scope.
+Firmware-like file candidates: 0 / complete (extension and size only, contents not inspected)
+GitHub Actions workflows: 1 / completed; 1 non-SHA action reference(s), 0 floating-branch candidate(s)
+
+Evidence producer federation:
+  Profile: unselected
+  Federation state: plan only; no producer execution was requested.
+Analyzers:
+  fuse-native: completed - Analysis completed successfully (Native rules completed.)
+  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE006: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE007: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)
+  github-actions-static: completed - Analysis completed successfully (Checked explicit write-all permissions, non-SHA action references, the privileged pull_request_target checkout pattern, and direct interpolation of selected untrusted event fields in step run scripts; no workflow code was executed.)
+
+[MEDIUM] FUSE-GHA-001 - Workflow-level permissions grant write access to every supported permission
+  Severity basis: rule
+  Confidence: high
+  Applicability: candidate
+  Validation: static (not-validated)
+  Location: .github/workflows/validation.yml:4
+  Evidence: permissions: write-all
+  Explanation: At workflow scope, this file explicitly uses the broad write-all permission setting. FUSE does not infer whether every permission is needed or whether an untrusted event can reach this job.
+  Potential impact: A compromised action or unsafe workflow path may receive a larger repository token capability than required.
+  Remediation: Declare only the required permissions at workflow or job scope, then review event triggers and action trust boundaries.
+  References: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions
+
+[MEDIUM] FUSE-GHA-003 - Privileged pull_request_target workflow checks out pull request code
+  Severity basis: rule
+  Confidence: high
+  Applicability: candidate
+  Validation: static (not-validated)
+  Location: .github/workflows/validation.yml:11
+  Evidence: ref: ${{ github.event.pull_request.head.sha }}
+  Explanation: This workflow combines the privileged pull_request_target event with an actions/checkout ref that selects the pull request head. GitHub warns against building or running untrusted pull request code in this context. FUSE does not determine whether a later step executes the checked-out code, so this is a review candidate rather than a confirmed vulnerability.
+  Potential impact: If a later step builds or executes the checked-out code, attacker-controlled content may run with the workflow's available secrets, token permissions, or cache access.
+  Remediation: Avoid checking out pull request head code in a pull_request_target workflow. Use pull_request for build and test jobs, or separate privileged metadata handling from untrusted-code jobs.
+  References: https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+
+[MEDIUM] FUSE-GHA-004 - Workflow shell script directly interpolates untrusted event data
+  Severity basis: rule
+  Confidence: high
+  Applicability: candidate
+  Validation: static (not-validated)
+  Location: .github/workflows/validation.yml:12
+  Evidence: - run: echo "${{ github.event.pull_request.title }}"
+  Explanation: A recognized event-derived value is interpolated directly into a workflow run script. GitHub evaluates expressions before the shell runs, so attacker-controlled text may be interpreted as shell syntax. FUSE does not determine event reachability, sanitization, shell semantics, or the runner permissions available to this step; this is a review candidate, not a confirmed exploit.
+  Potential impact: If an attacker can control the value and the expression reaches an executable shell position, injected commands may run with the permissions and accessible secrets of the job.
+  Remediation: Pass the expression through a step-level env variable and use a quoted shell variable, or pass it as an input to a reviewed action instead of embedding it in run script text.
+  References: https://docs.github.com/en/actions/concepts/security/script-injections

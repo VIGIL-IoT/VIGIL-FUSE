@@ -1,0 +1,82 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:2827e425-bccf-45e1-84d1-33fbcf5cc720",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-14T14:09:18.746314Z",
+    "component": {
+      "type": "device",
+      "bom-ref": "urn:fuse:hardware:product",
+      "name": "VIGIL-FUSE controlled corpus hardware-exposure"
+    },
+    "properties": [
+      {
+        "name": "fuse:source-path",
+        "value": "hardware/bom.csv"
+      },
+      {
+        "name": "fuse:source-sha256",
+        "value": "4b4c38f450e67156db3834a9edfcb652452c253dfcbcc8c7e14ba6eae065b223"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "device",
+      "bom-ref": "urn:fuse:hardware:08fb635e8bef28968c0cff7f7e0984c256f0c81f3d267bd96f2ab30434257505",
+      "name": "ESP32",
+      "properties": [
+        {
+          "name": "fuse:reference",
+          "value": "U1"
+        },
+        {
+          "name": "fuse:quantity",
+          "value": "1"
+        },
+        {
+          "name": "fuse:part-number",
+          "value": "ESP32"
+        },
+        {
+          "name": "fuse:silicon-revision",
+          "value": "v3.0"
+        }
+      ],
+      "supplier": {
+        "name": "Espressif"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "urn:fuse:hardware:efa6d2ae252cc18f4d80cd21728171b6712ec42c4cfff4dbf978d85c5241497f",
+      "name": "SPI flash",
+      "properties": [
+        {
+          "name": "fuse:reference",
+          "value": "U2"
+        },
+        {
+          "name": "fuse:quantity",
+          "value": "1"
+        },
+        {
+          "name": "fuse:part-number",
+          "value": "SYNTH-FLASH-001"
+        },
+        {
+          "name": "fuse:description",
+          "value": "SPI flash"
+        },
+        {
+          "name": "fuse:silicon-revision",
+          "value": "unknown"
+        }
+      ],
+      "supplier": {
+        "name": "Synthetic"
+      }
+    }
+  ]
+}

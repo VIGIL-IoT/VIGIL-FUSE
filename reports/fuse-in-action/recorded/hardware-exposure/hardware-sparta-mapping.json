@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "report_type": "SPARTA security mapping and assessment",
+  "compliance_certification": false,
+  "mappings": [
+    {
+      "finding_id": "AR2023-005:U1:167fafe9b0b3",
+      "finding_rule": "FUSE-HW-ADV-001",
+      "finding_title": "ESP32 secure boot and flash encryption EMFI bypass",
+      "sparta_id": "EX-0006",
+      "sparta_title": "Disable/Bypass Encryption",
+      "mapping_type": "analyst-assessed threat technique association",
+      "assessment": "mapped for engineering review; not a compliance assessment",
+      "mapping_basis": "Analyst association: the manufacturer advisory documents bypass of Flash Encryption; SPARTA lists EX-0006 as Disable/Bypass Encryption. This is a threat mapping, not a compliance result.",
+      "evidence": "U1: Espressif ESP32; revision v3.0; advisory state CONDITION_UNKNOWN; identification exact part-number or product-name alias.",
+      "unknowns": [
+        "Exact chip revision and configuration applicability",
+        "Physical attack opportunity on the deployed product",
+        "Exploitability and mission-specific consequence"
+      ],
+      "sources": [
+        "https://documentation.espressif.com/AR2023-005%20Security%20Advisory%20Concerning%20Bypassing%20Secure%20Boot%20and%20Flash%20Encryption%20Using%20EMFI%20EN.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-35818",
+        "https://sparta.aerospace.org/related-work/questionnaire"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+FUSE - Firmware & Unified Security Engine
+A VIGIL Project
+https://github.com/VIGIL-IoT/VIGIL-FUSE
+
+FUSE scan: VIGIL-FUSE controlled corpus zephyr-hardenconfig-positive
+Target kind: directory
+Profile: zephyr
+Project identity: unknown / unknown confidence / evidence score 0.000
+Project identity domain scores: software=0.197, firmware=0.423, embedded=0.362, hardware=0.000, rtl=0.000
+Support: basic / completed
+Network policy: no-network
+Scanned manifest SHA-256: a809694d63a4d65c343cb5774ea06ed5f67c310cc3317d7d5c10c30be315d7b9
+Files discovered/selected: 2/2
+Files filtered by path policy: 0
+Files scanned: 2
+Source bytes read: 58
+Files skipped: 0
+Files decoded with ISO-8859-1 fallback: 0
+Discovery complete: yes
+Findings: 1
+Hardware artifacts: 0
+Project identity evidence:
+  Native build manifest present
+  Zephyr firmware configuration present
+  Zephyr marker: prj.conf
+Project identity limitation: No sufficiently independent project markers were observed.
+Files not selected by the source profile: 0
+Project context: zephyr / generated-config-found (adapter support: experimental)
+Selected build directory: build
+Build board: native_sim
+Framework version: 4.5.0
+Build context files:
+  build/zephyr/.config [generated Zephyr Kconfig configuration] sha256:0b41276abf8a538c0841847c5efb29b42932fc959a8abff530b49314458d1f53
+  build/hardenconfig.json [Zephyr hardenconfig JSON report] sha256:79fdb06ad849636f2f21d1c6048e180f08887f6e252ce0ff9a7948a96e4db9e6
+  Context limit: Project markers identify a likely framework project but do not prove which build or image is deployed.
+  Context limit: FUSE did not invoke the framework build system or resolve dependency manifests.
+  Context limit: FUSE does not run Zephyr hardenconfig; its selected JSON output can be imported separately.
+  Context limit: Imported Zephyr hardening results apply to the selected build configuration and do not prove a released image uses it.
+Hardware inventory: no recognized hardware artifacts in target scope.
+Firmware-like file candidates: 0 / complete (extension and size only, contents not inspected)
+
+Evidence producer federation:
+  Profile: unselected
+  Federation state: plan only; no producer execution was requested.
+Analyzers:
+  fuse-native: completed - Analysis completed successfully (Native rules completed.)
+  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE006: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE007: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  zephyr-hardenconfig: completed - Analysis completed successfully (Imported Zephyr hardenconfig profile 'strict': 1 FAIL, 1 PASS, 1 not applicable; Zephyr supplied the recommendation database and evaluation.)
+  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)
+  platform-build-context: completed - Analysis completed successfully (Inspected the selected zephyr build context without invoking its build system.)
+
+[UNKNOWN] ZEPHYR-HARDENCONFIG - Zephyr hardening recommendation not met: CONFIG_SHELL
+  Severity basis: rule
+  Confidence: high
+  Applicability: candidate
+  Validation: external-tool (not-validated)
+  Location: build/hardenconfig.json
+  Evidence: CONFIG_SHELL: current=y; recommended=n; profile=strict; result=FAIL
+  Explanation: Zephyr's strict hardening profile marked CONFIG_SHELL as FAIL. Synthetic hardening control. This is a selected-build configuration signal, not proof that the setting is present in a released image.
+  Potential impact: The selected Zephyr build does not meet this upstream hardening recommendation. Synthetic hardening control.
+  Remediation: Review the Zephyr recommendation and set CONFIG_SHELL to n if appropriate for this target. Rebuild and verify the configuration and artifact selected for release.
+  References: https://docs.zephyrproject.org/latest/security/hardening-tool.html

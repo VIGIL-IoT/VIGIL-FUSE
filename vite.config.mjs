@@ -17,7 +17,10 @@ export default {
     rollupOptions: {
       input: {
         home: resolve(root, "site/index.html"),
-        modelBenchmark: resolve(root, "site/benchmarks/model/index.html")
+        modelBenchmark: resolve(root, "site/benchmarks/model/index.html"),
+        fuseInAction: resolve(root, "site/fuse-in-action/index.html"),
+        fuseInActionAll: resolve(root, "site/fuse-in-action/all/index.html"),
+        fuseInActionMethodology: resolve(root, "site/fuse-in-action/methodology/index.html")
       }
     }
   }

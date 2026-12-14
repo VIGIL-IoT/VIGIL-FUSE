@@ -1,0 +1,64 @@
+FUSE - Firmware & Unified Security Engine
+A VIGIL Project
+https://github.com/VIGIL-IoT/VIGIL-FUSE
+
+FUSE scan: VIGIL-FUSE controlled corpus FUSE006-negative
+Target kind: directory
+Profile: esp-idf
+Project identity: unknown / unknown confidence / evidence score 0.000
+Project identity domain scores: software=0.000, firmware=0.423, embedded=0.381, hardware=0.000, rtl=0.000
+Support: basic / completed
+Network policy: no-network
+Scanned manifest SHA-256: f0aa29084a420b1dcef1d0cf86590e376b2f86bfb5c752e71eeafee348a014b9
+Files discovered/selected: 1/1
+Files filtered by path policy: 0
+Files scanned: 1
+Source bytes read: 52
+Files skipped: 0
+Files decoded with ISO-8859-1 fallback: 0
+Discovery complete: yes
+Findings: 0
+Hardware artifacts: 0
+Project identity evidence:
+  ESP-IDF firmware configuration present
+  ESP-IDF marker: sdkconfig.defaults
+Project identity limitation: No sufficiently independent project markers were observed.
+Files not selected by the source profile: 0
+Project context: esp-idf / not-detected (adapter support: experimental)
+Build context files:
+  sdkconfig.defaults [ESP-IDF defaults candidate, order 1] sha256:74b4dead550d1f3f396f349c146b98e053280f821e0d5312853ec06f2204a4a2
+ESP-IDF configuration origin: candidates-only
+  Defaults candidates in processing order:
+    1. sdkconfig.defaults [present]
+  Configuration origin limit: The conventional sdkconfig.defaults path is only a candidate; project CMake code or the build environment may select a different SDKCONFIG_DEFAULTS list.
+  Configuration origin limit: No selected build directory was supplied, so active sdkconfig and target were not resolved.
+  Context limit: Project markers identify a likely framework project but do not prove which build or image is deployed.
+  Context limit: FUSE did not invoke the framework build system or resolve dependency manifests.
+  Context limit: The conventional sdkconfig.defaults path is only a candidate; project CMake code or the build environment may select a different SDKCONFIG_DEFAULTS list.
+  Context limit: No selected build directory was supplied, so active sdkconfig and target were not resolved.
+  Context limit: No selected generated ESP-IDF build configuration was supplied.
+Hardware inventory: no recognized hardware artifacts in target scope.
+Firmware-like file candidates: 0 / complete (extension and size only, contents not inspected)
+
+Evidence producer federation:
+  Profile: unselected
+  Federation state: plan only; no producer execution was requested.
+Analyzers:
+  fuse-native: completed - Analysis completed successfully (Native rules completed.)
+  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE006: completed - Analysis completed successfully (Evaluated 1 selected input(s).)
+  native-rule:FUSE007: completed - Analysis completed successfully (Evaluated 1 selected input(s).)
+  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)
+  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)
+No findings from the enabled rules.
+This is not a security verdict.

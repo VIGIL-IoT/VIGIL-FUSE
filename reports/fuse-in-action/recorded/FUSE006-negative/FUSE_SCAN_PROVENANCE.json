@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "generated_by": {
+    "name": "FUSE",
+    "full_name": "Firmware & Unified Security Engine",
+    "project": "VIGIL",
+    "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+    "version": "0.7.0rc2"
+  },
+  "report_schema_version": "1.19",
+  "scan": {
+    "target_label": "VIGIL-FUSE controlled corpus FUSE006-negative",
+    "profile": "esp-idf",
+    "target_kind": "directory",
+    "network_policy": "no-network",
+    "input_manifest_sha256": "f0aa29084a420b1dcef1d0cf86590e376b2f86bfb5c752e71eeafee348a014b9",
+    "configuration": {
+      "profile": "esp-idf",
+      "target_kind": "directory",
+      "network_policy": "no-network",
+      "rules_enabled": [
+        "FUSE001",
+        "FUSE002",
+        "FUSE003",
+        "FUSE004",
+        "FUSE005",
+        "FUSE006",
+        "FUSE007",
+        "FUSE-SW001",
+        "FUSE-SW002",
+        "FUSE-SW003",
+        "FUSE-SW004",
+        "FUSE-SW005",
+        "FUSE-MAT-001",
+        "FUSE-MAT-002"
+      ],
+      "analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "completed",
+          "version": "0.7.0rc2",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "skipped",
+          "version": "1.9.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE002",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "skipped",
+          "version": "1.4.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "completed",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "completed",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW002",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-MAT-001",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-MAT-002",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "firmware-candidate-inventory",
+          "status": "completed",
+          "version": null,
+          "configuration_sha256": null
+        }
+      ]
+    },
+    "configuration_sha256": "0ac264f92ee27a04777927a6e96d91c4c567e7f40fcafd908b8618209cdfe409",
+    "parse_coverage": [],
+    "project_identity": {
+      "schema_version": "1.0",
+      "primary_type": "unknown",
+      "subtype": null,
+      "confidence": "unknown",
+      "evidence_score": 0.0,
+      "domains": {
+        "software": 0.0,
+        "firmware": 0.423,
+        "embedded": 0.381,
+        "hardware": 0.0,
+        "rtl": 0.0
+      },
+      "supporting_signals": [
+        "ESP-IDF firmware configuration present",
+        "ESP-IDF marker: sdkconfig.defaults"
+      ],
+      "complete": true,
+      "limitations": [
+        "No sufficiently independent project markers were observed."
+      ],
+      "analysis_recommendations": {
+        "recommended": [],
+        "optional": [],
+        "advisory_only": true
+      },
+      "classifications": []
+    }
+  },
+  "artifacts": {
+    "findings.json": {
+      "sha256": "56371d20ff0eec6a4d6db965a414f753d786a9382004000e107a00d9784ce056"
+    },
+    "findings.sarif": {
+      "sha256": "ffe12891171c488a949da00749a85982edf574bc8e246bb2dd9b6dd603826ca9"
+    },
+    "findings.txt": {
+      "sha256": "128b27bc04400a1985c9e09d072110daea548d828470da7422d8b3ae320e6cd3"
+    }
+  }
+}

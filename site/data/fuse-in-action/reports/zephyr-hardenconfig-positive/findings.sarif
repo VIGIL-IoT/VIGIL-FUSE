@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FUSE",
+          "version": "0.7.0rc2",
+          "semanticVersion": "0.7.0rc2",
+          "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "rules": [
+            {
+              "id": "ZEPHYR-HARDENCONFIG",
+              "shortDescription": {
+                "text": "Zephyr hardening recommendation not met: CONFIG_SHELL"
+              },
+              "fullDescription": {
+                "text": "Zephyr's strict hardening profile marked CONFIG_SHELL as FAIL. Synthetic hardening control. This is a selected-build configuration signal, not proof that the setting is present in a released image."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "unknown",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "high",
+                "applicability": "candidate",
+                "validationMethod": "external-tool",
+                "validationStatus": "not-validated",
+                "category": "hardening-configuration",
+                "version": "1.0.0"
+              },
+              "helpUri": "https://docs.zephyrproject.org/latest/security/hardening-tool.html"
+            }
+          ]
+        }
+      },
+      "artifacts": [],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "./"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ZEPHYR-HARDENCONFIG",
+          "level": "note",
+          "message": {
+            "text": "Zephyr hardening recommendation not met: CONFIG_SHELL. Zephyr's strict hardening profile marked CONFIG_SHELL as FAIL. Synthetic hardening control. This is a selected-build configuration signal, not proof that the setting is present in a released image. Evidence: CONFIG_SHELL: current=y; recommended=n; profile=strict; result=FAIL"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "build/hardenconfig.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dc447b29c8df05a9f6f009a76731517a48f624806eff9de4d12df9f7f5412419:1",
+            "vigilIoTFingerprint/v1": "4215fec88613a30b193c5d19c1cec88d659355cdbb5af4ccfda00cdad1272e49"
+          },
+          "properties": {
+            "fuseId": "ZEPHYR-HARDENCONFIG:strict:CONFIG_SHELL",
+            "severity": "unknown",
+            "confidence": "high",
+            "category": "hardening-configuration",
+            "analyzer": "zephyr-hardenconfig",
+            "potentialImpact": "The selected Zephyr build does not meet this upstream hardening recommendation. Synthetic hardening control.",
+            "remediation": "Review the Zephyr recommendation and set CONFIG_SHELL to n if appropriate for this target. Rebuild and verify the configuration and artifact selected for release.",
+            "evidence": "CONFIG_SHELL: current=y; recommended=n; profile=strict; result=FAIL",
+            "references": [
+              "https://docs.zephyrproject.org/latest/security/hardening-tool.html"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        }
+      ],
+      "properties": {
+        "generatedBy": {
+          "name": "FUSE",
+          "full_name": "Firmware & Unified Security Engine",
+          "project": "VIGIL",
+          "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "version": "0.7.0rc2"
+        },
+        "target": "VIGIL-FUSE controlled corpus zephyr-hardenconfig-positive",
+        "targetLabel": "VIGIL-FUSE controlled corpus zephyr-hardenconfig-positive",
+        "profile": "zephyr",
+        "projectIdentity": {
+          "schema_version": "1.0",
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.0,
+          "domains": {
+            "software": 0.197,
+            "firmware": 0.423,
+            "embedded": 0.362,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "supporting_signals": [
+            "Native build manifest present",
+            "Zephyr firmware configuration present",
+            "Zephyr marker: prj.conf"
+          ],
+          "complete": true,
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ],
+          "analysis_recommendations": {
+            "recommended": [],
+            "optional": [],
+            "advisory_only": true
+          }
+        },
+        "networkPolicy": "no-network",
+        "softwareSecurity": {
+          "lanes": {
+            "native_python": "skipped",
+            "container_config": "skipped",
+            "native_secrets_all_domains": "skipped",
+            "github_actions": "skipped",
+            "dependency_inventory": "skipped",
+            "advisory_matching": "skipped",
+            "git_history_secrets": "skipped",
+            "trivy_secrets": "skipped",
+            "semgrep": "skipped",
+            "codeql": "skipped",
+            "iac": "skipped",
+            "container_image": "skipped"
+          },
+          "finding_count": 0,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0,
+            "unknown": 0
+          },
+          "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+          "dependency_inventory": {
+            "status": "not-requested",
+            "component_count": 0,
+            "components": [],
+            "advisory_match_count": 0,
+            "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+            "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+            "reachability": "unknown"
+          },
+          "reachability": "unknown"
+        },
+        "inputManifestSha256": "a809694d63a4d65c343cb5774ea06ed5f67c310cc3317d7d5c10c30be315d7b9",
+        "analysisPerformed": true,
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "completed",
+            "version": "0.7.0rc2",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "zephyr-hardenconfig",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          },
+          {
+            "name": "platform-build-context",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          }
+        ],
+        "sarifExport": {
+          "resultsAvailable": 1,
+          "resultsIncluded": 1,
+          "resultsOmitted": 0,
+          "maxBytes": 9437184
+        }
+      }
+    }
+  ]
+}

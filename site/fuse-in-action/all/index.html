@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111413">
+    <meta name="description" content="Search and filter recorded FUSE in Action scenarios by rule, analyzer, language, outcome, and validation state.">
+    <link rel="icon" type="image/svg+xml" href="/assets/fuse-mark.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Recorded scenarios | FUSE in Action</title>
+  </head>
+  <body class="action-page" data-page="all">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="header-inner page-wrap"><a class="brand" href="/" aria-label="FUSE home"><img src="/assets/fuse-mark.svg" alt="" width="34" height="34"><span class="brand-word">FUSE</span><span class="brand-byline">A VIGIL project</span></a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/fuse-in-action/">FUSE in Action</a><a href="/benchmarks/model/">Benchmarks</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/main/docs/usage.md">Docs</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">GitHub</a></nav><div class="header-actions"><a class="header-cta" href="/fuse-in-action/methodology/">Methodology <span aria-hidden="true">↗</span></a></div></div></header>
+    <main id="main" class="action-list-main page-wrap">
+      <p class="eyebrow"><span class="signal-mark" aria-hidden="true"></span> Recorded case index <span class="eyebrow-rule"></span> Pinned outputs</p>
+      <h1 class="action-page-title">All recorded<br><em>scenarios.</em></h1>
+      <p class="action-page-lede">Browse the selected cases in this public snapshot. The corpus contains additional cases that are not yet included in this recorded demo set.</p>
+      <section class="case-filters" aria-label="Filter recorded scenarios">
+        <label class="case-search">Search<input id="case-search" type="search" autocomplete="off" placeholder="Rule, title, category"></label>
+        <label>Language<select id="filter-language"><option value="">All languages</option></select></label>
+        <label>Category<select id="filter-category"><option value="">All categories</option></select></label>
+        <label>Analyzer<select id="filter-analyzer"><option value="">All analyzers</option></select></label>
+        <label>Rule<select id="filter-rule"><option value="">All rules</option></select></label>
+        <label>Artifact<select id="filter-artifact"><option value="">All artifacts</option></select></label>
+        <label>Outcome<select id="filter-outcome"><option value="">All outcomes</option></select></label>
+        <label>Validation<select id="filter-validation"><option value="">All states</option></select></label>
+      </section>
+      <p class="case-result-count" id="case-result-count" aria-live="polite">Loading case index…</p>
+      <div class="table-scroll action-table-scroll">
+        <table class="action-case-table">
+          <caption>Recorded controlled scenarios and their FUSE output</caption>
+          <thead><tr><th scope="col">Case</th><th scope="col">Rule</th><th scope="col">Category</th><th scope="col">Analyzer</th><th scope="col">Outcome</th><th scope="col">Coverage</th><th scope="col">Validation</th><th scope="col">FUSE</th></tr></thead>
+          <tbody id="case-table-body"><tr><td colspan="8">Loading recorded cases…</td></tr></tbody>
+        </table>
+      </div>
+      <noscript><p class="no-script-note">Filtering needs JavaScript. The <a href="/data/fuse-in-action/index.json">versioned case index</a> remains available for download.</p></noscript>
+    </main>
+    <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="/"><img src="/assets/fuse-mark.svg" alt="" width="30" height="30"><span class="brand-word">FUSE</span></a><p>Firmware &amp; Unified Security Engine <span>·</span> A <a href="https://github.com/VIGIL-IoT">VIGIL</a> project</p><nav aria-label="Project links"><a href="/fuse-in-action/">FUSE in Action</a><a href="/fuse-in-action/methodology/">Methodology</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">Repository</a></nav></div><div class="page-wrap footer-note"><span>Controlled demonstrations. Explicit evidence boundaries.</span><a href="#main">Back to top ↑</a></div></footer>
+  </body>
+</html>

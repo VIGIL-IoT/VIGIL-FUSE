@@ -1,0 +1,1497 @@
+{
+  "schema_version": "fuse_in_action_case_v1",
+  "case_id": "hardware-safe-control",
+  "title": "Hardware control with partial evidence",
+  "category": "Hardware & KiCad",
+  "language": "Artifact metadata",
+  "artifact_type": "Hardware design",
+  "featured": false,
+  "case_type": "partial",
+  "expected_rule_id": null,
+  "expected_signal": "partial",
+  "outcome": "PARTIAL_ANALYSIS",
+  "outcome_label": "Partial analysis",
+  "related_case_id": "hardware-exposure",
+  "condition": "Safe debug control: the netlist has no debug connector candidate. The BOM still identifies external memory, so the expected memory candidate remains.",
+  "rule_ids": [
+    "FUSE-HW-001",
+    "FUSE-HW-ADV-001",
+    "FUSE-HW-BUS-001",
+    "FUSE-HW-MEM-001"
+  ],
+  "rule_versions": [
+    "1.0.0"
+  ],
+  "analyzers": [
+    "firmware-candidate-inventory",
+    "hardware-bom-advisory-static",
+    "kicad-netlist-static"
+  ],
+  "finding_count": 1,
+  "finding_summary": "External nonvolatile memory identified; protection is unknown",
+  "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/hardware-safe",
+  "repository_view": {
+    "fixture_path": "fixtures/capabilities/hardware-safe",
+    "tree": [
+      {
+        "path": "hardware/board.net",
+        "sha256": "757c1d867a0add50ed16c7610a9936370ab60ef41343036b48936cb421b772a9",
+        "highlighted": false,
+        "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/hardware-safe/hardware/board.net"
+      },
+      {
+        "path": "hardware/bom.csv",
+        "sha256": "6ac5e6a356deb9d506d5c854e2f077db80f5a8413be19deaf9961a0983a7c135",
+        "highlighted": false,
+        "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/hardware-safe/hardware/bom.csv"
+      }
+    ]
+  },
+  "source_files": [],
+  "fuse_scan": {
+    "target_label": "VIGIL-FUSE controlled corpus hardware-safe-control",
+    "profile": "generic",
+    "summary": {
+      "files_discovered": 0,
+      "files_selected": 0,
+      "files_filtered": 0,
+      "files_scanned": 0,
+      "source_bytes_read": 0,
+      "files_skipped": 0,
+      "analysis_performed": true,
+      "finding_count": 1,
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 1
+      }
+    },
+    "coverage_status": "detected",
+    "support": {
+      "capability_id": "source.generic",
+      "label": "basic",
+      "status": "detected",
+      "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+      "limitations": [
+        "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+        "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+        "No build resolution",
+        "No runtime or device validation"
+      ]
+    },
+    "analyzer_statuses": [
+      {
+        "name": "fuse-native",
+        "status": "skipped",
+        "version": "0.7.0rc2",
+        "detail": "No selected text files or no enabled rules.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE001",
+        "status": "skipped",
+        "version": "1.9.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE002",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE003",
+        "status": "skipped",
+        "version": "1.4.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE004",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE005",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE006",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE007",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW003",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW004",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW005",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input was passed to this rule.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "firmware-candidate-inventory",
+        "status": "completed",
+        "version": null,
+        "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "kicad-netlist-static",
+        "status": "completed",
+        "version": null,
+        "detail": "Inspected 1 KiCad net(s) and recorded 0 debug-net candidate(s).",
+        "findings": 0,
+        "configuration_sha256": null,
+        "parse_coverage": {
+          "parser": "expat-kicad-xml",
+          "selected_files": 1,
+          "fully_parsed_files": 1,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0,
+          "diagnostics": [],
+          "diagnostics_omitted": 0
+        }
+      },
+      {
+        "name": "hardware-bom-advisory-static",
+        "status": "completed",
+        "version": null,
+        "detail": "Reviewed 2 BOM component(s) against the packaged hardware advisory catalog; matches remain conditional on product and configuration evidence.",
+        "findings": 1,
+        "configuration_sha256": null
+      }
+    ],
+    "findings_by_rule": {
+      "FUSE-HW-MEM-001": 1
+    },
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+      "fingerprint": "6bc7fc19f81d185af0d2104c9d5bafe4b8941a05be06c325797f9dac1b3e6808",
+      "rule_id": "FUSE-HW-MEM-001",
+      "rule_version": "1.0.0",
+      "analyzer": "external-memory-static",
+      "title": "External nonvolatile memory identified; protection is unknown",
+      "severity": "unknown",
+      "confidence": "medium",
+      "category": "hardware-bus-exposure",
+      "location": {
+        "file": "hardware/bom.csv",
+        "start_line": null,
+        "end_line": null
+      },
+      "evidence": "BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown.",
+      "explanation": "The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access.",
+      "potential_impact": "If firmware or sensitive data are stored there without effective protection and the bus is accessible, confidentiality or integrity may be affected.",
+      "remediation": "Review the exact memory part, firmware encryption and write-protection configuration, and the selected board netlist before making a security conclusion.",
+      "references": [],
+      "applicability": "candidate",
+      "validation_method": "static",
+      "validation_status": "not-validated",
+      "severity_basis": "rule",
+      "severity_score": null,
+      "severity_vector": null,
+      "severity_version": null,
+      "component": null,
+      "vex_review": null
+    }
+  ],
+  "evidence": {
+    "observed": [
+      {
+        "finding_id": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+        "rule_id": "FUSE-HW-MEM-001",
+        "file": "hardware/bom.csv",
+        "start_line": null,
+        "text": "BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown."
+      }
+    ],
+    "interpretation": [
+      {
+        "finding_id": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+        "explanation": "The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access.",
+        "potential_impact": "If firmware or sensitive data are stored there without effective protection and the bus is accessible, confidentiality or integrity may be affected.",
+        "remediation": "Review the exact memory part, firmware encryption and write-protection configuration, and the selected board netlist before making a security conclusion."
+      }
+    ]
+  },
+  "context": {
+    "applicability": [
+      {
+        "finding_id": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+        "applicability": "candidate",
+        "validation_method": "static",
+        "validation_status": "not-validated"
+      }
+    ],
+    "report_context": {
+      "project_identity": {
+        "schema_version": "1.0",
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "evidence_score": 0,
+        "domains": {
+          "software": 0,
+          "firmware": 0,
+          "embedded": 0,
+          "hardware": 0,
+          "rtl": 0
+        },
+        "supporting_signals": [],
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "analysis_recommendations": {
+          "recommended": [],
+          "optional": [],
+          "advisory_only": true
+        },
+        "classifications": []
+      },
+      "project_inventory": {
+        "source": "bounded-project-identity-paths",
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "files_observed": 2,
+        "languages": {},
+        "dependency_manifests": {}
+      },
+      "software_security": {
+        "lanes": {
+          "native_python": "skipped",
+          "container_config": "skipped",
+          "native_secrets_all_domains": "skipped",
+          "github_actions": "skipped",
+          "dependency_inventory": "skipped",
+          "advisory_matching": "skipped",
+          "git_history_secrets": "skipped",
+          "trivy_secrets": "skipped",
+          "semgrep": "skipped",
+          "codeql": "skipped",
+          "iac": "skipped",
+          "container_image": "skipped"
+        },
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        },
+        "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+        "dependency_inventory": {
+          "status": "not-requested",
+          "component_count": 0,
+          "components": [],
+          "advisory_match_count": 0,
+          "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+          "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+          "reachability": "unknown"
+        },
+        "reachability": "unknown"
+      },
+      "github_actions": {
+        "status": "not-detected",
+        "workflow_count": 0,
+        "files": [],
+        "non_sha_action_reference_count": 0,
+        "floating_branch_reference_count": 0,
+        "finding_count": 0,
+        "limitations": []
+      },
+      "build_context": {
+        "platformio": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "default_environments": [],
+          "selected_environments": [],
+          "selection_source": "not-requested",
+          "environments": [],
+          "configurations": [],
+          "limitations": []
+        },
+        "compilation_database": {
+          "status": "not-detected",
+          "path": null,
+          "context_id": null,
+          "selection_source": "not-requested",
+          "path_case_sensitive": null,
+          "sha256": null,
+          "byte_size": 0,
+          "entry_count": 0,
+          "unique_translation_units": 0,
+          "in_target_source_count": 0,
+          "external_source_count": 0,
+          "compiler_families": {},
+          "malformed_entries": 0,
+          "sources": [],
+          "omitted_source_count": 0,
+          "source_membership_complete": false,
+          "limitations": []
+        }
+      },
+      "hardware_inventory": {
+        "scope": "directory",
+        "complete": true,
+        "present": true,
+        "file_count": 2,
+        "category_counts": {
+          "bill-of-materials": 1,
+          "netlist": 1
+        },
+        "artifacts": [
+          {
+            "path": "hardware/board.net",
+            "category": "netlist",
+            "format": "Electronic netlist"
+          },
+          {
+            "path": "hardware/bom.csv",
+            "category": "bill-of-materials",
+            "format": "BOM CSV"
+          }
+        ],
+        "rtl_analysis": {
+          "status": "not-detected",
+          "backend": "FUSE structural parser",
+          "version": "builtin-1",
+          "file_count": 0,
+          "module_count": 0,
+          "package_count": 0,
+          "testbench_count": 0,
+          "top_module_candidates": [],
+          "declared_top_modules": [],
+          "files": [],
+          "related_files": [],
+          "evidence": [],
+          "omitted_files": 0,
+          "omitted_units": 0,
+          "omitted_evidence": 0,
+          "limitations": []
+        }
+      },
+      "hardware_netlist": {
+        "status": "parsed",
+        "path": "hardware/board.net",
+        "sha256": "757c1d867a0add50ed16c7610a9936370ab60ef41343036b48936cb421b772a9",
+        "byte_size": 276,
+        "component_count": 2,
+        "net_count": 1,
+        "debug_net_candidates": [],
+        "limitations": [
+          "Netlist connectivity is design evidence only; verify PCB routing, physical access, and device configuration before drawing an exposure conclusion."
+        ]
+      },
+      "hardware_bom": {
+        "status": "imported",
+        "source_path": "hardware/bom.csv",
+        "sha256": "6ac5e6a356deb9d506d5c854e2f077db80f5a8413be19deaf9961a0983a7c135",
+        "byte_size": 140,
+        "format": "csv",
+        "component_count": 2,
+        "quantity_total": 2,
+        "components": [
+          {
+            "reference": "U1",
+            "name": "Synthetic MCU",
+            "quantity": 1,
+            "footprint": null,
+            "manufacturer": "Synthetic",
+            "part_number": "SYNTH-MCU-001",
+            "description": "Synthetic MCU",
+            "revision": "unknown"
+          },
+          {
+            "reference": "U2",
+            "name": "SPI flash",
+            "quantity": 1,
+            "footprint": null,
+            "manufacturer": "Synthetic",
+            "part_number": "SYNTH-FLASH-001",
+            "description": "SPI flash",
+            "revision": "unknown"
+          }
+        ],
+        "limitations": []
+      },
+      "product_context": {
+        "product_purl": null,
+        "vex_import": {
+          "status": "not-requested",
+          "source_path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "product_purl": null,
+          "record_count": 0,
+          "matched_findings": 0,
+          "unmatched_records": 0,
+          "limitations": []
+        }
+      },
+      "provenance": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "predicate_type": null,
+        "builder_id": null,
+        "build_type": null,
+        "subject_name": null,
+        "subject_sha256": null,
+        "signature_verified": false,
+        "limitations": []
+      },
+      "project_context": {
+        "framework": null,
+        "status": "not-detected",
+        "project_detected": false,
+        "build_dir": null,
+        "target": null,
+        "board": null,
+        "framework_version": null,
+        "adapter_capability_id": null,
+        "adapter_support_label": "planned",
+        "evidence": [],
+        "configuration_files": [],
+        "settings": [],
+        "configuration_origin": {
+          "status": "not-inspected",
+          "selected_sdkconfig": null,
+          "selected_sdkconfig_source": "none",
+          "defaults_source": "not-applicable",
+          "defaults_order_resolved": false,
+          "default_files": [],
+          "limitations": []
+        },
+        "component_lock": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "lock_version": null,
+          "target": null,
+          "selected_target_match": null,
+          "manifest_hash": null,
+          "manifest_freshness": "unverified",
+          "direct_dependencies": [],
+          "components": [],
+          "limitations": []
+        },
+        "limitations": []
+      }
+    }
+  },
+  "validation": {
+    "state": "NOT VALIDATED",
+    "findings": [
+      {
+        "finding_id": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+        "method": "static",
+        "status": "not-validated"
+      }
+    ],
+    "analyzer_coverage": "detected"
+  },
+  "limitations": [
+    "Safe debug control: the netlist has no debug connector candidate. The BOM still identifies external memory, so the expected memory candidate remains.",
+    "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+    "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+    "No build resolution",
+    "No runtime or device validation",
+    "This finding has no stronger validation result in the recorded run."
+  ],
+  "report_preview": {
+    "canonical_json": {
+      "schema_version": "1.19",
+      "tool": {
+        "name": "FUSE",
+        "version": "0.7.0rc2"
+      },
+      "generated_by": {
+        "name": "FUSE",
+        "full_name": "Firmware & Unified Security Engine",
+        "project": "VIGIL",
+        "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+        "version": "0.7.0rc2"
+      },
+      "producer_federation": {
+        "schema_version": "0.1",
+        "profile": "unselected",
+        "plan_only": true,
+        "routes": [],
+        "runs": []
+      },
+      "target": "VIGIL-FUSE controlled corpus hardware-safe-control",
+      "scan": {
+        "target_kind": "directory",
+        "profile": "generic",
+        "network_policy": "no-network",
+        "target_label": "VIGIL-FUSE controlled corpus hardware-safe-control",
+        "started_at": "2026-12-14T14:09:20Z",
+        "completed_at": "2026-12-14T14:09:20Z",
+        "input_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rule_packs": []
+      },
+      "summary": {
+        "files_discovered": 0,
+        "files_selected": 0,
+        "files_filtered": 0,
+        "files_scanned": 0,
+        "source_bytes_read": 0,
+        "files_skipped": 0,
+        "analysis_performed": true,
+        "finding_count": 1,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 1
+        }
+      },
+      "coverage": {
+        "files_skipped_by_reason": {},
+        "encoding_fallback": {
+          "encoding": "iso-8859-1",
+          "count": 0,
+          "files": [],
+          "omitted_count": 0
+        },
+        "discovery_complete": true,
+        "limits_reached": [],
+        "input_inventory": {
+          "scope": "Regular non-symbolic files encountered under traversed target paths that are not selected by the active source profile. Configured and generated directories and explicit excludes are omitted; include patterns affect selected source files only. Separate inventory stages may still classify a file type.",
+          "complete": true,
+          "unsupported_file_count": 2,
+          "unsupported_file_types": {
+            ".csv": 1,
+            ".net": 1
+          }
+        },
+        "support": {
+          "capability_id": "source.generic",
+          "label": "basic",
+          "status": "detected",
+          "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+          "limitations": [
+            "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+            "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+            "No build resolution",
+            "No runtime or device validation"
+          ]
+        },
+        "rules_available": [
+          "FUSE001",
+          "FUSE002",
+          "FUSE003",
+          "FUSE004",
+          "FUSE005",
+          "FUSE006",
+          "FUSE007",
+          "FUSE-SW001",
+          "FUSE-SW002",
+          "FUSE-SW003",
+          "FUSE-SW004",
+          "FUSE-SW005",
+          "FUSE-MAT-001",
+          "FUSE-MAT-002"
+        ],
+        "rules_enabled": [
+          "FUSE001",
+          "FUSE002",
+          "FUSE003",
+          "FUSE004",
+          "FUSE005",
+          "FUSE006",
+          "FUSE007",
+          "FUSE-SW001",
+          "FUSE-SW002",
+          "FUSE-SW003",
+          "FUSE-SW004",
+          "FUSE-SW005",
+          "FUSE-MAT-001",
+          "FUSE-MAT-002"
+        ],
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "skipped",
+            "version": "0.7.0rc2",
+            "detail": "No selected text files or no enabled rules.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input was passed to this rule.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "kicad-netlist-static",
+            "status": "completed",
+            "version": null,
+            "detail": "Inspected 1 KiCad net(s) and recorded 0 debug-net candidate(s).",
+            "findings": 0,
+            "configuration_sha256": null,
+            "parse_coverage": {
+              "parser": "expat-kicad-xml",
+              "selected_files": 1,
+              "fully_parsed_files": 1,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics": [],
+              "diagnostics_omitted": 0
+            }
+          },
+          {
+            "name": "hardware-bom-advisory-static",
+            "status": "completed",
+            "version": null,
+            "detail": "Reviewed 2 BOM component(s) against the packaged hardware advisory catalog; matches remain conditional on product and configuration evidence.",
+            "findings": 1,
+            "configuration_sha256": null
+          }
+        ]
+      },
+      "project_identity": {
+        "schema_version": "1.0",
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "evidence_score": 0,
+        "domains": {
+          "software": 0,
+          "firmware": 0,
+          "embedded": 0,
+          "hardware": 0,
+          "rtl": 0
+        },
+        "supporting_signals": [],
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "analysis_recommendations": {
+          "recommended": [],
+          "optional": [],
+          "advisory_only": true
+        },
+        "classifications": []
+      },
+      "project_inventory": {
+        "source": "bounded-project-identity-paths",
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "files_observed": 2,
+        "languages": {},
+        "dependency_manifests": {}
+      },
+      "software_security": {
+        "lanes": {
+          "native_python": "skipped",
+          "container_config": "skipped",
+          "native_secrets_all_domains": "skipped",
+          "github_actions": "skipped",
+          "dependency_inventory": "skipped",
+          "advisory_matching": "skipped",
+          "git_history_secrets": "skipped",
+          "trivy_secrets": "skipped",
+          "semgrep": "skipped",
+          "codeql": "skipped",
+          "iac": "skipped",
+          "container_image": "skipped"
+        },
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        },
+        "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+        "dependency_inventory": {
+          "status": "not-requested",
+          "component_count": 0,
+          "components": [],
+          "advisory_match_count": 0,
+          "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+          "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+          "reachability": "unknown"
+        },
+        "reachability": "unknown"
+      },
+      "facts": [],
+      "hardware_inventory": {
+        "scope": "directory",
+        "complete": true,
+        "present": true,
+        "file_count": 2,
+        "category_counts": {
+          "bill-of-materials": 1,
+          "netlist": 1
+        },
+        "artifacts": [
+          {
+            "path": "hardware/board.net",
+            "category": "netlist",
+            "format": "Electronic netlist"
+          },
+          {
+            "path": "hardware/bom.csv",
+            "category": "bill-of-materials",
+            "format": "BOM CSV"
+          }
+        ],
+        "rtl_analysis": {
+          "status": "not-detected",
+          "backend": "FUSE structural parser",
+          "version": "builtin-1",
+          "file_count": 0,
+          "module_count": 0,
+          "package_count": 0,
+          "testbench_count": 0,
+          "top_module_candidates": [],
+          "declared_top_modules": [],
+          "files": [],
+          "related_files": [],
+          "evidence": [],
+          "omitted_files": 0,
+          "omitted_units": 0,
+          "omitted_evidence": 0,
+          "limitations": []
+        }
+      },
+      "firmware_candidates": {
+        "status": "complete",
+        "scope": "bounded filename and size inventory across source and common output directories",
+        "candidate_count": 0,
+        "extension_counts": {},
+        "candidates": [],
+        "omitted_count": 0,
+        "limitations": []
+      },
+      "github_actions": {
+        "status": "not-detected",
+        "workflow_count": 0,
+        "files": [],
+        "non_sha_action_reference_count": 0,
+        "floating_branch_reference_count": 0,
+        "finding_count": 0,
+        "limitations": []
+      },
+      "hardware_netlist": {
+        "status": "parsed",
+        "path": "hardware/board.net",
+        "sha256": "757c1d867a0add50ed16c7610a9936370ab60ef41343036b48936cb421b772a9",
+        "byte_size": 276,
+        "component_count": 2,
+        "net_count": 1,
+        "debug_net_candidates": [],
+        "limitations": [
+          "Netlist connectivity is design evidence only; verify PCB routing, physical access, and device configuration before drawing an exposure conclusion."
+        ]
+      },
+      "build_context": {
+        "platformio": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "default_environments": [],
+          "selected_environments": [],
+          "selection_source": "not-requested",
+          "environments": [],
+          "configurations": [],
+          "limitations": []
+        },
+        "compilation_database": {
+          "status": "not-detected",
+          "path": null,
+          "context_id": null,
+          "selection_source": "not-requested",
+          "path_case_sensitive": null,
+          "sha256": null,
+          "byte_size": 0,
+          "entry_count": 0,
+          "unique_translation_units": 0,
+          "in_target_source_count": 0,
+          "external_source_count": 0,
+          "compiler_families": {},
+          "malformed_entries": 0,
+          "sources": [],
+          "omitted_source_count": 0,
+          "source_membership_complete": false,
+          "limitations": []
+        }
+      },
+      "hardware_bom": {
+        "status": "imported",
+        "source_path": "hardware/bom.csv",
+        "sha256": "6ac5e6a356deb9d506d5c854e2f077db80f5a8413be19deaf9961a0983a7c135",
+        "byte_size": 140,
+        "format": "csv",
+        "component_count": 2,
+        "quantity_total": 2,
+        "components": [
+          {
+            "reference": "U1",
+            "name": "Synthetic MCU",
+            "quantity": 1,
+            "footprint": null,
+            "manufacturer": "Synthetic",
+            "part_number": "SYNTH-MCU-001",
+            "description": "Synthetic MCU",
+            "revision": "unknown"
+          },
+          {
+            "reference": "U2",
+            "name": "SPI flash",
+            "quantity": 1,
+            "footprint": null,
+            "manufacturer": "Synthetic",
+            "part_number": "SYNTH-FLASH-001",
+            "description": "SPI flash",
+            "revision": "unknown"
+          }
+        ],
+        "limitations": []
+      },
+      "product_context": {
+        "product_purl": null,
+        "vex_import": {
+          "status": "not-requested",
+          "source_path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "product_purl": null,
+          "record_count": 0,
+          "matched_findings": 0,
+          "unmatched_records": 0,
+          "limitations": []
+        }
+      },
+      "provenance": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "predicate_type": null,
+        "builder_id": null,
+        "build_type": null,
+        "subject_name": null,
+        "subject_sha256": null,
+        "signature_verified": false,
+        "limitations": []
+      },
+      "project_context": {
+        "framework": null,
+        "status": "not-detected",
+        "project_detected": false,
+        "build_dir": null,
+        "target": null,
+        "board": null,
+        "framework_version": null,
+        "adapter_capability_id": null,
+        "adapter_support_label": "planned",
+        "evidence": [],
+        "configuration_files": [],
+        "settings": [],
+        "configuration_origin": {
+          "status": "not-inspected",
+          "selected_sdkconfig": null,
+          "selected_sdkconfig_source": "none",
+          "defaults_source": "not-applicable",
+          "defaults_order_resolved": false,
+          "default_files": [],
+          "limitations": []
+        },
+        "component_lock": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "lock_version": null,
+          "target": null,
+          "selected_target_match": null,
+          "manifest_hash": null,
+          "manifest_freshness": "unverified",
+          "direct_dependencies": [],
+          "components": [],
+          "limitations": []
+        },
+        "limitations": []
+      },
+      "findings": [
+        {
+          "id": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+          "fingerprint": "6bc7fc19f81d185af0d2104c9d5bafe4b8941a05be06c325797f9dac1b3e6808",
+          "rule_id": "FUSE-HW-MEM-001",
+          "rule_version": "1.0.0",
+          "analyzer": "external-memory-static",
+          "title": "External nonvolatile memory identified; protection is unknown",
+          "severity": "unknown",
+          "confidence": "medium",
+          "category": "hardware-bus-exposure",
+          "location": {
+            "file": "hardware/bom.csv",
+            "start_line": null,
+            "end_line": null
+          },
+          "evidence": "BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown.",
+          "explanation": "The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access.",
+          "potential_impact": "If firmware or sensitive data are stored there without effective protection and the bus is accessible, confidentiality or integrity may be affected.",
+          "remediation": "Review the exact memory part, firmware encryption and write-protection configuration, and the selected board netlist before making a security conclusion.",
+          "references": [],
+          "applicability": "candidate",
+          "validation_method": "static",
+          "validation_status": "not-validated",
+          "severity_basis": "rule",
+          "severity_score": null,
+          "severity_vector": null,
+          "severity_version": null,
+          "component": null,
+          "vex_review": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "hardware-bom.cdx.json",
+          "media_type": "application/vnd.cyclonedx+json",
+          "sha256": "8c80330ed2ecec5f43382f428e6a76ddd1bbaebccc2baf42cfaf4acc92ef56a7"
+        }
+      ]
+    },
+    "sarif": {
+      "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+      "version": "2.1.0",
+      "runs": [
+        {
+          "tool": {
+            "driver": {
+              "name": "FUSE",
+              "version": "0.7.0rc2",
+              "semanticVersion": "0.7.0rc2",
+              "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+              "rules": [
+                {
+                  "id": "FUSE-HW-MEM-001",
+                  "shortDescription": {
+                    "text": "External nonvolatile memory identified; protection is unknown"
+                  },
+                  "fullDescription": {
+                    "text": "The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access."
+                  },
+                  "defaultConfiguration": {
+                    "level": "note"
+                  },
+                  "properties": {
+                    "severity": "unknown",
+                    "severityBasis": "rule",
+                    "severityScore": null,
+                    "severityVector": null,
+                    "severityVersion": null,
+                    "confidence": "medium",
+                    "applicability": "candidate",
+                    "validationMethod": "static",
+                    "validationStatus": "not-validated",
+                    "category": "hardware-bus-exposure",
+                    "version": "1.0.0"
+                  }
+                }
+              ]
+            }
+          },
+          "artifacts": [
+            {
+              "location": {
+                "uri": "hardware-bom.cdx.json"
+              },
+              "mimeType": "application/vnd.cyclonedx+json",
+              "hashes": {
+                "sha-256": "8c80330ed2ecec5f43382f428e6a76ddd1bbaebccc2baf42cfaf4acc92ef56a7"
+              }
+            }
+          ],
+          "originalUriBaseIds": {
+            "%SRCROOT%": {
+              "uri": "./"
+            }
+          },
+          "results": [
+            {
+              "ruleId": "FUSE-HW-MEM-001",
+              "level": "note",
+              "message": {
+                "text": "External nonvolatile memory identified; protection is unknown. The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access. Evidence: BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown."
+              },
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "hardware/bom.csv",
+                      "uriBaseId": "%SRCROOT%"
+                    }
+                  }
+                }
+              ],
+              "partialFingerprints": {
+                "primaryLocationLineHash": "fc87a6c714b7ebb0901a4238d8267947215c4d491713f0a06e5517ac4ca6ebd1:1",
+                "vigilIoTFingerprint/v1": "6bc7fc19f81d185af0d2104c9d5bafe4b8941a05be06c325797f9dac1b3e6808"
+              },
+              "properties": {
+                "fuseId": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+                "severity": "unknown",
+                "confidence": "medium",
+                "category": "hardware-bus-exposure",
+                "analyzer": "external-memory-static",
+                "potentialImpact": "If firmware or sensitive data are stored there without effective protection and the bus is accessible, confidentiality or integrity may be affected.",
+                "remediation": "Review the exact memory part, firmware encryption and write-protection configuration, and the selected board netlist before making a security conclusion.",
+                "evidence": "BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown.",
+                "references": [],
+                "component": null,
+                "vexReview": null
+              }
+            }
+          ],
+          "properties": {
+            "generatedBy": {
+              "name": "FUSE",
+              "full_name": "Firmware & Unified Security Engine",
+              "project": "VIGIL",
+              "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+              "version": "0.7.0rc2"
+            },
+            "target": "VIGIL-FUSE controlled corpus hardware-safe-control",
+            "targetLabel": "VIGIL-FUSE controlled corpus hardware-safe-control",
+            "profile": "generic",
+            "projectIdentity": {
+              "schema_version": "1.0",
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0,
+              "domains": {
+                "software": 0,
+                "firmware": 0,
+                "embedded": 0,
+                "hardware": 0,
+                "rtl": 0
+              },
+              "supporting_signals": [],
+              "complete": true,
+              "limitations": [
+                "No sufficiently independent project markers were observed."
+              ],
+              "analysis_recommendations": {
+                "recommended": [],
+                "optional": [],
+                "advisory_only": true
+              }
+            },
+            "networkPolicy": "no-network",
+            "softwareSecurity": {
+              "lanes": {
+                "native_python": "skipped",
+                "container_config": "skipped",
+                "native_secrets_all_domains": "skipped",
+                "github_actions": "skipped",
+                "dependency_inventory": "skipped",
+                "advisory_matching": "skipped",
+                "git_history_secrets": "skipped",
+                "trivy_secrets": "skipped",
+                "semgrep": "skipped",
+                "codeql": "skipped",
+                "iac": "skipped",
+                "container_image": "skipped"
+              },
+              "finding_count": 0,
+              "severity_counts": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0,
+                "info": 0,
+                "unknown": 0
+              },
+              "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+              "dependency_inventory": {
+                "status": "not-requested",
+                "component_count": 0,
+                "components": [],
+                "advisory_match_count": 0,
+                "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+                "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+                "reachability": "unknown"
+              },
+              "reachability": "unknown"
+            },
+            "inputManifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "analysisPerformed": true,
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "skipped",
+                "version": "0.7.0rc2",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "skipped",
+                "version": "1.9.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "skipped",
+                "version": "1.4.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-MAT-001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-MAT-002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "configurationSha256": null
+              },
+              {
+                "name": "kicad-netlist-static",
+                "status": "completed",
+                "version": null,
+                "configurationSha256": null,
+                "parseCoverage": {
+                  "parser": "expat-kicad-xml",
+                  "selected_files": 1,
+                  "fully_parsed_files": 1,
+                  "partially_parsed_files": 0,
+                  "unparseable_files": 0,
+                  "unsupported_files": 0,
+                  "failed_files": 0,
+                  "not_processed_files": 0,
+                  "diagnostics": [],
+                  "diagnostics_omitted": 0
+                }
+              },
+              {
+                "name": "hardware-bom-advisory-static",
+                "status": "completed",
+                "version": null,
+                "configurationSha256": null
+              }
+            ],
+            "sarifExport": {
+              "resultsAvailable": 1,
+              "resultsIncluded": 1,
+              "resultsOmitted": 0,
+              "maxBytes": 9437184
+            }
+          }
+        }
+      ]
+    },
+    "text": "FUSE - Firmware & Unified Security Engine\nA VIGIL Project\nhttps://github.com/VIGIL-IoT/VIGIL-FUSE\n\nFUSE scan: VIGIL-FUSE controlled corpus hardware-safe-control\nTarget kind: directory\nProfile: generic\nProject identity: unknown / unknown confidence / evidence score 0.000\nProject identity domain scores: software=0.000, firmware=0.000, embedded=0.000, hardware=0.000, rtl=0.000\nSupport: basic / detected\nNetwork policy: no-network\nScanned manifest SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\nFiles discovered/selected: 0/0\nFiles filtered by path policy: 0\nFiles scanned: 0\nSource bytes read: 0\nFiles skipped: 0\nFiles decoded with ISO-8859-1 fallback: 0\nDiscovery complete: yes\nFindings: 1\nHardware artifacts: 2\nProject identity limitation: No sufficiently independent project markers were observed.\nHardware BOM: imported; 2 line item(s), 2 listed part(s)\nFiles not selected by the source profile: 2\nOther FUSE inventory lanes may still recognize these file types.\n  .csv: 1\n  .net: 1\nHardware inventory:\n  bill-of-materials: 1\n  netlist: 1\n  hardware/board.net [Electronic netlist]\n  hardware/bom.csv [BOM CSV]\nFirmware-like file candidates: 0 / complete (extension and size only, contents not inspected)\nKiCad netlist: parsed; 0 debug-net candidate(s)\n  Netlist limit: Netlist connectivity is design evidence only; verify PCB routing, physical access, and device configuration before drawing an exposure conclusion.\n\nEvidence producer federation:\n  Profile: unselected\n  Federation state: plan only; no producer execution was requested.\nAnalyzers:\n  fuse-native: skipped - Not selected by active profile or configuration (No selected text files or no enabled rules.)\n  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE003: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE006: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE007: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)\n  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)\n  kicad-netlist-static: completed - Analysis completed successfully (Inspected 1 KiCad net(s) and recorded 0 debug-net candidate(s).)\n    expat-kicad-xml: full=1, partial=0, unparseable=0, unsupported=0, failed=0, not_processed=0\n  hardware-bom-advisory-static: completed - Analysis completed successfully (Reviewed 2 BOM component(s) against the packaged hardware advisory catalog; matches remain conditional on product and configuration evidence.)\nArtifacts:\n  hardware-bom.cdx.json [application/vnd.cyclonedx+json]\nNo native source/configuration files were analyzed. Review analyzer coverage and artifacts for other analysis stages.\n",
+    "sha256": "fb4d8a38e6bcaa92f69997c2a1d1af17a3cf1725b747f2e2a8f46e075aade34d",
+    "sarif_sha256": "4f209ed235e98af72b402d9058ebff6d636cb596d82657eb6a700d0e1791c49a",
+    "downloads": {
+      "json": "/data/fuse-in-action/reports/hardware-safe-control/findings.json",
+      "sarif": "/data/fuse-in-action/reports/hardware-safe-control/findings.sarif",
+      "text": "/data/fuse-in-action/reports/hardware-safe-control/findings.txt"
+    }
+  },
+  "provenance": {
+    "fuse_version": "0.7.0rc2",
+    "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "fuse_source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "corpus_branch": "validation/vulnerable-corpus",
+    "corpus_version": "1.0.0",
+    "corpus_sha": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
+    "corpus_manifest_sha256": "e450c24c8f89142def88825e45d7e3ed285e12fd7fc8fee47727cbd915a6133b",
+    "case_id": "hardware-safe-control",
+    "rule_version": "1.0.0",
+    "result_sha256": "fb4d8a38e6bcaa92f69997c2a1d1af17a3cf1725b747f2e2a8f46e075aade34d",
+    "sarif_sha256": "4f209ed235e98af72b402d9058ebff6d636cb596d82657eb6a700d0e1791c49a",
+    "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/hardware-safe"
+  }
+}

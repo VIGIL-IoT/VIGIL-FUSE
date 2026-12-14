@@ -1,0 +1,62 @@
+FUSE - Firmware & Unified Security Engine
+A VIGIL Project
+https://github.com/VIGIL-IoT/VIGIL-FUSE
+
+FUSE scan: VIGIL-FUSE controlled corpus hardware-safe-control
+Target kind: directory
+Profile: generic
+Project identity: unknown / unknown confidence / evidence score 0.000
+Project identity domain scores: software=0.000, firmware=0.000, embedded=0.000, hardware=0.000, rtl=0.000
+Support: basic / detected
+Network policy: no-network
+Scanned manifest SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Files discovered/selected: 0/0
+Files filtered by path policy: 0
+Files scanned: 0
+Source bytes read: 0
+Files skipped: 0
+Files decoded with ISO-8859-1 fallback: 0
+Discovery complete: yes
+Findings: 1
+Hardware artifacts: 2
+Project identity limitation: No sufficiently independent project markers were observed.
+Hardware BOM: imported; 2 line item(s), 2 listed part(s)
+Files not selected by the source profile: 2
+Other FUSE inventory lanes may still recognize these file types.
+  .csv: 1
+  .net: 1
+Hardware inventory:
+  bill-of-materials: 1
+  netlist: 1
+  hardware/board.net [Electronic netlist]
+  hardware/bom.csv [BOM CSV]
+Firmware-like file candidates: 0 / complete (extension and size only, contents not inspected)
+KiCad netlist: parsed; 0 debug-net candidate(s)
+  Netlist limit: Netlist connectivity is design evidence only; verify PCB routing, physical access, and device configuration before drawing an exposure conclusion.
+
+Evidence producer federation:
+  Profile: unselected
+  Federation state: plan only; no producer execution was requested.
+Analyzers:
+  fuse-native: skipped - Not selected by active profile or configuration (No selected text files or no enabled rules.)
+  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE003: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE006: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE007: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input was passed to this rule.)
+  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)
+  kicad-netlist-static: completed - Analysis completed successfully (Inspected 1 KiCad net(s) and recorded 0 debug-net candidate(s).)
+    expat-kicad-xml: full=1, partial=0, unparseable=0, unsupported=0, failed=0, not_processed=0
+  hardware-bom-advisory-static: completed - Analysis completed successfully (Reviewed 2 BOM component(s) against the packaged hardware advisory catalog; matches remain conditional on product and configuration evidence.)
+Artifacts:
+  hardware-bom.cdx.json [application/vnd.cyclonedx+json]
+No native source/configuration files were analyzed. Review analyzer coverage and artifacts for other analysis stages.

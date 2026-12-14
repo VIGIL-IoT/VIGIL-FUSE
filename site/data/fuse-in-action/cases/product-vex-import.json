@@ -1,0 +1,1426 @@
+{
+  "schema_version": "fuse_in_action_case_v1",
+  "case_id": "product-vex-import",
+  "title": "Reviewed product context import",
+  "category": "Dependencies & product context",
+  "language": "Text / JSON",
+  "artifact_type": "Dependency context",
+  "featured": true,
+  "case_type": "optional",
+  "expected_rule_id": null,
+  "expected_signal": "capability_evidence",
+  "outcome": "PARTIAL_ANALYSIS",
+  "outcome_label": "Partial analysis",
+  "related_case_id": null,
+  "condition": "Imports one synthetic VEX review record. No network lookup occurs and the record does not authenticate or suppress findings.",
+  "rule_ids": [],
+  "rule_versions": [],
+  "analyzers": [
+    "firmware-candidate-inventory",
+    "fuse-native",
+    "osv-scanner",
+    "syft"
+  ],
+  "finding_count": 0,
+  "finding_summary": "No finding was emitted for the selected rule evaluation.",
+  "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex/README.txt",
+  "repository_view": {
+    "fixture_path": "fixtures/capabilities/product-vex",
+    "tree": [
+      {
+        "path": "README.txt",
+        "sha256": "6c0b00a6d1fb1b253f7ee23e33575ad6c1486a308153257532653f51f0ff0ccf",
+        "highlighted": true,
+        "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex/README.txt"
+      },
+      {
+        "path": "review.vex.json",
+        "sha256": "ac41771996254c9ce88352af54634ceb5b8fbc8a20618a64dfc4cc2867660c01",
+        "highlighted": true,
+        "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex/review.vex.json"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "highlighted_lines": [],
+      "language": "Text",
+      "lines": [
+        {
+          "line": 1,
+          "text": "Synthetic VEX import fixture. No real advisory or product is represented."
+        }
+      ],
+      "path": "README.txt",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex/README.txt"
+    },
+    {
+      "highlighted_lines": [],
+      "language": "JSON",
+      "lines": [
+        {
+          "line": 1,
+          "text": "{"
+        },
+        {
+          "line": 2,
+          "text": "  \"bomFormat\": \"CycloneDX\","
+        },
+        {
+          "line": 3,
+          "text": "  \"specVersion\": \"1.6\","
+        },
+        {
+          "line": 4,
+          "text": "  \"metadata\": {"
+        },
+        {
+          "line": 5,
+          "text": "    \"component\": {"
+        },
+        {
+          "line": 6,
+          "text": "      \"type\": \"application\","
+        },
+        {
+          "line": 7,
+          "text": "      \"name\": \"synthetic-device\","
+        },
+        {
+          "line": 8,
+          "text": "      \"purl\": \"pkg:generic/fuse-corpus-device@1.0\""
+        },
+        {
+          "line": 9,
+          "text": "    }"
+        },
+        {
+          "line": 10,
+          "text": "  },"
+        },
+        {
+          "line": 11,
+          "text": "  \"vulnerabilities\": ["
+        },
+        {
+          "line": 12,
+          "text": "    {"
+        },
+        {
+          "line": 13,
+          "text": "      \"id\": \"CVE-2026-1000\","
+        },
+        {
+          "line": 14,
+          "text": "      \"analysis\": {"
+        },
+        {
+          "line": 15,
+          "text": "        \"state\": \"in_triage\","
+        },
+        {
+          "line": 16,
+          "text": "        \"detail\": \"Synthetic review record only.\""
+        },
+        {
+          "line": 17,
+          "text": "      },"
+        },
+        {
+          "line": 18,
+          "text": "      \"affects\": ["
+        },
+        {
+          "line": 19,
+          "text": "        {"
+        },
+        {
+          "line": 20,
+          "text": "          \"ref\": \"pkg:npm/synthetic-component@1.0.0\""
+        },
+        {
+          "line": 21,
+          "text": "        }"
+        },
+        {
+          "line": 22,
+          "text": "      ]"
+        },
+        {
+          "line": 23,
+          "text": "    }"
+        },
+        {
+          "line": 24,
+          "text": "  ]"
+        },
+        {
+          "line": 25,
+          "text": "}"
+        }
+      ],
+      "path": "review.vex.json",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex/review.vex.json"
+    }
+  ],
+  "fuse_scan": {
+    "target_label": "VIGIL-FUSE controlled corpus product-vex-import",
+    "profile": "generic",
+    "summary": {
+      "files_discovered": 1,
+      "files_selected": 1,
+      "files_filtered": 0,
+      "files_scanned": 1,
+      "source_bytes_read": 493,
+      "files_skipped": 0,
+      "analysis_performed": true,
+      "finding_count": 0,
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      }
+    },
+    "coverage_status": "completed",
+    "support": {
+      "capability_id": "source.generic",
+      "label": "basic",
+      "status": "completed",
+      "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+      "limitations": [
+        "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+        "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+        "No build resolution",
+        "No runtime or device validation"
+      ]
+    },
+    "analyzer_statuses": [
+      {
+        "name": "fuse-native",
+        "status": "completed",
+        "version": "0.7.0rc2",
+        "detail": "Native rules completed.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE001",
+        "status": "skipped",
+        "version": "1.9.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE002",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE003",
+        "status": "skipped",
+        "version": "1.4.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE004",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE005",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE006",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE007",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW003",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW004",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW005",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "firmware-candidate-inventory",
+        "status": "completed",
+        "version": null,
+        "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "syft",
+        "status": "unavailable",
+        "version": null,
+        "detail": "Install Syft and rerun with --sbom or --vulnerabilities.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "osv-scanner",
+        "status": "unavailable",
+        "version": null,
+        "detail": "Install OSV-Scanner and rerun with --vulnerabilities.",
+        "findings": 0,
+        "configuration_sha256": null
+      }
+    ],
+    "findings_by_rule": {},
+    "exit_code": 2
+  },
+  "findings": [],
+  "evidence": {
+    "observed": [],
+    "interpretation": []
+  },
+  "context": {
+    "applicability": [],
+    "report_context": {
+      "project_identity": {
+        "schema_version": "1.0",
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "evidence_score": 0,
+        "domains": {
+          "software": 0,
+          "firmware": 0,
+          "embedded": 0,
+          "hardware": 0,
+          "rtl": 0
+        },
+        "supporting_signals": [],
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "analysis_recommendations": {
+          "recommended": [],
+          "optional": [],
+          "advisory_only": true
+        },
+        "classifications": []
+      },
+      "project_inventory": {
+        "source": "bounded-project-identity-paths",
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "files_observed": 2,
+        "languages": {},
+        "dependency_manifests": {}
+      },
+      "software_security": {
+        "lanes": {
+          "native_python": "skipped",
+          "container_config": "skipped",
+          "native_secrets_all_domains": "skipped",
+          "github_actions": "skipped",
+          "dependency_inventory": "unavailable",
+          "advisory_matching": "unavailable",
+          "git_history_secrets": "skipped",
+          "trivy_secrets": "skipped",
+          "semgrep": "skipped",
+          "codeql": "skipped",
+          "iac": "skipped",
+          "container_image": "skipped"
+        },
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        },
+        "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+        "dependency_inventory": {
+          "status": "unavailable",
+          "component_count": 0,
+          "components": [],
+          "advisory_match_count": 0,
+          "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+          "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+          "reachability": "unknown"
+        },
+        "reachability": "unknown"
+      },
+      "github_actions": {
+        "status": "not-detected",
+        "workflow_count": 0,
+        "files": [],
+        "non_sha_action_reference_count": 0,
+        "floating_branch_reference_count": 0,
+        "finding_count": 0,
+        "limitations": []
+      },
+      "build_context": {
+        "platformio": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "default_environments": [],
+          "selected_environments": [],
+          "selection_source": "not-requested",
+          "environments": [],
+          "configurations": [],
+          "limitations": []
+        },
+        "compilation_database": {
+          "status": "not-detected",
+          "path": null,
+          "context_id": null,
+          "selection_source": "not-requested",
+          "path_case_sensitive": null,
+          "sha256": null,
+          "byte_size": 0,
+          "entry_count": 0,
+          "unique_translation_units": 0,
+          "in_target_source_count": 0,
+          "external_source_count": 0,
+          "compiler_families": {},
+          "malformed_entries": 0,
+          "sources": [],
+          "omitted_source_count": 0,
+          "source_membership_complete": false,
+          "limitations": []
+        }
+      },
+      "hardware_inventory": {
+        "scope": "directory",
+        "complete": true,
+        "present": false,
+        "file_count": 0,
+        "category_counts": {},
+        "artifacts": [],
+        "rtl_analysis": {
+          "status": "not-detected",
+          "backend": "FUSE structural parser",
+          "version": "builtin-1",
+          "file_count": 0,
+          "module_count": 0,
+          "package_count": 0,
+          "testbench_count": 0,
+          "top_module_candidates": [],
+          "declared_top_modules": [],
+          "files": [],
+          "related_files": [],
+          "evidence": [],
+          "omitted_files": 0,
+          "omitted_units": 0,
+          "omitted_evidence": 0,
+          "limitations": []
+        }
+      },
+      "hardware_netlist": {
+        "status": "not-detected",
+        "path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "component_count": 0,
+        "net_count": 0,
+        "debug_net_candidates": [],
+        "limitations": []
+      },
+      "hardware_bom": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "format": null,
+        "component_count": 0,
+        "quantity_total": 0,
+        "components": [],
+        "limitations": []
+      },
+      "product_context": {
+        "product_purl": "pkg:generic/fuse-corpus-device@1.0",
+        "vex_import": {
+          "status": "imported",
+          "source_path": "review.vex.json",
+          "sha256": "ac41771996254c9ce88352af54634ceb5b8fbc8a20618a64dfc4cc2867660c01",
+          "byte_size": 493,
+          "product_purl": "pkg:generic/fuse-corpus-device@1.0",
+          "record_count": 1,
+          "matched_findings": 0,
+          "unmatched_records": 0,
+          "limitations": [
+            "Imported VEX is review context, not signature verification; base findings and fail thresholds remain unchanged."
+          ]
+        }
+      },
+      "provenance": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "predicate_type": null,
+        "builder_id": null,
+        "build_type": null,
+        "subject_name": null,
+        "subject_sha256": null,
+        "signature_verified": false,
+        "limitations": []
+      },
+      "project_context": {
+        "framework": null,
+        "status": "not-detected",
+        "project_detected": false,
+        "build_dir": null,
+        "target": null,
+        "board": null,
+        "framework_version": null,
+        "adapter_capability_id": null,
+        "adapter_support_label": "planned",
+        "evidence": [],
+        "configuration_files": [],
+        "settings": [],
+        "configuration_origin": {
+          "status": "not-inspected",
+          "selected_sdkconfig": null,
+          "selected_sdkconfig_source": "none",
+          "defaults_source": "not-applicable",
+          "defaults_order_resolved": false,
+          "default_files": [],
+          "limitations": []
+        },
+        "component_lock": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "lock_version": null,
+          "target": null,
+          "selected_target_match": null,
+          "manifest_hash": null,
+          "manifest_freshness": "unverified",
+          "direct_dependencies": [],
+          "components": [],
+          "limitations": []
+        },
+        "limitations": []
+      }
+    }
+  },
+  "validation": {
+    "state": "INCOMPLETE",
+    "findings": [],
+    "analyzer_coverage": "completed"
+  },
+  "limitations": [
+    "Imports one synthetic VEX review record. No network lookup occurs and the record does not authenticate or suppress findings.",
+    "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+    "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+    "No build resolution",
+    "No runtime or device validation"
+  ],
+  "report_preview": {
+    "canonical_json": {
+      "schema_version": "1.19",
+      "tool": {
+        "name": "FUSE",
+        "version": "0.7.0rc2"
+      },
+      "generated_by": {
+        "name": "FUSE",
+        "full_name": "Firmware & Unified Security Engine",
+        "project": "VIGIL",
+        "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+        "version": "0.7.0rc2"
+      },
+      "producer_federation": {
+        "schema_version": "0.1",
+        "profile": "unselected",
+        "plan_only": false,
+        "routes": [],
+        "runs": [
+          {
+            "schema_version": "0.1",
+            "run_id": "939bd8d3e04a1655391a2be38ad14b2e",
+            "producer_id": "osv-scanner",
+            "producer_type": "external",
+            "producer_version": null,
+            "capability": "dependency.advisory",
+            "execution_mode": "host",
+            "input_identity": "directory:sha256:e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e",
+            "input_sha256": "e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e",
+            "tool_identity": "OSV-Scanner",
+            "tool_digest": null,
+            "configuration_sha256": null,
+            "status": "unavailable",
+            "coverage": [
+              {
+                "capability": "dependency.advisory",
+                "status": "unavailable",
+                "scope": "Advisory matching against local or supplied database evidence.",
+                "findings_observed": 0,
+                "findings_referenced": 0,
+                "findings_omitted": 0
+              }
+            ],
+            "evidence": [],
+            "artifacts": [],
+            "limitations": [
+              "Analyzer diagnostics were not copied into the producer envelope.",
+              "Executable or image digest was not available for this run.",
+              "Host execution is not an OS sandbox; host filesystem and network access remain available."
+            ],
+            "sandbox": {
+              "mode": "host",
+              "network": "not-applicable",
+              "input_read_only": null,
+              "scratch_only": null,
+              "resource_limits": null,
+              "detail": "Producer was not executed; sandbox restrictions were not applied."
+            },
+            "provenance": {
+              "fuse_version": "0.7.0rc2",
+              "configuration_sha256": null,
+              "artifact_sha256s": []
+            }
+          },
+          {
+            "schema_version": "0.1",
+            "run_id": "61b2d4b9dd7c27d3bcb7d4a6b1df8fd1",
+            "producer_id": "syft",
+            "producer_type": "external",
+            "producer_version": null,
+            "capability": "dependency.inventory",
+            "execution_mode": "host",
+            "input_identity": "directory:sha256:e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e",
+            "input_sha256": "e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e",
+            "tool_identity": "Syft",
+            "tool_digest": null,
+            "configuration_sha256": null,
+            "status": "unavailable",
+            "coverage": [
+              {
+                "capability": "dependency.inventory",
+                "status": "unavailable",
+                "scope": "Local component inventory.",
+                "findings_observed": 0,
+                "findings_referenced": 0,
+                "findings_omitted": 0
+              }
+            ],
+            "evidence": [],
+            "artifacts": [],
+            "limitations": [
+              "Analyzer diagnostics were not copied into the producer envelope.",
+              "Executable or image digest was not available for this run.",
+              "Host execution is not an OS sandbox; host filesystem and network access remain available."
+            ],
+            "sandbox": {
+              "mode": "host",
+              "network": "not-applicable",
+              "input_read_only": null,
+              "scratch_only": null,
+              "resource_limits": null,
+              "detail": "Producer was not executed; sandbox restrictions were not applied."
+            },
+            "provenance": {
+              "fuse_version": "0.7.0rc2",
+              "configuration_sha256": null,
+              "artifact_sha256s": []
+            }
+          }
+        ]
+      },
+      "target": "VIGIL-FUSE controlled corpus product-vex-import",
+      "scan": {
+        "target_kind": "directory",
+        "profile": "generic",
+        "network_policy": "no-network",
+        "target_label": "VIGIL-FUSE controlled corpus product-vex-import",
+        "started_at": "2026-12-14T14:09:21Z",
+        "completed_at": "2026-12-14T14:09:21Z",
+        "input_manifest_sha256": "e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e",
+        "rule_packs": []
+      },
+      "summary": {
+        "files_discovered": 1,
+        "files_selected": 1,
+        "files_filtered": 0,
+        "files_scanned": 1,
+        "source_bytes_read": 493,
+        "files_skipped": 0,
+        "analysis_performed": true,
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        }
+      },
+      "coverage": {
+        "files_skipped_by_reason": {},
+        "encoding_fallback": {
+          "encoding": "iso-8859-1",
+          "count": 0,
+          "files": [],
+          "omitted_count": 0
+        },
+        "discovery_complete": true,
+        "limits_reached": [],
+        "input_inventory": {
+          "scope": "Regular non-symbolic files encountered under traversed target paths that are not selected by the active source profile. Configured and generated directories and explicit excludes are omitted; include patterns affect selected source files only. Separate inventory stages may still classify a file type.",
+          "complete": true,
+          "unsupported_file_count": 1,
+          "unsupported_file_types": {
+            ".txt": 1
+          }
+        },
+        "support": {
+          "capability_id": "source.generic",
+          "label": "basic",
+          "status": "completed",
+          "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+          "limitations": [
+            "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+            "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+            "No build resolution",
+            "No runtime or device validation"
+          ]
+        },
+        "rules_available": [
+          "FUSE001",
+          "FUSE002",
+          "FUSE003",
+          "FUSE004",
+          "FUSE005",
+          "FUSE006",
+          "FUSE007",
+          "FUSE-SW001",
+          "FUSE-SW002",
+          "FUSE-SW003",
+          "FUSE-SW004",
+          "FUSE-SW005",
+          "FUSE-MAT-001",
+          "FUSE-MAT-002"
+        ],
+        "rules_enabled": [
+          "FUSE001",
+          "FUSE002",
+          "FUSE003",
+          "FUSE004",
+          "FUSE005",
+          "FUSE006",
+          "FUSE007",
+          "FUSE-SW001",
+          "FUSE-SW002",
+          "FUSE-SW003",
+          "FUSE-SW004",
+          "FUSE-SW005",
+          "FUSE-MAT-001",
+          "FUSE-MAT-002"
+        ],
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "completed",
+            "version": "0.7.0rc2",
+            "detail": "Native rules completed.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "syft",
+            "status": "unavailable",
+            "version": null,
+            "detail": "Install Syft and rerun with --sbom or --vulnerabilities.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "osv-scanner",
+            "status": "unavailable",
+            "version": null,
+            "detail": "Install OSV-Scanner and rerun with --vulnerabilities.",
+            "findings": 0,
+            "configuration_sha256": null
+          }
+        ]
+      },
+      "project_identity": {
+        "schema_version": "1.0",
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "evidence_score": 0,
+        "domains": {
+          "software": 0,
+          "firmware": 0,
+          "embedded": 0,
+          "hardware": 0,
+          "rtl": 0
+        },
+        "supporting_signals": [],
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "analysis_recommendations": {
+          "recommended": [],
+          "optional": [],
+          "advisory_only": true
+        },
+        "classifications": []
+      },
+      "project_inventory": {
+        "source": "bounded-project-identity-paths",
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "files_observed": 2,
+        "languages": {},
+        "dependency_manifests": {}
+      },
+      "software_security": {
+        "lanes": {
+          "native_python": "skipped",
+          "container_config": "skipped",
+          "native_secrets_all_domains": "skipped",
+          "github_actions": "skipped",
+          "dependency_inventory": "unavailable",
+          "advisory_matching": "unavailable",
+          "git_history_secrets": "skipped",
+          "trivy_secrets": "skipped",
+          "semgrep": "skipped",
+          "codeql": "skipped",
+          "iac": "skipped",
+          "container_image": "skipped"
+        },
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        },
+        "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+        "dependency_inventory": {
+          "status": "unavailable",
+          "component_count": 0,
+          "components": [],
+          "advisory_match_count": 0,
+          "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+          "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+          "reachability": "unknown"
+        },
+        "reachability": "unknown"
+      },
+      "facts": [],
+      "hardware_inventory": {
+        "scope": "directory",
+        "complete": true,
+        "present": false,
+        "file_count": 0,
+        "category_counts": {},
+        "artifacts": [],
+        "rtl_analysis": {
+          "status": "not-detected",
+          "backend": "FUSE structural parser",
+          "version": "builtin-1",
+          "file_count": 0,
+          "module_count": 0,
+          "package_count": 0,
+          "testbench_count": 0,
+          "top_module_candidates": [],
+          "declared_top_modules": [],
+          "files": [],
+          "related_files": [],
+          "evidence": [],
+          "omitted_files": 0,
+          "omitted_units": 0,
+          "omitted_evidence": 0,
+          "limitations": []
+        }
+      },
+      "firmware_candidates": {
+        "status": "complete",
+        "scope": "bounded filename and size inventory across source and common output directories",
+        "candidate_count": 0,
+        "extension_counts": {},
+        "candidates": [],
+        "omitted_count": 0,
+        "limitations": []
+      },
+      "github_actions": {
+        "status": "not-detected",
+        "workflow_count": 0,
+        "files": [],
+        "non_sha_action_reference_count": 0,
+        "floating_branch_reference_count": 0,
+        "finding_count": 0,
+        "limitations": []
+      },
+      "hardware_netlist": {
+        "status": "not-detected",
+        "path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "component_count": 0,
+        "net_count": 0,
+        "debug_net_candidates": [],
+        "limitations": []
+      },
+      "build_context": {
+        "platformio": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "default_environments": [],
+          "selected_environments": [],
+          "selection_source": "not-requested",
+          "environments": [],
+          "configurations": [],
+          "limitations": []
+        },
+        "compilation_database": {
+          "status": "not-detected",
+          "path": null,
+          "context_id": null,
+          "selection_source": "not-requested",
+          "path_case_sensitive": null,
+          "sha256": null,
+          "byte_size": 0,
+          "entry_count": 0,
+          "unique_translation_units": 0,
+          "in_target_source_count": 0,
+          "external_source_count": 0,
+          "compiler_families": {},
+          "malformed_entries": 0,
+          "sources": [],
+          "omitted_source_count": 0,
+          "source_membership_complete": false,
+          "limitations": []
+        }
+      },
+      "hardware_bom": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "format": null,
+        "component_count": 0,
+        "quantity_total": 0,
+        "components": [],
+        "limitations": []
+      },
+      "product_context": {
+        "product_purl": "pkg:generic/fuse-corpus-device@1.0",
+        "vex_import": {
+          "status": "imported",
+          "source_path": "review.vex.json",
+          "sha256": "ac41771996254c9ce88352af54634ceb5b8fbc8a20618a64dfc4cc2867660c01",
+          "byte_size": 493,
+          "product_purl": "pkg:generic/fuse-corpus-device@1.0",
+          "record_count": 1,
+          "matched_findings": 0,
+          "unmatched_records": 0,
+          "limitations": [
+            "Imported VEX is review context, not signature verification; base findings and fail thresholds remain unchanged."
+          ]
+        }
+      },
+      "provenance": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "predicate_type": null,
+        "builder_id": null,
+        "build_type": null,
+        "subject_name": null,
+        "subject_sha256": null,
+        "signature_verified": false,
+        "limitations": []
+      },
+      "project_context": {
+        "framework": null,
+        "status": "not-detected",
+        "project_detected": false,
+        "build_dir": null,
+        "target": null,
+        "board": null,
+        "framework_version": null,
+        "adapter_capability_id": null,
+        "adapter_support_label": "planned",
+        "evidence": [],
+        "configuration_files": [],
+        "settings": [],
+        "configuration_origin": {
+          "status": "not-inspected",
+          "selected_sdkconfig": null,
+          "selected_sdkconfig_source": "none",
+          "defaults_source": "not-applicable",
+          "defaults_order_resolved": false,
+          "default_files": [],
+          "limitations": []
+        },
+        "component_lock": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "lock_version": null,
+          "target": null,
+          "selected_target_match": null,
+          "manifest_hash": null,
+          "manifest_freshness": "unverified",
+          "direct_dependencies": [],
+          "components": [],
+          "limitations": []
+        },
+        "limitations": []
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    "sarif": {
+      "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+      "version": "2.1.0",
+      "runs": [
+        {
+          "tool": {
+            "driver": {
+              "name": "FUSE",
+              "version": "0.7.0rc2",
+              "semanticVersion": "0.7.0rc2",
+              "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+              "rules": []
+            }
+          },
+          "artifacts": [],
+          "originalUriBaseIds": {
+            "%SRCROOT%": {
+              "uri": "./"
+            }
+          },
+          "results": [],
+          "properties": {
+            "generatedBy": {
+              "name": "FUSE",
+              "full_name": "Firmware & Unified Security Engine",
+              "project": "VIGIL",
+              "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+              "version": "0.7.0rc2"
+            },
+            "target": "VIGIL-FUSE controlled corpus product-vex-import",
+            "targetLabel": "VIGIL-FUSE controlled corpus product-vex-import",
+            "profile": "generic",
+            "projectIdentity": {
+              "schema_version": "1.0",
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0,
+              "domains": {
+                "software": 0,
+                "firmware": 0,
+                "embedded": 0,
+                "hardware": 0,
+                "rtl": 0
+              },
+              "supporting_signals": [],
+              "complete": true,
+              "limitations": [
+                "No sufficiently independent project markers were observed."
+              ],
+              "analysis_recommendations": {
+                "recommended": [],
+                "optional": [],
+                "advisory_only": true
+              }
+            },
+            "networkPolicy": "no-network",
+            "softwareSecurity": {
+              "lanes": {
+                "native_python": "skipped",
+                "container_config": "skipped",
+                "native_secrets_all_domains": "skipped",
+                "github_actions": "skipped",
+                "dependency_inventory": "unavailable",
+                "advisory_matching": "unavailable",
+                "git_history_secrets": "skipped",
+                "trivy_secrets": "skipped",
+                "semgrep": "skipped",
+                "codeql": "skipped",
+                "iac": "skipped",
+                "container_image": "skipped"
+              },
+              "finding_count": 0,
+              "severity_counts": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0,
+                "info": 0,
+                "unknown": 0
+              },
+              "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+              "dependency_inventory": {
+                "status": "unavailable",
+                "component_count": 0,
+                "components": [],
+                "advisory_match_count": 0,
+                "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+                "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+                "reachability": "unknown"
+              },
+              "reachability": "unknown"
+            },
+            "inputManifestSha256": "e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e",
+            "analysisPerformed": true,
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.7.0rc2",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "skipped",
+                "version": "1.9.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "skipped",
+                "version": "1.4.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-MAT-001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-MAT-002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "configurationSha256": null
+              },
+              {
+                "name": "syft",
+                "status": "unavailable",
+                "version": null,
+                "configurationSha256": null
+              },
+              {
+                "name": "osv-scanner",
+                "status": "unavailable",
+                "version": null,
+                "configurationSha256": null
+              }
+            ],
+            "sarifExport": {
+              "resultsAvailable": 0,
+              "resultsIncluded": 0,
+              "resultsOmitted": 0,
+              "maxBytes": 9437184
+            }
+          }
+        }
+      ]
+    },
+    "text": "FUSE - Firmware & Unified Security Engine\nA VIGIL Project\nhttps://github.com/VIGIL-IoT/VIGIL-FUSE\n\nFUSE scan: VIGIL-FUSE controlled corpus product-vex-import\nTarget kind: directory\nProfile: generic\nProject identity: unknown / unknown confidence / evidence score 0.000\nProject identity domain scores: software=0.000, firmware=0.000, embedded=0.000, hardware=0.000, rtl=0.000\nSupport: basic / completed\nNetwork policy: no-network\nScanned manifest SHA-256: e2b77b1d24c7d265cdf9090fcdeabb2065d8091f2a8d793759e3f1050e19402e\nFiles discovered/selected: 1/1\nFiles filtered by path policy: 0\nFiles scanned: 1\nSource bytes read: 493\nFiles skipped: 0\nFiles decoded with ISO-8859-1 fallback: 0\nDiscovery complete: yes\nFindings: 0\nHardware artifacts: 0\nProject identity limitation: No sufficiently independent project markers were observed.\nSoftware package inventory: unavailable; 0 components; reachability unknown\nProduct PURL: pkg:generic/fuse-corpus-device@1.0\nCycloneDX VEX: imported; 0 finding(s) annotated; base findings remain unchanged\n  VEX limit: Imported VEX is review context, not signature verification; base findings and fail thresholds remain unchanged.\nFiles not selected by the source profile: 1\nOther FUSE inventory lanes may still recognize these file types.\n  .txt: 1\nHardware inventory: no recognized hardware artifacts in target scope.\nFirmware-like file candidates: 0 / complete (extension and size only, contents not inspected)\n\nEvidence producer federation:\n  Profile: unselected\n  Federation state: execution requested; route outcomes and runs follow.\n  Run osv-scanner / dependency.advisory: unavailable (version unknown; mode=host; run=939bd8d3e04a1655391a2be38ad14b2e)\n    Sandbox: host; network=not-applicable; read-only=None; scratch-only=None; resource-limits=None\n    Coverage dependency.advisory: unavailable; observed=0; referenced=0; omitted=0; scope=Advisory matching against local or supplied database evidence.\n    Producer limitation: Analyzer diagnostics were not copied into the producer envelope.\n    Producer limitation: Executable or image digest was not available for this run.\n    Producer limitation: Host execution is not an OS sandbox; host filesystem and network access remain available.\n  Run syft / dependency.inventory: unavailable (version unknown; mode=host; run=61b2d4b9dd7c27d3bcb7d4a6b1df8fd1)\n    Sandbox: host; network=not-applicable; read-only=None; scratch-only=None; resource-limits=None\n    Coverage dependency.inventory: unavailable; observed=0; referenced=0; omitted=0; scope=Local component inventory.\n    Producer limitation: Analyzer diagnostics were not copied into the producer envelope.\n    Producer limitation: Executable or image digest was not available for this run.\n    Producer limitation: Host execution is not an OS sandbox; host filesystem and network access remain available.\nAnalyzers:\n  fuse-native: completed - Analysis completed successfully (Native rules completed.)\n  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE006: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE007: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)\n  syft: unavailable - Required executable or dependency not detected (Install Syft and rerun with --sbom or --vulnerabilities.)\n  osv-scanner: unavailable - Required executable or dependency not detected (Install OSV-Scanner and rerun with --vulnerabilities.)\nAdvisory analysis: OSV-Scanner UNAVAILABLE\nNo findings from completed analyzers. Analysis incomplete: syft, osv-scanner did not complete successfully.\nThis is not a security verdict; run with all analyzers available for full coverage.\n",
+    "sha256": "ff076c45f96f5ad6d65587ea3bf241048f72b5746025ee21dd3a2d26d7a6cbda",
+    "sarif_sha256": "3b5703e8b4e11f1e7d77d1de9d9f4b3269b1d9de17739a780c8130f99e47affa",
+    "downloads": {
+      "json": "/data/fuse-in-action/reports/product-vex-import/findings.json",
+      "sarif": "/data/fuse-in-action/reports/product-vex-import/findings.sarif",
+      "text": "/data/fuse-in-action/reports/product-vex-import/findings.txt"
+    }
+  },
+  "provenance": {
+    "fuse_version": "0.7.0rc2",
+    "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "fuse_source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "corpus_branch": "validation/vulnerable-corpus",
+    "corpus_version": "1.0.0",
+    "corpus_sha": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
+    "corpus_manifest_sha256": "e450c24c8f89142def88825e45d7e3ed285e12fd7fc8fee47727cbd915a6133b",
+    "case_id": "product-vex-import",
+    "rule_version": null,
+    "result_sha256": "ff076c45f96f5ad6d65587ea3bf241048f72b5746025ee21dd3a2d26d7a6cbda",
+    "sarif_sha256": "3b5703e8b4e11f1e7d77d1de9d9f4b3269b1d9de17739a780c8130f99e47affa",
+    "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex"
+  }
+}

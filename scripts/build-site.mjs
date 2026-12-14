@@ -2,11 +2,13 @@ import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { build } from "vite";
+import { validateGeneratedData, writeStaticCasePages } from "./export_fuse_in_action.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const site = resolve(root, "site");
 const output = resolve(root, "dist");
 
+await validateGeneratedData();
 await build({ configFile: resolve(root, "vite.config.mjs") });
 
 for (const directory of ["assets", "data", "diagrams", "fresh-validation", "regression"]) {
@@ -14,10 +16,13 @@ for (const directory of ["assets", "data", "diagrams", "fresh-validation", "regr
 }
 await cp(resolve(site, "styles.css"), resolve(output, "styles.css"));
 
+await writeStaticCasePages(output);
+
 const figureOutput = resolve(output, "assets", "figures");
 const diagramOutput = resolve(output, "assets", "diagrams");
 await mkdir(figureOutput, { recursive: true });
 await mkdir(diagramOutput, { recursive: true });
+await cp(resolve(root, "docs", "figures", "vigil-fuse-cybersecurity-scanner-banner.png"), resolve(figureOutput, "vigil-fuse-cybersecurity-scanner-banner.png"));
 await cp(resolve(root, "docs", "figures", "fuse-finding-model.svg"), resolve(figureOutput, "fuse-finding-model.svg"));
 await cp(resolve(root, "docs", "figures", "fuse-trust-boundaries.svg"), resolve(figureOutput, "fuse-trust-boundaries.svg"));
 await cp(resolve(root, "docs", "diagrams", "fuse-trust-boundaries.html"), resolve(diagramOutput, "fuse-trust-boundaries.html"));
@@ -67,4 +72,4 @@ try {
 snapshotEntries.sort((left, right) => right.label.localeCompare(left.label));
 await writeFile(resolve(benchmarkOutput, "index.json"), `${JSON.stringify({ snapshots: snapshotEntries }, null, 2)}\n`, "utf8");
 
-console.log("Built the Vite site and copied its static benchmark, report, diagram, and archive routes to dist/.");
+console.log("Built the Vite site and copied its static benchmark, report, diagram, archive, and FUSE in Action routes to dist/.");

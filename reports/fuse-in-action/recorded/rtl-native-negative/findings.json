@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.19",
+  "tool": {
+    "name": "FUSE",
+    "version": "0.7.0rc2"
+  },
+  "generated_by": {
+    "name": "FUSE",
+    "full_name": "Firmware & Unified Security Engine",
+    "project": "VIGIL",
+    "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+    "version": "0.7.0rc2"
+  },
+  "producer_federation": {
+    "schema_version": "0.1",
+    "profile": "unselected",
+    "plan_only": true,
+    "routes": [],
+    "runs": []
+  },
+  "target": "VIGIL-FUSE controlled corpus rtl-native-negative",
+  "scan": {
+    "target_kind": "directory",
+    "profile": "rtl",
+    "network_policy": "no-network",
+    "target_label": "VIGIL-FUSE controlled corpus rtl-native-negative",
+    "started_at": "2026-12-14T14:09:17Z",
+    "completed_at": "2026-12-14T14:09:17Z",
+    "input_manifest_sha256": "1d18b4a3c3accc89395b2f1b17825553bdbcce08af22edc36141055846fdf1b3",
+    "rule_packs": []
+  },
+  "summary": {
+    "files_discovered": 1,
+    "files_selected": 1,
+    "files_filtered": 0,
+    "files_scanned": 1,
+    "source_bytes_read": 250,
+    "files_skipped": 0,
+    "analysis_performed": true,
+    "finding_count": 0,
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "unknown": 0
+    }
+  },
+  "coverage": {
+    "files_skipped_by_reason": {},
+    "encoding_fallback": {
+      "encoding": "iso-8859-1",
+      "count": 0,
+      "files": [],
+      "omitted_count": 0
+    },
+    "discovery_complete": true,
+    "limits_reached": [],
+    "input_inventory": {
+      "scope": "Regular non-symbolic files encountered under traversed target paths that are not selected by the active source profile. Configured and generated directories and explicit excludes are omitted; include patterns affect selected source files only. Separate inventory stages may still classify a file type.",
+      "complete": true,
+      "unsupported_file_count": 0,
+      "unsupported_file_types": {}
+    },
+    "support": {
+      "capability_id": "hardware.rtl-security-analysis",
+      "label": "experimental",
+      "status": "partial",
+      "scope": "Reports bounded module, port, parameter, process, assignment, instance, clock/reset, debug/test, security-constant, and state-machine candidates. Verible is optional; a built-in structural parser is the fallback. Formal validation is a separate explicit workflow.",
+      "limitations": [
+        "The structural scan does not run formal validation",
+        "No gate-level proof",
+        "No timing analysis",
+        "No physical FPGA proof",
+        "No runtime validation",
+        "PRESENT is not synthesis inclusion; only literal Yosys read_verilog references are marked BUILD_INCLUDED",
+        "No complete macro, include, or project elaboration"
+      ]
+    },
+    "rules_available": [
+      "FUSE001",
+      "FUSE002",
+      "FUSE003",
+      "FUSE004",
+      "FUSE005",
+      "FUSE006",
+      "FUSE007",
+      "FUSE-SW001",
+      "FUSE-SW002",
+      "FUSE-SW003",
+      "FUSE-SW004",
+      "FUSE-SW005",
+      "FUSE-MAT-001",
+      "FUSE-MAT-002"
+    ],
+    "rules_enabled": [
+      "FUSE001",
+      "FUSE002",
+      "FUSE003",
+      "FUSE004",
+      "FUSE005",
+      "FUSE006",
+      "FUSE007",
+      "FUSE-SW001",
+      "FUSE-SW002",
+      "FUSE-SW003",
+      "FUSE-SW004",
+      "FUSE-SW005",
+      "FUSE-MAT-001",
+      "FUSE-MAT-002"
+    ],
+    "analyzers": [
+      {
+        "name": "fuse-native",
+        "status": "completed",
+        "version": "0.7.0rc2",
+        "detail": "Native rules completed.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE001",
+        "status": "skipped",
+        "version": "1.9.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE002",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE003",
+        "status": "skipped",
+        "version": "1.4.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE004",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE005",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE006",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE007",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW003",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW004",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW005",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "firmware-candidate-inventory",
+        "status": "completed",
+        "version": null,
+        "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "rtl-security-analysis",
+        "status": "partial",
+        "version": "builtin-1",
+        "detail": "Analyzed 1 of 1 selected RTL file(s) with FUSE structural parser (Verible unavailable or sandboxed); static candidates require build and design review.",
+        "findings": 0,
+        "configuration_sha256": null,
+        "parse_coverage": {
+          "parser": "fuse-rtl-structural",
+          "selected_files": 1,
+          "fully_parsed_files": 0,
+          "partially_parsed_files": 1,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0,
+          "diagnostics": [
+            {
+              "path": "rtl/secure_access.sv",
+              "parser": "fuse-rtl-structural",
+              "status": "partial",
+              "reason": "unsupported-syntax",
+              "error_count": 1,
+              "recovered_regions": null
+            }
+          ],
+          "diagnostics_omitted": 0
+        }
+      }
+    ]
+  },
+  "project_identity": {
+    "schema_version": "1.0",
+    "primary_type": "unknown",
+    "subtype": null,
+    "confidence": "unknown",
+    "evidence_score": 0.417,
+    "domains": {
+      "software": 0.0,
+      "firmware": 0.0,
+      "embedded": 0.0,
+      "hardware": 0.0,
+      "rtl": 0.417
+    },
+    "supporting_signals": [
+      "RTL or FPGA source directory present",
+      "RTL source files: 1"
+    ],
+    "complete": true,
+    "limitations": [
+      "No sufficiently independent project markers were observed."
+    ],
+    "analysis_recommendations": {
+      "recommended": [],
+      "optional": [],
+      "advisory_only": true
+    },
+    "classifications": []
+  },
+  "project_inventory": {
+    "source": "bounded-project-identity-paths",
+    "complete": true,
+    "limitations": [
+      "No sufficiently independent project markers were observed."
+    ],
+    "files_observed": 1,
+    "languages": {
+      "SystemVerilog": 1
+    },
+    "dependency_manifests": {}
+  },
+  "software_security": {
+    "lanes": {
+      "native_python": "skipped",
+      "container_config": "skipped",
+      "native_secrets_all_domains": "skipped",
+      "github_actions": "skipped",
+      "dependency_inventory": "skipped",
+      "advisory_matching": "skipped",
+      "git_history_secrets": "skipped",
+      "trivy_secrets": "skipped",
+      "semgrep": "skipped",
+      "codeql": "skipped",
+      "iac": "skipped",
+      "container_image": "skipped"
+    },
+    "finding_count": 0,
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "unknown": 0
+    },
+    "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+    "dependency_inventory": {
+      "status": "not-requested",
+      "component_count": 0,
+      "components": [],
+      "advisory_match_count": 0,
+      "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+      "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+      "reachability": "unknown"
+    },
+    "reachability": "unknown"
+  },
+  "facts": [],
+  "hardware_inventory": {
+    "scope": "directory",
+    "complete": true,
+    "present": true,
+    "file_count": 1,
+    "category_counts": {
+      "hdl": 1
+    },
+    "artifacts": [
+      {
+        "path": "rtl/secure_access.sv",
+        "category": "hdl",
+        "format": "SystemVerilog source"
+      }
+    ],
+    "rtl_analysis": {
+      "status": "partial",
+      "backend": "FUSE structural parser (Verible unavailable or sandboxed)",
+      "version": "builtin-1",
+      "file_count": 1,
+      "module_count": 1,
+      "package_count": 0,
+      "testbench_count": 0,
+      "top_module_candidates": [
+        "secure_access"
+      ],
+      "declared_top_modules": [],
+      "files": [
+        {
+          "path": "rtl/secure_access.sv",
+          "language": "SystemVerilog",
+          "presence": "PRESENT",
+          "build_status": "PRESENT",
+          "build_sources": [],
+          "selected": true,
+          "parse_status": "structural-fallback",
+          "includes": [],
+          "conditional_macros": [],
+          "units": [
+            {
+              "kind": "module",
+              "name": "secure_access",
+              "file": "rtl/secure_access.sv",
+              "line": 1,
+              "testbench_candidate": false,
+              "top_candidate": true,
+              "language": "SystemVerilog",
+              "ports": [
+                {
+                  "name": "authorized",
+                  "direction": "input"
+                },
+                {
+                  "name": "clk",
+                  "direction": "input"
+                },
+                {
+                  "name": "debug_enable",
+                  "direction": "output"
+                },
+                {
+                  "name": "reset_n",
+                  "direction": "input"
+                }
+              ],
+              "parameters": [],
+              "always_blocks": [
+                {
+                  "kind": "always_ff",
+                  "line": 2,
+                  "sensitivity": [
+                    {
+                      "signal": "clk",
+                      "edge": "posedge"
+                    },
+                    {
+                      "signal": "reset_n",
+                      "edge": "negedge"
+                    }
+                  ],
+                  "clock_signals": [
+                    "clk"
+                  ],
+                  "reset_signals": [
+                    {
+                      "signal": "reset_n",
+                      "polarity": "active-low"
+                    }
+                  ]
+                }
+              ],
+              "assignments": [
+                {
+                  "signal": "debug_enable",
+                  "operator": "<=",
+                  "line": 3,
+                  "value_kind": "literal",
+                  "conditional": false
+                },
+                {
+                  "signal": "debug_enable",
+                  "operator": "<=",
+                  "line": 4,
+                  "value_kind": "literal",
+                  "conditional": false
+                }
+              ],
+              "instances": [],
+              "clock_signals": [
+                "clk"
+              ],
+              "reset_signals": [
+                {
+                  "signal": "reset_n",
+                  "polarity": "active-low"
+                }
+              ],
+              "debug_test_signals": [
+                {
+                  "name": "debug_enable",
+                  "direction": "output",
+                  "line": 1,
+                  "conditional": false
+                }
+              ],
+              "security_sensitive_constants": [],
+              "state_machines": []
+            }
+          ],
+          "syntax_error_count": 0
+        }
+      ],
+      "related_files": [],
+      "evidence": [
+        {
+          "kind": "rtl-debug-signal",
+          "module": "secure_access",
+          "signal": "debug_enable",
+          "file": "rtl/secure_access.sv",
+          "line": 1,
+          "evidence": {
+            "source": "internal_signal",
+            "direction": "output",
+            "conditional": false
+          }
+        },
+        {
+          "kind": "rtl-security-control-constant",
+          "module": "secure_access",
+          "signal": "debug_enable",
+          "file": "rtl/secure_access.sv",
+          "line": 3,
+          "evidence": {
+            "source": "constant_assignment",
+            "value": "[REDACTED]",
+            "conditional": false
+          }
+        },
+        {
+          "kind": "rtl-security-control-constant",
+          "module": "secure_access",
+          "signal": "debug_enable",
+          "file": "rtl/secure_access.sv",
+          "line": 4,
+          "evidence": {
+            "source": "constant_assignment",
+            "value": "[REDACTED]",
+            "conditional": false
+          }
+        },
+        {
+          "kind": "rtl-reset-security-state",
+          "module": "secure_access",
+          "signal": "debug_enable",
+          "file": "rtl/secure_access.sv",
+          "line": 3,
+          "evidence": {
+            "reset_signal": "reset_n",
+            "polarity": "active-low",
+            "default_state": "[REDACTED]",
+            "value_kind": "literal",
+            "conditional": false
+          }
+        },
+        {
+          "kind": "rtl-reset-signal",
+          "module": "secure_access",
+          "signal": "reset_n",
+          "file": "rtl/secure_access.sv",
+          "line": 2,
+          "evidence": {
+            "polarity": "active-low",
+            "source": "always sensitivity"
+          }
+        }
+      ],
+      "omitted_files": 0,
+      "omitted_units": 0,
+      "omitted_evidence": 0,
+      "limitations": [
+        "No formal verification.",
+        "No gate-level proof.",
+        "No timing analysis.",
+        "No physical FPGA proof.",
+        "No runtime validation.",
+        "Includes and conditional macros are inventoried but not expanded; conditional code is observation-only.",
+        "Only literal Yosys read_verilog paths and hierarchy -top values are recognized; scripts are never executed.",
+        "PRESENT means no explicit Yosys inclusion was observed; it does not prove exclusion from another build.",
+        "The built-in parser is a bounded structural fallback, not a complete Verilog/SystemVerilog compiler."
+      ]
+    }
+  },
+  "firmware_candidates": {
+    "status": "complete",
+    "scope": "bounded filename and size inventory across source and common output directories",
+    "candidate_count": 0,
+    "extension_counts": {},
+    "candidates": [],
+    "omitted_count": 0,
+    "limitations": []
+  },
+  "github_actions": {
+    "status": "not-detected",
+    "workflow_count": 0,
+    "files": [],
+    "non_sha_action_reference_count": 0,
+    "floating_branch_reference_count": 0,
+    "finding_count": 0,
+    "limitations": []
+  },
+  "hardware_netlist": {
+    "status": "not-detected",
+    "path": null,
+    "sha256": null,
+    "byte_size": 0,
+    "component_count": 0,
+    "net_count": 0,
+    "debug_net_candidates": [],
+    "limitations": []
+  },
+  "build_context": {
+    "platformio": {
+      "status": "not-detected",
+      "path": null,
+      "sha256": null,
+      "byte_size": 0,
+      "default_environments": [],
+      "selected_environments": [],
+      "selection_source": "not-requested",
+      "environments": [],
+      "configurations": [],
+      "limitations": []
+    },
+    "compilation_database": {
+      "status": "not-detected",
+      "path": null,
+      "context_id": null,
+      "selection_source": "not-requested",
+      "path_case_sensitive": null,
+      "sha256": null,
+      "byte_size": 0,
+      "entry_count": 0,
+      "unique_translation_units": 0,
+      "in_target_source_count": 0,
+      "external_source_count": 0,
+      "compiler_families": {},
+      "malformed_entries": 0,
+      "sources": [],
+      "omitted_source_count": 0,
+      "source_membership_complete": false,
+      "limitations": []
+    }
+  },
+  "hardware_bom": {
+    "status": "not-requested",
+    "source_path": null,
+    "sha256": null,
+    "byte_size": 0,
+    "format": null,
+    "component_count": 0,
+    "quantity_total": 0,
+    "components": [],
+    "limitations": []
+  },
+  "product_context": {
+    "product_purl": null,
+    "vex_import": {
+      "status": "not-requested",
+      "source_path": null,
+      "sha256": null,
+      "byte_size": 0,
+      "product_purl": null,
+      "record_count": 0,
+      "matched_findings": 0,
+      "unmatched_records": 0,
+      "limitations": []
+    }
+  },
+  "provenance": {
+    "status": "not-requested",
+    "source_path": null,
+    "sha256": null,
+    "byte_size": 0,
+    "predicate_type": null,
+    "builder_id": null,
+    "build_type": null,
+    "subject_name": null,
+    "subject_sha256": null,
+    "signature_verified": false,
+    "limitations": []
+  },
+  "project_context": {
+    "framework": null,
+    "status": "not-detected",
+    "project_detected": false,
+    "build_dir": null,
+    "target": null,
+    "board": null,
+    "framework_version": null,
+    "adapter_capability_id": null,
+    "adapter_support_label": "planned",
+    "evidence": [],
+    "configuration_files": [],
+    "settings": [],
+    "configuration_origin": {
+      "status": "not-inspected",
+      "selected_sdkconfig": null,
+      "selected_sdkconfig_source": "none",
+      "defaults_source": "not-applicable",
+      "defaults_order_resolved": false,
+      "default_files": [],
+      "limitations": []
+    },
+    "component_lock": {
+      "status": "not-detected",
+      "path": null,
+      "sha256": null,
+      "byte_size": 0,
+      "lock_version": null,
+      "target": null,
+      "selected_target_match": null,
+      "manifest_hash": null,
+      "manifest_freshness": "unverified",
+      "direct_dependencies": [],
+      "components": [],
+      "limitations": []
+    },
+    "limitations": []
+  },
+  "findings": [],
+  "artifacts": []
+}

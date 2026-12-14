@@ -18,6 +18,8 @@ FUSE is a local analysis tool for embedded and IoT repositories. It collects bou
 
 **Canonical repository:** [VIGIL-IoT/VIGIL-FUSE](https://github.com/VIGIL-IoT/VIGIL-FUSE)
 
+**FUSE in Action:** [Explore recorded controlled scenarios](https://vigil-fuse.vercel.app/fuse-in-action/) and follow actual FUSE output from source evidence to candidate and coverage state.
+
 **Source version:** `0.7.0rc2`
 
 **Stable release:** `0.6.0`.

@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FUSE",
+          "version": "0.7.0rc2",
+          "semanticVersion": "0.7.0rc2",
+          "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "rules": [
+            {
+              "id": "FUSE-GHA-001",
+              "shortDescription": {
+                "text": "Workflow-level permissions grant write access to every supported permission"
+              },
+              "fullDescription": {
+                "text": "At workflow scope, this file explicitly uses the broad write-all permission setting. FUSE does not infer whether every permission is needed or whether an untrusted event can reach this job."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "high",
+                "applicability": "candidate",
+                "validationMethod": "static",
+                "validationStatus": "not-validated",
+                "category": "ci-workflow-security",
+                "version": "1.1.0"
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions"
+            },
+            {
+              "id": "FUSE-GHA-003",
+              "shortDescription": {
+                "text": "Privileged pull_request_target workflow checks out pull request code"
+              },
+              "fullDescription": {
+                "text": "This workflow combines the privileged pull_request_target event with an actions/checkout ref that selects the pull request head. GitHub warns against building or running untrusted pull request code in this context. FUSE does not determine whether a later step executes the checked-out code, so this is a review candidate rather than a confirmed vulnerability."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "high",
+                "applicability": "candidate",
+                "validationMethod": "static",
+                "validationStatus": "not-validated",
+                "category": "ci-workflow-security",
+                "version": "1.0.0"
+              },
+              "helpUri": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target"
+            },
+            {
+              "id": "FUSE-GHA-004",
+              "shortDescription": {
+                "text": "Workflow shell script directly interpolates untrusted event data"
+              },
+              "fullDescription": {
+                "text": "A recognized event-derived value is interpolated directly into a workflow run script. GitHub evaluates expressions before the shell runs, so attacker-controlled text may be interpreted as shell syntax. FUSE does not determine event reachability, sanitization, shell semantics, or the runner permissions available to this step; this is a review candidate, not a confirmed exploit."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "high",
+                "applicability": "candidate",
+                "validationMethod": "static",
+                "validationStatus": "not-validated",
+                "category": "ci-workflow-security",
+                "version": "1.0.0"
+              },
+              "helpUri": "https://docs.github.com/en/actions/concepts/security/script-injections"
+            }
+          ]
+        }
+      },
+      "artifacts": [],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "./"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "FUSE-GHA-001",
+          "level": "warning",
+          "message": {
+            "text": "Workflow-level permissions grant write access to every supported permission. At workflow scope, this file explicitly uses the broad write-all permission setting. FUSE does not infer whether every permission is needed or whether an untrusted event can reach this job. Evidence: permissions: write-all"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/validation.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d26bc015b683ab0a067f7aefbea8c6dd4dd8ee4b16198f74fe09369f5562fc6e:1",
+            "vigilIoTFingerprint/v1": "459a22bda13d2812daaad123cc80ba4cb1d28df7d63deae0a5862a17020c037f"
+          },
+          "properties": {
+            "fuseId": "FUSE-GHA-001:.github/workflows/validation.yml:4",
+            "severity": "medium",
+            "confidence": "high",
+            "category": "ci-workflow-security",
+            "analyzer": "github-actions-static",
+            "potentialImpact": "A compromised action or unsafe workflow path may receive a larger repository token capability than required.",
+            "remediation": "Declare only the required permissions at workflow or job scope, then review event triggers and action trust boundaries.",
+            "evidence": "permissions: write-all",
+            "references": [
+              "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        },
+        {
+          "ruleId": "FUSE-GHA-003",
+          "level": "warning",
+          "message": {
+            "text": "Privileged pull_request_target workflow checks out pull request code. This workflow combines the privileged pull_request_target event with an actions/checkout ref that selects the pull request head. GitHub warns against building or running untrusted pull request code in this context. FUSE does not determine whether a later step executes the checked-out code, so this is a review candidate rather than a confirmed vulnerability. Evidence: ref: ${{ github.event.pull_request.head.sha }}"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/validation.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "endLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d1c988000f1ea3b46539c386d744064caf6e35fe47db29ac5a061752a66a470b:1",
+            "vigilIoTFingerprint/v1": "f5eea22411589c065749c9995d8aefbff4c13643b9c170dd1dc83ed3f954e36a"
+          },
+          "properties": {
+            "fuseId": "FUSE-GHA-003:.github/workflows/validation.yml:11",
+            "severity": "medium",
+            "confidence": "high",
+            "category": "ci-workflow-security",
+            "analyzer": "github-actions-static",
+            "potentialImpact": "If a later step builds or executes the checked-out code, attacker-controlled content may run with the workflow's available secrets, token permissions, or cache access.",
+            "remediation": "Avoid checking out pull request head code in a pull_request_target workflow. Use pull_request for build and test jobs, or separate privileged metadata handling from untrusted-code jobs.",
+            "evidence": "ref: ${{ github.event.pull_request.head.sha }}",
+            "references": [
+              "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        },
+        {
+          "ruleId": "FUSE-GHA-004",
+          "level": "warning",
+          "message": {
+            "text": "Workflow shell script directly interpolates untrusted event data. A recognized event-derived value is interpolated directly into a workflow run script. GitHub evaluates expressions before the shell runs, so attacker-controlled text may be interpreted as shell syntax. FUSE does not determine event reachability, sanitization, shell semantics, or the runner permissions available to this step; this is a review candidate, not a confirmed exploit. Evidence: - run: echo \"${{ github.event.pull_request.title }}\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/validation.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "endLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "598a468e67c47a75dd631517ac9fbd835ac196a5a48d27dc69c5136d5ebab426:1",
+            "vigilIoTFingerprint/v1": "ba3061ba4de747ff3bc10292527af079ac9865d0944fed3fa8fa2b6d904a4496"
+          },
+          "properties": {
+            "fuseId": "FUSE-GHA-004:.github/workflows/validation.yml:12",
+            "severity": "medium",
+            "confidence": "high",
+            "category": "ci-workflow-security",
+            "analyzer": "github-actions-static",
+            "potentialImpact": "If an attacker can control the value and the expression reaches an executable shell position, injected commands may run with the permissions and accessible secrets of the job.",
+            "remediation": "Pass the expression through a step-level env variable and use a quoted shell variable, or pass it as an input to a reviewed action instead of embedding it in run script text.",
+            "evidence": "- run: echo \"${{ github.event.pull_request.title }}\"",
+            "references": [
+              "https://docs.github.com/en/actions/concepts/security/script-injections"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        }
+      ],
+      "properties": {
+        "generatedBy": {
+          "name": "FUSE",
+          "full_name": "Firmware & Unified Security Engine",
+          "project": "VIGIL",
+          "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "version": "0.7.0rc2"
+        },
+        "target": "VIGIL-FUSE controlled corpus github-actions-positive",
+        "targetLabel": "VIGIL-FUSE controlled corpus github-actions-positive",
+        "profile": "generic",
+        "projectIdentity": {
+          "schema_version": "1.0",
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.0,
+          "domains": {
+            "software": 0.0,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "supporting_signals": [],
+          "complete": true,
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ],
+          "analysis_recommendations": {
+            "recommended": [],
+            "optional": [],
+            "advisory_only": true
+          }
+        },
+        "networkPolicy": "no-network",
+        "softwareSecurity": {
+          "lanes": {
+            "native_python": "skipped",
+            "container_config": "skipped",
+            "native_secrets_all_domains": "skipped",
+            "github_actions": "completed",
+            "dependency_inventory": "skipped",
+            "advisory_matching": "skipped",
+            "git_history_secrets": "skipped",
+            "trivy_secrets": "skipped",
+            "semgrep": "skipped",
+            "codeql": "skipped",
+            "iac": "skipped",
+            "container_image": "skipped"
+          },
+          "finding_count": 0,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0,
+            "unknown": 0
+          },
+          "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+          "dependency_inventory": {
+            "status": "not-requested",
+            "component_count": 0,
+            "components": [],
+            "advisory_match_count": 0,
+            "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+            "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+            "reachability": "unknown"
+          },
+          "reachability": "unknown"
+        },
+        "inputManifestSha256": "55e4e4b1138078b1ab80971778f4c7c065d051eb7b2916efd968170f5e486b42",
+        "analysisPerformed": true,
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "completed",
+            "version": "0.7.0rc2",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          },
+          {
+            "name": "github-actions-static",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          }
+        ],
+        "sarifExport": {
+          "resultsAvailable": 3,
+          "resultsIncluded": 3,
+          "resultsOmitted": 0,
+          "maxBytes": 9437184
+        }
+      }
+    }
+  ]
+}

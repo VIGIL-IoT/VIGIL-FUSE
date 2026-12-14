@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "generated_by": {
+    "name": "FUSE",
+    "full_name": "Firmware & Unified Security Engine",
+    "project": "VIGIL",
+    "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+    "version": "0.7.0rc2"
+  },
+  "report_schema_version": "1.19",
+  "scan": {
+    "target_label": "VIGIL-FUSE controlled corpus zephyr-hardenconfig-negative",
+    "profile": "zephyr",
+    "target_kind": "directory",
+    "network_policy": "no-network",
+    "input_manifest_sha256": "e7ad991be5bf5167cdd66286d7d681b64bafbee45cc65e9e9c2386fd3183b2ba",
+    "configuration": {
+      "profile": "zephyr",
+      "target_kind": "directory",
+      "network_policy": "no-network",
+      "rules_enabled": [
+        "FUSE001",
+        "FUSE002",
+        "FUSE003",
+        "FUSE004",
+        "FUSE005",
+        "FUSE006",
+        "FUSE007",
+        "FUSE-SW001",
+        "FUSE-SW002",
+        "FUSE-SW003",
+        "FUSE-SW004",
+        "FUSE-SW005",
+        "FUSE-MAT-001",
+        "FUSE-MAT-002"
+      ],
+      "analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "completed",
+          "version": "0.7.0rc2",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "skipped",
+          "version": "1.9.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE002",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "skipped",
+          "version": "1.4.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW002",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-MAT-001",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-MAT-002",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "zephyr-hardenconfig",
+          "status": "completed",
+          "version": null,
+          "configuration_sha256": null
+        },
+        {
+          "name": "firmware-candidate-inventory",
+          "status": "completed",
+          "version": null,
+          "configuration_sha256": null
+        },
+        {
+          "name": "platform-build-context",
+          "status": "completed",
+          "version": null,
+          "configuration_sha256": null
+        }
+      ]
+    },
+    "configuration_sha256": "0549bbfc79b7191413ef283143d8b5b36676790154c697a727bb44ade2c13f23",
+    "parse_coverage": [],
+    "project_identity": {
+      "schema_version": "1.0",
+      "primary_type": "unknown",
+      "subtype": null,
+      "confidence": "unknown",
+      "evidence_score": 0.0,
+      "domains": {
+        "software": 0.197,
+        "firmware": 0.423,
+        "embedded": 0.362,
+        "hardware": 0.0,
+        "rtl": 0.0
+      },
+      "supporting_signals": [
+        "Native build manifest present",
+        "Zephyr firmware configuration present",
+        "Zephyr marker: prj.conf"
+      ],
+      "complete": true,
+      "limitations": [
+        "No sufficiently independent project markers were observed."
+      ],
+      "analysis_recommendations": {
+        "recommended": [],
+        "optional": [],
+        "advisory_only": true
+      },
+      "classifications": []
+    }
+  },
+  "artifacts": {
+    "findings.json": {
+      "sha256": "f884d45c7bc7e8de4111afe940ac9797188ca87336e5773f8812b39c0e6fa15a"
+    },
+    "findings.sarif": {
+      "sha256": "b0237802c3fa916b8cfcf4ebc9aa1895b34e932f9c9814351a523d08ca9d67f4"
+    },
+    "findings.txt": {
+      "sha256": "526b69d703f3bd30214c81a0b49e77fca7ee22741cfc7a6523e8f1229aa89705"
+    }
+  }
+}
