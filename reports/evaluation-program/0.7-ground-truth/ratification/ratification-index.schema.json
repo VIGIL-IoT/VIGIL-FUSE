@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/reports/evaluation-program/0.7-ground-truth/ratification/ratification-index.schema.json",
+  "title": "FUSE field-candidate human ratification workbench",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "build_metadata",
+    "input_hashes",
+    "audit",
+    "release_gates",
+    "human_decision_taxonomy",
+    "human_review",
+    "batches",
+    "packets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "fuse_field_ratification_workbench_v1"
+    },
+    "build_metadata": {
+      "type": "object",
+      "required": [
+        "base_main_sha",
+        "generator",
+        "batch_count",
+        "batch_size",
+        "review_order"
+      ],
+      "properties": {
+        "base_main_sha": {
+          "$ref": "#/$defs/sha"
+        },
+        "generator": {
+          "type": "string"
+        },
+        "batch_count": {
+          "const": 10
+        },
+        "batch_size": {
+          "const": 15
+        },
+        "review_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "input_hashes": {
+      "type": "object",
+      "required": [
+        "queue_file",
+        "queue_sha256",
+        "preliminary_file",
+        "preliminary_sha256"
+      ],
+      "properties": {
+        "queue_file": {
+          "type": "string"
+        },
+        "queue_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "preliminary_file": {
+          "type": "string"
+        },
+        "preliminary_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "packet_count",
+        "unique_packet_id_count",
+        "duplicate_audit",
+        "preliminary_disposition_counts",
+        "raw_record_status_counts",
+        "detector_triage_counts",
+        "p0_confirmed",
+        "p1_confirmed",
+        "p2_suspected_occurrences",
+        "p2_suspected_root_cause_count",
+        "p2_suspected_root_causes",
+        "automated_consistency_heuristic_flags"
+      ],
+      "properties": {
+        "packet_count": {
+          "const": 150
+        },
+        "unique_packet_id_count": {
+          "const": 150
+        },
+        "duplicate_audit": {
+          "type": "object"
+        },
+        "preliminary_disposition_counts": {
+          "type": "object"
+        },
+        "raw_record_status_counts": {
+          "type": "object"
+        },
+        "detector_triage_counts": {
+          "type": "object"
+        },
+        "p0_confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p1_confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p2_suspected_occurrences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p2_suspected_root_cause_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p2_suspected_root_causes": {
+          "type": "object"
+        },
+        "automated_consistency_heuristic_flags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "packet_id",
+              "flag"
+            ],
+            "properties": {
+              "packet_id": {
+                "type": "string"
+              },
+              "flag": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "human_decision_taxonomy": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "RATIFY_LIKELY_VALID",
+          "RATIFY_LIKELY_FALSE_POSITIVE",
+          "RATIFY_NEEDS_MORE_EVIDENCE",
+          "REVISE_LIKELY_VALID",
+          "REVISE_LIKELY_FALSE_POSITIVE",
+          "REVISE_NEEDS_MORE_EVIDENCE",
+          "UNABLE_TO_RATIFY"
+        ]
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "human_review": {
+      "$ref": "#/$defs/humanSummary"
+    },
+    "batches": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "batch",
+          "file",
+          "packet_count",
+          "packet_ids"
+        ],
+        "properties": {
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "file": {
+            "type": "string"
+          },
+          "packet_count": {
+            "const": 15
+          },
+          "packet_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 15,
+            "maxItems": 15
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "packets": {
+      "type": "array",
+      "minItems": 150,
+      "maxItems": 150,
+      "items": {
+        "$ref": "#/$defs/packet"
+      }
+    },
+    "release_gates": {
+      "type": "object",
+      "required": [
+        "field_review_gate",
+        "independent_rc2_feedback",
+        "stable_readiness_score",
+        "stable_readiness_percent",
+        "rc3_required",
+        "stable_candidate_prepared"
+      ],
+      "properties": {
+        "field_review_gate": {
+          "type": "string"
+        },
+        "independent_rc2_feedback": {
+          "type": "string"
+        },
+        "stable_readiness_score": {
+          "type": "string"
+        },
+        "stable_readiness_percent": {
+          "type": "string"
+        },
+        "rc3_required": {
+          "type": "string"
+        },
+        "stable_candidate_prepared": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "humanDecision": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "RATIFY_LIKELY_VALID",
+            "RATIFY_LIKELY_FALSE_POSITIVE",
+            "RATIFY_NEEDS_MORE_EVIDENCE",
+            "REVISE_LIKELY_VALID",
+            "REVISE_LIKELY_FALSE_POSITIVE",
+            "REVISE_NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_RATIFY"
+          ]
+        }
+      ]
+    },
+    "humanConfidence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        }
+      ]
+    },
+    "humanSummary": {
+      "type": "object",
+      "required": [
+        "status",
+        "total",
+        "human_reviewed",
+        "human_unreviewed",
+        "ratified_unchanged",
+        "revised",
+        "human_outcomes",
+        "human_confidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "0_150_NOT_STARTED",
+            "PARTIAL",
+            "150_150_COMPLETE"
+          ]
+        },
+        "total": {
+          "const": 150
+        },
+        "human_reviewed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "human_unreviewed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "ratified_unchanged": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "revised": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "human_outcomes": {
+          "type": "object",
+          "required": [
+            "LIKELY_VALID",
+            "LIKELY_FALSE_POSITIVE",
+            "NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_RATIFY"
+          ],
+          "properties": {
+            "LIKELY_VALID": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            "LIKELY_FALSE_POSITIVE": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            "NEEDS_MORE_EVIDENCE": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            "UNABLE_TO_RATIFY": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            }
+          },
+          "additionalProperties": false
+        },
+        "human_confidence": {
+          "type": "object",
+          "required": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ],
+          "properties": {
+            "HIGH": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            "MEDIUM": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            "LOW": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "humanHistoryEntry": {
+      "type": "object",
+      "required": [
+        "human_decision",
+        "human_confidence",
+        "human_notes",
+        "reviewer",
+        "reviewed_at"
+      ],
+      "properties": {
+        "human_decision": {
+          "$ref": "#/$defs/humanDecision"
+        },
+        "human_confidence": {
+          "$ref": "#/$defs/humanConfidence"
+        },
+        "human_notes": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_id",
+        "finding_id",
+        "finding_fingerprint_sha256",
+        "rule_id",
+        "rule_version",
+        "scanner_release",
+        "scanner_source_commit",
+        "scanner_source_commit_provenance",
+        "repository",
+        "repository_commit",
+        "file",
+        "line_start",
+        "line_end",
+        "source_url",
+        "source_role_assessment",
+        "preliminary_disposition",
+        "preliminary_confidence",
+        "preliminary_rationale",
+        "severity_as_reported",
+        "scanner_confidence_as_reported",
+        "detector_assessment",
+        "detector_assessment_note",
+        "detector_triage",
+        "suspected_detector_issue",
+        "raw_record_status",
+        "raw_record_available",
+        "raw_record_match",
+        "raw_record_bundle_reference",
+        "source_context_available",
+        "evidence_summary",
+        "remaining_unknowns",
+        "case_relevant_unknowns",
+        "build_inclusion",
+        "configuration_activation",
+        "runtime_reachability",
+        "human_decision",
+        "human_confidence",
+        "human_notes",
+        "reviewer",
+        "reviewed_at",
+        "human_decision_history"
+      ],
+      "properties": {
+        "packet_id": {
+          "type": "string",
+          "pattern": "^FUSE-REVIEW-[0-9]{3}$"
+        },
+        "finding_id": {
+          "type": "string"
+        },
+        "finding_fingerprint_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "rule_version": {
+          "type": "string"
+        },
+        "scanner_release": {
+          "type": "string"
+        },
+        "scanner_source_commit": {
+          "$ref": "#/$defs/sha"
+        },
+        "scanner_source_commit_provenance": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "repository_commit": {
+          "$ref": "#/$defs/sha"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/.+/blob/[0-9a-f]{40}/.+#L[0-9]+(?:-L[0-9]+)?$"
+        },
+        "source_role_assessment": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "preliminary_disposition": {
+          "enum": [
+            "LIKELY_VALID",
+            "LIKELY_FALSE_POSITIVE",
+            "NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_DETERMINE"
+          ]
+        },
+        "preliminary_confidence": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "preliminary_rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity_as_reported": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "scanner_confidence_as_reported": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "detector_assessment": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "detector_assessment_note": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "detector_triage": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "suspected_detector_issue": {
+          "enum": [
+            "NONE",
+            "P2_SUSPECTED"
+          ]
+        },
+        "raw_record_status": {
+          "enum": [
+            "RAW_RECORD_MATCHED",
+            "SOURCE_CONTEXT_ONLY",
+            "RAW_RECORD_UNAVAILABLE"
+          ]
+        },
+        "raw_record_available": {
+          "type": "boolean"
+        },
+        "raw_record_match": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "raw_record_bundle_reference": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_context_available": {
+          "type": "boolean"
+        },
+        "evidence_summary": {
+          "type": "string"
+        },
+        "remaining_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "case_relevant_unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "build_inclusion": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "configuration_activation": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "runtime_reachability": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "human_decision": {
+          "$ref": "#/$defs/humanDecision"
+        },
+        "human_confidence": {
+          "$ref": "#/$defs/humanConfidence"
+        },
+        "human_notes": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "human_decision_history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/humanHistoryEntry"
+          }
+        }
+      }
+    }
+  }
+}
