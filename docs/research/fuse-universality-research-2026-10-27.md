@@ -19,6 +19,8 @@
 
 **Field follow-up - 28 October 2026:** schema 1.9 adds bounded PlatformIO include provenance and source-filter context, filename/size-only firmware candidates, narrow GitHub Actions workflow checks, and candidate-only KiCad netlist connectivity review. See the [field follow-up](fuse-field-follow-up-2026-10-28.md) for fixtures, pilot validation, and remaining limits.
 
+**Status review, 14 December 2026:** The original P0 CLI foundation remains **IMPLEMENTED**, as recorded in the 28 October implementation note. Among the historical P1 items, advisory severity handling, opt-in Gitleaks history scanning, and baseline review are **IMPLEMENTED**; effective build/applicability context and product-context VEX remain **PARTIAL**; a NIST capability map is **DEFERRED TO 0.8**. Historical P2 exact-match CycloneDX VEX handling is **PARTIAL**. Isolated firmware extraction, versioned cryptographic policy mapping, KEV/EPSS context, manufacturer-support records, and a Scorecard adapter are **DEFERRED TO 0.8**. This note records current implementation state only and does not revise the research findings.
+
 ## Executive recommendation
 
 FUSE should become a universal entry point and evidence layer for embedded security analysis. It should not try to replace every firmware unpacker, general source analyzer, SBOM generator, vulnerability database client, or board-specific hardening tool.

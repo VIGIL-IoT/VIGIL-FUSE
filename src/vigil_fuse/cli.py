@@ -28,7 +28,7 @@ from typing import (
 from . import __version__
 from . import user_state
 from .attribution import citation_cff_text, scan_provenance_json
-from .branding import PRODUCT_FULL_NAME
+from .branding import ORGANIZATION, PRODUCT_FULL_NAME, PRODUCT_NAME
 from .applicability import analyze_report, write_report as write_applicability_report
 from .analyzer_sandbox import AnalyzerSandbox, parse_image_assignments
 from .analyzer_runtime import (
@@ -657,9 +657,9 @@ def _producer_tool_digests(
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="vigil-fuse",
-        description=f"FUSE, the {PRODUCT_FULL_NAME}. A VIGIL Project.",
+        description=f"{PRODUCT_NAME}, the {PRODUCT_FULL_NAME}. A {ORGANIZATION} Project.",
     )
-    parser.add_argument("--version", action="version", version=f"FUSE {__version__}")
+    parser.add_argument("--version", action="version", version=f"{PRODUCT_NAME} {__version__}")
     commands = parser.add_subparsers(dest="command")
     register_frontier_commands(commands)
     register_crypto_commands(commands)
@@ -2293,7 +2293,7 @@ def _doctor(
         _safe_print(json.dumps(report, indent=2, ensure_ascii=True))
         return 0
 
-    _safe_print(f"FUSE {__version__} [AVAILABLE]")
+    _safe_print(f"{PRODUCT_NAME} {__version__} [AVAILABLE]")
     _safe_print(f"Python: {platform.python_version()} ({sys.executable}) [AVAILABLE]")
     _safe_print(f"Platform: {platform.system()} {platform.release()} ({platform.machine()})")
     _safe_print("External tools:")
@@ -2548,7 +2548,7 @@ def _setup(
         _safe_print(
             f"CORE Python {platform.python_version()}: {'AVAILABLE' if valid else 'WRONG_VERSION'}"
         )
-        _safe_print("CORE FUSE package: AVAILABLE")
+        _safe_print(f"CORE {PRODUCT_NAME} package: AVAILABLE")
         _safe_print("Python runtime dependencies: none")
         if dry_run:
             _safe_print("Dry run complete. No downloads or machine changes were made.")
@@ -3328,7 +3328,7 @@ def _scan_plan(
     elif output_format == "sarif":
         raise ValueError("--format sarif is not available with --plan; use text or json")
     else:
-        _safe_print(f"FUSE scan plan for {plan['target']} ({kind}, profile: {profile})")
+        _safe_print(f"{PRODUCT_NAME} scan plan for {plan['target']} ({kind}, profile: {profile})")
         _safe_print("No analyzer ran; this is a bounded path and metadata preview.")
         _safe_print(
             "Project identity: "

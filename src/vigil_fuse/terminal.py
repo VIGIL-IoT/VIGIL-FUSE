@@ -10,6 +10,7 @@ from .branding import (
     BRAND_FRAME_COLOR,
     BRAND_GRADIENT_STOPS,
     CLI_FOOTER_TEXT,
+    ORGANIZATION,
     PRODUCT_FULL_NAME,
     PRODUCT_NAME,
     TAGLINE,
@@ -93,7 +94,7 @@ def show_banner() -> None:
     color = supports_color()
     if columns < 40:
         lines = [
-            _paint(f"{PRODUCT_NAME} by VIGIL", "#A78BFA", color, bold=True),
+            _paint(f"{PRODUCT_NAME} by {ORGANIZATION}", "#A78BFA", color, bold=True),
             _paint(f"v{get_version()}  |  local security"[:columns], "#94A3B8", color),
             _paint(TAGLINE[:columns], "#94A3B8", color),
         ]
@@ -140,16 +141,16 @@ def show_banner() -> None:
                 + _paint(side, frame_color, color)
             )
     else:
-        lines.append(frame("FUSE", tint="#A78BFA"))
+        lines.append(frame(PRODUCT_NAME, tint="#A78BFA"))
 
     lines.extend(
         [
             frame(),
             frame(PRODUCT_FULL_NAME, tint="#E2E8F0"),
             frame(
-                f"by VIGIL   •   v{get_version()}"
+                f"by {ORGANIZATION}   •   v{get_version()}"
                 if unicode_ok
-                else f"by VIGIL   |   v{get_version()}",
+                else f"by {ORGANIZATION}   |   v{get_version()}",
                 tint="#94A3B8",
             ),
             frame(TAGLINE, tint="#94A3B8"),
@@ -190,7 +191,7 @@ def show_first_run_welcome() -> None:
         _paint(line, "#FB7185", color, bold=True)
         for line in wrap(f"Thank you for getting {PRODUCT_NAME}.")
     )
-    lines.extend(wrap(f"{PRODUCT_NAME} is the {PRODUCT_FULL_NAME} by VIGIL."))
+    lines.extend(wrap(f"{PRODUCT_NAME} is the {PRODUCT_FULL_NAME} by {ORGANIZATION}."))
     lines.extend(
         wrap(
             "Your analysis starts locally. Optional analyzers and local reasoning "
@@ -203,7 +204,7 @@ def show_first_run_welcome() -> None:
     quick_start = (
         ("/target .", "set the current repository"),
         ("/plan", "preview analysis"),
-        ("/scan", "run FUSE"),
+        ("/scan", f"run {PRODUCT_NAME}"),
         ("/findings", "review findings"),
         ("/help", "explore commands"),
     )

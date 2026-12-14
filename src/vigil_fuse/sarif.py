@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 from . import __version__
 from .attribution import generated_by_metadata
-from .branding import REPOSITORY_URL
+from .branding import PRODUCT_NAME, REPOSITORY_URL
 from .model import Finding, ScanResult
 from .software_summary import software_summary
 
@@ -228,7 +228,7 @@ def to_sarif(result: ScanResult) -> str:
     run_document: dict[str, object] = {
         "tool": {
             "driver": {
-                "name": "FUSE",
+                "name": PRODUCT_NAME,
                 "version": __version__,
                 "semanticVersion": __version__,
                 "informationUri": REPOSITORY_URL,
