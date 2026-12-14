@@ -72,3 +72,15 @@ is not applicable here.
 - Regressions introduced: no runtime scanner or release behavior changed.
 - Remaining failure categories: verify the history-scoped path audit in hosted CI on this clean branch. The release gates still require genuine human review and external RC2 feedback.
 - Next hypothesis: hosted CI fetches only this clean candidate ancestry, so the full-history privacy check should now pass while the runtime rejection test remains intact.
+
+## Iteration 6: hosted validation on the clean candidate branch
+
+- Change: no application behavior changed after the path-fixture correction. Closed the superseded draft PR #92 and continued on a new branch from main so no published history was rewritten.
+- Root cause addressed: the synthetic Windows profile path exists only as a runtime test value; the tracked-file scan and the hosted candidate-ancestry history scan now pass.
+- Targeted result: the privacy-note test passed 1/1, exercising rejection of the dynamically assembled path.
+- Full benchmark result: the focused 39-test regression passed 39/39. The broader scanner/model benchmark remains unchanged and was not rerun because application behavior did not change.
+- Hosted result on code commit dbcd3247de4e1de99e15a28d97e27b0e48daf0d0: both duplicate FUSE CI runs passed, including repository path audit, quality/self-scan/coverage, CodeQL, Linux/macOS/Windows tests and wheel installs, Docker integration, and Vercel deployment.
+- Pass/total and score: relevant local regression 39/39; all reported hosted checks passed. The workbench is not a model-performance evaluation, so no benchmark score applies.
+- Regressions introduced: none observed. The first branch's privacy-gate failure was fixed without weakening the test or scanner, and that superseded draft was closed.
+- Remaining failure categories: no reproducible implementation or hosted-check failures. Human ratification remains 0/150; independent RC2 testers/runs remain 0/0.
+- Next hypothesis: further engineering is not justified until genuine human case decisions or independent RC2 feedback arrive.
