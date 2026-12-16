@@ -18,13 +18,13 @@ FUSE is a local analysis tool for embedded and IoT repositories. It collects bou
 
 **Canonical repository:** [VIGIL-IoT/VIGIL-FUSE](https://github.com/VIGIL-IoT/VIGIL-FUSE)
 
-**Source version:** `0.7.0rc2`
+**Source version:** `0.7.0`
 
-**Stable release:** `0.6.0`.
+**Stable release:** `0.7.0` (publication follows release qualification).
 
-See the [0.6.0 release notes](docs/releases/0.6.0.md) and [release audit](docs/releases/0.6-readiness.md) for scope, evidence, and limitations.
+See the [0.7.0 release notes](docs/releases/0.7.0.md) and [release audit](docs/releases/0.7-stable-qualification.md) for scope, evidence, and limitations.
 
-This source identifies the 0.7.0rc2 candidate. It is not a stable release; 0.6.0 remains the latest stable release.
+The 0.7.0 promotion follows RC2 technical qualification and bounded delegated field review. Independent user feedback is deferred to post-stable observation by maintainer decision.
 
 The standalone [ShivuXD/FUSE](https://github.com/ShivuXD/FUSE) repository was used for competition and integration work. The canonical repository now carries its adapted production and research features. See the [final migration report](docs/standalone-fuse-final-migration.md) and [machine-readable parity ledger](migration/full-parity-ledger.json) for branch accounting, exclusions, and verification evidence.
 
@@ -42,7 +42,7 @@ vigil-fuse scan path/to/embedded-project --output-dir .fuse-results
 
 To enable MATLAB parsing from this checkout, run `python -m pip install ".[matlab]"`.
 
-The published PyPI `0.6.0` package does not include this development feature; it remains unchanged.
+The `matlab` extra enables bounded MATLAB source analysis without MATLAB itself.
 
 For development, install the optional CLI prompt and development tools:
 

@@ -5,7 +5,7 @@
   "source_dataset": "benchmarks/security-coverage/cases.json",
   "source_dataset_sha256": "a4a4355feca32161ebca7745774d696ce9fb0f1d98174f08bbca5359669b541b",
   "source_evaluation": "reports/security-coverage/current.json",
-  "source_evaluation_sha256": "dbdc7807a15734be0b905954de985c92a866e53f72aac5370468d866903e333f",
+  "source_evaluation_sha256": "2da862e0a5986d36eee832725a898ad2cad80cb6c4c72484662d8c846404f0fe",
   "scanner_rule_versions": {
     "FUSE-MAT-001": "1.0.0",
     "FUSE-MAT-002": "1.0.0",

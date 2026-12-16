@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.7.0 - 2026-12-16
+
+### Release
+
+- Promote the qualified 0.7 line, including build and context evidence, bounded RTL and SystemVerilog analysis, and optional formal validation.
+- Separate passive producer evidence, authorized active validation, and experimental model review. Expand doctor readiness and report coverage and provenance.
+- Preserve the bounded field adjudication and its limitations. Independent RC2 feedback is deferred to post-stable observation by maintainer policy.
+
+See [stable release notes](docs/releases/0.7.0.md) for scope and limitations.
+
 ## 0.7.0-rc2 - 2026-12-13
 
 ### Fixed
