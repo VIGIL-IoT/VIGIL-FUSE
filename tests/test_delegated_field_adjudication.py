@@ -177,9 +177,17 @@ def test_delegated_artifact_matches_frozen_queue_and_schema() -> None:
     assert workbench["human_review"]["human_unreviewed"] == 150
 
 
-def test_policy_proposal_is_separate_and_unapproved() -> None:
-    proposal_path = ROOT / "docs/releases/proposals/0.7-delegated-field-gate-amendment.md"
-    proposal = proposal_path.read_text(encoding="utf-8")
-    assert "**Status: NOT APPROVED.**" in proposal
-    assert "explicit approval" in proposal
-    assert "independent user-feedback gate" in proposal
+def test_approved_policy_preserves_delegated_and_human_boundaries() -> None:
+    policy_path = ROOT / "docs/releases/proposals/0.7-delegated-field-gate-amendment.md"
+    policy = policy_path.read_text(encoding="utf-8")
+    assert "**Status: APPROVED FOR VIGIL-FUSE 0.7 BY MAINTAINER SHANTANU.**" in policy
+    assert "Approved by: `shaxntanu`" in policy
+    assert "Scope: VIGIL-FUSE 0.7 only" in policy
+    assert "human ratification remains 0/150" in policy
+    assert "independent RC2 user-feedback gate" in policy
+    assert "10.5/12 (87.5%)" in policy
+    for name in ("0.7-final-gate-status.md", "0.7-readiness.md", "0.7-stable-qualification.md"):
+        current = (ROOT / "docs/releases" / name).read_text(encoding="utf-8")
+        assert "10.5/12 (87.5%)" in current
+        assert "0/150" in current
+        assert "PENDING" in current
