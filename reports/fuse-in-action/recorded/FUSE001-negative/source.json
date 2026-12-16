@@ -1,0 +1,1 @@
+[{"highlighted_lines":[],"language":"YAML","lines":[{"line":1,"text":"network:"},{"line":2,"text":"  mqtt_password: \"${MQTT_PASSWORD}\""}],"path":"src/config.yaml"}]

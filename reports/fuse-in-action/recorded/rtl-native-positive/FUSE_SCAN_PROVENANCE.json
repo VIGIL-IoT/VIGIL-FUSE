@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "generated_by": {
+    "name": "FUSE",
+    "full_name": "Firmware & Unified Security Engine",
+    "project": "VIGIL",
+    "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+    "version": "0.7.0rc2"
+  },
+  "report_schema_version": "1.19",
+  "scan": {
+    "target_label": "VIGIL-FUSE controlled corpus rtl-native-positive",
+    "profile": "rtl",
+    "target_kind": "directory",
+    "network_policy": "no-network",
+    "input_manifest_sha256": "31174da89226fabc6b674b808586c704617d183de93069e375ae6e1b7c3d2878",
+    "configuration": {
+      "profile": "rtl",
+      "target_kind": "directory",
+      "network_policy": "no-network",
+      "rules_enabled": [
+        "FUSE001",
+        "FUSE002",
+        "FUSE003",
+        "FUSE004",
+        "FUSE005",
+        "FUSE006",
+        "FUSE007",
+        "FUSE-SW001",
+        "FUSE-SW002",
+        "FUSE-SW003",
+        "FUSE-SW004",
+        "FUSE-SW005",
+        "FUSE-MAT-001",
+        "FUSE-MAT-002"
+      ],
+      "analyzers": [
+        {
+          "name": "fuse-native",
+          "status": "completed",
+          "version": "0.7.0rc2",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE001",
+          "status": "skipped",
+          "version": "1.9.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE002",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE003",
+          "status": "skipped",
+          "version": "1.4.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE004",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE005",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE006",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE007",
+          "status": "skipped",
+          "version": "1.2.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW001",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW002",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW003",
+          "status": "skipped",
+          "version": "1.1.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW004",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-SW005",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-MAT-001",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "native-rule:FUSE-MAT-002",
+          "status": "skipped",
+          "version": "1.0.0",
+          "configuration_sha256": null
+        },
+        {
+          "name": "firmware-candidate-inventory",
+          "status": "completed",
+          "version": null,
+          "configuration_sha256": null
+        },
+        {
+          "name": "rtl-security-analysis",
+          "status": "partial",
+          "version": "builtin-1",
+          "configuration_sha256": null
+        }
+      ]
+    },
+    "configuration_sha256": "d4b252037fe5e907db6213701df17a5cfcc5215d718673c7cd07fc18622b160a",
+    "parse_coverage": [
+      {
+        "analyzer": "rtl-security-analysis",
+        "parser": "fuse-rtl-structural",
+        "selected_files": 1,
+        "fully_parsed_files": 0,
+        "partially_parsed_files": 1,
+        "unparseable_files": 0,
+        "unsupported_files": 0,
+        "failed_files": 0,
+        "not_processed_files": 0,
+        "diagnostics": [
+          {
+            "path": "rtl/debug_access.sv",
+            "parser": "fuse-rtl-structural",
+            "status": "partial",
+            "reason": "unsupported-syntax",
+            "error_count": 1,
+            "recovered_regions": null
+          }
+        ],
+        "diagnostics_omitted": 0
+      }
+    ],
+    "project_identity": {
+      "schema_version": "1.0",
+      "primary_type": "unknown",
+      "subtype": null,
+      "confidence": "unknown",
+      "evidence_score": 0.417,
+      "domains": {
+        "software": 0.0,
+        "firmware": 0.0,
+        "embedded": 0.0,
+        "hardware": 0.0,
+        "rtl": 0.417
+      },
+      "supporting_signals": [
+        "RTL or FPGA source directory present",
+        "RTL source files: 1"
+      ],
+      "complete": true,
+      "limitations": [
+        "No sufficiently independent project markers were observed."
+      ],
+      "analysis_recommendations": {
+        "recommended": [],
+        "optional": [],
+        "advisory_only": true
+      },
+      "classifications": []
+    }
+  },
+  "artifacts": {
+    "findings.json": {
+      "sha256": "79ba981606ff94e070d0e8e235f673d0c05019332cd8a964521e46b9aa872627"
+    },
+    "findings.sarif": {
+      "sha256": "42148ee1ab60bb975a6a8598abeecb078498a0aed62f73307727064159153a6b"
+    },
+    "findings.txt": {
+      "sha256": "29a06cf65b3eca8b160eeb942de800aa2c02b590f4f48d5ade169df614c343db"
+    }
+  }
+}

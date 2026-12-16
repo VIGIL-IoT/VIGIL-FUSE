@@ -1,0 +1,501 @@
+{
+  "schema_version": "fuse_in_action_index_v1",
+  "provenance": {
+    "fuse_version": "0.7.0rc2",
+    "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "corpus_branch": "validation/vulnerable-corpus",
+    "corpus_version": "1.0.0",
+    "corpus_sha": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
+    "corpus_manifest_sha256": "6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0",
+    "recorded_case_ids": [
+      "FUSE001-positive",
+      "FUSE001-negative",
+      "FUSE003-positive",
+      "FUSE003-negative",
+      "FUSE006-positive",
+      "FUSE006-negative",
+      "github-actions-positive",
+      "github-actions-negative",
+      "zephyr-hardenconfig-positive",
+      "zephyr-hardenconfig-negative",
+      "rtl-native-positive",
+      "rtl-native-negative",
+      "hardware-exposure",
+      "hardware-safe-control",
+      "product-vex-import"
+    ],
+    "corpus_source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/CORPUS_MANIFEST.json"
+  },
+  "corpus_case_count": 55,
+  "featured_case_ids": [
+    "FUSE001-positive",
+    "FUSE003-positive",
+    "github-actions-positive",
+    "FUSE006-positive",
+    "rtl-native-positive",
+    "hardware-exposure",
+    "product-vex-import"
+  ],
+  "guided_tour_case_ids": [
+    "FUSE001-positive",
+    "github-actions-positive",
+    "rtl-native-positive",
+    "product-vex-import"
+  ],
+  "summary": {
+    "recorded_scenario_count": 15,
+    "corpus_case_count": 55,
+    "rule_count": 12,
+    "analyzer_count": 14,
+    "positive_control_count": 7,
+    "negative_control_count": 6,
+    "abstention_count": 0,
+    "partial_case_count": 4,
+    "partial_or_incomplete_count": 5,
+    "formal_case_count": 0
+  },
+  "filters": {
+    "categories": [
+      "Build configuration",
+      "Dependencies & product context",
+      "GitHub Actions",
+      "Hardware & KiCad",
+      "RTL & SystemVerilog",
+      "Secrets & credentials",
+      "TLS & certificates"
+    ],
+    "languages": [
+      "Artifact metadata",
+      "GitHub Actions YAML",
+      "JSON",
+      "KiCad netlist",
+      "Python",
+      "SystemVerilog",
+      "Text / JSON",
+      "YAML"
+    ],
+    "analyzers": [
+      "firmware-candidate-inventory",
+      "fuse-native",
+      "github-actions-static",
+      "hardware-bom-advisory-static",
+      "kicad-netlist-static",
+      "native-rule:FUSE001",
+      "native-rule:FUSE003",
+      "native-rule:FUSE006",
+      "native-rule:FUSE007",
+      "osv-scanner",
+      "platform-build-context",
+      "rtl-security-analysis",
+      "syft",
+      "zephyr-hardenconfig"
+    ],
+    "rule_ids": [
+      "FUSE-GHA-001",
+      "FUSE-GHA-003",
+      "FUSE-GHA-004",
+      "FUSE-HW-001",
+      "FUSE-HW-ADV-001",
+      "FUSE-HW-BUS-001",
+      "FUSE-HW-MEM-001",
+      "FUSE-RTL-002",
+      "FUSE001",
+      "FUSE003",
+      "FUSE006",
+      "ZEPHYR-HARDENCONFIG"
+    ],
+    "outcomes": [
+      "CANDIDATE_FOUND",
+      "NO_CORRESPONDING_CANDIDATE",
+      "PARTIAL_ANALYSIS"
+    ],
+    "validation_states": [
+      "INCOMPLETE",
+      "NO CANDIDATE",
+      "NOT VALIDATED"
+    ],
+    "artifact_types": [
+      "Build metadata",
+      "Dependency context",
+      "Hardware design",
+      "RTL",
+      "Source",
+      "Workflow"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "FUSE001-positive",
+      "title": "Credential-like literals in configuration",
+      "category": "Secrets & credentials",
+      "language": "YAML",
+      "artifact_type": "Source",
+      "rule_ids": [
+        "FUSE001"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "native-rule:FUSE001"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "completed",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 2,
+      "featured": true,
+      "case_type": "positive",
+      "related_case_id": "FUSE001-negative",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE001/positive/src/config.yaml#L2"
+    },
+    {
+      "case_id": "FUSE001-negative",
+      "title": "Environment placeholder control",
+      "category": "Secrets & credentials",
+      "language": "YAML",
+      "artifact_type": "Source",
+      "rule_ids": [
+        "FUSE001"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "native-rule:FUSE001"
+      ],
+      "outcome": "NO_CORRESPONDING_CANDIDATE",
+      "outcome_label": "No corresponding candidate",
+      "coverage_status": "completed",
+      "validation_state": "NO CANDIDATE",
+      "finding_count": 0,
+      "featured": false,
+      "case_type": "negative",
+      "related_case_id": "FUSE001-positive",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE001/negative/src/config.yaml"
+    },
+    {
+      "case_id": "FUSE003-positive",
+      "title": "TLS peer verification is disabled",
+      "category": "TLS & certificates",
+      "language": "Python",
+      "artifact_type": "Source",
+      "rule_ids": [
+        "FUSE003"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "native-rule:FUSE003"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "completed",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 1,
+      "featured": true,
+      "case_type": "positive",
+      "related_case_id": "FUSE003-negative",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE003/positive/src/client.py#L1"
+    },
+    {
+      "case_id": "FUSE003-negative",
+      "title": "TLS verification remains enabled",
+      "category": "TLS & certificates",
+      "language": "Python",
+      "artifact_type": "Source",
+      "rule_ids": [
+        "FUSE003"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "native-rule:FUSE003"
+      ],
+      "outcome": "NO_CORRESPONDING_CANDIDATE",
+      "outcome_label": "No corresponding candidate",
+      "coverage_status": "completed",
+      "validation_state": "NO CANDIDATE",
+      "finding_count": 0,
+      "featured": false,
+      "case_type": "negative",
+      "related_case_id": "FUSE003-positive",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE003/negative/src/client.py"
+    },
+    {
+      "case_id": "FUSE006-positive",
+      "title": "ESP-IDF image validation setting",
+      "category": "Build configuration",
+      "language": "Artifact metadata",
+      "artifact_type": "Build metadata",
+      "rule_ids": [
+        "FUSE006"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "native-rule:FUSE006",
+        "native-rule:FUSE007"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "completed",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 1,
+      "featured": true,
+      "case_type": "positive",
+      "related_case_id": "FUSE006-negative",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE006/positive"
+    },
+    {
+      "case_id": "FUSE006-negative",
+      "title": "ESP-IDF safe configuration control",
+      "category": "Build configuration",
+      "language": "Artifact metadata",
+      "artifact_type": "Build metadata",
+      "rule_ids": [
+        "FUSE006"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "native-rule:FUSE006",
+        "native-rule:FUSE007"
+      ],
+      "outcome": "NO_CORRESPONDING_CANDIDATE",
+      "outcome_label": "No corresponding candidate",
+      "coverage_status": "completed",
+      "validation_state": "NO CANDIDATE",
+      "finding_count": 0,
+      "featured": false,
+      "case_type": "negative",
+      "related_case_id": "FUSE006-positive",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE006/negative"
+    },
+    {
+      "case_id": "github-actions-positive",
+      "title": "Workflow input reaches a shell step",
+      "category": "GitHub Actions",
+      "language": "GitHub Actions YAML",
+      "artifact_type": "Workflow",
+      "rule_ids": [
+        "FUSE-GHA-001",
+        "FUSE-GHA-003",
+        "FUSE-GHA-004"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "github-actions-static"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "completed",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 3,
+      "featured": true,
+      "case_type": "positive",
+      "related_case_id": "github-actions-negative",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/github-actions-positive/.github/workflows/validation.yml#L4"
+    },
+    {
+      "case_id": "github-actions-negative",
+      "title": "Workflow safe control",
+      "category": "GitHub Actions",
+      "language": "GitHub Actions YAML",
+      "artifact_type": "Workflow",
+      "rule_ids": [
+        "FUSE-GHA-001",
+        "FUSE-GHA-003",
+        "FUSE-GHA-004"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "github-actions-static"
+      ],
+      "outcome": "NO_CORRESPONDING_CANDIDATE",
+      "outcome_label": "No corresponding candidate",
+      "coverage_status": "completed",
+      "validation_state": "NO CANDIDATE",
+      "finding_count": 0,
+      "featured": false,
+      "case_type": "negative",
+      "related_case_id": "github-actions-positive",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/github-actions-negative/.github/workflows/validation.yml"
+    },
+    {
+      "case_id": "zephyr-hardenconfig-positive",
+      "title": "Zephyr hardening report candidate",
+      "category": "Build configuration",
+      "language": "JSON",
+      "artifact_type": "Build metadata",
+      "rule_ids": [
+        "ZEPHYR-HARDENCONFIG"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "platform-build-context",
+        "zephyr-hardenconfig"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "completed",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 1,
+      "featured": false,
+      "case_type": "positive",
+      "related_case_id": "zephyr-hardenconfig-negative",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/zephyr-build-positive/build/hardenconfig.json"
+    },
+    {
+      "case_id": "zephyr-hardenconfig-negative",
+      "title": "Zephyr hardening control",
+      "category": "Build configuration",
+      "language": "JSON",
+      "artifact_type": "Build metadata",
+      "rule_ids": [
+        "ZEPHYR-HARDENCONFIG"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "platform-build-context",
+        "zephyr-hardenconfig"
+      ],
+      "outcome": "NO_CORRESPONDING_CANDIDATE",
+      "outcome_label": "No corresponding candidate",
+      "coverage_status": "completed",
+      "validation_state": "NO CANDIDATE",
+      "finding_count": 0,
+      "featured": false,
+      "case_type": "negative",
+      "related_case_id": "zephyr-hardenconfig-positive",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/zephyr-build-negative/build/hardenconfig.json"
+    },
+    {
+      "case_id": "rtl-native-positive",
+      "title": "RTL debug authorization candidate",
+      "category": "RTL & SystemVerilog",
+      "language": "SystemVerilog",
+      "artifact_type": "RTL",
+      "rule_ids": [
+        "FUSE-RTL-002"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "rtl-security-analysis"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "partial",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 1,
+      "featured": true,
+      "case_type": "positive",
+      "related_case_id": "rtl-native-negative",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/rtl-positive/rtl/debug_access.sv#L1"
+    },
+    {
+      "case_id": "rtl-native-negative",
+      "title": "RTL structural control",
+      "category": "RTL & SystemVerilog",
+      "language": "SystemVerilog",
+      "artifact_type": "RTL",
+      "rule_ids": [
+        "FUSE-RTL-002"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "rtl-security-analysis"
+      ],
+      "outcome": "PARTIAL_ANALYSIS",
+      "outcome_label": "Partial analysis",
+      "coverage_status": "partial",
+      "validation_state": "INCOMPLETE",
+      "finding_count": 0,
+      "featured": false,
+      "case_type": "negative",
+      "related_case_id": "rtl-native-positive",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/rtl-negative/rtl/secure_access.sv"
+    },
+    {
+      "case_id": "hardware-exposure",
+      "title": "Hardware debug and bus candidates",
+      "category": "Hardware & KiCad",
+      "language": "KiCad netlist",
+      "artifact_type": "Hardware design",
+      "rule_ids": [
+        "FUSE-HW-001",
+        "FUSE-HW-ADV-001",
+        "FUSE-HW-BUS-001",
+        "FUSE-HW-MEM-001"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "hardware-bom-advisory-static",
+        "kicad-netlist-static"
+      ],
+      "outcome": "CANDIDATE_FOUND",
+      "outcome_label": "Candidate found",
+      "coverage_status": "detected",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 4,
+      "featured": true,
+      "case_type": "positive",
+      "related_case_id": "hardware-safe-control",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/hardware-exposure/hardware/board.net"
+    },
+    {
+      "case_id": "hardware-safe-control",
+      "title": "Hardware control with partial evidence",
+      "category": "Hardware & KiCad",
+      "language": "Artifact metadata",
+      "artifact_type": "Hardware design",
+      "rule_ids": [
+        "FUSE-HW-001",
+        "FUSE-HW-ADV-001",
+        "FUSE-HW-BUS-001",
+        "FUSE-HW-MEM-001"
+      ],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "hardware-bom-advisory-static",
+        "kicad-netlist-static"
+      ],
+      "outcome": "PARTIAL_ANALYSIS",
+      "outcome_label": "Partial analysis",
+      "coverage_status": "detected",
+      "validation_state": "NOT VALIDATED",
+      "finding_count": 1,
+      "featured": false,
+      "case_type": "partial",
+      "related_case_id": "hardware-exposure",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/hardware-safe"
+    },
+    {
+      "case_id": "product-vex-import",
+      "title": "Reviewed product context import",
+      "category": "Dependencies & product context",
+      "language": "Text / JSON",
+      "artifact_type": "Dependency context",
+      "rule_ids": [],
+      "analyzers": [
+        "firmware-candidate-inventory",
+        "fuse-native",
+        "osv-scanner",
+        "syft"
+      ],
+      "outcome": "PARTIAL_ANALYSIS",
+      "outcome_label": "Partial analysis",
+      "coverage_status": "completed",
+      "validation_state": "INCOMPLETE",
+      "finding_count": 0,
+      "featured": true,
+      "case_type": "optional",
+      "related_case_id": null,
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/capabilities/product-vex/README.txt"
+    }
+  ]
+}

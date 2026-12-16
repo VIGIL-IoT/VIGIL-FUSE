@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FUSE",
+          "version": "0.7.0rc2",
+          "semanticVersion": "0.7.0rc2",
+          "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "rules": [
+            {
+              "id": "FUSE001",
+              "shortDescription": {
+                "text": "Credential-like literal in source"
+              },
+              "fullDescription": {
+                "text": "A credential-related name is assigned a literal or compared with one. Quoted assignments and comparisons include C and C++ character-prefixed string literals. Plain values are also checked in .env files. FUSE cannot determine whether the value is valid or used."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "high",
+                "applicability": "unknown",
+                "validationMethod": "static",
+                "validationStatus": "not-validated",
+                "category": "secrets",
+                "version": "1.9.0"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html"
+            }
+          ]
+        }
+      },
+      "artifacts": [],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "./"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "FUSE001",
+          "level": "warning",
+          "message": {
+            "text": "Credential-like literal in source. A credential-related name is assigned a literal or compared with one. Quoted assignments and comparisons include C and C++ character-prefixed string literals. Plain values are also checked in .env files. FUSE cannot determine whether the value is valid or used. Evidence: mqtt_password: \"[REDACTED]\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "endLine": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "98fb7d1bfc3486eb7a4ba3dbab1b16c149491f631f1b03b491eb3d881fa0bb80:1",
+            "vigilIoTFingerprint/v1": "bf44a22027c3ab0604a1127f4909b72e84fac5f3761d83af9fcfe9d1c9ba2779"
+          },
+          "properties": {
+            "fuseId": "FUSE001:src/config.yaml:2",
+            "severity": "medium",
+            "confidence": "high",
+            "category": "secrets",
+            "analyzer": "fuse-native",
+            "potentialImpact": "If the value is an active credential and the code or firmware is distributed, an unauthorized party may recover it and access the associated service or device.",
+            "remediation": "Remove the literal, rotate the value if it was exposed, and provision secrets through a deployment-specific secret store or protected device provisioning flow.",
+            "evidence": "mqtt_password: \"[REDACTED]\"",
+            "references": [
+              "https://cwe.mitre.org/data/definitions/798.html"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        },
+        {
+          "ruleId": "FUSE001",
+          "level": "warning",
+          "message": {
+            "text": "Credential-like literal in source. A credential-related name is assigned a literal or compared with one. Quoted assignments and comparisons include C and C++ character-prefixed string literals. Plain values are also checked in .env files. FUSE cannot determine whether the value is valid or used. Evidence: #define WIFI_PASSWORD \"[REDACTED]\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "endLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eb59f8e259522c30d7d5f9e753dc093524cbbc349619122a3c810b95cd41d8e3:1",
+            "vigilIoTFingerprint/v1": "d56f0dc65bfe83599b54d699f98656ea46102e05572512121f7be1b5dc75f063"
+          },
+          "properties": {
+            "fuseId": "FUSE001:src/config.yaml:3",
+            "severity": "medium",
+            "confidence": "high",
+            "category": "secrets",
+            "analyzer": "fuse-native",
+            "potentialImpact": "If the value is an active credential and the code or firmware is distributed, an unauthorized party may recover it and access the associated service or device.",
+            "remediation": "Remove the literal, rotate the value if it was exposed, and provision secrets through a deployment-specific secret store or protected device provisioning flow.",
+            "evidence": "#define WIFI_PASSWORD \"[REDACTED]\"",
+            "references": [
+              "https://cwe.mitre.org/data/definitions/798.html"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        }
+      ],
+      "properties": {
+        "generatedBy": {
+          "name": "FUSE",
+          "full_name": "Firmware & Unified Security Engine",
+          "project": "VIGIL",
+          "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "version": "0.7.0rc2"
+        },
+        "target": "VIGIL-FUSE controlled corpus FUSE001-positive",
+        "targetLabel": "VIGIL-FUSE controlled corpus FUSE001-positive",
+        "profile": "generic",
+        "projectIdentity": {
+          "schema_version": "1.0",
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.0,
+          "domains": {
+            "software": 0.0,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "supporting_signals": [],
+          "complete": true,
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ],
+          "analysis_recommendations": {
+            "recommended": [],
+            "optional": [],
+            "advisory_only": true
+          }
+        },
+        "networkPolicy": "no-network",
+        "softwareSecurity": {
+          "lanes": {
+            "native_python": "skipped",
+            "container_config": "skipped",
+            "native_secrets_all_domains": "completed",
+            "github_actions": "skipped",
+            "dependency_inventory": "skipped",
+            "advisory_matching": "skipped",
+            "git_history_secrets": "skipped",
+            "trivy_secrets": "skipped",
+            "semgrep": "skipped",
+            "codeql": "skipped",
+            "iac": "skipped",
+            "container_image": "skipped"
+          },
+          "finding_count": 0,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0,
+            "unknown": 0
+          },
+          "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+          "dependency_inventory": {
+            "status": "not-requested",
+            "component_count": 0,
+            "components": [],
+            "advisory_match_count": 0,
+            "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+            "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+            "reachability": "unknown"
+          },
+          "reachability": "unknown"
+        },
+        "inputManifestSha256": "4a406b3d518b6262b65ea86ff74698df23d3a3be10f4abf76dc2784e6a4015d3",
+        "analysisPerformed": true,
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "completed",
+            "version": "0.7.0rc2",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "completed",
+            "version": "1.9.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          }
+        ],
+        "sarifExport": {
+          "resultsAvailable": 2,
+          "resultsIncluded": 2,
+          "resultsOmitted": 0,
+          "maxBytes": 9437184
+        }
+      }
+    }
+  ]
+}

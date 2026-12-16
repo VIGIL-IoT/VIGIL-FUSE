@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111413">
+    <meta name="description" content="How FUSE in Action records controlled scenarios, pins scanner and corpus provenance, and reports analysis limits.">
+    <link rel="icon" type="image/svg+xml" href="/assets/fuse-mark.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Methodology | FUSE in Action</title>
+  </head>
+  <body class="action-page" data-page="methodology">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><div class="header-inner page-wrap"><a class="brand" href="/" aria-label="FUSE home"><img src="/assets/fuse-mark.svg" alt="" width="34" height="34"><span class="brand-word">FUSE</span><span class="brand-byline">A VIGIL project</span></a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/fuse-in-action/">FUSE in Action</a><a href="/benchmarks/model/">Benchmarks</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/main/docs/usage.md">Docs</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">GitHub</a></nav><div class="header-actions"><a class="header-cta" href="/fuse-in-action/all/">Browse cases <span aria-hidden="true">↗</span></a></div></div></header>
+    <main id="main" class="action-method-main page-wrap">
+      <p class="eyebrow"><span class="signal-mark" aria-hidden="true"></span> Methodology <span class="eyebrow-rule"></span> Data and limits</p>
+      <h1 class="action-page-title">How the demo<br><em>was recorded.</em></h1>
+      <div class="method-disclosure"><span class="state-tag state-partial">CONTROLLED SCENARIOS</span><p>These demonstrations use controlled, versioned repository scenarios so that FUSE behavior can be reproduced exactly. They illustrate scanner behavior and do not estimate real-world vulnerability prevalence or detection accuracy.</p></div>
+      <div class="method-grid">
+        <section class="method-card"><p class="section-index">01 / Source of truth</p><h2>Versioned corpus</h2><p>The scenario definitions and expected signals come from <code>validation/vulnerable-corpus</code>. This snapshot records its exact commit and manifest digest. The public site contains selected excerpts and report data, not the fixture tree.</p><a class="underlined-link" id="corpus-source-link" href="https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/cae7474da8bdfc0416c7137ec4c83f2465ad41c6">Open pinned corpus snapshot <span aria-hidden="true">↗</span></a></section>
+        <section class="method-card"><p class="section-index">02 / Scanner evidence</p><h2>Actual FUSE output</h2><p>Each case is tied to recorded FUSE JSON, SARIF, text output, rule counts, and artifact hashes. A result that differs from the manifest or pinned recording fails the refresh check instead of silently changing the site.</p><p class="method-value" id="fuse-provenance">Loading scanner provenance…</p></section>
+        <section class="method-card"><p class="section-index">03 / Safety boundary</p><h2>Passive scan only</h2><p>The recorded runs used <code>vigil-fuse scan</code> with network access disabled. They did not execute fixture code, start services, run project builds, or create an active validation target. The Vercel site only displays committed data.</p></section>
+        <section class="method-card"><p class="section-index">04 / Coverage</p><h2>Absence is scoped</h2><p>A control case may omit one matching rule while other signals remain. A partial analyzer or unavailable dependency tool is shown as incomplete. Zero findings in an incomplete run is not presented as a clean result.</p></section>
+        <section class="method-card"><p class="section-index">05 / Validation</p><h2>Separate from severity</h2><p>Severity describes potential impact when a finding applies. Confidence reflects the strength of the observed signal. Validation is a distinct report field. The cases here do not claim deployed product behavior or physical reachability.</p></section>
+        <section class="method-card"><p class="section-index">06 / Formal analysis</p><h2>No formal result in this snapshot</h2><p>The corpus manifest lists formal capabilities as not run and has no linked formal case. This demo does not display a proof or counterexample. A future recorded result requires its model, assumptions, bound, backend, and output to be pinned.</p></section>
+      </div>
+      <section class="method-scope"><p class="section-index">Snapshot scope</p><dl id="method-scope-list"><div><dt>Recorded scenarios</dt><dd>Loading</dd></div><div><dt>Corpus cases</dt><dd>Loading</dd></div><div><dt>Corpus version</dt><dd>Loading</dd></div><div><dt>FUSE version</dt><dd>Loading</dd></div></dl></section>
+      <a class="button button-quiet" href="/fuse-in-action/all/">Return to recorded cases <span aria-hidden="true">↗</span></a>
+    </main>
+    <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="/"><img src="/assets/fuse-mark.svg" alt="" width="30" height="30"><span class="brand-word">FUSE</span></a><p>Firmware &amp; Unified Security Engine <span>·</span> A <a href="https://github.com/VIGIL-IoT">VIGIL</a> project</p><nav aria-label="Project links"><a href="/">Home</a><a href="/fuse-in-action/">FUSE in Action</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">Repository</a></nav></div><div class="page-wrap footer-note"><span>Controlled demonstrations. Explicit evidence boundaries.</span><a href="#main">Back to top ↑</a></div></footer>
+  </body>
+</html>

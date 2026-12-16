@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FUSE",
+          "version": "0.7.0rc2",
+          "semanticVersion": "0.7.0rc2",
+          "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "rules": [
+            {
+              "id": "FUSE-HW-MEM-001",
+              "shortDescription": {
+                "text": "External nonvolatile memory identified; protection is unknown"
+              },
+              "fullDescription": {
+                "text": "The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "severity": "unknown",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "medium",
+                "applicability": "candidate",
+                "validationMethod": "static",
+                "validationStatus": "not-validated",
+                "category": "hardware-bus-exposure",
+                "version": "1.0.0"
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "hardware-bom.cdx.json"
+          },
+          "mimeType": "application/vnd.cyclonedx+json",
+          "hashes": {
+            "sha-256": "8c80330ed2ecec5f43382f428e6a76ddd1bbaebccc2baf42cfaf4acc92ef56a7"
+          }
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "./"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "FUSE-HW-MEM-001",
+          "level": "note",
+          "message": {
+            "text": "External nonvolatile memory identified; protection is unknown. The selected BOM identifies a likely external nonvolatile-memory component. This does not establish plaintext storage, readable contents, or physical access. Evidence: BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hardware/bom.csv",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fc87a6c714b7ebb0901a4238d8267947215c4d491713f0a06e5517ac4ca6ebd1:1",
+            "vigilIoTFingerprint/v1": "6bc7fc19f81d185af0d2104c9d5bafe4b8941a05be06c325797f9dac1b3e6808"
+          },
+          "properties": {
+            "fuseId": "FUSE-HW-MEM-001:U2:6bc7fc19f81d",
+            "severity": "unknown",
+            "confidence": "medium",
+            "category": "hardware-bus-exposure",
+            "analyzer": "external-memory-static",
+            "potentialImpact": "If firmware or sensitive data are stored there without effective protection and the bus is accessible, confidentiality or integrity may be affected.",
+            "remediation": "Review the exact memory part, firmware encryption and write-protection configuration, and the selected board netlist before making a security conclusion.",
+            "evidence": "BOM component U2: Synthetic SYNTH-FLASH-001; silicon revision unknown.",
+            "references": [],
+            "component": null,
+            "vexReview": null
+          }
+        }
+      ],
+      "properties": {
+        "generatedBy": {
+          "name": "FUSE",
+          "full_name": "Firmware & Unified Security Engine",
+          "project": "VIGIL",
+          "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "version": "0.7.0rc2"
+        },
+        "target": "VIGIL-FUSE controlled corpus hardware-safe-control",
+        "targetLabel": "VIGIL-FUSE controlled corpus hardware-safe-control",
+        "profile": "generic",
+        "projectIdentity": {
+          "schema_version": "1.0",
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.0,
+          "domains": {
+            "software": 0.0,
+            "firmware": 0.0,
+            "embedded": 0.0,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "supporting_signals": [],
+          "complete": true,
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ],
+          "analysis_recommendations": {
+            "recommended": [],
+            "optional": [],
+            "advisory_only": true
+          }
+        },
+        "networkPolicy": "no-network",
+        "softwareSecurity": {
+          "lanes": {
+            "native_python": "skipped",
+            "container_config": "skipped",
+            "native_secrets_all_domains": "skipped",
+            "github_actions": "skipped",
+            "dependency_inventory": "skipped",
+            "advisory_matching": "skipped",
+            "git_history_secrets": "skipped",
+            "trivy_secrets": "skipped",
+            "semgrep": "skipped",
+            "codeql": "skipped",
+            "iac": "skipped",
+            "container_image": "skipped"
+          },
+          "finding_count": 0,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0,
+            "unknown": 0
+          },
+          "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+          "dependency_inventory": {
+            "status": "not-requested",
+            "component_count": 0,
+            "components": [],
+            "advisory_match_count": 0,
+            "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+            "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+            "reachability": "unknown"
+          },
+          "reachability": "unknown"
+        },
+        "inputManifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "analysisPerformed": true,
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "skipped",
+            "version": "0.7.0rc2",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          },
+          {
+            "name": "kicad-netlist-static",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null,
+            "parseCoverage": {
+              "parser": "expat-kicad-xml",
+              "selected_files": 1,
+              "fully_parsed_files": 1,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics": [],
+              "diagnostics_omitted": 0
+            }
+          },
+          {
+            "name": "hardware-bom-advisory-static",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          }
+        ],
+        "sarifExport": {
+          "resultsAvailable": 1,
+          "resultsIncluded": 1,
+          "resultsOmitted": 0,
+          "maxBytes": 9437184
+        }
+      }
+    }
+  ]
+}

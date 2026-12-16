@@ -1,0 +1,29 @@
+{
+  "schema_version": "fuse_in_action_curation_v1",
+  "featured_case_ids": [
+    "FUSE001-positive",
+    "FUSE003-positive",
+    "github-actions-positive",
+    "FUSE006-positive",
+    "rtl-native-positive",
+    "hardware-exposure",
+    "product-vex-import"
+  ],
+  "cases": [
+    { "case_id": "FUSE001-positive", "title": "Credential-like literals in configuration", "category": "Secrets & credentials", "related_case_id": "FUSE001-negative" },
+    { "case_id": "FUSE001-negative", "title": "Environment placeholder control", "category": "Secrets & credentials", "related_case_id": "FUSE001-positive" },
+    { "case_id": "FUSE003-positive", "title": "TLS peer verification is disabled", "category": "TLS & certificates", "related_case_id": "FUSE003-negative" },
+    { "case_id": "FUSE003-negative", "title": "TLS verification remains enabled", "category": "TLS & certificates", "related_case_id": "FUSE003-positive" },
+    { "case_id": "FUSE006-positive", "title": "ESP-IDF image validation setting", "category": "Build configuration", "related_case_id": "FUSE006-negative" },
+    { "case_id": "FUSE006-negative", "title": "ESP-IDF safe configuration control", "category": "Build configuration", "related_case_id": "FUSE006-positive" },
+    { "case_id": "github-actions-positive", "title": "Workflow input reaches a shell step", "category": "GitHub Actions", "related_case_id": "github-actions-negative" },
+    { "case_id": "github-actions-negative", "title": "Workflow safe control", "category": "GitHub Actions", "related_case_id": "github-actions-positive" },
+    { "case_id": "zephyr-hardenconfig-positive", "title": "Zephyr hardening report candidate", "category": "Build configuration", "related_case_id": "zephyr-hardenconfig-negative" },
+    { "case_id": "zephyr-hardenconfig-negative", "title": "Zephyr hardening control", "category": "Build configuration", "related_case_id": "zephyr-hardenconfig-positive" },
+    { "case_id": "rtl-native-positive", "title": "RTL debug authorization candidate", "category": "RTL & SystemVerilog", "related_case_id": "rtl-native-negative" },
+    { "case_id": "rtl-native-negative", "title": "RTL structural control", "category": "RTL & SystemVerilog", "related_case_id": "rtl-native-positive" },
+    { "case_id": "hardware-exposure", "title": "Hardware debug and bus candidates", "category": "Hardware & KiCad", "related_case_id": "hardware-safe-control" },
+    { "case_id": "hardware-safe-control", "title": "Hardware control with partial evidence", "category": "Hardware & KiCad", "related_case_id": "hardware-exposure" },
+    { "case_id": "product-vex-import", "title": "Reviewed product context import", "category": "Dependencies & product context" }
+  ]
+}

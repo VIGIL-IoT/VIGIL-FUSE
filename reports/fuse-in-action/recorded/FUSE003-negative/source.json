@@ -1,0 +1,1 @@
+[{"highlighted_lines":[],"language":"Python","lines":[{"line":1,"text":"client = requests.get(endpoint, verify=True)"}],"path":"src/client.py"}]

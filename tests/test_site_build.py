@@ -112,6 +112,10 @@ def test_build_preserves_static_routes_assets_and_current_support_matrix() -> No
             DIST / "assets" / "figures" / "fuse-finding-model.svg",
         ),
         (
+            ROOT / "docs" / "figures" / "vigil-fuse-cybersecurity-scanner-banner.png",
+            DIST / "assets" / "figures" / "vigil-fuse-cybersecurity-scanner-banner.png",
+        ),
+        (
             ROOT / "docs" / "figures" / "fuse-trust-boundaries.svg",
             DIST / "assets" / "figures" / "fuse-trust-boundaries.svg",
         ),

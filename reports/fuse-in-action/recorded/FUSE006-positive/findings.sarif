@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "FUSE",
+          "version": "0.7.0rc2",
+          "semanticVersion": "0.7.0rc2",
+          "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "rules": [
+            {
+              "id": "FUSE006",
+              "shortDescription": {
+                "text": "ESP-IDF bootloader image validation is disabled"
+              },
+              "fullDescription": {
+                "text": "A scanned Kconfig-style input or selected generated configuration explicitly enables CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS. ESP-IDF documents that this prevents the bootloader from validating the app image before booting it. This finding does not establish that the file is the active build configuration or that a built image is deployed."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "severity": "medium",
+                "severityBasis": "rule",
+                "severityScore": null,
+                "severityVector": null,
+                "severityVersion": null,
+                "confidence": "high",
+                "applicability": "candidate",
+                "validationMethod": "static",
+                "validationStatus": "not-validated",
+                "category": "boot-integrity",
+                "version": "1.2.0"
+              },
+              "helpUri": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig-reference.html"
+            }
+          ]
+        }
+      },
+      "artifacts": [],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "uri": "./"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "FUSE006",
+          "level": "warning",
+          "message": {
+            "text": "ESP-IDF bootloader image validation is disabled. A scanned Kconfig-style input or selected generated configuration explicitly enables CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS. ESP-IDF documents that this prevents the bootloader from validating the app image before booting it. This finding does not establish that the file is the active build configuration or that a built image is deployed. Evidence: CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS=y"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sdkconfig.defaults",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4e2652a14fdeaf9c44ca59e50613d93547f2a7bccb8d10b7f4e4a232d92b5ec2:1",
+            "vigilIoTFingerprint/v1": "415fb14e3ef133ba7f1890a6d671569316c09d595f85c94308f5672966d575eb"
+          },
+          "properties": {
+            "fuseId": "FUSE006:sdkconfig.defaults:1",
+            "severity": "medium",
+            "confidence": "high",
+            "category": "boot-integrity",
+            "analyzer": "fuse-native",
+            "potentialImpact": "If this setting is active in a deployed build, a corrupted or modified app image may reach execution without the bootloader's normal image-validation step.",
+            "remediation": "Unset CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS unless a reviewed boot-time requirement justifies it. Verify the effective sdkconfig and resulting bootloader configuration for the release build.",
+            "evidence": "CONFIG_BOOTLOADER_SKIP_VALIDATE_ALWAYS=y",
+            "references": [
+              "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig-reference.html"
+            ],
+            "component": null,
+            "vexReview": null
+          }
+        }
+      ],
+      "properties": {
+        "generatedBy": {
+          "name": "FUSE",
+          "full_name": "Firmware & Unified Security Engine",
+          "project": "VIGIL",
+          "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+          "version": "0.7.0rc2"
+        },
+        "target": "VIGIL-FUSE controlled corpus FUSE006-positive",
+        "targetLabel": "VIGIL-FUSE controlled corpus FUSE006-positive",
+        "profile": "esp-idf",
+        "projectIdentity": {
+          "schema_version": "1.0",
+          "primary_type": "unknown",
+          "subtype": null,
+          "confidence": "unknown",
+          "evidence_score": 0.0,
+          "domains": {
+            "software": 0.0,
+            "firmware": 0.423,
+            "embedded": 0.381,
+            "hardware": 0.0,
+            "rtl": 0.0
+          },
+          "supporting_signals": [
+            "ESP-IDF firmware configuration present",
+            "ESP-IDF marker: sdkconfig.defaults"
+          ],
+          "complete": true,
+          "limitations": [
+            "No sufficiently independent project markers were observed."
+          ],
+          "analysis_recommendations": {
+            "recommended": [],
+            "optional": [],
+            "advisory_only": true
+          }
+        },
+        "networkPolicy": "no-network",
+        "softwareSecurity": {
+          "lanes": {
+            "native_python": "skipped",
+            "container_config": "skipped",
+            "native_secrets_all_domains": "skipped",
+            "github_actions": "skipped",
+            "dependency_inventory": "skipped",
+            "advisory_matching": "skipped",
+            "git_history_secrets": "skipped",
+            "trivy_secrets": "skipped",
+            "semgrep": "skipped",
+            "codeql": "skipped",
+            "iac": "skipped",
+            "container_image": "skipped"
+          },
+          "finding_count": 0,
+          "severity_counts": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0,
+            "info": 0,
+            "unknown": 0
+          },
+          "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+          "dependency_inventory": {
+            "status": "not-requested",
+            "component_count": 0,
+            "components": [],
+            "advisory_match_count": 0,
+            "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+            "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+            "reachability": "unknown"
+          },
+          "reachability": "unknown"
+        },
+        "inputManifestSha256": "5308bea9b0881b5b395ff6cf16cc3e266ddefebc7f69c4f66521161858fbf6ba",
+        "analysisPerformed": true,
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "completed",
+            "version": "0.7.0rc2",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "skipped",
+            "version": "1.4.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "completed",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "completed",
+            "version": "1.2.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "configurationSha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "configurationSha256": null
+          }
+        ],
+        "sarifExport": {
+          "resultsAvailable": 1,
+          "resultsIncluded": 1,
+          "resultsOmitted": 0,
+          "maxBytes": 9437184
+        }
+      }
+    }
+  ]
+}

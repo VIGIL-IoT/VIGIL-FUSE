@@ -49,7 +49,13 @@ def test_first_site_change_is_not_skipped_by_vercel_ignore_command() -> None:
     assert set(config) == {"$schema", "buildCommand", "outputDirectory", "headers", "rewrites"}
     assert config["buildCommand"] == "npm run build:site"
     assert config["outputDirectory"] == "dist"
-    assert config["rewrites"] == [{"source": "/(.*)", "destination": "/index.html"}]
+    assert config["rewrites"][-1] == {"source": "/(.*)", "destination": "/index.html"}
+    assert {item["source"] for item in config["rewrites"][:-1]} == {
+        "/fuse-in-action/all",
+        "/fuse-in-action/methodology",
+        "/fuse-in-action/:caseId",
+        "/fuse-in-action/:caseId/",
+    }
 
 
 def test_csp_hashes_match_every_inline_script_and_style_block() -> None:

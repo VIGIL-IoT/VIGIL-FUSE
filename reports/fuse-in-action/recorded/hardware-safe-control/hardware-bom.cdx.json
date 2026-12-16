@@ -1,0 +1,86 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:baa0d208-58d0-4a65-89b7-0249637205a5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-14T14:09:20.361189Z",
+    "component": {
+      "type": "device",
+      "bom-ref": "urn:fuse:hardware:product",
+      "name": "VIGIL-FUSE controlled corpus hardware-safe-control"
+    },
+    "properties": [
+      {
+        "name": "fuse:source-path",
+        "value": "hardware/bom.csv"
+      },
+      {
+        "name": "fuse:source-sha256",
+        "value": "6ac5e6a356deb9d506d5c854e2f077db80f5a8413be19deaf9961a0983a7c135"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "device",
+      "bom-ref": "urn:fuse:hardware:58fd7f93580d5b2c370fb790609be9a385c681fc6b9360a17ccde34069038b28",
+      "name": "Synthetic MCU",
+      "properties": [
+        {
+          "name": "fuse:reference",
+          "value": "U1"
+        },
+        {
+          "name": "fuse:quantity",
+          "value": "1"
+        },
+        {
+          "name": "fuse:part-number",
+          "value": "SYNTH-MCU-001"
+        },
+        {
+          "name": "fuse:description",
+          "value": "Synthetic MCU"
+        },
+        {
+          "name": "fuse:silicon-revision",
+          "value": "unknown"
+        }
+      ],
+      "supplier": {
+        "name": "Synthetic"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "urn:fuse:hardware:efa6d2ae252cc18f4d80cd21728171b6712ec42c4cfff4dbf978d85c5241497f",
+      "name": "SPI flash",
+      "properties": [
+        {
+          "name": "fuse:reference",
+          "value": "U2"
+        },
+        {
+          "name": "fuse:quantity",
+          "value": "1"
+        },
+        {
+          "name": "fuse:part-number",
+          "value": "SYNTH-FLASH-001"
+        },
+        {
+          "name": "fuse:description",
+          "value": "SPI flash"
+        },
+        {
+          "name": "fuse:silicon-revision",
+          "value": "unknown"
+        }
+      ],
+      "supplier": {
+        "name": "Synthetic"
+      }
+    }
+  ]
+}

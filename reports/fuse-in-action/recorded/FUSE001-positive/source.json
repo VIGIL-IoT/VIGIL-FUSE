@@ -1,0 +1,1 @@
+[{"highlighted_lines":[2,3],"language":"YAML","lines":[{"line":1,"text":"network:"},{"line":2,"text":"  mqtt_password: \"SYNTHETIC_CORPUS_ONLY_7Kp4Lm9Qx2Vb\""},{"line":3,"text":"#define WIFI_PASSWORD \"SYNTHETIC_CORPUS_ONLY_3Nd8Rf5Tz1Hc\""}],"path":"src/config.yaml"}]

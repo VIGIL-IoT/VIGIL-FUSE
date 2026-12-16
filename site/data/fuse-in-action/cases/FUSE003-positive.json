@@ -1,0 +1,1388 @@
+{
+  "schema_version": "fuse_in_action_case_v1",
+  "case_id": "FUSE003-positive",
+  "title": "TLS peer verification is disabled",
+  "category": "TLS & certificates",
+  "language": "Python",
+  "artifact_type": "Source",
+  "featured": true,
+  "case_type": "positive",
+  "expected_rule_id": "FUSE003",
+  "expected_signal": "finding",
+  "outcome": "CANDIDATE_FOUND",
+  "outcome_label": "Candidate found",
+  "related_case_id": "FUSE003-negative",
+  "condition": "The sample disables certificate verification on an HTTPS request.",
+  "rule_ids": [
+    "FUSE003"
+  ],
+  "rule_versions": [
+    "1.4.0"
+  ],
+  "analyzers": [
+    "firmware-candidate-inventory",
+    "fuse-native",
+    "native-rule:FUSE003"
+  ],
+  "finding_count": 1,
+  "finding_summary": "TLS peer verification appears disabled",
+  "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE003/positive/src/client.py#L1",
+  "repository_view": {
+    "fixture_path": "fixtures/source/FUSE003/positive",
+    "tree": [
+      {
+        "path": "src/client.py",
+        "sha256": "9c16d69dafbcfc3469df7eac64e448b62eb3228ee268840a9d133cc2e2c67e06",
+        "highlighted": true,
+        "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE003/positive/src/client.py"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "highlighted_lines": [
+        1
+      ],
+      "language": "Python",
+      "lines": [
+        {
+          "line": 1,
+          "text": "client = requests.get(\"https://device.example\", verify=False)"
+        }
+      ],
+      "path": "src/client.py",
+      "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE003/positive/src/client.py#L1"
+    }
+  ],
+  "fuse_scan": {
+    "target_label": "VIGIL-FUSE controlled corpus FUSE003-positive",
+    "profile": "generic",
+    "summary": {
+      "files_discovered": 1,
+      "files_selected": 1,
+      "files_filtered": 0,
+      "files_scanned": 1,
+      "source_bytes_read": 62,
+      "files_skipped": 0,
+      "analysis_performed": true,
+      "finding_count": 1,
+      "severity_counts": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      }
+    },
+    "coverage_status": "completed",
+    "support": {
+      "capability_id": "source.generic",
+      "label": "basic",
+      "status": "completed",
+      "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+      "limitations": [
+        "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+        "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+        "No build resolution",
+        "No runtime or device validation"
+      ]
+    },
+    "analyzer_statuses": [
+      {
+        "name": "fuse-native",
+        "status": "completed",
+        "version": "0.7.0rc2",
+        "detail": "Native rules completed.",
+        "findings": 1,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE001",
+        "status": "skipped",
+        "version": "1.9.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE002",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE003",
+        "status": "completed",
+        "version": "1.4.0",
+        "detail": "Evaluated 1 selected input(s).",
+        "findings": 1,
+        "configuration_sha256": null,
+        "parse_coverage": {
+          "parser": "python-ast",
+          "selected_files": 1,
+          "fully_parsed_files": 1,
+          "partially_parsed_files": 0,
+          "unparseable_files": 0,
+          "unsupported_files": 0,
+          "failed_files": 0,
+          "not_processed_files": 0,
+          "diagnostics": [],
+          "diagnostics_omitted": 0
+        }
+      },
+      {
+        "name": "native-rule:FUSE004",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE005",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE006",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE007",
+        "status": "skipped",
+        "version": "1.2.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW003",
+        "status": "skipped",
+        "version": "1.1.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW004",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-SW005",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-001",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "native-rule:FUSE-MAT-002",
+        "status": "skipped",
+        "version": "1.0.0",
+        "detail": "No selected input matched this rule's supported input scope.",
+        "findings": 0,
+        "configuration_sha256": null
+      },
+      {
+        "name": "firmware-candidate-inventory",
+        "status": "completed",
+        "version": null,
+        "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+        "findings": 0,
+        "configuration_sha256": null
+      }
+    ],
+    "findings_by_rule": {
+      "FUSE003": 1
+    },
+    "exit_code": 0
+  },
+  "findings": [
+    {
+      "id": "FUSE003:src/client.py:1",
+      "fingerprint": "597c94223b7387229278213a77fa9b862a1b7d5148583ee5eff2edbbaaee59bd",
+      "rule_id": "FUSE003",
+      "rule_version": "1.4.0",
+      "analyzer": "fuse-native",
+      "title": "TLS peer verification appears disabled",
+      "severity": "high",
+      "confidence": "high",
+      "category": "transport-security",
+      "location": {
+        "file": "src/client.py",
+        "start_line": 1,
+        "end_line": 1
+      },
+      "evidence": "verify=False",
+      "explanation": "The source contains an explicit setting or API commonly used to bypass TLS certificate or hostname verification. FUSE does not establish that this path runs.",
+      "potential_impact": "If used for a network connection, disabling verification can allow an active attacker to impersonate the peer and intercept or alter traffic.",
+      "remediation": "Enable certificate-chain and hostname verification, install the correct trust anchor, and use a test-only override that cannot enter production builds.",
+      "references": [
+        "https://cwe.mitre.org/data/definitions/295.html"
+      ],
+      "applicability": "unknown",
+      "validation_method": "static",
+      "validation_status": "not-validated",
+      "severity_basis": "rule",
+      "severity_score": null,
+      "severity_vector": null,
+      "severity_version": null,
+      "component": null,
+      "vex_review": null
+    }
+  ],
+  "evidence": {
+    "observed": [
+      {
+        "finding_id": "FUSE003:src/client.py:1",
+        "rule_id": "FUSE003",
+        "file": "src/client.py",
+        "start_line": 1,
+        "text": "verify=False"
+      }
+    ],
+    "interpretation": [
+      {
+        "finding_id": "FUSE003:src/client.py:1",
+        "explanation": "The source contains an explicit setting or API commonly used to bypass TLS certificate or hostname verification. FUSE does not establish that this path runs.",
+        "potential_impact": "If used for a network connection, disabling verification can allow an active attacker to impersonate the peer and intercept or alter traffic.",
+        "remediation": "Enable certificate-chain and hostname verification, install the correct trust anchor, and use a test-only override that cannot enter production builds."
+      }
+    ]
+  },
+  "context": {
+    "applicability": [
+      {
+        "finding_id": "FUSE003:src/client.py:1",
+        "applicability": "unknown",
+        "validation_method": "static",
+        "validation_status": "not-validated"
+      }
+    ],
+    "report_context": {
+      "project_identity": {
+        "schema_version": "1.0",
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "evidence_score": 0.197,
+        "domains": {
+          "software": 0.197,
+          "firmware": 0,
+          "embedded": 0,
+          "hardware": 0,
+          "rtl": 0
+        },
+        "supporting_signals": [
+          "Source files: 1"
+        ],
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "analysis_recommendations": {
+          "recommended": [],
+          "optional": [],
+          "advisory_only": true
+        },
+        "classifications": []
+      },
+      "project_inventory": {
+        "source": "bounded-project-identity-paths",
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "files_observed": 1,
+        "languages": {
+          "Python": 1
+        },
+        "dependency_manifests": {}
+      },
+      "software_security": {
+        "lanes": {
+          "native_python": "skipped",
+          "container_config": "skipped",
+          "native_secrets_all_domains": "skipped",
+          "github_actions": "skipped",
+          "dependency_inventory": "skipped",
+          "advisory_matching": "skipped",
+          "git_history_secrets": "skipped",
+          "trivy_secrets": "skipped",
+          "semgrep": "skipped",
+          "codeql": "skipped",
+          "iac": "skipped",
+          "container_image": "skipped"
+        },
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        },
+        "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+        "dependency_inventory": {
+          "status": "not-requested",
+          "component_count": 0,
+          "components": [],
+          "advisory_match_count": 0,
+          "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+          "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+          "reachability": "unknown"
+        },
+        "reachability": "unknown"
+      },
+      "github_actions": {
+        "status": "not-detected",
+        "workflow_count": 0,
+        "files": [],
+        "non_sha_action_reference_count": 0,
+        "floating_branch_reference_count": 0,
+        "finding_count": 0,
+        "limitations": []
+      },
+      "build_context": {
+        "platformio": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "default_environments": [],
+          "selected_environments": [],
+          "selection_source": "not-requested",
+          "environments": [],
+          "configurations": [],
+          "limitations": []
+        },
+        "compilation_database": {
+          "status": "not-detected",
+          "path": null,
+          "context_id": null,
+          "selection_source": "not-requested",
+          "path_case_sensitive": null,
+          "sha256": null,
+          "byte_size": 0,
+          "entry_count": 0,
+          "unique_translation_units": 0,
+          "in_target_source_count": 0,
+          "external_source_count": 0,
+          "compiler_families": {},
+          "malformed_entries": 0,
+          "sources": [],
+          "omitted_source_count": 0,
+          "source_membership_complete": false,
+          "limitations": []
+        }
+      },
+      "hardware_inventory": {
+        "scope": "directory",
+        "complete": true,
+        "present": false,
+        "file_count": 0,
+        "category_counts": {},
+        "artifacts": [],
+        "rtl_analysis": {
+          "status": "not-detected",
+          "backend": "FUSE structural parser",
+          "version": "builtin-1",
+          "file_count": 0,
+          "module_count": 0,
+          "package_count": 0,
+          "testbench_count": 0,
+          "top_module_candidates": [],
+          "declared_top_modules": [],
+          "files": [],
+          "related_files": [],
+          "evidence": [],
+          "omitted_files": 0,
+          "omitted_units": 0,
+          "omitted_evidence": 0,
+          "limitations": []
+        }
+      },
+      "hardware_netlist": {
+        "status": "not-detected",
+        "path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "component_count": 0,
+        "net_count": 0,
+        "debug_net_candidates": [],
+        "limitations": []
+      },
+      "hardware_bom": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "format": null,
+        "component_count": 0,
+        "quantity_total": 0,
+        "components": [],
+        "limitations": []
+      },
+      "product_context": {
+        "product_purl": null,
+        "vex_import": {
+          "status": "not-requested",
+          "source_path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "product_purl": null,
+          "record_count": 0,
+          "matched_findings": 0,
+          "unmatched_records": 0,
+          "limitations": []
+        }
+      },
+      "provenance": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "predicate_type": null,
+        "builder_id": null,
+        "build_type": null,
+        "subject_name": null,
+        "subject_sha256": null,
+        "signature_verified": false,
+        "limitations": []
+      },
+      "project_context": {
+        "framework": null,
+        "status": "not-detected",
+        "project_detected": false,
+        "build_dir": null,
+        "target": null,
+        "board": null,
+        "framework_version": null,
+        "adapter_capability_id": null,
+        "adapter_support_label": "planned",
+        "evidence": [],
+        "configuration_files": [],
+        "settings": [],
+        "configuration_origin": {
+          "status": "not-inspected",
+          "selected_sdkconfig": null,
+          "selected_sdkconfig_source": "none",
+          "defaults_source": "not-applicable",
+          "defaults_order_resolved": false,
+          "default_files": [],
+          "limitations": []
+        },
+        "component_lock": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "lock_version": null,
+          "target": null,
+          "selected_target_match": null,
+          "manifest_hash": null,
+          "manifest_freshness": "unverified",
+          "direct_dependencies": [],
+          "components": [],
+          "limitations": []
+        },
+        "limitations": []
+      }
+    }
+  },
+  "validation": {
+    "state": "NOT VALIDATED",
+    "findings": [
+      {
+        "finding_id": "FUSE003:src/client.py:1",
+        "method": "static",
+        "status": "not-validated"
+      }
+    ],
+    "analyzer_coverage": "completed"
+  },
+  "limitations": [
+    "The sample disables certificate verification on an HTTPS request.",
+    "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+    "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+    "No build resolution",
+    "No runtime or device validation",
+    "Finding applicability is unknown in the recorded report.",
+    "This finding has no stronger validation result in the recorded run."
+  ],
+  "report_preview": {
+    "canonical_json": {
+      "schema_version": "1.19",
+      "tool": {
+        "name": "FUSE",
+        "version": "0.7.0rc2"
+      },
+      "generated_by": {
+        "name": "FUSE",
+        "full_name": "Firmware & Unified Security Engine",
+        "project": "VIGIL",
+        "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+        "version": "0.7.0rc2"
+      },
+      "producer_federation": {
+        "schema_version": "0.1",
+        "profile": "unselected",
+        "plan_only": true,
+        "routes": [],
+        "runs": []
+      },
+      "target": "VIGIL-FUSE controlled corpus FUSE003-positive",
+      "scan": {
+        "target_kind": "directory",
+        "profile": "generic",
+        "network_policy": "no-network",
+        "target_label": "VIGIL-FUSE controlled corpus FUSE003-positive",
+        "started_at": "2026-12-14T14:09:00Z",
+        "completed_at": "2026-12-14T14:09:01Z",
+        "input_manifest_sha256": "9513b712264550a98c2a42a0bc26ad7bce23ab8ebdd6d35011f2caa1b965d7f7",
+        "rule_packs": []
+      },
+      "summary": {
+        "files_discovered": 1,
+        "files_selected": 1,
+        "files_filtered": 0,
+        "files_scanned": 1,
+        "source_bytes_read": 62,
+        "files_skipped": 0,
+        "analysis_performed": true,
+        "finding_count": 1,
+        "severity_counts": {
+          "critical": 0,
+          "high": 1,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        }
+      },
+      "coverage": {
+        "files_skipped_by_reason": {},
+        "encoding_fallback": {
+          "encoding": "iso-8859-1",
+          "count": 0,
+          "files": [],
+          "omitted_count": 0
+        },
+        "discovery_complete": true,
+        "limits_reached": [],
+        "input_inventory": {
+          "scope": "Regular non-symbolic files encountered under traversed target paths that are not selected by the active source profile. Configured and generated directories and explicit excludes are omitted; include patterns affect selected source files only. Separate inventory stages may still classify a file type.",
+          "complete": true,
+          "unsupported_file_count": 0,
+          "unsupported_file_types": {}
+        },
+        "support": {
+          "capability_id": "source.generic",
+          "label": "basic",
+          "status": "completed",
+          "scope": "Selected strict Python AST rules with bounded per-rule parse coverage, plus existing source/configuration checks including the Dockerfile line recognizer.",
+          "limitations": [
+            "Malformed selected Python inputs make the affected semantic rule partial; syntax-independent checks continue only within their existing scope",
+            "No general semantic parser is claimed for C/C++, Dockerfiles, or workflow YAML",
+            "No build resolution",
+            "No runtime or device validation"
+          ]
+        },
+        "rules_available": [
+          "FUSE001",
+          "FUSE002",
+          "FUSE003",
+          "FUSE004",
+          "FUSE005",
+          "FUSE006",
+          "FUSE007",
+          "FUSE-SW001",
+          "FUSE-SW002",
+          "FUSE-SW003",
+          "FUSE-SW004",
+          "FUSE-SW005",
+          "FUSE-MAT-001",
+          "FUSE-MAT-002"
+        ],
+        "rules_enabled": [
+          "FUSE001",
+          "FUSE002",
+          "FUSE003",
+          "FUSE004",
+          "FUSE005",
+          "FUSE006",
+          "FUSE007",
+          "FUSE-SW001",
+          "FUSE-SW002",
+          "FUSE-SW003",
+          "FUSE-SW004",
+          "FUSE-SW005",
+          "FUSE-MAT-001",
+          "FUSE-MAT-002"
+        ],
+        "analyzers": [
+          {
+            "name": "fuse-native",
+            "status": "completed",
+            "version": "0.7.0rc2",
+            "detail": "Native rules completed.",
+            "findings": 1,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE001",
+            "status": "skipped",
+            "version": "1.9.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE002",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE003",
+            "status": "completed",
+            "version": "1.4.0",
+            "detail": "Evaluated 1 selected input(s).",
+            "findings": 1,
+            "configuration_sha256": null,
+            "parse_coverage": {
+              "parser": "python-ast",
+              "selected_files": 1,
+              "fully_parsed_files": 1,
+              "partially_parsed_files": 0,
+              "unparseable_files": 0,
+              "unsupported_files": 0,
+              "failed_files": 0,
+              "not_processed_files": 0,
+              "diagnostics": [],
+              "diagnostics_omitted": 0
+            }
+          },
+          {
+            "name": "native-rule:FUSE004",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE005",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE006",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE007",
+            "status": "skipped",
+            "version": "1.2.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW003",
+            "status": "skipped",
+            "version": "1.1.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW004",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-SW005",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-001",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "native-rule:FUSE-MAT-002",
+            "status": "skipped",
+            "version": "1.0.0",
+            "detail": "No selected input matched this rule's supported input scope.",
+            "findings": 0,
+            "configuration_sha256": null
+          },
+          {
+            "name": "firmware-candidate-inventory",
+            "status": "completed",
+            "version": null,
+            "detail": "Recorded 0 filename and size candidate(s); no image contents were read or verified.",
+            "findings": 0,
+            "configuration_sha256": null
+          }
+        ]
+      },
+      "project_identity": {
+        "schema_version": "1.0",
+        "primary_type": "unknown",
+        "subtype": null,
+        "confidence": "unknown",
+        "evidence_score": 0.197,
+        "domains": {
+          "software": 0.197,
+          "firmware": 0,
+          "embedded": 0,
+          "hardware": 0,
+          "rtl": 0
+        },
+        "supporting_signals": [
+          "Source files: 1"
+        ],
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "analysis_recommendations": {
+          "recommended": [],
+          "optional": [],
+          "advisory_only": true
+        },
+        "classifications": []
+      },
+      "project_inventory": {
+        "source": "bounded-project-identity-paths",
+        "complete": true,
+        "limitations": [
+          "No sufficiently independent project markers were observed."
+        ],
+        "files_observed": 1,
+        "languages": {
+          "Python": 1
+        },
+        "dependency_manifests": {}
+      },
+      "software_security": {
+        "lanes": {
+          "native_python": "skipped",
+          "container_config": "skipped",
+          "native_secrets_all_domains": "skipped",
+          "github_actions": "skipped",
+          "dependency_inventory": "skipped",
+          "advisory_matching": "skipped",
+          "git_history_secrets": "skipped",
+          "trivy_secrets": "skipped",
+          "semgrep": "skipped",
+          "codeql": "skipped",
+          "iac": "skipped",
+          "container_image": "skipped"
+        },
+        "finding_count": 0,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0,
+          "unknown": 0
+        },
+        "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+        "dependency_inventory": {
+          "status": "not-requested",
+          "component_count": 0,
+          "components": [],
+          "advisory_match_count": 0,
+          "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+          "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+          "reachability": "unknown"
+        },
+        "reachability": "unknown"
+      },
+      "facts": [],
+      "hardware_inventory": {
+        "scope": "directory",
+        "complete": true,
+        "present": false,
+        "file_count": 0,
+        "category_counts": {},
+        "artifacts": [],
+        "rtl_analysis": {
+          "status": "not-detected",
+          "backend": "FUSE structural parser",
+          "version": "builtin-1",
+          "file_count": 0,
+          "module_count": 0,
+          "package_count": 0,
+          "testbench_count": 0,
+          "top_module_candidates": [],
+          "declared_top_modules": [],
+          "files": [],
+          "related_files": [],
+          "evidence": [],
+          "omitted_files": 0,
+          "omitted_units": 0,
+          "omitted_evidence": 0,
+          "limitations": []
+        }
+      },
+      "firmware_candidates": {
+        "status": "complete",
+        "scope": "bounded filename and size inventory across source and common output directories",
+        "candidate_count": 0,
+        "extension_counts": {},
+        "candidates": [],
+        "omitted_count": 0,
+        "limitations": []
+      },
+      "github_actions": {
+        "status": "not-detected",
+        "workflow_count": 0,
+        "files": [],
+        "non_sha_action_reference_count": 0,
+        "floating_branch_reference_count": 0,
+        "finding_count": 0,
+        "limitations": []
+      },
+      "hardware_netlist": {
+        "status": "not-detected",
+        "path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "component_count": 0,
+        "net_count": 0,
+        "debug_net_candidates": [],
+        "limitations": []
+      },
+      "build_context": {
+        "platformio": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "default_environments": [],
+          "selected_environments": [],
+          "selection_source": "not-requested",
+          "environments": [],
+          "configurations": [],
+          "limitations": []
+        },
+        "compilation_database": {
+          "status": "not-detected",
+          "path": null,
+          "context_id": null,
+          "selection_source": "not-requested",
+          "path_case_sensitive": null,
+          "sha256": null,
+          "byte_size": 0,
+          "entry_count": 0,
+          "unique_translation_units": 0,
+          "in_target_source_count": 0,
+          "external_source_count": 0,
+          "compiler_families": {},
+          "malformed_entries": 0,
+          "sources": [],
+          "omitted_source_count": 0,
+          "source_membership_complete": false,
+          "limitations": []
+        }
+      },
+      "hardware_bom": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "format": null,
+        "component_count": 0,
+        "quantity_total": 0,
+        "components": [],
+        "limitations": []
+      },
+      "product_context": {
+        "product_purl": null,
+        "vex_import": {
+          "status": "not-requested",
+          "source_path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "product_purl": null,
+          "record_count": 0,
+          "matched_findings": 0,
+          "unmatched_records": 0,
+          "limitations": []
+        }
+      },
+      "provenance": {
+        "status": "not-requested",
+        "source_path": null,
+        "sha256": null,
+        "byte_size": 0,
+        "predicate_type": null,
+        "builder_id": null,
+        "build_type": null,
+        "subject_name": null,
+        "subject_sha256": null,
+        "signature_verified": false,
+        "limitations": []
+      },
+      "project_context": {
+        "framework": null,
+        "status": "not-detected",
+        "project_detected": false,
+        "build_dir": null,
+        "target": null,
+        "board": null,
+        "framework_version": null,
+        "adapter_capability_id": null,
+        "adapter_support_label": "planned",
+        "evidence": [],
+        "configuration_files": [],
+        "settings": [],
+        "configuration_origin": {
+          "status": "not-inspected",
+          "selected_sdkconfig": null,
+          "selected_sdkconfig_source": "none",
+          "defaults_source": "not-applicable",
+          "defaults_order_resolved": false,
+          "default_files": [],
+          "limitations": []
+        },
+        "component_lock": {
+          "status": "not-detected",
+          "path": null,
+          "sha256": null,
+          "byte_size": 0,
+          "lock_version": null,
+          "target": null,
+          "selected_target_match": null,
+          "manifest_hash": null,
+          "manifest_freshness": "unverified",
+          "direct_dependencies": [],
+          "components": [],
+          "limitations": []
+        },
+        "limitations": []
+      },
+      "findings": [
+        {
+          "id": "FUSE003:src/client.py:1",
+          "fingerprint": "597c94223b7387229278213a77fa9b862a1b7d5148583ee5eff2edbbaaee59bd",
+          "rule_id": "FUSE003",
+          "rule_version": "1.4.0",
+          "analyzer": "fuse-native",
+          "title": "TLS peer verification appears disabled",
+          "severity": "high",
+          "confidence": "high",
+          "category": "transport-security",
+          "location": {
+            "file": "src/client.py",
+            "start_line": 1,
+            "end_line": 1
+          },
+          "evidence": "verify=False",
+          "explanation": "The source contains an explicit setting or API commonly used to bypass TLS certificate or hostname verification. FUSE does not establish that this path runs.",
+          "potential_impact": "If used for a network connection, disabling verification can allow an active attacker to impersonate the peer and intercept or alter traffic.",
+          "remediation": "Enable certificate-chain and hostname verification, install the correct trust anchor, and use a test-only override that cannot enter production builds.",
+          "references": [
+            "https://cwe.mitre.org/data/definitions/295.html"
+          ],
+          "applicability": "unknown",
+          "validation_method": "static",
+          "validation_status": "not-validated",
+          "severity_basis": "rule",
+          "severity_score": null,
+          "severity_vector": null,
+          "severity_version": null,
+          "component": null,
+          "vex_review": null
+        }
+      ],
+      "artifacts": []
+    },
+    "sarif": {
+      "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+      "version": "2.1.0",
+      "runs": [
+        {
+          "tool": {
+            "driver": {
+              "name": "FUSE",
+              "version": "0.7.0rc2",
+              "semanticVersion": "0.7.0rc2",
+              "informationUri": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+              "rules": [
+                {
+                  "id": "FUSE003",
+                  "shortDescription": {
+                    "text": "TLS peer verification appears disabled"
+                  },
+                  "fullDescription": {
+                    "text": "The source contains an explicit setting or API commonly used to bypass TLS certificate or hostname verification. FUSE does not establish that this path runs."
+                  },
+                  "defaultConfiguration": {
+                    "level": "error"
+                  },
+                  "properties": {
+                    "severity": "high",
+                    "severityBasis": "rule",
+                    "severityScore": null,
+                    "severityVector": null,
+                    "severityVersion": null,
+                    "confidence": "high",
+                    "applicability": "unknown",
+                    "validationMethod": "static",
+                    "validationStatus": "not-validated",
+                    "category": "transport-security",
+                    "version": "1.4.0"
+                  },
+                  "helpUri": "https://cwe.mitre.org/data/definitions/295.html"
+                }
+              ]
+            }
+          },
+          "artifacts": [],
+          "originalUriBaseIds": {
+            "%SRCROOT%": {
+              "uri": "./"
+            }
+          },
+          "results": [
+            {
+              "ruleId": "FUSE003",
+              "level": "error",
+              "message": {
+                "text": "TLS peer verification appears disabled. The source contains an explicit setting or API commonly used to bypass TLS certificate or hostname verification. FUSE does not establish that this path runs. Evidence: verify=False"
+              },
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "src/client.py",
+                      "uriBaseId": "%SRCROOT%"
+                    },
+                    "region": {
+                      "startLine": 1,
+                      "endLine": 1
+                    }
+                  }
+                }
+              ],
+              "partialFingerprints": {
+                "primaryLocationLineHash": "f069d11494dad698a0725923ce40995ae00d47a190fef4dbea454faed73dc4a3:1",
+                "vigilIoTFingerprint/v1": "597c94223b7387229278213a77fa9b862a1b7d5148583ee5eff2edbbaaee59bd"
+              },
+              "properties": {
+                "fuseId": "FUSE003:src/client.py:1",
+                "severity": "high",
+                "confidence": "high",
+                "category": "transport-security",
+                "analyzer": "fuse-native",
+                "potentialImpact": "If used for a network connection, disabling verification can allow an active attacker to impersonate the peer and intercept or alter traffic.",
+                "remediation": "Enable certificate-chain and hostname verification, install the correct trust anchor, and use a test-only override that cannot enter production builds.",
+                "evidence": "verify=False",
+                "references": [
+                  "https://cwe.mitre.org/data/definitions/295.html"
+                ],
+                "component": null,
+                "vexReview": null
+              }
+            }
+          ],
+          "properties": {
+            "generatedBy": {
+              "name": "FUSE",
+              "full_name": "Firmware & Unified Security Engine",
+              "project": "VIGIL",
+              "repository": "https://github.com/VIGIL-IoT/VIGIL-FUSE",
+              "version": "0.7.0rc2"
+            },
+            "target": "VIGIL-FUSE controlled corpus FUSE003-positive",
+            "targetLabel": "VIGIL-FUSE controlled corpus FUSE003-positive",
+            "profile": "generic",
+            "projectIdentity": {
+              "schema_version": "1.0",
+              "primary_type": "unknown",
+              "subtype": null,
+              "confidence": "unknown",
+              "evidence_score": 0.197,
+              "domains": {
+                "software": 0.197,
+                "firmware": 0,
+                "embedded": 0,
+                "hardware": 0,
+                "rtl": 0
+              },
+              "supporting_signals": [
+                "Source files: 1"
+              ],
+              "complete": true,
+              "limitations": [
+                "No sufficiently independent project markers were observed."
+              ],
+              "analysis_recommendations": {
+                "recommended": [],
+                "optional": [],
+                "advisory_only": true
+              }
+            },
+            "networkPolicy": "no-network",
+            "softwareSecurity": {
+              "lanes": {
+                "native_python": "skipped",
+                "container_config": "skipped",
+                "native_secrets_all_domains": "skipped",
+                "github_actions": "skipped",
+                "dependency_inventory": "skipped",
+                "advisory_matching": "skipped",
+                "git_history_secrets": "skipped",
+                "trivy_secrets": "skipped",
+                "semgrep": "skipped",
+                "codeql": "skipped",
+                "iac": "skipped",
+                "container_image": "skipped"
+              },
+              "finding_count": 0,
+              "severity_counts": {
+                "critical": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0,
+                "info": 0,
+                "unknown": 0
+              },
+              "scope": "Software-specific native and optional analyzer observations; shared secret and workflow findings are reported separately.",
+              "dependency_inventory": {
+                "status": "not-requested",
+                "component_count": 0,
+                "components": [],
+                "advisory_match_count": 0,
+                "component_presence_means": "recorded in the selected CycloneDX, SPDX 2.x JSON, or Trivy image inventory",
+                "advisory_match_means": "package and version matched an advisory; exploitability is not established",
+                "reachability": "unknown"
+              },
+              "reachability": "unknown"
+            },
+            "inputManifestSha256": "9513b712264550a98c2a42a0bc26ad7bce23ab8ebdd6d35011f2caa1b965d7f7",
+            "analysisPerformed": true,
+            "analyzers": [
+              {
+                "name": "fuse-native",
+                "status": "completed",
+                "version": "0.7.0rc2",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE001",
+                "status": "skipped",
+                "version": "1.9.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE002",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE003",
+                "status": "completed",
+                "version": "1.4.0",
+                "configurationSha256": null,
+                "parseCoverage": {
+                  "parser": "python-ast",
+                  "selected_files": 1,
+                  "fully_parsed_files": 1,
+                  "partially_parsed_files": 0,
+                  "unparseable_files": 0,
+                  "unsupported_files": 0,
+                  "failed_files": 0,
+                  "not_processed_files": 0,
+                  "diagnostics": [],
+                  "diagnostics_omitted": 0
+                }
+              },
+              {
+                "name": "native-rule:FUSE004",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE005",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE006",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE007",
+                "status": "skipped",
+                "version": "1.2.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW003",
+                "status": "skipped",
+                "version": "1.1.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW004",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-SW005",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-MAT-001",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "native-rule:FUSE-MAT-002",
+                "status": "skipped",
+                "version": "1.0.0",
+                "configurationSha256": null
+              },
+              {
+                "name": "firmware-candidate-inventory",
+                "status": "completed",
+                "version": null,
+                "configurationSha256": null
+              }
+            ],
+            "sarifExport": {
+              "resultsAvailable": 1,
+              "resultsIncluded": 1,
+              "resultsOmitted": 0,
+              "maxBytes": 9437184
+            }
+          }
+        }
+      ]
+    },
+    "text": "FUSE - Firmware & Unified Security Engine\nA VIGIL Project\nhttps://github.com/VIGIL-IoT/VIGIL-FUSE\n\nFUSE scan: VIGIL-FUSE controlled corpus FUSE003-positive\nTarget kind: directory\nProfile: generic\nProject identity: unknown / unknown confidence / evidence score 0.197\nProject identity domain scores: software=0.197, firmware=0.000, embedded=0.000, hardware=0.000, rtl=0.000\nSupport: basic / completed\nNetwork policy: no-network\nScanned manifest SHA-256: 9513b712264550a98c2a42a0bc26ad7bce23ab8ebdd6d35011f2caa1b965d7f7\nFiles discovered/selected: 1/1\nFiles filtered by path policy: 0\nFiles scanned: 1\nSource bytes read: 62\nFiles skipped: 0\nFiles decoded with ISO-8859-1 fallback: 0\nDiscovery complete: yes\nFindings: 1\nHardware artifacts: 0\nProject identity evidence:\n  Source files: 1\nProject identity limitation: No sufficiently independent project markers were observed.\nFiles not selected by the source profile: 0\nHardware inventory: no recognized hardware artifacts in target scope.\nFirmware-like file candidates: 0 / complete (extension and size only, contents not inspected)\n\nEvidence producer federation:\n  Profile: unselected\n  Federation state: plan only; no producer execution was requested.\nAnalyzers:\n  fuse-native: completed - Analysis completed successfully (Native rules completed.)\n  native-rule:FUSE001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE003: completed - Analysis completed successfully (Evaluated 1 selected input(s).)\n    python-ast: full=1, partial=0, unparseable=0, unsupported=0, failed=0, not_processed=0\n  native-rule:FUSE004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE006: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE007: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW003: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW004: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-SW005: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-MAT-001: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  native-rule:FUSE-MAT-002: skipped - Not selected by active profile or configuration (No selected input matched this rule's supported input scope.)\n  firmware-candidate-inventory: completed - Analysis completed successfully (Recorded 0 filename and size candidate(s); no image contents were read or verified.)\n\n[HIGH] FUSE003 - TLS peer verification appears disabled\n  Severity basis: rule\n  Confidence: high\n  Applicability: unknown\n  Validation: static (not-validated)\n  Location: src/client.py:1\n  Evidence: verify=False\n  Explanation: The source contains an explicit setting or API commonly used to bypass TLS certificate or hostname verification. FUSE does not establish that this path runs.\n  Potential impact: If used for a network connection, disabling verification can allow an active attacker to impersonate the peer and intercept or alter traffic.\n  Remediation: Enable certificate-chain and hostname verification, install the correct trust anchor, and use a test-only override that cannot enter production builds.\n  References: https://cwe.mitre.org/data/definitions/295.html\n",
+    "sha256": "a5cfde6b2ac71c36be4a975ac4ebaaaa03b605b443182287df6e8cd5507110a6",
+    "sarif_sha256": "ecfaa8efdcebebca7a04c2d3a096439a9d829ba985aefef49c4cef71d0fa96b3",
+    "downloads": {
+      "json": "/data/fuse-in-action/reports/FUSE003-positive/findings.json",
+      "sarif": "/data/fuse-in-action/reports/FUSE003-positive/findings.sarif",
+      "text": "/data/fuse-in-action/reports/FUSE003-positive/findings.txt"
+    }
+  },
+  "provenance": {
+    "fuse_version": "0.7.0rc2",
+    "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "fuse_source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/fc7890eb297a7fa39d343c10c67659cbde544f97",
+    "corpus_branch": "validation/vulnerable-corpus",
+    "corpus_version": "1.0.0",
+    "corpus_sha": "cae7474da8bdfc0416c7137ec4c83f2465ad41c6",
+    "corpus_manifest_sha256": "6b81cdb4ce9d7a8d38feb904ff07033a947ee4c659ce30727decd568503302c0",
+    "case_id": "FUSE003-positive",
+    "rule_version": "1.4.0",
+    "result_sha256": "a5cfde6b2ac71c36be4a975ac4ebaaaa03b605b443182287df6e8cd5507110a6",
+    "sarif_sha256": "ecfaa8efdcebebca7a04c2d3a096439a9d829ba985aefef49c4cef71d0fa96b3",
+    "source_url": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/cae7474da8bdfc0416c7137ec4c83f2465ad41c6/fixtures/source/FUSE003/positive"
+  }
+}

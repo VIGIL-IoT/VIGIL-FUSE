@@ -460,3 +460,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .button:hover { transform: none; }
 }
+
+.action-home-cta { border-top: 1px solid var(--line-light); }
+.action-home-inner { display: grid; grid-template-columns: .8fr 1fr; align-items: center; gap: clamp(28px, 6vw, 76px); padding-block: clamp(44px, 7vw, 84px); }
+.action-home-inner h2 { max-width: 540px; margin: 0; font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: .95; letter-spacing: -.07em; }
+.action-home-inner h2 em { color: var(--signal); font-style: normal; }
+.action-home-inner > div:last-child > p { max-width: 620px; margin: 0 0 22px; color: var(--muted-dark); line-height: 1.7; }
+
+@media (max-width: 760px) {
+  .action-home-inner { grid-template-columns: 1fr; gap: 22px; }
+}

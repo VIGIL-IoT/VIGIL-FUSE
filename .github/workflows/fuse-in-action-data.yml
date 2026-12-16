@@ -1,0 +1,83 @@
+name: FUSE in Action data verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fuse-in-action-data.yml"
+      - "reports/fuse-in-action/**"
+      - "scripts/export_fuse_in_action.mjs"
+      - "scripts/run_fuse_in_action.py"
+      - "site/data/fuse-in-action/**"
+      - "site/fuse-in-action/**"
+  pull_request:
+    paths:
+      - ".github/workflows/fuse-in-action-data.yml"
+      - "reports/fuse-in-action/**"
+      - "scripts/export_fuse_in_action.mjs"
+      - "scripts/run_fuse_in_action.py"
+      - "site/data/fuse-in-action/**"
+      - "site/fuse-in-action/**"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-recorded-scenarios:
+    name: Verify pinned corpus and scanner outputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the site and recorded evidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read the pinned FUSE and corpus commits
+        id: provenance
+        run: |
+          fuse_sha="$(node -p 'require("./reports/fuse-in-action/provenance.json").fuse_sha')"
+          corpus_sha="$(node -p 'require("./reports/fuse-in-action/provenance.json").corpus_sha')"
+          echo "fuse_sha=$fuse_sha" >> "$GITHUB_OUTPUT"
+          echo "corpus_sha=$corpus_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the pinned FUSE source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: VIGIL-IoT/VIGIL-FUSE
+          ref: ${{ steps.provenance.outputs.fuse_sha }}
+          path: fuse-source
+
+      - name: Check out the pinned corpus snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: VIGIL-IoT/VIGIL-FUSE
+          ref: ${{ steps.provenance.outputs.corpus_sha }}
+          path: vulnerable-corpus
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.19.0
+
+      - name: Install the pinned scanner
+        run: python -m pip install ./fuse-source
+
+      - name: Verify generated exports against the checked-out corpus
+        run: node scripts/export_fuse_in_action.mjs --check --corpus-root vulnerable-corpus
+
+      - name: Re-run passive scans and compare recorded outputs
+        env:
+          PYTHONHASHSEED: "0"
+        run: python scripts/run_fuse_in_action.py check --corpus-root vulnerable-corpus --fuse-source fuse-source

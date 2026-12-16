@@ -8,7 +8,9 @@
   "scripts": {
     "build:site": "node scripts/build-site.mjs",
     "update:site-csp": "node scripts/update-site-csp.mjs",
-    "test:site": "node --test tests/site/*.test.mjs"
+    "test:site": "node --test tests/site/*.test.mjs",
+    "export:fuse-in-action": "node scripts/export_fuse_in_action.mjs --write",
+    "check:fuse-in-action": "node scripts/export_fuse_in_action.mjs --check"
   },
   "dependencies": {
     "chart.js": "4.6.3",

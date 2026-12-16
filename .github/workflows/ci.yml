@@ -57,6 +57,7 @@ jobs:
         run: |
           npm ci
           npm run test:site
+          npm run check:fuse-in-action
           npm run update:site-csp
           git diff --exit-code -- vercel.json
           npm run build:site

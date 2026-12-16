@@ -35,6 +35,22 @@
   ],
   "rewrites": [
     {
+      "source": "/fuse-in-action/all",
+      "destination": "/fuse-in-action/all/index.html"
+    },
+    {
+      "source": "/fuse-in-action/methodology",
+      "destination": "/fuse-in-action/methodology/index.html"
+    },
+    {
+      "source": "/fuse-in-action/:caseId",
+      "destination": "/fuse-in-action/cases/:caseId.html"
+    },
+    {
+      "source": "/fuse-in-action/:caseId/",
+      "destination": "/fuse-in-action/cases/:caseId.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
