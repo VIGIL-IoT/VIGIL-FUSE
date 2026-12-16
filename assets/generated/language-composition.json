@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "input_sha256": "dd3bb0ae14178308a6f4292e3ae3f307a3d514e9d9339c3ed30236116026ef2f",
+  "input_sha256": "8dd12f77a9640c2069b5e8761aeed14c3bdd8a23a4280e3b1c1f595e8414257c",
   "excluded_paths": [
     "assets/generated/language-composition.json",
     "assets/generated/language-composition.svg"
