@@ -1,0 +1,1068 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/VIGIL-IoT/VIGIL-FUSE/blob/main/reports/evaluation-program/0.7-ground-truth/field-adjudication-delegated-v1.schema.json",
+  "title": "VIGIL-FUSE 0.7 delegated field adjudication",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "schema_version",
+    "metadata",
+    "release_gate_status",
+    "summary",
+    "preliminary_to_final",
+    "second_pass_to_final",
+    "rule_breakdown",
+    "source_role_breakdown",
+    "p2_clusters",
+    "packets"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "const": "field-adjudication-delegated-v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "const": "MAINTAINER_AUTHORIZED_DELEGATED_ADJUDICATION"
+        },
+        "authorized_by": {
+          "type": "string",
+          "const": "shaxntanu"
+        },
+        "adjudicator": {
+          "type": "string",
+          "const": "Codex AI agent"
+        },
+        "adjudicator_type": {
+          "type": "string",
+          "const": "AI_AGENT"
+        },
+        "adjudication_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "canonical_main_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "fuse_version": {
+          "type": "string"
+        },
+        "scanner_campaign": {
+          "type": "object",
+          "properties": {
+            "release": {
+              "type": "string"
+            },
+            "source_tag": {
+              "type": "string",
+              "const": "v0.6.0"
+            },
+            "source_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "source_commit_provenance": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "release",
+            "source_tag",
+            "source_commit",
+            "source_commit_provenance"
+          ]
+        },
+        "source_queue": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "const": "reports/evaluation-program/0.7-ground-truth/human-review-sample-v1.json"
+            },
+            "sha256": {
+              "type": "string",
+              "const": "b4c580c882c205255db476c6fdbddff7210d17e6e0f8651fc9986d0a2e9dea23"
+            },
+            "packet_count": {
+              "type": "integer",
+              "const": 150
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "packet_count"
+          ]
+        },
+        "preliminary_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_review_method": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "authorized_by",
+        "adjudicator",
+        "adjudicator_type",
+        "adjudication_date",
+        "canonical_main_sha",
+        "fuse_version",
+        "scanner_campaign",
+        "source_queue",
+        "preliminary_artifact_sha256",
+        "source_review_method",
+        "limitations"
+      ]
+    },
+    "release_gate_status": {
+      "type": "object",
+      "properties": {
+        "technical_field_adjudication": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "COMPLETE"
+            },
+            "packets_reviewed": {
+              "type": "integer",
+              "const": 150
+            },
+            "packets_total": {
+              "type": "integer",
+              "const": 150
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "packets_reviewed",
+            "packets_total"
+          ]
+        },
+        "human_field_gate": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "PENDING"
+            },
+            "decisions_recorded": {
+              "type": "integer",
+              "const": 0
+            },
+            "packets_total": {
+              "type": "integer",
+              "const": 150
+            },
+            "policy_position": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "decisions_recorded",
+            "packets_total",
+            "policy_position"
+          ]
+        },
+        "policy_amendment": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "PROPOSED_NOT_APPROVED"
+            },
+            "explicit_maintainer_approval_required": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "explicit_maintainer_approval_required"
+          ]
+        },
+        "independent_feedback_gate": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "PENDING"
+            },
+            "independent_testers": {
+              "type": "integer",
+              "const": 0
+            },
+            "independent_runs": {
+              "type": "integer",
+              "const": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "independent_testers",
+            "independent_runs"
+          ]
+        },
+        "fixed_stable_gate_score": {
+          "type": "object",
+          "properties": {
+            "earned": {
+              "type": "number",
+              "const": 9.5
+            },
+            "possible": {
+              "type": "integer",
+              "const": 12
+            },
+            "percent": {
+              "type": "number",
+              "const": 79.2
+            },
+            "interpretation": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "earned",
+            "possible",
+            "percent",
+            "interpretation"
+          ]
+        },
+        "release_path": {
+          "type": "object",
+          "properties": {
+            "p0_confirmed": {
+              "type": "integer",
+              "const": 0
+            },
+            "p1_confirmed": {
+              "type": "integer",
+              "const": 0
+            },
+            "p2_suspected_occurrences": {
+              "type": "integer",
+              "const": 22
+            },
+            "p2_suspected_unique_patterns": {
+              "type": "integer",
+              "const": 3
+            },
+            "rc3_required": {
+              "type": "boolean",
+              "const": false
+            },
+            "stable_release_prepared": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "p0_confirmed",
+            "p1_confirmed",
+            "p2_suspected_occurrences",
+            "p2_suspected_unique_patterns",
+            "rc3_required",
+            "stable_release_prepared"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "technical_field_adjudication",
+        "human_field_gate",
+        "policy_amendment",
+        "independent_feedback_gate",
+        "fixed_stable_gate_score",
+        "release_path"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "packet_count": {
+          "type": "integer",
+          "const": 150
+        },
+        "delegated_disposition_counts": {
+          "type": "object",
+          "properties": {
+            "LIKELY_VALID_STATIC_SIGNAL": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "LIKELY_FALSE_POSITIVE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "NEEDS_MORE_EVIDENCE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "UNABLE_TO_DETERMINE": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "LIKELY_VALID_STATIC_SIGNAL",
+            "LIKELY_FALSE_POSITIVE",
+            "NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_DETERMINE"
+          ]
+        },
+        "preliminary_disposition_counts": {
+          "type": "object",
+          "properties": {
+            "LIKELY_VALID_STATIC_SIGNAL": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "LIKELY_FALSE_POSITIVE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "NEEDS_MORE_EVIDENCE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "UNABLE_TO_DETERMINE": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "LIKELY_VALID_STATIC_SIGNAL",
+            "LIKELY_FALSE_POSITIVE",
+            "NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_DETERMINE"
+          ]
+        },
+        "second_pass_disposition_counts": {
+          "type": "object",
+          "properties": {
+            "LIKELY_VALID_STATIC_SIGNAL": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "LIKELY_FALSE_POSITIVE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "NEEDS_MORE_EVIDENCE": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "UNABLE_TO_DETERMINE": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "LIKELY_VALID_STATIC_SIGNAL",
+            "LIKELY_FALSE_POSITIVE",
+            "NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_DETERMINE"
+          ]
+        },
+        "preliminary_unchanged_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preliminary_revised_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "second_pass_agreement_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "agrees_with_preliminary_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "agrees_with_second_pass_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "differs_from_both_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "raw_provenance_counts": {
+          "type": "object",
+          "properties": {
+            "RAW_RECORD_MATCHED": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "SOURCE_CONTEXT_ONLY": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "RAW_RECORD_MATCHED",
+            "SOURCE_CONTEXT_ONLY"
+          ]
+        },
+        "pinned_source_context_packets": {
+          "type": "integer",
+          "const": 150
+        },
+        "p2_suspected_occurrences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p2_suspected_unique_patterns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p0_confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p1_confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rc3_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "packet_count",
+        "delegated_disposition_counts",
+        "preliminary_disposition_counts",
+        "second_pass_disposition_counts",
+        "preliminary_unchanged_packets",
+        "preliminary_revised_packets",
+        "second_pass_agreement_packets",
+        "agrees_with_preliminary_packets",
+        "agrees_with_second_pass_packets",
+        "differs_from_both_packets",
+        "raw_provenance_counts",
+        "pinned_source_context_packets",
+        "p2_suspected_occurrences",
+        "p2_suspected_unique_patterns",
+        "p0_confirmed",
+        "p1_confirmed",
+        "rc3_required"
+      ]
+    },
+    "preliminary_to_final": {
+      "type": "object",
+      "properties": {
+        "matrix": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "enum": [
+                  "LIKELY_VALID_STATIC_SIGNAL",
+                  "LIKELY_FALSE_POSITIVE",
+                  "NEEDS_MORE_EVIDENCE",
+                  "UNABLE_TO_DETERMINE"
+                ]
+              },
+              "to": {
+                "type": "object",
+                "properties": {
+                  "LIKELY_VALID_STATIC_SIGNAL": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "LIKELY_FALSE_POSITIVE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "NEEDS_MORE_EVIDENCE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNABLE_TO_DETERMINE": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "LIKELY_VALID_STATIC_SIGNAL",
+                  "LIKELY_FALSE_POSITIVE",
+                  "NEEDS_MORE_EVIDENCE",
+                  "UNABLE_TO_DETERMINE"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        "unchanged_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revised_packets": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "matrix",
+        "unchanged_packets",
+        "revised_packets"
+      ]
+    },
+    "second_pass_to_final": {
+      "type": "object",
+      "properties": {
+        "matrix": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "enum": [
+                  "LIKELY_VALID_STATIC_SIGNAL",
+                  "LIKELY_FALSE_POSITIVE",
+                  "NEEDS_MORE_EVIDENCE",
+                  "UNABLE_TO_DETERMINE"
+                ]
+              },
+              "to": {
+                "type": "object",
+                "properties": {
+                  "LIKELY_VALID_STATIC_SIGNAL": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "LIKELY_FALSE_POSITIVE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "NEEDS_MORE_EVIDENCE": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "UNABLE_TO_DETERMINE": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "LIKELY_VALID_STATIC_SIGNAL",
+                  "LIKELY_FALSE_POSITIVE",
+                  "NEEDS_MORE_EVIDENCE",
+                  "UNABLE_TO_DETERMINE"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
+        "agreement_packets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revised_packets": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "matrix",
+        "agreement_packets",
+        "revised_packets"
+      ]
+    },
+    "rule_breakdown": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "packet_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dispositions": {
+            "type": "object",
+            "properties": {
+              "LIKELY_VALID_STATIC_SIGNAL": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "LIKELY_FALSE_POSITIVE": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "NEEDS_MORE_EVIDENCE": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "UNABLE_TO_DETERMINE": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "LIKELY_VALID_STATIC_SIGNAL",
+              "LIKELY_FALSE_POSITIVE",
+              "NEEDS_MORE_EVIDENCE",
+              "UNABLE_TO_DETERMINE"
+            ]
+          },
+          "p2_occurrences": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p2_unique_patterns": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "packet_count",
+          "dispositions",
+          "p2_occurrences",
+          "p2_unique_patterns"
+        ]
+      }
+    },
+    "source_role_breakdown": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_role": {
+            "type": "string"
+          },
+          "packet_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dispositions": {
+            "type": "object",
+            "properties": {
+              "LIKELY_VALID_STATIC_SIGNAL": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "LIKELY_FALSE_POSITIVE": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "NEEDS_MORE_EVIDENCE": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "UNABLE_TO_DETERMINE": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "LIKELY_VALID_STATIC_SIGNAL",
+              "LIKELY_FALSE_POSITIVE",
+              "NEEDS_MORE_EVIDENCE",
+              "UNABLE_TO_DETERMINE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "source_role",
+          "packet_count",
+          "dispositions"
+        ]
+      }
+    },
+    "p2_clusters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "const": "SUSPECTED_NOT_CONFIRMED"
+          },
+          "occurrence_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "packet_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "affected_rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "likely_cause": {
+            "type": "string"
+          },
+          "potential_correction": {
+            "type": "string"
+          },
+          "subpatterns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pattern": {
+                  "type": "string"
+                },
+                "occurrences": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "pattern",
+                "occurrences"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "occurrence_count",
+          "packet_ids",
+          "affected_rules",
+          "likely_cause",
+          "potential_correction",
+          "subpatterns"
+        ]
+      }
+    },
+    "packets": {
+      "type": "array",
+      "minItems": 150,
+      "maxItems": 150,
+      "items": {
+        "$ref": "#/$defs/packet"
+      }
+    }
+  },
+  "$defs": {
+    "decision_record": {
+      "type": "object",
+      "properties": {
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "LIKELY_VALID_STATIC_SIGNAL",
+            "LIKELY_FALSE_POSITIVE",
+            "NEEDS_MORE_EVIDENCE",
+            "UNABLE_TO_DETERMINE"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "disposition",
+        "confidence",
+        "rationale"
+      ]
+    },
+    "packet": {
+      "type": "object",
+      "properties": {
+        "packet_id": {
+          "type": "string",
+          "pattern": "^FUSE-REVIEW-[0-9]{3}$"
+        },
+        "finding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finding_fingerprint_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "pinned_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^(?![A-Za-z]:[\\\\/])"
+            },
+            "line_start": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "line_end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "context_fetched_at_exact_commit": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "pinned_commit",
+            "path",
+            "line_start",
+            "line_end",
+            "sha256",
+            "context_fetched_at_exact_commit"
+          ]
+        },
+        "source_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_provenance": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "RAW_RECORD_MATCHED",
+                "SOURCE_CONTEXT_ONLY"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ]
+        },
+        "assessment_context": {
+          "type": "object",
+          "properties": {
+            "build_inclusion": {
+              "type": "string"
+            },
+            "configuration_activation": {
+              "type": "string"
+            },
+            "runtime_reachability": {
+              "type": "string"
+            },
+            "deployment_evidence": {
+              "type": "string",
+              "const": "NOT_ESTABLISHED_BY_THIS_QUEUE"
+            },
+            "validation_state": {
+              "type": "string",
+              "const": "STATIC_SOURCE_REVIEW_ONLY"
+            },
+            "coverage_state": {
+              "type": "string",
+              "const": "PINNED_SOURCE_CONTEXT_REVIEWED"
+            },
+            "remaining_unknowns": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "build_inclusion",
+            "configuration_activation",
+            "runtime_reachability",
+            "deployment_evidence",
+            "validation_state",
+            "coverage_state",
+            "remaining_unknowns"
+          ]
+        },
+        "preliminary": {
+          "$ref": "#/$defs/decision_record"
+        },
+        "second_pass": {
+          "$ref": "#/$defs/decision_record"
+        },
+        "delegated_final": {
+          "$ref": "#/$defs/decision_record"
+        },
+        "comparison_alignment": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AGREES_WITH_PRELIMINARY",
+              "AGREES_WITH_SECOND_PASS",
+              "DIFFERS_FROM_BOTH"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "detector_assessment": {
+          "type": "object",
+          "properties": {
+            "classification": {
+              "type": "string",
+              "enum": [
+                "DETECTOR_BEHAVIOR_REASONABLE",
+                "P2_DETECTOR_QUALITY_SUSPECTED"
+              ]
+            },
+            "priority": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "P2",
+                null
+              ]
+            },
+            "root_cause_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "defect_confirmed": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "classification",
+            "priority",
+            "root_cause_id",
+            "defect_confirmed"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "packet_id",
+        "finding_id",
+        "finding_fingerprint_sha256",
+        "rule_id",
+        "rule_version",
+        "repository",
+        "source",
+        "source_role",
+        "raw_provenance",
+        "assessment_context",
+        "preliminary",
+        "second_pass",
+        "delegated_final",
+        "comparison_alignment",
+        "detector_assessment"
+      ]
+    }
+  }
+}
