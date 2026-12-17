@@ -106,6 +106,39 @@ FUSE is distributed under the custom [VIGIL-FUSE Restricted Use License, version
 
 Optional [software security adapters](docs/software-security-analysis.md) cover trusted local Semgrep rules, existing CodeQL databases, Docker-isolated Trivy configuration and redacted secret checks, explicit local container images, and bounded SBOM package inventory. Unavailable and partial lanes remain explicit.
 
+<!-- FUSE PROJECT BENCHMARK SUMMARY:START -->
+## FUSE engineering benchmark
+
+This measures the FUSE scanner, RTL parsers, validation, reporting, packaging, and platform checks. It is separate from the optional [model review benchmark](site/benchmarks/model/).
+
+FUSE `0.7.0rc2` at `fc7890eb297a7fa39d343c10c67659cbde544f97`; benchmark method `1.2.0`; corpus `a5d859d42a26ddd49dca2dbc266d088c00bc4f9b70dfa511393faa1eb876435e`.
+
+The campaign measured 6 pinned repository scopes and 18,005 files (114,514,690 bytes). Median per-scope throughput was 147.022 files/s and 1.148 MiB/s. Maximum sampled process-tree RSS was 115.188 MiB; no composite FUSE score is calculated.
+
+| Repository | Files | Median | Files/s | MiB/s | Peak RSS | Candidate observations | Coverage |
+|---|---:|---:|---:|---:|---:|---:|---|
+| apache/mynewt-core | 3,354 | 19.803 s | 169.365 files/s | 1.084 MiB/s | 81.922 MiB | 0 | partial |
+| Mbed-TLS/mbedtls | 121 | 3.245 s | 37.292 files/s | 0.875 MiB/s | 73.387 MiB | 0 | completed |
+| openthread/openthread | 909 | 7.291 s | 124.679 files/s | 1.715 MiB/s | 75.863 MiB | 5 | completed |
+| espressif/esp-iot-solution | 3,886 | 16.669 s | 233.127 files/s | 2.200 MiB/s | 92.516 MiB | 30 | partial |
+| home-assistant/core | 94 | 3.437 s | 27.350 files/s | 0.501 MiB/s | 89.352 MiB | 12 | completed |
+| verilator/verilator | 9,641 | 28.079 s | 343.355 files/s | 1.211 MiB/s | 115.188 MiB | 3 | completed |
+
+Controlled coverage contains 76 frozen cases: 20 supported, 56 partial, 17 expected abstentions, and 1 unsupported. Expected signal matches were 58/59; this is fixture agreement, not vulnerability accuracy.
+
+RTL parser evaluation covered 23 files in three cohorts. Native and ANTLR timings and structure counts are shown per cohort; parser equivalence is not claimed. Formal status: `MEASURED`; model-incomplete fixture: `NOT_REPRESENTED`.
+
+Active validation policy: 5/5 cases passed; live target runs: 0. These are authorization invariants, not attack-detection accuracy.
+
+Packaging measured a 1,055,641-byte wheel and 1,234,913-byte source distribution. Platform results: windows: tests PASS, wheel PASS, core scan PASS, doctor PASS, linux: tests PASS, wheel PASS, core scan PASS, doctor PASS, macos: tests PASS, wheel PASS, core scan PASS, doctor PASS.
+
+The comparable 0.6.0 and 0.7.0rc2 core runs covered 6 identical scopes. Summed median time was 67.556 s for 0.6.0 and 78.523 s for 0.7.0rc2; the candidate was 16.2% slower. This single Windows machine comparison does not establish cross-platform performance.
+
+Candidate observations are unadjudicated scan telemetry, not confirmed vulnerabilities. The hosted platform matrix is not a cross-platform performance benchmark. Dedicated clean optional-extra install, doctor-state, zero-finding semantics, malformed-input, and cancellation cohorts were not run. The model benchmark remains separate.
+
+See the [canonical machine-readable report](reports/project-benchmark/current.json), [generated report and charts](reports/project-benchmark/current.md), [methodology and reproduction guide](research/project-benchmark/README.md), and [interactive FUSE dashboard](https://vigil-fuse.vercel.app/benchmarks/fuse/).
+<!-- FUSE PROJECT BENCHMARK SUMMARY:END -->
+
 <!-- FUSE MODEL BENCHMARK SUMMARY:START -->
 ## Optional local model review benchmark
 

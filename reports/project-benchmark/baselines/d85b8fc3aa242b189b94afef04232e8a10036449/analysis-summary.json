@@ -1,0 +1,39 @@
+{
+  "analysis": {
+    "schema_version": "fuse_project_benchmark_analysis_v1",
+    "benchmark_sha256": "9e1ff6fd69853720a15d3e93ad7382995da114527b4fdc66475d874fefa3ff77",
+    "engine": {
+      "repository_count": 4,
+      "scope_count": 4,
+      "total_files": 8269,
+      "total_bytes": 76785348,
+      "aggregate_median_seconds": 135.724742,
+      "aggregate_files_per_second": 60.925,
+      "aggregate_mebibytes_per_second": 0.539535
+    },
+    "controlled_coverage": {
+      "case_count": 76,
+      "supported_cases": 20,
+      "partial_cases": 56,
+      "expected_abstentions": 17,
+      "unsupported_cases": 1,
+      "expected_signal_matches": 58,
+      "expected_signal_match_eligible": 59
+    },
+    "rtl": {
+      "selected_files": 18,
+      "native_elapsed_ms": 48.555,
+      "antlr_elapsed_ms": 14634.763
+    },
+    "formal_status": "NOT_MEASURED",
+    "release_comparison_status": "NOT_MEASURED"
+  },
+  "r": {
+    "version": "R version 4.6.1 (2026-06-24 ucrt)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "ggplot2": "4.0.3",
+      "svglite": "2.3.0"
+    }
+  }
+}

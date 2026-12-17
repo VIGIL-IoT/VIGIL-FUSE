@@ -1,0 +1,2029 @@
+{
+  "active_validation": {
+    "network_enabled": false,
+    "optional_validators_invoked": [],
+    "policy_note": "The repository benchmark used the existing no-network configuration and disabled optional external analyzers. Active validation behavior was not exercised.",
+    "status": "NOT_RUN"
+  },
+  "analysis_summary": {
+    "benchmark_sha256": "5ae029036e92532ea49e3b3050ac222fd2cfc24d0fcc29299447209977d38c90",
+    "controlled_coverage": {
+      "case_count": 76,
+      "expected_abstentions": 17,
+      "expected_signal_match_eligible": 59,
+      "expected_signal_matches": 58,
+      "partial_cases": 56,
+      "supported_cases": 20,
+      "unsupported_cases": 1
+    },
+    "engine": {
+      "aggregate_files_per_second": 158.136,
+      "aggregate_mebibytes_per_second": 1.400415,
+      "aggregate_median_seconds": 52.290359,
+      "repository_count": 4,
+      "scope_count": 4,
+      "total_bytes": 76785348,
+      "total_files": 8269
+    },
+    "formal_status": "NOT_MEASURED",
+    "release_comparison_status": "NOT_MEASURED",
+    "rtl": {
+      "antlr_elapsed_ms": 6278.853,
+      "native_elapsed_ms": 30.802,
+      "selected_files": 18
+    },
+    "schema_version": "fuse_project_benchmark_analysis_v1"
+  },
+  "benchmark": {
+    "corpus": {
+      "repositories": [
+        {
+          "commit": "73c201517aae919ce521f73177d8a91099f6a539",
+          "id": "mynewt-core",
+          "name": "apache/mynewt-core"
+        },
+        {
+          "commit": "03e1438089654fb884ac48e0f3cd0049cfe2c102",
+          "id": "mbedtls",
+          "name": "Mbed-TLS/mbedtls"
+        },
+        {
+          "commit": "1f6c3ad43306f037dda60cd3e39998772016be10",
+          "id": "openthread",
+          "name": "openthread/openthread"
+        },
+        {
+          "commit": "35b831cfa84d132d66cb88f7b6f131632ed4f726",
+          "id": "esp-iot-solution",
+          "name": "espressif/esp-iot-solution"
+        }
+      ],
+      "repository_count": 4,
+      "sha256": "cb75e3de0a9e5d7b3e97a3bd844dd9b5857f868e0cae4f4adff6a6732a30cfd1",
+      "version": "manifest.json@cb75e3de0a9e5d7b3e97a3bd844dd9b5857f868e0cae4f4adff6a6732a30cfd1"
+    },
+    "fuse_sha": "78b521ac86d87ed33cb96817d57b393dd82e91d7",
+    "fuse_version": "0.7.0rc2",
+    "generated_at_utc": "2026-12-13T11:14:35+00:00",
+    "id": "fuse-project-engine",
+    "machine": {
+      "architecture": "AMD64",
+      "logical_cpu_count": 16,
+      "operating_system": "Windows",
+      "os_release": "11",
+      "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "python_version": "3.14.7"
+    },
+    "method": {
+      "measured_repetitions": 3,
+      "network_enabled": false,
+      "optional_external_analyzers_enabled": false,
+      "rss_sample_interval_ms": 20,
+      "timeout_seconds": 900,
+      "warmups": 1
+    },
+    "method_version": "1.0.0",
+    "working_tree_dirty": true
+  },
+  "controlled_coverage": {
+    "case_count": 76,
+    "cases": [
+      {
+        "case_id": "credential_signal_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "credential_placeholder_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "nvidia_style_host_test_signal",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "private_key_marker_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "private_key_marker_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "tls_bypass_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "tls_bypass_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "plaintext_http_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "plaintext_http_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "plaintext_mqtt_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "plaintext_mqtt_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "esp_boot_validation_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "esp_boot_validation_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "esp_deep_sleep_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "esp_deep_sleep_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "python_shell_true_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "python_shell_true_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "docker_mutable_tag_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "docker_mutable_tag_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "python_yaml_unsafe_positive",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "python_yaml_unsafe_negative",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "python_dynamic_eval_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "python_dynamic_eval_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "sql_injection_python_dynamic_query_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "sql_injection_python_parameterized_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "sql_injection_c_known_gap",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "unsupported",
+        "outcome": "unsupported"
+      },
+      {
+        "case_id": "yaml_explicit_unsafe",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "yaml_explicit_safe",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "yaml_explicit_rebound",
+        "coverage_status": "SUPPORTED",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_input_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_getenv_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_constant_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_fixed_variable_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_allowlist_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_shadowed_callable_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_evalin_input_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_constant_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_fixed_variable_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_string_negative",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_unix_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_dos_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_long_alias_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_malformed_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_control_flow_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_direct_input_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_parameter_context_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_member_method_context_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_unresolved_context_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_parameter_context",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_member_method_context_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_unresolved_context_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "no_finding",
+        "observed_signal": "no_finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_malformed_partial",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_anonymous_input_return_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_anonymous_capture_return_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_anonymous_input_return_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_anonymous_capture_return_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_anonymous_dynamic_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_anonymous_dynamic_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_named_input_handle_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_named_getenv_handle_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_named_input_handle_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_command_named_system_handle_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_named_eval_handle_positive",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "finding",
+        "observed_signal": "finding",
+        "outcome": "pass"
+      },
+      {
+        "case_id": "matlab_eval_shadowed_callable_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_unknown_callback_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_caller_callback_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_caller_callback_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_interprocedural_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_interprocedural_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_unknown_external_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_unknown_external_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_shadowed_sink_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_shadowed_sink_return_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_shadowed_sink_parameter_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_eval_shadowed_sink_parameter_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      },
+      {
+        "case_id": "matlab_command_contextual_callback_abstains",
+        "coverage_status": "PARTIAL",
+        "expected_signal": "unknown",
+        "observed_signal": "no_finding",
+        "outcome": "abstained"
+      }
+    ],
+    "dataset_id": "fuse-controlled-coverage-v1",
+    "dataset_sha256": "5d56afdf85136abefd533f08023fc75eda5ec76ccb9224985afc1ca063718023",
+    "expected_abstentions": 17,
+    "expected_signal_match_eligible": 59,
+    "expected_signal_matches": 58,
+    "failed_cases": 0,
+    "interpretation": "Controlled deterministic fixture outcomes describe exercised signals and abstentions; they are not vulnerability accuracy or field precision.",
+    "partial_cases": 56,
+    "passed_cases": 58,
+    "source_artifact": "reports/security-coverage/current.json",
+    "source_sha256": "01518af91203e7b47f60bb0dd5b21c1517e938ca5ffff76ce1e562262bcc3c18",
+    "supported_cases": 20,
+    "unsupported_cases": 1
+  },
+  "cross_platform": {
+    "linux": {
+      "core_scan": "NOT_TESTED",
+      "doctor": "NOT_TESTED",
+      "tests": "NOT_TESTED",
+      "wheel_install": "NOT_TESTED"
+    },
+    "macos": {
+      "core_scan": "NOT_TESTED",
+      "doctor": "NOT_TESTED",
+      "tests": "NOT_TESTED",
+      "wheel_install": "NOT_TESTED"
+    },
+    "windows": {
+      "core_scan": "PASS",
+      "doctor": "PASS",
+      "pip_check": "PASS",
+      "tests": "NOT_RUN",
+      "wheel_install": "PASS"
+    }
+  },
+  "determinism": {
+    "coverage_stable": true,
+    "finding_ids_stable": true,
+    "manifest_stable": true,
+    "normalized_report_stable": true,
+    "scope_count": 4,
+    "scopes": [
+      {
+        "coverage_stable": true,
+        "finding_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "finding_ids_stable": true,
+        "manifest_sha256_stable": true,
+        "normalized_report_sha256": "dafb77475c665319be62d91598cd62eec1aef7b9d3273d41ddd3834d75f2bf27",
+        "normalized_report_stable": true,
+        "repetitions_compared": 3,
+        "repository_id": "mynewt-core",
+        "scan_id": "mynewt-core"
+      },
+      {
+        "coverage_stable": true,
+        "finding_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "finding_ids_stable": true,
+        "manifest_sha256_stable": true,
+        "normalized_report_sha256": "78c096076c02a166286fb947b73da29ee725cb6d775325dcfd03b6c358f4c8a1",
+        "normalized_report_stable": true,
+        "repetitions_compared": 3,
+        "repository_id": "mbedtls",
+        "scan_id": "mbedtls"
+      },
+      {
+        "coverage_stable": true,
+        "finding_ids_sha256": "e928eefd93889a212e9207cbaee24077f1262779cfb9bae80b7bb812a85aa7f3",
+        "finding_ids_stable": true,
+        "manifest_sha256_stable": true,
+        "normalized_report_sha256": "decbac1a706cba0d58a45ebe910c5d3d4211fd3e0cc55f444aa9673eb3cfa892",
+        "normalized_report_stable": true,
+        "repetitions_compared": 3,
+        "repository_id": "openthread",
+        "scan_id": "openthread"
+      },
+      {
+        "coverage_stable": true,
+        "finding_ids_sha256": "29d41018759e3934273bc767a87103e82666168643719cdd6d09cf0560369e4f",
+        "finding_ids_stable": true,
+        "manifest_sha256_stable": true,
+        "normalized_report_sha256": "b263511ac0dbe2e7c20b22fd20a542e37f3194d3fd0cdb4d3ec748de7e0c9ec8",
+        "normalized_report_stable": true,
+        "repetitions_compared": 3,
+        "repository_id": "esp-iot-solution",
+        "scan_id": "esp-iot-solution"
+      }
+    ],
+    "status": "PASS"
+  },
+  "engine": {
+    "aggregate_files_per_second_at_median": 158.136,
+    "files_scanned": 8269,
+    "limitations": [
+      "Measurements describe only the pinned repository scopes in the input manifest.",
+      "Wall time includes starting a fresh Python CLI process and writing temporary reports.",
+      "Measurements use a single Windows host; this is not a controlled cross-platform comparison.",
+      "Optional networked and external analyzers were disabled for every run.",
+      "Files skipped or partial coverage remain visible and are not treated as complete scans.",
+      "Finding counts are scan observations, not a measure of detection accuracy.",
+      "Process-tree RSS is the sum of sampled resident sets; shared pages can be counted more than once.",
+      "RSS sampling can miss peaks shorter than the sampling interval and does not include filesystem cache or other system memory.",
+      "CPU utilization, build time, device runtime, and firmware behavior were not measured."
+    ],
+    "repository_count": 4,
+    "scope_count": 4,
+    "scopes": [
+      {
+        "discovery_complete": true,
+        "files_discovered": 4344,
+        "files_per_second_at_median": 153.617,
+        "files_scanned": 3354,
+        "files_selected": 3355,
+        "files_skipped": 1,
+        "files_skipped_by_reason": {
+          "too_large": 1
+        },
+        "finding_count": 0,
+        "include_patterns": [
+          "apps/**",
+          "kernel/**",
+          "nimble/**",
+          "sys/**",
+          "hw/**",
+          "targets/**",
+          "Kconfig",
+          "Makefile"
+        ],
+        "mebibytes_per_second_at_median": 1.011177,
+        "native_analysis_status": "partial",
+        "process_tree_rss_bytes": {
+          "inaccessible_process_samples": 0,
+          "maximum": 78409728,
+          "process_samples_per_run": [
+            518,
+            494,
+            499
+          ],
+          "samples": [
+            78221312,
+            78229504,
+            78409728
+          ],
+          "sampling_complete": true
+        },
+        "profile": "generic",
+        "repetition_count": 3,
+        "repository": "apache/mynewt-core",
+        "repository_commit": "73c201517aae919ce521f73177d8a91099f6a539",
+        "repository_id": "mynewt-core",
+        "scan_id": "mynewt-core",
+        "scan_return_code": 2,
+        "scope": "Mynewt kernel, system, hardware, targets, networking, and NimBLE source",
+        "source_bytes_read": 23149934,
+        "wall_time_seconds": {
+          "maximum": 23.708344,
+          "median": 21.83346,
+          "median_absolute_deviation": 0.317212,
+          "minimum": 21.516248,
+          "samples": [
+            23.708344,
+            21.516248,
+            21.83346
+          ]
+        },
+        "warmup_count": 1,
+        "warmup_seconds": [
+          26.624957
+        ]
+      },
+      {
+        "discovery_complete": true,
+        "files_discovered": 196,
+        "files_per_second_at_median": 34.718,
+        "files_scanned": 121,
+        "files_selected": 121,
+        "files_skipped": 0,
+        "files_skipped_by_reason": {},
+        "finding_count": 0,
+        "include_patterns": [
+          "library/**",
+          "include/**",
+          "programs/**",
+          "configs/**",
+          "CMakeLists.txt",
+          "Makefile"
+        ],
+        "mebibytes_per_second_at_median": 0.837893,
+        "native_analysis_status": "completed",
+        "process_tree_rss_bytes": {
+          "inaccessible_process_samples": 0,
+          "maximum": 68468736,
+          "process_samples_per_run": [
+            81,
+            79,
+            82
+          ],
+          "samples": [
+            67903488,
+            68341760,
+            68468736
+          ],
+          "sampling_complete": true
+        },
+        "profile": "generic",
+        "repetition_count": 3,
+        "repository": "Mbed-TLS/mbedtls",
+        "repository_commit": "03e1438089654fb884ac48e0f3cd0049cfe2c102",
+        "repository_id": "mbedtls",
+        "scan_id": "mbedtls",
+        "scan_return_code": 0,
+        "scope": "Mbed TLS library, public headers, configuration, programs, and examples",
+        "source_bytes_read": 3062060,
+        "wall_time_seconds": {
+          "maximum": 3.573922,
+          "median": 3.485181,
+          "median_absolute_deviation": 0.052401,
+          "minimum": 3.432781,
+          "samples": [
+            3.573922,
+            3.432781,
+            3.485181
+          ]
+        },
+        "warmup_count": 1,
+        "warmup_seconds": [
+          3.626676
+        ]
+      },
+      {
+        "discovery_complete": true,
+        "files_discovered": 2231,
+        "files_per_second_at_median": 112.349,
+        "files_scanned": 909,
+        "files_selected": 909,
+        "files_skipped": 0,
+        "files_skipped_by_reason": {},
+        "finding_count": 5,
+        "include_patterns": [
+          "src/**",
+          "examples/**",
+          "include/**",
+          "CMakeLists.txt",
+          "Makefile"
+        ],
+        "mebibytes_per_second_at_median": 1.589502,
+        "native_analysis_status": "completed",
+        "process_tree_rss_bytes": {
+          "inaccessible_process_samples": 0,
+          "maximum": 71913472,
+          "process_samples_per_run": [
+            181,
+            177,
+            182
+          ],
+          "samples": [
+            70656000,
+            71221248,
+            71913472
+          ],
+          "sampling_complete": true
+        },
+        "profile": "generic",
+        "repetition_count": 3,
+        "repository": "openthread/openthread",
+        "repository_commit": "1f6c3ad43306f037dda60cd3e39998772016be10",
+        "repository_id": "openthread",
+        "scan_id": "openthread",
+        "scan_return_code": 0,
+        "scope": "OpenThread source, examples, public headers, and root build configuration",
+        "source_bytes_read": 13485203,
+        "wall_time_seconds": {
+          "maximum": 8.108553,
+          "median": 8.090896,
+          "median_absolute_deviation": 0.017657,
+          "minimum": 7.654612,
+          "samples": [
+            8.108553,
+            7.654612,
+            8.090896
+          ]
+        },
+        "warmup_count": 1,
+        "warmup_seconds": [
+          8.456737
+        ]
+      },
+      {
+        "discovery_complete": true,
+        "files_discovered": 3991,
+        "files_per_second_at_median": 205.764,
+        "files_scanned": 3885,
+        "files_selected": 3888,
+        "files_skipped": 3,
+        "files_skipped_by_reason": {
+          "too_large": 3
+        },
+        "finding_count": 33,
+        "include_patterns": [
+          "components/**",
+          "examples/**",
+          "CMakeLists.txt",
+          "idf_component.yml",
+          "sdkconfig.defaults*"
+        ],
+        "mebibytes_per_second_at_median": 1.87333,
+        "native_analysis_status": "partial",
+        "process_tree_rss_bytes": {
+          "inaccessible_process_samples": 0,
+          "maximum": 86892544,
+          "process_samples_per_run": [
+            721,
+            427,
+            406
+          ],
+          "samples": [
+            83107840,
+            86892544,
+            80240640
+          ],
+          "sampling_complete": true
+        },
+        "profile": "esp-idf",
+        "repetition_count": 3,
+        "repository": "espressif/esp-iot-solution",
+        "repository_commit": "35b831cfa84d132d66cb88f7b6f131632ed4f726",
+        "repository_id": "esp-iot-solution",
+        "scan_id": "esp-iot-solution",
+        "scan_return_code": 2,
+        "scope": "ESP-IoT-Solution components, examples, sdkconfig defaults, and component manifests",
+        "source_bytes_read": 37088151,
+        "wall_time_seconds": {
+          "maximum": 33.17994,
+          "median": 18.880822,
+          "median_absolute_deviation": 0.864394,
+          "minimum": 18.016428,
+          "samples": [
+            33.17994,
+            18.880822,
+            18.016428
+          ]
+        },
+        "warmup_count": 1,
+        "warmup_seconds": [
+          82.088228
+        ]
+      }
+    ],
+    "source_bytes_read": 76785348,
+    "total_mebibytes": 73.228214
+  },
+  "formal": {
+    "reason": "No tool-backed formal validation artifact was supplied to this benchmark run.",
+    "status": "NOT_MEASURED"
+  },
+  "packaging": {
+    "build_seconds": 72.775111,
+    "install_checks": {
+      "core_scan": "PASS",
+      "doctor": "PASS",
+      "help": "PASS",
+      "pip_check": "PASS",
+      "status": "PASS",
+      "version": "PASS"
+    },
+    "install_matrix": {
+      "windows": {
+        "core_scan": "PASS",
+        "doctor": "PASS",
+        "pip_check": "PASS",
+        "tests": "NOT_RUN",
+        "wheel_install": "PASS"
+      }
+    },
+    "sdist": {
+      "package_file_count": 419,
+      "sha256": "dc0b616705e94d9e33893f2270a23a3c8e591501aadbd7f484bdc6d66cd29901",
+      "size_bytes": 1249271,
+      "version": "0.7.0rc2"
+    },
+    "status": "PASS",
+    "version_match": true,
+    "wheel": {
+      "package_file_count": 230,
+      "sha256": "b1e1ff5ff6d1ddc8036e98579c8720f6a2f6b20b6c1c2a7531f211948e2d4d36",
+      "size_bytes": 1056935,
+      "version": "0.7.0rc2"
+    }
+  },
+  "release_comparison": {
+    "reason": "No compatible 0.6.0 package run was included. Do not infer a cross-release result from measurements with different package or configuration states.",
+    "required_comparison": {
+      "baseline_version": "0.6.0",
+      "candidate_version": "0.7.0rc2",
+      "optional_tools_disabled": true,
+      "same_machine_python_repository_commit_configuration": true
+    },
+    "status": "NOT_MEASURED"
+  },
+  "report_generation": {
+    "finding_count": 0,
+    "json": {
+      "elapsed_seconds": 0.016184,
+      "finding_count": 0,
+      "size_bytes": 17711,
+      "status": "PASS",
+      "validation": "valid"
+    },
+    "pdf": {
+      "elapsed_seconds": 8.242714,
+      "finding_count": 0,
+      "size_bytes": 66435,
+      "source_size_bytes": 5930,
+      "status": "PASS",
+      "validation": "pdf signature valid"
+    },
+    "same_scan_result": true,
+    "sarif": {
+      "elapsed_seconds": 0.005261,
+      "finding_count": 0,
+      "size_bytes": 7393,
+      "status": "PASS",
+      "validation": "valid"
+    },
+    "txt": {
+      "elapsed_seconds": 0.005949,
+      "finding_count": 0,
+      "size_bytes": 5538,
+      "status": "PASS",
+      "validation": "valid"
+    }
+  },
+  "rtl": {
+    "corpus": "rtl",
+    "corpus_sha256": "efecbb081fabf79330cc80217f925e4fd9db136bdcd563c458b67f46a2cbddf4",
+    "corpus_version": "tests/fixtures/rtl@efecbb081fabf79330cc80217f925e4fd9db136bdcd563c458b67f46a2cbddf4",
+    "files": [
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "error_count": 0,
+              "message": "preprocessor directives and conditional source are not expanded",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "antlr/macro_conditionals.sv",
+              "reason": "unsupported-syntax",
+              "recovered_regions": 1,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 500.346,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 3,
+            "source_locations": 4,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 232,
+        "native": {
+          "elapsed_ms": 3.298,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 1,
+            "signals": 3,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "antlr/macro_conditionals.sv",
+        "sha256": "92491e80714df414968df975fb6b167d52d7aa3a0da273e2e19a2e95c37a10a0"
+      },
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "column": 27,
+              "error_count": 1,
+              "line": 5,
+              "message": "parser syntax error",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "antlr/malformed.sv",
+              "reason": "syntax-error",
+              "recovered_regions": null,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 237.853,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 3,
+            "source_locations": 4,
+            "syntax_errors": 1,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 128,
+        "native": {
+          "elapsed_ms": 1.023,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 3,
+            "source_locations": 3,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "antlr/malformed.sv",
+        "sha256": "b662c3947cf386f31f154009ce2d47fcd46f4589db47b1ccf8be8973cee7060c"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 2552.618,
+          "metrics": {
+            "assignments": 8,
+            "conditions": 7,
+            "instances": 1,
+            "modules": 2,
+            "ports": 8,
+            "processes": 2,
+            "security_evidence": 1,
+            "signals": 27,
+            "source_locations": 37,
+            "syntax_errors": 0,
+            "units": 2
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 1127,
+        "native": {
+          "elapsed_ms": 5.532,
+          "metrics": {
+            "assignments": 8,
+            "conditions": 7,
+            "instances": 1,
+            "modules": 2,
+            "ports": 8,
+            "processes": 2,
+            "security_evidence": 1,
+            "signals": 27,
+            "source_locations": 30,
+            "syntax_errors": 0,
+            "units": 2
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "antlr/structural_features.sv",
+        "sha256": "68e6aaede0785addfcc592c8f502b79700cf8567e2f135bec9349d2a41340523"
+      },
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "error_count": 0,
+              "message": "preprocessor directives and conditional source are not expanded",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "boundary/build_config.vh",
+              "reason": "unsupported-syntax",
+              "recovered_regions": 0,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 5.692,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 0,
+            "syntax_errors": 0,
+            "units": 0
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 23,
+        "native": {
+          "elapsed_ms": 0.055,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 0,
+            "syntax_errors": 0,
+            "units": 0
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "boundary/build_config.vh",
+        "sha256": "d0d7f136c209eae7b2326aa88010c8b9657a888c6ff94c7ede484427cbb4b2e8"
+      },
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "error_count": 0,
+              "message": "preprocessor directives and conditional source are not expanded",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "boundary/macro_debug.sv",
+              "reason": "unsupported-syntax",
+              "recovered_regions": 1,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 6.096,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 3,
+            "source_locations": 4,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 193,
+        "native": {
+          "elapsed_ms": 1.538,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 1,
+            "signals": 3,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "boundary/macro_debug.sv",
+        "sha256": "55ea9e2f70881fa15fc40f3f26b899f544c11f341942480255d9a1dba144e13e"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 7.447,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 1,
+            "source_locations": 2,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 110,
+        "native": {
+          "elapsed_ms": 0.38,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 1,
+            "source_locations": 2,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "boundary/tb_macro_debug.sv",
+        "sha256": "f1b1f861fea3d866924890d9798d6a94aec55286d098697ef29d7601b36bb054"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 138.602,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 0,
+            "security_evidence": 1,
+            "signals": 6,
+            "source_locations": 7,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 208,
+        "native": {
+          "elapsed_ms": 0.887,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 0,
+            "security_evidence": 1,
+            "signals": 6,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "insecure/external_debug_enable.v",
+        "sha256": "4d9d938f80712ab6c5b6d5944bf8b2881a42cd3bd57369834b8a9bd7beb23891"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 1745.843,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 0,
+            "security_evidence": 1,
+            "signals": 6,
+            "source_locations": 7,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 201,
+        "native": {
+          "elapsed_ms": 1.935,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 0,
+            "security_evidence": 1,
+            "signals": 6,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "insecure/hardcoded_unlock.sv",
+        "sha256": "447c64fd6ad3cfb89296c9703bee8fb8c07fdbcdf4f8979d1e7019fb78f6351b"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 24.964,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 2,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 1,
+            "security_evidence": 2,
+            "signals": 6,
+            "source_locations": 11,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 281,
+        "native": {
+          "elapsed_ms": 1.009,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 2,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 1,
+            "security_evidence": 2,
+            "signals": 6,
+            "source_locations": 9,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "insecure/permissive_reset.sv",
+        "sha256": "fe6e614027ec3d02a694c31d7b94c7717b9660d87ae46a3a94166677b66fdecf"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 8.754,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 2,
+            "signals": 2,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 169,
+        "native": {
+          "elapsed_ms": 1.367,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 2,
+            "signals": 2,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "insecure/permissive_tie.sv",
+        "sha256": "0fd4ab1b8789eeb6d76a4c6f17be3e279f9cb9778872d73db21153271000ecb7"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 42.454,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 2,
+            "instances": 0,
+            "modules": 1,
+            "ports": 4,
+            "processes": 1,
+            "security_evidence": 0,
+            "signals": 10,
+            "source_locations": 13,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 286,
+        "native": {
+          "elapsed_ms": 2.271,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 2,
+            "instances": 0,
+            "modules": 1,
+            "ports": 4,
+            "processes": 1,
+            "security_evidence": 0,
+            "signals": 10,
+            "source_locations": 10,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "multi_module/rtl/secure_child.sv",
+        "sha256": "d62eba302151a969230209b366b1a49d251f0d42ca9ef0e01dabce56c7fabfad"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 456.094,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 1,
+            "modules": 1,
+            "ports": 4,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 10,
+            "source_locations": 9,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 236,
+        "native": {
+          "elapsed_ms": 1.305,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 1,
+            "modules": 1,
+            "ports": 4,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 10,
+            "source_locations": 6,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "multi_module/rtl/top.sv",
+        "sha256": "f8f294fb4c7f5253ff829e1b8ad566702d80f9fb58238096929c46a215179502"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 5.803,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 3,
+            "source_locations": 5,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 120,
+        "native": {
+          "elapsed_ms": 0.499,
+          "metrics": {
+            "assignments": 1,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 2,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 3,
+            "source_locations": 4,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "multi_module/rtl/unused_module.sv",
+        "sha256": "246fedf566d2d19eff7f797e87882e6e75df2462a20a056052022be3db4fcf64"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 9.989,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 4,
+            "source_locations": 7,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 223,
+        "native": {
+          "elapsed_ms": 1.935,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 1,
+            "ports": 3,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 4,
+            "source_locations": 6,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "secure/internal_debug_disabled.sv",
+        "sha256": "104d1f370813bd3e76c58dad769e96201baea54fa220fcaaaca4b3ff4c830147"
+      },
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "error_count": 0,
+              "message": "preprocessor directives and conditional source are not expanded",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "secure/legacy_fields.vh",
+              "reason": "unsupported-syntax",
+              "recovered_regions": 0,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 5.426,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 0,
+            "syntax_errors": 0,
+            "units": 0
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 29,
+        "native": {
+          "elapsed_ms": 0.126,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 0,
+            "syntax_errors": 0,
+            "units": 0
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "secure/legacy_fields.vh",
+        "sha256": "d95241035613b4cbb50b99a2c533b31bb5882f83b8d44c3cd5426bdfbf10e633"
+      },
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "column": 1,
+              "error_count": 2,
+              "line": 5,
+              "message": "parser syntax error",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "secure/secure_access.sv",
+              "reason": "syntax-error",
+              "recovered_regions": null,
+              "status": "partial"
+            },
+            {
+              "error_count": 0,
+              "message": "preprocessor directives and conditional source are not expanded",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "secure/secure_access.sv",
+              "reason": "unsupported-syntax",
+              "recovered_regions": 2,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 511.157,
+          "metrics": {
+            "assignments": 6,
+            "conditions": 4,
+            "instances": 0,
+            "modules": 2,
+            "ports": 9,
+            "processes": 2,
+            "security_evidence": 0,
+            "signals": 28,
+            "source_locations": 31,
+            "syntax_errors": 2,
+            "units": 2
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 913,
+        "native": {
+          "elapsed_ms": 6.631,
+          "metrics": {
+            "assignments": 6,
+            "conditions": 4,
+            "instances": 0,
+            "modules": 2,
+            "ports": 9,
+            "processes": 2,
+            "security_evidence": 0,
+            "signals": 28,
+            "source_locations": 24,
+            "syntax_errors": 0,
+            "units": 2
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "secure/secure_access.sv",
+        "sha256": "32182220a32f4dc9efb492cbf397b464b0c53956b1e080e2df6a631167dde29f"
+      },
+      {
+        "antlr": {
+          "diagnostics": [
+            {
+              "error_count": 0,
+              "message": "preprocessor directives and conditional source are not expanded",
+              "parser": "antlr-systemverilog-4.13.2",
+              "path": "secure/security_defaults.svh",
+              "reason": "unsupported-syntax",
+              "recovered_regions": 0,
+              "status": "partial"
+            }
+          ],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 3.882,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 0,
+            "syntax_errors": 0,
+            "units": 0
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "bytes": 30,
+        "native": {
+          "elapsed_ms": 0.088,
+          "metrics": {
+            "assignments": 0,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 0,
+            "syntax_errors": 0,
+            "units": 0
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "secure/security_defaults.svh",
+        "sha256": "4f71446213a4830064e0542274fc157d59138d286419ca07c1148f9fb224be9f"
+      },
+      {
+        "antlr": {
+          "diagnostics": [],
+          "diagnostics_omitted": 0,
+          "elapsed_ms": 15.833,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 3,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "antlr-systemverilog-4.13.2",
+          "status": "full",
+          "units_omitted": 0
+        },
+        "bytes": 105,
+        "native": {
+          "elapsed_ms": 0.923,
+          "metrics": {
+            "assignments": 2,
+            "conditions": 0,
+            "instances": 0,
+            "modules": 0,
+            "ports": 0,
+            "processes": 0,
+            "security_evidence": 0,
+            "signals": 0,
+            "source_locations": 3,
+            "syntax_errors": 0,
+            "units": 1
+          },
+          "parser": "native-tokenizer+FUSE-extractor",
+          "reason": "native tokenizer does not establish complete grammar coverage",
+          "status": "partial",
+          "units_omitted": 0
+        },
+        "path": "secure/security_pkg.sv",
+        "sha256": "3a65638273da7bb711e342549c0df56e1dadc9752a371d2ba2484619380d9477"
+      }
+    ],
+    "limits": {
+      "max_file_bytes": 2097152,
+      "max_files": 200,
+      "timeout_seconds": 8.0
+    },
+    "omitted_files": 0,
+    "repository": "VIGIL-FUSE/tests/fixtures/rtl",
+    "revision": "78b521ac86d87ed33cb96817d57b393dd82e91d7",
+    "schema_version": "1.0",
+    "selected_files": 18,
+    "summary": {
+      "antlr": {
+        "coverage": {
+          "full": 11,
+          "partial": 7
+        },
+        "elapsed_ms": 6278.853,
+        "files": 18,
+        "metrics": {
+          "assignments": 28,
+          "conditions": 15,
+          "instances": 2,
+          "modules": 16,
+          "ports": 47,
+          "processes": 6,
+          "security_evidence": 7,
+          "signals": 112,
+          "source_locations": 149,
+          "syntax_errors": 3,
+          "units": 17
+        },
+        "omitted_files": 0
+      },
+      "native": {
+        "coverage": {
+          "partial": 18
+        },
+        "elapsed_ms": 30.802,
+        "files": 18,
+        "metrics": {
+          "assignments": 32,
+          "conditions": 15,
+          "instances": 2,
+          "modules": 16,
+          "ports": 47,
+          "processes": 6,
+          "security_evidence": 9,
+          "signals": 112,
+          "source_locations": 122,
+          "syntax_errors": 0,
+          "units": 17
+        },
+        "omitted_files": 0
+      }
+    }
+  },
+  "schema_version": "fuse_project_benchmark_v1"
+}

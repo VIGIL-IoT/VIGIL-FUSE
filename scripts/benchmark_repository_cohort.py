@@ -80,6 +80,38 @@ def _median_absolute_deviation(values: list[float]) -> float:
     return statistics.median(abs(value - center) for value in values)
 
 
+def summarize_process_tree_rss(
+    peak_samples: list[int],
+    sample_counts: list[int],
+    inaccessible_process_samples: int,
+) -> dict[str, Any]:
+    """Summarize sampled RSS without treating a missing sample as zero memory."""
+    if len(peak_samples) != len(sample_counts) or not peak_samples:
+        raise ValueError("RSS samples and per-run counts must have matching non-empty lengths")
+    if any(type(value) is not int or value < 0 for value in peak_samples):
+        raise ValueError("RSS observations must be nonnegative integers")
+    if any(type(value) is not int or value < 0 for value in sample_counts):
+        raise ValueError("RSS sample counts must be nonnegative integers")
+    if type(inaccessible_process_samples) is not int or inaccessible_process_samples < 0:
+        raise ValueError("inaccessible process count must be a nonnegative integer")
+
+    samples = [value if count > 0 else None for value, count in zip(peak_samples, sample_counts)]
+    measured = [value for value in samples if value is not None]
+    sampling_complete = (
+        all(count > 0 for count in sample_counts) and inaccessible_process_samples == 0
+    )
+    status = "NOT_MEASURED" if not measured else "MEASURED" if sampling_complete else "PARTIAL"
+    return {
+        "status": status,
+        "samples": samples,
+        "maximum": max(measured) if measured else None,
+        "process_samples_per_run": sample_counts,
+        "inaccessible_process_samples": inaccessible_process_samples,
+        "sampling_complete": sampling_complete,
+        "measurement_method": "psutil sampled RSS summed across the benchmark process and visible descendants",
+    }
+
+
 def summarize_samples(
     samples: list[float], *, files_scanned: int, source_bytes_read: int
 ) -> dict[str, Any]:
@@ -112,9 +144,11 @@ def _scan_command(
     profile: str,
     scan: dict[str, Any],
     output: Path,
+    *,
+    python_executable: str = sys.executable,
 ) -> list[str]:
     command = [
-        sys.executable,
+        python_executable,
         "-m",
         "vigil_fuse",
         "scan",
@@ -282,6 +316,7 @@ def _scope_measurement(
     timeout_seconds: int,
     sample_interval_ms: int,
     environment: dict[str, str],
+    python_executable: str,
     temporary_root: Path,
     psutil: Any,
     report_root: Path | None = None,
@@ -296,7 +331,13 @@ def _scope_measurement(
     scan_id = scan["id"]
     for index in range(warmups + repetitions):
         output = temporary_root / repository["id"] / scan_id / f"run-{index:02d}"
-        command = _scan_command(checkout, repository["profile"], scan, output)
+        command = _scan_command(
+            checkout,
+            repository["profile"],
+            scan,
+            output,
+            python_executable=python_executable,
+        )
         observation = _run_once(
             command,
             timeout_seconds=timeout_seconds,
@@ -364,14 +405,9 @@ def _scope_measurement(
         "warmup_count": warmups,
         "warmup_seconds": [round(value, 6) for value in warmup_timings],
         "repetition_count": repetitions,
-        "process_tree_rss_bytes": {
-            "samples": rss_peak_samples,
-            "maximum": max(rss_peak_samples),
-            "process_samples_per_run": rss_sample_counts,
-            "inaccessible_process_samples": inaccessible_process_samples,
-            "sampling_complete": all(count > 0 for count in rss_sample_counts)
-            and inaccessible_process_samples == 0,
-        },
+        "process_tree_rss_bytes": summarize_process_tree_rss(
+            rss_peak_samples, rss_sample_counts, inaccessible_process_samples
+        ),
         **measured,
     }
 
@@ -385,6 +421,8 @@ def run_benchmark(
     timeout_seconds: int = RUN_TIMEOUT_SECONDS,
     sample_interval_ms: int = 20,
     report_root: Path | None = None,
+    python_executable: str | Path | None = None,
+    use_installed_package: bool = False,
 ) -> dict[str, Any]:
     if not 0 <= warmups <= 10:
         raise ValueError("warmups must be between 0 and 10")
@@ -415,10 +453,15 @@ def run_benchmark(
         raise RepositoryBenchmarkError("manifest must contain a non-empty repositories list")
 
     environment = os.environ.copy()
-    existing_pythonpath = environment.get("PYTHONPATH")
-    environment["PYTHONPATH"] = os.pathsep.join(
-        item for item in (str(SOURCE_ROOT), existing_pythonpath) if item
-    )
+    if use_installed_package:
+        environment.pop("PYTHONPATH", None)
+        environment.pop("PYTHONHOME", None)
+    else:
+        existing_pythonpath = environment.get("PYTHONPATH")
+        environment["PYTHONPATH"] = os.pathsep.join(
+            item for item in (str(SOURCE_ROOT), existing_pythonpath) if item
+        )
+    selected_python = os.fspath(python_executable or sys.executable)
     measurements: list[dict[str, Any]] = []
     with tempfile.TemporaryDirectory(prefix="fuse-repository-benchmark-") as temporary:
         temporary_root = Path(temporary)
@@ -458,6 +501,7 @@ def run_benchmark(
                         timeout_seconds=timeout_seconds,
                         sample_interval_ms=sample_interval_ms,
                         environment=environment,
+                        python_executable=selected_python,
                         temporary_root=temporary_root,
                         psutil=psutil,
                         report_root=report_root,
@@ -465,17 +509,52 @@ def run_benchmark(
                 )
 
     try:
-        from vigil_fuse import __version__
-    except ImportError as error:
-        raise RepositoryBenchmarkError("install FUSE or set PYTHONPATH to src") from error
+        version_result = subprocess.run(
+            [
+                selected_python,
+                "-c",
+                "import vigil_fuse; print(vigil_fuse.__version__)",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=environment,
+            cwd=tempfile.gettempdir(),
+            timeout=30,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        raise RepositoryBenchmarkError(
+            "the selected Python could not import the intended FUSE distribution"
+        ) from error
+    tool_version = version_result.stdout.strip()
+    if not tool_version:
+        raise RepositoryBenchmarkError("the selected FUSE distribution reported no version")
+    try:
+        python_result = subprocess.run(
+            [selected_python, "-c", "import sys; print(sys.version.split()[0])"],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            env=environment,
+            cwd=tempfile.gettempdir(),
+            timeout=30,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        raise RepositoryBenchmarkError("could not read the selected Python version") from error
     return {
         "schema_version": "1.1",
         "benchmark": "fuse-pinned-repository-scan",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "tool": {"name": "FUSE", "version": __version__},
+        "tool": {
+            "name": "FUSE",
+            "version": tool_version,
+            "distribution_mode": "installed" if use_installed_package else "source_tree",
+        },
         "source_revision": _fuse_revision(),
         "environment": {
-            "python_version": platform.python_version(),
+            "python_version": python_result.stdout.strip(),
             "operating_system": platform.system(),
             "os_release": platform.release(),
             "machine": platform.machine(),
@@ -530,6 +609,15 @@ def main() -> int:
     parser.add_argument(
         "--report-root", type=Path, help="retain immutable per-run reports in a new directory"
     )
+    parser.add_argument(
+        "--python-executable",
+        help="Python executable that runs FUSE; defaults to the current interpreter",
+    )
+    parser.add_argument(
+        "--use-installed-package",
+        action="store_true",
+        help="run FUSE from the selected interpreter's installed site-packages",
+    )
     args = parser.parse_args()
     try:
         result = run_benchmark(
@@ -540,6 +628,8 @@ def main() -> int:
             timeout_seconds=args.timeout_seconds,
             sample_interval_ms=args.sample_interval_ms,
             report_root=args.report_root,
+            python_executable=args.python_executable,
+            use_installed_package=args.use_installed_package,
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError, RepositoryBenchmarkError) as error:
         print(f"repository benchmark failed: {error}", file=sys.stderr)
@@ -554,10 +644,16 @@ def main() -> int:
         print(f"Measured {len(result['scopes'])} pinned repository scopes on {platform.system()}.")
         for scope in result["scopes"]:
             times = scope["wall_time_seconds"]
+            maximum_rss = scope["process_tree_rss_bytes"]["maximum"]
+            rss_label = (
+                f"peak RSS {maximum_rss / (1024 * 1024):.1f} MiB, "
+                if maximum_rss is not None
+                else "peak RSS NOT_MEASURED, "
+            )
             print(
                 f"{scope['repository_id']}/{scope['scan_id']}: "
                 f"{scope['files_scanned']} files, median {times['median']:.3f}s, "
-                f"peak RSS {scope['process_tree_rss_bytes']['maximum'] / (1024 * 1024):.1f} MiB, "
+                f"{rss_label}"
                 f"{scope['finding_count']} signals, discovery_complete={scope['discovery_complete']}"
             )
         print(f"JSON report written to {output}")

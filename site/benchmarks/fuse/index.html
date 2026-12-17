@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111413">
+    <meta name="description" content="Measured FUSE scan throughput, memory, controlled coverage, RTL parsing, determinism, reports, packaging, and platform checks.">
+    <link rel="icon" type="image/svg+xml" href="/assets/fuse-mark.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <title>FUSE Engine Benchmark</title>
+  </head>
+  <body class="benchmark-page fuse-benchmark-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner page-wrap">
+        <a class="brand" href="/" aria-label="FUSE home"><img src="/assets/fuse-mark.svg" alt="" width="34" height="34"><span class="brand-word">FUSE</span><span class="brand-byline">A VIGIL project</span></a>
+        <nav class="main-nav" aria-label="Main navigation"><a href="/benchmarks/">Benchmarks</a><a href="#results">Results</a><a href="#method">Method</a><a href="/benchmarks/model/">Model review</a></nav>
+        <div class="header-actions"><a class="header-cta" href="https://github.com/VIGIL-IoT/VIGIL-FUSE/tree/main/reports/project-benchmark">Canonical data <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </header>
+
+    <main id="main" class="benchmark-main page-wrap">
+      <section class="benchmark-hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="signal-mark" aria-hidden="true"></span> FUSE Engine Benchmark <span class="eyebrow-rule"></span> Versioned measurements</p>
+        <h1 id="page-title">Measure the engine.<br><em>Keep scope visible.</em></h1>
+        <p class="benchmark-lede">Pinned repository scans, controlled fixtures, parser comparisons, deterministic report checks, and package smoke measurements. There is no composite FUSE score.</p>
+        <div class="authority-banner" role="note"><strong>How to read this page</strong><p>Finding counts are scan observations, not accuracy. Controlled cases are deterministic fixture checks, not field precision. Process memory is sampled process-tree RSS and may miss short peaks. Formal results and release comparisons appear only when comparable evidence exists.</p></div>
+        <p id="benchmark-load-status" class="benchmark-empty" role="status">Loading the canonical benchmark artifact.</p>
+      </section>
+
+      <section id="results" class="benchmark-section" aria-labelledby="results-title">
+        <div class="benchmark-heading"><div><p class="section-index">01 / Recorded evidence</p><h2 id="results-title">Measured,<br><em>not blended.</em></h2></div><p id="benchmark-context">The dashboard reads the versioned canonical JSON and its matching R analysis summary.</p></div>
+        <dl id="hero-metrics" class="metric-grid" aria-label="FUSE benchmark summary"></dl>
+        <dl id="provenance-grid" class="provenance-grid" aria-label="Benchmark provenance"></dl>
+        <div class="benchmark-controls">
+          <label for="snapshot-select">Benchmark snapshot<select id="snapshot-select"><option value="">Loading snapshots</option></select></label>
+          <label for="repository-filter">Repository view<select id="repository-filter"><option value="all">All repositories</option></select></label>
+          <p id="snapshot-compatibility" role="status">Snapshots with a different schema, method, or corpus are marked non-comparable. Repository filter applies to engine charts.</p>
+        </div>
+        <div class="dashboard-grid">
+          <article class="dashboard-card"><h3>Scan throughput</h3><p>Files per second at each scope median.</p><canvas id="throughput-chart" aria-label="Scan throughput by repository"></canvas></article>
+          <article class="dashboard-card"><h3>Scan time and source size</h3><p>Each point is one pinned repository scope.</p><canvas id="size-time-chart" aria-label="Scan runtime plotted against source size"></canvas></article>
+          <article class="dashboard-card"><h3>Sampled process-tree memory</h3><p>Maximum sampled resident set size across the measured runs.</p><canvas id="memory-chart" aria-label="Peak sampled memory by repository"></canvas></article>
+          <article class="dashboard-card"><h3>Controlled security coverage</h3><p>Independent status and outcome counts from the current controlled fixture artifact.</p><canvas id="coverage-chart" aria-label="Controlled coverage case counts"></canvas></article>
+          <article class="dashboard-card"><h3>Declared analysis coverage</h3><p>Counts from the package support matrix. Labels describe scope and maturity, not security performance.</p><canvas id="capability-chart" aria-label="Declared FUSE capability labels"></canvas></article>
+          <article class="dashboard-card dashboard-card-wide"><h3>RTL parser coverage status</h3><p>Native and ANTLR status counts for the selected cohort. Parser structure is compared separately and does not imply parser equivalence.</p><label for="rtl-cohort-filter">RTL cohort<select id="rtl-cohort-filter"></select></label><canvas id="rtl-chart" aria-label="Native and ANTLR RTL parser coverage status"></canvas><h4>Extracted structure</h4><canvas id="rtl-structure-chart" aria-label="Native and ANTLR extracted RTL structure for the selected cohort"></canvas><div class="table-scroll"><table id="rtl-cohort-table"><caption>Parse states and extracted counts by cohort and parser</caption><thead><tr><th>Cohort</th><th>Parser</th><th>Files</th><th>Parse states</th><th>Syntax diagnostics</th><th>Units</th><th>Modules</th><th>Ports</th><th>Signals</th><th>Assignments</th><th>Processes</th><th>Instances</th><th>Security evidence</th><th>Runtime</th></tr></thead><tbody></tbody></table></div></article>
+        </div>
+      </section>
+
+      <section class="benchmark-section" aria-labelledby="engine-title">
+        <div class="benchmark-heading"><div><p class="section-index">02 / Core scan</p><h2 id="engine-title">Pinned repository<br><em>performance.</em></h2></div><p>Every row is one repository scope. Each scope records measured samples, medians, input bytes, coverage state, and sampled process-tree memory.</p></div>
+        <div class="table-scroll"><table id="engine-table"><caption>FUSE engine scan measurements</caption><thead><tr><th>Repository</th><th>Commit</th><th>Files</th><th>Bytes</th><th>Median</th><th>Files/s</th><th>MiB/s</th><th>Peak RSS</th><th>Coverage</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="benchmark-section" aria-labelledby="coverage-title">
+        <div class="benchmark-heading"><div><p class="section-index">03 / Controlled cases</p><h2 id="coverage-title">Show exercised<br><em>signals.</em></h2></div><p id="coverage-interpretation">Controlled outcomes report supported and partial behavior, abstentions, unsupported cases, and expected signal matches. They are not vulnerability accuracy.</p></div>
+        <dl id="coverage-metrics" class="metric-grid" aria-label="Controlled case counts"></dl>
+        <details class="review-details"><summary>Show controlled case outcomes</summary><div class="table-scroll"><table id="coverage-table"><caption>Case outcome and coverage status from the frozen security coverage artifact</caption><thead><tr><th>Case</th><th>Coverage</th><th>Expected signal</th><th>Observed signal</th><th>Outcome</th></tr></thead><tbody></tbody></table></div></details>
+      </section>
+
+      <section class="benchmark-section" aria-labelledby="capability-title">
+        <div class="benchmark-heading"><div><p class="section-index">04 / Declared scope</p><h2 id="capability-title">Analysis<br><em>coverage.</em></h2></div><p id="capability-interpretation">Capability labels and execution classes come from the versioned support matrix. They describe declared scope, not a measured language-support rate or security score.</p></div>
+        <div class="table-scroll"><table id="capability-table"><caption>Declared FUSE analysis capabilities</caption><thead><tr><th>Capability</th><th>Label</th><th>Execution classes</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="benchmark-section" aria-labelledby="sections-title">
+        <div class="benchmark-heading"><div><p class="section-index">05 / Separate evaluations</p><h2 id="sections-title">Limits and<br><em>other measures.</em></h2></div><p>Unavailable or unmeasured evaluations remain explicit. No measurement is inferred from tool availability alone.</p></div>
+        <div class="dashboard-grid">
+          <article class="dashboard-card"><h3>RTL and parser</h3><p id="rtl-summary"></p></article>
+          <article class="dashboard-card"><h3>Formal validation</h3><p id="formal-status"></p></article>
+          <article class="dashboard-card dashboard-card-wide"><h3>Bounded formal cases</h3><p>Results stay separated by fixture and backend. Bounded outcomes are not unbounded proofs.</p><div class="table-scroll"><table id="formal-table"><caption>Tool-backed formal outcomes and retained trace metadata</caption><thead><tr><th>Fixture</th><th>Backend</th><th>Tool version</th><th>Result</th><th>Bound</th><th>Runtime</th><th>Trace</th><th>Artifact</th></tr></thead><tbody></tbody></table></div></article>
+          <article class="dashboard-card"><h3>CLI startup</h3><p>Fresh process start, import, and output time.</p><div class="table-scroll"><table id="startup-table"><caption>Direct console-script launch samples</caption><thead><tr><th>Command</th><th>Runs</th><th>Median</th><th>Min</th><th>Max</th><th>MAD</th></tr></thead><tbody></tbody></table></div></article>
+          <article class="dashboard-card dashboard-card-wide"><h3>Active validation policy</h3><p id="active-validation-status"></p><p id="tls-lab-status"></p><div class="table-scroll"><table id="active-validation-policy-table"><caption>Authorization policy invariants exercised locally without a target</caption><thead><tr><th>Policy case</th><th>Expected</th><th>Observed</th><th>Status</th></tr></thead><tbody></tbody></table></div></article>
+          <article class="dashboard-card"><h3>Determinism</h3><p id="determinism-status"></p></article>
+          <article class="dashboard-card"><h3>Report generation</h3><div class="table-scroll"><table id="report-table"><caption>Formats generated from one canonical scan result</caption><thead><tr><th>Format</th><th>Status</th><th>Time</th><th>Size</th><th>Validation</th></tr></thead><tbody></tbody></table></div></article>
+          <article class="dashboard-card"><h3>Packaging</h3><div class="table-scroll"><table id="package-table"><caption>Built distribution sizes and installed smoke results</caption><thead><tr><th>Artifact</th><th>Version</th><th>Size</th><th>Files</th><th>SHA-256</th></tr></thead><tbody></tbody></table></div><p id="package-status"></p></article>
+          <article class="dashboard-card dashboard-card-wide"><h3>Platform checks</h3><div class="table-scroll"><table id="platform-table"><caption>Tests, installation, core scan, and doctor by platform</caption><thead><tr><th>Platform</th><th>Tests</th><th>Wheel install</th><th>Core scan</th><th>Doctor</th><th>pip check</th></tr></thead><tbody></tbody></table></div><div class="table-scroll"><table id="python-platform-table"><caption>Hosted matrix checks with exact Python version and job evidence</caption><thead><tr><th>Platform</th><th>Python</th><th>Job</th><th>Status</th><th>Evidence</th></tr></thead><tbody></tbody></table></div></article>
+          <article class="dashboard-card dashboard-card-wide"><h3>0.6.0 comparison</h3><p id="release-comparison-status"></p><div class="table-scroll"><table id="release-comparison-table"><caption>Comparable per-repository core scan medians; speedup is baseline time divided by candidate time</caption><thead><tr><th>Repository</th><th>0.6.0 median</th><th>0.7 median</th><th>Delta</th><th>Speedup</th><th>Coverage</th></tr></thead><tbody></tbody></table></div></article>
+        </div>
+      </section>
+
+      <section id="method" class="benchmark-section" aria-labelledby="method-title">
+        <div class="benchmark-heading"><div><p class="section-index">06 / Method</p><h2 id="method-title">Same inputs.<br><em>Traceable runs.</em></h2></div><p id="method-description">Run configuration and corpus hashes are recorded in the canonical artifact. Optional networked and external analyzers are disabled for the engine cohort.</p></div>
+        <details class="review-details"><summary>Show repositories and pinned commits</summary><div class="table-scroll"><table id="repository-table"><caption>Pinned repository corpus</caption><thead><tr><th>Repository</th><th>Commit</th></tr></thead><tbody></tbody></table></div></details>
+        <div id="limitation-list" class="benchmark-empty" role="note"></div>
+        <p class="project-benchmark-downloads"><a id="canonical-json-link" href="/data/project-benchmark/current.json">Canonical JSON</a> · <a id="analysis-json-link" href="/data/project-benchmark/analysis-summary.json">R analysis summary</a> · <a id="markdown-report-link" href="/data/project-benchmark/current.md">Markdown report</a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="/"><img src="/assets/fuse-mark.svg" alt="" width="30" height="30"><span class="brand-word">FUSE</span></a><p>Firmware &amp; Unified Security Engine <span>·</span> A <a href="https://github.com/VIGIL-IoT">VIGIL</a> project</p><nav aria-label="Project links"><a href="/benchmarks/">Benchmarks</a><a href="/benchmarks/model/">Model review</a><a href="https://github.com/VIGIL-IoT/VIGIL-FUSE">Repository</a></nav></div><div class="page-wrap footer-note"><span>Engineering measurements. Explicit limits.</span><a href="#main">Back to top ↑</a></div></footer>
+    <script type="module" src="/benchmarks/fuse/dashboard.js"></script>
+  </body>
+</html>

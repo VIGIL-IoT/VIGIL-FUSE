@@ -1,0 +1,43 @@
+{
+  "schema_version": "fuse_project_benchmark_index_v1",
+  "current_snapshot_id": "fuse-0.7.0rc2-fc7890e-method-1.2.0-20261213T191328Z",
+  "compatibility_basis": {
+    "schema_version": "fuse_project_benchmark_v2",
+    "method_version": "1.2.0",
+    "corpus_sha256": "a5d859d42a26ddd49dca2dbc266d088c00bc4f9b70dfa511393faa1eb876435e"
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "fuse-0.7.0rc2-fc7890e-method-1.2.0-20261213T191328Z",
+      "fuse_version": "0.7.0rc2",
+      "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+      "schema_version": "fuse_project_benchmark_v2",
+      "method_version": "1.2.0",
+      "corpus_sha256": "a5d859d42a26ddd49dca2dbc266d088c00bc4f9b70dfa511393faa1eb876435e",
+      "generated_at_utc": "2026-12-13T19:13:28Z",
+      "id": "fuse-0.7.0rc2-fc7890e-method-1.2.0-20261213T191328Z",
+      "current": true,
+      "compatible": true,
+      "compatibility_reason": null,
+      "benchmark_path": "current.json",
+      "analysis_path": "analysis-summary.json",
+      "markdown_path": "current.md"
+    },
+    {
+      "snapshot_id": "0.7.0rc2-fc7890e-method-1.0.0-20261213",
+      "fuse_version": "0.7.0rc2",
+      "fuse_sha": "fc7890eb297a7fa39d343c10c67659cbde544f97",
+      "schema_version": "fuse_project_benchmark_v1",
+      "method_version": "1.0.0",
+      "corpus_sha256": "cb75e3de0a9e5d7b3e97a3bd844dd9b5857f868e0cae4f4adff6a6732a30cfd1",
+      "generated_at_utc": "2026-12-13T11:14:35+00:00",
+      "id": "0.7.0rc2-fc7890e-method-1.0.0-20261213",
+      "current": false,
+      "compatible": false,
+      "compatibility_reason": "Incompatible schema, method, corpus; direct comparison is disabled.",
+      "benchmark_path": "snapshots/0.7.0rc2-fc7890e-method-1.0.0-20261213/current.json",
+      "analysis_path": "snapshots/0.7.0rc2-fc7890e-method-1.0.0-20261213/analysis-summary.json",
+      "markdown_path": "snapshots/0.7.0rc2-fc7890e-method-1.0.0-20261213/current.md"
+    }
+  ]
+}

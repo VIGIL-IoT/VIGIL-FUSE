@@ -22,6 +22,7 @@ from scripts.benchmark_repository_cohort import (
     _scan_command,
     _summary_signature,
     summarize_samples,
+    summarize_process_tree_rss,
 )
 
 
@@ -123,6 +124,8 @@ class RepositoryBenchmarkTests(unittest.TestCase):
         self.assertEqual("1.1", report["schema_version"])
         self.assertTrue(report["configuration"]["memory_sampling_enabled"])
         self.assertGreater(rss["maximum"], 0)
+        self.assertEqual("MEASURED", rss["status"])
+        self.assertIn("psutil sampled RSS", rss["measurement_method"])
         self.assertTrue(rss["sampling_complete"])
         schema_path = (
             Path(__file__).resolve().parents[1]
@@ -321,16 +324,30 @@ class RepositoryBenchmarkTests(unittest.TestCase):
         report["configuration"]["memory_sample_interval_ms"] = 20
         report["scopes"][0]["process_tree_rss_bytes"] = {
             "samples": [12_000_000, 13_000_000],
+            "status": "MEASURED",
             "maximum": 13_000_000,
             "process_samples_per_run": [24, 26],
             "inaccessible_process_samples": 0,
             "sampling_complete": True,
+            "measurement_method": "psutil process-tree RSS",
         }
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         validator.validate(report)
         report["scopes"][0].pop("process_tree_rss_bytes")
         with self.assertRaises(ValidationError):
             validator.validate(report)
+
+    def test_rss_summary_preserves_partial_and_unmeasured_samples(self) -> None:
+        partial = summarize_process_tree_rss([0, 4096], [0, 3], 1)
+        self.assertEqual("PARTIAL", partial["status"])
+        self.assertEqual([None, 4096], partial["samples"])
+        self.assertEqual(4096, partial["maximum"])
+        self.assertFalse(partial["sampling_complete"])
+
+        unavailable = summarize_process_tree_rss([0, 0], [0, 0], 0)
+        self.assertEqual("NOT_MEASURED", unavailable["status"])
+        self.assertEqual([None, None], unavailable["samples"])
+        self.assertIsNone(unavailable["maximum"])
 
     def test_repeatability_signature_includes_skip_reasons_and_native_status(self) -> None:
         report = {
@@ -396,6 +413,18 @@ class RepositoryBenchmarkTests(unittest.TestCase):
                 self.assertIn(option, command)
         self.assertIn("--include", command)
         self.assertIn("src/**", command)
+
+    def test_scan_command_uses_selected_python_executable(self) -> None:
+        command = _scan_command(
+            Path("target"),
+            "generic",
+            {"id": "example", "includes": ["src/**"]},
+            Path("temporary-report"),
+            python_executable="C:/benchmark/python.exe",
+        )
+
+        self.assertEqual("C:/benchmark/python.exe", command[0])
+        self.assertEqual(["-m", "vigil_fuse", "scan"], command[1:4])
 
     def test_scan_command_rejects_non_string_include_patterns(self) -> None:
         with self.assertRaises(RepositoryBenchmarkError):

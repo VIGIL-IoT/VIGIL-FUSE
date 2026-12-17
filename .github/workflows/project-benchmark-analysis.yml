@@ -1,0 +1,102 @@
+name: FUSE project benchmark analysis
+
+on:
+  push:
+    paths:
+      - "reports/project-benchmark/**"
+      - "README.md"
+      - "research/project-benchmark/**"
+      - "research/R/project-benchmark/**"
+      - "scripts/run_project_benchmark.py"
+      - "scripts/archive_project_benchmark.py"
+      - "scripts/render_project_benchmark_readme.py"
+      - "scripts/benchmark_repository_cohort.py"
+      - "scripts/compare_rtl_parsers.py"
+      - "site/benchmarks/**"
+      - "site/styles.css"
+      - "scripts/build-site.mjs"
+      - "vite.config.mjs"
+      - "tests/test_project_benchmark.py"
+      - "tests/test_project_benchmark_readme.py"
+      - "tests/test_site_build.py"
+      - "tests/site/fuse-project-benchmark.test.mjs"
+      - "package-lock.json"
+      - ".github/workflows/project-benchmark-analysis.yml"
+  pull_request:
+    paths:
+      - "reports/project-benchmark/**"
+      - "README.md"
+      - "research/project-benchmark/**"
+      - "research/R/project-benchmark/**"
+      - "scripts/run_project_benchmark.py"
+      - "scripts/archive_project_benchmark.py"
+      - "scripts/render_project_benchmark_readme.py"
+      - "scripts/benchmark_repository_cohort.py"
+      - "scripts/compare_rtl_parsers.py"
+      - "site/benchmarks/**"
+      - "site/styles.css"
+      - "scripts/build-site.mjs"
+      - "vite.config.mjs"
+      - "tests/test_project_benchmark.py"
+      - "tests/test_project_benchmark_readme.py"
+      - "tests/test_site_build.py"
+      - "tests/site/fuse-project-benchmark.test.mjs"
+      - "package-lock.json"
+      - ".github/workflows/project-benchmark-analysis.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: project-benchmark-analysis-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproducible-analysis:
+    name: Validate canonical data, R parity, and dashboard build
+    runs-on: windows-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch pinned RC2 source used by benchmark evidence
+        run: git fetch --no-tags --depth=1 origin refs/tags/v0.7.0-rc2:refs/tags/v0.7.0-rc2
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install FUSE test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[test]"
+      - name: Set up pinned R
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          r-version: "4.6.1"
+      - name: Restore locked R packages
+        uses: r-lib/actions/setup-renv@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          working-directory: research/R/project-benchmark
+      - name: Validate benchmark schema and R/Python parity
+        run: python -m pytest -q tests/test_project_benchmark.py tests/test_project_benchmark_readme.py
+      - name: Validate archived snapshot index and generated README summary
+        run: |
+          python scripts/archive_project_benchmark.py --check
+          python scripts/render_project_benchmark_readme.py --check
+      - name: Recompute and check generated R outputs
+        working-directory: research/R/project-benchmark
+        run: Rscript analyze.R --check
+      - name: Set up Node for site checks
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.19.0
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Build the dashboard and validate site routes
+        run: |
+          npm ci
+          npm run test:site
+          npm run build:site
+          python -m pytest -q tests/test_site_build.py

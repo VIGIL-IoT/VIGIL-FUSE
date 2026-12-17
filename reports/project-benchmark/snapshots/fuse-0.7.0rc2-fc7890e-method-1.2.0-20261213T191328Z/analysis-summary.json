@@ -1,0 +1,174 @@
+{
+  "analysis": {
+    "schema_version": "fuse_project_benchmark_analysis_v2",
+    "benchmark_sha256": "70871a8517b2ea46210fc35f0fbb11d85943b02ce500c4dc4c5822086167c5fc",
+    "release_artifact_size_bytes": 1055641,
+    "engine": {
+      "repository_count": 6,
+      "scope_count": 6,
+      "total_files": 18005,
+      "total_bytes": 114514690,
+      "aggregate_median_seconds": 78.523379,
+      "aggregate_files_per_second": 229.295,
+      "aggregate_mebibytes_per_second": 1.390792,
+      "median_scope_files_per_second": 147.022,
+      "median_scope_mebibytes_per_second": 1.147565
+    },
+    "controlled_coverage": {
+      "case_count": 76,
+      "supported_cases": 20,
+      "partial_cases": 56,
+      "expected_abstentions": 17,
+      "unsupported_cases": 1,
+      "outcome_counts": [
+        {
+          "outcome": "abstained",
+          "case_count": 17
+        },
+        {
+          "outcome": "pass",
+          "case_count": 58
+        },
+        {
+          "outcome": "unsupported",
+          "case_count": 1
+        }
+      ],
+      "expected_signal_matches": 58,
+      "expected_signal_match_eligible": 59,
+      "maturity_distribution": [
+        {
+          "level": 1,
+          "case_count": 57
+        },
+        {
+          "level": 2,
+          "case_count": 19
+        }
+      ]
+    },
+    "capability_coverage": {
+      "capability_count": 56,
+      "label_counts": [
+        {
+          "label": "basic",
+          "capability_count": 8
+        },
+        {
+          "label": "detected",
+          "capability_count": 4
+        },
+        {
+          "label": "experimental",
+          "capability_count": 41
+        },
+        {
+          "label": "partial",
+          "capability_count": 2
+        },
+        {
+          "label": "planned",
+          "capability_count": 1
+        }
+      ]
+    },
+    "rtl": {
+      "selected_files": 23,
+      "corpus_count": 3,
+      "native_elapsed_ms": 324.163,
+      "antlr_elapsed_ms": 32585.906,
+      "corpora": [
+        {
+          "id": "maintained_fixtures",
+          "selected_files": 18,
+          "native_elapsed_ms": 16.616,
+          "antlr_elapsed_ms": 4704.123
+        },
+        {
+          "id": "small_real_rtl",
+          "selected_files": 4,
+          "native_elapsed_ms": 286.996,
+          "antlr_elapsed_ms": 20229.468
+        },
+        {
+          "id": "opentitan_bounded",
+          "selected_files": 1,
+          "native_elapsed_ms": 20.551,
+          "antlr_elapsed_ms": 7652.315
+        }
+      ]
+    },
+    "startup_overhead": {
+      "status": "PASS",
+      "commands": [
+        {
+          "command": "vigil-fuse --version",
+          "status": "PASS",
+          "median_seconds": 0.864406
+        },
+        {
+          "command": "vigil-fuse --help",
+          "status": "PASS",
+          "median_seconds": 0.872267
+        }
+      ]
+    },
+    "formal": {
+      "case_count": 5,
+      "comparable_cases": 3,
+      "agreements": 3,
+      "disagreements": 0,
+      "not_comparable_cases": 2,
+      "regression_passed": 173,
+      "regression_failed": 0,
+      "regression_skipped": 0,
+      "regression_elapsed_seconds": 13.99
+    },
+    "formal_status": "MEASURED",
+    "cross_platform": {
+      "linux": {
+        "core_scan": "PASS",
+        "doctor": "PASS",
+        "pip_check": "PASS",
+        "tests": "PASS",
+        "wheel_install": "PASS"
+      },
+      "macos": {
+        "core_scan": "PASS",
+        "doctor": "PASS",
+        "pip_check": "PASS",
+        "tests": "PASS",
+        "wheel_install": "PASS"
+      },
+      "windows": {
+        "core_scan": "PASS",
+        "doctor": "PASS",
+        "pip_check": "PASS",
+        "tests": "PASS",
+        "wheel_install": "PASS"
+      }
+    },
+    "platform_evidence_count": 12,
+    "release_comparison_status": "MEASURED",
+    "release_comparison": {
+      "comparable_scope_count": 6,
+      "aggregate": {
+        "baseline_summed_median_seconds": 67.555613,
+        "candidate_summed_median_seconds": 78.523379,
+        "comparable_scopes": 6,
+        "maximum_per_scope_speedup": 0.934502,
+        "median_per_scope_speedup": 0.832065,
+        "minimum_per_scope_speedup": 0.746318,
+        "speedup_baseline_over_candidate": 0.860325
+      }
+    }
+  },
+  "r": {
+    "version": "R version 4.6.1 (2026-06-24 ucrt)",
+    "packages": {
+      "jsonlite": "2.0.0",
+      "ggplot2": "4.0.3",
+      "svglite": "2.3.0"
+    }
+  }
+}

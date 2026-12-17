@@ -96,6 +96,7 @@ files = [
   "scripts/benchmark_rule_pack_engine.py",
   "scripts/generate_language_composition.py",
   "scripts/benchmark_repository_cohort.py",
+  "scripts/run_project_benchmark.py",
   "scripts/prepare_repository_benchmark_cohort.py",
   "scripts/benchmark_process.py",
   "scripts/build_repository_scan_dashboard.py",
